@@ -14,6 +14,7 @@ Read-only; no provider calls; no run control.
 Exit 0 when every observation-level check passes, 2 otherwise.
 """
 
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -30,7 +31,7 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
-def observation_checks(obs, plan, drive_index):
+def observation_checks(obs, plan, drive_index, xcheck=None):
     caps = plan["per_root_caps"]
     counts = obs.get("counts") or {}
     checks = {}
@@ -68,6 +69,16 @@ def observation_checks(obs, plan, drive_index):
             and indexed_entry.get("bytes") == archive.get("bytes")
             and indexed_entry.get("sha256") == archive.get("sha256")
         ),
+        "external_xcheck": (
+            None if xcheck is None else {
+                "status": xcheck.get("status"),
+                "identity_match": (
+                    xcheck.get("file_id") == archive.get("file_id")
+                    and (xcheck.get("drive_metadata") or {}).get("size") == str(archive.get("bytes"))
+                    and (xcheck.get("drive_metadata") or {}).get("sha256Checksum") == archive.get("sha256")
+                ),
+            }
+        ),
         "pass": (
             bool(archive.get("file_id"))
             and archive.get("bytes") == 2119680
@@ -75,8 +86,10 @@ def observation_checks(obs, plan, drive_index):
             == "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
             and obs.get("archive_acceptance_readback") == "FULL_BYTE_SHA256_PASS"
         ),
-        "note": "DRIVE_INDEX lacks a root_03 entry (index predates closeout); "
-                "identity is observation-declared only",
+        "note": "DRIVE_INDEX lacks a root_03 entry (index predates closeout)" + (
+            "; identity cross-validated by external Drive metadata x-check"
+            if xcheck and xcheck.get("status") == "DRIVE_METADATA_XCHECK_PASS"
+            else "; identity is observation-declared only"),
     }
 
     checks["release"] = {
@@ -163,11 +176,16 @@ def cumulative_denominator(plan):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--xcheck", type=Path, default=None,
+                        help="external Drive metadata x-check receipt JSON")
+    args = parser.parse_args()
     plan = load(PLAN_PATH)
     obs = load(OBSERVATION_PATH)
     drive_index = load(DRIVE_INDEX_PATH)
+    xcheck = load(args.xcheck) if args.xcheck else None
     report = {
-        "root_03_observation": observation_checks(obs, plan, drive_index),
+        "root_03_observation": observation_checks(obs, plan, drive_index, xcheck),
         "cumulative_denominator": cumulative_denominator(plan),
         "live_status": "UNKNOWN (original owner endpoint unreachable; vendored snapshot only)",
     }

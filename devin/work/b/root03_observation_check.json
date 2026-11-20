@@ -95,7 +95,11 @@
     "archive": {
       "drive_index_entry": null,
       "drive_index_match": false,
-      "note": "DRIVE_INDEX lacks a root_03 entry (index predates closeout); identity is observation-declared only",
+      "external_xcheck": {
+        "identity_match": true,
+        "status": "DRIVE_METADATA_XCHECK_PASS"
+      },
+      "note": "DRIVE_INDEX lacks a root_03 entry (index predates closeout); identity cross-validated by external Drive metadata x-check",
       "observed": {
         "bytes": 2119680,
         "file_id": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK",

@@ -68,6 +68,10 @@ Proven by `test_comparator.py` (now 28 assertions, ALL PASS): both packaged audi
 
 `devin/work/b/check_roster_binding.py` verifies each packaged audited root binds exactly to the sealed prospective roster: audit.root identity fields identical across frozen plan and the vendored seal audit (168 roots; status `PROSPECTIVE_RESET_SEAL_VERIFIED_ADMISSION_PENDING`); every row's seed ∈ {954111001, 954111002} and arm ∈ the four frozen arms with each (seed, arm) cell exactly once; row.root names the audited root; arm policy holds (original unassigned/unexposed, intervention arms carry a step — the exact PCG64 grid step is not re-derivable offline). Report: `devin/work/b/roster_binding_check.json` — both audits bound, no substitutions. A substituted-arm fixture is reported. `test_comparator.py` now 35 assertions, ALL PASS.
 
+## Package 6: archive identity hardened
+
+`check_root03_observation.py --xcheck <receipt>` now consumes an external Drive metadata x-check. Against R0's `devin/work/r0/ROOT03_ARCHIVE_DRIVE_XCHECK.json` (on codex/devin-r0) the observation-declared archive identity is cross-validated: `DRIVE_METADATA_XCHECK_PASS`, identity_match true (file_id, 2,119,680 bytes, sha256 `9e178df7…`). The prior "observation-declared only" caveat is closed for the archive; all row-level items still await the real `INDEPENDENT_AUDIT.json`. Queue exhausted — root_03 audit is the only open dependency; `validate_root_audit.py` is the drop-in gate when it lands.
+
 ## Next decisive question
 
 Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.
