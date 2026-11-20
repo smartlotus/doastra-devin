@@ -60,3 +60,6 @@ All lane work complete and independently re-verified by R0:
 ## Open item — permanent Drive access
 
 Operator has access-token → temporary full-drive access worked (all archives pulled). Permanent path: OAuth client `504350426432-np6fh2i6ka4stff95kkdf5slm9k5ol3k.apps.googleusercontent.com` ("Doastra Drive CLI", project voltaic-tooling-512306-g1). Token exchange requires its `client_secret` — pending operator paste of the secret value (Credentials → Doastra Drive CLI → right panel "Client secrets" or DOWNLOAD JSON). Once received: store client_id+secret+refresh_token as session secret → fully automatic refresh, zero manual steps.
+
+## doastraforgpt sync — 2026-11-20
+Deliverables mirrored to smartlotus/doastraforgpt as [PR #1](https://github.com/smartlotus/doastraforgpt/pull/1) (branch `devin/cloud-sync-20261120`, commit 14db398f): `devin/` evidence + lane work tree, corrected `papers/20261105_strong_model_comparison`, `plans/20261118_recovery_execution` (prospective SAME_STATE section), frozen prospective plan under `reports/ab_b/B02b/near_goal_intervention/prospective/`, plus `CLOUD_SYNC.md` status pointer. Text/code only; large archives remain Drive/lane-backed per `INVENTORY.remote_blobs`. Pending user review.
