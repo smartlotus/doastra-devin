@@ -1,36 +1,37 @@
 {
- "schema": "doastra-devin-r0-lane-registry-v1",
- "coordinator_session": "devin-92ec94674119467aba5aaf2220382ff3",
- "verified_base_sha": "6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad",
- "lanes": {
-  "r0": {
-   "branch": "codex/devin-r0",
-   "session_id": "92ec94674119467aba5aaf2220382ff3",
-   "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
-   "mode": "normal",
-   "status": "INVENTORY fixed for manuscript.tex drift (B finding); all lanes redispatched on new vendored evidence"
+  "schema": "doastra-devin-r0-lane-registry-v1",
+  "coordinator_session": "devin-92ec94674119467aba5aaf2220382ff3",
+  "verified_base_sha": "6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad",
+  "lanes": {
+    "r0": {
+      "branch": "codex/devin-r0",
+      "session_id": "92ec94674119467aba5aaf2220382ff3",
+      "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
+      "mode": "normal",
+      "status": "INVENTORY fixed for manuscript.tex drift (B finding); all lanes redispatched on new vendored evidence"
+    },
+    "a": {
+      "branch": "codex/devin-a",
+      "session_id": "09dc039f462341178ef4976e373a5d0f",
+      "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
+      "mode": "lite",
+      "status": "pkg9 verified @d6f6f0d: 16/16 inputs reproduction; coverage 51 REPRODUCED/4 PROVENANCE/0 gaps"
+    },
+    "b": {
+      "branch": "codex/devin-b",
+      "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
+      "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
+      "mode": "lite",
+      "status": "pkg12+13 verified @354525f: whole-evidence gate PASS 856 entries; found manuscript.tex INVENTORY drift -> R0 fixed; a-runtime sweep 0 conflicts. idle"
+    },
+    "act": {
+      "branch": "codex/devin-act",
+      "session_id": "4e5e14f5aefe41fe92528a8b0de2a861",
+      "session_url": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
+      "mode": "lite",
+      "status": "pkg10 verified @16a60bd (1949 checks 0 fail; npz+terminal closed; cumulative 6803 checks); idle awaiting queue"
+    }
   },
-  "a": {
-   "branch": "codex/devin-a",
-   "session_id": "09dc039f462341178ef4976e373a5d0f",
-   "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
-   "mode": "lite",
-   "status": "pkg9 verified @d6f6f0d: 16/16 inputs reproduction; coverage 51 REPRODUCED/4 PROVENANCE/0 gaps"
-  },
-  "b": {
-   "branch": "codex/devin-b",
-   "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
-   "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
-   "mode": "lite",
-   "status": "pkg12+13 verified @354525f: whole-evidence gate PASS 856 entries; found manuscript.tex INVENTORY drift -> R0 fixed; a-runtime sweep 0 conflicts. idle"
-  },
-  "act": {
-   "branch": "codex/devin-act",
-   "session_id": "4e5e14f5aefe41fe92528a8b0de2a861",
-   "session_url": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
-   "mode": "lite",
-   "status": "pkg10 verified @16a60bd (1949 checks 0 fail; npz+terminal closed; cumulative 6803 checks); idle awaiting queue"
-  }
- },
- "notes": "Lanes a/b/act branched from verified main 6fb1dc2 (Bind verified private recovery archive and B closeout). codex/devin-r0 branched from ca11bd3; no history rewrite per protocol. Spawned api child sessions terminated per operator request; lanes will be opened as independent user sessions."
+  "notes": "Post-completion Drive sweep: paper-evidence zip (772MB) + smol054 cloud receipts + ab_b_local_20261110 (383 files) + Colab AB_B 2026-11-20 deliveries vendored. ACT pkg11 dispatched: portable verify_manuscript over 134 provenance sources + recovery npz + extras. B pkg14 done (10 Colab deliveries reconciled: 2 audited, rest receipt-bound); B pkg15 dispatched (383-file ops tree reconciliation). A coverage already final 51/4/0.",
+  "updated_utc": "2026-11-20T09:10Z"
 }
