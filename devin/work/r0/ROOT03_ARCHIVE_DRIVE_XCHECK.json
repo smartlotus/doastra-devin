@@ -1,0 +1,18 @@
+{
+ "schema": "doastra-devin-r0-drive-xcheck-v1",
+ "recorded_by": "devin-92ec94674119467aba5aaf2220382ff3",
+ "recorded_at": "2026-11-20",
+ "context": "B lane pkg2 found DRIVE_INDEX.json has no root_03 entry; archive identity was observation-declared only. R0 cross-validated via drive.metadata.readonly token.",
+ "file_id": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK",
+ "drive_metadata": {
+  "name": "AB_B_CONDITIONAL_FEASIBILITY_001_R03.tar",
+  "mimeType": "application/x-tar",
+  "trashed": false,
+  "size": "2119680",
+  "sha256Checksum": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62",
+  "parents": ["1ZoGlLqwuS74xszXj7e-27LO_91HVE22r"]
+ },
+ "cross_check": "MATCHES observation-declared identity (bytes 2119680, sha256 9e178df7…, FULL_BYTE_SHA256_PASS per ROOT_03_CLOSEOUT_OBSERVATION.json)",
+ "status": "DRIVE_METADATA_XCHECK_PASS",
+ "remaining_gap": "row-level audit still AUDIT_NOT_OBSERVED; needs INDEPENDENT_AUDIT.json from original owner coordinator/codex-b-resume-20261117"
+}
