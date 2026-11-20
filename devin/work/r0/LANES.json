@@ -15,14 +15,14 @@
       "session_id": "09dc039f462341178ef4976e373a5d0f",
       "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
       "mode": "lite",
-      "status": "delivered pkg3: strata tables + bit-exact bootstrap, 70 checks PASS @ ac6fe75 (R0 reran: PASS); pkg4 assigned: consolidated coverage report + missing-input manifest"
+      "status": "queue exhausted @ a298623: coverage complete 34 REPRODUCED/3 PARTIAL/11 NOT_VENDORED/2 PROVENANCE, 156 checks (R0 reran pending); awaiting vendored inputs"
     },
     "b": {
       "branch": "codex/devin-b",
       "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
       "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
       "mode": "lite",
-      "status": "pkg4-6 delivered+verified @ 850f79c (ledger gate, roster binding, Drive x-check consumed; R0 reran 37 assertions PASS); pkg7-8 assigned: b_runtime consistency sweep + root_03 audit runbook"
+      "status": "pkg7-8 delivered+verified @ 96e4b0b (b_runtime consistency 0 conflicts; ROOT03_AUDIT_RUNBOOK ready); awaiting root_03 audit"
     },
     "act": {
       "branch": "codex/devin-act",
