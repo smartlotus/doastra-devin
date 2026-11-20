@@ -12,7 +12,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 HERE = Path(__file__).resolve().parent
 API = "https://www.googleapis.com/drive/v3/files/"
 TOKEN_NAME = "DOASTRA_DRIVE_READ_ACCESS_TOKEN"
-METADATA_FIELDS = "id,name,parents,size,sha256Checksum,appProperties,trashed,mimeType"
+METADATA_FIELDS = "id,name,parents,size,sha256Checksum,appProperties,trashed,mimeType,shared"
 METADATA_LIMIT = 16 * 1024
 SMALL_LIMIT = 64 * 1024
 
@@ -46,6 +46,8 @@ def check(entry, token, *, folder=False, small=False):
             raise ValueError("Drive object name differs")
         if entry.get("parent_id") and entry["parent_id"] not in data.get("parents", []):
             raise ValueError("Parent folder differs")
+        if "shared" in entry and data.get("shared") is not entry["shared"]:
+            raise ValueError("Drive object sharing state differs")
         if folder:
             if data.get("mimeType") != "application/vnd.google-apps.folder":
                 raise ValueError("Drive object is not a folder")
@@ -57,6 +59,8 @@ def check(entry, token, *, folder=False, small=False):
             raise ValueError("Drive metadata digest differs")
         result.update(status="METADATA_PASS", bytes=entry["bytes"],
                       digest_in_live_metadata=bool(sha256), recorded_parent_checked=bool(entry.get("parent_id")))
+        if "shared" in entry:
+            result["shared"] = data["shared"]
         if small:
             if entry["bytes"] > SMALL_LIMIT:
                 raise ValueError("Small readback exceeds 64 KiB")
@@ -74,7 +78,7 @@ def check(entry, token, *, folder=False, small=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", choices=("a", "b", "act"))
+    parser.add_argument("--group", choices=("a", "b", "act", "recovery"))
     parser.add_argument("--file-id")
     parser.add_argument("--check-folders", action="store_true")
     parser.add_argument("--small-readback", action="store_true", help="Read one object with a pinned size up to 64 KiB")

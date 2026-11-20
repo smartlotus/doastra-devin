@@ -132,10 +132,16 @@ def s1():
 def recovery():
     folder = ROOT / "papers/20261031_component_attainment_rss2027"
     summary = read_json(folder / "revision_20261118/raw_audit.json")
+    originals = [entry for entry in read_json(HERE / "EXTERNAL_INPUTS.json")["files"]
+                 if entry["group"] == "recovery"]
+    by_path = {entry["path"]: entry for entry in originals}
     with (folder / "numerical/temporal_events.csv").open(encoding="utf-8", newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["study"] in ("F3", "Step4")]
     require(len(rows) == summary["trajectories"] == summary["receipts"] == 480,
             "Component-attainment paired input count differs")
+    require(len(originals) == len(by_path) == len(rows)
+            and set(by_path) == {row["trajectory"] for row in rows},
+            "Component-attainment original input paths differ")
     require(len({(row["study"], row["root"]) for row in rows}) == summary["physical_roots"] == 80,
             "Component-attainment root count differs")
     source_digest = hashlib.sha256()
@@ -143,13 +149,33 @@ def recovery():
         name = row["receipt"]
         data = path_in_checkout(name).read_bytes()
         digest = json.loads(data)["arrays_sha256"]
+        require(by_path[row["trajectory"]]["sha256"] == digest, f"Original NPZ digest differs: {name}")
         source_digest.update((name + hashlib.sha256(data).hexdigest() + digest).encode())
     require(source_digest.hexdigest() == summary["source_digest"] and not summary["discrepancies"],
             "Original paired receipt and declared trajectory digest chain differs")
     with (ROOT / "plans/20261118_recovery_execution/OPENED_CASES_002.csv").open(encoding="utf-8", newline="") as stream:
         opened = list(csv.DictReader(stream))
     require(len(opened) == 9, "Nine same-state suffix records required")
+    drive_receipt = "devin/evidence/RECOVERY_OVERLAY_DRIVE_ACCEPTANCE.json"
+    acceptance = read_json(path_in_checkout(drive_receipt))
+    overlay = read_json(HERE / "RECOVERY_OVERLAY_RECEIPT.json")
+    uploaded = acceptance["uploaded"]
+    indexed = [item for item in read_json(HERE / "DRIVE_INDEX.json")["files"] if item["group"] == "recovery"]
+    require(acceptance["status"] == uploaded["provider_readback"] == "FULL_BYTE_SHA256_PASS"
+            and acceptance["source_overlay"] == overlay
+            and uploaded["shared"] is False and acceptance["automatic_replay"] is False
+            and uploaded["bytes"] == acceptance["provider_full_readback_bytes"] == overlay["bytes"]
+            and uploaded["sha256"] == overlay["sha256"], "Private recovery archive acceptance differs")
+    require(overlay["members"] == len(originals)
+            and overlay["original_bytes"] == sum(entry["bytes"] for entry in originals),
+            "Recovery archive input totals differ")
+    require(len(indexed) == 1 and indexed[0]["receipt"] == drive_receipt
+            and all(indexed[0][field] == uploaded[field]
+                    for field in ("file_id", "parent_id", "name", "bytes", "sha256", "provider_readback", "shared")),
+            "Private recovery archive index differs")
     return {"paired_receipts_verified": len(rows), "opened_suffix_records": len(opened),
+            "private_archive_file_id": uploaded["file_id"],
+            "archived_original_npz_count": overlay["members"],
             "raw_npz_decoding_executed": False}
 
 

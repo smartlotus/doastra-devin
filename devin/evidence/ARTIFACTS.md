@@ -1,6 +1,6 @@
 # Private project artifacts
 
-`DRIVE_INDEX.json` records stable file IDs, byte counts, digests and source receipts for the already authorized Drive workflow. `DRIVE_CHECK_RECEIPT.json` records an actual read with the existing project account. The A folder `doastra-ab-a-20261108` (`1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am`) and 23 original objects were reachable. The 31,897-byte A diagnostic was read in full and rehashed. The other reads were metadata-only. Their existing full-byte receipts continue to bind durable archives. B and ACT parent folders are checked where recorded in the source receipt.
+`DRIVE_INDEX.json` records stable file IDs, byte counts, digests and source receipts for the authorized Drive workflow. `DRIVE_CHECK_RECEIPT.json` records metadata checks with the existing project account. The A folder `doastra-ab-a-20261108` (`1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am`) and 23 original objects were reachable at the migration capture. The 31,897-byte A diagnostic was read in full and rehashed. The other historical objects retain their original full-byte receipts. The [recovery overlay acceptance](RECOVERY_OVERLAY_DRIVE_ACCEPTANCE.json) records a complete byte readback of the new archive in the same private folder.
 
 ## Small-disk read-only reentry
 
@@ -9,6 +9,7 @@ Use GitHub repository access and Drive permission separately. Authorize the inte
 ```bash
 python3 -B devin/evidence/check_drive.py --group a --check-folders
 python3 -B devin/evidence/check_drive.py --group b
+python3 -B devin/evidence/check_drive.py --group recovery
 python3 -B devin/evidence/check_drive.py --file-id 1hV8rqX9mnlBmTF5mTi8csj4RBXLLj_X4 --small-readback
 ```
 
@@ -24,18 +25,25 @@ Default requests are HTTPS GETs limited to 16 KiB of metadata per object. The en
 | A result journals | [A2 evidence index](../../reports/ab_a_next/scoped_analysis_cpu_001/EVIDENCE_INDEX.json) and [diagnostic acceptance](../../reports/ab_a_next/commitment_diagnostic_cpu_001/ACCEPTANCE.json) | Eight original shards plus the accepted analysis and diagnostic total 273,106,418 verified bytes. Use the exact saved versions and keep archive and publisher work in the cloud. |
 | ACT originals | [ACT062 acceptance](../../reports/three_lines_completion_20261104/act/continuation035/ACCEPTANCE062.json) and [historical cloud audit](../../reports/three_lines_completion_20261104/act/cloud_first/evidence043_054/BINDING.json) | The executable queue is closed at 382; two original UNKNOWNs remain. Old ACT043–054 local paths disappeared; the original private cloud CPU audit rehashed 1,886 files. Never replay an original UNKNOWN or treat the historical compact audit as an actual new trace. |
 | SmolVLA paper inputs | [Restoration receipt](../../reports/three_lines_completion_20261104/act/recovery_20261107/RESTORED_SMOL054_PAPER_EVIDENCE.json), exact `lotus30/doastra-smol-t4-fp32-native-20261102-054` kernel 142916230 v1 | Recover only the listed bounded members and compare hashes. Keep heavyweight checkpoint/trajectory downloads off the Devin workspace. |
-| Recovery draft's raw trajectories and S1 raw episodes | `EXTERNAL_INPUTS.json` plus the old private project; all 480 recovery NPZs were located at their original local paths (52,489,308 bytes). The old S1 audit binds 18 episode bundles. | The clone carries the derived event table, receipts and S1 source hashes. A repeat of either full raw audit requires an authorized mount or separately scoped original-file retrieval. There is no verified provider object for these complete raw input sets in this migration. |
+| Recovery draft's raw trajectories | The private [recovery NPZ overlay](#optional-recovery-npz-overlay) contains all 480 original files (52,489,308 bytes uncompressed) listed in `EXTERNAL_INPUTS.json`. | Run the compact audit in the clone. Retrieve the overlay into an authorized scratch workspace for the full raw audit. |
+| S1 raw episodes | The old private project and 18 episode bundles bound in the original S1 audit. | The clone carries the S1 source hashes. A full raw audit requires an authorized mount or separately scoped retrieval of the original S1 records. |
 
 Continue current project planning and Drive storage rather than constructing a new provider pipeline. Compute or cloud publisher produces a unique immutable archive against the frozen contract. The current Drive destination receives it using the existing cloud-to-cloud route. Audit full stored bytes and exact provider identity before the acceptance ledger changes. Return only reviewed small receipts, plots, metrics and hash manifests to Devin. Preserve the current destination, partial transfer/progress state and writer ownership over a restart.
 
 
 ## Optional recovery NPZ overlay
 
-The original 480 NPZ paths are absent from current and historical Git trees checked for the A, B, ACT-paper and main refs. They live in the old Windows project checkout. The clone carries all 480 compact audit receipts and the pinned per-trajectory SHA-256 and sizes, so event-table reproduction needs no overlay. To make an offline original-file overlay, use an existing private scratch directory and run:
+The private Drive object contains the 480 original NPZs required by the component-attainment paper. Drive returned all 50,133,419 compressed bytes and the calculated SHA-256 matched the sealed local archive. The clone carries the per-trajectory SHA-256 and byte counts in `EXTERNAL_INPUTS.json`, plus the compact receipts needed to reproduce the event table. Use the full overlay for the raw decoder. [Google Drive archive](https://drive.google.com/file/d/1RZF2AZUU768d9cm4wvyRmo8aSUG5ox3c/view) · [Full-byte acceptance](RECOVERY_OVERLAY_DRIVE_ACCEPTANCE.json)
+
+In an authorized cloud workspace, download the object to a private scratch directory using the existing project account. Use a disposable copy of the evidence checkout, with NumPy available. Verify the downloaded archive before unpacking, and require the decoder to reproduce the receipt-linked results.
 
 ```bash
-python3 -B devin/evidence/pack_recovery_npz.py /path/to/original/project /private/scratch/recovery-npz.tar.gz
+cd /path/to/disposable/evidence-checkout
+archive=/private/scratch/doastra_recovery_npz_480_d1102e116259d4e9.tar.gz
+printf '%s  %s\n' d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef "$archive" | sha256sum -c - &&
+  tar -xzf "$archive" &&
+  python3 -B papers/20261031_component_attainment_rss2027/revision_20261118/reproduce_raw.py .
 ```
 
-This reads the original files once, verifies all 480 against the published receipt chain, and writes an immutable local archive and a size/SHA receipt. It bounds uncompressed contents to 64 MiB and performs no provider calls. The referenced Windows paths are not Git objects or a verified Drive download. If an authorized new archive is needed, transfer only this sealed local-original overlay via the existing project Drive artifact workflow to the approved private folder, require remote full-byte SHA-256 readback, and add the approved object ID to the evidence index. Use an assigned cloud compute workspace with enough expanded space, validate the overlay before unpacking into the checkout-relative paths, and run the supplied `reproduce_raw.py` against that workspace. The default audit and Devin checkout do not require this transfer.
+`reproduce_raw.py` writes `raw_audit.json` in the disposable copy. An authorized reader with the original project mounted can also build an offline overlay using `python3 -B devin/evidence/pack_recovery_npz.py /path/to/original/project /private/scratch/recovery-npz.tar.gz`. The packer checks the 480 original files against the pinned digests and caps the total uncompressed inputs at 64 MiB.
 

@@ -16,11 +16,11 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 35279780,
+  "logical_bytes": 35286359,
   "group_bytes": {
     "act": 14290106,
-    "shared": 225771,
-    "b": 274814,
+    "shared": 230519,
+    "b": 276645,
     "s1": 15528661,
     "recovery": 4048247,
     "papers": 514184,
@@ -36,20 +36,20 @@
     {
       "path": "devin/evidence/ARTIFACTS.md",
       "group": "shared",
-      "bytes": 7624,
-      "sha256": "53c1496eecf6e2b7b10f68dac8e524a95b7ed754ff39253d9dc32bf52cda1d83"
+      "bytes": 8051,
+      "sha256": "5f93d7a3bbe39181ae39ffa5cbebefa80b4b99f019b43fb76bc6bc636650768c"
     },
     {
       "path": "devin/evidence/DRIVE_CHECK_RECEIPT.json",
       "group": "shared",
-      "bytes": 6160,
-      "sha256": "2c6655a9b406e763e1e83d3efe00206af99077ee3a75578718573af9c2795551"
+      "bytes": 6379,
+      "sha256": "15329db701d77a6a5a74adee1cfdaf62f38369307a1840b78caebb1878c829a1"
     },
     {
       "path": "devin/evidence/DRIVE_INDEX.json",
       "group": "shared",
-      "bytes": 11399,
-      "sha256": "fcf238c0a35f9930a96c8501543f69da484b7dd2b7dd3337e66eb91be7a6a4fa"
+      "bytes": 11936,
+      "sha256": "7ff650fc4a1388234ba5ece67753bb052132890851f0f8af5ec416c3c605043e"
     },
     {
       "path": "devin/evidence/EXTERNAL_INPUTS.json",
@@ -60,8 +60,14 @@
     {
       "path": "devin/evidence/README.md",
       "group": "shared",
-      "bytes": 4281,
-      "sha256": "ec3c9f2752d100c363cd7cb99a79bad9713f1bc11b97093093bc5ea3c6037645"
+      "bytes": 4682,
+      "sha256": "41899ce6dfb20502b737124802da1dc8f9cada031b9cdc4dc1fe4ad7d55ee9f6"
+    },
+    {
+      "path": "devin/evidence/RECOVERY_OVERLAY_DRIVE_ACCEPTANCE.json",
+      "group": "shared",
+      "bytes": 1033,
+      "sha256": "50a1ea14900bd8a9da8daa70d9084964c0037d96114ab20e721c5914b91301c4"
     },
     {
       "path": "devin/evidence/RECOVERY_OVERLAY_RECEIPT.json",
@@ -73,6 +79,12 @@
       "path": "devin/evidence/b_runtime/CAPTURE.json",
       "bytes": 3462,
       "sha256": "70635eb57508eedb47697877f86dc65ba73c29c820a86d022b0b217ad2e7abec",
+      "group": "b"
+    },
+    {
+      "path": "devin/evidence/b_runtime/ROOT_03_CLOSEOUT_OBSERVATION.json",
+      "bytes": 1831,
+      "sha256": "66713cefa731293b5f301443db4a6325e37746ed7673183160b286d17ffdb374",
       "group": "b"
     },
     {
@@ -282,8 +294,8 @@
     {
       "path": "devin/evidence/check_drive.py",
       "group": "shared",
-      "bytes": 5164,
-      "sha256": "324f243b0d04f7f7bb5bd343d49bca7726dbae81e7c9c5d029dc66b53c330426"
+      "bytes": 5402,
+      "sha256": "7f93f9c4ae7a8e708c7fb5a651b93b4b9275bf044886d52b86b77cb1396597f4"
     },
     {
       "path": "devin/evidence/pack_recovery_npz.py",
@@ -294,8 +306,8 @@
     {
       "path": "devin/evidence/verify.py",
       "group": "shared",
-      "bytes": 8672,
-      "sha256": "5fc5830055f520e7776243358123e272847686421bc186ff0e7bc99b700eb5e0"
+      "bytes": 10565,
+      "sha256": "b02b6f1b39ff375f8e3eb13678b4c5718cdab8ddf41b2f4e0055c1da40576dff"
     },
     {
       "path": "papers/20260922_nature_structure/README.md",

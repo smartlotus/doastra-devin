@@ -1,0 +1,41 @@
+{
+  "schema": "doastra-conditional-root-closeout-observation-v1",
+  "observed_utc": "2026-11-20T05:03:35.700736+00:00",
+  "owner_at_original_handoff": "coordinator/codex-b-resume-20261117",
+  "original_runtime": ".runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03",
+  "root_index": 3,
+  "terminal": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+  "contract_id": "3afc1f0bcb0be36316b46d5c8a9e9b8ed1da684f52643da4ffabd775738e073b",
+  "archive": {
+    "file_id": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK",
+    "bytes": 2119680,
+    "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
+  },
+  "archive_acceptance_readback": "FULL_BYTE_SHA256_PASS",
+  "guard_closeout_utc": "2026-11-20T04:59:55.284619+00:00",
+  "guard_release_receipt": "RELEASE_CONFIRMED",
+  "colab_endpoint": "gpu-t4-s-usw1b3-10ovlmr96rwuh",
+  "notebook_uuid": "c1571cbe-94ce-454b-9970-5584ab28f8a0",
+  "local_wrapper_status": "LOCAL_CONTROLLER_AND_CLOSEOUT_RECORDED",
+  "local_wrapper_cloud_release_verified": false,
+  "counts": {
+    "controls": 4620,
+    "physics_steps": 231000,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 779,
+    "resets": 8,
+    "optimizer_updates": 0,
+    "native_policy_queries": 779
+  },
+  "automatic_replay": false,
+  "root_03_independent_audit": "NOT_OBSERVED_IN_ORIGINAL_RUNTIME_OR_DESIGNATED_REPORT",
+  "independently_audited_rows_at_handoff": 16,
+  "planned_rows": 64,
+  "source_receipt_sha256": {
+    "ARCHIVE_ACCEPTANCE.json": "db9e4283cd8ada5f00a47935b1649b3f3d3d97bd446b38433f408bc141280f50",
+    "CLOUD_FINAL.json": "9f2d6d8b3b9201f033c9cb25cf200a92cd89e9b4533cc079c77319638068a22c",
+    "GUARD_CLOSEOUT.json": "bdd8332a67fcaa4fcb79a66fb079a6f34d9a6bd20815d8cb299e4f994b9738fd",
+    "guard/FINAL.json": "7dab4cfdd5f88197941e5084604d9c3c81c3be5af37f716f659eacf2be499c79"
+  }
+}

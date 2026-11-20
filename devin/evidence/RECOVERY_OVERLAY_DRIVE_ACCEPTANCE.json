@@ -1,0 +1,28 @@
+{
+  "schema": "doastra-recovery-drive-overlay-v1",
+  "status": "FULL_BYTE_SHA256_PASS",
+  "observed_utc": "2026-11-20T04:59:39.485673+00:00",
+  "mode": "SAME_RESERVED_ID_RESUMABLE_RECONCILIATION",
+  "automatic_replay": false,
+  "source_overlay": {
+    "status": "LOCAL_ORIGINAL_RECOVERY_OVERLAY_VERIFIED",
+    "archive_name": "recovery-npz.tar.gz",
+    "bytes": 50133419,
+    "sha256": "d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef",
+    "members": 480,
+    "original_bytes": 52489308,
+    "provider_writes": 0,
+    "automatic_replay": false
+  },
+  "uploaded": {
+    "file_id": "1RZF2AZUU768d9cm4wvyRmo8aSUG5ox3c",
+    "parent_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "name": "doastra_recovery_npz_480_d1102e116259d4e9.tar.gz",
+    "bytes": 50133419,
+    "sha256": "d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef",
+    "provider_readback": "FULL_BYTE_SHA256_PASS",
+    "shared": false
+  },
+  "provider_full_readback_bytes": 50133419,
+  "run_id": "paper-recovery-npz-480-d1102e116259d4e9"
+}
