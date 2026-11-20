@@ -179,6 +179,15 @@ class CoordinateTests(unittest.TestCase):
         self.assertTrue(any(a["type"] == "issue" and "交付完成" in a["title"] for a in actions))
         self.assertIn("已验收", self.co.status_markdown(dict(final, updated_utc="t"), self.pipeline))
 
+    def test_rollback_withdraws_only_this_acceptance(self):
+        after, _ = self.co.decide(self.state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.5, "t")
+        fresh = json.loads(json.dumps(after))
+        fresh["accepted"].append("E2")  # an unrelated update that landed meanwhile
+        undone = self.co.rollback(fresh, self.state, after, "P2", self.pipeline, 1.5)
+        self.assertEqual(undone["accepted"], ["E1", "P1", "E2"])
+        self.assertEqual(undone["in_flight"], {"E2": "evid", "S1": "arm", "P2": "pub"})
+        self.assertEqual((undone["colab"]["used"]["pub"], "P2" in undone["last_verdict"]), (2.0, False))
+
     def test_budget_hold_stops_colab_packages(self):
         state = dict(self.state, colab={"balance_last": 42.0, "used": {"pub": 2.0}})  # 39 left, reserve 40
         state, actions = self.co.decide(state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.0, "t")

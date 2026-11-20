@@ -1,0 +1,45 @@
+{
+ "package": "E4",
+ "deliverables": {
+  "related_work": "sprint/lanes/evid/related_work.md",
+  "refs_bib": "sprint/lanes/evid/refs.bib",
+  "entries_total": 45,
+  "entries_verified": 45,
+  "entries_dropped_unverifiable": 0
+ },
+ "required_coverage": {
+  "diffusion_policy_and_act_originals": ["chi2023diffusion", "zhao2023act"],
+  "decomposed_ood_evaluation": ["kirk2023survey", "packer2018assessing", "cobbe2019quantifying", "doshi2024pst", "nam2026anygoal", "zhu2020robosuite", "nasiriany2024robocasa", "mandlekar2023mimicgen", "heo2023furniturebench", "liu2023libero", "li2024simpler"],
+  "statistical_methods": ["agarwal2021rliable", "colas2018seeds", "colas2019hitchhiker", "mcnemar1947", "holm1979"],
+  "data_scale_and_coverage": ["mandlekar2021whatmatters", "belkhale2023dataquality", "lin2024datascaling", "laskey2017dart", "jang2022bcz", "brohan2022rt1", "brohan2023rt2", "oxe2024", "fu2024mobilealoha", "black2024pi0"],
+  "relative_actions_equivariance": ["zeng2020transporter", "wang2024equidiff", "simeonov2022ndf", "pan2023taxpose", "wang2021handeye"],
+  "data_augmentation": ["kostrikov2021rad", "laskin2020curl", "chen2023genaug"],
+  "execution_horizon": ["zeng2026openloop", "lazzati2026chunking", "nie2026pace", "liu2025bid"],
+  "offline_vs_closed_loop": ["huang2026cimse", "dong2026protracer", "li2024simpler"],
+  "pusht_variants": ["chi2023diffusion", "prasad2024consistency", "ze2024dp3", "doshi2024pst"]
+ },
+ "overlap_flag": {
+  "prior_work_same_four_class_diagnosis": false,
+  "prior_work_same_countermeasure_comparison": false,
+  "closest_adjacent": ["doshi2024pst", "nam2026anygoal", "zeng2026openloop", "wang2024equidiff", "huang2026cimse"]
+ },
+ "verification": {
+  "method": "arXiv abstract pages, Crossref API, publisher/proceedings pages, Semantic Scholar API",
+  "date": "2026-11-20",
+  "id_corrections": {
+   "transporter": "2010.14406 (not 2010.14496)",
+   "taxpose": "2211.09325 (not 2210.12284)",
+   "mobilealoha": "2401.02117 (not 2401.02173)",
+   "consistency_policy": "2405.07503 (not 2403.11210)",
+   "bcz": "2202.02005 (not 2112.03207)",
+   "dart": "1703.09327 arXiv title is 'Iterative Noise Injection for Scalable Imitation Learning'"
+  }
+ },
+ "cost": {"colab_units_used": 0, "gpu_hours": 0, "wall_hours": 0.02},
+ "deviations": [
+  "BibTeX author lists use 'and others' for the long collaboration author lists (RT-1, RT-2, Open X-Embodiment, pi0, SIMPLER); first-author and year verified externally, full lists truncated for readability",
+  "dagger/ross2011 venue field filled from the repo's existing verified bib (PMLR v15) plus the PMLR page fetch",
+  "Holm 1979 has no Crossref-registered DOI; verified via doi.org redirect target and the JSTOR-hosted scan",
+  "laskey2017dart kept under the published title 'DART: Noise Injection for Robust Imitation Learning' with a note recording the differing arXiv title"
+ ]
+}

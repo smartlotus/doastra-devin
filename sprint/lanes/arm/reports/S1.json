@@ -1,0 +1,78 @@
+{
+ "package": "S1",
+ "lane": "arm",
+ "platform": "so100_mujoco",
+ "policy_id": "ACT_LEGACY",
+ "arm": "LEGACY",
+ "train_seed": null,
+ "checkpoint": {
+  "artifact": "lerobot final_model (7 files, Drive folder 1125UXPsRWYmmXGdJh3jG9g6bi-QIokxG)",
+  "model_safetensors_sha256": "3a8218ade8800edaf03f92be53caaaa8d7e653ef202f7acaf6a89a1323d9ab3d",
+  "config_sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+  "rejected_candidate": "act_ckpt.zip .pt (key=model, ENGINEERING_SERVING_ONLY_NOT_FORMAL96): degenerate policy, 0/18, block never moved"
+ },
+ "env_source": {
+  "path": "work/pushT-so100/src/env_gym_ee.py",
+  "byte_identical_to": "reports/ab_a_next/reset_sources_cloud_001/sources/environment/src/env_gym_ee.py",
+  "sha256": "142a110d"
+ },
+ "eval": {
+  "kind": "home",
+  "g": [
+   0,
+   0
+  ],
+  "object_shift": [
+   0,
+   0
+  ],
+  "n_episodes": 20,
+  "valid": 20,
+  "horizon": 600,
+  "reset_seeds": "31000-31019",
+  "inference_seed": "1000000+reset_seed",
+  "criterion": "dxy<=0.015 and yaw_error_deg<=5",
+  "hit_current_first": 17,
+  "hit_current_rate": 0.85,
+  "legacy_first_hit": 17,
+  "legacy_first_hit_rate": 0.85,
+  "expected_band": [
+   0.65,
+   0.95
+  ],
+  "in_band": true,
+  "t_first_home_max": 328
+ },
+ "timing": {
+  "wall_s_per_episode_mean": 213.7,
+  "wall_s_per_episode_p95": 220.6,
+  "control_step_ms": 356,
+  "policy_latency_ms_p50": 1.05,
+  "ccu_per_episode": 0.069
+ },
+ "cost": {
+  "colab_units_used": 5.86,
+  "gpu_hours": 5.1,
+  "wall_hours": 6.2
+ },
+ "deviations": [
+  "colab_units_used 5.86 超过 S1 cap 5：其中约 1.2 CCU 花在 act_ckpt.zip .pt 退化策略的一轮 18 回合无效评测（第 13 回合起确认异常后停止），另含环境构建与 Drive 搬运期间的空闲 GPU 时间；后续额度已按实测 0.069 CCU/回合重估。",
+  "colab drivemount 需要交互 OAuth 不可用，改用 Drive API 在 VM 内暂存输入（token.json 上传 + urllib Range 续传）。",
+  "任务书所述'云端找不到历史 ACT 权重'实际为：注册的 final_model safetensors 在 Drive 上存在并已 sha 校验启用；同名的 act_ckpt.zip .pt 不是可用权重（scope=ENGINEERING_SERVING_ONLY_NOT_FORMAL96）。",
+  "r0 recon.md（commit a31075d）开工时未并入 main，S1 依据 BRIEF.md 与打包内 manifest 执行，结论与 recon 中 Colab/Drive 条目一致。",
+  "评审修复后重生成 rows/summary：t_first_* 原为步序号-1（已 +1 修正为步序号），control_step_ms_mean 字段原误报策略 latency（已改为实测 356 ms/步），episodes 行通过 goalmetrics.row_errors 校验。"
+ ],
+ "files": {
+  "episodes": "results/s1_episodes.jsonl.gz",
+  "traces": "results/s1_traces.jsonl.gz",
+  "summary": "results/s1_summary.json",
+  "job": [
+   "job/s1_job.py",
+   "job/s1_eval.py",
+   "job/dl_model_files.py",
+   "job/act_config.json",
+   "job/spatial/",
+   "job/lib/"
+  ]
+ }
+}
