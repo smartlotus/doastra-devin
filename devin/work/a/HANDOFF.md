@@ -1,4 +1,4 @@
-# Lane A handoff — package 4: coverage report + missing-input manifest
+# Lane A handoff — package 5: prospective signal pre-registration
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -61,6 +61,10 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 - `COVERAGE.md` + `reproduction/COVERAGE.json` enumerate every registered A2 claim: **30 REPRODUCED, 5 PARTIALLY_REPRODUCED, 11 NOT_VENDORED, 3 PROVENANCE**, each citing the asserting check.
 - Reproduction extended to 76 checks: predictor_admission's 11 boolean checks + failed_conditions + decision status + thresholds now recomputed offline from protocol thresholds (identified derivation documented); COST_REPORT budget counters equal shard sums and all 8 archive receipts match shard durable receipts.
 - Missing-input manifest (6 exact asks): per-head cut dispositions, shared-control counts, command/pose gap tables, per-shard active_seconds, the 8 archives, band-flag fields. Residual NOT_VENDORED items all trace to raw journal rows / archive bytes in Drive — R0 owns that path.
+
+## Package 5 — sealed prospective signal (R0 queue)
+
+- `PROSPECTIVE_SIGNAL.md` + `prospective_signal.json` freeze `a-sustained-divergence-v1`: sustained-vs-transient pose divergence (ε = 2.0 mm/°) as mediator test — denominators (42h/22r all-strata, 34h/18r primary), divergence classes, root-clustered stratified comparison, bootstrap intervals, explicit failure condition, and limits of retrospective evidence.
 
 ## Prospective falsifiable signal (distinct follow-up mechanism)
 
