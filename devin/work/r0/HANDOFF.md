@@ -1,0 +1,30 @@
+# R0 handoff — lane `codex/devin-r0`
+
+- Session: `devin-92ec94674119467aba5aaf2220382ff3` (<https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3>)
+- Source SHA: `ca11bd3c8c98aa4340eb307b0c90b41fd00773b1` (main, verified transfer commit)
+- Lane branch: `codex/devin-r0`
+- Observed runtime facts: Colab CLI 0.8.0 authenticated to the operator's Google account; no active provider sessions; compute balance 197.47; zero live workers queried or claimed. No provider mutation performed.
+
+## Package 1 result
+
+- Reproducible Linux bootstrap/checkout receipt: `devin/work/r0/BOOTSTRAP_RECEIPT.json`.
+- `check_bundle.py` PASS; `continuation_check.py --lane r0 --verify-evidence` PASS (all seven groups).
+- Portability correction: added `devin/reentry_check.py` — a read-only, provider-free re-entry check that surfaces `DUPLICATE_LANE_WRITER`, `UNPUBLISHED_LANE_COMMITS`, `STALE_CHECKOUT` and `STALE_EVIDENCE_INVENTORY` on a copy-on-start checkout (optional `git fetch`, `--no-fetch` for cached refs).
+- Regression: `devin/tests/test_r0_reentry.py` — 2 tests covering stale-copy surfacing and a clean owned-tip re-entry. Both pass; `test_r0_schedule` unchanged and passing.
+
+## Verified commands
+
+```bash
+python3.11 -B scripts/devin/check_bundle.py
+python3.11 devin/continuation_check.py --lane r0 --expect-head ca11bd3c8c98aa4340eb307b0c90b41fd00773b1 --verify-evidence
+python3.11 -B -m unittest devin.tests.test_r0_reentry devin.tests.test_r0_schedule
+python3.11 devin/reentry_check.py --lane r0
+```
+
+## Remaining work / next bounded action
+
+- A, B and ACT lanes are unassigned; each needs its own named session and `codex/devin-<lane>` branch per `devin/FIRST_MESSAGES.md`.
+- Drive metadata readback still needs a scoped `DOASTRA_DRIVE_READ_ACCESS_TOKEN` (drive.metadata.readonly) or per-object sharing to this account — not yet authorized.
+- Live B run control remains with the original owner; no delegation received.
+
+Cost: offline development only; zero provider compute.
