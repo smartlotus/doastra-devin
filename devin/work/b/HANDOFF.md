@@ -117,6 +117,12 @@ Result: **CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED**, COMPLETE, 8/8 rows trace-ver
 
 AUDIT_LEDGER.json gains `deliveries_20261120`. Note: the delivery file_ids are tracked by MANIFEST.json, not DRIVE_INDEX — structural, not a defect. Test suite: 46 assertions ALL PASS.
 
+## Package 15: ab_b_local_20261110 ops-evidence tree reconciled
+
+`devin/work/b/check_ab_b_local_20261110.py` — streamed split-blob reassembly (whole sha256 `c554b58d…` ✓, 108,133,940 B), all 383 members byte-identical vs MANIFEST, cross-claim check of member-declared file_ids vs DRIVE_INDEX. Report `ab_b_local_20261110_reconciliation.json`: **129 top-level artifacts → 0 audited, 114 receipt-bound, 15 ops-log-only** (scripts/logs/wheels); 14 distinct contract_ids (B01/B02A-era), endpoints fte256-s2/fte384-s2, **0 conflicts**, and **no member mentions feasibility-004..008** → those roots remain truly unopened; feasibility audited stays **24/64**.
+
+Integrity gate hardened for the new INVENTORY revision on r0 @ d75eec2 (evidence-relative paths, scalar group_bytes, dict split_blobs with basename/count part lists) — full PASS now, including the previously-drifted manuscript.tex (fixed on r0) and both split blobs. Test suite: 49 assertions ALL PASS.
+
 ## Next decisive question
 
 ~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.

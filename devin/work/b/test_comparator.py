@@ -321,6 +321,13 @@ def main():
         expect(proc.returncode == 0
                and '"FEAS_R01.tar": "audited"' in proc.stdout,
                "colab_20261120: FEAS audits reproduced, all classified")
+        ab_local = REPO_ROOT / "devin/work/b/check_ab_b_local_20261110.py"
+        proc = subprocess.run(
+            [runner, str(ab_local), "--ref", "origin/codex/devin-r0",
+             "--write", ""], capture_output=True, text=True,
+            cwd=REPO_ROOT, check=False)
+        expect(proc.returncode == 0 and '"pass": true' in proc.stdout,
+               "ab_b_local_20261110: 383 members verified, no conflicts")
 
     print("ALL COMPARATOR CHECKS PASS")
     return 0

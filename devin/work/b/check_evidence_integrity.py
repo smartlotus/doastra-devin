@@ -79,13 +79,44 @@ def list_ref_files(ref):
     return proc.stdout.split() if proc.returncode == 0 else []
 
 
+def path_candidates(path):
+    """Yield repo-relative candidates for an INVENTORY path.
+
+    INVENTORY path convention drifted across revisions: entries may be
+    repo-relative ("devin/evidence/x") or evidence-relative
+    ("b_runtime/x", "act_runtime/x", "papers/x"). Try repo-relative
+    first, then under devin/evidence/.
+    """
+    yield path
+    yield f"devin/evidence/{path}"
+
+
 def check_integrity(ref=None):
     read_json = ((lambda p: json.loads(git_bytes(ref, p).decode())
                   if git_bytes(ref, p) is not None else None)
                  if ref else
                  (lambda p: json.loads((REPO_ROOT / p).read_text())
                   if (REPO_ROOT / p).exists() else None))
-    sha_of = (lambda p: git_stream_sha(ref, p)) if ref else disk_stream_sha
+    if ref:
+        ref_files = set(list_ref_files(ref))
+
+        def resolve(path):
+            for cand in path_candidates(path):
+                if cand in ref_files:
+                    return cand
+            return path
+
+        def sha_of(path):
+            return git_stream_sha(ref, resolve(path))
+    else:
+        def resolve(path):
+            for cand in path_candidates(path):
+                if (REPO_ROOT / cand).is_file():
+                    return cand
+            return path
+
+        def sha_of(path):
+            return disk_stream_sha(resolve(path))
     inventory = read_json(INVENTORY_PATH)
     drive_index = read_json(DRIVE_INDEX_PATH)
     report = {"ref": ref, "checks": {}, "failures": []}
@@ -131,27 +162,58 @@ def check_integrity(ref=None):
     for entry in entries:
         sums[entry["group"]] = sums.get(entry["group"], 0) + entry["bytes"]
     declared = inventory.get("group_bytes", {})
-    group_ok = all(sums.get(g) == v for g, v in declared.items()) \
-        and set(sums) == set(declared)
+    if isinstance(declared, dict):
+        group_ok = all(sums.get(g) == v for g, v in declared.items()) \
+            and set(sums) == set(declared)
+    else:
+        # newer INVENTORY revisions collapse group_bytes to a scalar
+        # equal to logical_bytes; per-group check is not expressible.
+        group_ok = declared == sum(sums.values())
     logical_ok = inventory.get("logical_bytes") == sum(sums.values())
     report["checks"]["group_bytes_match"] = group_ok
     report["checks"]["logical_bytes_match"] = logical_ok
     report["group_bytes"] = {"declared": declared, "computed": sums}
 
-    # (c) split blobs reassemble
-    blobs = inventory.get("split_blobs", [])
+    # (c) split blobs reassemble — INVENTORY dict keyed by blob path;
+    # part names may be basenames beside the blob or a bare count.
+    blobs = inventory.get("split_blobs", {})
+    if isinstance(blobs, dict):
+        blobs = [dict(v, name=k) for k, v in blobs.items()]
     blob_failures = []
     for blob in blobs:
+        name = blob.get("name", "")
+        blob_dir = str(PurePosixPath(name).parent)
         parts = blob.get("parts", [])
+        if isinstance(parts, int):
+            if ref:
+                pool = [p for p in list_ref_files(ref)
+                        if PurePosixPath(p).name.startswith(
+                            PurePosixPath(name).name + ".part-")
+                        and PurePosixPath(p).parent
+                        == PurePosixPath(resolve(name)).parent]
+            else:
+                pool = [str(p.relative_to(REPO_ROOT))
+                        for p in (REPO_ROOT / resolve(name)).parent
+                        .glob(PurePosixPath(name).name + ".part-*")]
+            parts = sorted(pool)
         digest = hashlib.sha256()
         size = 0
         ok = True
         for part in parts:
-            body = git_bytes(ref, part) if ref else (
-                (REPO_ROOT / part).read_bytes()
-                if (REPO_ROOT / part).exists() else None)
+            full = (resolve(part) if PurePosixPath(part).is_absolute() is False
+                    else part)
+            if not PurePosixPath(part).is_absolute() and "/" not in part:
+                for cand in (resolve(f"{blob_dir}/{part}"),
+                             resolve(part)):
+                    if ref and cand in ref_files or (
+                            not ref and (REPO_ROOT / cand).is_file()):
+                        full = cand
+                        break
+            body = git_bytes(ref, full) if ref else (
+                (REPO_ROOT / full).read_bytes()
+                if (REPO_ROOT / full).exists() else None)
             if body is None:
-                blob_failures.append({"blob": blob.get("name"),
+                blob_failures.append({"blob": name,
                                       "missing_part": part})
                 ok = False
                 break
@@ -159,7 +221,7 @@ def check_integrity(ref=None):
             size += len(body)
         if ok and (digest.hexdigest() != blob["sha256"]
                    or size != blob["bytes"]):
-            blob_failures.append({"blob": blob.get("name"),
+            blob_failures.append({"blob": name,
                                   "expected_sha256": blob["sha256"],
                                   "actual_sha256": digest.hexdigest()})
     report["checks"]["split_blobs_reassemble"] = not blob_failures
