@@ -19,14 +19,19 @@
 | Consolidated audit index (this session) | `devin/work/act/AUDIT_INDEX.md` + `audit_index.json` | done — 5 packages, 325 numeric checks + ledger table, 0 failures, 16 flags |
 | Papers-group claims sweep (this session) | `python3 -B devin/work/act/audit_sweep_claims.py` | 225 checks, 1 finding, 8 NOT_RECOMPUTABLE; see `AUDIT_SWEEP.md` |
 | ACT runtime archive receipts (this session) | `python3 -B devin/work/act/audit_receipts_claims.py` | PASS — 4,304 checks, 10 flags; see `AUDIT_RECEIPTS.md` |
+| NPZ payloads + terminal/meta content (this session) | `python3 -B devin/work/act/audit_npz_terminal.py` | PASS — 1,949 checks, 3 flags; see `AUDIT_NPZ.md` |
 
-## Deliverables this package (pkg9)
+## Deliverables this package (pkg10)
 
-- `devin/work/act/audit_receipts_claims.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
-- `devin/work/act/audit_receipts_claims.json` — machine-readable output.
-- `devin/work/act/AUDIT_RECEIPTS.md` — report.
+- `devin/work/act/audit_npz_terminal.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
+- `devin/work/act/audit_npz_terminal.json` — machine-readable output.
+- `devin/work/act/AUDIT_NPZ.md` — report.
 
-pkg9: EVIDENCE.tar.xz reassembled (sha256 verified vs INVENTORY.split_blobs); 8 archives map 1:1 to ACCEPTANCE055–062; all non-npz raw_files bytes+digests match (npz excluded by design, flagged). 122 episodes: NATIVE_COMMIT chains, RESULT_NATIVE↔RESULT binding, ledger outcome/success/counters equality, and full TRAJECTORY→SCIENCE re-derivation (min/final dxy+yaw, position_ever ≤15mm, orientation_ever ≤5°, sustained first_joint_hit, success=joint, steps==hit). ACT_HISTORY pack: 120 payload digests verified, 30 acceptance payloads byte-identical to vendored, scope qualification cursor 52+4(n−29), worker commit-chain semantics reproduced (287 units, first-seen == native_revision).
+pkg10: NPZ.tar.gz verified against INVENTORY (sha256 + bytes), 244 npz consumed; every episode PIXELS/INITIAL_PIXELS double-bound to NATIVE_COMMIT.files and acceptance raw_files digests; semantic digests decoded and reproduced for all 122 episodes (initial_pixels_sha256 = sha256 of concatenated .npy payloads; initial_sha256 = sha256 of canonical sort_keys INITIAL.json); npy headers |u1 (224,224,3) uniform; PIXELS.initial_* == INITIAL_PIXELS member payloads; OPEN/OPEN_NATIVE binding checked. FORMAL_TERMINAL.tar: NATIVE_TERMINAL.archive {sha256,bytes} binds it for all 8 archives and all 176 members are byte-identical to extracted files; history terminal.tar.bin (055-058) == FORMAL_TERMINAL bytes. MODEL_LOAD_EVENTS loaded-model set == per-archive episode model set; meta JSON (ENTRY_EXIT/ADMISSION/LIFECYCLE/CLI_RESTORE) content-verified; BOOTSTRAP.log uniformly empty.
+
+Prior package (pkg9):
+
+pkg9: EVIDENCE.tar.xz reassembled (sha256 verified vs INVENTORY.split_blobs) — `devin/work/act/audit_receipts_claims.py` + `.json` + `AUDIT_RECEIPTS.md`; 8 archives map 1:1 to ACCEPTANCE055–062; all non-npz raw_files bytes+digests match (npz excluded by design, flagged). 122 episodes: NATIVE_COMMIT chains, RESULT_NATIVE↔RESULT binding, ledger outcome/success/counters equality, and full TRAJECTORY→SCIENCE re-derivation (min/final dxy+yaw, position_ever ≤15mm, orientation_ever ≤5°, sustained first_joint_hit, success=joint, steps==hit). ACT_HISTORY pack: 120 payload digests verified, 30 acceptance payloads byte-identical to vendored, scope qualification cursor 52+4(n−29), worker commit-chain semantics reproduced (287 units, first-seen == native_revision).
 
 Finding (real discrepancy, cosmetic): `numerical/README.md` sha256 drifted from `MANIFEST.json`'s recorded digest — README edited after manifest generation; all data/code file digests match.
 
@@ -42,6 +47,7 @@ Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized
 1. ~~pkg6: consolidated AUDIT_INDEX~~ — delivered.
 2. ~~pkg7: papers-group claims sweep~~ — delivered (provenance digests + all encoder-reuse tables + reproduced_* consistency).
 3. ~~pkg8: final coverage summary~~ — AUDIT_INDEX updated; lane coverage exhausted (see index remaining-scope list).
-4. ~~pkg9: consume vendored act_055-062 evidence~~ — delivered (4,304 checks PASS). Receipt-level coverage now 345/384 ledger rows; remaining gaps are npz payloads + 39 no-revision rows + non-ACT families (SMOL_RUN, pi0 CHECKPOINT_INDEX, table_loading, dev internals).
+4. ~~pkg9: consume vendored act_055-062 evidence~~ — delivered (4,304 checks PASS). Receipt-level coverage now 345/384 ledger rows.
+5. ~~pkg10: consume NPZ.tar.gz + FORMAL_TERMINAL/BOOTSTRAP/MODEL_LOAD_EVENTS content audit~~ — delivered (1,949 checks PASS, 0 failures, 3 flags). npz gap closed; FORMAL_TERMINAL member-verified; loaded-model sets bound to episode models. Lane totals: 8 packages, 6,803 checks, 0 failures, 1 cosmetic finding, 37 cumulative flags. Remaining gaps (all clone-limited): 39 no-revision rows, 48 Windows-path COMMIT.json sources, SMOL_RUN internals, pi0 CHECKPOINT_INDEX, table_loading ms timings, dev/diffusion internals, ROOT_COLLECTION, RECOVERY351 docs.
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).

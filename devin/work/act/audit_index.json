@@ -97,21 +97,33 @@
    "not_recomputable": 10,
    "status": "PASS",
    "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg10",
+   "claim_family": "NPZ.tar.gz episode pixel payloads + FORMAL_TERMINAL/BOOTSTRAP/MODEL_LOAD_EVENTS/meta content audit",
+   "script": "devin/work/act/audit_npz_terminal.py",
+   "report": "devin/work/act/AUDIT_NPZ.md",
+   "json": "devin/work/act/audit_npz_terminal.json",
+   "checks": 1949,
+   "not_recomputable": 3,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
   }
  ],
  "totals": {
-  "numeric_checks": 4854,
+  "numeric_checks": 6803,
   "failures": 0,
   "findings": 1,
-  "not_recomputable_flags": 34
+  "not_recomputable_flags": 37
  },
  "remaining_unaudited_scope": [
   "manuscript prose numbers outside derived.json/tables (spot-checked only)",
   "verify_manuscript.py provenance pass (134 unvendored receipts)",
   "identity act_bytes CONTRACT source, SMOL_RUN internals, pi0 CHECKPOINT_INDEX",
   "ACT historical counters: 48 no-revision COMMIT.json sources (39 uncovered rows + 11 batch-29 re-commits); receipt coverage now 345/384",
-  "table_loading.tex retained-model loading timings (MODEL_LOAD_EVENTS have counts only)",
-  "bootstrap redraws (numpy), npz payloads (digests recorded, bytes excluded), dev internals, figure pixels",
-  "FORMAL_TERMINAL.tar / BOOTSTRAP.log / EVENTS.jsonl member-level content (digests verified)"
+  "table_loading.tex retained-model loading timings (MODEL_LOAD_EVENTS loaded-model sets verified; ms timings unrecorded)",
+  "bootstrap redraws (numpy), diffusion curve reduction, dev internals, figure pixels; npz-payload gap closed in pkg10",
+  "EVENTS.jsonl / NEURAL_EVENTS.jsonl / qualification per-event semantics (digests verified; FORMAL_TERMINAL members verified in pkg10)",
+  "ROOT_COLLECTION locator, RECOVERY351 referenced docs"
  ]
 }
