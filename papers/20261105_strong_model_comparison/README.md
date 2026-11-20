@@ -1,6 +1,6 @@
 # Planar pushing under four evaluation protocols
 
-Anonymous local research draft, 11 November 2026. `BUILD_RECEIPT.json` identifies the current PDF, `main-act382.pdf`. `main.tex` inputs `manuscript.tex` and `tables/*.tex`. This paper extends the earlier lightweight comparison with a native ACT evaluation (four checkpoints under a frozen 384-unit contract), SmolVLA (pretrained base and a 250-update fine-tune on twelve paired initial states), and π0 (a 5,000-update run on twelve final episodes). The earlier ACT112 PDF and its archived build receipt remain available.
+Anonymous local research draft, 11 November 2026. `BUILD_RECEIPT.json` identifies the current PDF, `main.pdf` — the act382 content with a §77 correction naming the UNKNOWN roots explicitly, rebuilt with pdflatex (two passes, 10 pages, no warnings). The preceding `main-act382.pdf` and its receipt (`BUILD_RECEIPT_act382_20261111.json`) remain available, as do the earlier ACT112 PDF and its archived build receipt. `main.tex` inputs `manuscript.tex` and `tables/*.tex`. This paper extends the earlier lightweight comparison with a native ACT evaluation (four checkpoints under a frozen 384-unit contract), SmolVLA (pretrained base and a 250-update fine-tune on twelve paired initial states), and π0 (a 5,000-update run on twelve final episodes).
 
 ## Status and scope
 

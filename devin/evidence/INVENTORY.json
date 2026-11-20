@@ -16,12 +16,12 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 35430971,
+  "logical_bytes": 35436266,
   "group_bytes": {
     "act": 14290106,
-    "shared": 231572,
-    "b": 390497,
-    "papers": 543891,
+    "shared": 231649,
+    "b": 391650,
+    "papers": 547956,
     "s1": 15528661,
     "recovery": 4048247,
     "a": 397997
@@ -77,8 +77,8 @@
     },
     {
       "path": "devin/evidence/b_runtime/CAPTURE.json",
-      "bytes": 3462,
-      "sha256": "70635eb57508eedb47697877f86dc65ba73c29c820a86d022b0b217ad2e7abec",
+      "bytes": 4615,
+      "sha256": "5fb2c7acdd4edd6cef1f149db3d23a09911949c4b3d3b4f140b8af0048d9c90f",
       "group": "b"
     },
     {
@@ -341,8 +341,8 @@
     {
       "path": "devin/evidence/verify.py",
       "group": "shared",
-      "bytes": 10565,
-      "sha256": "b02b6f1b39ff375f8e3eb13678b4c5718cdab8ddf41b2f4e0055c1da40576dff"
+      "bytes": 10642,
+      "sha256": "a69cf5e3ba4390ec3eee5354e535fd4d345770c460efe7586589ccfc0daad6c8"
     },
     {
       "path": "papers/20260922_nature_structure/README.md",
@@ -641,14 +641,21 @@
     {
       "path": "papers/20261105_strong_model_comparison/BUILD_RECEIPT.json",
       "group": "papers",
+      "bytes": 3837,
+      "sha256": "a19316d92307012483e74baf4b5fb243a1155ff4e7484bcbfcac14c669d7b5ee"
+    },
+    {
+      "path": "papers/20261105_strong_model_comparison/BUILD_RECEIPT_act382_20261111.json",
+      "group": "papers",
       "bytes": 5766,
-      "sha256": "4766619a2000a9a7be50d93cc01b40df717a1d8d59b882d19d75d07ea4b2beda"
+      "sha256": "4766619a2000a9a7be50d93cc01b40df717a1d8d59b882d19d75d07ea4b2beda",
+      "note": "archived act382 build receipt"
     },
     {
       "path": "papers/20261105_strong_model_comparison/README.md",
       "group": "papers",
-      "bytes": 6281,
-      "sha256": "07b0304ad5551f7681307e8ad4d04211bc6995c302ac8c432ced8f13b709bc0c"
+      "bytes": 6509,
+      "sha256": "e6f688192f6708bdd43823ca6d973ef55af97f8f857df6f30d06d23ca735aa5f"
     },
     {
       "path": "papers/20261105_strong_model_comparison/UPDATE_REPORT_20261111.md",
