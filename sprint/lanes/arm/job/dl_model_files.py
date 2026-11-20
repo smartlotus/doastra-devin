@@ -36,8 +36,10 @@ def fetch(token_path, final_dir):
     for name, (fid, size, sha) in FILES.items():
         dst, tmp = out / name, out / (name + ".part")
         have = tmp.stat().st_size if tmp.exists() else 0
-        done = False
+        done = have >= size  # fully downloaded .part awaiting rename needs no request
         for tries in range(12):
+            if done:
+                break
             try:
                 req = urllib.request.Request(
                     f"https://www.googleapis.com/drive/v3/files/{fid}?alt=media",
