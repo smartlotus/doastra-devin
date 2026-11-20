@@ -9,30 +9,30 @@
     },
     "normalized_cells_per_arm": {
       "COMPLETE_NEW_PREFIX": 43,
-      "COMPLETE_OLD_TAIL": 43,
-      "NEW_FIRST_ACTION_ONLY": 43
+      "NEW_FIRST_ACTION_ONLY": 43,
+      "COMPLETE_OLD_TAIL": 43
     },
     "matched_vs_COMPLETE_NEW_PREFIX": {
       "NEW_FIRST_ACTION_ONLY": {
         "matched_heads": 43,
         "matched_roots": 22,
         "outcome_pairs": {
+          "SUCCESS/TIMEOUT": 6,
           "TIMEOUT/TIMEOUT": 19,
           "SUCCESS/SUCCESS": 13,
-          "TIMEOUT/SUCCESS": 3,
-          "SUCCESS/TIMEOUT": 6,
-          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "TIMEOUT/SUCCESS": 3
         }
       },
       "COMPLETE_OLD_TAIL": {
         "matched_heads": 43,
         "matched_roots": 22,
         "outcome_pairs": {
-          "TIMEOUT/TIMEOUT": 20,
           "SUCCESS/SUCCESS": 15,
-          "SUCCESS/TIMEOUT": 4,
+          "TIMEOUT/TIMEOUT": 20,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
           "TIMEOUT/SUCCESS": 2,
-          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
+          "SUCCESS/TIMEOUT": 4
         }
       }
     },
@@ -42,11 +42,11 @@
           "matched_heads": 35,
           "matched_roots": 18,
           "outcome_pairs": {
+            "SUCCESS/TIMEOUT": 6,
             "TIMEOUT/TIMEOUT": 16,
             "SUCCESS/SUCCESS": 8,
-            "TIMEOUT/SUCCESS": 3,
-            "SUCCESS/TIMEOUT": 6,
-            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/SUCCESS": 3
           },
           "roots_with_opposite_head_outcomes": 2
         },
@@ -54,11 +54,11 @@
           "matched_heads": 35,
           "matched_roots": 18,
           "outcome_pairs": {
-            "TIMEOUT/TIMEOUT": 17,
             "SUCCESS/SUCCESS": 10,
-            "SUCCESS/TIMEOUT": 4,
+            "TIMEOUT/TIMEOUT": 17,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
             "TIMEOUT/SUCCESS": 2,
-            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
+            "SUCCESS/TIMEOUT": 4
           },
           "roots_with_opposite_head_outcomes": 2
         }
@@ -82,7 +82,37 @@
         "held_out": {
           "tie": 4
         }
-      }
+      },
+      "admission_checks": {
+        "eligible_primary_roots": true,
+        "nonzero_root_labels": false,
+        "strata_with_nonzero": false,
+        "maximum_tie_fraction": false,
+        "positive_root_labels": false,
+        "negative_root_labels": false,
+        "fit_positive": false,
+        "fit_negative": false,
+        "validation_positive": false,
+        "validation_negative": false,
+        "all_primary_branch_statuses_identified": true
+      },
+      "admission_status": "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED"
+    },
+    "cost_report": {
+      "budget_counts_from_shards": {
+        "active_queries": 12795,
+        "branch_controls": 73422,
+        "capture_controls": 3292,
+        "controls": 76714,
+        "optimizer_updates": 0,
+        "physics_steps": 3835700,
+        "renders": 76907,
+        "resets": 64,
+        "restores": 129,
+        "shadow_queries": 0
+      },
+      "archive_receipts_match": true,
+      "active_seconds_total_not_vendored": 3794.8817776230007
     },
     "strata_matched_tables": [
       {
@@ -95,10 +125,10 @@
           "matched_heads": 8,
           "matched_roots": 4,
           "outcome_pairs": {
+            "SUCCESS/TIMEOUT": 1,
             "TIMEOUT/TIMEOUT": 4,
             "TIMEOUT/SUCCESS": 1,
-            "SUCCESS/SUCCESS": 2,
-            "SUCCESS/TIMEOUT": 1
+            "SUCCESS/SUCCESS": 2
           },
           "roots_with_opposite_head_outcomes": 0
         },
@@ -106,8 +136,8 @@
           "matched_heads": 8,
           "matched_roots": 4,
           "outcome_pairs": {
-            "TIMEOUT/TIMEOUT": 5,
-            "SUCCESS/SUCCESS": 3
+            "SUCCESS/SUCCESS": 3,
+            "TIMEOUT/TIMEOUT": 5
           },
           "roots_with_opposite_head_outcomes": 0
         }
@@ -133,10 +163,10 @@
           "matched_heads": 7,
           "matched_roots": 4,
           "outcome_pairs": {
-            "TIMEOUT/TIMEOUT": 2,
-            "SUCCESS/SUCCESS": 2,
             "TIMEOUT/SUCCESS": 1,
-            "SUCCESS/TIMEOUT": 2
+            "SUCCESS/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 2,
+            "TIMEOUT/TIMEOUT": 2
           },
           "roots_with_opposite_head_outcomes": 1
         }
@@ -151,8 +181,8 @@
           "matched_heads": 8,
           "matched_roots": 4,
           "outcome_pairs": {
-            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
             "SUCCESS/SUCCESS": 4,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
             "TIMEOUT/TIMEOUT": 2
           },
           "roots_with_opposite_head_outcomes": 0
@@ -161,8 +191,8 @@
           "matched_heads": 8,
           "matched_roots": 4,
           "outcome_pairs": {
-            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
             "SUCCESS/SUCCESS": 4,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
             "TIMEOUT/TIMEOUT": 2
           },
           "roots_with_opposite_head_outcomes": 0
@@ -179,9 +209,9 @@
           "matched_heads": 4,
           "matched_roots": 2,
           "outcome_pairs": {
-            "TIMEOUT/SUCCESS": 1,
             "SUCCESS/TIMEOUT": 2,
-            "TIMEOUT/TIMEOUT": 1
+            "TIMEOUT/TIMEOUT": 1,
+            "TIMEOUT/SUCCESS": 1
           },
           "roots_with_opposite_head_outcomes": 1
         },
@@ -189,9 +219,9 @@
           "matched_heads": 4,
           "matched_roots": 2,
           "outcome_pairs": {
-            "TIMEOUT/SUCCESS": 1,
             "SUCCESS/TIMEOUT": 2,
-            "TIMEOUT/TIMEOUT": 1
+            "TIMEOUT/TIMEOUT": 1,
+            "TIMEOUT/SUCCESS": 1
           },
           "roots_with_opposite_head_outcomes": 1
         }
@@ -394,8 +424,8 @@
       "pass": true,
       "detail": {
         "COMPLETE_NEW_PREFIX": 43,
-        "COMPLETE_OLD_TAIL": 43,
-        "NEW_FIRST_ACTION_ONLY": 43
+        "NEW_FIRST_ACTION_ONLY": 43,
+        "COMPLETE_OLD_TAIL": 43
       }
     },
     {
@@ -406,7 +436,7 @@
     {
       "check": "NEW_FIRST_ACTION_ONLY outcome_pairs match diagnostic",
       "pass": true,
-      "detail": "{'TIMEOUT/TIMEOUT': 19, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+      "detail": "{'SUCCESS/TIMEOUT': 6, 'TIMEOUT/TIMEOUT': 19, 'SUCCESS/SUCCESS': 13, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
     },
     {
       "check": "COMPLETE_OLD_TAIL matched heads/roots",
@@ -416,7 +446,7 @@
     {
       "check": "COMPLETE_OLD_TAIL outcome_pairs match diagnostic",
       "pass": true,
-      "detail": "{'TIMEOUT/TIMEOUT': 20, 'SUCCESS/SUCCESS': 15, 'SUCCESS/TIMEOUT': 4, 'TIMEOUT/SUCCESS': 2, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+      "detail": "{'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
     },
     {
       "check": "complete-coverage heads == 43 ELIGIBLE cuts",
@@ -473,6 +503,91 @@
       }
     },
     {
+      "check": "admission checks recomputed",
+      "pass": true,
+      "detail": {
+        "eligible_primary_roots": true,
+        "nonzero_root_labels": false,
+        "strata_with_nonzero": false,
+        "maximum_tie_fraction": false,
+        "positive_root_labels": false,
+        "negative_root_labels": false,
+        "fit_positive": false,
+        "fit_negative": false,
+        "validation_positive": false,
+        "validation_negative": false,
+        "all_primary_branch_statuses_identified": true
+      }
+    },
+    {
+      "check": "admission failed_conditions",
+      "pass": true,
+      "detail": [
+        "nonzero_root_labels",
+        "strata_with_nonzero",
+        "maximum_tie_fraction",
+        "positive_root_labels",
+        "negative_root_labels",
+        "fit_positive",
+        "fit_negative",
+        "validation_positive",
+        "validation_negative"
+      ]
+    },
+    {
+      "check": "admission decision status",
+      "pass": true,
+      "detail": "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED"
+    },
+    {
+      "check": "admission thresholds unchanged",
+      "pass": true,
+      "detail": {
+        "minimum_eligible_primary_roots": 8,
+        "minimum_nonzero_root_labels": 8,
+        "minimum_strata_with_nonzero": 4,
+        "maximum_tie_fraction": 0.9,
+        "minimum_positive_root_labels": 2,
+        "minimum_negative_root_labels": 2,
+        "fit_minimum_positive": 2,
+        "fit_minimum_negative": 2,
+        "validation_minimum_positive": 1,
+        "validation_minimum_negative": 1,
+        "all_primary_branch_statuses_identified": true,
+        "decision": "If any condition fails, close this current full-prefix learning version and report why. Preserve interval estimates and all outcomes. A3/A4 do not launch. No new seeds, split changes or threshold changes rescue this version."
+      }
+    },
+    {
+      "check": "cost report counts == shard budget sums",
+      "pass": true,
+      "detail": {
+        "active_queries": 12795,
+        "branch_controls": 73422,
+        "capture_controls": 3292,
+        "controls": 76714,
+        "optimizer_updates": 0,
+        "physics_steps": 3835700,
+        "renders": 76907,
+        "resets": 64,
+        "restores": 129,
+        "shadow_queries": 0
+      }
+    },
+    {
+      "check": "cost report archive receipts == shard durable receipts",
+      "pass": true,
+      "detail": [
+        "39d53b896efb",
+        "4975a5067b56",
+        "41098ca0e637",
+        "98bf57973ccc",
+        "c985da1ca556",
+        "f72e577171b9",
+        "e2f12dd1c4df",
+        "e5ca2d611f3b"
+      ]
+    },
+    {
       "check": "primary NEW_FIRST_ACTION_ONLY matched heads/roots",
       "pass": true,
       "detail": "35h/18r"
@@ -480,7 +595,7 @@
     {
       "check": "primary NEW_FIRST_ACTION_ONLY outcome_pairs",
       "pass": true,
-      "detail": "{'TIMEOUT/TIMEOUT': 16, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+      "detail": "{'SUCCESS/TIMEOUT': 6, 'TIMEOUT/TIMEOUT': 16, 'SUCCESS/SUCCESS': 8, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
     },
     {
       "check": "primary NEW_FIRST_ACTION_ONLY opposite-head roots",
@@ -500,7 +615,7 @@
     {
       "check": "primary COMPLETE_OLD_TAIL outcome_pairs",
       "pass": true,
-      "detail": "{'TIMEOUT/TIMEOUT': 17, 'SUCCESS/SUCCESS': 10, 'SUCCESS/TIMEOUT': 4, 'TIMEOUT/SUCCESS': 2, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+      "detail": "{'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4} vs {'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
     },
     {
       "check": "primary COMPLETE_OLD_TAIL opposite-head roots",
@@ -585,10 +700,10 @@
       "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY outcome_pairs",
       "pass": true,
       "detail": {
+        "SUCCESS/TIMEOUT": 1,
         "TIMEOUT/TIMEOUT": 4,
         "TIMEOUT/SUCCESS": 1,
-        "SUCCESS/SUCCESS": 2,
-        "SUCCESS/TIMEOUT": 1
+        "SUCCESS/SUCCESS": 2
       }
     },
     {
@@ -605,8 +720,8 @@
       "check": "stratum 24/1 COMPLETE_OLD_TAIL outcome_pairs",
       "pass": true,
       "detail": {
-        "TIMEOUT/TIMEOUT": 5,
-        "SUCCESS/SUCCESS": 3
+        "SUCCESS/SUCCESS": 3,
+        "TIMEOUT/TIMEOUT": 5
       }
     },
     {
@@ -642,10 +757,10 @@
       "check": "stratum 24/2 COMPLETE_OLD_TAIL outcome_pairs",
       "pass": true,
       "detail": {
-        "TIMEOUT/TIMEOUT": 2,
-        "SUCCESS/SUCCESS": 2,
         "TIMEOUT/SUCCESS": 1,
-        "SUCCESS/TIMEOUT": 2
+        "SUCCESS/SUCCESS": 2,
+        "SUCCESS/TIMEOUT": 2,
+        "TIMEOUT/TIMEOUT": 2
       }
     },
     {
@@ -662,8 +777,8 @@
       "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY outcome_pairs",
       "pass": true,
       "detail": {
-        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
         "SUCCESS/SUCCESS": 4,
+        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
         "TIMEOUT/TIMEOUT": 2
       }
     },
@@ -681,8 +796,8 @@
       "check": "stratum 24/3 COMPLETE_OLD_TAIL outcome_pairs",
       "pass": true,
       "detail": {
-        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
         "SUCCESS/SUCCESS": 4,
+        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
         "TIMEOUT/TIMEOUT": 2
       }
     },
@@ -700,9 +815,9 @@
       "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY outcome_pairs",
       "pass": true,
       "detail": {
-        "TIMEOUT/SUCCESS": 1,
         "SUCCESS/TIMEOUT": 2,
-        "TIMEOUT/TIMEOUT": 1
+        "TIMEOUT/TIMEOUT": 1,
+        "TIMEOUT/SUCCESS": 1
       }
     },
     {
@@ -719,9 +834,9 @@
       "check": "stratum 120/1 COMPLETE_OLD_TAIL outcome_pairs",
       "pass": true,
       "detail": {
-        "TIMEOUT/SUCCESS": 1,
         "SUCCESS/TIMEOUT": 2,
-        "TIMEOUT/TIMEOUT": 1
+        "TIMEOUT/TIMEOUT": 1,
+        "TIMEOUT/SUCCESS": 1
       }
     },
     {

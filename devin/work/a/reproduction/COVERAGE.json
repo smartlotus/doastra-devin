@@ -1,0 +1,98 @@
+{
+  "schema": "devin-a-coverage-v1",
+  "generated_by": "devin/work/a (session devin-09dc039f462341178ef4976e373a5d0f)",
+  "asserted_by": "devin/work/a/reproduce_a2_stats.py (76 checks, REPRODUCTION_PASS)",
+  "status_legend": {
+    "REPRODUCED": "recomputed bit-exact or count-exact from vendored inputs and asserted",
+    "PARTIALLY_REPRODUCED": "aggregate derivable from vendored inputs; per-item identity not vendored",
+    "NOT_VENDORED": "needs raw journal rows or archive bytes not bundled in the repo",
+    "PROVENANCE": "declared metadata/config claim; verified consistent but not recomputed"
+  },
+  "claims": [
+    {"claim": "planned_roots = 32", "source": "FINAL_ANALYSIS+MECHANISM_RESULT+protocol", "status": "REPRODUCED", "asserted_by": "planned roots"},
+    {"claim": "planned_head_cuts = 64", "source": "FINAL_ANALYSIS+MECHANISM_RESULT", "status": "REPRODUCED", "asserted_by": "cut_dispositions total 64 (identified derivation) + protocol roots*heads"},
+    {"claim": "planned_branch_cells = 192", "source": "FINAL_ANALYSIS+MECHANISM_RESULT", "status": "REPRODUCED", "asserted_by": "planned branch cells"},
+    {"claim": "observed_normalized_branch_cells = 129 of 192", "source": "FINAL_ANALYSIS", "status": "REPRODUCED", "asserted_by": "normalized denominator == 129"},
+    {"claim": "branch_dispositions {SUCCESS:52,TIMEOUT:71,ENVELOPE_REFUSAL:6}", "source": "FINAL_ANALYSIS", "status": "REPRODUCED", "asserted_by": "dispositions match registered"},
+    {"claim": "observed_normalized_cuts = 64", "source": "FINAL_ANALYSIS", "status": "PARTIALLY_REPRODUCED", "detail": "43 fully-covered heads verified; the 21 uncovered heads' per-head cut-status identity (19 CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS vs 2 INVALID_INITIAL) not vendored"},
+    {"claim": "cut_dispositions {ELIGIBLE:43, CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS:19, INVALID_INITIAL:2}", "source": "MECHANISM_RESULT", "status": "PARTIALLY_REPRODUCED", "detail": "ELIGIBLE=43 == complete-coverage proxy asserted; the 19/2 split needs per-head cut rows"},
+    {"claim": "per-arm normalized cells = 43/43/43", "source": "shards", "status": "REPRODUCED", "asserted_by": "normalized cells are 43 per arm"},
+    {"claim": "all_strata matched 43 heads / 22 roots per comparator", "source": "MECHANISM_RESULT.all_strata", "status": "REPRODUCED", "asserted_by": "* matched heads/roots"},
+    {"claim": "all_strata outcome_pairs (both comparators)", "source": "MECHANISM_RESULT.all_strata", "status": "REPRODUCED", "asserted_by": "* outcome_pairs match diagnostic"},
+    {"claim": "all_strata aligned_counts[\"1\"] = 43h/22r", "source": "MECHANISM_RESULT.all_strata", "status": "REPRODUCED", "detail": "equals matched counts"},
+    {"claim": "all_strata aligned_counts[\"6\"] = 42h/22r", "source": "MECHANISM_RESULT", "status": "REPRODUCED", "detail": "identity matched 43 - short_before_six 1 = 42, consistent"},
+    {"claim": "all_strata aligned_counts 12/24 = 42h/22r, 48 = 37h/20r", "source": "MECHANISM_RESULT", "status": "NOT_VENDORED", "detail": "needs per-head shared_controls_up_to_48"},
+    {"claim": "short_before_six_pairs {SUCCESS/SUCCESS:1}", "source": "MECHANISM_RESULT", "status": "PARTIALLY_REPRODUCED", "detail": "count reproduced via identity; which pair is short needs per-head shared-control counts"},
+    {"claim": "roots_with_opposite_head_outcomes = 2 per comparator", "source": "MECHANISM_RESULT", "status": "REPRODUCED", "asserted_by": "sign = NEW_SUCCESS - other_SUCCESS"},
+    {"claim": "equal_first_action_pose_or_hash_disagreements = 0", "source": "MECHANISM_RESULT", "status": "NOT_VENDORED", "detail": "needs journal first-action pose/hash fields"},
+    {"claim": "equal_schedule_pair_count = 8, equal_schedule_divergences_up_to_48 = 0", "source": "MECHANISM_RESULT", "status": "NOT_VENDORED", "detail": "needs planned schedule data per matched pair"},
+    {"claim": "six_control_median_max_command_gap_mm = 5.071664622844828", "source": "MECHANISM_RESULT", "status": "NOT_VENDORED", "detail": "needs per-pair delivered command gaps"},
+    {"claim": "six_control_median_peak_pose_gap = [0.02085359, 0.01189009]", "source": "MECHANISM_RESULT", "status": "NOT_VENDORED", "detail": "needs per-control pose qpos rows"},
+    {"claim": "end_of_block_median_pose_gap = [0.01544178, 0.01189009]", "source": "MECHANISM_RESULT", "status": "NOT_VENDORED"},
+    {"claim": "resolutions tables (eps in {0.25,1.0,2.0}, 7 sub-counts each)", "source": "MECHANISM_RESULT.all_strata+primary", "status": "NOT_VENDORED", "detail": "needs per-control pose gaps + shared-control counts"},
+    {"claim": "primary matched 35 heads / 18 roots per comparator", "source": "MECHANISM_RESULT.primary", "status": "REPRODUCED", "asserted_by": "primary * matched heads/roots"},
+    {"claim": "primary outcome_pairs (both comparators)", "source": "MECHANISM_RESULT.primary", "status": "REPRODUCED", "asserted_by": "primary * outcome_pairs"},
+    {"claim": "primary roots_with_opposite_head_outcomes = 2", "source": "MECHANISM_RESULT.primary", "status": "REPRODUCED", "asserted_by": "primary * opposite-head roots"},
+    {"claim": "primary six-observation heads = 34", "source": "MECHANISM_RESULT.primary.aligned_counts", "status": "REPRODUCED", "asserted_by": "six-observation identity 35-1=34"},
+    {"claim": "primary aligned_counts 12/24/48 + aligned['6'] provenance (which pair short)", "source": "MECHANISM_RESULT.primary", "status": "NOT_VENDORED"},
+    {"claim": "strata matched tables, 6 primary strata x 2 comparators (matched, outcome_pairs, opposite heads)", "source": "MECHANISM_RESULT.strata", "status": "REPRODUCED", "asserted_by": "stratum * matched / outcome_pairs / opposite-head roots (36 checks)"},
+    {"claim": "strata matched tables, 2 non-primary strata", "source": "MECHANISM_RESULT.strata", "status": "PARTIALLY_REPRODUCED", "detail": "computed by same path but not asserted this package"},
+    {"claim": "eligible primary roots = 17, excluded = 7", "source": "FINAL_ANALYSIS.predictor_admission", "status": "REPRODUCED", "asserted_by": "eligible/excluded primary roots"},
+    {"claim": "root_label_counts {tie:16,positive:1}, tie_fraction 0.9411764705882353, strata_with_nonzero 1, split_support", "source": "FINAL_ANALYSIS.predictor_admission", "status": "REPRODUCED", "asserted_by": "root label counts / tie fraction / strata with nonzero / split support"},
+    {"claim": "predictor_admission checks dict (11 booleans) + failed_conditions + decision status CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED", "source": "FINAL_ANALYSIS.predictor_admission", "status": "REPRODUCED", "asserted_by": "admission checks recomputed / failed_conditions / decision status"},
+    {"claim": "predictor_admission thresholds == protocol predictor_admission rules", "source": "FINAL_ANALYSIS+protocol", "status": "REPRODUCED", "asserted_by": "admission thresholds unchanged"},
+    {"claim": "contrasts.primary observed bounds [0.0417,0.0417]", "source": "FINAL_ANALYSIS.statistics", "status": "REPRODUCED", "asserted_by": "observed primary contrast (Fraction-exact)"},
+    {"claim": "contrasts.sequence_vs_first observed bounds [0.0694,0.0694]", "source": "FINAL_ANALYSIS.statistics", "status": "REPRODUCED", "asserted_by": "observed sequence_vs_first contrast"},
+    {"claim": "bootstrap seed 2611161401, 5000 replicates, 24 independent roots, confidence", "source": "FINAL_ANALYSIS.statistics.bootstrap", "status": "REPRODUCED", "asserted_by": "bootstrap seed/replicates/unit"},
+    {"claim": "bootstrap empty_conditional_draws_by_primary_stratum = [0,20,0,314,28,1551]", "source": "FINAL_ANALYSIS.statistics.bootstrap", "status": "REPRODUCED", "asserted_by": "bootstrap empty draws (bit-exact rng order)"},
+    {"claim": "bootstrap endpoints primary [-0.1667,0.25], sequence_vs_first [-0.2224,0.3333]", "source": "FINAL_ANALYSIS.statistics.bootstrap", "status": "REPRODUCED", "asserted_by": "bootstrap endpoints (bit-exact)"},
+    {"claim": "strata root_eligibility counts per stratum", "source": "FINAL_ANALYSIS.statistics.strata", "status": "REPRODUCED", "asserted_by": "strata eligibility counts (6 primary strata)"},
+    {"claim": "strata label_support / cut_dispositions / branch_dispositions per stratum", "source": "FINAL_ANALYSIS.statistics.strata", "status": "PARTIALLY_REPRODUCED", "detail": "label_support derivable from reproduced root labels; cut/branch dispositions need per-head cut statuses (only registered split available)"},
+    {"claim": "COST_REPORT counts (9 counters)", "source": "COST_REPORT", "status": "REPRODUCED", "asserted_by": "cost report counts == shard budget sums"},
+    {"claim": "COST_REPORT archives receipts (name/bytes/sha256/file_id/provider_readback per shard)", "source": "COST_REPORT", "status": "REPRODUCED", "asserted_by": "cost report archive receipts == shard durable receipts"},
+    {"claim": "COST_REPORT active_seconds total 3794.8817776230007 + per-shard seconds", "source": "COST_REPORT", "status": "NOT_VENDORED", "detail": "per-shard active_seconds absent from vendored VERIFICATION budget"},
+    {"claim": "archive byte integrity FULL_BYTE_SHA256_PASS (8 archives)", "source": "shard VERIFICATION.durable + COST_REPORT", "status": "NOT_VENDORED", "detail": "receipts mutually consistent; byte equality requires the archives themselves"},
+    {"claim": "pose_diagnostics: branches_with_controls 129", "source": "FINAL_ANALYSIS.pose_diagnostics", "status": "REPRODUCED", "detail": "equals normalized branch cells"},
+    {"claim": "pose_diagnostics band counts 73/67/52 + native_flag_disagreements 2", "source": "FINAL_ANALYSIS.pose_diagnostics", "status": "NOT_VENDORED"},
+    {"claim": "automatic_replay=false, model_training_executed=false, clustered_unit, no_new_*_queries", "source": "FINAL_ANALYSIS+MECHANISM_RESULT+shards", "status": "PROVENANCE", "detail": "consistent across all vendored files"},
+    {"claim": "scientific_interpretation (prose claim: bounded improvement not established)", "source": "FINAL_ANALYSIS", "status": "PROVENANCE", "detail": "consistent with reproduced contrasts/intervals; not a recomputed statistic"}
+  ],
+  "missing_inputs": [
+    {
+      "claim": "identity of the 63 non-normalized branch cells + the 21 uncovered heads' cut statuses (19 CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS vs 2 INVALID_INITIAL) + per-stratum cut/branch dispositions",
+      "needed_artifact": "per-head cut disposition table (root_id, head -> cut status) or the raw cut journals",
+      "where_it_lives": "s01-s08 Drive archives, file_ids in each shard VERIFICATION.durable; a small derived table suffices",
+      "why": "vendored journals carry only the 129 normalized rows; the 19/2 split and stratum attribution cannot be recomputed, only their aggregate"
+    },
+    {
+      "claim": "short_before_six pair identity + all_strata/primary aligned_counts at horizons 12/24/48",
+      "needed_artifact": "per-head shared_controls_up_to_48 counts (or raw shared-control rows)",
+      "where_it_lives": "s01-s08 archive journals",
+      "why": "only the 1-control match is derivable; later horizons need per-head control counts"
+    },
+    {
+      "claim": "command/pose gap medians, equal_schedule + equal_first_action counts, resolutions tables, and the sustained-divergence prospective-signal baseline",
+      "needed_artifact": "per-pair delivered_command_gaps_mm + per-control pose qpos block-gap table",
+      "where_it_lives": "s01-s08 archive journals or a derived per-head block-gap table",
+      "why": "every gap statistic needs per-control journal data not vendored"
+    },
+    {
+      "claim": "COST_REPORT active_seconds (total + per-shard)",
+      "needed_artifact": "per-shard active_seconds ledger entries",
+      "where_it_lives": "archive budgets or a derived ledger",
+      "why": "VERIFICATION budget carries counts/binding only, no seconds"
+    },
+    {
+      "claim": "FULL_BYTE_SHA256_PASS archive byte equality",
+      "needed_artifact": "the eight .tar.gz archives",
+      "where_it_lives": "Drive file_ids recorded in VERIFICATION.durable",
+      "why": "offline work verifies receipt consistency only, never bytes"
+    },
+    {
+      "claim": "pose_diagnostics band counts (73 first-position, 67 first-yaw, 52 simultaneous) + 2 native flag disagreements",
+      "needed_artifact": "per-branch first-position/yaw band flags + native cached site/body fields",
+      "where_it_lives": "s01-s08 archive journals",
+      "why": "post-step qpos projection rows are not vendored"
+    }
+  ]
+}

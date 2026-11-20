@@ -45,6 +45,7 @@ SHARD_GLOB = "reports/ab_a_next/scoped_pilot_s0*/VERIFICATION.json"
 PROTOCOL = "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json"
 FINAL_ANALYSIS = "reports/ab_a_next/scoped_analysis_cpu_001/FINAL_ANALYSIS.json"
 DIAGNOSTIC = "reports/ab_a_next/commitment_diagnostic_cpu_001/MECHANISM_RESULT.json"
+COST_REPORT = "reports/ab_a_next/scoped_analysis_cpu_001/COST_REPORT.json"
 
 # Parent-resolved and invalid cells are not normalized branch outcomes and are
 # not vendored as journal rows; they remain inside the planned 192 cells.
@@ -62,6 +63,7 @@ def main() -> int:
         (PROTOCOL, "frozen A2 prospective protocol (root/stratum bindings)"),
         (FINAL_ANALYSIS, "registered scoped analysis result"),
         (DIAGNOSTIC, "registered commitment diagnostic result"),
+        (COST_REPORT, "registered shard cost report"),
     ]
     shard_paths = sorted(ROOT.glob(SHARD_GLOB))
     inputs += [(str(p.relative_to(ROOT)), f"accepted shard journal s{p.parent.name[-2:]}") for p in shard_paths]
@@ -80,9 +82,10 @@ def main() -> int:
     diag = json.loads((ROOT / DIAGNOSTIC).read_text())
 
     # --- aggregate bundled branch journal rows -------------------------------
+    shard_jsons = [json.loads(p.read_text()) for p in shard_paths]
     rows = []
-    for p in shard_paths:
-        rows.extend(json.loads(p.read_text())["native_journal_audit"]["branch_outcomes"])
+    for v in shard_jsons:
+        rows.extend(v["native_journal_audit"]["branch_outcomes"])
 
     normalized = [r for r in rows if r["status"] in NORMALIZED_STATUSES]
     dispositions = dict(Counter(r["status"] for r in normalized))
@@ -132,6 +135,35 @@ def main() -> int:
         if cat in ("positive", "negative"):
             nonzero_strata.add((r["nominal_time_epoch"], r["old_age"]))
     eligible_primary = sum(label_counts.values())
+
+    # Recompute the predictor_admission predicates offline (scoped_pilot_analysis
+    # gate()): thresholds from the protocol; `identified` holds when every head
+    # cut has a known final status (registered cut_dispositions covers all 64
+    # heads with no UNKNOWN/NOT_RUN) and every fully-covered head has non-None
+    # arm values — guaranteed by the 3-arm coverage proxy already verified.
+    rules = protocol["predictor_admission"]
+    reg_cuts = diag["cut_dispositions"]
+    identified = (sum(reg_cuts.values()) == 64
+                  and "UNKNOWN" not in reg_cuts and "NOT_RUN" not in reg_cuts)
+    admission_checks = {
+        "eligible_primary_roots": eligible_primary >= rules["minimum_eligible_primary_roots"],
+        "nonzero_root_labels": label_counts["positive"] + label_counts["negative"] >= rules["minimum_nonzero_root_labels"],
+        "strata_with_nonzero": len(nonzero_strata) >= rules["minimum_strata_with_nonzero"],
+        "maximum_tie_fraction": label_counts["tie"] / eligible_primary <= rules["maximum_tie_fraction"],
+        "positive_root_labels": label_counts["positive"] >= rules["minimum_positive_root_labels"],
+        "negative_root_labels": label_counts["negative"] >= rules["minimum_negative_root_labels"],
+        "fit_positive": split_support["fit"]["positive"] >= rules["fit_minimum_positive"],
+        "fit_negative": split_support["fit"]["negative"] >= rules["fit_minimum_negative"],
+        "validation_positive": split_support["validation"]["positive"] >= rules["validation_minimum_positive"],
+        "validation_negative": split_support["validation"]["negative"] >= rules["validation_minimum_negative"],
+        "all_primary_branch_statuses_identified": identified,
+    }
+
+    # Cost report reconciliation: shard budget counters and archive receipts.
+    cost = json.loads((ROOT / COST_REPORT).read_text())
+    shard_budget = Counter()
+    for v in shard_jsons:
+        shard_budget.update(v["budget"]["counts"])
 
     prim_ids = {r["root_id"] for r in primary_roots}
     new_p = {k: v for k, v in new.items() if k[0] in prim_ids}
@@ -199,6 +231,31 @@ def main() -> int:
          sorted(nonzero_strata)),
         ("split support", {k: dict(v) for k, v in split_support.items()} == reg_gate["split_support"],
          {k: dict(v) for k, v in split_support.items()}),
+        # predictor_admission checks: every predicate recomputed offline from
+        # protocol thresholds + reproduced gate quantities, per
+        # research/ab_a_next/scoped_pilot_analysis.py gate(). `identified`
+        # uses the registered cut_dispositions (64 heads, all known final
+        # statuses) plus complete coverage implying non-None values.
+        ("admission checks recomputed",
+         admission_checks == reg_gate["checks"], admission_checks),
+        ("admission failed_conditions",
+         [k for k, v in admission_checks.items() if not v]
+         == reg_gate["failed_conditions"],
+         [k for k, v in admission_checks.items() if not v]),
+        ("admission decision status",
+         ("A3_PREPARATION_ADMITTED" if all(admission_checks.values())
+          else "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED")
+         == reg_gate["status"], reg_gate["status"]),
+        ("admission thresholds unchanged",
+         reg_gate["thresholds"] == protocol["predictor_admission"],
+         reg_gate["thresholds"]),
+        ("cost report counts == shard budget sums",
+         dict(shard_budget) == cost["counts"], dict(shard_budget)),
+        ("cost report archive receipts == shard durable receipts",
+         all(a["archive"] == shard_jsons[a["shard"] - 1]["durable"]
+             and a["shard"] == shard_jsons[a["shard"] - 1]["shard"]
+             for a in cost["archives"]),
+         [a["archive"]["sha256"][:12] for a in cost["archives"]]),
     ]
     for arm in COMPARED_ARMS:
         reg = reg_primary[arm]
@@ -407,6 +464,16 @@ def main() -> int:
                 "tie_fraction": label_counts["tie"] / eligible_primary,
                 "strata_with_nonzero": len(nonzero_strata),
                 "split_support": {k: dict(v) for k, v in split_support.items()},
+                "admission_checks": admission_checks,
+                "admission_status": "A3_PREPARATION_ADMITTED" if all(admission_checks.values())
+                else "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED",
+            },
+            "cost_report": {
+                "budget_counts_from_shards": dict(shard_budget),
+                "archive_receipts_match": all(
+                    a["archive"] == shard_jsons[a["shard"] - 1]["durable"]
+                    for a in cost["archives"]),
+                "active_seconds_total_not_vendored": cost["active_seconds"],
             },
             "strata_matched_tables": strata_report,
             "bootstrap": {

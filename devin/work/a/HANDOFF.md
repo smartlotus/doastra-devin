@@ -1,4 +1,4 @@
-# Lane A handoff — package 3: per-stratum tables + bootstrap reproduction
+# Lane A handoff — package 4: coverage report + missing-input manifest
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -56,6 +56,12 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 - Root-cluster bootstrap rerun **bit-exact**: `random.Random(2611161401)`, 5000 stratified draws over the 24 independent planned roots → `empty_conditional_draws_by_primary_stratum = [0,20,0,314,28,1551]` and both endpoint envelopes identical (primary [−0.1667, 0.25], sequence_vs_first [−0.2224, 0.3333]).
 - Observed identification bounds (primary [0.0417, 0.0417], sequence_vs_first [0.0694, 0.0694]) and per-stratum eligibility counts match `FINAL_ANALYSIS.json` exactly (Fraction arithmetic, no float drift).
 
+## Package 4 — consolidated coverage (R0-approved)
+
+- `COVERAGE.md` + `reproduction/COVERAGE.json` enumerate every registered A2 claim: **30 REPRODUCED, 5 PARTIALLY_REPRODUCED, 11 NOT_VENDORED, 3 PROVENANCE**, each citing the asserting check.
+- Reproduction extended to 76 checks: predictor_admission's 11 boolean checks + failed_conditions + decision status + thresholds now recomputed offline from protocol thresholds (identified derivation documented); COST_REPORT budget counters equal shard sums and all 8 archive receipts match shard durable receipts.
+- Missing-input manifest (6 exact asks): per-head cut dispositions, shared-control counts, command/pose gap tables, per-shard active_seconds, the 8 archives, band-flag fields. Residual NOT_VENDORED items all trace to raw journal rows / archive bytes in Drive — R0 owns that path.
+
 ## Prospective falsifiable signal (distinct follow-up mechanism)
 
 **Mechanism:** residual-sequence commitment — the new prefix's post-first-action lanes carry outcome value beyond the replaced first action (H1 vs H2 in `a-line.md`). The diagnostic shows FIRST-vs-NEW delivered poses stay close over the shared first 6 controls (median peak gap 20.9 mm xy / 11.9° yaw, vs OLD-vs-NEW 319.3 mm / 263.8°) yet NEW still beats FIRST on 6 and loses on 3 of 43 matched heads; divergence that later develops must mediate that difference.
@@ -73,4 +79,4 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 - Checks: `continuation_check.py --lane a --verify-evidence` PASS; reproduction PASS (all assertions incl. bit-exact bootstrap: `empty_conditional_draws_by_primary_stratum = [0,20,0,314,28,1551]` identical).
 - Compute: none requested; stdlib JSON reads only. Cumulative experimental cost: 0.
 - Remote verification: `git ls-remote origin refs/heads/codex/devin-a` matches pushed tip.
-- Next bounded action: reproduce per-stratum `label_support`/`cut_dispositions`/`branch_dispositions` from `FINAL_ANALYSIS.json` strata (all derivable), or the two non-primary diagnostic strata. R0 owns the Drive-owner path; do not request artifacts.
+- Queue (R0, continuous): pkg5 seal the prospective signal as a versioned pre-registration spec (`PROSPECTIVE_SIGNAL.md` + json twin); pkg6 offline scaffold for the sustained-divergence test on synthetic fixtures; pkg7+ extend reproduction coverage to remaining derivable claims. R0 owns the Drive-owner path; do not request artifacts.
