@@ -43,3 +43,7 @@ Operator provided `drive.metadata.readonly` access token. Ran `devin/evidence/ch
 ## Manuscript correction applied (2026-11-20, operator-authorized)
 
 Applied the act lane's proposed correction to `papers/20261105_strong_model_comparison/manuscript.tex` (UNKNOWN roots 2036103200/2036103204, home/dose-24/seed-7101 cell 46/48; all other cells complete). `verify_manuscript.py` cannot run in this clone — pre-existing gap: 134 unvendored Windows-path provenance receipts; fails identically on the pristine base. Fact-level check: act lane ledger audit (46/48 cell) PASS. PDF rebuild pending — requires the original provenance environment or vendored receipts.
+
+## Continuous-advancement mechanism (2026-11-20, operator-authorized)
+
+Lane stop-and-wait lifted. Each lane holds an explicit bounded package QUEUE from R0: after each package it commits, pushes its own branch, updates HANDOFF.md, verifies remote SHA, checks for new R0 messages, and proceeds to the next queued item when none. R0 subscribes notify_on_response on every dispatch — woken on each lane settle for verify+refill; 30-min branch-watch reminder is the backstop. Human-intervention items (root_03 INDEPENDENT_AUDIT.json from original owner; vendored-evidence gaps) are escalated to the operator and do not block other lanes.
