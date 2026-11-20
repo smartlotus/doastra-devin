@@ -1,0 +1,1091 @@
+{
+  "a_runtime_intersection": {
+    "conflicts": [],
+    "shared_entities_checked": 0,
+    "sources_scanned": 484
+  },
+  "caps": {
+    "cumulative": {
+      "cumulative_charges_vs_total_caps": {
+        "controls": {
+          "cap": 64000,
+          "observed": 10158
+        },
+        "fte_queries": {
+          "cap": 10736,
+          "observed": 1656
+        },
+        "native_policy_queries": {
+          "cap": 10736,
+          "observed": 1654
+        },
+        "optimizer_updates": {
+          "cap": 0,
+          "observed": 0
+        },
+        "physics_steps": {
+          "cap": 3200000,
+          "observed": 507900
+        },
+        "resets": {
+          "cap": 64,
+          "observed": 27
+        },
+        "teacher_nfe": {
+          "cap": 0,
+          "observed": 0
+        },
+        "teacher_queries": {
+          "cap": 0,
+          "observed": 0
+        }
+      },
+      "expected_rows_per_root": 8,
+      "planned_cells": 64,
+      "roots": {
+        "near_goal_colab_causal_prefix_001": {
+          "level": "INDEPENDENTLY_AUDITED",
+          "rows": 0
+        },
+        "near_goal_prospective_root_seal_001": {
+          "level": "INDEPENDENTLY_AUDITED",
+          "rows": 0
+        },
+        "root_01_transport_02": {
+          "level": "INDEPENDENTLY_AUDITED",
+          "rows": 8
+        },
+        "root_02": {
+          "level": "INDEPENDENTLY_AUDITED",
+          "rows": 8
+        },
+        "root_03": {
+          "level": "OBSERVED_COMPLETE_AUDIT_NOT_OBSERVED",
+          "rows": 8
+        }
+      },
+      "totals": {
+        "independently_audited_cells": 16,
+        "observed_complete_pending_audit_cells": 8,
+        "planned_cells": 64,
+        "unopened_cells": 40
+      },
+      "within_total_caps": true
+    },
+    "within_caps": true
+  },
+  "conflicts": [],
+  "declared_only": [
+    {
+      "field": "obs.bytes",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 2119680
+    },
+    {
+      "field": "obs.controls",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 4620
+    },
+    {
+      "field": "obs.file_id",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK"
+    },
+    {
+      "field": "obs.fte_queries",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 779
+    },
+    {
+      "field": "obs.native_policy_queries",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 779
+    },
+    {
+      "field": "obs.notebook_uuid",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": "c1571cbe-94ce-454b-9970-5584ab28f8a0"
+    },
+    {
+      "field": "obs.optimizer_updates",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 0
+    },
+    {
+      "field": "obs.physics_steps",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 231000
+    },
+    {
+      "field": "obs.resets",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 8
+    },
+    {
+      "field": "obs.sha256",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
+    },
+    {
+      "field": "obs.teacher_nfe",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 0
+    },
+    {
+      "field": "obs.teacher_queries",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": 0
+    },
+    {
+      "field": "obs.terminal",
+      "subject": "ROOT_03_CLOSEOUT_OBSERVATION",
+      "value": "COLAB_CONDITIONAL_ROOT_COMPLETE"
+    },
+    {
+      "field": "obs.endpoint",
+      "subject": "near_goal_colab_causal_prefix_001",
+      "value": "gpu-t4-s-usw4b1-36y68v5r5h7lx"
+    },
+    {
+      "field": "obs.notebook_uuid",
+      "subject": "near_goal_colab_causal_prefix_001",
+      "value": "9b49fac7-32a0-4570-8d35-f11bf269e5c5"
+    },
+    {
+      "field": "obs.endpoint",
+      "subject": "root_01",
+      "value": "gpu-t4-s-ass1b0-xxgr0vntt997"
+    },
+    {
+      "field": "obs.notebook_uuid",
+      "subject": "root_01",
+      "value": "79b7f9d9-2bf3-4a8c-9efe-9e31c37f01fa"
+    }
+  ],
+  "index_b_entries": [
+    "root_01_transport_02",
+    "root_02"
+  ],
+  "pass": true,
+  "root_03_audit": {
+    "audit_path": "/home/ubuntu/repos/doastra-devin/devin/work/b/root_03/INDEPENDENT_AUDIT.json",
+    "checks": {
+      "archive_binds_to_tar": true,
+      "archive_identity_match": true,
+      "counts_match_observation": true,
+      "release_endpoint_match": true,
+      "root_matches_roster": true,
+      "rows_eight_no_missing": true,
+      "status_independently_audited": true,
+      "terminal_matches_observation": true,
+      "time_caps_pass": true
+    },
+    "declared_limitations": [
+      "release epochs derived from vendored GUARD_DISPATCH/WORKER_OPENED receipts (INTENT/CONTROLLER_FINAL absent)",
+      "audit produced in-cloud by B lane; officially vendored by R0 at devin/evidence/b_runtime/root_03/"
+    ],
+    "present": true
+  },
+  "roster_evidence": [
+    {
+      "root_id": "feasibility-001",
+      "vendored_audit_dirs": [
+        "root_01_transport_02"
+      ]
+    },
+    {
+      "root_id": "feasibility-002",
+      "vendored_audit_dirs": [
+        "root_02"
+      ]
+    },
+    {
+      "root_id": "feasibility-003",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-004",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-005",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-006",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-007",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-008",
+      "vendored_audit_dirs": []
+    }
+  ],
+  "subjects": {
+    "ROOT_03_CLOSEOUT_OBSERVATION": {
+      "obs.bytes": {
+        "n_sources": 1,
+        "values": [
+          2119680
+        ]
+      },
+      "obs.controls": {
+        "n_sources": 1,
+        "values": [
+          4620
+        ]
+      },
+      "obs.file_id": {
+        "n_sources": 1,
+        "values": [
+          "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK"
+        ]
+      },
+      "obs.fte_queries": {
+        "n_sources": 1,
+        "values": [
+          779
+        ]
+      },
+      "obs.native_policy_queries": {
+        "n_sources": 1,
+        "values": [
+          779
+        ]
+      },
+      "obs.notebook_uuid": {
+        "n_sources": 1,
+        "values": [
+          "c1571cbe-94ce-454b-9970-5584ab28f8a0"
+        ]
+      },
+      "obs.optimizer_updates": {
+        "n_sources": 1,
+        "values": [
+          0
+        ]
+      },
+      "obs.physics_steps": {
+        "n_sources": 1,
+        "values": [
+          231000
+        ]
+      },
+      "obs.resets": {
+        "n_sources": 1,
+        "values": [
+          8
+        ]
+      },
+      "obs.sha256": {
+        "n_sources": 1,
+        "values": [
+          "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
+        ]
+      },
+      "obs.teacher_nfe": {
+        "n_sources": 1,
+        "values": [
+          0
+        ]
+      },
+      "obs.teacher_queries": {
+        "n_sources": 1,
+        "values": [
+          0
+        ]
+      },
+      "obs.terminal": {
+        "n_sources": 1,
+        "values": [
+          "COLAB_CONDITIONAL_ROOT_COMPLETE"
+        ]
+      }
+    },
+    "near_goal_colab_causal_prefix_001": {
+      "obs.bytes": {
+        "n_sources": 2,
+        "values": [
+          460800
+        ]
+      },
+      "obs.controls": {
+        "n_sources": 3,
+        "values": [
+          414
+        ]
+      },
+      "obs.endpoint": {
+        "n_sources": 1,
+        "values": [
+          "gpu-t4-s-usw4b1-36y68v5r5h7lx"
+        ]
+      },
+      "obs.file_id": {
+        "n_sources": 2,
+        "values": [
+          "16UQpxyl8586GYNvp6L8r3ZEiQ37JgjNc"
+        ]
+      },
+      "obs.fte_queries": {
+        "n_sources": 3,
+        "values": [
+          14
+        ]
+      },
+      "obs.native_policy_queries": {
+        "n_sources": 3,
+        "values": [
+          12
+        ]
+      },
+      "obs.notebook_uuid": {
+        "n_sources": 1,
+        "values": [
+          "9b49fac7-32a0-4570-8d35-f11bf269e5c5"
+        ]
+      },
+      "obs.optimizer_updates": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.physics_steps": {
+        "n_sources": 3,
+        "values": [
+          20700
+        ]
+      },
+      "obs.resets": {
+        "n_sources": 3,
+        "values": [
+          3
+        ]
+      },
+      "obs.sha256": {
+        "n_sources": 2,
+        "values": [
+          "c644f630481c8298b37b745d15cc6bce2032bccd5265c682a2da79670d5b49e0"
+        ]
+      },
+      "obs.teacher_nfe": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.teacher_queries": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.terminal": {
+        "n_sources": 2,
+        "values": [
+          {
+            "automatic_replay": false,
+            "cases": [
+              {
+                "case": "mr-r06",
+                "cut": 126,
+                "cut_replay": {
+                  "bytes": 124087,
+                  "sha256": "83daafce07cdd1ed583adcbbda49258e68eea75593b23b47d510b2dd357b4037"
+                },
+                "prefix_comparisons": [
+                  {
+                    "archive_sha256": "390a317d62379813d347ca844a6557eb0809d42cf094d02bae2271c527eff240",
+                    "checkpoint": {
+                      "bytes": 1746402,
+                      "path": "RECOVERY_954111001_CURRENT.pt",
+                      "sha256": "9192c6713254a54e6177f9e557f8f9aa61f64e1d34c79702a915a8ac417c6f4a"
+                    },
+                    "full_m": [
+                      [
+                        0.20803874731063843,
+                        0.03253236413002014
+                      ],
+                      [
+                        0.2080446481704712,
+                        0.02726130187511444
+                      ],
+                      [
+                        0.21031484007835388,
+                        0.022889599204063416
+                      ],
+                      [
+                        0.20916259288787842,
+                        0.02129998803138733
+                      ],
+                      [
+                        0.20707452297210693,
+                        0.014554113149642944
+                      ],
+                      [
+                        0.2073986530303955,
+                        0.013454750180244446
+                      ]
+                    ],
+                    "full_seconds": 0.015371485000002849,
+                    "full_sha256": "390a317d62379813d347ca844a6557eb0809d42cf094d02bae2271c527eff240",
+                    "max_delivered_error_m": 0.0,
+                    "max_proposal_error_m": 0.0,
+                    "role": "sibling",
+                    "truncated_m": [
+                      [
+                        0.20803874731063843,
+                        0.03253236413002014
+                      ],
+                      [
+                        0.2080446481704712,
+                        0.02726130187511444
+                      ],
+                      [
+                        0.21031484007835388,
+                        0.022889599204063416
+                      ],
+                      [
+                        0.20916259288787842,
+                        0.02129998803138733
+                      ],
+                      [
+                        0.20707452297210693,
+                        0.014554113149642944
+                      ],
+                      [
+                        0.2073986530303955,
+                        0.013454750180244446
+                      ]
+                    ],
+                    "truncated_seconds": 0.014388098999972954,
+                    "truncated_sha256": "390a317d62379813d347ca844a6557eb0809d42cf094d02bae2271c527eff240"
+                  },
+                  {
+                    "archive_sha256": "42a6c980e0780ed91eb3f0560603454e77dc852e2ff4516b95b47981fb9d3ee3",
+                    "checkpoint": {
+                      "bytes": 1746402,
+                      "path": "RECOVERY_954111002_CURRENT.pt",
+                      "sha256": "63dd3c86f24fc94ddb11b1a6100cd3b927cc4f825f0d72a79059512f7310b9ea"
+                    },
+                    "full_m": [
+                      [
+                        0.20969024300575256,
+                        0.033031612634658813
+                      ],
+                      [
+                        0.20900359749794006,
+                        0.028106972575187683
+                      ],
+                      [
+                        0.21020862460136414,
+                        0.023959040641784668
+                      ],
+                      [
+                        0.21007364988327026,
+                        0.018535509705543518
+                      ],
+                      [
+                        0.2075340449810028,
+                        0.015754088759422302
+                      ],
+                      [
+                        0.20919346809387207,
+                        0.012648269534111023
+                      ]
+                    ],
+                    "full_seconds": 0.01436211100002538,
+                    "full_sha256": "42a6c980e0780ed91eb3f0560603454e77dc852e2ff4516b95b47981fb9d3ee3",
+                    "max_delivered_error_m": 0.0,
+                    "max_proposal_error_m": 0.0,
+                    "role": "original",
+                    "truncated_m": [
+                      [
+                        0.20969024300575256,
+                        0.033031612634658813
+                      ],
+                      [
+                        0.20900359749794006,
+                        0.028106972575187683
+                      ],
+                      [
+                        0.21020862460136414,
+                        0.023959040641784668
+                      ],
+                      [
+                        0.21007364988327026,
+                        0.018535509705543518
+                      ],
+                      [
+                        0.2075340449810028,
+                        0.015754088759422302
+                      ],
+                      [
+                        0.20919346809387207,
+                        0.012648269534111023
+                      ]
+                    ],
+                    "truncated_seconds": 0.014175384999987273,
+                    "truncated_sha256": "42a6c980e0780ed91eb3f0560603454e77dc852e2ff4516b95b47981fb9d3ee3"
+                  }
+                ],
+                "replay_seconds": 47.11979894299998,
+                "state": {
+                  "history_sha256": "4aab896939d18ce285bed7f22155d9d263a324549984609bf91cd1e8da90aa2a",
+                  "integration_sha256": "f5d46fdcb41ca343f87c45744a9258c764c085d9871864831309205c848dbdc1"
+                }
+              },
+              {
+                "case": "mr-r07",
+                "cut": 132,
+                "cut_replay": {
+                  "bytes": 129827,
+                  "sha256": "c09884eddd80d6766090f119937da4814a354a15502f810393fffd600b62c002"
+                },
+                "prefix_comparisons": [
+                  {
+                    "archive_sha256": "45cdbe4c7d12a52611bbc06d14f608f82ddec5c3c6914a246363ddcce488445a",
+                    "checkpoint": {
+                      "bytes": 1746402,
+                      "path": "RECOVERY_954111001_CURRENT.pt",
+                      "sha256": "9192c6713254a54e6177f9e557f8f9aa61f64e1d34c79702a915a8ac417c6f4a"
+                    },
+                    "full_m": [
+                      [
+                        0.2894890606403351,
+                        -0.07108332961797714
+                      ],
+                      [
+                        0.2896527349948883,
+                        -0.06512226909399033
+                      ],
+                      [
+                        0.2888675928115845,
+                        -0.0593322217464447
+                      ],
+                      [
+                        0.2866966724395752,
+                        -0.05353979021310806
+                      ],
+                      [
+                        0.28727439045906067,
+                        -0.05162816494703293
+                      ],
+                      [
+                        0.2847699522972107,
+                        -0.043787069618701935
+                      ]
+                    ],
+                    "full_seconds": 0.015571539000006851,
+                    "full_sha256": "45cdbe4c7d12a52611bbc06d14f608f82ddec5c3c6914a246363ddcce488445a",
+                    "max_delivered_error_m": 0.0,
+                    "max_proposal_error_m": 0.0,
+                    "role": "original",
+                    "truncated_m": [
+                      [
+                        0.2894890606403351,
+                        -0.07108332961797714
+                      ],
+                      [
+                        0.2896527349948883,
+                        -0.06512226909399033
+                      ],
+                      [
+                        0.2888675928115845,
+                        -0.0593322217464447
+                      ],
+                      [
+                        0.2866966724395752,
+                        -0.05353979021310806
+                      ],
+                      [
+                        0.28727439045906067,
+                        -0.05162816494703293
+                      ],
+                      [
+                        0.2847699522972107,
+                        -0.043787069618701935
+                      ]
+                    ],
+                    "truncated_seconds": 0.01433698000005279,
+                    "truncated_sha256": "45cdbe4c7d12a52611bbc06d14f608f82ddec5c3c6914a246363ddcce488445a"
+                  },
+                  {
+                    "archive_sha256": "aa799afe83cfaaa85624928d9fffcc450d24f2a7add41b669dad6ed8aecf8403",
+                    "checkpoint": {
+                      "bytes": 1746402,
+                      "path": "RECOVERY_954111002_CURRENT.pt",
+                      "sha256": "63dd3c86f24fc94ddb11b1a6100cd3b927cc4f825f0d72a79059512f7310b9ea"
+                    },
+                    "full_m": [
+                      [
+                        0.2898908257484436,
+                        -0.06913934648036957
+                      ],
+                      [
+                        0.28783005475997925,
+                        -0.06373961269855499
+                      ],
+                      [
+                        0.28539735078811646,
+                        -0.05968732386827469
+                      ],
+                      [
+                        0.28550222516059875,
+                        -0.05238027125597
+                      ],
+                      [
+                        0.2841123938560486,
+                        -0.04830517619848251
+                      ],
+                      [
+                        0.2833927571773529,
+                        -0.042812950909137726
+                      ]
+                    ],
+                    "full_seconds": 0.014324657999964074,
+                    "full_sha256": "aa799afe83cfaaa85624928d9fffcc450d24f2a7add41b669dad6ed8aecf8403",
+                    "max_delivered_error_m": 0.0,
+                    "max_proposal_error_m": 0.0,
+                    "role": "sibling",
+                    "truncated_m": [
+                      [
+                        0.2898908257484436,
+                        -0.06913934648036957
+                      ],
+                      [
+                        0.28783005475997925,
+                        -0.06373961269855499
+                      ],
+                      [
+                        0.28539735078811646,
+                        -0.05968732386827469
+                      ],
+                      [
+                        0.28550222516059875,
+                        -0.05238027125597
+                      ],
+                      [
+                        0.2841123938560486,
+                        -0.04830517619848251
+                      ],
+                      [
+                        0.2833927571773529,
+                        -0.042812950909137726
+                      ]
+                    ],
+                    "truncated_seconds": 0.014272467999944638,
+                    "truncated_sha256": "aa799afe83cfaaa85624928d9fffcc450d24f2a7add41b669dad6ed8aecf8403"
+                  }
+                ],
+                "replay_seconds": 48.24556336400002,
+                "state": {
+                  "history_sha256": "a6b71c6c272f85b55f5a79edfdb22a48a66105b3643c6ac04d2ab047059bfbbd",
+                  "integration_sha256": "0227bd1e3e098b1638c37443bb40146886fc80831a2995745501ac20ed2af9d9"
+                }
+              },
+              {
+                "case": "mr-r08",
+                "cut": 156,
+                "cut_replay": {
+                  "bytes": 153341,
+                  "sha256": "a2aa2c7bf51d4ee5b791bf73a1a74df0ce1e437d64c0276d2b3e3b510e75b7ac"
+                },
+                "prefix_comparisons": [
+                  {
+                    "archive_sha256": "9d325d5f2698c1d8c2b628ccc75bb189d38c648cd2e816f013853260714ba46a",
+                    "checkpoint": {
+                      "bytes": 1746402,
+                      "path": "RECOVERY_954111001_CURRENT.pt",
+                      "sha256": "9192c6713254a54e6177f9e557f8f9aa61f64e1d34c79702a915a8ac417c6f4a"
+                    },
+                    "full_m": [
+                      [
+                        0.2933664321899414,
+                        -0.0656803622841835
+                      ],
+                      [
+                        0.29336902499198914,
+                        -0.059555783867836
+                      ],
+                      [
+                        0.29283544421195984,
+                        -0.05310935527086258
+                      ],
+                      [
+                        0.2902062237262726,
+                        -0.04714362323284149
+                      ],
+                      [
+                        0.29129558801651,
+                        -0.044595301151275635
+                      ],
+                      [
+                        0.28977400064468384,
+                        -0.0363076850771904
+                      ]
+                    ],
+                    "full_seconds": 0.015071038999963093,
+                    "full_sha256": "9d325d5f2698c1d8c2b628ccc75bb189d38c648cd2e816f013853260714ba46a",
+                    "max_delivered_error_m": 0.0,
+                    "max_proposal_error_m": 0.0,
+                    "role": "original",
+                    "truncated_m": [
+                      [
+                        0.2933664321899414,
+                        -0.0656803622841835
+                      ],
+                      [
+                        0.29336902499198914,
+                        -0.059555783867836
+                      ],
+                      [
+                        0.29283544421195984,
+                        -0.05310935527086258
+                      ],
+                      [
+                        0.2902062237262726,
+                        -0.04714362323284149
+                      ],
+                      [
+                        0.29129558801651,
+                        -0.044595301151275635
+                      ],
+                      [
+                        0.28977400064468384,
+                        -0.0363076850771904
+                      ]
+                    ],
+                    "truncated_seconds": 0.014313102999949479,
+                    "truncated_sha256": "9d325d5f2698c1d8c2b628ccc75bb189d38c648cd2e816f013853260714ba46a"
+                  },
+                  {
+                    "archive_sha256": "56b24bd85d54c6e5dcb99b8c2adf9fd6091dfac0b16baa0ac57d355062f2908c",
+                    "checkpoint": {
+                      "bytes": 1746402,
+                      "path": "RECOVERY_954111002_CURRENT.pt",
+                      "sha256": "63dd3c86f24fc94ddb11b1a6100cd3b927cc4f825f0d72a79059512f7310b9ea"
+                    },
+                    "full_m": [
+                      [
+                        0.29238826036453247,
+                        -0.06287077814340591
+                      ],
+                      [
+                        0.2915790379047394,
+                        -0.05807600915431976
+                      ],
+                      [
+                        0.28831103444099426,
+                        -0.0534043163061142
+                      ],
+                      [
+                        0.2893681526184082,
+                        -0.04584560543298721
+                      ],
+                      [
+                        0.28761568665504456,
+                        -0.040021754801273346
+                      ],
+                      [
+                        0.28613534569740295,
+                        -0.03428851068019867
+                      ]
+                    ],
+                    "full_seconds": 0.014245131000052424,
+                    "full_sha256": "56b24bd85d54c6e5dcb99b8c2adf9fd6091dfac0b16baa0ac57d355062f2908c",
+                    "max_delivered_error_m": 0.0,
+                    "max_proposal_error_m": 0.0,
+                    "role": "sibling",
+                    "truncated_m": [
+                      [
+                        0.29238826036453247,
+                        -0.06287077814340591
+                      ],
+                      [
+                        0.2915790379047394,
+                        -0.05807600915431976
+                      ],
+                      [
+                        0.28831103444099426,
+                        -0.0534043163061142
+                      ],
+                      [
+                        0.2893681526184082,
+                        -0.04584560543298721
+                      ],
+                      [
+                        0.28761568665504456,
+                        -0.040021754801273346
+                      ],
+                      [
+                        0.28613534569740295,
+                        -0.03428851068019867
+                      ]
+                    ],
+                    "truncated_seconds": 0.01414901300006477,
+                    "truncated_sha256": "56b24bd85d54c6e5dcb99b8c2adf9fd6091dfac0b16baa0ac57d355062f2908c"
+                  }
+                ],
+                "replay_seconds": 56.34804115999998,
+                "state": {
+                  "history_sha256": "2e7eb9d9cfdc13fed636475675cc7dd713a3669fc8efa4cffbadaa06a4a7212b",
+                  "integration_sha256": "dfb6e151a3a0bfd080fa385fadc86e79b55472006871396aa0747cac458fe94a"
+                }
+              }
+            ],
+            "contract_id": "a1bf48e4a36275f7ba6c722170ba7d80a546b0e0882fbc4310f06c854c25a2f1",
+            "counts": {
+              "controls": 414,
+              "fte_queries": 14,
+              "native_policy_queries": 12,
+              "optimizer_updates": 0,
+              "physics_steps": 20700,
+              "resets": 3,
+              "restores": 3,
+              "teacher_nfe": 0,
+              "teacher_queries": 0
+            },
+            "elapsed_seconds": 482.864604473114,
+            "error_type": null,
+            "optimizer_updates": 0,
+            "status": "TWO_RECOVERY_HEADS_CAUSAL_PREFIX_VERIFIED",
+            "teacher_queries": 0
+          }
+        ]
+      }
+    },
+    "root_01": {
+      "obs.endpoint": {
+        "n_sources": 1,
+        "values": [
+          "gpu-t4-s-ass1b0-xxgr0vntt997"
+        ]
+      },
+      "obs.notebook_uuid": {
+        "n_sources": 1,
+        "values": [
+          "79b7f9d9-2bf3-4a8c-9efe-9e31c37f01fa"
+        ]
+      }
+    },
+    "root_01_transport_02": {
+      "obs.bytes": {
+        "n_sources": 4,
+        "values": [
+          1986560
+        ]
+      },
+      "obs.controls": {
+        "n_sources": 3,
+        "values": [
+          4312
+        ]
+      },
+      "obs.endpoint": {
+        "n_sources": 2,
+        "values": [
+          "gpu-t4-s-usw1b2-18ebg64kn4bgj"
+        ]
+      },
+      "obs.file_id": {
+        "n_sources": 4,
+        "values": [
+          "1lnHLCEPn1cYVlWimwOqTB2qG3B6jdcdt"
+        ]
+      },
+      "obs.fte_queries": {
+        "n_sources": 3,
+        "values": [
+          723
+        ]
+      },
+      "obs.native_policy_queries": {
+        "n_sources": 3,
+        "values": [
+          723
+        ]
+      },
+      "obs.notebook_uuid": {
+        "n_sources": 2,
+        "values": [
+          "cda9c697-ccd9-4deb-98e8-28b618991337"
+        ]
+      },
+      "obs.optimizer_updates": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.physics_steps": {
+        "n_sources": 3,
+        "values": [
+          215600
+        ]
+      },
+      "obs.resets": {
+        "n_sources": 3,
+        "values": [
+          8
+        ]
+      },
+      "obs.sha256": {
+        "n_sources": 4,
+        "values": [
+          "57d73f9c435535670b8df8bcb575b8baba592b475338f292251151848a056832"
+        ]
+      },
+      "obs.teacher_nfe": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.teacher_queries": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.terminal": {
+        "n_sources": 2,
+        "values": [
+          {
+            "automatic_replay": false,
+            "cases": [
+              "feasibility-001"
+            ],
+            "contract_id": "26a9addd264b6c8732093418008601f1568987334dde3f605128bc139b858f1b",
+            "counts": {
+              "controls": 4312,
+              "fte_queries": 723,
+              "native_policy_queries": 723,
+              "optimizer_updates": 0,
+              "physics_steps": 215600,
+              "resets": 8,
+              "teacher_nfe": 0,
+              "teacher_queries": 0
+            },
+            "elapsed_seconds": 1857.4349377155304,
+            "error_type": null,
+            "optimizer_updates": 0,
+            "status": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+            "teacher_queries": 0
+          }
+        ]
+      }
+    },
+    "root_02": {
+      "obs.bytes": {
+        "n_sources": 4,
+        "values": [
+          409600
+        ]
+      },
+      "obs.controls": {
+        "n_sources": 3,
+        "values": [
+          812
+        ]
+      },
+      "obs.endpoint": {
+        "n_sources": 2,
+        "values": [
+          "gpu-t4-s-usw1b0-39l0iqgdbguuu"
+        ]
+      },
+      "obs.file_id": {
+        "n_sources": 4,
+        "values": [
+          "1i20i4TjQDaiO2rsSd3a5L28pArvDdlup"
+        ]
+      },
+      "obs.fte_queries": {
+        "n_sources": 3,
+        "values": [
+          140
+        ]
+      },
+      "obs.native_policy_queries": {
+        "n_sources": 3,
+        "values": [
+          140
+        ]
+      },
+      "obs.notebook_uuid": {
+        "n_sources": 2,
+        "values": [
+          "b2a55879-3e46-4aa5-8c21-aafac5a5a16d"
+        ]
+      },
+      "obs.optimizer_updates": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.physics_steps": {
+        "n_sources": 3,
+        "values": [
+          40600
+        ]
+      },
+      "obs.resets": {
+        "n_sources": 3,
+        "values": [
+          8
+        ]
+      },
+      "obs.sha256": {
+        "n_sources": 4,
+        "values": [
+          "361a86416234e680ac35df67ccc676e558873cec53d6ab6b641eae64ac57c172"
+        ]
+      },
+      "obs.teacher_nfe": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.teacher_queries": {
+        "n_sources": 3,
+        "values": [
+          0
+        ]
+      },
+      "obs.terminal": {
+        "n_sources": 2,
+        "values": [
+          {
+            "automatic_replay": false,
+            "cases": [
+              "feasibility-002"
+            ],
+            "contract_id": "c500423a9bba6aca7317b0d44495465d55c27521a3eaf388046fd7aa919df15a",
+            "counts": {
+              "controls": 812,
+              "fte_queries": 140,
+              "native_policy_queries": 140,
+              "optimizer_updates": 0,
+              "physics_steps": 40600,
+              "resets": 8,
+              "teacher_nfe": 0,
+              "teacher_queries": 0
+            },
+            "elapsed_seconds": 615.9604189395905,
+            "error_type": null,
+            "optimizer_updates": 0,
+            "status": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+            "teacher_queries": 0
+          }
+        ]
+      }
+    }
+  }
+}

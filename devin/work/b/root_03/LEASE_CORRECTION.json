@@ -1,0 +1,41 @@
+{
+ "audit_agreement": {
+  "active_worker_seconds_match": true,
+  "audit_time_caps_pass": true,
+  "paid_lease_seconds_match": true
+ },
+ "bounds": {
+  "active_within_cap": true,
+  "paid_lease_within_cap": true
+ },
+ "caps": {
+  "active_seconds": 4080,
+  "lease_seconds": 4320
+ },
+ "correction_required": false,
+ "derived": {
+  "active_worker_seconds": 1933.946043729782,
+  "formula": "processing_stop_epoch - guard_dispatch_epoch",
+  "paid_lease_seconds": 4115.083443880081
+ },
+ "pass": true,
+ "receipts": {
+  "archive_terminal": {
+   "elapsed_seconds": 1933.946043729782,
+   "path": "devin/evidence/b_runtime/root_03/ARCHIVE.tar#TERMINAL.json",
+   "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
+  },
+  "guard_dispatch": {
+   "epoch": 1795148773.2072437,
+   "path": "devin/evidence/b_runtime/root_03/guard/GUARD_DISPATCH.json",
+   "sha256": "26854b2b9c8084ab89610f41efb38bb873e0b4faa2fd35682e206bd09cbb964f"
+  },
+  "worker_opened": {
+   "path": "devin/evidence/b_runtime/root_03/WORKER_OPENED.json",
+   "processing_stop_epoch": 1795152888.2906876,
+   "sha256": "fcb7f25fa183f8cc5df045762a1ebd451636056f41851070e4084bed6c80d249"
+  }
+ },
+ "root": "feasibility-003 (root_03)",
+ "schema": "b-root03-lease-correction-v1"
+}

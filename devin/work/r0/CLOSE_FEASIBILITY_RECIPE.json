@@ -1,0 +1,23 @@
+{
+  "schema": "r0-closeout-feasibility-v1",
+  "observed_utc": "2026-11-20T10:00Z",
+  "method": "Unmodified reports/ab_b/B02b/near_goal_intervention/colab/summarize_conditional_pilot.py executed on a staged Windows-era tree (/tmp/broot: scripts/ + a/b/{reports,research} + .runtime/ab_b_local_20261110) resolving ROOT/TASK/HOST exactly as the original layout. Staged HOME/PILOT_PLAN_001.json = prospective/CONDITIONAL_PLAN_001.json (frozen plan, physical_scope CONDITIONAL_VETO_ONLY, denominator 8). INDEPENDENT_AUDIT.json inputs: root_01<-devin/evidence/b_runtime/root_01_transport_02/INDEPENDENT_AUDIT.json (audit.root==plan.roots[0] byte-equal), root_02, root_03<-devin/work/b/root_03/INDEPENDENT_AUDIT.json. Directory named root_01 (not root_01_transport_02) because INTENT/CONTROLLER_FINAL for the failed first transport is genuinely absent from all evidence (B flag); the audit root identity is unaffected.",
+  "result": {
+    "disposition": "CLOSE_FEASIBILITY_RECIPE",
+    "roots_independently_audited": 3,
+    "verified_rows": 24,
+    "planned_episodes": 64,
+    "early_stopped_unexecuted": 40,
+    "observed_lease_seconds": 6709.3979296684265,
+    "charges": {
+      "controls": 9744,
+      "physics_steps": 487200,
+      "fte_queries": 1642,
+      "resets": 24,
+      "native_policy_queries": 1642
+    },
+    "evidence_scope": "CONDITIONAL_OPERATIONAL_FEASIBILITY"
+  },
+  "interpretation": "Original decision logic reproduced: CLOSE_FEASIBILITY_RECIPE confirmed from the three independently audited roots \u2014 feasibility-004..008 remain unopened (40 cells never executed). No new launches performed.",
+  "summary_report_sha256": "8f97f971e3d8723382cc77c438c889ef4beb12762c91a0ae5efecdd83e19106b"
+}

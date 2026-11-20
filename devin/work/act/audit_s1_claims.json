@@ -1,0 +1,918 @@
+{
+  "audit": "offline_s1_source_audit_reproduction",
+  "checks": [
+    {
+      "name": "nodes are unique",
+      "expected": 18,
+      "actual": 18,
+      "ok": true
+    },
+    {
+      "name": "node count",
+      "expected": 18,
+      "actual": 18,
+      "ok": true
+    },
+    {
+      "name": "input_hashes count",
+      "expected": 55,
+      "actual": 55,
+      "ok": true,
+      "detail": "original Windows run-path hashes; original files are not vendored, so identity is count+shape only"
+    },
+    {
+      "name": "input hash shape",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "record bundle hash shape",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "group sizes",
+      "expected": {
+        "local": 1,
+        "student": 9,
+        "diffusion": 8
+      },
+      "actual": {
+        "local": 1,
+        "student": 9,
+        "diffusion": 8
+      },
+      "ok": true
+    },
+    {
+      "name": "total records",
+      "expected": 25500,
+      "actual": 25500,
+      "ok": true
+    },
+    {
+      "name": "total valid",
+      "expected": 25196,
+      "actual": 25196,
+      "ok": true
+    },
+    {
+      "name": "total successes",
+      "expected": 4290,
+      "actual": 4290,
+      "ok": true
+    },
+    {
+      "name": "local records/valid/successes",
+      "expected": [
+        900,
+        900,
+        468
+      ],
+      "actual": [
+        900,
+        900,
+        468
+      ],
+      "ok": true
+    },
+    {
+      "name": "student records/valid/successes",
+      "expected": [
+        23400,
+        23112,
+        3724
+      ],
+      "actual": [
+        23400,
+        23112,
+        3724
+      ],
+      "ok": true
+    },
+    {
+      "name": "diffusion records/valid/successes",
+      "expected": [
+        1200,
+        1184,
+        98
+      ],
+      "actual": [
+        1200,
+        1184,
+        98
+      ],
+      "ok": true
+    },
+    {
+      "name": "verification record_count matches recomputed",
+      "expected": 25500,
+      "actual": 25500,
+      "ok": true
+    },
+    {
+      "name": "verification source_files_checked matches input_hashes",
+      "expected": 55,
+      "actual": 55,
+      "ok": true
+    },
+    {
+      "name": "quantitative_template_fields equals quoted_values entries",
+      "expected": 19,
+      "actual": 19,
+      "ok": true
+    },
+    {
+      "name": "student_records rows",
+      "expected": 23400,
+      "actual": 23400,
+      "ok": true
+    },
+    {
+      "name": "student valid / excluded",
+      "expected": [
+        23112,
+        288
+      ],
+      "actual": [
+        23112,
+        288
+      ],
+      "ok": true
+    },
+    {
+      "name": "per-node student counts match source_audit",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": {
+        "current_support_101": {
+          "csv": [
+            2600,
+            2568,
+            446
+          ],
+          "audit": [
+            2600,
+            2568,
+            446
+          ]
+        },
+        "current_support_202": {
+          "csv": [
+            2600,
+            2568,
+            371
+          ],
+          "audit": [
+            2600,
+            2568,
+            371
+          ]
+        },
+        "current_support_303": {
+          "csv": [
+            2600,
+            2568,
+            510
+          ],
+          "audit": [
+            2600,
+            2568,
+            510
+          ]
+        },
+        "random_101": {
+          "csv": [
+            2600,
+            2568,
+            364
+          ],
+          "audit": [
+            2600,
+            2568,
+            364
+          ]
+        },
+        "random_202": {
+          "csv": [
+            2600,
+            2568,
+            517
+          ],
+          "audit": [
+            2600,
+            2568,
+            517
+          ]
+        },
+        "random_303": {
+          "csv": [
+            2600,
+            2568,
+            391
+          ],
+          "audit": [
+            2600,
+            2568,
+            391
+          ]
+        },
+        "stratified_101": {
+          "csv": [
+            2600,
+            2568,
+            545
+          ],
+          "audit": [
+            2600,
+            2568,
+            545
+          ]
+        },
+        "stratified_202": {
+          "csv": [
+            2600,
+            2568,
+            264
+          ],
+          "audit": [
+            2600,
+            2568,
+            264
+          ]
+        },
+        "stratified_303": {
+          "csv": [
+            2600,
+            2568,
+            316
+          ],
+          "audit": [
+            2600,
+            2568,
+            316
+          ]
+        }
+      }
+    },
+    {
+      "name": "pooled act_a0 valid successes",
+      "expected": 2133,
+      "actual": 2133,
+      "ok": true
+    },
+    {
+      "name": "pooled act_a0 valid",
+      "expected": 11556,
+      "actual": 11556,
+      "ok": true
+    },
+    {
+      "name": "pooled act_a2 valid successes",
+      "expected": 1591,
+      "actual": 1591,
+      "ok": true
+    },
+    {
+      "name": "pooled act_a2 valid",
+      "expected": 11556,
+      "actual": 11556,
+      "ok": true
+    },
+    {
+      "name": "13 goal locations",
+      "expected": 13,
+      "actual": 13,
+      "ok": true,
+      "detail": [
+        "home",
+        "target_x_m010",
+        "target_x_m020",
+        "target_x_m030",
+        "target_x_p010",
+        "target_x_p020",
+        "target_x_p030",
+        "target_y_m010",
+        "target_y_m020",
+        "target_y_m030",
+        "target_y_p010",
+        "target_y_p020",
+        "target_y_p030"
+      ]
+    },
+    {
+      "name": "18 variant cells of 1300 each",
+      "expected": [
+        1300
+      ],
+      "actual": [
+        1300
+      ],
+      "ok": true
+    },
+    {
+      "name": "student_regions macro rates reproduce",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "72 rows"
+    },
+    {
+      "name": "student_summary means/sd reproduce",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": {
+        "current_support/act_a0/home": true,
+        "current_support/act_a0/interp10": true,
+        "current_support/act_a0/train20": true,
+        "current_support/act_a0/extra30": true,
+        "random/act_a0/home": true,
+        "random/act_a0/interp10": true,
+        "random/act_a0/train20": true,
+        "random/act_a0/extra30": true,
+        "stratified/act_a0/home": true,
+        "stratified/act_a0/interp10": true,
+        "stratified/act_a0/train20": true,
+        "stratified/act_a0/extra30": true,
+        "current_support/act_a2/home": true,
+        "current_support/act_a2/interp10": true,
+        "current_support/act_a2/train20": true,
+        "current_support/act_a2/extra30": true,
+        "random/act_a2/home": true,
+        "random/act_a2/interp10": true,
+        "random/act_a2/train20": true,
+        "random/act_a2/extra30": true,
+        "stratified/act_a2/home": true,
+        "stratified/act_a2/interp10": true,
+        "stratified/act_a2/train20": true,
+        "stratified/act_a2/extra30": true
+      }
+    },
+    {
+      "name": "8 quoted regional percentages",
+      "expected": {
+        "act_a0_current_support_home": "33.33",
+        "act_a2_current_support_home": "23.81",
+        "act_a0_stratified_home": "26.19",
+        "act_a2_stratified_home": "16.67",
+        "act_a0_random_extra30": "10.96",
+        "act_a0_stratified_extra30": "10.71",
+        "act_a2_random_extra30": "8.78",
+        "act_a2_stratified_extra30": "8.61"
+      },
+      "actual": {
+        "act_a0_current_support_home": "33.33",
+        "act_a2_current_support_home": "23.81",
+        "act_a0_stratified_home": "26.19",
+        "act_a2_stratified_home": "16.67",
+        "act_a0_random_extra30": "10.96",
+        "act_a0_stratified_extra30": "10.71",
+        "act_a2_random_extra30": "8.78",
+        "act_a2_stratified_extra30": "8.61"
+      },
+      "ok": true
+    },
+    {
+      "name": "quoted student totals",
+      "expected": [
+        "23,400",
+        "23,112",
+        "288"
+      ],
+      "actual": [
+        "23,400",
+        "23,112",
+        "288"
+      ],
+      "ok": true
+    },
+    {
+      "name": "quoted pooled counts",
+      "expected": [
+        "2133",
+        "11,556",
+        "1591",
+        "7"
+      ],
+      "actual": [
+        "2133",
+        "11,556",
+        "1591",
+        "7"
+      ],
+      "ok": true
+    },
+    {
+      "name": "local contrast target_x_p020 act_a0 vs diffusion fields",
+      "expected": {
+        "pairs": 100,
+        "gain": 52,
+        "loss": 4,
+        "difference_pp": 48.0,
+        "p": 1.1008055578187737e-11,
+        "holm_p": 3.302416673456321e-11
+      },
+      "actual": {
+        "pairs": 100,
+        "gain": 52,
+        "loss": 4,
+        "difference_pp": 48.0,
+        "p": 1.1008055578187737e-11,
+        "holm_p": 3.302416673456321e-11
+      },
+      "ok": true
+    },
+    {
+      "name": "local target_x_p020 difference_pp",
+      "expected": 48.0,
+      "actual": 48.0,
+      "ok": true
+    },
+    {
+      "name": "local target_x_p020 exact P",
+      "expected": 1.1008055578187737e-11,
+      "actual": 1.1008055578187737e-11,
+      "ok": true
+    },
+    {
+      "name": "local contrast target_x_p020 act_a2 vs diffusion fields",
+      "expected": {
+        "pairs": 100,
+        "gain": 49,
+        "loss": 8,
+        "difference_pp": 41.0,
+        "p": 2.7168525665310916e-08,
+        "holm_p": 5.433705133062183e-08
+      },
+      "actual": {
+        "pairs": 100,
+        "gain": 49,
+        "loss": 8,
+        "difference_pp": 41.0,
+        "p": 2.7168525665310916e-08,
+        "holm_p": 5.433705133062183e-08
+      },
+      "ok": true
+    },
+    {
+      "name": "local target_x_p020 difference_pp",
+      "expected": 41.0,
+      "actual": 41.0,
+      "ok": true
+    },
+    {
+      "name": "local target_x_p020 exact P",
+      "expected": 2.7168525665310916e-08,
+      "actual": 2.7168525665310916e-08,
+      "ok": true
+    },
+    {
+      "name": "local contrast joint_x_p020 act_a2 vs diffusion fields",
+      "expected": {
+        "pairs": 100,
+        "gain": 43,
+        "loss": 15,
+        "difference_pp": 28.0,
+        "p": 0.0003069470155465659,
+        "holm_p": 0.0003069470155465659
+      },
+      "actual": {
+        "pairs": 100,
+        "gain": 43,
+        "loss": 15,
+        "difference_pp": 28.0,
+        "p": 0.0003069470155465659,
+        "holm_p": 0.0003069470155465659
+      },
+      "ok": true
+    },
+    {
+      "name": "local joint_x_p020 difference_pp",
+      "expected": 28.0,
+      "actual": 28.0,
+      "ok": true
+    },
+    {
+      "name": "local joint_x_p020 exact P",
+      "expected": 0.0003069470155465659,
+      "actual": 0.0003069470155465659,
+      "ok": true
+    },
+    {
+      "name": "local Holm-adjusted P",
+      "expected": [
+        3.302416673456321e-11,
+        5.433705133062183e-08,
+        0.0003069470155465659
+      ],
+      "actual": [
+        3.302416673456321e-11,
+        5.433705133062183e-08,
+        0.0003069470155465659
+      ],
+      "ok": true,
+      "detail": "family of 3, planned before confirmation"
+    },
+    {
+      "name": "diffusion seed 4301 fields",
+      "expected": {
+        "short_success": 6,
+        "long_success": 13,
+        "valid": 148,
+        "gain": 10,
+        "loss": 3,
+        "difference_pp": 4.72972972972973,
+        "p": 0.09228515625,
+        "holm_p": 0.09228515625
+      },
+      "actual": {
+        "short_success": 6,
+        "long_success": 13,
+        "valid": 148,
+        "gain": 10,
+        "loss": 3,
+        "difference_pp": 4.72972972972973,
+        "p": 0.09228515625,
+        "holm_p": 0.09228515625
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion 4301 difference_pp",
+      "expected": 4.7297297297,
+      "actual": 4.7297297297,
+      "ok": true
+    },
+    {
+      "name": "diffusion 4301 exact P",
+      "expected": 0.09228515625,
+      "actual": 0.09228515625,
+      "ok": true
+    },
+    {
+      "name": "diffusion seed 4302 fields",
+      "expected": {
+        "short_success": 4,
+        "long_success": 21,
+        "valid": 148,
+        "gain": 19,
+        "loss": 2,
+        "difference_pp": 11.486486486486486,
+        "p": 0.00022125244140625,
+        "holm_p": 0.00066375732421875
+      },
+      "actual": {
+        "short_success": 4,
+        "long_success": 21,
+        "valid": 148,
+        "gain": 19,
+        "loss": 2,
+        "difference_pp": 11.486486486486486,
+        "p": 0.00022125244140625,
+        "holm_p": 0.00066375732421875
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion 4302 difference_pp",
+      "expected": 11.4864864865,
+      "actual": 11.4864864865,
+      "ok": true
+    },
+    {
+      "name": "diffusion 4302 exact P",
+      "expected": 0.00022125244140625,
+      "actual": 0.00022125244140625,
+      "ok": true
+    },
+    {
+      "name": "diffusion seed 4303 fields",
+      "expected": {
+        "short_success": 4,
+        "long_success": 18,
+        "valid": 148,
+        "gain": 16,
+        "loss": 2,
+        "difference_pp": 9.45945945945946,
+        "p": 0.001312255859375,
+        "holm_p": 0.00262451171875
+      },
+      "actual": {
+        "short_success": 4,
+        "long_success": 18,
+        "valid": 148,
+        "gain": 16,
+        "loss": 2,
+        "difference_pp": 9.45945945945946,
+        "p": 0.001312255859375,
+        "holm_p": 0.00262451171875
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion 4303 difference_pp",
+      "expected": 9.4594594595,
+      "actual": 9.4594594595,
+      "ok": true
+    },
+    {
+      "name": "diffusion 4303 exact P",
+      "expected": 0.001312255859375,
+      "actual": 0.001312255859375,
+      "ok": true
+    },
+    {
+      "name": "diffusion seed 4304 fields",
+      "expected": {
+        "short_success": 5,
+        "long_success": 27,
+        "valid": 148,
+        "gain": 24,
+        "loss": 2,
+        "difference_pp": 14.864864864864865,
+        "p": 1.049041748046875e-05,
+        "holm_p": 4.1961669921875e-05
+      },
+      "actual": {
+        "short_success": 5,
+        "long_success": 27,
+        "valid": 148,
+        "gain": 24,
+        "loss": 2,
+        "difference_pp": 14.864864864864865,
+        "p": 1.049041748046875e-05,
+        "holm_p": 4.1961669921875e-05
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion 4304 difference_pp",
+      "expected": 14.8648648649,
+      "actual": 14.8648648649,
+      "ok": true
+    },
+    {
+      "name": "diffusion 4304 exact P",
+      "expected": 1.049041748046875e-05,
+      "actual": 1.049041748046875e-05,
+      "ok": true
+    },
+    {
+      "name": "diffusion Holm-adjusted P",
+      "expected": [
+        0.09228515625,
+        0.00066375732421875,
+        0.00262451171875,
+        4.1961669921875e-05
+      ],
+      "actual": [
+        0.09228515625,
+        0.00066375732421875,
+        0.00262451171875,
+        4.1961669921875e-05
+      ],
+      "ok": true,
+      "detail": "family of 4 optimizer seeds"
+    },
+    {
+      "name": "diffusion node successes equal contrast short/long",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "recipe pooled percentages",
+      "expected": [
+        "3.21",
+        "13.34",
+        "10.14"
+      ],
+      "actual": [
+        "3.21",
+        "13.34",
+        "10.14"
+      ],
+      "ok": true
+    },
+    {
+      "name": "local confirmation cells",
+      "expected": [
+        900,
+        468
+      ],
+      "actual": [
+        900,
+        468
+      ],
+      "ok": true
+    },
+    {
+      "name": "manuscript cell counts",
+      "expected": {
+        "act_a0/home": 79,
+        "act_a2/home": 74,
+        "diffusion/home": 83,
+        "act_a0/target_x_p020": 22,
+        "act_a2/target_x_p020": 29,
+        "diffusion/target_x_p020": 70,
+        "act_a0/joint_x_p020": 13,
+        "act_a2/joint_x_p020": 35,
+        "diffusion/joint_x_p020": 63
+      },
+      "actual": {
+        "act_a0/home": 79,
+        "act_a0/joint_x_p020": 13,
+        "act_a0/target_x_p020": 22,
+        "act_a2/home": 74,
+        "act_a2/joint_x_p020": 35,
+        "act_a2/target_x_p020": 29,
+        "diffusion/home": 83,
+        "diffusion/joint_x_p020": 63,
+        "diffusion/target_x_p020": 70
+      },
+      "ok": true
+    },
+    {
+      "name": "models favouring A0",
+      "expected": 7,
+      "actual": 7,
+      "ok": true
+    },
+    {
+      "name": "models favouring A2",
+      "expected": [
+        "random/303",
+        "stratified/303"
+      ],
+      "actual": [
+        "random/303",
+        "stratified/303"
+      ],
+      "ok": true,
+      "detail": "manuscript names the stratified group 'balanced'"
+    },
+    {
+      "name": "selected checkpoint steps",
+      "expected": {
+        "2000": 2,
+        "3000": 5,
+        "4000": 2
+      },
+      "actual": {
+        "3000": 5,
+        "4000": 2,
+        "2000": 2
+      },
+      "ok": true
+    },
+    {
+      "name": "all runs completed 5000 updates",
+      "expected": [
+        "5000"
+      ],
+      "actual": [
+        "5000"
+      ],
+      "ok": true
+    },
+    {
+      "name": "9 training runs",
+      "expected": 9,
+      "actual": 9,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: local cells",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: shift cells",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: joint cells",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: pp differences",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: adjusted Ps",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: student totals",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: pooled A0",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: pooled A2",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: A0 favoured",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: selection steps",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: recipe means",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: recipe delta",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: 900 episodes",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: expert gate",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: pool",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript text: student selection",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript recipe row 4301",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript recipe row 4302",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript recipe row 4303",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "manuscript recipe row 4304",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "claims_not_recomputable_in_clone": [
+    "248-attempt expert collection split 172 train / 38 validation / 38 test and 243 accepted",
+    "composition of the 40-trajectory training pool (24 home + 4 per target)",
+    "per-student 20-trajectory selections and shared normalization inputs",
+    "55 input_hashes (original Windows run paths; originals not vendored)"
+  ],
+  "scope": "compact vendored evidence: source_audit.json, quoted_values.json, verification.json and tables/*.csv; original 25,500 episode JSONs are not in this checkout",
+  "verdict": "PASS"
+}

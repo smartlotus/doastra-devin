@@ -1,0 +1,264 @@
+{
+ "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED",
+ "rows": [
+  {
+   "root": "feasibility-003",
+   "seed": 954111001,
+   "arm": "original",
+   "status": "SUCCESS",
+   "controls": 170,
+   "assigned_step": null,
+   "exposure": "NO_INTERVENTION",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 170,
+    "physics_steps": 8500,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 29,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 29
+   },
+   "seconds": 62.521655624999994,
+   "trace": {
+    "bytes": 76900,
+    "sha256": "c4859b324025dcca0d458b0848c3099496b779545239f80e6a9681ac856bc976"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111001,
+   "arm": "fixed_sibling",
+   "status": "SUCCESS",
+   "controls": 520,
+   "assigned_step": 120,
+   "exposure": "DELIVERED",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 520,
+    "physics_steps": 26000,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 88,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 88
+   },
+   "seconds": 181.81142092300001,
+   "trace": {
+    "bytes": 234730,
+    "sha256": "f9ec2b2fe687123366dc976ea57f0e06c07b9fe27c33bb12ecdce680ccd6193d"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111001,
+   "arm": "random_sibling",
+   "status": "SUCCESS",
+   "controls": 364,
+   "assigned_step": 96,
+   "exposure": "DELIVERED",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 364,
+    "physics_steps": 18200,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 62,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 62
+   },
+   "seconds": 127.04524697099998,
+   "trace": {
+    "bytes": 164744,
+    "sha256": "69a7aa6e463c67e9413b9988d3901f4f4dea2f315dffff345646a2e16f598912"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111001,
+   "arm": "fixed_reflected",
+   "status": "SUCCESS",
+   "controls": 230,
+   "assigned_step": 120,
+   "exposure": "DELIVERED",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 230,
+    "physics_steps": 11500,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 40,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 40
+   },
+   "seconds": 81.25113868899996,
+   "trace": {
+    "bytes": 104896,
+    "sha256": "a62e83ca1b8bdbdc8c8a7627788c81f1208e3fcf44934d6aae3f35c70bdb49de"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111002,
+   "arm": "original",
+   "status": "SUCCESS",
+   "controls": 336,
+   "assigned_step": null,
+   "exposure": "NO_INTERVENTION",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 336,
+    "physics_steps": 16800,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 56,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 56
+   },
+   "seconds": 118.4791512490001,
+   "trace": {
+    "bytes": 150838,
+    "sha256": "94ec09de2921b86c004c8377307db8650abf048bcdf6a1f5e9732422fe9cfd79"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111002,
+   "arm": "fixed_sibling",
+   "status": "TIMEOUT",
+   "controls": 1000,
+   "assigned_step": 120,
+   "exposure": "DELIVERED",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 1000,
+    "physics_steps": 50000,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 168,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 168
+   },
+   "seconds": 350.23766459399985,
+   "trace": {
+    "bytes": 448165,
+    "sha256": "a6c6d06bef1b5ad4902fbbe88b06bb101dc0a77c7765d6d61c0c45cdc62a5f46"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111002,
+   "arm": "random_sibling",
+   "status": "TIMEOUT",
+   "controls": 1000,
+   "assigned_step": 96,
+   "exposure": "DELIVERED",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 1000,
+    "physics_steps": 50000,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 168,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 168
+   },
+   "seconds": 343.7244970449999,
+   "trace": {
+    "bytes": 448528,
+    "sha256": "5766b74259d66323edd18dcd2789346a64cd742879c8e4097f428f9629cccf56"
+   }
+  },
+  {
+   "root": "feasibility-003",
+   "seed": 954111002,
+   "arm": "fixed_reflected",
+   "status": "TIMEOUT",
+   "controls": 1000,
+   "assigned_step": 120,
+   "exposure": "DELIVERED",
+   "initial_observation_sha256": "8333e21f7127c3fe7456fed14697d3ecb45055557d3e2e6f2115835047cf1049",
+   "technical_error": null,
+   "pending": null,
+   "charges": {
+    "controls": 1000,
+    "physics_steps": 50000,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 168,
+    "resets": 1,
+    "optimizer_updates": 0,
+    "native_policy_queries": 168
+   },
+   "seconds": 352.82810018199984,
+   "trace": {
+    "bytes": 447174,
+    "sha256": "4f0975eb853ae3d8ec01f619ff032969e151f005f9b6c8d2de5a6f7261da0102"
+   }
+  }
+ ],
+ "missing": [],
+ "counts": {
+  "controls": 4620,
+  "physics_steps": 231000,
+  "teacher_queries": 0,
+  "teacher_nfe": 0,
+  "fte_queries": 779,
+  "resets": 8,
+  "optimizer_updates": 0,
+  "native_policy_queries": 779
+ },
+ "pending": null,
+ "full_run_completeness": "COMPLETE",
+ "root": {
+  "id": "feasibility-003",
+  "role": "REGISTERED_PROSPECTIVE_SEED",
+  "cohort": "feasibility",
+  "reset_seed": 2068111802,
+  "physical_reset_sha256": "764114d04951296b00bdfda15adcd381340544f43b877ee3fcf478ebdb837ef0",
+  "native_vector_sha256": "067a00124c3cc475d7ef348779ca7cd308b4f444ef1b05ffd4d06ea06e56a278"
+ },
+ "status_at_provider": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+ "archive": {
+  "file_id": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK",
+  "bytes": 2119680,
+  "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
+ },
+ "release": {
+  "endpoint": "gpu-t4-s-usw1b3-10ovlmr96rwuh",
+  "notebook_uuid": "c1571cbe-94ce-454b-9970-5584ab28f8a0",
+  "requested_epoch": 1795148773.2072437,
+  "absence_observed_epoch": 1795152888.2906876,
+  "observed_epoch": 1795152888.2906876,
+  "status": "RELEASE_CONFIRMED",
+  "errors": [],
+  "cloud_self_release_verified": false,
+  "provenance": "epochs derived from vendored GUARD_DISPATCH/WORKER_OPENED receipts (INTENT/CONTROLLER_FINAL not in evidence)"
+ },
+ "paid_lease_seconds": 4115.083443880081,
+ "active_worker_seconds": 1933.946043729782,
+ "predecessor_transport_seconds": 0,
+ "time_caps_pass": true,
+ "unknown_original_g03_g04": 50
+}

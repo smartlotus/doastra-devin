@@ -16,14 +16,14 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 35286359,
+  "logical_bytes": 35430971,
   "group_bytes": {
     "act": 14290106,
-    "shared": 230519,
-    "b": 276645,
+    "shared": 231572,
+    "b": 390497,
+    "papers": 543891,
     "s1": 15528661,
     "recovery": 4048247,
-    "papers": 514184,
     "a": 397997
   },
   "files": [
@@ -48,8 +48,8 @@
     {
       "path": "devin/evidence/DRIVE_INDEX.json",
       "group": "shared",
-      "bytes": 11936,
-      "sha256": "7ff650fc4a1388234ba5ece67753bb052132890851f0f8af5ec416c3c605043e"
+      "bytes": 12989,
+      "sha256": "d334a0bb3424526ae726ff8da684ce4e0574fb5271382813547af624f2ead80c"
     },
     {
       "path": "devin/evidence/EXTERNAL_INPUTS.json",
@@ -92,6 +92,27 @@
       "bytes": 471,
       "sha256": "6c1cb624b17add2be06f404a3ed8fac3d00b2700d261787ceae903798f99505e",
       "group": "b"
+    },
+    {
+      "path": "devin/evidence/b_runtime/ab_b_local_20261110/MANIFEST.json",
+      "group": "b",
+      "bytes": 102782,
+      "sha256": "4eeb5ee83e2347ef916212e1bb078dfe1133ad33b544a81b4c29dbceb029479f",
+      "note": "383-member Drive manifest (blobs on codex/devin-r0 branch)"
+    },
+    {
+      "path": "devin/evidence/b_runtime/colab_20261120/MANIFEST.json",
+      "group": "b",
+      "bytes": 2849,
+      "sha256": "db61b89c607cbbb7161ec2e9d62b95467afba3ca6ad4e2b0d664efa3ff8eb8c9",
+      "note": "Colab AB_B 2026-11-20 delivery manifest (blobs on codex/devin-r0)"
+    },
+    {
+      "path": "devin/evidence/b_runtime/colab_20261120/T4_QUAL.json",
+      "group": "b",
+      "bytes": 996,
+      "sha256": "d1cb37bdc84e1aae0f3654d5a2804c5ad94e4614e8eb4153e0f76acdc5cdfe8e",
+      "note": "Colab T4 env qual receipt"
     },
     {
       "path": "devin/evidence/b_runtime/near_goal_colab_causal_prefix_001/ARCHIVE_ACCEPTANCE.json",
@@ -268,6 +289,13 @@
       "sha256": "bef4a7c4d5e19e8c0663c2d81e083ca69276d991fe373225ff516cc40e822f25"
     },
     {
+      "path": "devin/evidence/b_runtime/root_03/INDEPENDENT_AUDIT.json",
+      "group": "b",
+      "bytes": 7225,
+      "sha256": "9acbc7193429f84b786b93117bd0c432b6929dbd86f457e31822c8c2d31f4f0c",
+      "note": "root_03 independent audit produced on codex/devin-b"
+    },
+    {
       "path": "devin/evidence/b_runtime/root_03/STAGE_VERIFIED.json",
       "group": "b",
       "bytes": 412,
@@ -302,6 +330,13 @@
       "group": "shared",
       "bytes": 3427,
       "sha256": "4e58a551d4ade2bcfb8938dafcec87cd7390b2adaee8b173911e9ca936491d04"
+    },
+    {
+      "path": "devin/evidence/paper20261105_provenance/MANIFEST_MAP.json",
+      "group": "papers",
+      "bytes": 29559,
+      "sha256": "57c4e03ddfebc7d18f2d9e0bdc196a64dc358ec8f520818b60c35f064415b577",
+      "note": "134 verify_manuscript provenance path\u2192member map (bundle on codex/devin-r0)"
     },
     {
       "path": "devin/evidence/verify.py",
@@ -672,8 +707,8 @@
     {
       "path": "papers/20261105_strong_model_comparison/manuscript.tex",
       "group": "papers",
-      "bytes": 25459,
-      "sha256": "7437324774918626ba337fda352640eaec72a3a1a013281e87128ae4d427cc7c"
+      "bytes": 25607,
+      "sha256": "0f9b4c7cacb0772c9944773ff5892b6e65bcf994854769bd7ed7927152ee9153"
     },
     {
       "path": "papers/20261105_strong_model_comparison/tables/act.tex",
@@ -5163,5 +5198,110 @@
       "bytes": 4484,
       "sha256": "0adeb0b898267734ede7cd75b10a7eca4942e90620eaf3af2e60a7c0db489e9b"
     }
-  ]
+  ],
+  "remote_blobs": {
+    "devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz": {
+      "bytes": 36359731,
+      "sha256": "675f9b81bd8c3d3d69b189cb5b191e863ad48b71a265ae831d76453ea0905ecb",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/a_runtime/inputs/NATIVE.tar": {
+      "bytes": 5335040,
+      "sha256": "a0adc50522d82fdcde2a37490ae75cae7dfd06c79657715a9704fb62ca22307a",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/a_runtime/inputs/PROCESS.tar": {
+      "bytes": 921600,
+      "sha256": "abddb68c50c4d1037666ecff7261b7c9fd8926eec26de7901025f162ac8d0537",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/act_runtime/act_cli/EVIDENCE.tar.xz": {
+      "parts": 9,
+      "bytes": 440716760,
+      "sha256": "93c564722d2cfbef87082047608dbdac5855130478f2e57a700cc27f0f129766",
+      "reassemble": "cat devin/evidence/act_runtime/act_cli/EVIDENCE.tar.xz.part-* > EVIDENCE.tar.xz",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/act_runtime/act_cli/NPZ.tar.gz": {
+      "bytes": 5637682,
+      "sha256": "a7494a0d72c4214ebb50950ae2adc360ae892880d70e2690ff51babe37e3ff5f",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/act_runtime/recovery_npz/RECOVERY_NPZ.tar.gz": {
+      "bytes": 50133419,
+      "sha256": "d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz": {
+      "parts": [
+        "EVIDENCE.tar.xz.part-aa",
+        "EVIDENCE.tar.xz.part-ab",
+        "EVIDENCE.tar.xz.part-ac"
+      ],
+      "bytes": 108133940,
+      "sha256": "c554b58d49564bd9ac9f465b9896fb79401a28ed1218c55a60df90354f5c0d63",
+      "reassemble": "cat EVIDENCE.tar.xz.part-* > EVIDENCE.tar.xz",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/CAUSAL_PREFIX.tar": {
+      "bytes": 460800,
+      "sha256": "c644f630481c8298b37b745d15cc6bce2032bccd5265c682a2da79670d5b49e0",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/FEAS_R01.tar": {
+      "bytes": 1986560,
+      "sha256": "57d73f9c435535670b8df8bcb575b8baba592b475338f292251151848a056832",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/FEAS_R02.tar": {
+      "bytes": 409600,
+      "sha256": "361a86416234e680ac35df67ccc676e558873cec53d6ab6b641eae64ac57c172",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/FEAS_R03.tar": {
+      "bytes": 2119680,
+      "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/NATIVE_PREFIX_1.tar": {
+      "bytes": 10240,
+      "sha256": "7fb647dac9718579466a1b0319cbcc1c0548a80aea055b7193f5b53e7a2c4926",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/NATIVE_PREFIX_2.tar": {
+      "bytes": 30720,
+      "sha256": "6635a0842ac3b83a1ddf2740a32931d9a0d238ce0b9ae35e7b13d1de711a1f21",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/NATIVE_PREFIX_3.tar": {
+      "bytes": 10240,
+      "sha256": "2286a2855a74fd9940c0040c3ca821a02e8422e875017ab0fa2b7bf2d7bb2c27",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/NEAR_GOAL.tar": {
+      "bytes": 778240,
+      "sha256": "b018485b2100640cffbf15b0de5e7522b87df0c79bdfccfaaa353d6d79290cb6",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/colab_20261120/RENDER_PROFILE.tar": {
+      "bytes": 94,
+      "sha256": "787c371d4c1917214a1964ad061340fe208750b8dc5cd10e19dee24eacca6d3d",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/b_runtime/root_03/ARCHIVE.tar": {
+      "bytes": 2119680,
+      "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/paper20261105_extras/EVIDENCE.tar.xz": {
+      "bytes": 318216,
+      "sha256": "4a9daf5127754a19777298e0d663beecf7e8400ec4e5ff1d4a3d5200102f16e0",
+      "vendored_on": "codex/devin-r0"
+    },
+    "devin/evidence/paper20261105_provenance/EVIDENCE.tar.xz": {
+      "bytes": 19656512,
+      "sha256": "7225e58c264484af7272478650e9ec2604fa7f9dcc19fc5cb3277a40e684e4fb",
+      "vendored_on": "codex/devin-r0"
+    }
+  }
 }

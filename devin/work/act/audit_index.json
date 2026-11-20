@@ -1,0 +1,152 @@
+{
+ "index": "act-lane offline audit coverage",
+ "generated_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+ "branch": "codex/devin-act",
+ "packages": [
+  {
+   "id": "pkg1",
+   "claim_family": "ACT registered ledger",
+   "script": "devin/work/act/audit_act_ledger.py",
+   "report": "devin/work/act/AUDIT.md",
+   "json": "devin/work/act/audit_act_ledger.json",
+   "checks": "partition + group table + 8 cross-checks",
+   "not_recomputable": 0,
+   "status": "PASS",
+   "delivered_by": "devin-2c6a7da21aa34f1fb7c152e56d6765f2",
+   "delivered_at_sha": "2b6261a"
+  },
+  {
+   "id": "pkg2",
+   "claim_family": "S1 source_audit.json claims",
+   "script": "devin/work/act/audit_s1_claims.py",
+   "report": "devin/work/act/AUDIT_S1.md",
+   "json": "devin/work/act/audit_s1_claims.json",
+   "checks": 81,
+   "not_recomputable": 4,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+   "delivered_at_sha": "313d3ae"
+  },
+  {
+   "id": "pkg3",
+   "claim_family": "recovery measurement package",
+   "script": "devin/work/act/audit_recovery_claims.py",
+   "report": "devin/work/act/AUDIT_RECOVERY.md",
+   "json": "devin/work/act/audit_recovery_claims.json",
+   "checks": 84,
+   "not_recomputable": 0,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+   "delivered_at_sha": "254856f"
+  },
+  {
+   "id": "pkg4",
+   "claim_family": "F4 stratum + sensitivity grid + checkpoint chain",
+   "script": "devin/work/act/audit_f4_claims.py",
+   "report": "devin/work/act/AUDIT_F4.md",
+   "json": "devin/work/act/audit_f4_claims.json",
+   "checks": 58,
+   "not_recomputable": 6,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+   "delivered_at_sha": "56c94c9"
+  },
+  {
+   "id": "pkg5",
+   "claim_family": "SmolVLA pilot + pi0 comparison line",
+   "script": "devin/work/act/audit_smol_claims.py",
+   "report": "devin/work/act/AUDIT_SMOL.md",
+   "json": "devin/work/act/audit_smol_claims.json",
+   "checks": 102,
+   "not_recomputable": 6,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+   "delivered_at_sha": "c8d9cdc"
+  },
+  {
+   "id": "pkg6",
+   "claim_family": "consolidated audit index",
+   "script": null,
+   "report": "devin/work/act/AUDIT_INDEX.md",
+   "json": "devin/work/act/audit_index.json",
+   "checks": null,
+   "not_recomputable": 0,
+   "status": "index",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+   "delivered_at_sha": "216b39f"
+  },
+  {
+   "id": "pkg7",
+   "claim_family": "papers-group claims sweep (provenance digests, encoder-reuse tables, reproduced_* consistency)",
+   "script": "devin/work/act/audit_sweep_claims.py",
+   "report": "devin/work/act/AUDIT_SWEEP.md",
+   "json": "devin/work/act/audit_sweep_claims.json",
+   "checks": 225,
+   "not_recomputable": 8,
+   "status": "1 cosmetic finding (numerical/README.md manifest-digest drift)",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+   "delivered_at_sha": "42e3f79"
+  },
+  {
+   "id": "pkg9",
+   "claim_family": "ACT runtime archives act_055-062 episode receipts + ACT_HISTORY pack",
+   "script": "devin/work/act/audit_receipts_claims.py",
+   "report": "devin/work/act/AUDIT_RECEIPTS.md",
+   "json": "devin/work/act/audit_receipts_claims.json",
+   "checks": 4304,
+   "not_recomputable": 10,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg10",
+   "claim_family": "NPZ.tar.gz episode pixel payloads + FORMAL_TERMINAL/BOOTSTRAP/MODEL_LOAD_EVENTS/meta content audit",
+   "script": "devin/work/act/audit_npz_terminal.py",
+   "report": "devin/work/act/AUDIT_NPZ.md",
+   "json": "devin/work/act/audit_npz_terminal.json",
+   "checks": 1949,
+   "not_recomputable": 3,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg11a",
+   "claim_family": "portable verify_manuscript.py run over 134 vendored provenance receipts (staged tree + path indirection)",
+   "script": "devin/work/act/verify_manuscript_portable.py",
+   "report": "devin/work/act/AUDIT_PKG11.md",
+   "json": "devin/work/act/verify_manuscript_portable.json",
+   "checks": 214,
+   "not_recomputable": 0,
+   "status": "VERDICT PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg11b",
+   "claim_family": "RECOVERY_NPZ 480-member pin binding + temporal_events + extras bundle (pi0 CHECKPOINT_INDEX, smol054 internals, recovery351 docs)",
+   "script": "devin/work/act/audit_recovery_npz.py",
+   "report": "devin/work/act/AUDIT_PKG11.md",
+   "json": "devin/work/act/audit_recovery_npz.json",
+   "checks": 24,
+   "not_recomputable": 2,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  }
+ ],
+ "totals": {
+  "packages": 9,
+  "numeric_checks": 7041,
+  "failures": 0,
+  "cosmetic_findings": 1,
+  "cumulative_not_recomputable": 39
+ },
+ "remaining_unaudited_scope": [
+  "manuscript prose numbers outside derived.json/tables (spot-checked only)",
+  "verify_manuscript.py provenance pass (134 unvendored receipts)",
+  "identity act_bytes CONTRACT source, SMOL_RUN internals, pi0 CHECKPOINT_INDEX",
+  "ACT historical counters: 48 no-revision COMMIT.json sources (39 uncovered rows + 11 batch-29 re-commits); receipt coverage now 345/384",
+  "table_loading.tex retained-model loading timings (MODEL_LOAD_EVENTS loaded-model sets verified; ms timings unrecorded)",
+  "bootstrap redraws (numpy), diffusion curve reduction, dev internals, figure pixels; npz-payload gap closed in pkg10",
+  "EVENTS.jsonl / NEURAL_EVENTS.jsonl / qualification per-event semantics (digests verified; FORMAL_TERMINAL members verified in pkg10)",
+  "ROOT_COLLECTION locator, RECOVERY351 referenced docs"
+ ]
+}

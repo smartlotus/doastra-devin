@@ -1,0 +1,75 @@
+{
+ "status": "DRIVE_CONTENT_READBACK_PASS",
+ "downloaded_utc": "2026-11-20T08:05:00Z",
+ "method": "drive/v3 alt=media via refresh-token-minted access token (client 504350426432-sj9fji8n3fl0k68pf55evnolmk8448fi)",
+ "objects": [
+  {
+   "file_id": "1NyXX9PXe8QThswEC5qjfBR_Vfl1-4fjZ",
+   "name": "doastra_act_055_b762d73d1d92870e.tar.gz",
+   "bytes": 27153064,
+   "sha256": "b762d73d1d92870efef2b072050ad68772fa7638ffcf46330928e930d30312b6"
+  },
+  {
+   "file_id": "138ESR5Nf2uGhVYoT6OPUwGOHAjMvQPv1",
+   "name": "doastra_act_056_b42236d1fc44288d.tar.gz",
+   "bytes": 31210610,
+   "sha256": "b42236d1fc44288dc1b28bf832994fb192ec90981cb1e633110a483e8ec6102b"
+  },
+  {
+   "file_id": "1-KP5caos0O55NaZYkgBAPbISKSLmgvde",
+   "name": "doastra_act_057_1f78fadb21c600c7.tar.gz",
+   "bytes": 32038480,
+   "sha256": "1f78fadb21c600c7cd1ae47246dbde73f9364c44e38be29d900aad2004d37bd7"
+  },
+  {
+   "file_id": "1pv3uLaSySlAdxG1BVCfkaNNw1_CtuAT8",
+   "name": "doastra_act_058_08ca4a77ba2a09cc.tar.gz",
+   "bytes": 27867220,
+   "sha256": "08ca4a77ba2a09ccbd23a07dd0a857f446cf4246bc8ed6039ced515018c5b5ae"
+  },
+  {
+   "file_id": "1xQoIn-rbdjSlgtG6kh7tTX6N8iOLByr4",
+   "name": "doastra_act_059_bb5dabdde65479fb.tar.gz",
+   "bytes": 367000057,
+   "sha256": "bb5dabdde65479fb518b2eb769bf232b75029f1646728c39eb8e4343414b946a"
+  },
+  {
+   "file_id": "1jQKXtMKB4ZROgoHAsKpvhRt7qXKZ8cW8",
+   "name": "doastra_act_060_a27dc2323255ffa4.tar.gz",
+   "bytes": 28391361,
+   "sha256": "a27dc2323255ffa4d7800b4d8139a7e8a8c39b33e4d678c49a88a440d77797d7"
+  },
+  {
+   "file_id": "1FK9cJ3msooIFvMa6VoQsJg5MkZCdQn6F",
+   "name": "doastra_act_061_308f2f703b103e3d.tar.gz",
+   "bytes": 37476743,
+   "sha256": "308f2f703b103e3d9d7a582d2b702e3cfa2910136133f717536382674b3d90d0"
+  },
+  {
+   "file_id": "1p4PrKjun3ZY699rYzWQiQlW9pucJm1XU",
+   "name": "doastra_act_062_8d2d084af9575488.tar.gz",
+   "bytes": 19683116,
+   "sha256": "8d2d084af9575488667362cae5ef659ac5bf9087584d4e966a9f1e7bf73c5132"
+  },
+  {
+   "file_id": "14N-w7UWie126wyzmdkj5conDLilPbhY2",
+   "name": "ab_a_native_20261108_a0adc50522d8.tar",
+   "bytes": 5335040,
+   "sha256": "a0adc50522d82fdcde2a37490ae75cae7dfd06c79657715a9704fb62ca22307a"
+  },
+  {
+   "file_id": "1bGY82QRl9EOpZf6JkGhUFBA7_pbpUrUO",
+   "name": "ab_a_process_20261108_abddb68c50c4.tar",
+   "bytes": 921600,
+   "sha256": "abddb68c50c4d1037666ecff7261b7c9fd8926eec26de7901025f162ac8d0537"
+  },
+  {
+   "file_id": "19fEsVvJL72OqA6ZZQA4JFLkjXbnOJsiX",
+   "name": "ab_a_teacher_20261108_d7ce78c8e2ee.tar",
+   "bytes": 1066270720,
+   "sha256": "d7ce78c8e2ee27311c2f34466a399eab5a60a9434bc820818cd1438f8b0963e0"
+  }
+ ],
+ "notes": "act_055-062: vendored compressed minus .npz as act_runtime evidence; native+process vendored whole; teacher (1GB safetensors weights) held off-repo as provenance, not vendored",
+ "coverage": "all 23 DRIVE_INDEX objects now downloaded byte-verified (a 13, b 2, act 8)"
+}

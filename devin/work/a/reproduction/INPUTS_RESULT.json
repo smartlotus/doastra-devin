@@ -1,0 +1,257 @@
+{
+ "status": "INPUTS_REPRODUCTION_PASS",
+ "checks": [
+  {
+   "name": "NATIVE manifest schema/kind",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "NATIVE manifest covers every member once",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "NATIVE all member digests match manifest",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "PROCESS manifest schema/kind",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "PROCESS manifest covers every member once",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "PROCESS all member digests match manifest",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "native input pin satisfied: human_env.xml",
+   "passed": true,
+   "detail": [
+    [
+     "native/inputs/source/reference/pushT-so100/chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100/human_env.xml",
+     "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a"
+    ]
+   ]
+  },
+  {
+   "name": "native input pin satisfied: info.json",
+   "passed": true,
+   "detail": [
+    [
+     "native/inputs/source/work/data/so100-pusht/meta/info.json",
+     "2d0d2e6e8053a3c6de5b6a5354d7d324ea90ddae794da7e16cce340be16fbf96"
+    ]
+   ]
+  },
+  {
+   "name": "native input pin satisfied: env_gym_ee.py",
+   "passed": true,
+   "detail": [
+    [
+     "native/inputs/source/work/pushT-so100/src/env_gym_ee.py",
+     "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284"
+    ]
+   ]
+  },
+  {
+   "name": "native input pin satisfied: helper.py",
+   "passed": true,
+   "detail": [
+    [
+     "native/inputs/source/work/pushT-so100/src/helper.py",
+     "01bf678a259f85c222bb70e60753f5858eee628bc9d4013008c31d255e0a8d59"
+    ]
+   ]
+  },
+  {
+   "name": "so100-pusht meta members present",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "episode parquets vendored",
+   "passed": true,
+   "detail": [
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-000.parquet",
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-001.parquet",
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-002.parquet",
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-003.parquet",
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-004.parquet",
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-005.parquet",
+    "native/inputs/source/work/data/so100-pusht/meta/episodes/chunk-000/file-006.parquet"
+   ]
+  },
+  {
+   "name": "all PROCESS report JSON parses",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "every receipt-class PROCESS file declares a terminal status",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "name": "receipt-cited sha256 values agree with vendored members",
+   "passed": true,
+   "detail": 600
+  },
+  {
+   "name": "non-manifest receipt pins agree with vendored bytes",
+   "passed": true,
+   "detail": null
+  }
+ ],
+ "status_field_histogram": {
+  "CPU_STARTER_COMPLETE": 1,
+  "CPU_EVIDENCE_ONLY_NOT_READY_FOR_ENGINEERING_QUALIFICATION": 1,
+  "QUALIFICATION_PENDING_EXTERNAL_GPU_AND_REAL_SERVING": 1,
+  "BLOCKED_MISSING_BASE_TEACHER_INPUT": 2,
+  "NOT_COMPLETED": 1,
+  "DRIVE_METADATA_READBACK_FAILED_NO_MUTATION": 2,
+  "DRIVE_ARCHIVE_NOT_CONFIRMED": 2,
+  "DRIVE_ARCHIVE_FULL_SHA_COMMITTED": 6,
+  "DRIVE_RCLONE_TOKEN_METADATA_OK": 1,
+  "AUTHENTICATION_TLS_CONNECTION_RESET": 1,
+  "READY_FOR_SECRET_BACKED_PROBE": 1,
+  "KAGGLE_GPU_TEACHER_QUERY_PASS_ENGINEERING_ONLY": 1,
+  "KERNEL_STATUS_READBACK_OK": 5,
+  "OUTPUT_READBACK_OK": 1,
+  "PREFLIGHT_FAILED_NO_REPLAY": 1,
+  "QUOTA_BLOCKED_NO_SUBMISSION": 6,
+  "SUBMITTED_ONCE_REQUIRES_EXACT_READBACK": 2,
+  "UPLOAD_ERROR_UNKNOWN_NO_REPLAY": 2,
+  "SUBMITTED_RESPONSE_REQUIRES_PROVIDER_READBACK": 2,
+  "KERNEL_SEARCH_OK": 1,
+  "KERNEL_NOT_FOUND_OR_STATUS_ERROR_NO_MUTATION": 2,
+  "READY_AFTER_DIRECT_DRIVE_PROBE": 1,
+  "QUOTA_READBACK_OK": 2,
+  "QUOTA_VIEW_OK": 1,
+  "SECRET_FIELDS_PRESENT": 1,
+  "SOURCE_BYTES_VERIFIED_RUNTIME_UNBOUND": 1,
+  "NATIVE_NON_RESET_ALIGNMENT_PASS": 1,
+  "RESET_RESTORE_PARITY_PASS": 1,
+  "PROCESSOR_PARITY_PASS_CPU_ONLY": 1,
+  "SYNTHETIC_QUALIFICATION_PASS": 1,
+  "TEACHER_QUERY_PROBE_FAILED": 5,
+  "TEACHER_QUERY_PARITY_PASS_FIXED_NOISE": 1,
+  "TEACHER_BUNDLE_BYTES_VERIFIED_ONLY": 1,
+  "FULL_TEXT_REVIEW_COMPLETE": 1
+ },
+ "cited_sha_agreements": 600,
+ "superseded_snapshot_citations": [
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_002.json",
+   ".ops/PROJECT.md",
+   "48cbe8f73a547b03"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_002.json",
+   "reports/ab_a/A02/KAGGLE_GPU_CONTRACT.json",
+   "0884eb6155912ad3"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_002.json",
+   "research/ab_a/__init__.py",
+   "65aab7c8540836d5"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_002.json",
+   "research/ab_a/drive_archive.py",
+   "b069053b61bdbf20"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_002.json",
+   "tests/ab_a/__pycache__/__init__.cpython-311.pyc",
+   "4d5a64ff354ee46a"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   ".ops/PROJECT.md",
+   "5907af4fa05fdbe3"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   "reports/ab_a/A02/CLOUD_STORAGE_POLICY.json",
+   "d167215c7314b066"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   "reports/ab_a/A02/KAGGLE_DRIVE_EXPORT_CONTRACT.json",
+   "adf4cb58b884c929"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   "reports/ab_a/A02/KAGGLE_GPU_CONTRACT.json",
+   "6331c710363d223d"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   "research/ab_a/__init__.py",
+   "65aab7c8540836d5"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   "research/ab_a/drive_archive.py",
+   "340db64b5e4ed6c6"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_003.json",
+   "research/ab_a/kaggle_drive_export.py",
+   "77311366d227b6c5"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_004.json",
+   ".ops/PROJECT.md",
+   "a34cee0c67238b43"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_004.json",
+   "reports/ab_a/A02/CLOUD_STORAGE_POLICY.json",
+   "4fa764fa2ef92c10"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_004.json",
+   "reports/ab_a/A02/KAGGLE_NATIVE_CONTINUATION_CONTRACT.json",
+   "0f54cea311c715eb"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_004.json",
+   "research/ab_a/__init__.py",
+   "65aab7c8540836d5"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_005.json",
+   ".ops/PROJECT.md",
+   "c54a30e6e6431242"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_005.json",
+   "reports/ab_a/A02/CLOUD_STORAGE_POLICY.json",
+   "9d2baaae905bed4e"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_005.json",
+   "research/ab_a/__init__.py",
+   "65aab7c8540836d5"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_TEACHER_001.json",
+   "teacher/config.json",
+   "65755df8e31c7d55"
+  ],
+  [
+   "reports/ab_a/A02/DRIVE_ARCHIVE_TEACHER_001.json",
+   "teacher/README.md",
+   "d8d7a46d41a1a37f"
+  ]
+ ]
+}

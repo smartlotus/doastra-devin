@@ -1,0 +1,126 @@
+{
+ "status": "JOURNAL_REPRODUCTION_PASS",
+ "checks": [
+  {
+   "name": "vendored member inventory complete",
+   "passed": true
+  },
+  {
+   "name": "32 vendored ROOT_RESULT files",
+   "passed": true
+  },
+  {
+   "name": "root universe matches protocol",
+   "passed": true
+  },
+  {
+   "name": "64 head-cut rows reproduced",
+   "passed": true
+  },
+  {
+   "name": "129 branch journals reproduced",
+   "passed": true
+  },
+  {
+   "name": "cut dispositions reproduce",
+   "passed": true
+  },
+  {
+   "name": "observed branch journals == 129",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/1 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/1 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/2 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/2 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/3 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/3 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/5 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 24/5 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/1 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/1 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/2 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/2 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/3 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/3 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/5 cut_dispositions from HEAD_RESULT",
+   "passed": true
+  },
+  {
+   "name": "stratum 120/5 branch_dispositions from journals",
+   "passed": true
+  },
+  {
+   "name": "63 non-normalized cell identities",
+   "passed": true
+  },
+  {
+   "name": "all_strata mechanism block identical",
+   "passed": true
+  },
+  {
+   "name": "primary mechanism block identical",
+   "passed": true
+  },
+  {
+   "name": "per-stratum mechanism blocks identical",
+   "passed": true
+  },
+  {
+   "name": "pose_diagnostics reproduce",
+   "passed": true
+  },
+  {
+   "name": "per-shard BUDGET counts sum to COST_REPORT totals",
+   "passed": true
+  },
+  {
+   "name": "8 per-shard active_seconds registered",
+   "passed": true
+  }
+ ],
+ "scope": "raw a2s journal archive -> frozen derivation functions"
+}

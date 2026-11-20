@@ -1,0 +1,38 @@
+{
+  "schema": "doastra-devin-r0-lane-registry-v1",
+  "coordinator_session": "devin-92ec94674119467aba5aaf2220382ff3",
+  "verified_base_sha": "6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad",
+  "lanes": {
+    "r0": {
+      "branch": "codex/devin-r0",
+      "session_id": "92ec94674119467aba5aaf2220382ff3",
+      "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
+      "mode": "normal",
+      "status": "INVENTORY fixed for manuscript.tex drift (B finding); all lanes redispatched on new vendored evidence"
+    },
+    "a": {
+      "branch": "codex/devin-a",
+      "session_id": "09dc039f462341178ef4976e373a5d0f",
+      "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
+      "mode": "lite",
+      "status": "scope_exhausted_51_reproduced_4_provenance"
+    },
+    "b": {
+      "branch": "codex/devin-b",
+      "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
+      "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
+      "mode": "lite",
+      "status": "pkg12+13 verified @354525f: whole-evidence gate PASS 856 entries; found manuscript.tex INVENTORY drift -> R0 fixed; a-runtime sweep 0 conflicts. idle"
+    },
+    "act": {
+      "branch": "codex/devin-act",
+      "session_id": "4e5e14f5aefe41fe92528a8b0de2a861",
+      "session_url": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
+      "mode": "lite",
+      "status": "pkg11 verified: verify_manuscript PORTABLE PASS 214/214 rc0 (R0 independent rerun identical); recovery_npz 24/24 bound; 7041 checks 0 failures cumulative"
+    }
+  },
+  "notes": "Manuscript numeric chain fully re-derived in cloud: 134 provenance receipts resolved+digest-verified, portable verifier PASS 214/214.",
+  "updated_utc": "2026-11-20T09:25Z",
+  "external_provenance": "Drive un-indexed objects ruled external by A lane scope check: ab_a_a02_native_qualification_20261110_003..007, a02/a03/a04 archives, a2 misc shards \u2014 no ledger/coverage item cites them by file_id; not vendored."
+}

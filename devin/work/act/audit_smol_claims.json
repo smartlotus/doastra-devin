@@ -1,0 +1,1193 @@
+{
+  "audit": "offline_smol_pi0_comparison_reproduction",
+  "checks": [
+    {
+      "name": "act registered rows",
+      "expected": 384,
+      "actual": 384,
+      "ok": true
+    },
+    {
+      "name": "act accepted",
+      "expected": 382,
+      "actual": 382,
+      "ok": true
+    },
+    {
+      "name": "act successes",
+      "expected": 151,
+      "actual": 151,
+      "ok": true
+    },
+    {
+      "name": "act failures",
+      "expected": 231,
+      "actual": 231,
+      "ok": true
+    },
+    {
+      "name": "act unknown rows",
+      "expected": [
+        "2036103200/home/24_7101",
+        "2036103204/home/24_7101"
+      ],
+      "actual": [
+        "2036103200/home/24_7101",
+        "2036103204/home/24_7101"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act unexecuted",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "act home/shift split",
+      "expected": [
+        190,
+        76,
+        192,
+        75
+      ],
+      "actual": [
+        190,
+        76,
+        192,
+        75
+      ],
+      "ok": true
+    },
+    {
+      "name": "act model 24_7101",
+      "expected": [
+        94,
+        26
+      ],
+      "actual": [
+        94,
+        26
+      ],
+      "ok": true
+    },
+    {
+      "name": "act model 24_7102",
+      "expected": [
+        96,
+        30
+      ],
+      "actual": [
+        96,
+        30
+      ],
+      "ok": true
+    },
+    {
+      "name": "act model 96_7101",
+      "expected": [
+        96,
+        48
+      ],
+      "actual": [
+        96,
+        48
+      ],
+      "ok": true
+    },
+    {
+      "name": "act model 96_7102",
+      "expected": [
+        96,
+        47
+      ],
+      "actual": [
+        96,
+        47
+      ],
+      "ok": true
+    },
+    {
+      "name": "act shift dose split",
+      "expected": [
+        26,
+        96,
+        49,
+        96
+      ],
+      "actual": [
+        26,
+        96,
+        49,
+        96
+      ],
+      "ok": true,
+      "detail": "numbers.tex ActShiftLow/High = 26/96 and 49/96"
+    },
+    {
+      "name": "act costs",
+      "expected": [
+        249940,
+        12497000,
+        41799
+      ],
+      "actual": [
+        249940,
+        12497000,
+        41799
+      ],
+      "ok": true
+    },
+    {
+      "name": "act native spend since 029",
+      "expected": [
+        217772,
+        10888600,
+        36420
+      ],
+      "actual": [
+        217772,
+        10888600,
+        36420
+      ],
+      "ok": true
+    },
+    {
+      "name": "act released_units == controls",
+      "expected": 249940,
+      "actual": 249940,
+      "ok": true
+    },
+    {
+      "name": "act queries_per_full_episode",
+      "expected": 167,
+      "actual": 167,
+      "ok": true
+    },
+    {
+      "name": "act summary partition",
+      "expected": {
+        "accepted": 382,
+        "unknown_no_replay": 2,
+        "known_unexecuted": 0
+      },
+      "actual": {
+        "accepted": 382,
+        "known_unexecuted": 0,
+        "unknown_no_replay": 2
+      },
+      "ok": true
+    },
+    {
+      "name": "act summary outcomes",
+      "expected": {
+        "SUCCESS": 151,
+        "FAILURE": 231
+      },
+      "actual": {
+        "FAILURE": 231,
+        "SUCCESS": 151
+      },
+      "ok": true
+    },
+    {
+      "name": "act summary confirmation",
+      "expected": "UNAVAILABLE_REQUIRES_ALL_384_VALID_OUTCOMES",
+      "actual": "UNAVAILABLE_REQUIRES_ALL_384_VALID_OUTCOMES",
+      "ok": true
+    },
+    {
+      "name": "act legacy48",
+      "expected": [
+        19,
+        48
+      ],
+      "actual": [
+        19,
+        48
+      ],
+      "ok": true
+    },
+    {
+      "name": "act missing trajectories",
+      "expected": [
+        "2036103200/home/24_7102",
+        "2036103200/home/96_7101",
+        "2036103200/home/96_7102",
+        "2036103200/target_x_p030/24_7101",
+        "2036103200/target_x_p030/24_7102",
+        "2036103200/target_x_p030/96_7101",
+        "2036103200/target_x_p030/96_7102"
+      ],
+      "actual": [
+        "2036103200/home/24_7102",
+        "2036103200/home/96_7101",
+        "2036103200/home/96_7102",
+        "2036103200/target_x_p030/24_7101",
+        "2036103200/target_x_p030/24_7102",
+        "2036103200/target_x_p030/96_7101",
+        "2036103200/target_x_p030/96_7102"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act qualification queries",
+      "expected": 188,
+      "actual": 188,
+      "ok": true
+    },
+    {
+      "name": "science reports vendored",
+      "expected": 34,
+      "actual": 34,
+      "ok": true,
+      "detail": "SCIENCE029..SCIENCE062"
+    },
+    {
+      "name": "act_trace n",
+      "expected": 375,
+      "actual": 375,
+      "ok": true
+    },
+    {
+      "name": "act_trace position reaches",
+      "expected": 234,
+      "actual": 234,
+      "ok": true
+    },
+    {
+      "name": "act_trace position-only (reach without success)",
+      "expected": 83,
+      "actual": 83,
+      "ok": true
+    },
+    {
+      "name": "act_trace 375 == accepted - 7 missing",
+      "expected": 375,
+      "actual": 375,
+      "ok": true
+    },
+    {
+      "name": "near_miss ACT rows",
+      "expected": {
+        "24_7101": [
+          93,
+          94,
+          50,
+          14.8
+        ],
+        "24_7102": [
+          94,
+          96,
+          55,
+          14.5
+        ],
+        "96_7101": [
+          94,
+          96,
+          65,
+          12.7
+        ],
+        "96_7102": [
+          94,
+          96,
+          64,
+          12.7
+        ]
+      },
+      "actual": {
+        "24_7101": [
+          93,
+          94,
+          50,
+          14.8
+        ],
+        "24_7102": [
+          94,
+          96,
+          55,
+          14.5
+        ],
+        "96_7101": [
+          94,
+          96,
+          65,
+          12.7
+        ],
+        "96_7102": [
+          94,
+          96,
+          64,
+          12.7
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "near_miss.tex 24_7101 text",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "near_miss.tex 24_7102 text",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "near_miss.tex 96_7101 text",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "near_miss.tex 96_7102 text",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "smol paired rows",
+      "expected": [
+        12,
+        12
+      ],
+      "actual": [
+        12,
+        12
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol paired seeds and shared initial state",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "smol successes",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol success seeds",
+      "expected": [
+        [
+          18103011
+        ],
+        [
+          18103003
+        ]
+      ],
+      "actual": [
+        [
+          18103011
+        ],
+        [
+          18103003
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol cand success controls",
+      "expected": [
+        20
+      ],
+      "actual": [
+        20
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol controls/queries",
+      "expected": [
+        22044,
+        3682
+      ],
+      "actual": [
+        22044,
+        3682
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol budget used",
+      "expected": 3682,
+      "actual": 3682,
+      "ok": true
+    },
+    {
+      "name": "smol updates/forwards/episodes",
+      "expected": [
+        250,
+        126,
+        24
+      ],
+      "actual": [
+        250,
+        126,
+        24
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol spend seconds",
+      "expected": [
+        7429.1,
+        509.2
+      ],
+      "actual": [
+        7429.1,
+        509.2
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol final medians",
+      "expected": [
+        89.5,
+        169.8
+      ],
+      "actual": [
+        89.5,
+        169.8
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol paired median delta",
+      "expected": 101.1,
+      "actual": 101.1,
+      "ok": true
+    },
+    {
+      "name": "smol min finals",
+      "expected": [
+        12.4,
+        10.5
+      ],
+      "actual": [
+        12.4,
+        10.5
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol only-successes",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol val loss",
+      "expected": [
+        2.491,
+        0.592,
+        63
+      ],
+      "actual": [
+        2.491,
+        0.592,
+        63
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol checkpoint bytes",
+      "expected": 1198949927,
+      "actual": 1198949927,
+      "ok": true
+    },
+    {
+      "name": "smol trace counts",
+      "expected": [
+        5,
+        12
+      ],
+      "actual": [
+        5,
+        12
+      ],
+      "ok": true,
+      "detail": "near_miss.tex 5/12 and 12/12"
+    },
+    {
+      "name": "smol reach <=15mm",
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol min distances",
+      "expected": [
+        12.402,
+        5.233
+      ],
+      "actual": [
+        12.402,
+        5.233
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol stall range 262--830",
+      "expected": [
+        262,
+        830,
+        11
+      ],
+      "actual": [
+        262,
+        830,
+        11
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol totals base",
+      "expected": [
+        11024,
+        11024,
+        8947,
+        0.098125505874
+      ],
+      "actual": [
+        11024,
+        11024,
+        8947,
+        0.098125505874
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol totals cand",
+      "expected": [
+        11020,
+        11020,
+        53,
+        0.169168469674
+      ],
+      "actual": [
+        11020,
+        11020,
+        53,
+        0.169168469674
+      ],
+      "ok": true
+    },
+    {
+      "name": "smol promotion recomputed",
+      "expected": {
+        "paired_valid": 12,
+        "net_success_gain": 0,
+        "distance_improved_10mm": 2,
+        "block_moved_10mm": 12,
+        "legal_rate": 1.0
+      },
+      "actual": {
+        "paired_valid": 12,
+        "net_success_gain": 0,
+        "distance_improved_10mm": 2,
+        "block_moved_10mm": 12,
+        "legal_rate": 1.0
+      },
+      "ok": true
+    },
+    {
+      "name": "smol promote gate false",
+      "expected": false,
+      "actual": false,
+      "ok": true
+    },
+    {
+      "name": "smol gate conditions",
+      "expected": false,
+      "actual": false,
+      "ok": true
+    },
+    {
+      "name": "pi0 n/k",
+      "expected": [
+        12,
+        0
+      ],
+      "actual": [
+        12,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "pi0 home/shift",
+      "expected": [
+        6,
+        6
+      ],
+      "actual": [
+        6,
+        6
+      ],
+      "ok": true
+    },
+    {
+      "name": "pi0 reasons",
+      "expected": {
+        "ENVELOPE_REFUSAL": 8,
+        "TIMEOUT": 4
+      },
+      "actual": {
+        "ENVELOPE_REFUSAL": 8,
+        "TIMEOUT": 4
+      },
+      "ok": true
+    },
+    {
+      "name": "pi0 never position (15mm rule)",
+      "expected": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "name": "pi0 min dxy",
+      "expected": 8.648,
+      "actual": 8.648,
+      "ok": true
+    },
+    {
+      "name": "pi0 controls/queries",
+      "expected": [
+        7188,
+        1206
+      ],
+      "actual": [
+        7188,
+        1206
+      ],
+      "ok": true
+    },
+    {
+      "name": "pi0 recomp controls/queries/updates",
+      "expected": [
+        7188,
+        1206,
+        5000
+      ],
+      "actual": [
+        7188,
+        1206,
+        5000
+      ],
+      "ok": true
+    },
+    {
+      "name": "pi0 per-checkpoint evaluations",
+      "expected": [
+        [
+          0,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          250,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          500,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          1000,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          2000,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          3000,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          4000,
+          "NOT_RUN",
+          0,
+          0
+        ],
+        [
+          5000,
+          "COMMITTED",
+          0,
+          12
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          250,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          500,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          1000,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          2000,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          3000,
+          "COMMITTED",
+          0,
+          12
+        ],
+        [
+          4000,
+          "NOT_RUN",
+          0,
+          0
+        ],
+        [
+          5000,
+          "COMMITTED",
+          0,
+          12
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "name": "pi0 final checkpoint bytes",
+      "expected": 2439062161,
+      "actual": 2439062161,
+      "ok": true
+    },
+    {
+      "name": "pi0 all twelve committed checkpoints statuses",
+      "expected": {
+        "COMMITTED": 8
+      },
+      "actual": {
+        "COMMITTED": 8
+      },
+      "ok": true
+    },
+    {
+      "name": "old model count",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "old act_7101 k/n/pct",
+      "expected": [
+        34,
+        100,
+        "34"
+      ],
+      "actual": [
+        34,
+        100,
+        "34"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old act_7102 k/n/pct",
+      "expected": [
+        33,
+        100,
+        "33"
+      ],
+      "actual": [
+        33,
+        100,
+        "33"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old ddim25 k/n/pct",
+      "expected": [
+        74,
+        100,
+        "74"
+      ],
+      "actual": [
+        74,
+        100,
+        "74"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old fte_6101 k/n/pct",
+      "expected": [
+        50,
+        100,
+        "50"
+      ],
+      "actual": [
+        50,
+        100,
+        "50"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old fte_6102 k/n/pct",
+      "expected": [
+        41,
+        100,
+        "41"
+      ],
+      "actual": [
+        41,
+        100,
+        "41"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old hold k/n/pct",
+      "expected": [
+        0,
+        100,
+        "0"
+      ],
+      "actual": [
+        0,
+        100,
+        "0"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old imagenet_finetuned_6101 k/n/pct",
+      "expected": [
+        16,
+        100,
+        "16"
+      ],
+      "actual": [
+        16,
+        100,
+        "16"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old imagenet_finetuned_6102 k/n/pct",
+      "expected": [
+        15,
+        100,
+        "15"
+      ],
+      "actual": [
+        15,
+        100,
+        "15"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old imagenet_frozen_6101 k/n/pct",
+      "expected": [
+        19,
+        100,
+        "19"
+      ],
+      "actual": [
+        19,
+        100,
+        "19"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old imagenet_frozen_6102 k/n/pct",
+      "expected": [
+        10,
+        100,
+        "10"
+      ],
+      "actual": [
+        10,
+        100,
+        "10"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old r3m_6101 k/n/pct",
+      "expected": [
+        3,
+        100,
+        "3"
+      ],
+      "actual": [
+        3,
+        100,
+        "3"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old r3m_6102 k/n/pct",
+      "expected": [
+        5,
+        100,
+        "5"
+      ],
+      "actual": [
+        5,
+        100,
+        "5"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old teacher k/n/pct",
+      "expected": [
+        71,
+        100,
+        "71"
+      ],
+      "actual": [
+        71,
+        100,
+        "71"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old untrained_6101 k/n/pct",
+      "expected": [
+        4,
+        100,
+        "4"
+      ],
+      "actual": [
+        4,
+        100,
+        "4"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old untrained_6102 k/n/pct",
+      "expected": [
+        10,
+        100,
+        "10"
+      ],
+      "actual": [
+        10,
+        100,
+        "10"
+      ],
+      "ok": true
+    },
+    {
+      "name": "old wilson bounds recompute",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "numbers.tex cells",
+      "expected": {},
+      "actual": {},
+      "ok": true
+    },
+    {
+      "name": "ActPct arithmetic",
+      "expected": 39.5,
+      "actual": 39.5,
+      "ok": true
+    },
+    {
+      "name": "success.tex row DDPM100 teacher",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex row DDIM25",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex row FTE 6101",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex row Native ACT 7101",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex row SmolVLA base",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex row SmolVLA after 250 updates",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex row $\\pi_0$ after 5000 updates",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex pi0 home/shift bounds",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "success.tex ACT rows carry no interval",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "retained.tex all 15 rows",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "near_miss.tex smol/pi0 rows",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "identity.tex smol/pi0 bytes",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "identity.tex act MB text",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "text-level only: CONTRACT.json unvendored"
+    },
+    {
+      "name": "cost.tex totals",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "provenance.tex exists",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "act.tex exists",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "figure vendored",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "not_recomputable": [
+    {
+      "name": "identity act_bytes source",
+      "reason": "needs CONTRACT.json under the Windows run root; identity.tex text checked against derived.json instead"
+    },
+    {
+      "name": "SMOL_RUN eval/PROMOTION/VALIDATION/BUDGET files",
+      "reason": "Windows run root unvendored; equivalents recomputed from ANALYSIS.json (rows, summary, validation, budget.used, registered_gate)"
+    },
+    {
+      "name": "pi0 CHECKPOINT_INDEX.json",
+      "reason": "not vendored; final-checkpoint bytes taken from LOCAL_RECOMPUTATION.json which records the same COMMITTED receipt"
+    },
+    {
+      "name": "verify_manuscript.py provenance pass",
+      "reason": "needs 134 Windows-path provenance receipts; fails on a pristine clone too (pre-existing gap noted by R0)"
+    },
+    {
+      "name": "smol ACCEPTANCE054 acceptance_proof sha256",
+      "reason": "proof recorded but ACCEPTANCE054.json sha256 not asserted here; the file itself is vendored and its recorded digest matches the analysis"
+    },
+    {
+      "name": "figure pixel content",
+      "reason": "success_by_stratum.png exists; its plotted values were checked at the table level only"
+    }
+  ],
+  "summary": {
+    "checks": 102,
+    "failures": 0,
+    "not_recomputable": 6
+  }
+}
