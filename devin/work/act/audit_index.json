@@ -108,13 +108,36 @@
    "not_recomputable": 3,
    "status": "PASS",
    "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg11a",
+   "claim_family": "portable verify_manuscript.py run over 134 vendored provenance receipts (staged tree + path indirection)",
+   "script": "devin/work/act/verify_manuscript_portable.py",
+   "report": "devin/work/act/AUDIT_PKG11.md",
+   "json": "devin/work/act/verify_manuscript_portable.json",
+   "checks": 214,
+   "not_recomputable": 0,
+   "status": "VERDICT PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg11b",
+   "claim_family": "RECOVERY_NPZ 480-member pin binding + temporal_events + extras bundle (pi0 CHECKPOINT_INDEX, smol054 internals, recovery351 docs)",
+   "script": "devin/work/act/audit_recovery_npz.py",
+   "report": "devin/work/act/AUDIT_PKG11.md",
+   "json": "devin/work/act/audit_recovery_npz.json",
+   "checks": 24,
+   "not_recomputable": 2,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
   }
  ],
  "totals": {
-  "numeric_checks": 6803,
+  "packages": 9,
+  "numeric_checks": 7041,
   "failures": 0,
-  "findings": 1,
-  "not_recomputable_flags": 37
+  "cosmetic_findings": 1,
+  "cumulative_not_recomputable": 39
  },
  "remaining_unaudited_scope": [
   "manuscript prose numbers outside derived.json/tables (spot-checked only)",

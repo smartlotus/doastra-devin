@@ -19,8 +19,10 @@ claims whose inputs the portable clone does not vendor.
 | pkg7 | Papers-group claims sweep (provenance.tex digests, all encoder-reuse tables, reproduced_* consistency) | `audit_sweep_claims.py` | `AUDIT_SWEEP.md` | 225 | 8 | 1 finding: `numerical/README.md` manifest-digest drift (cosmetic) |
 | pkg9 | Vendored ACT runtime archives act_055–062 (122 episode receipts, NATIVE_COMMIT chains, TRAJECTORY→SCIENCE re-derivation, ACT_HISTORY pack 029–058) | `audit_receipts_claims.py` | `AUDIT_RECEIPTS.md` | 4,304 | 10 | PASS |
 | pkg10 | NPZ.tar.gz payloads (244 episode npz, double digest binding, decoded semantic digests) + FORMAL_TERMINAL/BOOTSTRAP/MODEL_LOAD_EVENTS/meta content audit | `audit_npz_terminal.py` | `AUDIT_NPZ.md` | 1,949 | 3 | PASS |
+| pkg11a | Portable `verify_manuscript.py` run — staged tree + derived.json/Path indirection over the 134 provenance receipts | `verify_manuscript_portable.py` | `AUDIT_PKG11.md` | 214 | 0 | VERDICT PASS, rc 0 |
+| pkg11b | RECOVERY_NPZ.tar.gz 480-member pin/digest binding + temporal_events + extras bundle inventory (pi0 CHECKPOINT_INDEX, smol054 internals, recovery351 docs) | `audit_recovery_npz.py` | `AUDIT_PKG11.md` | 24 | 2 | PASS |
 
-**Totals: 8 audit packages, 6,803 numeric checks + ledger partition/group table, 1 cosmetic finding, 37 cumulative NOT_RECOMPUTABLE flags.**
+**Totals: 9 audit packages + verifier run, 7,041 numeric checks + ledger partition/group table, 0 failures, 1 cosmetic finding, 39 cumulative NOT_RECOMPUTABLE flags.**
 
 ## Coverage map (what each family covers)
 
@@ -29,27 +31,35 @@ claims whose inputs the portable clone does not vendor.
 - **Component-attainment manuscript** (`papers/20261031_component_attainment_rss2027`) — recovery receipts, paired lost/gained, paired intervals, OPENED_CASES, secondary strata, F4 learning-intervention stratum, sensitivity grid, checkpoint chain (pkg3, pkg4).
 - **Strong-model-comparison manuscript** (`papers/20261105_strong_model_comparison`) — every `derived.json` block, all `tables/*.tex` cells incl. 61 `numbers.tex` macros, Wilson bounds, per-checkpoint evals (pkg5).
 
-## Remaining un-audited scope in the act/papers lane (post-pkg10)
+## Remaining un-audited scope in the act/papers lane (post-pkg11)
 
 Receipt-level evidence now covers **345/384 ledger rows** (287 history-worker
 units 029–058 + 58 archive episodes 059–062); the 39 uncovered are the
 no-revision rows outside the 11 batch-29 re-commits.
 
+**Closed by pkg11:** the entire `verify_manuscript.py` provenance pass
+(all 134 Windows-path receipts resolve + digest-verify in the staged run,
+VERDICT PASS); the 48 `C:\…COMMIT.json` historical-counter sources (resolved
+via MANIFEST_MAP, embedded `row` payloads re-verified); `identity.act_bytes`
+CONTRACT source (byte-identical vendored CONTRACT.json, sha bound to
+ACCEPTANCE031); pi0 `CHECKPOINT_INDEX.json` (extras bundle, COMMITTED/
+READBACK tier, step-5000 bytes match); `SMOL_RUN` internals (smol `runs/cloud`
+members vendored + queried by the verifier); recovery351 reports + research
+docs and smol054 internals (extras bundle, inventoried, clone-overlap
+byte-identical); RECOVERY_NPZ 480 bundle (member-level byte+sha binding to
+EXTERNAL_INPUTS recovery pins, bound to all 480 temporal_events rows).
+
+What remains (all evidence-absent or out-of-scope, honestly flagged):
+
 1. Manuscript prose numbers not flowing through `derived.json`/tables —
    spot-checked only; full prose extraction not attempted.
-2. `verify_manuscript.py` provenance pass — 134 unvendored Windows-path
-   receipts (pre-existing gap; fails on pristine clone).
-3. `identity.act_bytes` CONTRACT source; `SMOL_RUN` internals; pi0
-   `CHECKPOINT_INDEX.json`.
-4. `ACT historical counters` — 48 `C:\Users\…COMMIT.json` sources remain
-   unvendored (worker packs carry newer-format commits for revised units).
-5. `table_loading.tex` retained-model loading *timings* — MODEL_LOAD_EVENTS
-   now verified for loaded-model sets/counts vs episode models; ms timings
-   are not recorded in the evidence.
-6. Bootstrap redraws (numpy), diffusion curve reduction, development
-   internals, figure pixel content. The npz-payload gap is closed (pkg10):
-   bytes vendored, digests + content reproduced.
-7. EVENTS.jsonl / NEURAL_EVENTS.jsonl / qualification per-event semantics
+2. `table_loading.tex` retained-model loading *timings* — ms timings are
+   not recorded in the evidence (loaded-model sets/counts verified, pkg10).
+3. Bootstrap redraws (numpy), diffusion curve reduction, dev/diffusion
+   internals, figure pixel content.
+4. EVENTS.jsonl / NEURAL_EVENTS.jsonl / qualification per-event semantics
    — digests verified vs NC.files/raw_files; FORMAL_TERMINAL member-level
-   content now verified (pkg10).
-8. ROOT_COLLECTION locator and RECOVERY351 referenced docs.
+   content verified (pkg10).
+5. npz array-level statistics (beyond recorded digests) and recovery351
+   doc semantics (inventoried only).
+6. ROOT_COLLECTION locator.

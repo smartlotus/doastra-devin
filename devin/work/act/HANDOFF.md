@@ -49,5 +49,13 @@ Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized
 3. ~~pkg8: final coverage summary~~ — AUDIT_INDEX updated; lane coverage exhausted (see index remaining-scope list).
 4. ~~pkg9: consume vendored act_055-062 evidence~~ — delivered (4,304 checks PASS). Receipt-level coverage now 345/384 ledger rows.
 5. ~~pkg10: consume NPZ.tar.gz + FORMAL_TERMINAL/BOOTSTRAP/MODEL_LOAD_EVENTS content audit~~ — delivered (1,949 checks PASS, 0 failures, 3 flags). npz gap closed; FORMAL_TERMINAL member-verified; loaded-model sets bound to episode models. Lane totals: 8 packages, 6,803 checks, 0 failures, 1 cosmetic finding, 37 cumulative flags. Remaining gaps (all clone-limited): 39 no-revision rows, 48 Windows-path COMMIT.json sources, SMOL_RUN internals, pi0 CHECKPOINT_INDEX, table_loading ms timings, dev/diffusion internals, ROOT_COLLECTION, RECOVERY351 docs.
+6. ~~pkg11: portable verify_manuscript + RECOVERY_NPZ + extras bundle~~ — delivered (238 checks, 0 failures, 2 flags). `verify_manuscript_portable.py`: staged tree + derived.json/Path indirection → the byte-identical verifier runs **VERDICT PASS, 214/214, rc 0**; all 134 Windows-path provenance receipts + 48 historical-counter sources resolve with zero content mismatches. `audit_recovery_npz.py`: 24/24 PASS — all 480 RECOVERY_NPZ members byte+sha-bound to EXTERNAL_INPUTS recovery pins and temporal_events rows; extras bundle (pi0 CHECKPOINT_INDEX, smol054 internals, recovery351 docs) inventoried. Lane totals: 9 packages + verifier run, 7,041 checks, 0 failures, 1 cosmetic finding, 39 cumulative flags.
+
+## Deliverables this package (pkg11)
+
+- `verify_manuscript_portable.py` + `verify_manuscript_portable.json` — runs the real `verify_manuscript.py` (byte-identical staged copy) end-to-end: 214 PASS, 0 FAIL, VERDICT PASS. Method: extracted `paper20261105_provenance` bundle farmed into a staged tree (bundle first, clone fills), `derived.json` path strings rewritten to staged locations, `pathlib.Path` subclass translating Windows-literal args via `MANIFEST_MAP` — no assertion weakened. Substitutions verified: ACT_CONTRACT sha `f912f77e…` == ACCEPTANCE031 raw_files record; PI0_INDEX step-5000 bytes == recorded claim.
+- `audit_recovery_npz.py` + `audit_recovery_npz.json` — 24/24 PASS, 2 flags.
+- `AUDIT_PKG11.md` — full method + results.
+- `AUDIT_INDEX.md` + `audit_index.json` — pkg11 rows; remaining-scope list updated.
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).
