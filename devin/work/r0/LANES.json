@@ -1,36 +1,36 @@
 {
-  "schema": "doastra-devin-r0-lane-registry-v1",
-  "coordinator_session": "devin-92ec94674119467aba5aaf2220382ff3",
-  "verified_base_sha": "6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad",
-  "lanes": {
-    "r0": {
-      "branch": "codex/devin-r0",
-      "session_id": "92ec94674119467aba5aaf2220382ff3",
-      "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
-      "mode": "normal",
-      "status": "package1-pushed@55a08eb524cfe62730acfb11d5d044cd9b728a79"
-    },
-    "a": {
-      "branch": "codex/devin-a",
-      "session_id": "09dc039f462341178ef4976e373a5d0f",
-      "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
-      "mode": "lite",
-      "status": "queue exhausted @ a298623: coverage complete 34 REPRODUCED/3 PARTIAL/11 NOT_VENDORED/2 PROVENANCE, 156 checks (R0 reran pending); awaiting vendored inputs"
-    },
-    "b": {
-      "branch": "codex/devin-b",
-      "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
-      "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
-      "mode": "lite",
-      "status": "pkg7-8 delivered+verified @ 96e4b0b (b_runtime consistency 0 conflicts; ROOT03_AUDIT_RUNBOOK ready); awaiting root_03 audit"
-    },
-    "act": {
-      "branch": "codex/devin-act",
-      "session_id": "4e5e14f5aefe41fe92528a8b0de2a861",
-      "session_url": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
-      "mode": "lite",
-      "status": "queue exhausted @ 98d5770: 6 audit pkgs, 550 checks, 0 data failures, 1 cosmetic finding (numerical/README.md manifest-digest drift; R0 reran sweep: 1 failure consistent), 24 NOT_RECOMPUTABLE; idle pending vendored inputs"
-    }
+ "schema": "doastra-devin-r0-lane-registry-v1",
+ "coordinator_session": "devin-92ec94674119467aba5aaf2220382ff3",
+ "verified_base_sha": "6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad",
+ "lanes": {
+  "r0": {
+   "branch": "codex/devin-r0",
+   "session_id": "92ec94674119467aba5aaf2220382ff3",
+   "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
+   "mode": "normal",
+   "status": "vendored root_03 ARCHIVE.tar + a2s journals EVIDENCE.tar.gz; A2+commitment archives pulled byte-verified; awaiting gcloud-client drive.readonly refresh token for permanence"
   },
-  "notes": "Lanes a/b/act branched from verified main 6fb1dc2 (Bind verified private recovery archive and B closeout). codex/devin-r0 branched from ca11bd3; no history rewrite per protocol. Spawned api child sessions terminated per operator request; lanes will be opened as independent user sessions."
+  "a": {
+   "branch": "codex/devin-a",
+   "session_id": "09dc039f462341178ef4976e373a5d0f",
+   "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
+   "mode": "lite",
+   "status": "pkg8-dispatched: consume vendored s01-s08 journals (EVIDENCE.tar.gz), close 11 NOT_VENDORED items"
+  },
+  "b": {
+   "branch": "codex/devin-b",
+   "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
+   "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
+   "mode": "lite",
+   "status": "pkg9-dispatched: produce real root_03 INDEPENDENT_AUDIT.json from vendored ARCHIVE.tar -> gate 24/64"
+  },
+  "act": {
+   "branch": "codex/devin-act",
+   "session_id": "4e5e14f5aefe41fe92528a8b0de2a861",
+   "session_url": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
+   "mode": "lite",
+   "status": "queue complete @98d5770 (550 checks, cosmetic MANIFEST finding fixed by R0 @3da7349); idle"
+  }
+ },
+ "notes": "Lanes a/b/act branched from verified main 6fb1dc2 (Bind verified private recovery archive and B closeout). codex/devin-r0 branched from ca11bd3; no history rewrite per protocol. Spawned api child sessions terminated per operator request; lanes will be opened as independent user sessions."
 }
