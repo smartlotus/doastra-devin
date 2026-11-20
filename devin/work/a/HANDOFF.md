@@ -1,4 +1,4 @@
-# Lane A handoff — package 8: full journal reproduction (all missing inputs closed)
+# Lane A handoff — package 9: input provenance + process receipt verification
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -92,7 +92,16 @@ All six missing-inputs closed:
 | 5. byte integrity | PROVENANCE — cites `devin/work/r0/DRIVE_A2_READBACK.json` on `codex/devin-r0` (`BYTE_RECEIPT_NOTE.json`); not independently recomputable offline |
 | 6. pose bands | `pose_diagnostics` fully reproduced: 129 branches, bands 73/67/52, 2 native-flag disagreements |
 
-**Coverage final: 46 REPRODUCED / 4 PROVENANCE / 0 NOT_VENDORED / 0 PARTIALLY** (`COVERAGE.md` + `reproduction/COVERAGE.json`).
+**Coverage after pkg8: 46 REPRODUCED / 4 PROVENANCE.**
+
+## Package 9 — vendored input archives verified
+
+R0 vendored `devin/evidence/a_runtime/inputs/NATIVE.tar` (5.3MB) + `PROCESS.tar` (0.9MB). New `reproduce_a2_inputs.py` (stdlib, streams both tars) — **16/16 checks PASS** (`reproduction/INPUTS_RESULT.json`):
+
+- **Manifest binding:** both archives' MANIFEST.json (`ab-a-drive-archive-manifest-v1`) cover every member exactly once; all 38+134 member bytes+sha256 match.
+- **Input provenance:** pilot's declared `pose_geometry.native_paths` pins satisfied byte-for-byte — human_env.xml, info.json, env_gym_ee.py, helper.py; so100-pusht meta (info/stats/tasks + 7 episode parquets) vendored.
+- **PROCESS sweep:** all 89 report JSONs parse; every receipt-class file (probe/result/status/readback/gate/audit) declares a terminal status — honest negative/blocked outcomes (QUOTA_BLOCKED_NO_SUBMISSION, PREFLIGHT_FAILED_NO_REPLAY, …) preserved per protocol; receipt-cited sha256s agree with vendored members; zero contradictions in non-manifest pins. `files`-listing citations that differ are superseded snapshot revisions (recorded in INPUTS_RESULT.json).
+- **Coverage re-grade:** byte-integrity of the outer A2 shard archives stays PROVENANCE (those members still not vendored); the two PROVENANCE items that referenced input pins are unaffected (they were already consistent). **Final: 51 REPRODUCED / 4 PROVENANCE / 0 NOT_VENDORED / 0 PARTIALLY.**
 
 **Prospective scaffold real-data path now live:** `prospective_signal_check.py --journals reproduction/A2S_SIGNAL_JOURNALS.json` (derived table of 43 FIRST-vs-NEW matched heads: shared counts, per-control [mm,deg] gaps, statuses, stratum/split/primary). Executes the pre-registered spec on real A2 data: classes {non_divergent 31, transient 7, sustained 4, excluded_short 1} — matching the registered baseline (11 divergent, 7 transient, 4 sustained); sustained-vs-transient contrast 0.25 vs −0.143, bootstrap envelope over root-clustered draws n=4998 [0.0, 0.9].
 
@@ -113,4 +122,4 @@ All six missing-inputs closed:
 - Checks: `continuation_check.py --lane a --verify-evidence` PASS; reproduction PASS (all assertions incl. bit-exact bootstrap: `empty_conditional_draws_by_primary_stratum = [0,20,0,314,28,1551]` identical).
 - Compute: none requested; stdlib JSON reads only. Cumulative experimental cost: 0.
 - Remote verification: `git ls-remote origin refs/heads/codex/devin-a` matches pushed tip.
-- Queue (R0, continuous): pkg5 ✓ signal spec sealed; pkg6 ✓ scaffold + fixtures; pkg7 ✓ coverage sweep; pkg8 ✓ full journal reproduction (this package). Reproduction coverage is exhausted — every derivable A2 claim is asserted. Next: await R0 direction; candidates: seal the real-data signal result as registered baseline confirmation, or consolidate.
+- Queue (R0, continuous): pkg5–pkg8 ✓; pkg9 ✓ input provenance + process receipts (this package). Reproduction coverage exhausted — every derivable A2 claim is asserted; only provider-side provenance remains. Next: await R0 direction.

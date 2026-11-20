@@ -1,6 +1,6 @@
 {
  "schema": "devin-a-reproduction-input-manifest-v1",
- "generated_by": "devin/work/a/reproduce_a2_stats.py + reproduce_a2_journals.py",
+ "generated_by": "devin/work/a/reproduce_a2_stats.py + reproduce_a2_journals.py + reproduce_a2_inputs.py",
  "inputs": [
   {
    "path": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json",
@@ -103,6 +103,18 @@
    "role": "frozen derivation: records/require",
    "bytes": 8999,
    "sha256": "a03b6db53bc2c09b45cb671faebb71c432460ef2af7e20bdae801bc3fd5abb11"
+  },
+  {
+   "path": "devin/evidence/a_runtime/inputs/NATIVE.tar",
+   "role": "vendored native input archive (so100-pusht meta, menagerie scene, env sources)",
+   "bytes": 5335040,
+   "sha256": "a0adc50522d82fdcde2a37490ae75cae7dfd06c79657715a9704fb62ca22307a"
+  },
+  {
+   "path": "devin/evidence/a_runtime/inputs/PROCESS.tar",
+   "role": "vendored A00/A02 process archive (reports + probe receipts)",
+   "bytes": 921600,
+   "sha256": "abddb68c50c4d1037666ecff7261b7c9fd8926eec26de7901025f162ac8d0537"
   }
  ]
 }

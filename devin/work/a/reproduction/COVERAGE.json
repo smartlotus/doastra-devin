@@ -1,7 +1,7 @@
 {
  "schema": "devin-a-coverage-v1",
  "generated_by": "devin/work/a (session devin-09dc039f462341178ef4976e373a5d0f)",
- "asserted_by": "devin/work/a/reproduce_a2_stats.py (156 checks) + devin/work/a/reproduce_a2_journals.py (30 checks, JOURNAL_REPRODUCTION_PASS over devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz)",
+ "asserted_by": "devin/work/a/reproduce_a2_stats.py (156 checks) + devin/work/a/reproduce_a2_journals.py (30 checks, JOURNAL_REPRODUCTION_PASS over devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz) + reproduce_a2_inputs.py (16 checks, INPUTS_REPRODUCTION_PASS)",
  "status_legend": {
   "REPRODUCED": "recomputed bit-exact or count-exact from vendored inputs and asserted",
   "PARTIALLY_REPRODUCED": "aggregate derivable from vendored inputs; per-item identity not vendored",
@@ -310,6 +310,36 @@
    "source": "FINAL_ANALYSIS+MECHANISM_RESULT+shards",
    "status": "REPRODUCED",
    "asserted_by": "no replay/training flags"
+  },
+  {
+   "claim": "NATIVE.tar manifest binding (38 members, bytes+sha256)",
+   "source": "devin/evidence/a_runtime/inputs/MANIFEST",
+   "status": "REPRODUCED",
+   "asserted_by": "NATIVE manifest covers every member once + all member digests match manifest"
+  },
+  {
+   "claim": "PROCESS.tar manifest binding (134 members, bytes+sha256)",
+   "source": "devin/evidence/a_runtime/inputs/MANIFEST",
+   "status": "REPRODUCED",
+   "asserted_by": "PROCESS manifest covers every member once + all member digests match manifest"
+  },
+  {
+   "claim": "pilot input contract pins (human_env.xml/info.json/env_gym_ee.py/helper.py sha256) satisfied by vendored native bytes",
+   "source": "commitment INPUTS.pose_geometry.native_paths + geometry_sources",
+   "status": "REPRODUCED",
+   "asserted_by": "native input pin satisfied * (4 checks)"
+  },
+  {
+   "claim": "so100-pusht meta vendored (info/stats/tasks + 7 episode parquets)",
+   "source": "NATIVE.tar",
+   "status": "REPRODUCED",
+   "asserted_by": "so100-pusht meta members present + episode parquets vendored"
+  },
+  {
+   "claim": "PROCESS receipt sweep: 89 report JSONs parse; every receipt-class file declares terminal status; receipt-cited sha256s agree with vendored bytes (non-manifest pins zero conflicts)",
+   "source": "PROCESS.tar reports/ab_a",
+   "status": "REPRODUCED",
+   "asserted_by": "all PROCESS report JSON parses + every receipt-class PROCESS file declares a terminal status + receipt pin checks"
   }
  ],
  "missing_inputs_resolved_pkg8": {

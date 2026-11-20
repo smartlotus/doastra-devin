@@ -6,13 +6,16 @@ inputs, plus `reproduce_a2_journals.py` (30 checks, JOURNAL_REPRODUCTION_PASS) w
 the frozen derivation functions (`a2_commitment_diagnostic.compare/summarize`,
 `scoped_pilot_analysis.pose_endpoints`) on the vendored raw journal archive
 `devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz`.
+plus `reproduce_a2_inputs.py` (16 checks, INPUTS_REPRODUCTION_PASS) verifying the
+vendored input archives `inputs/NATIVE.tar` + `inputs/PROCESS.tar` (manifest digests,
+pilot input-contract pins, PROCESS receipt sweep).
 Machine-readable twin: `reproduction/COVERAGE.json`; hashes in `reproduction/INPUT_MANIFEST.json`.
 
 ## Summary
 
 | Status | Claims | Share |
 |---|---|---|
-| REPRODUCED | 46 | bit-exact or count-exact from vendored inputs |
+| REPRODUCED | 51 | bit-exact or count-exact from vendored inputs |
 | PROVENANCE | 4 | declared/receipt claim; consistent, not recomputed offline |
 
 Every claim reproducible from offline evidence is now asserted. No NOT_VENDORED or
@@ -48,6 +51,10 @@ PARTIALLY_REPRODUCED items remain.
 | pose_diagnostics 129 branches, bands 73/67/52, flag disagreements 2 | `pose_diagnostics reproduce` |
 | statistics metadata (heads/arms/primary_strata), no-replay/no-training flags | `statistics metadata fields`, `no replay/training flags` |
 | prospective signal baseline: 11 divergent / 7 transient / 4 sustained of 43 FIRST pairs | `prospective_signal_check.py --journals reproduction/A2S_SIGNAL_JOURNALS.json` |
+| NATIVE.tar + PROCESS.tar manifest bindings (38 + 134 members, bytes+sha256) | `* manifest covers every member once`, `* all member digests match manifest` |
+| pilot input-contract pins satisfied byte-exact (human_env.xml, info.json, env_gym_ee.py, helper.py) | `native input pin satisfied *` (4 checks) |
+| so100-pusht meta vendored (info/stats/tasks + 7 episode parquets) | `so100-pusht meta members present`, `episode parquets vendored` |
+| PROCESS receipt sweep: 89 report JSONs parse, receipt-class files declare terminal status, non-manifest sha pins zero conflicts | `all PROCESS report JSON parses`, `every receipt-class *`, `non-manifest receipt pins agree` |
 
 ## PROVENANCE
 
