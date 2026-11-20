@@ -306,6 +306,22 @@ def main():
     expect(proc.returncode == 0 and integrity["pass"],
            "evidence integrity: all INVENTORY entries byte-identical")
 
+    # check_colab_20261120.py: deliveries reconcile vs vendored audits.
+    have_r0 = subprocess.run(
+        ["git", "rev-parse", "--verify", "origin/codex/devin-r0"],
+        capture_output=True, cwd=REPO_ROOT).returncode == 0
+    if have_r0:
+        c1120 = REPO_ROOT / "devin/work/b/check_colab_20261120.py"
+        audit_py = Path("/home/ubuntu/.venvs-r03audit/bin/python")
+        runner = str(audit_py) if audit_py.exists() else PY
+        proc = subprocess.run(
+            [runner, str(c1120), "--ref", "origin/codex/devin-r0",
+             "--write", ""], capture_output=True, text=True,
+            cwd=REPO_ROOT, check=False)
+        expect(proc.returncode == 0
+               and '"FEAS_R01.tar": "audited"' in proc.stdout,
+               "colab_20261120: FEAS audits reproduced, all classified")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

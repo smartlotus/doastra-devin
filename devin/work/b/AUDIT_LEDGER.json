@@ -1,99 +1,155 @@
 {
-  "authority": "offline packaged evidence only; original owner retains runtime",
-  "cumulative_charges_vs_total_caps": {
-    "controls": {
-      "cap": 64000,
-      "observed": 9744
-    },
-    "fte_queries": {
-      "cap": 10736,
-      "observed": 1642
-    },
-    "native_policy_queries": {
-      "cap": 10736,
-      "observed": 1642
-    },
-    "optimizer_updates": {
-      "cap": 0,
-      "observed": 0
-    },
-    "physics_steps": {
-      "cap": 3200000,
-      "observed": 487200
-    },
-    "resets": {
-      "cap": 64,
-      "observed": 24
-    },
-    "teacher_nfe": {
-      "cap": 0,
-      "observed": 0
-    },
-    "teacher_queries": {
-      "cap": 0,
-      "observed": 0
-    }
+ "authority": "offline packaged evidence only; original owner retains runtime",
+ "cumulative_charges_vs_total_caps": {
+  "controls": {
+   "cap": 64000,
+   "observed": 9744
   },
-  "denominator": {
-    "independently_audited_cells": 16,
-    "observed_complete_pending_audit_cells": 8,
-    "planned_cells": 64,
-    "unopened_cells": 40
+  "fte_queries": {
+   "cap": 10736,
+   "observed": 1642
   },
-  "generated_utc": "2026-11-20T05:53:00.949706+00:00",
-  "note": "root_03 audit produced in-cloud by B lane devin-b2ffedfc2ddb40478e64bd80a1231543 from the byte-verified R0-vendored archive; gate OBSERVATION PASS; officially vendored by R0 on codex/devin-r0 (cc5cc76). roots 004-008 have no vendored evidence \u2014 no audit possible until archives land.",
-  "remaining_roots": {
-    "feasibility-004": "UNOPENED \u2014 no vendored evidence in b_runtime",
-    "feasibility-005": "UNOPENED \u2014 no vendored evidence in b_runtime",
-    "feasibility-006": "UNOPENED \u2014 no vendored evidence in b_runtime",
-    "feasibility-007": "UNOPENED \u2014 no vendored evidence in b_runtime",
-    "feasibility-008": "UNOPENED \u2014 no vendored evidence in b_runtime"
+  "native_policy_queries": {
+   "cap": 10736,
+   "observed": 1642
   },
-  "roots": [
-    {
-      "cumulative_audited_cells": 0,
-      "gate": "NO_AUDIT",
-      "root_dir": "root_01",
-      "rows": 0
-    },
-    {
-      "cumulative_audited_cells": 8,
-      "failed_checks": [],
-      "gate": "PASS",
-      "level": "FULL_RECEIPTS",
-      "root_dir": "root_01_transport_02",
-      "root_id": "feasibility-001",
-      "rows": 8
-    },
-    {
-      "cumulative_audited_cells": 16,
-      "failed_checks": [],
-      "gate": "PASS",
-      "level": "FULL_RECEIPTS",
-      "root_dir": "root_02",
-      "root_id": "feasibility-002",
-      "rows": 8
-    },
-    {
-      "cumulative_audited_cells": 24,
-      "failed_checks": [],
-      "gate": "PASS",
-      "independent_audit": "devin/work/b/root_03/INDEPENDENT_AUDIT.json (produced in-cloud by B lane from byte-verified archive)",
-      "level": "OBSERVATION",
-      "observation_archive_readback": "FULL_BYTE_SHA256_PASS",
-      "observation_terminal": "COLAB_CONDITIONAL_ROOT_COMPLETE",
-      "root_dir": "root_03",
-      "root_id": "feasibility-003",
-      "rows": 8,
-      "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED"
-    }
-  ],
-  "schema": "doastra-b-conditional-audit-ledger-v1",
-  "totals": {
-    "independently_audited_cells": 24,
-    "observed_complete_pending_audit_cells": 0,
-    "planned_cells": 64,
-    "unopened_cells": 40
+  "optimizer_updates": {
+   "cap": 0,
+   "observed": 0
   },
-  "within_total_caps": true
+  "physics_steps": {
+   "cap": 3200000,
+   "observed": 487200
+  },
+  "resets": {
+   "cap": 64,
+   "observed": 24
+  },
+  "teacher_nfe": {
+   "cap": 0,
+   "observed": 0
+  },
+  "teacher_queries": {
+   "cap": 0,
+   "observed": 0
+  }
+ },
+ "denominator": {
+  "independently_audited_cells": 16,
+  "observed_complete_pending_audit_cells": 8,
+  "planned_cells": 64,
+  "unopened_cells": 40
+ },
+ "generated_utc": "2026-11-20T05:53:00.949706+00:00",
+ "note": "root_03 audit produced in-cloud by B lane devin-b2ffedfc2ddb40478e64bd80a1231543 from the byte-verified R0-vendored archive; gate OBSERVATION PASS; officially vendored by R0 on codex/devin-r0 (cc5cc76). roots 004-008 have no vendored evidence \u2014 no audit possible until archives land.",
+ "remaining_roots": {
+  "feasibility-004": "UNOPENED \u2014 no vendored evidence in b_runtime",
+  "feasibility-005": "UNOPENED \u2014 no vendored evidence in b_runtime",
+  "feasibility-006": "UNOPENED \u2014 no vendored evidence in b_runtime",
+  "feasibility-007": "UNOPENED \u2014 no vendored evidence in b_runtime",
+  "feasibility-008": "UNOPENED \u2014 no vendored evidence in b_runtime"
+ },
+ "roots": [
+  {
+   "cumulative_audited_cells": 0,
+   "gate": "NO_AUDIT",
+   "root_dir": "root_01",
+   "rows": 0
+  },
+  {
+   "cumulative_audited_cells": 8,
+   "failed_checks": [],
+   "gate": "PASS",
+   "level": "FULL_RECEIPTS",
+   "root_dir": "root_01_transport_02",
+   "root_id": "feasibility-001",
+   "rows": 8
+  },
+  {
+   "cumulative_audited_cells": 16,
+   "failed_checks": [],
+   "gate": "PASS",
+   "level": "FULL_RECEIPTS",
+   "root_dir": "root_02",
+   "root_id": "feasibility-002",
+   "rows": 8
+  },
+  {
+   "cumulative_audited_cells": 24,
+   "failed_checks": [],
+   "gate": "PASS",
+   "independent_audit": "devin/work/b/root_03/INDEPENDENT_AUDIT.json (produced in-cloud by B lane from byte-verified archive)",
+   "level": "OBSERVATION",
+   "observation_archive_readback": "FULL_BYTE_SHA256_PASS",
+   "observation_terminal": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+   "root_dir": "root_03",
+   "root_id": "feasibility-003",
+   "rows": 8,
+   "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED"
+  }
+ ],
+ "schema": "doastra-b-conditional-audit-ledger-v1",
+ "totals": {
+  "independently_audited_cells": 24,
+  "observed_complete_pending_audit_cells": 0,
+  "planned_cells": 64,
+  "unopened_cells": 40
+ },
+ "within_total_caps": true,
+ "deliveries_20261120": {
+  "source": "devin/evidence/b_runtime/colab_20261120/ @ origin/codex/devin-r0 dcdba6f",
+  "note": "non-feasibility deliveries reconciled; feasibility audited stays 24/64 (FEAS_R01/R02 archives now byte-verified behind existing audits)",
+  "archives": {
+   "CAUSAL_PREFIX.tar": {
+    "verdict": "receipt-only",
+    "sha256": "c644f630481c8298b37b745d15cc6bce2032bccd5265c682a2da79670d5b49e0",
+    "file_id": "16UQpxyl8586GYNvp6L8r3ZEiQ37JgjNc"
+   },
+   "FEAS_R01.tar": {
+    "verdict": "audited",
+    "sha256": "57d73f9c435535670b8df8bcb575b8baba592b475338f292251151848a056832",
+    "file_id": "1lnHLCEPn1cYVlWimwOqTB2qG3B6jdcdt"
+   },
+   "FEAS_R02.tar": {
+    "verdict": "audited",
+    "sha256": "361a86416234e680ac35df67ccc676e558873cec53d6ab6b641eae64ac57c172",
+    "file_id": "1i20i4TjQDaiO2rsSd3a5L28pArvDdlup"
+   },
+   "FEAS_R03.tar": {
+    "verdict": "receipt-only",
+    "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62",
+    "file_id": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK"
+   },
+   "NATIVE_PREFIX_1.tar": {
+    "verdict": "receipt-only",
+    "sha256": "7fb647dac9718579466a1b0319cbcc1c0548a80aea055b7193f5b53e7a2c4926",
+    "file_id": "1hkTCVbGTKV3HL3uIT4Ojs0DytQQxKCl1"
+   },
+   "NATIVE_PREFIX_2.tar": {
+    "verdict": "receipt-only",
+    "sha256": "6635a0842ac3b83a1ddf2740a32931d9a0d238ce0b9ae35e7b13d1de711a1f21",
+    "file_id": "195UKVTxXlc_SvirooiB_xCNxo1pT_H8L"
+   },
+   "NATIVE_PREFIX_3.tar": {
+    "verdict": "receipt-only",
+    "sha256": "2286a2855a74fd9940c0040c3ca821a02e8422e875017ab0fa2b7bf2d7bb2c27",
+    "file_id": "1D95Ase6YWzpErfEVmwee7JedYNnhWM71"
+   },
+   "NEAR_GOAL.tar": {
+    "verdict": "receipt-only",
+    "sha256": "b018485b2100640cffbf15b0de5e7522b87df0c79bdfccfaaa353d6d79290cb6",
+    "file_id": "1bRCC0_RX7eOmc2otWHwufITo7CJioXoI"
+   },
+   "RENDER_PROFILE.tar": {
+    "verdict": "out-of-scope",
+    "sha256": "787c371d4c1917214a1964ad061340fe208750b8dc5cd10e19dee24eacca6d3d",
+    "file_id": "1Wwky6hINn3P-wxOq0WIztoNEm19i2BRR"
+   },
+   "T4_QUAL.json": {
+    "verdict": "receipt-only",
+    "sha256": "d1cb37bdc84e1aae0f3654d5a2804c5ad94e4614e8eb4153e0f76acdc5cdfe8e",
+    "file_id": "1eMWRyo6i_THRdvHQMS2k103GOhxVbezv"
+   }
+  }
+ }
 }

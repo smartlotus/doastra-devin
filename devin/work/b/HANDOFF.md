@@ -98,6 +98,25 @@ Result: **CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED**, COMPLETE, 8/8 rows trace-ver
 
 `check_b_runtime_consistency.py --a-ref <ref>` now scans a_runtime provenance (loose JSONs + JSON members of vendored tarballs) and flags only conflicts against b-side file_id/endpoint claims — 484 a_runtime JSON sources scanned on r0, 0 shared entities, 0 conflicts. Test suite: 44 assertions ALL PASS.
 
+## Package 14: colab_20261120 deliveries reconciled
+
+`devin/work/b/check_colab_20261120.py` — per-archive reconciliation vs MANIFEST + vendored audits (`--ref` reads git objects read-only; report `colab_20261120_reconciliation.json`). Feasibility audited stays **24/64** (deliveries are behind already-audited roots or are non-feasibility runs).
+
+| archive | verdict | note |
+|---|---|---|
+| FEAS_R01.tar `57d73f9c…` | **audited** | verified_rows rerun reproduces vendored root_01_transport_02 audit row-for-row; archive byte-binds (file_id `1lnHLCEP…`) |
+| FEAS_R02.tar `361a8641…` | **audited** | same reproduction vs root_02 audit (`1i20i4Tj…`) |
+| FEAS_R03.tar `9e178df7…` | receipt-only | byte-identical to already-vendored root_03 archive |
+| CAUSAL_PREFIX.tar `c644f630…` | receipt-only | binds to vendored `near_goal_colab_causal_prefix_001` audit; REPLAY.jsonl sha256 re-verified vs declared cut_replay shas |
+| NEAR_GOAL.tar `b018485b…` | receipt-only | binds to `live_20261120/FORMAL_001_INDEPENDENT_AUDIT.json` (mr-r06/07/08 reflected, opened-development only) |
+| NATIVE_PREFIX_1.tar | receipt-only | INPUT_WITNESS+TERMINAL only, no outputs |
+| NATIVE_PREFIX_2.tar | receipt-only | COLAB_NATIVE_PREFIXES_EXACT outputs; no audit protocol exists for this run type |
+| NATIVE_PREFIX_3.tar | receipt-only | COLAB_NATIVE_PREFIX_NOT_QUALIFIED / INCOMPLETE (AssertionError) |
+| T4_QUAL.json | receipt-only | T4 env qualification receipt |
+| RENDER_PROFILE.tar `787c371d…` | **out-of-scope** | name lies: 94 B JSON probe payload, not a tar |
+
+AUDIT_LEDGER.json gains `deliveries_20261120`. Note: the delivery file_ids are tracked by MANIFEST.json, not DRIVE_INDEX — structural, not a defect. Test suite: 46 assertions ALL PASS.
+
 ## Next decisive question
 
 ~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.
