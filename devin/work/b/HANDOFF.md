@@ -60,6 +60,10 @@ Extend the comparator to the root_03 independent audit once the original owner p
 
 Proven by `test_comparator.py` (now 28 assertions, ALL PASS): both packaged audits PASS at FULL_RECEIPTS; a tampered audit reports the exact missing cell; a synthetic feasibility-003 fixture consistent with the closeout observation PASSes at OBSERVATION level and advances the ledger to 24 audited / 0 pending / 40 unopened; an audit-only copy marks receipts not verifiable. When the real root_03 audit lands in `devin/evidence/b_runtime/root_03/`, the same command becomes the drop-in validator.
 
+## Package 4: audit gate + consolidated ledger
+
+`devin/work/b/audit_ledger.py` emits a per-root gate verdict (PASS / DISCREPANCY / PENDING-AUDIT / NO_AUDIT) plus a cumulative ledger row, and builds `devin/work/b/AUDIT_LEDGER.json` (schema `doastra-b-conditional-audit-ledger-v1`): root_01 → NO_AUDIT (failed transport, zero cells opened), root_01_transport_02 + root_02 → PASS at FULL_RECEIPTS (cumulative 8, 16), root_03 → PENDING-AUDIT at OBSERVATION level. Denominator 16 audited + 8 pending + 40 unopened = 64; cumulative charges within total caps. `test_comparator.py` now 33 assertions, ALL PASS.
+
 ## Next decisive question
 
 Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.

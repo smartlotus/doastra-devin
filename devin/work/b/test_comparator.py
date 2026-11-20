@@ -198,6 +198,34 @@ def main():
         expect(code == 0 and report["checks"]["identity"]["level"] == "AUDIT_ONLY",
                "validator: audit-only mode marks receipts not verifiable")
 
+    # audit_ledger.py: CI-style gate + consolidated ledger.
+    gate_tool = REPO_ROOT / "devin/work/b/audit_ledger.py"
+    proc = subprocess.run(
+        [PY, str(gate_tool), "--gate", "devin/evidence/b_runtime/root_02"],
+        capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+    verdict = json.loads(proc.stdout)
+    expect(proc.returncode == 0 and verdict["gate"] == "PASS" and verdict["rows"] == 8,
+           "gate: root_02 PASS")
+    proc = subprocess.run(
+        [PY, str(gate_tool), "--gate", "devin/evidence/b_runtime/root_03"],
+        capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+    verdict = json.loads(proc.stdout)
+    expect(proc.returncode == 0 and verdict["gate"] == "PENDING-AUDIT",
+           "gate: root_03 PENDING-AUDIT")
+    proc = subprocess.run(
+        [PY, str(gate_tool)], capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+    ledger = json.loads(proc.stdout)
+    expect(proc.returncode == 0, "ledger: no discrepancies")
+    expect(ledger["denominator"] == {
+        "independently_audited_cells": 16,
+        "observed_complete_pending_audit_cells": 8,
+        "unopened_cells": 40,
+        "planned_cells": 64,
+    }, "ledger: 16+8+40 = 64 denominator")
+    gates = {e["root_dir"]: e["gate"] for e in ledger["roots"]}
+    expect(gates.get("root_01") == "NO_AUDIT" and gates.get("root_03") == "PENDING-AUDIT",
+           "ledger: failed transport NO_AUDIT, root_03 pending")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

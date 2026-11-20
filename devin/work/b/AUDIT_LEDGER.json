@@ -1,0 +1,83 @@
+{
+  "authority": "offline packaged evidence only; original owner retains runtime",
+  "cumulative_charges_vs_total_caps": {
+    "controls": {
+      "cap": 64000,
+      "observed": 9744
+    },
+    "fte_queries": {
+      "cap": 10736,
+      "observed": 1642
+    },
+    "native_policy_queries": {
+      "cap": 10736,
+      "observed": 1642
+    },
+    "optimizer_updates": {
+      "cap": 0,
+      "observed": 0
+    },
+    "physics_steps": {
+      "cap": 3200000,
+      "observed": 487200
+    },
+    "resets": {
+      "cap": 64,
+      "observed": 24
+    },
+    "teacher_nfe": {
+      "cap": 0,
+      "observed": 0
+    },
+    "teacher_queries": {
+      "cap": 0,
+      "observed": 0
+    }
+  },
+  "denominator": {
+    "independently_audited_cells": 16,
+    "observed_complete_pending_audit_cells": 8,
+    "planned_cells": 64,
+    "unopened_cells": 40
+  },
+  "generated_utc": "2026-11-20T05:53:00.949706+00:00",
+  "roots": [
+    {
+      "cumulative_audited_cells": 0,
+      "gate": "NO_AUDIT",
+      "root_dir": "root_01",
+      "rows": 0
+    },
+    {
+      "cumulative_audited_cells": 8,
+      "failed_checks": [],
+      "gate": "PASS",
+      "level": "FULL_RECEIPTS",
+      "root_dir": "root_01_transport_02",
+      "root_id": "feasibility-001",
+      "rows": 8
+    },
+    {
+      "cumulative_audited_cells": 16,
+      "failed_checks": [],
+      "gate": "PASS",
+      "level": "FULL_RECEIPTS",
+      "root_dir": "root_02",
+      "root_id": "feasibility-002",
+      "rows": 8
+    },
+    {
+      "cumulative_audited_cells": 16,
+      "gate": "PENDING-AUDIT",
+      "independent_audit": "NOT_OBSERVED_IN_ORIGINAL_RUNTIME_OR_DESIGNATED_REPORT",
+      "level": "OBSERVATION",
+      "observation_archive_readback": "FULL_BYTE_SHA256_PASS",
+      "observation_terminal": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+      "root_dir": "root_03",
+      "root_id": "feasibility-003",
+      "rows": 8
+    }
+  ],
+  "schema": "doastra-b-conditional-audit-ledger-v1",
+  "within_total_caps": true
+}
