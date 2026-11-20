@@ -334,6 +334,12 @@ def main():
                               cwd=REPO_ROOT, check=False)
         expect(proc.returncode == 0 and '"pass": true' in proc.stdout,
                "root_03 lease re-derived from receipts, caps hold")
+        stage = REPO_ROOT / "devin/work/b/pkg17/stage_roots_04_08.py"
+        proc = subprocess.run([runner, str(stage)],
+                              capture_output=True, text=True,
+                              cwd=REPO_ROOT, check=False)
+        expect(proc.returncode == 0 and '"pass": true' in proc.stdout,
+               "pkg17: roots 04-08 staged with verified pins")
 
     print("ALL COMPARATOR CHECKS PASS")
     return 0

@@ -1,0 +1,147 @@
+{
+ "root_index": 7,
+ "root": {
+  "id": "feasibility-007",
+  "role": "REGISTERED_PROSPECTIVE_SEED",
+  "cohort": "feasibility",
+  "reset_seed": 2068111806,
+  "physical_reset_sha256": "44a0868ae86d7ed2ba5cb9a563b68302a7408ed6f4cda869d2183f110df99a43",
+  "native_vector_sha256": "dcc4f1a4740a8c63504478a706a4e86f6c24d6ef6dadfcd49dafade83841d248"
+ },
+ "pins_verified": {
+  "reset_seed": true,
+  "physical_reset_sha256": true,
+  "native_vector_sha256": true
+ },
+ "endpoints": [
+  {
+   "arm": "RECOVERY",
+   "seed": 954111001,
+   "checkpoint": {
+    "path": "RECOVERY_954111001_CURRENT.pt",
+    "bytes": 1746402,
+    "sha256": "9192c6713254a54e6177f9e557f8f9aa61f64e1d34c79702a915a8ac417c6f4a"
+   },
+   "final_predictions": {
+    "bytes": 133890,
+    "sha256": "926511f740f9a35865335ee4a374e4a004d00272b2fc8986e2553664f53e56d0"
+   }
+  },
+  {
+   "arm": "RECOVERY",
+   "seed": 954111002,
+   "checkpoint": {
+    "path": "RECOVERY_954111002_CURRENT.pt",
+    "bytes": 1746402,
+    "sha256": "63dd3c86f24fc94ddb11b1a6100cd3b927cc4f825f0d72a79059512f7310b9ea"
+   },
+   "final_predictions": {
+    "bytes": 133928,
+    "sha256": "cb6e4da30bd49e73bf05c91237b15a90bc773202dcf572cfa364705c98b404b1"
+   }
+  }
+ ],
+ "arms": [
+  "original",
+  "fixed_sibling",
+  "random_sibling",
+  "fixed_reflected"
+ ],
+ "paired_cells": 8,
+ "per_root_caps": {
+  "resets": 8,
+  "controls": 8000,
+  "physics_steps": 400000,
+  "fte_queries": 1342,
+  "native_policy_queries": 1342,
+  "teacher_queries": 0,
+  "teacher_nfe": 0,
+  "optimizer_updates": 0
+ },
+ "timing": {
+  "configuration": "two",
+  "render_threads": 2,
+  "observed_cpu_count": 2,
+  "projected_root_seconds": 3914.586617767665,
+  "active_seconds": 4080,
+  "lease_seconds": 4320,
+  "setup_including_native_seconds": 331.6918653670001,
+  "closeout_seconds": 240,
+  "startup_time_headroom_seconds": 120,
+  "eight_root_lease_seconds": 34560,
+  "max_rate_cu_hour": 4.0,
+  "minimum_colab_balance_cu": 41.4
+ },
+ "action_bounds_m": [
+  [
+   0.075,
+   -0.17
+  ],
+  [
+   0.39,
+   0.17
+  ]
+ ],
+ "programs_sha256": {
+  "near_goal_intervention.py": "e8c3a5d3d57a68581e5d243fe20ff3035de974e4db991d3167e5a1ff5d65fc5d",
+  "pilot_matrix.py": "304a3aed0557138979daca5c1050f19fcccd110504f8bfbd995436893f1213f1",
+  "pilot_episode.py": "b38d83b176f5030c084565a053842a3cbeac8dc9e516fe1c74fa891ec282451f",
+  "pilot_policies.py": "95851b111233c8155dcfdd7818b4e2e4f24ebd1b96f86323e98307d4e0d45f73",
+  "seal_roots_worker.py": "7a4b4182783563b0fbc9a143bbbf31e857f2731105b3fa7aa45b542ca4758263"
+ },
+ "input_witness": [
+  {
+   "label": "teacher",
+   "version": "lotus30/doastra-ab-a-g05-teacher-input-20261107-001/2",
+   "zip": {
+    "bytes": 986997535,
+    "sha256": "b213880fb3f18071865c31f194c9946d54b7842d2bfba601f3c05b621d6386cf"
+   }
+  },
+  {
+   "label": "training",
+   "version": "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+   "zip": {
+    "bytes": 4515736151,
+    "sha256": "2fc64e9a55534814722e66079cb0f00360de35e146df3c9db33ffc6bdff4edd2"
+   }
+  },
+  {
+   "label": "native_env",
+   "version": "lotus30/doastra-mx-native-environment-20261025-v1/1",
+   "zip": {
+    "bytes": 33392209,
+    "sha256": "83b73782c9cf447adae02d0e388bb9990d5e367afc61ea9a53bdec981e214a2d"
+   }
+  },
+  {
+   "label": "native_scene",
+   "version": "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+   "zip": {
+    "bytes": 29209185,
+    "sha256": "ceba7490ae7dd2a0488f4c98ac8cf09b0312cb9671f0826498004c881335cf38"
+   }
+  },
+  {
+   "label": "fte_heads",
+   "version": "lotus30/doastra-ab-a-fte-heads-20261110-001/1",
+   "zip": {
+    "bytes": 1029584,
+    "sha256": "5230d8a589a14a5759a8e066ac402225073e899d935256b726e6d811ac33a08e"
+   }
+  },
+  {
+   "label": "historical",
+   "version": "lotus30/doastra-ab-b-bottleneck-input-20261111-001/1",
+   "zip": {
+    "bytes": 114970895,
+    "sha256": "b95ef28ba459ba55d6d272631951221808ac633558bc0f6c2b5696b86d01ba18"
+   }
+  }
+ ],
+ "unknown_original_g03_g04": 50,
+ "contract_id": "DERIVES_ON_EXECUTION",
+ "contract_derivation": "sha256(canonical packet) requires owner-side template RENDER_PROFILE_PACKET_001.json (runtime+setup+programs); see prepare_conditional_pilot.packet_for()",
+ "status": "STAGED_AWAITING_CREDENTIALS",
+ "stage_sha256": "c989913eea9678776d8510d5a67861adb4e10449ec5ae487b077dd3c61e3c5a0"
+}

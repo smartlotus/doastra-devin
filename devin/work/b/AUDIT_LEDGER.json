@@ -171,5 +171,41 @@
    "devin/evidence/b_runtime/root_03/WORKER_OPENED.json",
    "devin/evidence/b_runtime/root_03/ARCHIVE.tar#TERMINAL.json"
   ]
+ },
+ "pkg17_execution": {
+  "status": "STAGED_AWAITING_CREDENTIALS",
+  "note": "roots 04-08 staged with verified sealed pins; blocked on drive.write OAuth + colab endpoint credential (R0 option A); contract_id DERIVES_ON_EXECUTION",
+  "roots": {
+   "feasibility-004": {
+    "index": 4,
+    "stage_sha256": "5d1ca5f84536c339ee57d06e171eaedaf10b6381b476abb8fb0a8585fd7f6fee",
+    "status": "STAGED",
+    "cells": 8
+   },
+   "feasibility-005": {
+    "index": 5,
+    "stage_sha256": "f60435cc3f86a6a3c94c64533ef6f8fb99849cf226d3f300c622d07a56273112",
+    "status": "STAGED",
+    "cells": 8
+   },
+   "feasibility-006": {
+    "index": 6,
+    "stage_sha256": "3abf742ff09c0be6852cc219410371059c7eb712f5bb9f7e63565675b5ee5655",
+    "status": "STAGED",
+    "cells": 8
+   },
+   "feasibility-007": {
+    "index": 7,
+    "stage_sha256": "c989913eea9678776d8510d5a67861adb4e10449ec5ae487b077dd3c61e3c5a0",
+    "status": "STAGED",
+    "cells": 8
+   },
+   "feasibility-008": {
+    "index": 8,
+    "stage_sha256": "850e8d74604fffcd63d82820bf9c6ebc9dce84a696a1d2529f4228a810c80571",
+    "status": "STAGED",
+    "cells": 8
+   }
+  }
  }
 }

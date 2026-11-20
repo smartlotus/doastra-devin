@@ -127,6 +127,12 @@ Integrity gate hardened for the new INVENTORY revision on r0 @ d75eec2 (evidence
 
 `devin/work/b/root_03/produce_lease_correction.py` + `LEASE_CORRECTION.json`: paid_lease_seconds = WORKER_OPENED.processing_stop_epoch (1795152888.2906876) − GUARD_DISPATCH.epoch (1795148773.2072437) = **4115.0834439 ≤ 4320** ✓; active_worker_seconds = ARCHIVE.tar TERMINAL.elapsed_seconds = **1933.9460437 ≤ 4080** ✓. Evidencing receipts: `root_03/guard/GUARD_DISPATCH.json`, `root_03/WORKER_OPENED.json`, `root_03/ARCHIVE.tar#TERMINAL.json` (shas in the report). Values agree with the vendored audit exactly — **no ledger correction required**. Test suite: 51 assertions ALL PASS.
 
+## Package 17: execution prep staged (credential-gated)
+
+pkg17 work order authorizes executing feasibility-004..008 (40 cells). **Credential blocker verified and reported**: Drive bundle is `drive.readonly` only (tokeninfo); no colab_cli account token on this VM; `Googlelibraryaothcode` already redeemed. R0 escalated both to the user; prep proceeds meanwhile.
+
+Staged under `devin/work/b/pkg17/`: `stage_roots_04_08.py` → `staged/ROOT_04..08_STAGE.json` (sealed pins verified vs plan, endpoint/checkpoint pins, caps, timing contract, action_bounds, `programs_sha256` of the five worker programs, input witness set identical to root_03's); `STAGED_ROOTS.json` with per-root stage shas; `execute_root.py` — one command per root once creds land (exits 3 listing missing credentials; on creds it delegates to `prepare_conditional_pilot.start_root(i)`); `EXECUTION_CHECKLIST.md` (needed: drive.write bundle, colab_cli token, RENDER_PROFILE_PACKET_001.json template for byte-exact contract_id, ≥27 CU balance). AUDIT_LEDGER.json gains `pkg17_execution` (all STAGED, 24/64 unchanged). Tests: 53 assertions ALL PASS.
+
 ## Next decisive question
 
 ~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.
