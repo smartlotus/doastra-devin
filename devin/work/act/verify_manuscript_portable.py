@@ -96,10 +96,11 @@ tmp = tempfile.mkdtemp(prefix='vmport_')
 try:
     inv_full = json.load(open(os.path.join(EV, 'INVENTORY.json')))
     inv = {f['path']: f for f in inv_full['files']}
+    blobs = dict(inv_full.get('split_blobs') or {})
+    blobs.update(inv_full.get('remote_blobs') or {})
     inv['devin/evidence/act_runtime/act_cli/EVIDENCE.tar.xz'] = \
-        inv_full['split_blobs'][
-            'devin/evidence/act_runtime/act_cli/EVIDENCE.tar.xz']
-    rec = inv['paper20261105_provenance/EVIDENCE.tar.xz']
+        blobs['devin/evidence/act_runtime/act_cli/EVIDENCE.tar.xz']
+    rec = blobs['devin/evidence/paper20261105_provenance/EVIDENCE.tar.xz']
     blob_bytes = os.path.getsize(PROV)
     blob_sha = sha(open(PROV, 'rb').read())
     assert blob_bytes == rec['bytes'] and blob_sha == rec['sha256'], \
@@ -139,7 +140,7 @@ try:
         os.makedirs(ps + '/images', exist_ok=True)
 
     # 3b) extras bundle (sha-verified) for PI0_INDEX
-    erec = inv['paper20261105_extras/EVIDENCE.tar.xz']
+    erec = blobs['devin/evidence/paper20261105_extras/EVIDENCE.tar.xz']
     assert os.path.getsize(EXTRAS) == erec['bytes']
     assert sha(open(EXTRAS, 'rb').read()) == erec['sha256']
     Y = os.path.join(tmp, 'extras')
