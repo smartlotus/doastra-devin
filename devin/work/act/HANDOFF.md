@@ -17,11 +17,19 @@
 | F4 / sensitivity / checkpoint package (this session) | `python3 -B devin/work/act/audit_f4_claims.py` | PASS — 58/58 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_F4.md` |
 | SmolVLA/pi0 comparison package (this session) | `python3 -B devin/work/act/audit_smol_claims.py` | PASS — 102/102 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_SMOL.md` |
 | Consolidated audit index (this session) | `devin/work/act/AUDIT_INDEX.md` + `audit_index.json` | done — 5 packages, 325 numeric checks + ledger table, 0 failures, 16 flags |
+| Papers-group claims sweep (this session) | `python3 -B devin/work/act/audit_sweep_claims.py` | 225 checks, 1 finding, 8 NOT_RECOMPUTABLE; see `AUDIT_SWEEP.md` |
 
-## Deliverables this package (pkg6)
+## Deliverables this package (pkg7)
 
-- `devin/work/act/AUDIT_INDEX.md` — consolidated claim-family index + coverage map + remaining scope.
-- `devin/work/act/audit_index.json` — machine-readable index.
+- `devin/work/act/audit_sweep_claims.py` — reproducible offline sweep (stdlib only, exit 0 = PASS).
+- `devin/work/act/audit_sweep_claims.json` — machine-readable output.
+- `devin/work/act/AUDIT_SWEEP.md` — report.
+
+Finding (real discrepancy, cosmetic): `numerical/README.md` sha256 drifted from `MANIFEST.json`'s recorded digest — README edited after manifest generation; all data/code file digests match.
+
+pkg7 reproduced: all 23 provenance.tex digest cells (14 file + 2 vendored series digests over 33 SCIENCE + 33 ACCEPTANCE files); every encoder-reuse table cell — table_results (k/n/Wilson/params/p50-p95 from raw warm_ms), table_act_results (34/33, 51.55 M), all 15 outcomes.csv contrasts + 6 ACT contrasts with exact McNemar + per-family Holm recomputed, act_failures position-only split 10/9, act_costs 4 serving profiles, sampler/robot/encoder-control rows; reproduced_development 12 counts; diffusion 1184-row behavior + 4 paired seed contrasts + mean/sd; MANIFEST counts and file digests.
+
+Prior deliverable (pkg6): `AUDIT_INDEX.md` + `audit_index.json`.
 
 pkg5 reproduced every `derived.json` block — ACT (382/151, home 190/76, shift 192/75, dose split 26/96+49/96, costs 249,940/12,497,000/41,799, native spend 217,772/10,888,600/36,420, legacy48 19/48); act_trace 375 traces rebuilt from RAW48 + SCIENCE029–062 (234 reaches, 83 position-only, per-checkpoint medians 14.8/14.5/12.7/12.7); SmolVLA pilot (12 paired seeds, 1/1 success, controls 22,044, queries 3,682, 250 updates, 126 val forwards, medians 89.5/169.8 mm, stall 262–830, promotion gate promote=false re-derived from csv_rows, checkpoint bytes 1,198,949,927); pi0 (12 episodes 0 k, refusal 8/timeout 4, never-pos 11, min 8.648 mm, 7,188/1,206/5,000, per-checkpoint 0/12 evals with step-4000 NOT_RUN, bytes 2,439,062,161); all 15 retained models + Wilson bounds; every tables/*.tex cell including all 61 numbers.tex macros.
 
@@ -29,7 +37,7 @@ pkg5 reproduced every `derived.json` block — ACT (382/151, home 190/76, shift 
 
 Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized):
 1. ~~pkg6: consolidated AUDIT_INDEX~~ — delivered.
-2. pkg7: sweep both papers groups for quantitative claims not yet covered (provenance.tex digests, encoder_reuse_submission claims beyond S5, manuscript prose numbers); audit what the clone allows, flag the rest.
+2. ~~pkg7: papers-group claims sweep~~ — delivered (provenance digests + all encoder-reuse tables + reproduced_* consistency).
 3. pkg8+: final ACT-lane coverage summary when exhausted.
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).

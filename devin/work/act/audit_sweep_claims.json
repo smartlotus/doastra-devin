@@ -1,0 +1,2036 @@
+{
+  "audit": "offline_claims_sweep_papers_group",
+  "checks": [
+    {
+      "name": "provenance vendored source files",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT output contract",
+      "expected": "7be8aef5f9710c7f",
+      "actual": "7be8aef5f9710c7f",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT training pool",
+      "expected": "b20b551eadb3f385",
+      "actual": "b20b551eadb3f385",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT 48-unit rehash",
+      "expected": "be149f7e6e59829d",
+      "actual": "be149f7e6e59829d",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT final results",
+      "expected": "b1cb9d27b11b540b",
+      "actual": "b1cb9d27b11b540b",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT final summary",
+      "expected": "2549af3954e7bcda",
+      "actual": "2549af3954e7bcda",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT final report",
+      "expected": "088aaa59ffaffb09",
+      "actual": "088aaa59ffaffb09",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT 043--054 cloud byte audit",
+      "expected": "98701e6d37a7a2bd",
+      "actual": "98701e6d37a7a2bd",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT 043--054 cloud audit binding",
+      "expected": "21d93ab07892f282",
+      "actual": "21d93ab07892f282",
+      "ok": true
+    },
+    {
+      "name": "provenance digest ACT 029 batch",
+      "expected": "677f5d6613a73a6c",
+      "actual": "677f5d6613a73a6c",
+      "ok": true
+    },
+    {
+      "name": "provenance digest SmolVLA terminal acceptance",
+      "expected": "32abb6a2e5fb6280",
+      "actual": "32abb6a2e5fb6280",
+      "ok": true
+    },
+    {
+      "name": "provenance digest SmolVLA paired analysis",
+      "expected": "ba276e922e7246de",
+      "actual": "ba276e922e7246de",
+      "ok": true
+    },
+    {
+      "name": "provenance digest pi0 final behavior",
+      "expected": "5fa3abe905d7eaca",
+      "actual": "5fa3abe905d7eaca",
+      "ok": true
+    },
+    {
+      "name": "provenance digest pi0 recomputation",
+      "expected": "2ccd0ffef32e94d5",
+      "actual": "2ccd0ffef32e94d5",
+      "ok": true
+    },
+    {
+      "name": "provenance digest Retained 100-state comparison",
+      "expected": "081ef55ab88c51bd",
+      "actual": "081ef55ab88c51bd",
+      "ok": true
+    },
+    {
+      "name": "historical counter rows in tex",
+      "expected": 48,
+      "actual": 48,
+      "ok": true
+    },
+    {
+      "name": "act series group sizes",
+      "expected": {
+        "ACT trace rehashes": 33,
+        "ACT native batch receipts": 33
+      },
+      "actual": {
+        "ACT trace rehashes": 33,
+        "ACT native batch receipts": 33
+      },
+      "ok": true
+    },
+    {
+      "name": "provenance series ACT trace rehashes",
+      "expected": "0e65c589cbab7ad4",
+      "actual": "0e65c589cbab7ad4",
+      "ok": true
+    },
+    {
+      "name": "provenance series ACT native batch receipts",
+      "expected": "ff0a78b18835c679",
+      "actual": "ff0a78b18835c679",
+      "ok": true
+    },
+    {
+      "name": "provenance unvendored SMOL_RUN rows",
+      "expected": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "name": "provenance.tex row count",
+      "expected": 23,
+      "actual": 23,
+      "ok": true,
+      "detail": "14 file rows + 3 series rows + 6 SMOL_RUN rows"
+    },
+    {
+      "name": "outcomes membership",
+      "expected": [
+        13,
+        true,
+        1
+      ],
+      "actual": [
+        13,
+        true,
+        1
+      ],
+      "ok": true,
+      "detail": "13 models x 100 shared reset ids"
+    },
+    {
+      "name": "table_results FTE 6101 k/n",
+      "expected": "50/100",
+      "actual": "50/100",
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6101 wilson",
+      "expected": "40.4--59.6",
+      "actual": "40.4--59.6",
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6101 params",
+      "expected": "11.34",
+      "actual": "11.34",
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6101 p50/p95",
+      "expected": "4.95/10.82",
+      "actual": "4.95/10.82",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary fte_6101",
+      "expected": 50,
+      "actual": 50,
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6102 k/n",
+      "expected": "41/100",
+      "actual": "41/100",
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6102 wilson",
+      "expected": "31.9--50.8",
+      "actual": "31.9--50.8",
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6102 params",
+      "expected": "11.34",
+      "actual": "11.34",
+      "ok": true
+    },
+    {
+      "name": "table_results FTE 6102 p50/p95",
+      "expected": "4.68/5.13",
+      "actual": "4.68/5.13",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary fte_6102",
+      "expected": 41,
+      "actual": 41,
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6101 k/n",
+      "expected": "19/100",
+      "actual": "19/100",
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6101 wilson",
+      "expected": "12.5--27.8",
+      "actual": "12.5--27.8",
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6101 params",
+      "expected": "11.77",
+      "actual": "11.77",
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6101 p50/p95",
+      "expected": "3.22/5.70",
+      "actual": "3.22/5.70",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary imagenet_frozen_6101",
+      "expected": 19,
+      "actual": 19,
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6102 k/n",
+      "expected": "10/100",
+      "actual": "10/100",
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6102 wilson",
+      "expected": "5.5--17.4",
+      "actual": "5.5--17.4",
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6102 params",
+      "expected": "11.77",
+      "actual": "11.77",
+      "ok": true
+    },
+    {
+      "name": "table_results Frozen 6102 p50/p95",
+      "expected": "3.17/5.92",
+      "actual": "3.17/5.92",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary imagenet_frozen_6102",
+      "expected": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6101 k/n",
+      "expected": "16/100",
+      "actual": "16/100",
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6101 wilson",
+      "expected": "10.1--24.4",
+      "actual": "10.1--24.4",
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6101 params",
+      "expected": "11.77",
+      "actual": "11.77",
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6101 p50/p95",
+      "expected": "3.17/5.66",
+      "actual": "3.17/5.66",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary imagenet_finetuned_6101",
+      "expected": 16,
+      "actual": 16,
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6102 k/n",
+      "expected": "15/100",
+      "actual": "15/100",
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6102 wilson",
+      "expected": "9.3--23.3",
+      "actual": "9.3--23.3",
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6102 params",
+      "expected": "11.77",
+      "actual": "11.77",
+      "ok": true
+    },
+    {
+      "name": "table_results FT 6102 p50/p95",
+      "expected": "3.63/7.12",
+      "actual": "3.63/7.12",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary imagenet_finetuned_6102",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "table_results DDPM100 k/n",
+      "expected": "71/100",
+      "actual": "71/100",
+      "ok": true
+    },
+    {
+      "name": "table_results DDPM100 wilson",
+      "expected": "61.5--79.0",
+      "actual": "61.5--79.0",
+      "ok": true
+    },
+    {
+      "name": "table_results DDPM100 params",
+      "expected": "266.55",
+      "actual": "266.55",
+      "ok": true
+    },
+    {
+      "name": "table_results DDPM100 p50/p95",
+      "expected": "1845/1855",
+      "actual": "1845/1855",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary teacher",
+      "expected": 71,
+      "actual": 71,
+      "ok": true
+    },
+    {
+      "name": "table_results Hold k/n",
+      "expected": "0/100",
+      "actual": "0/100",
+      "ok": true
+    },
+    {
+      "name": "table_results Hold wilson",
+      "expected": "0.0--3.7",
+      "actual": "0.0--3.7",
+      "ok": true
+    },
+    {
+      "name": "table_results Hold params",
+      "expected": "0.00",
+      "actual": "0.00",
+      "ok": true
+    },
+    {
+      "name": "table_results Hold p50/p95",
+      "expected": "0.01/0.02",
+      "actual": "0.01/0.02",
+      "ok": true
+    },
+    {
+      "name": "reproduced_statistics summary hold",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "act_results 7101",
+      "expected": [
+        "ACT 7101",
+        "34/100",
+        "25.5--43.7",
+        "51.55",
+        "separate"
+      ],
+      "actual": [
+        "ACT 7101",
+        "34/100",
+        "25.5--43.7",
+        "51.55",
+        "separate"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act_results 7102",
+      "expected": [
+        "ACT 7102",
+        "33/100",
+        "24.6--42.7",
+        "51.55",
+        "separate"
+      ],
+      "actual": [
+        "ACT 7102",
+        "33/100",
+        "24.6--42.7",
+        "51.55",
+        "separate"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act deployed params",
+      "expected": 51.549058,
+      "actual": 51.549058,
+      "ok": true,
+      "detail": "51.55 M shown in table_act_results"
+    },
+    {
+      "name": "contrast fte_6101_minus_teacher wins/losses/pp",
+      "expected": [
+        10,
+        31,
+        -21.0
+      ],
+      "actual": [
+        10,
+        31,
+        -21
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_teacher exact mcnemar",
+      "expected": 0.001450491014,
+      "actual": 0.001450491014,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_imagenet_frozen_6101 wins/losses/pp",
+      "expected": [
+        38,
+        7,
+        31.0
+      ],
+      "actual": [
+        38,
+        7,
+        31
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_imagenet_frozen_6101 exact mcnemar",
+      "expected": 3.12131e-06,
+      "actual": 3.12131e-06,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_imagenet_finetuned_6101 wins/losses/pp",
+      "expected": [
+        38,
+        4,
+        34.0
+      ],
+      "actual": [
+        38,
+        4,
+        34
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_imagenet_finetuned_6101 exact mcnemar",
+      "expected": 5.6531e-08,
+      "actual": 5.6531e-08,
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6101_minus_fte_6101 wins/losses/pp",
+      "expected": [
+        0,
+        47,
+        -47.0
+      ],
+      "actual": [
+        0,
+        47,
+        -47
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6101_minus_fte_6101 exact mcnemar",
+      "expected": 0.0,
+      "actual": 0.0,
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6101_minus_imagenet_frozen_6101 wins/losses/pp",
+      "expected": [
+        2,
+        18,
+        -16.0
+      ],
+      "actual": [
+        2,
+        18,
+        -16
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6101_minus_imagenet_frozen_6101 exact mcnemar",
+      "expected": 0.000402450562,
+      "actual": 0.000402450562,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_untrained_6101 wins/losses/pp",
+      "expected": [
+        47,
+        1,
+        46.0
+      ],
+      "actual": [
+        47,
+        1,
+        46
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6101_minus_untrained_6101 exact mcnemar",
+      "expected": 0.0,
+      "actual": 0.0,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_teacher wins/losses/pp",
+      "expected": [
+        6,
+        36,
+        -30.0
+      ],
+      "actual": [
+        6,
+        36,
+        -30
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_teacher exact mcnemar",
+      "expected": 2.828878e-06,
+      "actual": 2.828878e-06,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_imagenet_frozen_6102 wins/losses/pp",
+      "expected": [
+        35,
+        4,
+        31.0
+      ],
+      "actual": [
+        35,
+        4,
+        31
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_imagenet_frozen_6102 exact mcnemar",
+      "expected": 3.35316e-07,
+      "actual": 3.35316e-07,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_imagenet_finetuned_6102 wins/losses/pp",
+      "expected": [
+        32,
+        6,
+        26.0
+      ],
+      "actual": [
+        32,
+        6,
+        26
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_imagenet_finetuned_6102 exact mcnemar",
+      "expected": 2.434256e-05,
+      "actual": 2.434256e-05,
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6102_minus_fte_6102 wins/losses/pp",
+      "expected": [
+        2,
+        38,
+        -36.0
+      ],
+      "actual": [
+        2,
+        38,
+        -36
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6102_minus_fte_6102 exact mcnemar",
+      "expected": 1.493e-09,
+      "actual": 1.493e-09,
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6102_minus_imagenet_frozen_6102 wins/losses/pp",
+      "expected": [
+        5,
+        10,
+        -5.0
+      ],
+      "actual": [
+        5,
+        10,
+        -5
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast r3m_6102_minus_imagenet_frozen_6102 exact mcnemar",
+      "expected": 0.3017578125,
+      "actual": 0.3017578125,
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_untrained_6102 wins/losses/pp",
+      "expected": [
+        34,
+        3,
+        31.0
+      ],
+      "actual": [
+        34,
+        3,
+        31
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast fte_6102_minus_untrained_6102 exact mcnemar",
+      "expected": 1.23313e-07,
+      "actual": 1.23313e-07,
+      "ok": true
+    },
+    {
+      "name": "contrast ddim25_minus_teacher wins/losses/pp",
+      "expected": [
+        18,
+        15,
+        3.0
+      ],
+      "actual": [
+        18,
+        15,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast ddim25_minus_teacher exact mcnemar",
+      "expected": 0.728332480881,
+      "actual": 0.728332480881,
+      "ok": true
+    },
+    {
+      "name": "contrast ddim25_minus_fte_6101 wins/losses/pp",
+      "expected": [
+        29,
+        5,
+        24.0
+      ],
+      "actual": [
+        29,
+        5,
+        24
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast ddim25_minus_fte_6101 exact mcnemar",
+      "expected": 3.8558152e-05,
+      "actual": 3.8558152e-05,
+      "ok": true
+    },
+    {
+      "name": "contrast ddim25_minus_fte_6102 wins/losses/pp",
+      "expected": [
+        36,
+        3,
+        33.0
+      ],
+      "actual": [
+        36,
+        3,
+        33
+      ],
+      "ok": true
+    },
+    {
+      "name": "contrast ddim25_minus_fte_6102 exact mcnemar",
+      "expected": 3.6089e-08,
+      "actual": 3.6089e-08,
+      "ok": true
+    },
+    {
+      "name": "contrast count",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "holm families",
+      "expected": {
+        "original_four_bc": 4,
+        "later_four_robot_prior": 4,
+        "later_two_encoder_control": 2,
+        "later_three_sampler": 3
+      },
+      "actual": {
+        "original_four_bc": 4,
+        "later_four_robot_prior": 4,
+        "later_two_encoder_control": 2,
+        "later_three_sampler": 3
+      },
+      "ok": true
+    },
+    {
+      "name": "holm original_four_bc fte_6101_minus_imagenet_finetuned_6101",
+      "expected": 2.26126e-07,
+      "actual": 2.26126e-07,
+      "ok": true
+    },
+    {
+      "name": "holm original_four_bc fte_6102_minus_imagenet_frozen_6102",
+      "expected": 1.005948e-06,
+      "actual": 1.005948e-06,
+      "ok": true
+    },
+    {
+      "name": "holm original_four_bc fte_6101_minus_imagenet_frozen_6101",
+      "expected": 6.242619e-06,
+      "actual": 6.242619e-06,
+      "ok": true
+    },
+    {
+      "name": "holm original_four_bc fte_6102_minus_imagenet_finetuned_6102",
+      "expected": 2.434256e-05,
+      "actual": 2.434256e-05,
+      "ok": true
+    },
+    {
+      "name": "holm later_four_robot_prior r3m_6101_minus_fte_6101",
+      "expected": 0.0,
+      "actual": 0.0,
+      "ok": true
+    },
+    {
+      "name": "holm later_four_robot_prior r3m_6102_minus_fte_6102",
+      "expected": 4.48e-09,
+      "actual": 4.48e-09,
+      "ok": true
+    },
+    {
+      "name": "holm later_four_robot_prior r3m_6101_minus_imagenet_frozen_6101",
+      "expected": 0.000804901123,
+      "actual": 0.000804901123,
+      "ok": true
+    },
+    {
+      "name": "holm later_four_robot_prior r3m_6102_minus_imagenet_frozen_6102",
+      "expected": 0.3017578125,
+      "actual": 0.3017578125,
+      "ok": true
+    },
+    {
+      "name": "holm later_two_encoder_control fte_6101_minus_untrained_6101",
+      "expected": 1e-12,
+      "actual": 1e-12,
+      "ok": true
+    },
+    {
+      "name": "holm later_two_encoder_control fte_6102_minus_untrained_6102",
+      "expected": 1.23313e-07,
+      "actual": 1.23313e-07,
+      "ok": true
+    },
+    {
+      "name": "holm later_three_sampler ddim25_minus_fte_6102",
+      "expected": 1.08266e-07,
+      "actual": 1.08266e-07,
+      "ok": true
+    },
+    {
+      "name": "holm later_three_sampler ddim25_minus_fte_6101",
+      "expected": 7.7116303e-05,
+      "actual": 7.7116303e-05,
+      "ok": true
+    },
+    {
+      "name": "holm later_three_sampler ddim25_minus_teacher",
+      "expected": 0.728332480881,
+      "actual": 0.728332480881,
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row count",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 0 cells",
+      "expected": [
+        "+31",
+        "38/7",
+        "6.2e-06"
+      ],
+      "actual": [
+        "+31",
+        "38/7",
+        "6.2e-06"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 0 bootstrap CI text",
+      "expected": "$[19,42]$",
+      "actual": "$[19,42]$",
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 1 cells",
+      "expected": [
+        "+34",
+        "38/4",
+        "2.3e-07"
+      ],
+      "actual": [
+        "+34",
+        "38/4",
+        "2.3e-07"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 1 bootstrap CI text",
+      "expected": "$[23,45]$",
+      "actual": "$[23,45]$",
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 2 cells",
+      "expected": [
+        "+31",
+        "35/4",
+        "1e-06"
+      ],
+      "actual": [
+        "+31",
+        "35/4",
+        "1e-06"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 2 bootstrap CI text",
+      "expected": "$[21,42]$",
+      "actual": "$[21,42]$",
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 3 cells",
+      "expected": [
+        "+26",
+        "32/6",
+        "2.4e-05"
+      ],
+      "actual": [
+        "+26",
+        "32/6",
+        "2.4e-05"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_paired.tex row 3 bootstrap CI text",
+      "expected": "$[15,37]$",
+      "actual": "$[15,37]$",
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row count",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 0 cells",
+      "expected": [
+        "-47",
+        "0/47",
+        "5.7e-14"
+      ],
+      "actual": [
+        "-47",
+        "0/47",
+        "5.7e-14"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 0 bootstrap CI text",
+      "expected": "$[-57,-37]$",
+      "actual": "$[-57,-37]$",
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 1 cells",
+      "expected": [
+        "-16",
+        "2/18",
+        "0.0008"
+      ],
+      "actual": [
+        "-16",
+        "2/18",
+        "0.0008"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 1 bootstrap CI text",
+      "expected": "$[-24,-8]$",
+      "actual": "$[-24,-8]$",
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 2 cells",
+      "expected": [
+        "-36",
+        "2/38",
+        "4.5e-09"
+      ],
+      "actual": [
+        "-36",
+        "2/38",
+        "4.5e-09"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 2 bootstrap CI text",
+      "expected": "$[-46,-26]$",
+      "actual": "$[-46,-26]$",
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 3 cells",
+      "expected": [
+        "-5",
+        "5/10",
+        "0.3"
+      ],
+      "actual": [
+        "-5",
+        "5/10",
+        "0.3"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_robot_paired.tex row 3 bootstrap CI text",
+      "expected": "$[-13,3]$",
+      "actual": "$[-13,3]$",
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row count",
+      "expected": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row 0 cells",
+      "expected": [
+        "+3",
+        "18/15",
+        "0.73"
+      ],
+      "actual": [
+        "+3",
+        "18/15",
+        "0.73"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row 0 bootstrap CI text",
+      "expected": "$[-8,14]$",
+      "actual": "$[-8,14]$",
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row 1 cells",
+      "expected": [
+        "+24",
+        "29/5",
+        "7.7e-05"
+      ],
+      "actual": [
+        "+24",
+        "29/5",
+        "7.7e-05"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row 1 bootstrap CI text",
+      "expected": "$[14,34]$",
+      "actual": "$[14,34]$",
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row 2 cells",
+      "expected": [
+        "+33",
+        "36/3",
+        "1.1e-07"
+      ],
+      "actual": [
+        "+33",
+        "36/3",
+        "1.1e-07"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_sampler_paired.tex row 2 bootstrap CI text",
+      "expected": "$[23,43]$",
+      "actual": "$[23,43]$",
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_fte_6101 wins/losses recomputed",
+      "expected": [
+        14,
+        30
+      ],
+      "actual": [
+        14,
+        30
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_fte_6101 exact mcnemar recomputed",
+      "expected": 0.022628841206,
+      "actual": 0.022628841206,
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_fte_6101 holm recomputed",
+      "expected": 0.067886523618,
+      "actual": 0.067886523618,
+      "ok": true
+    },
+    {
+      "name": "table_act_paired row act_7101_minus_fte_6101",
+      "expected": [
+        "-16",
+        "$[-28,-3]$",
+        "14/30",
+        "0.0679"
+      ],
+      "actual": [
+        "-16",
+        "$[-28,-3]$",
+        "14/30",
+        "0.0679"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_fte_6102 wins/losses recomputed",
+      "expected": [
+        20,
+        27
+      ],
+      "actual": [
+        20,
+        27
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_fte_6102 exact mcnemar recomputed",
+      "expected": 0.381693397663,
+      "actual": 0.381693397663,
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_fte_6102 holm recomputed",
+      "expected": 0.559912477058,
+      "actual": 0.559912477058,
+      "ok": true
+    },
+    {
+      "name": "table_act_paired row act_7101_minus_fte_6102",
+      "expected": [
+        "-7",
+        "$[-20,6]$",
+        "20/27",
+        "0.56"
+      ],
+      "actual": [
+        "-7",
+        "$[-20,6]$",
+        "20/27",
+        "0.56"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_ddim25 wins/losses recomputed",
+      "expected": [
+        7,
+        47
+      ],
+      "actual": [
+        7,
+        47
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_ddim25 exact mcnemar recomputed",
+      "expected": 2.2919e-08,
+      "actual": 2.2919e-08,
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7101_minus_ddim25 holm recomputed",
+      "expected": 1.14593e-07,
+      "actual": 1.14593e-07,
+      "ok": true
+    },
+    {
+      "name": "table_act_paired row act_7101_minus_ddim25",
+      "expected": [
+        "-40",
+        "$[-52,-28]$",
+        "7/47",
+        "1.15e-07"
+      ],
+      "actual": [
+        "-40",
+        "$[-52,-28]$",
+        "7/47",
+        "1.15e-07"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_fte_6101 wins/losses recomputed",
+      "expected": [
+        13,
+        30
+      ],
+      "actual": [
+        13,
+        30
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_fte_6101 exact mcnemar recomputed",
+      "expected": 0.013718185059,
+      "actual": 0.013718185059,
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_fte_6101 holm recomputed",
+      "expected": 0.054872740235,
+      "actual": 0.054872740235,
+      "ok": true
+    },
+    {
+      "name": "table_act_paired row act_7102_minus_fte_6101",
+      "expected": [
+        "-17",
+        "$[-29,-5]$",
+        "13/30",
+        "0.0549"
+      ],
+      "actual": [
+        "-17",
+        "$[-29,-5]$",
+        "13/30",
+        "0.0549"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_fte_6102 wins/losses recomputed",
+      "expected": [
+        17,
+        25
+      ],
+      "actual": [
+        17,
+        25
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_fte_6102 exact mcnemar recomputed",
+      "expected": 0.279956238529,
+      "actual": 0.279956238529,
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_fte_6102 holm recomputed",
+      "expected": 0.559912477058,
+      "actual": 0.559912477058,
+      "ok": true
+    },
+    {
+      "name": "table_act_paired row act_7102_minus_fte_6102",
+      "expected": [
+        "-8",
+        "$[-20,5]$",
+        "17/25",
+        "0.56"
+      ],
+      "actual": [
+        "-8",
+        "$[-20,5]$",
+        "17/25",
+        "0.56"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_ddim25 wins/losses recomputed",
+      "expected": [
+        4,
+        45
+      ],
+      "actual": [
+        4,
+        45
+      ],
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_ddim25 exact mcnemar recomputed",
+      "expected": 8.23e-10,
+      "actual": 8.23e-10,
+      "ok": true
+    },
+    {
+      "name": "act contrast act_7102_minus_ddim25 holm recomputed",
+      "expected": 4.935e-09,
+      "actual": 4.935e-09,
+      "ok": true
+    },
+    {
+      "name": "table_act_paired row act_7102_minus_ddim25",
+      "expected": [
+        "-41",
+        "$[-52,-30]$",
+        "4/45",
+        "4.94e-09"
+      ],
+      "actual": [
+        "-41",
+        "$[-52,-30]$",
+        "4/45",
+        "4.94e-09"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act_paired families",
+      "expected": [
+        "new_six_ACT_retained_contrasts"
+      ],
+      "actual": [
+        "new_six_ACT_retained_contrasts"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act_paired summary",
+      "expected": [
+        34,
+        33
+      ],
+      "actual": [
+        34,
+        33
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_act_failures act_7101",
+      "expected": [
+        "66/100",
+        "10",
+        "56"
+      ],
+      "actual": [
+        "66/100",
+        "10",
+        "56"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act_failures stage partition act_7101",
+      "expected": 66,
+      "actual": 66,
+      "ok": true
+    },
+    {
+      "name": "table_act_failures act_7102",
+      "expected": [
+        "67/100",
+        "9",
+        "58"
+      ],
+      "actual": [
+        "67/100",
+        "9",
+        "58"
+      ],
+      "ok": true
+    },
+    {
+      "name": "act_failures stage partition act_7102",
+      "expected": 67,
+      "actual": 67,
+      "ok": true
+    },
+    {
+      "name": "table_act_costs 7101/1",
+      "expected": [
+        "13195",
+        "1607.5",
+        "14.56/16.53",
+        "277.7/350"
+      ],
+      "actual": [
+        "13195",
+        "1607.5",
+        "14.56/16.53",
+        "277.7/350"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_act_costs 7101/2",
+      "expected": [
+        "10492",
+        "2576.9",
+        "15.12/17.97",
+        "277.7/350"
+      ],
+      "actual": [
+        "10492",
+        "2576.9",
+        "15.12/17.97",
+        "277.7/350"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_act_costs 7102/1",
+      "expected": [
+        "9279",
+        "1464.0",
+        "15.01/18.36",
+        "277.7/350"
+      ],
+      "actual": [
+        "9279",
+        "1464.0",
+        "15.01/18.36",
+        "277.7/350"
+      ],
+      "ok": true
+    },
+    {
+      "name": "table_act_costs 7102/2",
+      "expected": [
+        "8992",
+        "1658.5",
+        "14.49/18.06",
+        "277.7/350"
+      ],
+      "actual": [
+        "8992",
+        "1658.5",
+        "14.49/18.06",
+        "277.7/350"
+      ],
+      "ok": true
+    },
+    {
+      "name": "serving profiles distinct checkpoints",
+      "expected": 2,
+      "actual": 2,
+      "ok": true
+    },
+    {
+      "name": "table_sampler_result ddim25",
+      "expected": [
+        "74/100",
+        "64.6--81.6",
+        "266.55",
+        "411/417"
+      ],
+      "actual": [
+        "74/100",
+        "64.6--81.6",
+        "266.55",
+        "411/417"
+      ],
+      "ok": true
+    },
+    {
+      "name": "encoder_control 6101 cells",
+      "expected": [
+        "50/100",
+        "4/100",
+        "+46",
+        "$[36,56]$",
+        "6.96e-13"
+      ],
+      "actual": [
+        "50/100",
+        "4/100",
+        "+46",
+        "$[36,56]$",
+        "6.96e-13"
+      ],
+      "ok": true
+    },
+    {
+      "name": "encoder_control 6101 vs expected text",
+      "expected": [
+        "50",
+        "4",
+        "+46",
+        "6.96e-13"
+      ],
+      "actual": [
+        "50",
+        "4",
+        "+46",
+        "6.96e-13"
+      ],
+      "ok": true
+    },
+    {
+      "name": "encoder_control 6102 cells",
+      "expected": [
+        "41/100",
+        "10/100",
+        "+31",
+        "$[21,41]$",
+        "1.23e-07"
+      ],
+      "actual": [
+        "41/100",
+        "10/100",
+        "+31",
+        "$[21,41]$",
+        "1.23e-07"
+      ],
+      "ok": true
+    },
+    {
+      "name": "encoder_control 6102 vs expected text",
+      "expected": [
+        "41",
+        "10",
+        "+31",
+        "1.23e-07"
+      ],
+      "actual": [
+        "41",
+        "10",
+        "+31",
+        "1.23e-07"
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_local_pilot.json base recovery",
+      "expected": [
+        0,
+        4
+      ],
+      "actual": [
+        0,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_local_pilot.json base retention",
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_local_pilot.json ungated recovery",
+      "expected": [
+        4,
+        4
+      ],
+      "actual": [
+        4,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_local_pilot.json ungated retention",
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_local_pilot.json gated recovery",
+      "expected": [
+        2,
+        4
+      ],
+      "actual": [
+        2,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_local_pilot.json gated retention",
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_factor_pilot.json harddemo recovery",
+      "expected": [
+        4,
+        4
+      ],
+      "actual": [
+        4,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_factor_pilot.json harddemo retention",
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_factor_pilot.json softself recovery",
+      "expected": [
+        1,
+        4
+      ],
+      "actual": [
+        1,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_factor_pilot.json softself retention",
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_factor_pilot.json hardself recovery",
+      "expected": [
+        4,
+        4
+      ],
+      "actual": [
+        4,
+        4
+      ],
+      "ok": true
+    },
+    {
+      "name": "reproduced_dev development_factor_pilot.json hardself retention",
+      "expected": [
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "development pilots vendored",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "diffusion rows",
+      "expected": 1184,
+      "actual": 1184,
+      "ok": true
+    },
+    {
+      "name": "diffusion behavior 1000 valid",
+      "expected": 592,
+      "actual": 592,
+      "ok": true
+    },
+    {
+      "name": "diffusion behavior 1000 successes",
+      "expected": 19,
+      "actual": 19,
+      "ok": true
+    },
+    {
+      "name": "diffusion behavior 1000 categories",
+      "expected": {
+        "position_never_reached": 480,
+        "position_and_yaw_reached_at_different_times": 64,
+        "position_reached_yaw_never_reached": 29,
+        "success": 19
+      },
+      "actual": {
+        "position_never_reached": 480,
+        "position_and_yaw_reached_at_different_times": 64,
+        "position_reached_yaw_never_reached": 29,
+        "success": 19
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion behavior 4000 valid",
+      "expected": 592,
+      "actual": 592,
+      "ok": true
+    },
+    {
+      "name": "diffusion behavior 4000 successes",
+      "expected": 79,
+      "actual": 79,
+      "ok": true
+    },
+    {
+      "name": "diffusion behavior 4000 categories",
+      "expected": {
+        "position_never_reached": 393,
+        "position_and_yaw_reached_at_different_times": 87,
+        "success": 79,
+        "position_reached_yaw_never_reached": 33
+      },
+      "actual": {
+        "position_never_reached": 393,
+        "position_and_yaw_reached_at_different_times": 87,
+        "position_reached_yaw_never_reached": 33,
+        "success": 79
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4301",
+      "expected": [
+        148,
+        148,
+        6,
+        13,
+        10,
+        3
+      ],
+      "actual": [
+        148,
+        148,
+        6,
+        13,
+        10,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4301 mcnemar",
+      "expected": 0.09228515625,
+      "actual": 0.09228515625,
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4302",
+      "expected": [
+        148,
+        148,
+        4,
+        21,
+        19,
+        2
+      ],
+      "actual": [
+        148,
+        148,
+        4,
+        21,
+        19,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4302 mcnemar",
+      "expected": 0.000221252441,
+      "actual": 0.000221252441,
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4303",
+      "expected": [
+        148,
+        148,
+        4,
+        18,
+        16,
+        2
+      ],
+      "actual": [
+        148,
+        148,
+        4,
+        18,
+        16,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4303 mcnemar",
+      "expected": 0.001312255859,
+      "actual": 0.001312255859,
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4304",
+      "expected": [
+        148,
+        148,
+        5,
+        27,
+        24,
+        2
+      ],
+      "actual": [
+        148,
+        148,
+        5,
+        27,
+        24,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "diffusion contrast seed 4304 mcnemar",
+      "expected": 1.0490417e-05,
+      "actual": 1.0490417e-05,
+      "ok": true
+    },
+    {
+      "name": "diffusion mean_difference_pp",
+      "expected": 10.135135135,
+      "actual": 10.135135135,
+      "ok": true
+    },
+    {
+      "name": "diffusion seed_difference_sd_pp",
+      "expected": 4.237587325,
+      "actual": 4.237587325,
+      "ok": true
+    },
+    {
+      "name": "diffusion comparable flags",
+      "expected": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "name": "manifest counts",
+      "expected": [
+        13,
+        1300,
+        15,
+        11
+      ],
+      "actual": [
+        13,
+        1300,
+        15,
+        11
+      ],
+      "ok": true
+    },
+    {
+      "name": "manifest unvendored files",
+      "expected": [
+        "correction_predictions.npz",
+        "development_shared_cut_traces.npz"
+      ],
+      "actual": [
+        "correction_predictions.npz",
+        "development_shared_cut_traces.npz"
+      ],
+      "ok": true
+    },
+    {
+      "name": "manifest digest correction_prediction_provenance.json",
+      "expected": "d05c59eee4eb2665",
+      "actual": "d05c59eee4eb2665",
+      "ok": true
+    },
+    {
+      "name": "manifest digest cost_samples.json",
+      "expected": "b7b879ffdc200c92",
+      "actual": "b7b879ffdc200c92",
+      "ok": true
+    },
+    {
+      "name": "manifest digest development_factor_pilot.json",
+      "expected": "fb578e6e875f5335",
+      "actual": "fb578e6e875f5335",
+      "ok": true
+    },
+    {
+      "name": "manifest digest development_fresh.json",
+      "expected": "82a5dd28ebb6fec8",
+      "actual": "82a5dd28ebb6fec8",
+      "ok": true
+    },
+    {
+      "name": "manifest digest development_local_pilot.json",
+      "expected": "df73596f296b0c88",
+      "actual": "df73596f296b0c88",
+      "ok": true
+    },
+    {
+      "name": "manifest digest development_shared_cut.json",
+      "expected": "4de87b31f02e6acd",
+      "actual": "4de87b31f02e6acd",
+      "ok": true
+    },
+    {
+      "name": "manifest digest outcomes.csv",
+      "expected": "f07a604776654fc1",
+      "actual": "f07a604776654fc1",
+      "ok": true
+    },
+    {
+      "name": "manifest digest README.md",
+      "expected": "fa4ec6603f3be7b6",
+      "actual": "609607d7142eb837",
+      "ok": false
+    },
+    {
+      "name": "manifest digest reproduced_development.json",
+      "expected": "3ebcab01dd17410a",
+      "actual": "3ebcab01dd17410a",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduced_fresh.json",
+      "expected": "5f3c7aaf90d2aa90",
+      "actual": "5f3c7aaf90d2aa90",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduced_shared_cut.json",
+      "expected": "316b8ea5b36a9ff3",
+      "actual": "316b8ea5b36a9ff3",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduced_statistics.json",
+      "expected": "e8d3135fd58ab8e6",
+      "actual": "e8d3135fd58ab8e6",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduce_development.py",
+      "expected": "aa484ae79d47ee83",
+      "actual": "aa484ae79d47ee83",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduce_fresh.py",
+      "expected": "937da0ba54aa831d",
+      "actual": "937da0ba54aa831d",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduce_shared_cut.py",
+      "expected": "a79a9cf726cfc415",
+      "actual": "a79a9cf726cfc415",
+      "ok": true
+    },
+    {
+      "name": "manifest digest reproduce_statistics.py",
+      "expected": "1c20db1ca09d112b",
+      "actual": "1c20db1ca09d112b",
+      "ok": true
+    },
+    {
+      "name": "package sha256 file exists",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    }
+  ],
+  "failures": [
+    "manifest digest README.md"
+  ],
+  "not_recomputable": [
+    {
+      "name": "ACT historical counters digests + series",
+      "reason": "all 48 counter sources are Windows paths (C:\\Users\\...COMMIT.json); the 48 tex rows and the series digest cannot be recomputed in the clone"
+    },
+    {
+      "name": "provenance SMOL_RUN digests",
+      "reason": "Windows run root unvendored; rows present: ['SmolVLA base evaluations', 'SmolVLA budget snapshot', 'SmolVLA candidate evaluations', 'SmolVLA promotion', 'SmolVLA validation step 0', 'SmolVLA validation step 250']"
+    },
+    {
+      "name": "table_loading.tex timings",
+      "reason": "loading/construction times for retained models are not in numerical/ (cost_samples carries only warm_ms); source profile unvendored"
+    },
+    {
+      "name": "paired bootstrap intervals redraw",
+      "reason": "numpy rng seed 7301 resampling is not stdlib; recorded intervals checked against table cells instead"
+    },
+    {
+      "name": "correction_mae_mm npz",
+      "reason": "correction_predictions.npz not vendored in numerical/; MAE 3.48/1.19 mm unverifiable offline"
+    },
+    {
+      "name": "development_fresh / shared_cut internals",
+      "reason": "row-level semantics unvendored beyond file presence and counts; the manuscript only cites them qualitatively"
+    },
+    {
+      "name": "diffusion batch_bootstrap_95_pp + training curve",
+      "reason": "bootstrap draws and diffusion_training_curve.csv reduction unvendored as numpy work; summary cells verified against the behavior CSV"
+    },
+    {
+      "name": "manuscript prose numbers",
+      "reason": "prose not bound to tables was spot-checked via table cells; full prose extraction is out of sweep scope"
+    }
+  ],
+  "summary": {
+    "checks": 225,
+    "failures": 1,
+    "not_recomputable": 8
+  }
+}
