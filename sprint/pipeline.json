@@ -1,0 +1,252 @@
+{
+ "schema": "sprint-pipeline-v1",
+ "limits": {
+  "max_file_bytes": 2000000,
+  "max_lane_bytes": 8000000,
+  "colab_reserve_units": 40
+ },
+ "lanes": {
+  "evid": {
+   "dir": "sprint/lanes/evid",
+   "branch": "sprint/evid",
+   "colab_cap": 0
+  },
+  "pub": {
+   "dir": "sprint/lanes/pub",
+   "branch": "sprint/pub",
+   "colab_cap": 45
+  },
+  "arm": {
+   "dir": "sprint/lanes/arm",
+   "branch": "sprint/arm",
+   "colab_cap": 110
+  },
+  "paper": {
+   "dir": "sprint/lanes/paper",
+   "branch": "sprint/paper-<package>",
+   "colab_cap": 0
+  }
+ },
+ "packages": [
+  {
+   "id": "E1",
+   "lane": "evid",
+   "deps": [],
+   "type": "doc"
+  },
+  {
+   "id": "E2",
+   "lane": "evid",
+   "deps": [
+    "E1"
+   ],
+   "type": "doc"
+  },
+  {
+   "id": "E3",
+   "lane": "evid",
+   "deps": [
+    "E2"
+   ],
+   "type": "doc"
+  },
+  {
+   "id": "E4",
+   "lane": "evid",
+   "deps": [
+    "E3"
+   ],
+   "type": "doc"
+  },
+  {
+   "id": "P1",
+   "lane": "pub",
+   "deps": [],
+   "type": "doc",
+   "colab_cap": 2
+  },
+  {
+   "id": "P2",
+   "lane": "pub",
+   "deps": [
+    "P1"
+   ],
+   "type": "doc",
+   "colab_cap": 2
+  },
+  {
+   "id": "P3",
+   "lane": "pub",
+   "deps": [
+    "P2"
+   ],
+   "type": "rows",
+   "colab_cap": 8,
+   "min_valid": 80,
+   "gate": {
+    "name": "G1",
+    "type": "diagnosis",
+    "platform": "gym_pusht",
+    "primary_policy": "diffusion_pusht",
+    "arm": "PUBLIC"
+   }
+  },
+  {
+   "id": "P4",
+   "lane": "pub",
+   "deps": [
+    "P3"
+   ],
+   "type": "doc",
+   "colab_cap": 13
+  },
+  {
+   "id": "P5",
+   "lane": "pub",
+   "deps": [
+    "P4"
+   ],
+   "type": "rows",
+   "colab_cap": 20,
+   "min_valid": 80,
+   "gate": {
+    "name": "G3-pub",
+    "type": "remedy",
+    "platform": "gym_pusht",
+    "policy_id": "diffusion_pusht",
+    "control": "CTRL",
+    "remedies": [
+     "INV",
+     "EQ"
+    ]
+   }
+  },
+  {
+   "id": "S1",
+   "lane": "arm",
+   "deps": [],
+   "type": "doc",
+   "colab_cap": 5
+  },
+  {
+   "id": "S2",
+   "lane": "arm",
+   "deps": [
+    "S1"
+   ],
+   "type": "doc",
+   "colab_cap": 3
+  },
+  {
+   "id": "S3",
+   "lane": "arm",
+   "deps": [
+    "S2"
+   ],
+   "type": "doc",
+   "colab_cap": 7,
+   "optional_rows": true
+  },
+  {
+   "id": "S4",
+   "lane": "arm",
+   "deps": [
+    "S3"
+   ],
+   "type": "doc",
+   "colab_cap": 10
+  },
+  {
+   "id": "S5",
+   "lane": "arm",
+   "deps": [
+    "S4"
+   ],
+   "type": "rows",
+   "colab_cap": 35,
+   "min_valid": 40,
+   "gate": {
+    "name": "G2",
+    "type": "baseline",
+    "policy_id": "ACT",
+    "arm": "ACT-ABS-HOME"
+   }
+  },
+  {
+   "id": "S6",
+   "lane": "arm",
+   "deps": [
+    "S5"
+   ],
+   "type": "rows",
+   "colab_cap": 50,
+   "min_valid": 40,
+   "gate": {
+    "name": "G3-arm",
+    "type": "remedy",
+    "platform": "so100_mujoco",
+    "policy_id": "ACT",
+    "control": "ACT-ABS-HOME",
+    "remedies": [
+     "ACT-ABS-DIV",
+     "ACT-REL-HOME"
+    ]
+   }
+  },
+  {
+   "id": "W1",
+   "lane": "paper",
+   "deps": [
+    "E4",
+    "P3",
+    "S3"
+   ],
+   "type": "doc",
+   "executor": "evid"
+  },
+  {
+   "id": "W2",
+   "lane": "paper",
+   "deps": [
+    "W1",
+    "P5",
+    "S6"
+   ],
+   "type": "doc",
+   "executor": "evid"
+  },
+  {
+   "id": "RT1",
+   "lane": "paper",
+   "deps": [
+    "W2"
+   ],
+   "type": "doc",
+   "executor": "pub"
+  },
+  {
+   "id": "W3",
+   "lane": "paper",
+   "deps": [
+    "RT1"
+   ],
+   "type": "doc",
+   "executor": "evid",
+   "final": true
+  }
+ ],
+ "gate_pass": {
+  "diagnosis": [
+   "PASS",
+   "PASS_NEAR_THRESHOLD"
+  ],
+  "baseline": [
+   "PASS"
+  ],
+  "remedy": [
+   "EFFECTIVE",
+   "PARTIAL",
+   "NONE"
+  ]
+ }
+}
