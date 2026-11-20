@@ -340,6 +340,13 @@ def main():
                               cwd=REPO_ROOT, check=False)
         expect(proc.returncode == 0 and '"pass": true' in proc.stdout,
                "pkg17: roots 04-08 staged with verified pins")
+        audit_root = REPO_ROOT / "devin/work/b/pkg17/audit_root.py"
+        proc = subprocess.run(
+            [runner, str(audit_root), "--root", "4"],
+            capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+        expect(proc.returncode == 3
+               and "EVIDENCE_INCOMPLETE" in proc.stdout,
+               "pkg17 audit harness reports missing evidence honestly")
 
     print("ALL COMPARATOR CHECKS PASS")
     return 0
