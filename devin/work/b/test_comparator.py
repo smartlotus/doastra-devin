@@ -298,6 +298,14 @@ def main():
                    for r in r03["rows"]),
            "real root_03 audit: CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED")
 
+    # check_evidence_integrity.py: whole-evidence gate on working tree.
+    integ = REPO_ROOT / "devin/work/b/check_evidence_integrity.py"
+    proc = subprocess.run([PY, str(integ)], capture_output=True, text=True,
+                          cwd=REPO_ROOT, check=False)
+    integrity = json.loads(proc.stdout)
+    expect(proc.returncode == 0 and integrity["pass"],
+           "evidence integrity: all INVENTORY entries byte-identical")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

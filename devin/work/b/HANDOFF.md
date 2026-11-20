@@ -92,6 +92,12 @@ Result: **CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED**, COMPLETE, 8/8 rows trace-ver
 
 `roster_evidence` inventory: feasibility-001→root_01_transport_02, 002→root_02, 003 audited (audit in devin/work/b/root_03/, R0-vendored on codex/devin-r0), **feasibility-004..008 have no vendored evidence — genuinely unopened**; root_01 remains NO_AUDIT (failed transport). `AUDIT_LEDGER.json` notes updated.
 
+## Package 12+13: whole-evidence integrity gate + a_runtime intersection
+
+`devin/work/b/check_evidence_integrity.py` — asserts every INVENTORY.files entry byte-identical on disk (streamed sha256), group_bytes/logical_bytes reconcile, split_blobs reassemble (none declared), DRIVE_READBACK receipts' file_ids resolve in DRIVE_INDEX, all paths repo-relative; `--ref` verifies any git tree-ish read-only. Report `devin/work/b/evidence_integrity.json`: **PASS on this branch** (all 856 entries identical). **FAIL on origin/codex/devin-r0 @ cc5cc76**: `papers/20261105_strong_model_comparison/manuscript.tex` on r0 is 25,607 B sha256 `0f9b4c7c…` vs INVENTORY's recorded 25,459 B `743732…` — the r0 file drifted after the inventory snapshot; reported to R0.
+
+`check_b_runtime_consistency.py --a-ref <ref>` now scans a_runtime provenance (loose JSONs + JSON members of vendored tarballs) and flags only conflicts against b-side file_id/endpoint claims — 484 a_runtime JSON sources scanned on r0, 0 shared entities, 0 conflicts. Test suite: 44 assertions ALL PASS.
+
 ## Next decisive question
 
 ~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.

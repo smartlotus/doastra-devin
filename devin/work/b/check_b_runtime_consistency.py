@@ -23,8 +23,10 @@ Assertions:
 Exit 0 when there are no conflicts and caps hold, 2 otherwise.
 """
 
+import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -127,7 +129,137 @@ def check_root03_audit(plan):
     return section, ok
 
 
-def check_consistency(plan):
+A_RUNTIME = REPO_ROOT / "devin/evidence/a_runtime"
+
+
+def iter_a_runtime_jsons(ref=None):
+    """Yield (source, parsed) for every JSON in a_runtime evidence.
+
+    Covers loose files plus JSON members of vendored *.tar.gz archives.
+    With ref, archives are read from the git object store (no checkout).
+    """
+    import io
+    import tarfile
+    loose = []
+    archives = []
+    if ref:
+        proc = subprocess.run(
+            ["git", "ls-tree", "-r", "--name-only", ref, "--",
+             "devin/evidence/a_runtime/"],
+            cwd=REPO_ROOT, capture_output=True, text=True, check=False)
+        for line in proc.stdout.splitlines():
+            if line.endswith(".json"):
+                blob = subprocess.run(["git", "show", f"{ref}:{line}"],
+                                      cwd=REPO_ROOT, capture_output=True,
+                                      check=False).stdout
+                loose.append((line, blob))
+            elif line.endswith((".tar", ".tar.gz")):
+                blob = subprocess.run(["git", "show", f"{ref}:{line}"],
+                                      cwd=REPO_ROOT, capture_output=True,
+                                      check=False).stdout
+                archives.append((line, io.BytesIO(blob)))
+    else:
+        for path in sorted(A_RUNTIME.rglob("*")):
+            if path.name.endswith(".json"):
+                loose.append((str(path), path.read_bytes()))
+            elif path.name.endswith((".tar", ".tar.gz")):
+                archives.append((str(path), open(path, "rb")))
+    for source, body in loose:
+        try:
+            yield source, json.loads(body)
+        except Exception:
+            continue
+    for source, handle in archives:
+        with handle:
+            with tarfile.open(fileobj=handle) as tar:
+                for member in tar.getmembers():
+                    if member.isfile() and member.name.endswith(".json"):
+                        body = tar.extractfile(member).read()
+                        try:
+                            yield f"{source}!{member.name}", json.loads(body)
+                        except Exception:
+                            continue
+
+
+def b_claim_index(claims):
+    """file_id/endpoint value -> sets of companion values declared on b."""
+    index = {}
+    for (subject, key), values in claims.items():
+        field = key.split(".", 1)[-1]
+        for value in values:
+            index.setdefault(field, {}).setdefault(
+                json.dumps(value, sort_keys=True), set()).add(subject)
+    return index
+
+
+def check_a_runtime_intersection(claims, ref=None):
+    """Flag a_runtime declarations that conflict with b-side claims.
+
+    A file_id or endpoint appearing on both sides must carry the same
+    companion digest/bytes/notebook_uuid; otherwise it is a conflict.
+    a_runtime entries contribute no claims of their own.
+    """
+    b_file_ids = {}
+    b_endpoints = {}
+    for (subject, key), values in claims.items():
+        if subject.startswith("a_runtime"):
+            continue
+        for value in values:
+            if key == "obs.file_id":
+                b_file_ids.setdefault(value, set()).add(subject)
+            elif key == "obs.endpoint":
+                b_endpoints.setdefault(value, set()).add(subject)
+    b_sha = {}
+    b_bytes = {}
+    b_uuid = {}
+    for (subject, key), values in claims.items():
+        for value in values:
+            if key == "obs.sha256":
+                b_sha.setdefault(subject, set()).add(value)
+            elif key == "obs.bytes":
+                b_bytes.setdefault(subject, set()).add(value)
+            elif key == "obs.notebook_uuid":
+                b_uuid.setdefault(subject, set()).add(value)
+
+    conflicts = []
+    seen = 0
+    def walk(node, source):
+        nonlocal seen
+        if isinstance(node, dict):
+            fid = node.get("file_id")
+            if fid in b_file_ids:
+                seen += 1
+                if "sha256" in node:
+                    subjects = b_file_ids[fid]
+                    ok = any(node["sha256"] in b_sha.get(s, ()) or not b_sha.get(s)
+                             for s in subjects)
+                    if not ok:
+                        conflicts.append({"source": source, "file_id": fid,
+                                          "a_sha256": node["sha256"]})
+            ep = node.get("endpoint")
+            if ep in b_endpoints and "notebook_uuid" in node:
+                seen += 1
+                subjects = b_endpoints[ep]
+                ok = any(node["notebook_uuid"] in b_uuid.get(s, ()) or not b_uuid.get(s)
+                         for s in subjects)
+                if not ok:
+                    conflicts.append({"source": source, "endpoint": ep,
+                                      "a_notebook_uuid": node["notebook_uuid"]})
+            for value in node.values():
+                walk(value, source)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item, source)
+
+    sources = 0
+    for source, data in iter_a_runtime_jsons(ref):
+        sources += 1
+        walk(data, source)
+    return {"sources_scanned": sources, "shared_entities_checked": seen,
+            "conflicts": conflicts}
+
+
+def check_consistency(plan, a_ref=None):
     claims = {}
     for path in sorted(B_RUNTIME.rglob("*.json")):
         rel = path.relative_to(B_RUNTIME)
@@ -178,14 +310,23 @@ def check_consistency(plan):
         unopened.append({"root_id": rid, "vendored_audit_dirs": dirs})
     report["roster_evidence"] = unopened
 
+    intersection = check_a_runtime_intersection(claims, a_ref)
+    report["a_runtime_intersection"] = intersection
+    report["conflicts"].extend(intersection["conflicts"])
+
     report["pass"] = (not report["conflicts"] and caps_ok
                       and (not r03["present"] or r03_ok))
     return report
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--a-ref", default=None,
+                        help="git ref to read devin/evidence/a_runtime/ "
+                             "from (default: working tree)")
+    args = parser.parse_args()
     plan = json.loads(PLAN_PATH.read_text())
-    report = check_consistency(plan)
+    report = check_consistency(plan, a_ref=args.a_ref)
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["pass"] else 2
 
