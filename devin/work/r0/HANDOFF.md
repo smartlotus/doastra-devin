@@ -33,3 +33,9 @@ Cost: offline development only; zero provider compute.
 ## Drive metadata readback (2026-11-20)
 
 Operator provided `drive.metadata.readonly` access token. Ran `devin/evidence/check_drive.py --check-folders`: all 24 indexed objects PASS (23 METADATA_PASS + 1 FOLDER_METADATA_PASS); byte counts and live sha256Checksum match DRIVE_INDEX.json. Receipt: `devin/work/r0/DRIVE_READBACK_20261120.json`. Token is short-lived; no byte readback of large objects attempted (metadata scope only).
+
+## Lane status update (2026-11-20)
+
+- act: first package delivered before the api child was terminated — `codex/devin-act` @ 2b6261a, offline ACT ledger audit PASS (384 rows, 382 accepted, 2 original UNKNOWN confined to 24_7101/home, confirmation correctly withheld). Next package on that lane needs a user-opened session.
+- a, b: awaiting user-opened sessions (spawn prompts in `devin/work/r0/lane_prompts/`).
+- Drive readback: 24/24 objects metadata PASS (receipt `DRIVE_READBACK_20261120.json`).
