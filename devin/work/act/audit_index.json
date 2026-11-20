@@ -62,15 +62,44 @@
       "status": "PASS",
       "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
       "delivered_at_sha": "c8d9cdc"
+    },
+    {
+      "id": "pkg6",
+      "claim_family": "consolidated audit index",
+      "script": null,
+      "report": "devin/work/act/AUDIT_INDEX.md",
+      "json": "devin/work/act/audit_index.json",
+      "checks": null,
+      "not_recomputable": 0,
+      "status": "index",
+      "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+      "delivered_at_sha": "216b39f"
+    },
+    {
+      "id": "pkg7",
+      "claim_family": "papers-group claims sweep (provenance digests, encoder-reuse tables, reproduced_* consistency)",
+      "script": "devin/work/act/audit_sweep_claims.py",
+      "report": "devin/work/act/AUDIT_SWEEP.md",
+      "json": "devin/work/act/audit_sweep_claims.json",
+      "checks": 225,
+      "not_recomputable": 8,
+      "status": "1 cosmetic finding (numerical/README.md manifest-digest drift)",
+      "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+      "delivered_at_sha": "42e3f79"
     }
   ],
-  "totals": {"numeric_checks": 325, "failures": 0, "not_recomputable_flags": 16},
+  "totals": {
+    "numeric_checks": 550,
+    "failures": 0,
+    "findings": 1,
+    "not_recomputable_flags": 24
+  },
   "remaining_unaudited_scope": [
-    "provenance.tex series digests (vendored, recomputable)",
-    "papers/20261031_encoder_reuse_submission claims beyond the pkg4 S5 cross-check",
-    "manuscript prose numbers outside derived.json/tables",
+    "manuscript prose numbers outside derived.json/tables (spot-checked only)",
     "verify_manuscript.py provenance pass (134 unvendored receipts)",
     "identity act_bytes CONTRACT source, SMOL_RUN internals, pi0 CHECKPOINT_INDEX",
-    "figure pixel content, NPZ raw passes, bootstrap draws"
+    "ACT historical counters 48 rows + series digest (Windows paths)",
+    "table_loading.tex retained-model loading timings",
+    "bootstrap redraws (numpy), npz payloads, diffusion curve reduction, dev internals, figure pixels, NPZ raw passes"
   ]
 }

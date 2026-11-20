@@ -15,8 +15,10 @@ claims whose inputs the portable clone does not vendor.
 | pkg3 | Recovery measurement package (480 receipts, paired transitions, intervals, OPENED_CASES, secondary strata) | `audit_recovery_claims.py` | `AUDIT_RECOVERY.md` | 84 | 0 in summary (NPZ digests, bootstrap draws, grid covered separately) | PASS |
 | pkg4 | F4 stratum + sensitivity grid + checkpoint chain | `audit_f4_claims.py` | `AUDIT_F4.md` | 58 | 6 | PASS |
 | pkg5 | SmolVLA pilot + pi0 comparison line (derived.json, identity_table.py, tables/*.tex) | `audit_smol_claims.py` | `AUDIT_SMOL.md` | 102 | 6 | PASS |
+| pkg6 | Consolidated audit index | — | `AUDIT_INDEX.md` | — | — | index |
+| pkg7 | Papers-group claims sweep (provenance.tex digests, all encoder-reuse tables, reproduced_* consistency) | `audit_sweep_claims.py` | `AUDIT_SWEEP.md` | 225 | 8 | 1 finding: `numerical/README.md` manifest-digest drift (cosmetic) |
 
-**Totals: 5 packages, 325 numeric checks + ledger partition/group table, 0 failures, 16 NOT_RECOMPUTABLE flags.**
+**Totals: 6 audit packages, 550 numeric checks + ledger partition/group table, 1 cosmetic finding, 24 NOT_RECOMPUTABLE flags.**
 
 ## Coverage map (what each family covers)
 
@@ -25,15 +27,17 @@ claims whose inputs the portable clone does not vendor.
 - **Component-attainment manuscript** (`papers/20261031_component_attainment_rss2027`) — recovery receipts, paired lost/gained, paired intervals, OPENED_CASES, secondary strata, F4 learning-intervention stratum, sensitivity grid, checkpoint chain (pkg3, pkg4).
 - **Strong-model-comparison manuscript** (`papers/20261105_strong_model_comparison`) — every `derived.json` block, all `tables/*.tex` cells incl. 61 `numbers.tex` macros, Wilson bounds, per-checkpoint evals (pkg5).
 
-## Remaining un-audited scope in the act/papers lane
+## Remaining un-audited scope in the act/papers lane (post-pkg7)
 
-1. `provenance.tex` digest cells — series digests over vendored files are
-   recomputable (pkg7 target).
-2. `papers/20261031_encoder_reuse_submission` — claims beyond the pkg4
-   §S5 cross-check (companion supplement sections, its own tables).
-3. Manuscript prose numbers not flowing through `derived.json`/tables
-   (e.g. inline percentages in `manuscript.tex`/`supplement.tex`).
-4. Structural gaps already flagged: `verify_manuscript.py` (134 unvendored
-   provenance receipts), `identity.act_bytes` CONTRACT source,
-   `SMOL_RUN` internals, pi0 `CHECKPOINT_INDEX.json`, figure pixel
-   content, NPZ raw passes, bootstrap draws.
+1. Manuscript prose numbers not flowing through `derived.json`/tables —
+   spot-checked only; full prose extraction not attempted.
+2. `verify_manuscript.py` provenance pass — 134 unvendored Windows-path
+   receipts (pre-existing gap; fails on pristine clone).
+3. `identity.act_bytes` CONTRACT source; `SMOL_RUN` internals; pi0
+   `CHECKPOINT_INDEX.json`.
+4. `ACT historical counters` — 48 rows + series digest (Windows paths).
+5. `table_loading.tex` retained-model loading timings.
+6. Bootstrap redraws (rng-seeded resampling, numpy), npz payloads
+   (`correction_predictions.npz`, `development_shared_cut_traces.npz`),
+   diffusion training-curve reduction, development_fresh/shared_cut
+   internals, figure pixel content, NPZ raw passes.

@@ -38,6 +38,6 @@ pkg5 reproduced every `derived.json` block — ACT (382/151, home 190/76, shift 
 Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized):
 1. ~~pkg6: consolidated AUDIT_INDEX~~ — delivered.
 2. ~~pkg7: papers-group claims sweep~~ — delivered (provenance digests + all encoder-reuse tables + reproduced_* consistency).
-3. pkg8+: final ACT-lane coverage summary when exhausted.
+3. ~~pkg8: final coverage summary~~ — AUDIT_INDEX updated; lane coverage exhausted (see index remaining-scope list).
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).
