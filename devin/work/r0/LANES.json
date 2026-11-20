@@ -29,10 +29,10 @@
       "session_id": "4e5e14f5aefe41fe92528a8b0de2a861",
       "session_url": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
       "mode": "lite",
-      "status": "pkg10 verified @16a60bd (1949 checks 0 fail; npz+terminal closed; cumulative 6803 checks); idle awaiting queue"
+      "status": "pkg11 verified: verify_manuscript PORTABLE PASS 214/214 rc0 (R0 independent rerun identical); recovery_npz 24/24 bound; 7041 checks 0 failures cumulative"
     }
   },
-  "notes": "Post-completion Drive sweep: paper-evidence zip (772MB) + smol054 cloud receipts + ab_b_local_20261110 (383 files) + Colab AB_B 2026-11-20 deliveries vendored. ACT pkg11 dispatched: portable verify_manuscript over 134 provenance sources + recovery npz + extras. B pkg14 done (10 Colab deliveries reconciled: 2 audited, rest receipt-bound); B pkg15 dispatched (383-file ops tree reconciliation). A coverage already final 51/4/0.",
-  "updated_utc": "2026-11-20T09:12Z",
+  "notes": "Manuscript numeric chain fully re-derived in cloud: 134 provenance receipts resolved+digest-verified, portable verifier PASS 214/214.",
+  "updated_utc": "2026-11-20T09:25Z",
   "external_provenance": "Drive un-indexed objects ruled external by A lane scope check: ab_a_a02_native_qualification_20261110_003..007, a02/a03/a04 archives, a2 misc shards \u2014 no ledger/coverage item cites them by file_id; not vendored."
 }
