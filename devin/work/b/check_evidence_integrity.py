@@ -243,12 +243,20 @@ def check_integrity(ref=None):
             continue
         ids = set()
         shas = set()
-        for node in ([data] if isinstance(data, dict) else data or []):
+
+        def walk(node):
             if isinstance(node, dict):
                 if "file_id" in node:
                     ids.add(node["file_id"])
                 if "sha256" in node:
                     shas.add(node["sha256"])
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+
+        walk(data)
         for fid in ids:
             checked += 1
             if fid not in index:
