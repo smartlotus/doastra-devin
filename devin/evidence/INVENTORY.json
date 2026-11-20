@@ -16,8 +16,8 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 602301461,
-  "group_bytes": 602301461,
+  "logical_bytes": 710538183,
+  "group_bytes": 710538183,
   "files": [
     {
       "path": "act_runtime/recovery_npz/RECOVERY_NPZ.tar.gz",
@@ -25,6 +25,34 @@
       "bytes": 50133419,
       "sha256": "d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef",
       "note": "doastra_recovery_npz_480_d1102e116259d4e9.tar.gz (Drive 1RZF2AZUU768d9cm4wvyRmo8aSUG5ox3c, index sha verified)"
+    },
+    {
+      "path": "b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz.part-aa",
+      "group": "b",
+      "bytes": 52428800,
+      "sha256": "bfbe4daac5e0cb8c0d8d3f5b9d3bdc222b9695cab9b50043458171459dc26a50",
+      "note": "part of b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz"
+    },
+    {
+      "path": "b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz.part-ab",
+      "group": "b",
+      "bytes": 52428800,
+      "sha256": "3ec943ca8a14471b5f1f14130fd13764715a4e719f652dbbfca55ac841e62983",
+      "note": "part of b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz"
+    },
+    {
+      "path": "b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz.part-ac",
+      "group": "b",
+      "bytes": 3276340,
+      "sha256": "c7996930157f9e47b7f346cb66c901f5839a2060804647cfb18d8b45d4a05aa3",
+      "note": "part of b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz"
+    },
+    {
+      "path": "b_runtime/ab_b_local_20261110/MANIFEST.json",
+      "group": "b",
+      "bytes": 102782,
+      "sha256": "4eeb5ee83e2347ef916212e1bb078dfe1133ad33b544a81b4c29dbceb029479f",
+      "note": "383 members: member path, Drive file_id, bytes, sha256"
     },
     {
       "path": "b_runtime/colab_20261120/CAUSAL_PREFIX.tar",
@@ -5344,6 +5372,16 @@
       "bytes": 440716760,
       "sha256": "93c564722d2cfbef87082047608dbdac5855130478f2e57a700cc27f0f129766",
       "reassemble": "cat devin/evidence/act_runtime/act_cli/EVIDENCE.tar.xz.part-* > EVIDENCE.tar.xz"
+    },
+    "b_runtime/ab_b_local_20261110/EVIDENCE.tar.xz": {
+      "parts": [
+        "EVIDENCE.tar.xz.part-aa",
+        "EVIDENCE.tar.xz.part-ab",
+        "EVIDENCE.tar.xz.part-ac"
+      ],
+      "bytes": 108133940,
+      "sha256": "c554b58d49564bd9ac9f465b9896fb79401a28ed1218c55a60df90354f5c0d63",
+      "reassemble": "cat EVIDENCE.tar.xz.part-* > EVIDENCE.tar.xz"
     }
   }
 }
