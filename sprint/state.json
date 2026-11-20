@@ -1,6 +1,6 @@
 {
  "schema": "sprint-state-v1",
- "updated_utc": "2026-11-20T18:11:25Z",
+ "updated_utc": "2026-11-21T04:30:00Z",
  "sessions": {
   "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
   "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
@@ -15,23 +15,26 @@
   "E4"
  ],
  "in_flight": {
-  "S1": "arm",
   "P3": "pub"
  },
- "blocked": {},
+ "blocked": {
+  "S1": "arm"
+ },
  "revise_counts": {
   "E1": 1,
   "P1": 1
  },
  "colab": {
-  "balance_last": 195.47,
+  "balance_last": 191.61,
   "used": {
    "pub": 2.0,
-   "arm": 0,
+   "arm": 5.86,
    "evid": 0.0
   }
  },
- "escalations": [],
+ "escalations": [
+  24
+ ],
  "last_pr": {
   "evid": 20,
   "pub": 13
@@ -53,6 +56,11 @@
   "E4": {
    "sha": "d435376a3acfc97b69977e1eb059ae0863360c55",
    "verdict": "ACCEPT"
+  },
+  "S1": {
+   "sha": null,
+   "verdict": "ESCALATE",
+   "reason": "colab_units_used 5.86 > cap 5"
   }
  }
 }

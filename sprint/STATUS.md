@@ -8,12 +8,12 @@
 | E2 | evid |  | 已验收 |
 | E3 | evid |  | 已验收 |
 | E4 | evid |  | 已验收 |
-| P1 | pub |  | 已验收 |
+| P1 | PUB | 已验收合入（PR #9）：公开权重复现过 ±10pp 门 |
 | P2 | pub |  | 已验收 |
-| P3 | pub | G1 | 进行中 |
+| P3 | PUB | 进行中 |
 | P4 | pub |  | 未开始 |
 | P5 | pub | G3-pub | 未开始 |
-| S1 | arm |  | 进行中 |
+| S1 | ARM | [COORDINATOR] ESCALATE：实测 5.86 CU > cap 5（Issue #24 等人工），结果合格（原位 85%） |
 | S2 | arm |  | 未开始 |
 | S3 | arm |  | 未开始 |
 | S4 | arm |  | 未开始 |
