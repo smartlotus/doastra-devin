@@ -1,4 +1,4 @@
-# Lane A handoff — package 6: prospective-signal scaffold
+# Lane A handoff — package 7: coverage sweep (all-8-strata derivation)
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -70,6 +70,12 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 
 - `prospective_signal_check.py` (stdlib): ingests per-head shared-control pose journals, classifies sustained/transient/non_divergent/excluded_short/six_obs_no_24 per `a-sustained-divergence-v1`, computes class-stratified outcome contrasts + root-clustered bootstrap envelope (seed 2611161401, 5000 reps).
 - Validated on `fixtures/heads.json` (9 synthetic heads: positive sustained wins, negative transient losses, ε=2.0 boundaries both sides, <6-control exclusion, missing-24 case): 7/7 checks PASS → `reproduction/PROSPECTIVE_FIXTURE_RESULT.json`. Real-data path emits `INPUT_REQUIRED` (exit 3) until gap journals are vendored.
+
+## Package 7 — coverage sweep (R0 queue)
+
+- Reproduction extended to **156 checks** — all 8 strata (incl. non-primary 24/5, 120/5) now fully derived: matched tables, identification bounds {lower,upper,point} both contrasts, label_support (root/head labels, opposite-head signs), cut ELIGIBLE + non-ELIGIBLE counts, branch normalized dispositions + non-normalized totals, root_eligibility, planned_roots.
+- Additional claims closed: all_strata aligned[6] identity (43−1=42), observed_normalized_cuts 64 accounting, statistics metadata, pose_diagnostics branches_with_controls, no-replay/no-training flags.
+- Coverage upgraded: **34 REPRODUCED / 3 PARTIALLY / 11 NOT_VENDORED / 2 PROVENANCE**. Everything derivable from vendored evidence is now asserted; all remaining gaps trace to raw journal rows or archive bytes (Drive — R0's path).
 
 ## Prospective falsifiable signal (distinct follow-up mechanism)
 

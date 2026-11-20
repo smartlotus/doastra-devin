@@ -291,6 +291,7 @@ def main() -> int:
     # stratum/overall means in Fraction arithmetic; strata ordered
     # EPOCHS x AGES = (24,1) (24,2) (24,3) (120,1) (120,2) (120,3).
     EPOCHS, AGES = (24, 120), (1, 2, 3)
+    ALL_STRATA = [(e, a) for e in EPOCHS for a in (1, 2, 3, 5)]
     COMPARATORS = {"primary": "COMPLETE_OLD_TAIL", "sequence_vs_first": "NEW_FIRST_ACTION_ONLY"}
 
     def bounds_for(root_id, comparator_arm):
@@ -302,44 +303,98 @@ def main() -> int:
             hi += ((1 if yn is None else yn) - (0 if yo is None else yo)) / 2
         return lo, hi
 
+    def lab(value):
+        return "unknown" if value is None else (
+            "positive" if value > 0 else "negative" if value < 0 else "tie")
+
     groups = []          # six primary strata, EPOCHS x AGES order
-    strata_report = []   # per-stratum matched tables for RESULT.json
+    strata_report = []   # per-stratum matched tables for RESULT.json (all 8)
     reg_strata = diag["strata"]
     reg_final_strata = final["statistics"]["strata"]
-    for epoch in EPOCHS:
-        for age in AGES:
-            roots = [r for r in protocol["roots"]
-                     if (r["nominal_time_epoch"], r["old_age"]) == (epoch, age)]
-            clusters, stratum_rows = [], {"stratum": f"{epoch}/{age}", "planned_roots": len(roots)}
-            for r in roots:
-                rid = r["root_id"]
-                eligible = all((rid, h) in new_y and (rid, h) in old_y
-                               and (rid, h) in by_arm["NEW_FIRST_ACTION_ONLY"] for h in HEADS)
-                cluster = {"root_id": rid,
-                           "eligibility": "eligible" if eligible else "excluded"}
-                if eligible:
-                    for name, arm in COMPARATORS.items():
-                        cluster[name] = bounds_for(rid, arm)
-                clusters.append(cluster)
+    for epoch, age in ALL_STRATA:
+        roots = [r for r in protocol["roots"]
+                 if (r["nominal_time_epoch"], r["old_age"]) == (epoch, age)]
+        clusters = []
+        stratum_rows = {"stratum": f"{epoch}/{age}", "planned_roots": len(roots),
+                        "primary_eligible": age <= 3}
+        support = {name: {"exact_root_labels": Counter(),
+                          "head_labels": {str(h): Counter() for h in HEADS},
+                          "opposite_head_signs": 0}
+                   for name in COMPARATORS}
+        stratum_bounds = {}
+        for r in roots:
+            rid = r["root_id"]
+            eligible = all((rid, h) in new_y and (rid, h) in old_y
+                           and (rid, h) in by_arm["NEW_FIRST_ACTION_ONLY"] for h in HEADS)
+            cluster = {"root_id": rid,
+                       "eligibility": "eligible" if eligible else "excluded"}
+            if eligible:
+                for name, arm in COMPARATORS.items():
+                    cluster[name] = bounds_for(rid, arm)
+                    lo, hi = cluster[name]
+                    point = lo if lo == hi else None
+                    support[name]["exact_root_labels"][lab(point)] += 1
+                    signs = set()
+                    for h in HEADS:
+                        nv = new_y.get((rid, h))
+                        ov = BRANCH_Y.get(by_arm[arm].get((rid, h)))
+                        cat = lab(None if nv is None or ov is None else nv - ov)
+                        support[name]["head_labels"][str(h)][cat] += 1
+                        signs.add(cat)
+                    if {"positive", "negative"} <= signs:
+                        support[name]["opposite_head_signs"] += 1
+            clusters.append(cluster)
+        if age <= 3:
             groups.append(clusters)
-            stratum_rows["root_eligibility"] = dict(
-                Counter(c["eligibility"] for c in clusters))
-            for arm in COMPARED_ARMS:
-                other = {k: v for k, v in by_arm[arm].items() if k[0] in {c["root_id"] for c in clusters}}
-                nwp = {k: v for k, v in new.items() if k[0] in {c["root_id"] for c in clusters}}
-                keys = set(other) & set(nwp)
-                signs = {}
-                for k in keys:
-                    signs.setdefault(k[0], []).append(
-                        int(nwp[k] == "SUCCESS") - int(other[k] == "SUCCESS"))
-                stratum_rows[arm] = {
-                    "matched_heads": len(keys),
-                    "matched_roots": len({k[0] for k in keys}),
-                    "outcome_pairs": dict(Counter(f"{nwp[k]}/{other[k]}" for k in keys)),
-                    "roots_with_opposite_head_outcomes": sum(
-                        -1 in s and 1 in s for s in signs.values()),
-                }
-            strata_report.append(stratum_rows)
+        stratum_rows["root_eligibility"] = dict(
+            Counter(c["eligibility"] for c in clusters))
+        for name in COMPARATORS:
+            req = [c[name] for c in clusters if c["eligibility"] == "eligible"]
+            opt = stratum_rows["root_eligibility"].get("eligibility_unknown", 0)
+            if req:
+                lo = sum(Fraction(b[0]) for b in req) - opt
+                hi = sum(Fraction(b[1]) for b in req) + opt
+                den = len(req) + opt
+                lb, ub = lo / den, hi / den
+                stratum_bounds[name] = {"lower": float(lb), "upper": float(ub),
+                                        "point": float(lb) if lb == ub else None}
+            else:
+                stratum_bounds[name] = {"lower": None, "upper": None, "point": None}
+        stratum_rows["label_support"] = {
+            name: {"exact_root_labels": dict(v["exact_root_labels"]),
+                   "head_labels": {h: dict(c) for h, c in v["head_labels"].items()},
+                   "opposite_head_signs": v["opposite_head_signs"]}
+            for name, v in support.items()}
+        for name in COMPARATORS:
+            stratum_rows[name] = stratum_bounds[name]
+        # Per-stratum dispositions: ELIGIBLE cuts and normalized branch cells
+        # are derivable; the non-ELIGIBLE head identities are not vendored.
+        covered = {(r["root_id"], h) for r in roots for h in HEADS
+                   if coverage.get((r["root_id"], h), 0) == len(protocol["arms"])}
+        stratum_rows["cut_eligible"] = len(covered)
+        stratum_rows["cut_non_eligible"] = len(roots) * len(HEADS) - len(covered)
+        stratum_rows["branch_normalized"] = dict(
+            sorted(Counter(normalized_row["status"]
+                           for normalized_row in normalized
+                           if (normalized_row["root_id"], normalized_row["head"]) in covered).items()))
+        stratum_rows["branch_non_normalized_cells"] = (
+            stratum_rows["cut_non_eligible"] * len(protocol["arms"]))
+        for arm in COMPARED_ARMS:
+            other = {k: v for k, v in by_arm[arm].items() if k[0] in {c["root_id"] for c in clusters}}
+            nwp = {k: v for k, v in new.items() if k[0] in {c["root_id"] for c in clusters}}
+            keys = set(other) & set(nwp)
+            signs = {}
+            for k in keys:
+                signs.setdefault(k[0], []).append(
+                    int(nwp[k] == "SUCCESS") - int(other[k] == "SUCCESS"))
+            stratum_rows[arm] = {
+                "matched_heads": len(keys),
+                "matched_roots": len({k[0] for k in keys}),
+                "outcome_pairs": dict(Counter(f"{nwp[k]}/{other[k]}" for k in keys)),
+                "roots_with_opposite_head_outcomes": sum(
+                    -1 in s and 1 in s for s in signs.values()),
+            }
+        strata_report.append(stratum_rows)
 
     def mean_bounds(bounds_list, optional=0):
         required = [b for b in bounds_list if b is not None]
@@ -400,13 +455,42 @@ def main() -> int:
 
     reg_boot = final["statistics"]["bootstrap"]
     checks += [
-        ("strata eligibility counts",
+        ("strata eligibility counts (all 8 strata)",
          [{ "stratum": r["stratum"],
             "eligibility": {k: r["root_eligibility"].get(k, 0) for k in ("eligible","excluded","eligibility_unknown")}}
           for r in strata_report]
          == [{"stratum": f"{s['nominal_time_epoch']}/{s['old_age']}",
-              "eligibility": s["root_eligibility"]} for s in reg_final_strata if s["primary_eligible"]],
+              "eligibility": s["root_eligibility"]} for s in reg_final_strata],
          [r["root_eligibility"] for r in strata_report]),
+        ("strata planned roots (all 8)",
+         [r["planned_roots"] for r in strata_report]
+         == [s["planned_roots"] for s in reg_final_strata],
+         [r["planned_roots"] for r in strata_report]),
+        ("all_strata aligned[6] identity = matched - short (both arms)",
+         all(diag["all_strata"][a]["aligned_counts"]["6"]["heads"]
+             == matched[a]["matched_heads"]
+             - sum(diag["all_strata"][a]["short_before_six_pairs"].values())
+             and diag["all_strata"][a]["aligned_counts"]["6"]["roots"]
+             == matched[a]["matched_roots"]
+             for a in COMPARED_ARMS),
+         [diag["all_strata"][a]["aligned_counts"]["6"] for a in COMPARED_ARMS]),
+        ("observed normalized cuts accounting",
+         eligible_heads + sum(v for k, v in reg_cuts.items() if k != "ELIGIBLE") == 64,
+         f"{eligible_heads} covered + {sum(v for k, v in reg_cuts.items() if k != 'ELIGIBLE')} uncovered"),
+        ("statistics metadata fields",
+         final["statistics"]["heads"] == list(HEADS)
+         and final["statistics"]["arms"] == protocol["arms"]
+         and final["statistics"]["primary_strata"] == 6,
+         final["statistics"]["heads"]),
+        ("pose_diagnostics branches_with_controls == 129",
+         final["pose_diagnostics"]["branches_with_controls"] == len(normalized),
+         final["pose_diagnostics"]["branches_with_controls"]),
+        ("no replay/training flags",
+         final["automatic_replay"] is False
+         and final["model_training_executed"] is False
+         and diag["automatic_replay"] is False
+         and all(v["automatic_replay"] is False for v in shard_jsons),
+         "automatic_replay/model_training_executed all False"),
         ("observed primary contrast", [float(x) for x in observed_bounds["primary"]]
          == [final["statistics"]["contrasts"]["primary"]["lower"],
              final["statistics"]["contrasts"]["primary"]["upper"]],
@@ -429,9 +513,41 @@ def main() -> int:
          boot_contrasts["sequence_vs_first"] == reg_boot["contrasts"]["sequence_vs_first"],
          f"{boot_contrasts['sequence_vs_first']} vs {reg_boot['contrasts']['sequence_vs_first']}"),
     ]
+    reg_final_by_key = {f"{s['nominal_time_epoch']}/{s['old_age']}": s
+                        for s in reg_final_strata}
     for row in strata_report:
         key = row["stratum"]
         reg = reg_strata[key]
+        fa_row = reg_final_by_key[key]
+        for name in COMPARATORS:
+            checks.append(
+                (f"stratum {key} {name} bounds",
+                 row[name] == fa_row[name], row[name]))
+            checks.append(
+                (f"stratum {key} {name} label_support",
+                 row["label_support"][name] == fa_row["label_support"][name],
+                 row["label_support"][name]))
+        checks.append(
+            (f"stratum {key} cut ELIGIBLE count",
+             row["cut_eligible"] == fa_row["cut_dispositions"].get("ELIGIBLE", 0),
+             f"{row['cut_eligible']} vs {fa_row['cut_dispositions']}"))
+        checks.append(
+            (f"stratum {key} cut non-ELIGIBLE count",
+             row["cut_non_eligible"] == sum(
+                 v for k, v in fa_row["cut_dispositions"].items() if k != "ELIGIBLE"),
+             f"{row['cut_non_eligible']} vs {fa_row['cut_dispositions']}"))
+        checks.append(
+            (f"stratum {key} branch normalized dispositions",
+             row["branch_normalized"] == {
+                 k: v for k, v in fa_row["branch_dispositions"].items()
+                 if k in NORMALIZED_STATUSES},
+             f"{row['branch_normalized']} vs {fa_row['branch_dispositions']}"))
+        checks.append(
+            (f"stratum {key} branch non-normalized cells",
+             row["branch_non_normalized_cells"] == sum(
+                 v for k, v in fa_row["branch_dispositions"].items()
+                 if k not in NORMALIZED_STATUSES),
+             f"{row['branch_non_normalized_cells']} vs {fa_row['branch_dispositions']}"))
         for arm in COMPARED_ARMS:
             got, want = row[arm], reg[arm]
             checks.append(
