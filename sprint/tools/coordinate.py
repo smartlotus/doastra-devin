@@ -12,6 +12,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -111,7 +112,9 @@ def decide(state, pipeline, pr, result, units=0.0, now=""):
         line = (f"**{nxt_pkg['id']}**（任务书 `{brief_path(nxt_pkg, pipeline)}`）。先把最新 `main` 合并进你的分支，"
                 "一个包一个 PR，标题 `[sprint/<线>] <包号>: <一句话>`")
         state["in_flight"][nxt_pkg["id"]] = executor
-    comment(pr["number"], f"[COORDINATOR] ACCEPT：{pid} 通过验收，正在合入。{gate_line}\n\n下一个工作包：{line}")
+    comment(pr["number"], f"[COORDINATOR] ACCEPT：{pid} 通过验收，正在合入。{gate_line}\n\n下一个工作包：{line}"
+            "\n\n交付下一个包时，开好 PR 后可在一份干净的 `origin/main` 检出里运行 "
+            "`python3 -B sprint/tools/coordinate.py --pr <PR号>` 直接触发验收，不必等人。")
     actions.append({"type": "merge", "pr": pr["number"]})
     for r in ready:
         if r["executor"] == executor:
@@ -187,6 +190,9 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     repo = os.environ.get("GITHUB_REPOSITORY", "smartlotus/doastra-devin")
+    if shutil.which("gh") is None or sh("gh", "auth", "status", check=False).returncode:
+        raise SystemExit("gh CLI missing or not authenticated here; announce the delivery on the "
+                         "control pull request instead and let the coordinator run this step")
     info = json.loads(sh("gh", "pr", "view", str(args.pr), "--repo", repo, "--json",
                          "number,title,state,isDraft,headRefOid").stdout)
     match = TITLE.match(info["title"])
