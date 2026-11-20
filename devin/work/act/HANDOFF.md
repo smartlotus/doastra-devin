@@ -16,20 +16,20 @@
 | Recovery measurement package (this session) | `python3 -B devin/work/act/audit_recovery_claims.py` | PASS — 84/84 checks; see `AUDIT_RECOVERY.md` |
 | F4 / sensitivity / checkpoint package (this session) | `python3 -B devin/work/act/audit_f4_claims.py` | PASS — 58/58 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_F4.md` |
 | SmolVLA/pi0 comparison package (this session) | `python3 -B devin/work/act/audit_smol_claims.py` | PASS — 102/102 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_SMOL.md` |
+| Consolidated audit index (this session) | `devin/work/act/AUDIT_INDEX.md` + `audit_index.json` | done — 5 packages, 325 numeric checks + ledger table, 0 failures, 16 flags |
 
-## Deliverables this package
+## Deliverables this package (pkg6)
 
-- `devin/work/act/audit_smol_claims.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
-- `devin/work/act/audit_smol_claims.json` — machine-readable output.
-- `devin/work/act/AUDIT_SMOL.md` — report.
+- `devin/work/act/AUDIT_INDEX.md` — consolidated claim-family index + coverage map + remaining scope.
+- `devin/work/act/audit_index.json` — machine-readable index.
 
-Key facts reproduced: every `derived.json` block — ACT (382/151, home 190/76, shift 192/75, dose split 26/96+49/96, costs 249,940/12,497,000/41,799, native spend 217,772/10,888,600/36,420, legacy48 19/48); act_trace 375 traces rebuilt from RAW48 + SCIENCE029–062 (234 reaches, 83 position-only, per-checkpoint medians 14.8/14.5/12.7/12.7); SmolVLA pilot (12 paired seeds, 1/1 success, controls 22,044, queries 3,682, 250 updates, 126 val forwards, medians 89.5/169.8 mm, stall 262–830, promotion gate promote=false re-derived from csv_rows, checkpoint bytes 1,198,949,927); pi0 (12 episodes 0 k, refusal 8/timeout 4, never-pos 11, min 8.648 mm, 7,188/1,206/5,000, per-checkpoint 0/12 evals with step-4000 NOT_RUN, bytes 2,439,062,161); all 15 retained models + Wilson bounds; every tables/*.tex cell including all 61 numbers.tex macros.
+pkg5 reproduced every `derived.json` block — ACT (382/151, home 190/76, shift 192/75, dose split 26/96+49/96, costs 249,940/12,497,000/41,799, native spend 217,772/10,888,600/36,420, legacy48 19/48); act_trace 375 traces rebuilt from RAW48 + SCIENCE029–062 (234 reaches, 83 position-only, per-checkpoint medians 14.8/14.5/12.7/12.7); SmolVLA pilot (12 paired seeds, 1/1 success, controls 22,044, queries 3,682, 250 updates, 126 val forwards, medians 89.5/169.8 mm, stall 262–830, promotion gate promote=false re-derived from csv_rows, checkpoint bytes 1,198,949,927); pi0 (12 episodes 0 k, refusal 8/timeout 4, never-pos 11, min 8.648 mm, 7,188/1,206/5,000, per-checkpoint 0/12 evals with step-4000 NOT_RUN, bytes 2,439,062,161); all 15 retained models + Wilson bounds; every tables/*.tex cell including all 61 numbers.tex macros.
 
 ## Remaining work / next bounded action
 
 Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized):
-1. pkg6: consolidated `AUDIT_INDEX.md` + json mapping every audited claim family → script, check count, PASS/NOT_RECOMPUTABLE status, remaining un-audited scope.
-2. pkg7: sweep both papers groups for quantitative claims not yet covered (identity tables, derived aggregates); audit what the clone allows, flag the rest.
+1. ~~pkg6: consolidated AUDIT_INDEX~~ — delivered.
+2. pkg7: sweep both papers groups for quantitative claims not yet covered (provenance.tex digests, encoder_reuse_submission claims beyond S5, manuscript prose numbers); audit what the clone allows, flag the rest.
 3. pkg8+: final ACT-lane coverage summary when exhausted.
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).

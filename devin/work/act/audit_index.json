@@ -1,0 +1,76 @@
+{
+  "index": "act-lane offline audit coverage",
+  "generated_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+  "branch": "codex/devin-act",
+  "packages": [
+    {
+      "id": "pkg1",
+      "claim_family": "ACT registered ledger",
+      "script": "devin/work/act/audit_act_ledger.py",
+      "report": "devin/work/act/AUDIT.md",
+      "json": "devin/work/act/audit_act_ledger.json",
+      "checks": "partition + group table + 8 cross-checks",
+      "not_recomputable": 0,
+      "status": "PASS",
+      "delivered_by": "devin-2c6a7da21aa34f1fb7c152e56d6765f2",
+      "delivered_at_sha": "2b6261a"
+    },
+    {
+      "id": "pkg2",
+      "claim_family": "S1 source_audit.json claims",
+      "script": "devin/work/act/audit_s1_claims.py",
+      "report": "devin/work/act/AUDIT_S1.md",
+      "json": "devin/work/act/audit_s1_claims.json",
+      "checks": 81,
+      "not_recomputable": 4,
+      "status": "PASS",
+      "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+      "delivered_at_sha": "313d3ae"
+    },
+    {
+      "id": "pkg3",
+      "claim_family": "recovery measurement package",
+      "script": "devin/work/act/audit_recovery_claims.py",
+      "report": "devin/work/act/AUDIT_RECOVERY.md",
+      "json": "devin/work/act/audit_recovery_claims.json",
+      "checks": 84,
+      "not_recomputable": 0,
+      "status": "PASS",
+      "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+      "delivered_at_sha": "254856f"
+    },
+    {
+      "id": "pkg4",
+      "claim_family": "F4 stratum + sensitivity grid + checkpoint chain",
+      "script": "devin/work/act/audit_f4_claims.py",
+      "report": "devin/work/act/AUDIT_F4.md",
+      "json": "devin/work/act/audit_f4_claims.json",
+      "checks": 58,
+      "not_recomputable": 6,
+      "status": "PASS",
+      "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+      "delivered_at_sha": "56c94c9"
+    },
+    {
+      "id": "pkg5",
+      "claim_family": "SmolVLA pilot + pi0 comparison line",
+      "script": "devin/work/act/audit_smol_claims.py",
+      "report": "devin/work/act/AUDIT_SMOL.md",
+      "json": "devin/work/act/audit_smol_claims.json",
+      "checks": 102,
+      "not_recomputable": 6,
+      "status": "PASS",
+      "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861",
+      "delivered_at_sha": "c8d9cdc"
+    }
+  ],
+  "totals": {"numeric_checks": 325, "failures": 0, "not_recomputable_flags": 16},
+  "remaining_unaudited_scope": [
+    "provenance.tex series digests (vendored, recomputable)",
+    "papers/20261031_encoder_reuse_submission claims beyond the pkg4 S5 cross-check",
+    "manuscript prose numbers outside derived.json/tables",
+    "verify_manuscript.py provenance pass (134 unvendored receipts)",
+    "identity act_bytes CONTRACT source, SMOL_RUN internals, pi0 CHECKPOINT_INDEX",
+    "figure pixel content, NPZ raw passes, bootstrap draws"
+  ]
+}
