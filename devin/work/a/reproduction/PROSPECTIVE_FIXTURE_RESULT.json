@@ -1,0 +1,160 @@
+{
+ "mode": "fixtures",
+ "report": {
+  "spec": "a-sustained-divergence-v1",
+  "epsilon": 2.0,
+  "classes": {
+   "sustained": 2,
+   "transient": 3,
+   "non_divergent": 2,
+   "excluded_short": 1,
+   "six_obs_no_24": 1
+  },
+  "by_class": {
+   "sustained": {
+    "pairs": {
+     "SUCCESS/TIMEOUT": 2
+    },
+    "n": 2,
+    "contrast": 1.0
+   },
+   "transient": {
+    "pairs": {
+     "TIMEOUT/SUCCESS": 1,
+     "TIMEOUT/TIMEOUT": 1,
+     "SUCCESS/TIMEOUT": 1
+    },
+    "n": 3,
+    "contrast": 0.0
+   },
+   "non_divergent": {
+    "pairs": {
+     "SUCCESS/SUCCESS": 1,
+     "SUCCESS/TIMEOUT": 1
+    },
+    "n": 2,
+    "contrast": 0.5
+   }
+  },
+  "by_stratum": {
+   "24/1": {
+    "denominator": 5,
+    "by_class": {
+     "sustained": {
+      "pairs": {
+       "SUCCESS/TIMEOUT": 1
+      },
+      "n": 1,
+      "contrast": 1.0
+     },
+     "transient": {
+      "pairs": {
+       "TIMEOUT/SUCCESS": 1,
+       "TIMEOUT/TIMEOUT": 1
+      },
+      "n": 2,
+      "contrast": -0.5
+     },
+     "non_divergent": {
+      "pairs": {
+       "SUCCESS/SUCCESS": 1
+      },
+      "n": 1,
+      "contrast": 0.0
+     }
+    }
+   },
+   "120/1": {
+    "denominator": 4,
+    "by_class": {
+     "transient": {
+      "pairs": {
+       "SUCCESS/TIMEOUT": 1
+      },
+      "n": 1,
+      "contrast": 1.0
+     },
+     "sustained": {
+      "pairs": {
+       "SUCCESS/TIMEOUT": 1
+      },
+      "n": 1,
+      "contrast": 1.0
+     },
+     "non_divergent": {
+      "pairs": {
+       "SUCCESS/TIMEOUT": 1
+      },
+      "n": 1,
+      "contrast": 1.0
+     }
+    }
+   }
+  }
+ },
+ "envelope_sustained_minus_transient": {
+  "n": 4528,
+  "lower": 0.33333333333333337,
+  "upper": 2.0
+ },
+ "checks": [
+  {
+   "check": "fixture class counts",
+   "pass": true,
+   "detail": {
+    "sustained": 2,
+    "transient": 3,
+    "non_divergent": 2,
+    "excluded_short": 1,
+    "six_obs_no_24": 1
+   }
+  },
+  {
+   "check": "fixture sustained outcome pairs",
+   "pass": true,
+   "detail": {
+    "SUCCESS/TIMEOUT": 2
+   }
+  },
+  {
+   "check": "fixture transient outcome pairs",
+   "pass": true,
+   "detail": {
+    "TIMEOUT/SUCCESS": 1,
+    "TIMEOUT/TIMEOUT": 1,
+    "SUCCESS/TIMEOUT": 1
+   }
+  },
+  {
+   "check": "fixture non_divergent pairs",
+   "pass": true,
+   "detail": {
+    "SUCCESS/SUCCESS": 1,
+    "SUCCESS/TIMEOUT": 1
+   }
+  },
+  {
+   "check": "fixture stratum 24/1 denominator",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "check": "sustained > transient contrast separation on synthetic data",
+   "pass": true,
+   "detail": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "check": "bootstrap envelope produced",
+   "pass": true,
+   "detail": {
+    "n": 4528,
+    "lower": 0.33333333333333337,
+    "upper": 2.0
+   }
+  }
+ ],
+ "status": "SCAFFOLD_PASS"
+}

@@ -1,0 +1,2111 @@
+{
+  "status": "REPRODUCTION_PASS",
+  "reproduced": {
+    "observed_normalized_branch_cells": 129,
+    "branch_dispositions": {
+      "SUCCESS": 52,
+      "TIMEOUT": 71,
+      "ENVELOPE_REFUSAL": 6
+    },
+    "normalized_cells_per_arm": {
+      "COMPLETE_NEW_PREFIX": 43,
+      "COMPLETE_OLD_TAIL": 43,
+      "NEW_FIRST_ACTION_ONLY": 43
+    },
+    "matched_vs_COMPLETE_NEW_PREFIX": {
+      "NEW_FIRST_ACTION_ONLY": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "SUCCESS/SUCCESS": 13,
+          "TIMEOUT/TIMEOUT": 19,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "SUCCESS/TIMEOUT": 6,
+          "TIMEOUT/SUCCESS": 3
+        }
+      },
+      "COMPLETE_OLD_TAIL": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "SUCCESS/SUCCESS": 15,
+          "TIMEOUT/TIMEOUT": 20,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "SUCCESS/TIMEOUT": 4,
+          "TIMEOUT/SUCCESS": 2
+        }
+      }
+    },
+    "primary": {
+      "matched_vs_COMPLETE_NEW_PREFIX": {
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 8,
+            "TIMEOUT/TIMEOUT": 16,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "SUCCESS/TIMEOUT": 6,
+            "TIMEOUT/SUCCESS": 3
+          },
+          "roots_with_opposite_head_outcomes": 2
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 10,
+            "TIMEOUT/TIMEOUT": 17,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "SUCCESS/TIMEOUT": 4,
+            "TIMEOUT/SUCCESS": 2
+          },
+          "roots_with_opposite_head_outcomes": 2
+        }
+      },
+      "eligible_primary_roots": 17,
+      "excluded_primary_roots": 7,
+      "root_label_counts": {
+        "tie": 16,
+        "positive": 1
+      },
+      "tie_fraction": 0.9411764705882353,
+      "strata_with_nonzero": 1,
+      "split_support": {
+        "fit": {
+          "tie": 9,
+          "positive": 1
+        },
+        "validation": {
+          "tie": 3
+        },
+        "held_out": {
+          "tie": 4
+        }
+      },
+      "admission_checks": {
+        "eligible_primary_roots": true,
+        "nonzero_root_labels": false,
+        "strata_with_nonzero": false,
+        "maximum_tie_fraction": false,
+        "positive_root_labels": false,
+        "negative_root_labels": false,
+        "fit_positive": false,
+        "fit_negative": false,
+        "validation_positive": false,
+        "validation_negative": false,
+        "all_primary_branch_statuses_identified": true
+      },
+      "admission_status": "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED"
+    },
+    "cost_report": {
+      "budget_counts_from_shards": {
+        "active_queries": 12795,
+        "branch_controls": 73422,
+        "capture_controls": 3292,
+        "controls": 76714,
+        "optimizer_updates": 0,
+        "physics_steps": 3835700,
+        "renders": 76907,
+        "resets": 64,
+        "restores": 129,
+        "shadow_queries": 0
+      },
+      "archive_receipts_match": true,
+      "active_seconds_total_not_vendored": 3794.8817776230007
+    },
+    "strata_matched_tables": [
+      {
+        "stratum": "24/1",
+        "planned_roots": 4,
+        "primary_eligible": true,
+        "root_eligibility": {
+          "eligible": 4
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 4
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 4
+              },
+              "6102": {
+                "tie": 4
+              }
+            },
+            "opposite_head_signs": 0
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "positive": 1,
+              "tie": 2,
+              "negative": 1
+            },
+            "head_labels": {
+              "6101": {
+                "positive": 1,
+                "tie": 2,
+                "negative": 1
+              },
+              "6102": {
+                "tie": 4
+              }
+            },
+            "opposite_head_signs": 0
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "cut_eligible": 8,
+        "cut_non_eligible": 0,
+        "branch_normalized": {
+          "SUCCESS": 9,
+          "TIMEOUT": 15
+        },
+        "branch_non_normalized_cells": 0,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 2,
+            "TIMEOUT/TIMEOUT": 4,
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/TIMEOUT": 1
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 3,
+            "TIMEOUT/TIMEOUT": 5
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "24/2",
+        "planned_roots": 4,
+        "primary_eligible": true,
+        "root_eligibility": {
+          "eligible": 3,
+          "excluded": 1
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 3
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 2,
+                "positive": 1
+              },
+              "6102": {
+                "tie": 2,
+                "negative": 1
+              }
+            },
+            "opposite_head_signs": 1
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 2,
+              "positive": 1
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 2,
+                "positive": 1
+              },
+              "6102": {
+                "tie": 3
+              }
+            },
+            "opposite_head_signs": 0
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.16666666666666666,
+          "upper": 0.16666666666666666,
+          "point": 0.16666666666666666
+        },
+        "cut_eligible": 7,
+        "cut_non_eligible": 1,
+        "branch_normalized": {
+          "SUCCESS": 9,
+          "TIMEOUT": 12
+        },
+        "branch_non_normalized_cells": 3,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 7,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 3,
+            "SUCCESS/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 7,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 2,
+            "SUCCESS/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 2,
+            "TIMEOUT/SUCCESS": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        }
+      },
+      {
+        "stratum": "24/3",
+        "planned_roots": 4,
+        "primary_eligible": true,
+        "root_eligibility": {
+          "eligible": 4
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 4
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 4
+              },
+              "6102": {
+                "tie": 4
+              }
+            },
+            "opposite_head_signs": 0
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 4
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 4
+              },
+              "6102": {
+                "tie": 4
+              }
+            },
+            "opposite_head_signs": 0
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "cut_eligible": 8,
+        "cut_non_eligible": 0,
+        "branch_normalized": {
+          "ENVELOPE_REFUSAL": 6,
+          "SUCCESS": 12,
+          "TIMEOUT": 6
+        },
+        "branch_non_normalized_cells": 0,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/TIMEOUT": 2,
+            "SUCCESS/SUCCESS": 4
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/TIMEOUT": 2,
+            "SUCCESS/SUCCESS": 4
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "24/5",
+        "planned_roots": 4,
+        "primary_eligible": false,
+        "root_eligibility": {
+          "eligible": 3,
+          "excluded": 1
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 3
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 3
+              },
+              "6102": {
+                "tie": 3
+              }
+            },
+            "opposite_head_signs": 0
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 3
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 3
+              },
+              "6102": {
+                "tie": 3
+              }
+            },
+            "opposite_head_signs": 0
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "cut_eligible": 6,
+        "cut_non_eligible": 2,
+        "branch_normalized": {
+          "SUCCESS": 12,
+          "TIMEOUT": 6
+        },
+        "branch_non_normalized_cells": 6,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 6,
+          "matched_roots": 3,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 4,
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 6,
+          "matched_roots": 3,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 4,
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "120/1",
+        "planned_roots": 4,
+        "primary_eligible": true,
+        "root_eligibility": {
+          "eligible": 2,
+          "excluded": 2
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 1,
+              "positive": 1
+            },
+            "head_labels": {
+              "6101": {
+                "negative": 1,
+                "positive": 1
+              },
+              "6102": {
+                "positive": 1,
+                "tie": 1
+              }
+            },
+            "opposite_head_signs": 1
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 1,
+              "positive": 1
+            },
+            "head_labels": {
+              "6101": {
+                "negative": 1,
+                "positive": 1
+              },
+              "6102": {
+                "positive": 1,
+                "tie": 1
+              }
+            },
+            "opposite_head_signs": 1
+          }
+        },
+        "primary": {
+          "lower": 0.25,
+          "upper": 0.25,
+          "point": 0.25
+        },
+        "sequence_vs_first": {
+          "lower": 0.25,
+          "upper": 0.25,
+          "point": 0.25
+        },
+        "cut_eligible": 4,
+        "cut_non_eligible": 4,
+        "branch_normalized": {
+          "SUCCESS": 4,
+          "TIMEOUT": 8
+        },
+        "branch_non_normalized_cells": 12,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 4,
+          "matched_roots": 2,
+          "outcome_pairs": {
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/TIMEOUT": 2,
+            "TIMEOUT/TIMEOUT": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 4,
+          "matched_roots": 2,
+          "outcome_pairs": {
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/TIMEOUT": 2,
+            "TIMEOUT/TIMEOUT": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        }
+      },
+      {
+        "stratum": "120/2",
+        "planned_roots": 4,
+        "primary_eligible": true,
+        "root_eligibility": {
+          "eligible": 3,
+          "excluded": 1
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 3
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 3
+              },
+              "6102": {
+                "tie": 3
+              }
+            },
+            "opposite_head_signs": 0
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 3
+            },
+            "head_labels": {
+              "6101": {
+                "negative": 1,
+                "tie": 2
+              },
+              "6102": {
+                "positive": 1,
+                "tie": 2
+              }
+            },
+            "opposite_head_signs": 1
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "cut_eligible": 6,
+        "cut_non_eligible": 2,
+        "branch_normalized": {
+          "SUCCESS": 3,
+          "TIMEOUT": 15
+        },
+        "branch_non_normalized_cells": 6,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 6,
+          "matched_roots": 3,
+          "outcome_pairs": {
+            "SUCCESS/TIMEOUT": 1,
+            "TIMEOUT/TIMEOUT": 4,
+            "TIMEOUT/SUCCESS": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 6,
+          "matched_roots": 3,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 1,
+            "TIMEOUT/TIMEOUT": 5
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "120/3",
+        "planned_roots": 4,
+        "primary_eligible": true,
+        "root_eligibility": {
+          "excluded": 3,
+          "eligible": 1
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 1
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 1
+              },
+              "6102": {
+                "tie": 1
+              }
+            },
+            "opposite_head_signs": 0
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 1
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 1
+              },
+              "6102": {
+                "tie": 1
+              }
+            },
+            "opposite_head_signs": 0
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "cut_eligible": 2,
+        "cut_non_eligible": 6,
+        "branch_normalized": {
+          "TIMEOUT": 6
+        },
+        "branch_non_normalized_cells": 18,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 2,
+          "matched_roots": 1,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 2,
+          "matched_roots": 1,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "120/5",
+        "planned_roots": 4,
+        "primary_eligible": false,
+        "root_eligibility": {
+          "eligible": 1,
+          "excluded": 3
+        },
+        "label_support": {
+          "primary": {
+            "exact_root_labels": {
+              "tie": 1
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 1
+              },
+              "6102": {
+                "tie": 1
+              }
+            },
+            "opposite_head_signs": 0
+          },
+          "sequence_vs_first": {
+            "exact_root_labels": {
+              "tie": 1
+            },
+            "head_labels": {
+              "6101": {
+                "tie": 1
+              },
+              "6102": {
+                "tie": 1
+              }
+            },
+            "opposite_head_signs": 0
+          }
+        },
+        "primary": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "sequence_vs_first": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "point": 0.0
+        },
+        "cut_eligible": 2,
+        "cut_non_eligible": 6,
+        "branch_normalized": {
+          "SUCCESS": 3,
+          "TIMEOUT": 3
+        },
+        "branch_non_normalized_cells": 18,
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 2,
+          "matched_roots": 1,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 1,
+            "SUCCESS/SUCCESS": 1
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 2,
+          "matched_roots": 1,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 1,
+            "SUCCESS/SUCCESS": 1
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      }
+    ],
+    "bootstrap": {
+      "seed": 2611161401,
+      "replicates_completed": 5000,
+      "confidence": 0.95,
+      "method": "stdlib random.Random stratified whole-root draws, Fraction means, percentile envelope",
+      "empty_conditional_draws_by_primary_stratum": [
+        0,
+        20,
+        0,
+        314,
+        28,
+        1551
+      ],
+      "observed_bounds": {
+        "primary": [
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        "sequence_vs_first": [
+          0.06944444444444445,
+          0.06944444444444445
+        ]
+      },
+      "contrasts": {
+        "primary": {
+          "lower": -0.16666666666666666,
+          "upper": 0.25
+        },
+        "sequence_vs_first": {
+          "lower": -0.22239583333333257,
+          "upper": 0.3333333333333333
+        }
+      }
+    }
+  },
+  "registered": {
+    "observed_normalized_branch_cells": 129,
+    "branch_dispositions": {
+      "SUCCESS": 52,
+      "TIMEOUT": 71,
+      "ENVELOPE_REFUSAL": 6
+    },
+    "matched_vs_COMPLETE_NEW_PREFIX": {
+      "NEW_FIRST_ACTION_ONLY": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "SUCCESS/TIMEOUT": 6,
+          "SUCCESS/SUCCESS": 13,
+          "TIMEOUT/TIMEOUT": 19,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "TIMEOUT/SUCCESS": 3
+        }
+      },
+      "COMPLETE_OLD_TAIL": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "SUCCESS/SUCCESS": 15,
+          "TIMEOUT/TIMEOUT": 20,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "TIMEOUT/SUCCESS": 2,
+          "SUCCESS/TIMEOUT": 4
+        }
+      }
+    },
+    "primary": {
+      "matched_vs_COMPLETE_NEW_PREFIX": {
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/TIMEOUT": 6,
+            "SUCCESS/SUCCESS": 8,
+            "TIMEOUT/TIMEOUT": 16,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/SUCCESS": 3
+          },
+          "roots_with_opposite_head_outcomes": 2
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 10,
+            "TIMEOUT/TIMEOUT": 17,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 4
+          },
+          "roots_with_opposite_head_outcomes": 2
+        }
+      },
+      "eligible_primary_roots": 17,
+      "excluded_primary_roots": 7,
+      "root_label_counts": {
+        "tie": 16,
+        "positive": 1
+      },
+      "tie_fraction": 0.9411764705882353,
+      "strata_with_nonzero": 1,
+      "split_support": {
+        "fit": {
+          "tie": 9,
+          "positive": 1
+        },
+        "validation": {
+          "tie": 3
+        },
+        "held_out": {
+          "tie": 4
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "shard journals present",
+      "pass": true,
+      "detail": "8/8"
+    },
+    {
+      "check": "planned roots",
+      "pass": true,
+      "detail": 32
+    },
+    {
+      "check": "planned branch cells",
+      "pass": true,
+      "detail": 192
+    },
+    {
+      "check": "normalized denominator == 129",
+      "pass": true,
+      "detail": 129
+    },
+    {
+      "check": "dispositions match registered",
+      "pass": true,
+      "detail": "{'SUCCESS': 52, 'TIMEOUT': 71, 'ENVELOPE_REFUSAL': 6} vs {'SUCCESS': 52, 'TIMEOUT': 71, 'ENVELOPE_REFUSAL': 6}"
+    },
+    {
+      "check": "normalized cells are 43 per arm",
+      "pass": true,
+      "detail": {
+        "COMPLETE_NEW_PREFIX": 43,
+        "COMPLETE_OLD_TAIL": 43,
+        "NEW_FIRST_ACTION_ONLY": 43
+      }
+    },
+    {
+      "check": "NEW_FIRST_ACTION_ONLY matched heads/roots",
+      "pass": true,
+      "detail": "43h/22r"
+    },
+    {
+      "check": "NEW_FIRST_ACTION_ONLY outcome_pairs match diagnostic",
+      "pass": true,
+      "detail": "{'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/TIMEOUT': 6, 'TIMEOUT/SUCCESS': 3} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+    },
+    {
+      "check": "COMPLETE_OLD_TAIL matched heads/roots",
+      "pass": true,
+      "detail": "43h/22r"
+    },
+    {
+      "check": "COMPLETE_OLD_TAIL outcome_pairs match diagnostic",
+      "pass": true,
+      "detail": "{'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/TIMEOUT': 4, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+    },
+    {
+      "check": "complete-coverage heads == 43 ELIGIBLE cuts",
+      "pass": true,
+      "detail": 43
+    },
+    {
+      "check": "eligible primary roots == 17",
+      "pass": true,
+      "detail": 17
+    },
+    {
+      "check": "excluded primary roots == 7",
+      "pass": true,
+      "detail": 7
+    },
+    {
+      "check": "root label counts {tie:16, positive:1}",
+      "pass": true,
+      "detail": {
+        "tie": 16,
+        "positive": 1
+      }
+    },
+    {
+      "check": "tie fraction",
+      "pass": true,
+      "detail": 0.9411764705882353
+    },
+    {
+      "check": "strata with nonzero labels == 1",
+      "pass": true,
+      "detail": [
+        [
+          120,
+          1
+        ]
+      ]
+    },
+    {
+      "check": "split support",
+      "pass": true,
+      "detail": {
+        "fit": {
+          "tie": 9,
+          "positive": 1
+        },
+        "validation": {
+          "tie": 3
+        },
+        "held_out": {
+          "tie": 4
+        }
+      }
+    },
+    {
+      "check": "admission checks recomputed",
+      "pass": true,
+      "detail": {
+        "eligible_primary_roots": true,
+        "nonzero_root_labels": false,
+        "strata_with_nonzero": false,
+        "maximum_tie_fraction": false,
+        "positive_root_labels": false,
+        "negative_root_labels": false,
+        "fit_positive": false,
+        "fit_negative": false,
+        "validation_positive": false,
+        "validation_negative": false,
+        "all_primary_branch_statuses_identified": true
+      }
+    },
+    {
+      "check": "admission failed_conditions",
+      "pass": true,
+      "detail": [
+        "nonzero_root_labels",
+        "strata_with_nonzero",
+        "maximum_tie_fraction",
+        "positive_root_labels",
+        "negative_root_labels",
+        "fit_positive",
+        "fit_negative",
+        "validation_positive",
+        "validation_negative"
+      ]
+    },
+    {
+      "check": "admission decision status",
+      "pass": true,
+      "detail": "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED"
+    },
+    {
+      "check": "admission thresholds unchanged",
+      "pass": true,
+      "detail": {
+        "minimum_eligible_primary_roots": 8,
+        "minimum_nonzero_root_labels": 8,
+        "minimum_strata_with_nonzero": 4,
+        "maximum_tie_fraction": 0.9,
+        "minimum_positive_root_labels": 2,
+        "minimum_negative_root_labels": 2,
+        "fit_minimum_positive": 2,
+        "fit_minimum_negative": 2,
+        "validation_minimum_positive": 1,
+        "validation_minimum_negative": 1,
+        "all_primary_branch_statuses_identified": true,
+        "decision": "If any condition fails, close this current full-prefix learning version and report why. Preserve interval estimates and all outcomes. A3/A4 do not launch. No new seeds, split changes or threshold changes rescue this version."
+      }
+    },
+    {
+      "check": "cost report counts == shard budget sums",
+      "pass": true,
+      "detail": {
+        "active_queries": 12795,
+        "branch_controls": 73422,
+        "capture_controls": 3292,
+        "controls": 76714,
+        "optimizer_updates": 0,
+        "physics_steps": 3835700,
+        "renders": 76907,
+        "resets": 64,
+        "restores": 129,
+        "shadow_queries": 0
+      }
+    },
+    {
+      "check": "cost report archive receipts == shard durable receipts",
+      "pass": true,
+      "detail": [
+        "39d53b896efb",
+        "4975a5067b56",
+        "41098ca0e637",
+        "98bf57973ccc",
+        "c985da1ca556",
+        "f72e577171b9",
+        "e2f12dd1c4df",
+        "e5ca2d611f3b"
+      ]
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY matched heads/roots",
+      "pass": true,
+      "detail": "35h/18r"
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": "{'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/TIMEOUT': 6, 'TIMEOUT/SUCCESS': 3} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY six-observation identity 35-1=34",
+      "pass": true,
+      "detail": "35-1=34"
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL matched heads/roots",
+      "pass": true,
+      "detail": "35h/18r"
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": "{'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/TIMEOUT': 4, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL six-observation identity 35-1=34",
+      "pass": true,
+      "detail": "35-1=34"
+    },
+    {
+      "check": "strata eligibility counts (all 8 strata)",
+      "pass": true,
+      "detail": [
+        {
+          "eligible": 4
+        },
+        {
+          "eligible": 3,
+          "excluded": 1
+        },
+        {
+          "eligible": 4
+        },
+        {
+          "eligible": 3,
+          "excluded": 1
+        },
+        {
+          "eligible": 2,
+          "excluded": 2
+        },
+        {
+          "eligible": 3,
+          "excluded": 1
+        },
+        {
+          "excluded": 3,
+          "eligible": 1
+        },
+        {
+          "eligible": 1,
+          "excluded": 3
+        }
+      ]
+    },
+    {
+      "check": "strata planned roots (all 8)",
+      "pass": true,
+      "detail": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "check": "all_strata aligned[6] identity = matched - short (both arms)",
+      "pass": true,
+      "detail": [
+        {
+          "heads": 42,
+          "roots": 22
+        },
+        {
+          "heads": 42,
+          "roots": 22
+        }
+      ]
+    },
+    {
+      "check": "observed normalized cuts accounting",
+      "pass": true,
+      "detail": "43 covered + 21 uncovered"
+    },
+    {
+      "check": "statistics metadata fields",
+      "pass": true,
+      "detail": [
+        6101,
+        6102
+      ]
+    },
+    {
+      "check": "pose_diagnostics branches_with_controls == 129",
+      "pass": true,
+      "detail": 129
+    },
+    {
+      "check": "no replay/training flags",
+      "pass": true,
+      "detail": "automatic_replay/model_training_executed all False"
+    },
+    {
+      "check": "observed primary contrast",
+      "pass": true,
+      "detail": [
+        0.041666666666666664,
+        0.041666666666666664
+      ]
+    },
+    {
+      "check": "observed sequence_vs_first contrast",
+      "pass": true,
+      "detail": [
+        0.06944444444444445,
+        0.06944444444444445
+      ]
+    },
+    {
+      "check": "bootstrap seed/replicates/unit",
+      "pass": true,
+      "detail": "2611161401/5000/24"
+    },
+    {
+      "check": "bootstrap empty draws by stratum (bit-exact rng order)",
+      "pass": true,
+      "detail": "[0, 20, 0, 314, 28, 1551] vs [0, 20, 0, 314, 28, 1551]"
+    },
+    {
+      "check": "bootstrap primary endpoints",
+      "pass": true,
+      "detail": "{'lower': -0.16666666666666666, 'upper': 0.25} vs {'lower': -0.16666666666666666, 'upper': 0.25}"
+    },
+    {
+      "check": "bootstrap sequence_vs_first endpoints",
+      "pass": true,
+      "detail": "{'lower': -0.22239583333333257, 'upper': 0.3333333333333333} vs {'lower': -0.22239583333333257, 'upper': 0.3333333333333333}"
+    },
+    {
+      "check": "stratum 24/1 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/1 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 4
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 4
+          },
+          "6102": {
+            "tie": 4
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/1 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/1 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "positive": 1,
+          "tie": 2,
+          "negative": 1
+        },
+        "head_labels": {
+          "6101": {
+            "positive": 1,
+            "tie": 2,
+            "negative": 1
+          },
+          "6102": {
+            "tie": 4
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/1 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "8 vs {'ELIGIBLE': 8}"
+    },
+    {
+      "check": "stratum 24/1 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "0 vs {'ELIGIBLE': 8}"
+    },
+    {
+      "check": "stratum 24/1 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'SUCCESS': 9, 'TIMEOUT': 15} vs {'SUCCESS': 9, 'TIMEOUT': 15}"
+    },
+    {
+      "check": "stratum 24/1 branch non-normalized cells",
+      "pass": true,
+      "detail": "0 vs {'SUCCESS': 9, 'TIMEOUT': 15}"
+    },
+    {
+      "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "SUCCESS/SUCCESS": 2,
+        "TIMEOUT/TIMEOUT": 4,
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/TIMEOUT": 1
+      }
+    },
+    {
+      "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/1 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/1 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "SUCCESS/SUCCESS": 3,
+        "TIMEOUT/TIMEOUT": 5
+      }
+    },
+    {
+      "check": "stratum 24/1 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/2 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/2 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 3
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 2,
+            "positive": 1
+          },
+          "6102": {
+            "tie": 2,
+            "negative": 1
+          }
+        },
+        "opposite_head_signs": 1
+      }
+    },
+    {
+      "check": "stratum 24/2 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.16666666666666666,
+        "upper": 0.16666666666666666,
+        "point": 0.16666666666666666
+      }
+    },
+    {
+      "check": "stratum 24/2 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 2,
+          "positive": 1
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 2,
+            "positive": 1
+          },
+          "6102": {
+            "tie": 3
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/2 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "7 vs {'ELIGIBLE': 7, 'PARENT_SUCCESS': 1}"
+    },
+    {
+      "check": "stratum 24/2 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "1 vs {'ELIGIBLE': 7, 'PARENT_SUCCESS': 1}"
+    },
+    {
+      "check": "stratum 24/2 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'SUCCESS': 9, 'TIMEOUT': 12} vs {'PARENT_SUCCESS': 3, 'SUCCESS': 9, 'TIMEOUT': 12}"
+    },
+    {
+      "check": "stratum 24/2 branch non-normalized cells",
+      "pass": true,
+      "detail": "3 vs {'PARENT_SUCCESS': 3, 'SUCCESS': 9, 'TIMEOUT': 12}"
+    },
+    {
+      "check": "stratum 24/2 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "7h/4r"
+    },
+    {
+      "check": "stratum 24/2 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 3,
+        "SUCCESS/SUCCESS": 2,
+        "SUCCESS/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/2 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/2 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "7h/4r"
+    },
+    {
+      "check": "stratum 24/2 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 2,
+        "SUCCESS/SUCCESS": 2,
+        "SUCCESS/TIMEOUT": 2,
+        "TIMEOUT/SUCCESS": 1
+      }
+    },
+    {
+      "check": "stratum 24/2 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 24/3 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/3 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 4
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 4
+          },
+          "6102": {
+            "tie": 4
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/3 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/3 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 4
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 4
+          },
+          "6102": {
+            "tie": 4
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/3 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "8 vs {'ELIGIBLE': 8}"
+    },
+    {
+      "check": "stratum 24/3 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "0 vs {'ELIGIBLE': 8}"
+    },
+    {
+      "check": "stratum 24/3 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'ENVELOPE_REFUSAL': 6, 'SUCCESS': 12, 'TIMEOUT': 6} vs {'ENVELOPE_REFUSAL': 6, 'SUCCESS': 12, 'TIMEOUT': 6}"
+    },
+    {
+      "check": "stratum 24/3 branch non-normalized cells",
+      "pass": true,
+      "detail": "0 vs {'ENVELOPE_REFUSAL': 6, 'SUCCESS': 12, 'TIMEOUT': 6}"
+    },
+    {
+      "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+        "TIMEOUT/TIMEOUT": 2,
+        "SUCCESS/SUCCESS": 4
+      }
+    },
+    {
+      "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/3 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/3 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+        "TIMEOUT/TIMEOUT": 2,
+        "SUCCESS/SUCCESS": 4
+      }
+    },
+    {
+      "check": "stratum 24/3 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/5 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/5 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 3
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 3
+          },
+          "6102": {
+            "tie": 3
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/5 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 24/5 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 3
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 3
+          },
+          "6102": {
+            "tie": 3
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 24/5 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "6 vs {'ELIGIBLE': 6, 'INVALID_INITIAL': 2}"
+    },
+    {
+      "check": "stratum 24/5 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "2 vs {'ELIGIBLE': 6, 'INVALID_INITIAL': 2}"
+    },
+    {
+      "check": "stratum 24/5 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'SUCCESS': 12, 'TIMEOUT': 6} vs {'INVALID_INITIAL': 6, 'SUCCESS': 12, 'TIMEOUT': 6}"
+    },
+    {
+      "check": "stratum 24/5 branch non-normalized cells",
+      "pass": true,
+      "detail": "6 vs {'INVALID_INITIAL': 6, 'SUCCESS': 12, 'TIMEOUT': 6}"
+    },
+    {
+      "check": "stratum 24/5 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "6h/3r"
+    },
+    {
+      "check": "stratum 24/5 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "SUCCESS/SUCCESS": 4,
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/5 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/5 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "6h/3r"
+    },
+    {
+      "check": "stratum 24/5 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "SUCCESS/SUCCESS": 4,
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/5 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/1 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.25,
+        "upper": 0.25,
+        "point": 0.25
+      }
+    },
+    {
+      "check": "stratum 120/1 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 1,
+          "positive": 1
+        },
+        "head_labels": {
+          "6101": {
+            "negative": 1,
+            "positive": 1
+          },
+          "6102": {
+            "positive": 1,
+            "tie": 1
+          }
+        },
+        "opposite_head_signs": 1
+      }
+    },
+    {
+      "check": "stratum 120/1 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.25,
+        "upper": 0.25,
+        "point": 0.25
+      }
+    },
+    {
+      "check": "stratum 120/1 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 1,
+          "positive": 1
+        },
+        "head_labels": {
+          "6101": {
+            "negative": 1,
+            "positive": 1
+          },
+          "6102": {
+            "positive": 1,
+            "tie": 1
+          }
+        },
+        "opposite_head_signs": 1
+      }
+    },
+    {
+      "check": "stratum 120/1 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "4 vs {'ELIGIBLE': 4, 'PARENT_SUCCESS': 4}"
+    },
+    {
+      "check": "stratum 120/1 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "4 vs {'ELIGIBLE': 4, 'PARENT_SUCCESS': 4}"
+    },
+    {
+      "check": "stratum 120/1 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'SUCCESS': 4, 'TIMEOUT': 8} vs {'PARENT_SUCCESS': 12, 'SUCCESS': 4, 'TIMEOUT': 8}"
+    },
+    {
+      "check": "stratum 120/1 branch non-normalized cells",
+      "pass": true,
+      "detail": "12 vs {'PARENT_SUCCESS': 12, 'SUCCESS': 4, 'TIMEOUT': 8}"
+    },
+    {
+      "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "4h/2r"
+    },
+    {
+      "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/TIMEOUT": 2,
+        "TIMEOUT/TIMEOUT": 1
+      }
+    },
+    {
+      "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 120/1 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "4h/2r"
+    },
+    {
+      "check": "stratum 120/1 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/TIMEOUT": 2,
+        "TIMEOUT/TIMEOUT": 1
+      }
+    },
+    {
+      "check": "stratum 120/1 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 120/2 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 120/2 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 3
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 3
+          },
+          "6102": {
+            "tie": 3
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 120/2 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 120/2 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 3
+        },
+        "head_labels": {
+          "6101": {
+            "negative": 1,
+            "tie": 2
+          },
+          "6102": {
+            "positive": 1,
+            "tie": 2
+          }
+        },
+        "opposite_head_signs": 1
+      }
+    },
+    {
+      "check": "stratum 120/2 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "6 vs {'ELIGIBLE': 6, 'PARENT_SUCCESS': 2}"
+    },
+    {
+      "check": "stratum 120/2 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "2 vs {'ELIGIBLE': 6, 'PARENT_SUCCESS': 2}"
+    },
+    {
+      "check": "stratum 120/2 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'SUCCESS': 3, 'TIMEOUT': 15} vs {'PARENT_SUCCESS': 6, 'SUCCESS': 3, 'TIMEOUT': 15}"
+    },
+    {
+      "check": "stratum 120/2 branch non-normalized cells",
+      "pass": true,
+      "detail": "6 vs {'PARENT_SUCCESS': 6, 'SUCCESS': 3, 'TIMEOUT': 15}"
+    },
+    {
+      "check": "stratum 120/2 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "6h/3r"
+    },
+    {
+      "check": "stratum 120/2 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "SUCCESS/TIMEOUT": 1,
+        "TIMEOUT/TIMEOUT": 4,
+        "TIMEOUT/SUCCESS": 1
+      }
+    },
+    {
+      "check": "stratum 120/2 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 120/2 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "6h/3r"
+    },
+    {
+      "check": "stratum 120/2 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "SUCCESS/SUCCESS": 1,
+        "TIMEOUT/TIMEOUT": 5
+      }
+    },
+    {
+      "check": "stratum 120/2 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/3 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 120/3 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 1
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 1
+          },
+          "6102": {
+            "tie": 1
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 120/3 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 120/3 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 1
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 1
+          },
+          "6102": {
+            "tie": 1
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 120/3 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "2 vs {'ELIGIBLE': 2, 'PARENT_SUCCESS': 6}"
+    },
+    {
+      "check": "stratum 120/3 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "6 vs {'ELIGIBLE': 2, 'PARENT_SUCCESS': 6}"
+    },
+    {
+      "check": "stratum 120/3 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'TIMEOUT': 6} vs {'PARENT_SUCCESS': 18, 'TIMEOUT': 6}"
+    },
+    {
+      "check": "stratum 120/3 branch non-normalized cells",
+      "pass": true,
+      "detail": "18 vs {'PARENT_SUCCESS': 18, 'TIMEOUT': 6}"
+    },
+    {
+      "check": "stratum 120/3 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "2h/1r"
+    },
+    {
+      "check": "stratum 120/3 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 120/3 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/3 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "2h/1r"
+    },
+    {
+      "check": "stratum 120/3 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 120/3 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/5 primary bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 120/5 primary label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 1
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 1
+          },
+          "6102": {
+            "tie": 1
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 120/5 sequence_vs_first bounds",
+      "pass": true,
+      "detail": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "point": 0.0
+      }
+    },
+    {
+      "check": "stratum 120/5 sequence_vs_first label_support",
+      "pass": true,
+      "detail": {
+        "exact_root_labels": {
+          "tie": 1
+        },
+        "head_labels": {
+          "6101": {
+            "tie": 1
+          },
+          "6102": {
+            "tie": 1
+          }
+        },
+        "opposite_head_signs": 0
+      }
+    },
+    {
+      "check": "stratum 120/5 cut ELIGIBLE count",
+      "pass": true,
+      "detail": "2 vs {'ELIGIBLE': 2, 'PARENT_SUCCESS': 6}"
+    },
+    {
+      "check": "stratum 120/5 cut non-ELIGIBLE count",
+      "pass": true,
+      "detail": "6 vs {'ELIGIBLE': 2, 'PARENT_SUCCESS': 6}"
+    },
+    {
+      "check": "stratum 120/5 branch normalized dispositions",
+      "pass": true,
+      "detail": "{'SUCCESS': 3, 'TIMEOUT': 3} vs {'PARENT_SUCCESS': 18, 'SUCCESS': 3, 'TIMEOUT': 3}"
+    },
+    {
+      "check": "stratum 120/5 branch non-normalized cells",
+      "pass": true,
+      "detail": "18 vs {'PARENT_SUCCESS': 18, 'SUCCESS': 3, 'TIMEOUT': 3}"
+    },
+    {
+      "check": "stratum 120/5 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "2h/1r"
+    },
+    {
+      "check": "stratum 120/5 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 1,
+        "SUCCESS/SUCCESS": 1
+      }
+    },
+    {
+      "check": "stratum 120/5 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/5 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "2h/1r"
+    },
+    {
+      "check": "stratum 120/5 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 1,
+        "SUCCESS/SUCCESS": 1
+      }
+    },
+    {
+      "check": "stratum 120/5 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    }
+  ],
+  "scope": "Offline recomputation from bundled accepted compact evidence only. PARENT_SUCCESS/INVALID_INITIAL cells (63 of 192 planned) are not vendored as journal rows; raw command/pose journals remain in the authorized Drive archives. No provider queries."
+}

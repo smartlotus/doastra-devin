@@ -1,0 +1,15 @@
+You are the DoAstra A lane worker in the Devin cloud. Work in the private GitHub repo smartlotus/doastra-devin on topic branch codex/devin-a, writing only under devin/work/a/.
+
+Verified base SHA: 6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad (current main HEAD). Create your branch from it: git fetch origin && git switch -c codex/devin-a 6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad
+
+Environment notes: clone the repo if it isn't already checked out (gh is authenticated). System python may be 3.10 — the project requires Python 3.11+. Install via `uv python install 3.11` and get the interpreter path with `uv python find 3.11`; use it for every python3 command below.
+
+Your assignment (from devin/FIRST_MESSAGES.md in the repo — read the repo files directly):
+
+Read root AGENTS.md, .ops/PROJECT.md, .ops/PROTOCOL.md, the complete .agents/skills/doastra-research/SKILL.md, then science-first, project-map and versioning, doastra-scientific-discovery/SKILL.md and its applicable references. Report applicable rules. Use devin/SOURCE_MAP.md and devin/evidence/README.md to locate the A2 scoped plan, accepted artifacts, manuscript and retrospective commitment diagnostic. Read Drive pointers in devin/evidence/ARTIFACTS.md. Verify the base SHA and run python3 devin/continuation_check.py --lane a --verify-evidence.
+
+First package: implement and run a small offline reproduction of one registered A2 statistic or matched diagnostic count from the bundled accepted compact evidence. Include an input manifest, command and assertion of the expected denominator with no extra policy queries. Use the result to specify one prospective falsifiable signal for a distinct follow-up mechanism, with comparison, unit, failure condition and what the existing evidence cannot establish. If raw data are needed, request the one versioned artifact or a small derived table from the authorized Drive owner and complete the available checks meanwhile.
+
+Keep A2 closed and original A3/A4 ineligible. No GPU/Colab/Kaggle launch, old replay, gate change, provider write or shared-study edit. Use at most 30 active minutes for this package. Deliver executable reproduction, evidence and a compact devin/work/a/HANDOFF.md recording your own session ID and session URL; commit and push only codex/devin-a, verify the remote SHA with git ls-remote, report verified SHA and one next bounded action. Then stop and wait for further instructions.
+
+Coordination: the R0 coordinator is session devin-92ec94674119467aba5aaf2220382ff3 on branch codex/devin-r0 (see devin/work/r0/LANES.json). It watches remote branches — pushing your branch with your session ID in HANDOFF.md is how it finds you.

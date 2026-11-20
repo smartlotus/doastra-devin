@@ -1,0 +1,32 @@
+{
+  "spec_id": "a-sustained-divergence-v1",
+  "frozen_at": "2026-11-19",
+  "author_session": "devin-09dc039f462341178ef4976e373a5d0f",
+  "lane": "devin/work/a",
+  "status": "PRE-REGISTERED_SPECIFICATION_NO_RUN_AUTHORIZED",
+  "hypothesis": "Residual-sequence commitment: NEW-prefix outcome advantage over FIRST-only is mediated by trajectory divergence developing after the shared first action.",
+  "units": {"cluster": "physical root", "pair": "matched head pair (root,head)", "gap": "max(dist_mm(xy), abs(delta_yaw_deg))"},
+  "denominators": {
+    "inclusion": "matched heads with shared_controls_up_to_48 >= 6",
+    "registered_all_strata": {"heads": 42, "roots": 22},
+    "registered_primary_strata": {"heads": 34, "roots": 18},
+    "exclusions": ["heads with <6 aligned shared controls", "heads lacking control-24 pose data counted separately as six_obs_no_24"]
+  },
+  "stratification": {"strata": "protocol (nominal_time_epoch, old_age)", "primary_only": true, "root_clustered": true},
+  "signal": {
+    "epsilon": 2.0,
+    "epsilon_units": "mm xy or degrees yaw (diagnostic units, coarsest registered resolution)",
+    "classes": {
+      "divergent_at_6": "peak gap over controls 1..6 > epsilon",
+      "sustained": "divergent_at_6 AND gap at control 24 > epsilon",
+      "transient": "divergent_at_6 AND gap at control 24 <= epsilon",
+      "non_divergent": "peak gap over controls 1..6 <= epsilon"
+    }
+  },
+  "comparison": "outcome-pair table (NEW/FIRST) stratified by divergence class per matched head, root-clustered; primary contrast = (NEW>FIRST - NEW<FIRST)/denominator per class; stratified root-cluster bootstrap intervals, 5000 replicates, percentile envelope",
+  "failure_condition": "Sustained divergence does not separate outcomes: class-contrast difference covers zero within the root-clustered interval, or NEW>FIRST excess sits entirely in transient/non-divergent classes -> residual-sequence mediator rejected.",
+  "registered_baseline": {"six_observation_heads": 42, "divergent_at_6_with_24": 11, "transient": 7, "sustained": 4},
+  "cannot_establish": ["no randomized mediator", "wide uncertainty on 6-vs-3 discordant counts", "qpos-projection pose gaps with 2 native-flag disagreements", "outcome-linked cut exclusions block unconditional mediator claims"],
+  "inputs_required": ["per-head shared-control pose journals (per-control FIRST/NEW xy+yaw)", "shared_controls_up_to_48 per matched head"],
+  "scaffold": "devin/work/a/prospective_signal_check.py (synthetic fixtures; emits INPUT_REQUIRED on real data)"
+}

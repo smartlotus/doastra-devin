@@ -1,0 +1,252 @@
+{
+ "checks": 24,
+ "passed": 24,
+ "failures": 0,
+ "not_recomputable": 2,
+ "results": [
+  {
+   "check": "RECOVERY_NPZ bytes",
+   "pass": true,
+   "actual": 50133419,
+   "expected": 50133419,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY_NPZ sha256",
+   "pass": true,
+   "actual": "d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef",
+   "expected": "d1102e116259d4e942614e34ccd75ee2979a87e3f29e919c115f9b0cdc9cd3ef",
+   "detail": ""
+  },
+  {
+   "check": "recovery pins in EXTERNAL_INPUTS",
+   "pass": true,
+   "actual": 480,
+   "expected": 480,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY_NPZ members",
+   "pass": true,
+   "actual": 480,
+   "expected": 480,
+   "detail": ""
+  },
+  {
+   "check": "members == pinned path+bytes+sha256",
+   "pass": true,
+   "actual": 480,
+   "expected": 480,
+   "detail": "every tar member verified byte+digest against its EXTERNAL_INPUTS recovery pin"
+  },
+  {
+   "check": "F3+Step4 recovery rows",
+   "pass": true,
+   "actual": 480,
+   "expected": 480,
+   "detail": ""
+  },
+  {
+   "check": "row receipt == member path (.json sibling)",
+   "pass": true,
+   "actual": 480,
+   "expected": 480,
+   "detail": ""
+  },
+  {
+   "check": "study dir mapping",
+   "pass": true,
+   "actual": true,
+   "expected": true,
+   "detail": "{('F3', 'ensemble_split_20261010'): 240, ('Step4', 'pool_confirmation_20261011'): 240}"
+  },
+  {
+   "check": "model dir mapping",
+   "pass": true,
+   "actual": true,
+   "expected": true,
+   "detail": "{('6101', 'model_6101'): 240, ('6102', 'model_6102'): 240}"
+  },
+  {
+   "check": "arm cell sizes",
+   "pass": true,
+   "actual": true,
+   "expected": true,
+   "detail": ""
+  },
+  {
+   "check": "arm cells",
+   "pass": true,
+   "actual": 12,
+   "expected": 12,
+   "detail": ""
+  },
+  {
+   "check": "extras bytes",
+   "pass": true,
+   "actual": 318216,
+   "expected": 318216,
+   "detail": ""
+  },
+  {
+   "check": "extras sha256",
+   "pass": true,
+   "actual": "4a9daf5127754a19777298e0d663beecf7e8400ec4e5ff1d4a3d5200102f16e0",
+   "expected": "4a9daf5127754a19777298e0d663beecf7e8400ec4e5ff1d4a3d5200102f16e0",
+   "detail": ""
+  },
+  {
+   "check": "extras file members",
+   "pass": true,
+   "actual": 443,
+   "expected": 443,
+   "detail": ""
+  },
+  {
+   "check": "extras top-level groups",
+   "pass": true,
+   "actual": [
+    "recovery351",
+    "recovery351_research",
+    "three_lines_completion_20261104"
+   ],
+   "expected": [
+    "recovery351",
+    "recovery351_research",
+    "three_lines_completion_20261104"
+   ],
+   "detail": ""
+  },
+  {
+   "check": "extras 20261104 subtrees",
+   "pass": true,
+   "actual": [
+    "pi0",
+    "root",
+    "smol"
+   ],
+   "expected": [
+    "pi0",
+    "root",
+    "smol"
+   ],
+   "detail": ""
+  },
+  {
+   "check": "pi0 index checkpoints",
+   "pass": true,
+   "actual": 8,
+   "expected": 8,
+   "detail": ""
+  },
+  {
+   "check": "pi0 index steps == schedule",
+   "pass": true,
+   "actual": [
+    0,
+    250,
+    500,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+   ],
+   "expected": [
+    0,
+    250,
+    500,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+   ],
+   "detail": ""
+  },
+  {
+   "check": "pi0 all committed",
+   "pass": true,
+   "actual": [
+    "COMMITTED"
+   ],
+   "expected": [
+    "COMMITTED"
+   ],
+   "detail": ""
+  },
+  {
+   "check": "pi0 readback tier uniform",
+   "pass": true,
+   "actual": [
+    "PROVIDER_API_FULL_BYTE_SHA256_READBACK"
+   ],
+   "expected": [
+    "PROVIDER_API_FULL_BYTE_SHA256_READBACK"
+   ],
+   "detail": ""
+  },
+  {
+   "check": "pi0 step4000 present (NOT_RUN in evals)",
+   "pass": true,
+   "actual": true,
+   "expected": true,
+   "detail": ""
+  },
+  {
+   "check": "pi0 bytes monotone",
+   "pass": true,
+   "actual": [
+    1162853407,
+    2435200977,
+    2435404113,
+    2435810193,
+    2436622161,
+    2437434193,
+    2438246161,
+    2439062161
+   ],
+   "expected": [
+    1162853407,
+    2435200977,
+    2435404113,
+    2435810193,
+    2436622161,
+    2437434193,
+    2438246161,
+    2439062161
+   ],
+   "detail": ""
+  },
+  {
+   "check": "pi0 derived updates == max step",
+   "pass": true,
+   "actual": 5000,
+   "expected": 5000,
+   "detail": ""
+  },
+  {
+   "check": "extras files overlapping clone are byte-identical",
+   "pass": true,
+   "actual": [
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4
+   ],
+   "detail": "4/4"
+  },
+  {
+   "check": "RECOVERY_NPZ array-level statistics",
+   "pass": null,
+   "not_recomputable": "npz are zip/.npy payloads; content statistics beyond digest binding out of scope"
+  },
+  {
+   "check": "recovery351 doc semantics",
+   "pass": null,
+   "not_recomputable": "docs inventoried; prose content not machine-checked"
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+  "audit": "offline_act_ledger_reproduction",
+  "csv": "/home/ubuntu/repos/doastra-devin/reports/three_lines_completion_20261104/act/final_results/ACT_RESULTS.csv",
+  "partition": {
+    "registered": 384,
+    "accepted": 382,
+    "original_unknown": 2,
+    "known_unexecuted": 0
+  },
+  "accepted_outcomes": {
+    "FAILURE": 231,
+    "SUCCESS": 151
+  },
+  "accepted_success_fraction": "151/382",
+  "group_table": [
+    {
+      "group": "model:24_7101",
+      "registered": 96,
+      "accepted": 94,
+      "success": 26,
+      "failure": 68,
+      "unknown": 2
+    },
+    {
+      "group": "model:24_7102",
+      "registered": 96,
+      "accepted": 96,
+      "success": 30,
+      "failure": 66,
+      "unknown": 0
+    },
+    {
+      "group": "model:96_7101",
+      "registered": 96,
+      "accepted": 96,
+      "success": 48,
+      "failure": 48,
+      "unknown": 0
+    },
+    {
+      "group": "model:96_7102",
+      "registered": 96,
+      "accepted": 96,
+      "success": 47,
+      "failure": 49,
+      "unknown": 0
+    },
+    {
+      "group": "condition:home",
+      "registered": 192,
+      "accepted": 190,
+      "success": 76,
+      "failure": 114,
+      "unknown": 2
+    },
+    {
+      "group": "condition:target_x_p030",
+      "registered": 192,
+      "accepted": 192,
+      "success": 75,
+      "failure": 117,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:24_7101/home",
+      "registered": 48,
+      "accepted": 46,
+      "success": 13,
+      "failure": 33,
+      "unknown": 2
+    },
+    {
+      "group": "model_condition:24_7101/target_x_p030",
+      "registered": 48,
+      "accepted": 48,
+      "success": 13,
+      "failure": 35,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:24_7102/home",
+      "registered": 48,
+      "accepted": 48,
+      "success": 17,
+      "failure": 31,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:24_7102/target_x_p030",
+      "registered": 48,
+      "accepted": 48,
+      "success": 13,
+      "failure": 35,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:96_7101/home",
+      "registered": 48,
+      "accepted": 48,
+      "success": 25,
+      "failure": 23,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:96_7101/target_x_p030",
+      "registered": 48,
+      "accepted": 48,
+      "success": 23,
+      "failure": 25,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:96_7102/home",
+      "registered": 48,
+      "accepted": 48,
+      "success": 21,
+      "failure": 27,
+      "unknown": 0
+    },
+    {
+      "group": "model_condition:96_7102/target_x_p030",
+      "registered": 48,
+      "accepted": 48,
+      "success": 26,
+      "failure": 22,
+      "unknown": 0
+    }
+  ],
+  "unknown_rows": [
+    {
+      "id": "2036103200/home/24_7101",
+      "outcome": "UNKNOWN_OPEN_NO_REPLAY",
+      "source": "ORIGINAL_UNKNOWN_NO_REPLAY",
+      "cell": "24_7101/home"
+    },
+    {
+      "id": "2036103204/home/24_7101",
+      "outcome": "UNKNOWN_OPEN_NO_REPLAY",
+      "source": "ORIGINAL_UNKNOWN_NO_REPLAY",
+      "cell": "24_7101/home"
+    }
+  ],
+  "cross_checks": {
+    "accepted_outcomes_vs_summary": true,
+    "unknown_ids_vs_summary": true,
+    "partition_vs_derived": true,
+    "derived_n_k": true,
+    "home_shift_vs_derived": true,
+    "recorded_costs_vs_csv": true,
+    "confirmation_unavailable": true,
+    "trajectory_coverage": true
+  },
+  "problems": [],
+  "status": "PASS"
+}

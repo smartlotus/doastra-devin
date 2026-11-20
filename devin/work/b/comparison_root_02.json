@@ -1,0 +1,93 @@
+{
+  "audit_present": true,
+  "checks": {
+    "budgets": {
+      "absolute_horizon_controls": 1000,
+      "audit_count_mismatch": {},
+      "cap_breaches": {},
+      "pass": true,
+      "per_root_caps": {
+        "controls": 8000,
+        "fte_queries": 1342,
+        "native_policy_queries": 1342,
+        "optimizer_updates": 0,
+        "physics_steps": 400000,
+        "resets": 8,
+        "teacher_nfe": 0,
+        "teacher_queries": 0
+      },
+      "rows_over_horizon": [],
+      "summed_charges": {
+        "controls": 812,
+        "fte_queries": 140,
+        "native_policy_queries": 140,
+        "optimizer_updates": 0,
+        "physics_steps": 40600,
+        "resets": 8,
+        "teacher_nfe": 0,
+        "teacher_queries": 0
+      }
+    },
+    "identity": {
+      "archive_match": true,
+      "automatic_replay_flags": {
+        "acceptance_terminal": false,
+        "audit": null,
+        "provenance": false
+      },
+      "pass": true,
+      "provider_readback": "FULL_BYTE_SHA256_PASS",
+      "receipts_present": {
+        "ARCHIVE_ACCEPTANCE.json": true,
+        "CONTRACT_PROVENANCE.json": true,
+        "GUARD_CLOSEOUT.json": true
+      },
+      "release": {
+        "audit_status": "RELEASE_CONFIRMED",
+        "endpoint_match": true,
+        "guard_status": "RELEASE_CONFIRMED",
+        "notebook_uuid_match": true
+      },
+      "terminal_counts_match_audit": true,
+      "time": {
+        "active_cap_seconds": 4080,
+        "active_within_cap": true,
+        "active_worker_seconds": 615.9604189395905,
+        "audit_time_caps_pass": true,
+        "lease_seconds": 4320,
+        "paid_lease_seconds": 641.4433178901672,
+        "paid_within_lease": true
+      }
+    },
+    "root_binding": {
+      "in_registered_roster": true,
+      "native_vector_match": true,
+      "pass": true,
+      "physical_reset_match": true,
+      "reset_seed_match": true,
+      "root_id": "feasibility-002"
+    },
+    "rows": {
+      "audit_declared_missing": [],
+      "duplicates": [],
+      "expected": 8,
+      "missing": [],
+      "pass": true,
+      "present": 8,
+      "unexpected": []
+    },
+    "semantics": {
+      "original_arm_unassigned_unexposed": true,
+      "pass": true,
+      "single_initial_observation_per_root": true,
+      "unknown_original_g03_g04": 50
+    }
+  },
+  "root_dir": "devin/evidence/b_runtime/root_02",
+  "scope_limitations": [
+    "Compact packaged receipts only; archive bytes stay in private Drive.",
+    "Comparator observes one audited root; it cannot judge unaudited roots, the sealed validation/confirmation cohorts, or live worker state.",
+    "SUCCESS means the frozen row executed to its terminal within budgets; it is not a rescue/harm/net-effect claim across arms."
+  ],
+  "status": "PASS"
+}

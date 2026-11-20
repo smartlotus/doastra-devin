@@ -1,0 +1,721 @@
+{
+ "artifacts": {
+  "COLAB_004_BACKUP_20261120.json": {
+   "bytes": 297,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_005_BACKUP_20261120.json": {
+   "bytes": 297,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_BACKUP_20261118.json": {
+   "bytes": 297,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_BACKUP_20261120.json": {
+   "bytes": 297,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_COMMIT_058.json": {
+   "bytes": 227,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_COMMIT_059.json": {
+   "bytes": 152,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_COMMIT_060.json": {
+   "bytes": 152,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_COMMIT_061.json": {
+   "bytes": 152,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_KAGGLE_SIGNED_ROUTE_20261120.json": {
+   "bytes": 1810,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_PREFLIGHT_API_INTENT_20261118.json": {
+   "bytes": 404,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_PREFLIGHT_UPLOAD_INTENT_20261118.json": {
+   "bytes": 326,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_PROBE_CONTRACT_001.json": {
+   "bytes": 5205,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_PROBE_LAUNCH_001.json": {
+   "bytes": 842,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_SOURCE_INDEX_20261118.json": {
+   "bytes": 2109,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_SOURCE_RANGE_20261120.json": {
+   "bytes": 910,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_SOURCE_ROUTE_DETAIL_20261120.json": {
+   "bytes": 2714,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_SOURCE_ZIP_INDEX_20261120.json": {
+   "bytes": 1184,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_SOURCE_ZIP_VERIFIED_20261120.json": {
+   "bytes": 1034,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_STORAGE_PROBE_20261120_INTENT.json": {
+   "bytes": 319,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_STORAGE_PROBE_20261120_RESULT.json": {
+   "bytes": 432,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "COLAB_TRAINING_ENV_SOURCE_MANIFEST_20261120.json": {
+   "bytes": 39017,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "CPU_CACHE_LAUNCH_BACKUP_20261115.json": {
+   "bytes": 772,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "CPU_POLICY_PYTHONPATH.local": {
+   "bytes": 1741,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "CPU_POLICY_PYTHONPATH_V2.local": {
+   "bytes": 2121,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "CPU_POLICY_PYTHONPATH_V3.local": {
+   "bytes": 2204,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "CPU_POLICY_PYTHONPATH_V4.local": {
+   "bytes": 2288,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "CPU_POLICY_PYTHONPATH_V5.local": {
+   "bytes": 2395,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "CPU_POLICY_PYTHONPATH_V6.local": {
+   "bytes": 2462,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "CPU_PREFIX_BACKUP_20261117.json": {
+   "bytes": 223,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "DRIVE_ACCESS_20261115T072351.json": {
+   "bytes": 353,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "ENTRY_TIMING_BACKUP_20261118.json": {
+   "bytes": 316,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "ENTRY_TIMING_COMMIT_057.json": {
+   "bytes": 255,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "EXTERNAL_RESOURCE_WAIT_AUDIT_20261113.json": {
+   "bytes": 1527,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "EXTERNAL_RESOURCE_WAIT_AUDIT_RESUMED_20261114.json": {
+   "bytes": 1386,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "FIXED_NATIVE_CONTRACT_001.json": {
+   "bytes": 36976,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "FIXED_NATIVE_CONTRACT_002.json": {
+   "bytes": 37262,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "FTE_CONTINUATION_CONTRACT_001.json": {
+   "bytes": 38583,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "FTE_RGB_CPU_DIAGNOSTIC_002.json": {
+   "bytes": 2247,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "HANDBACK_BACKUP_20261117.json": {
+   "bytes": 272,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "MATCHED_RECOVERY_MATRIX_BACKUP_20261116.json": {
+   "bytes": 1170,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OBSERVATION_DIAGNOSIS_BACKUP_20261115.json": {
+   "bytes": 867,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B01_ACCEPTED.json": {
+   "bytes": 1632,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B01_GRAPH_ACCEPTED.json": {
+   "bytes": 2224,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B01_GRAPH_PROGRESS.json": {
+   "bytes": 3824,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_DELIVERY.json": {
+   "bytes": 1654,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_FINAL_CLOSEOUT.json": {
+   "bytes": 3182,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_FINAL_DIAGNOSED.json": {
+   "bytes": 3896,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_GRAPH_PREP.json": {
+   "bytes": 3384,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_GRAPH_TERMINAL.json": {
+   "bytes": 2943,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_KAGGLE_DRIVE_PROBE.json": {
+   "bytes": 1548,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_PREP.json": {
+   "bytes": 1354,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_SHARD_001_CLOSEOUT.json": {
+   "bytes": 2035,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_SHARED_RELAY.json": {
+   "bytes": 1714,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_THROUGHPUT_SAVE.json": {
+   "bytes": 1357,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_THROUGHPUT_TERMINAL.json": {
+   "bytes": 1302,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02A_WINDOW.json": {
+   "bytes": 1180,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_B02B_DESIGN.json": {
+   "bytes": 1821,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_CPU_TERMINAL.json": {
+   "bytes": 1137,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_NATIVE_GPU_001.json": {
+   "bytes": 1746,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "OPS_NATIVE_PROGRESS.json": {
+   "bytes": 2324,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PAUSE_BACKUP_20261115.json": {
+   "bytes": 2000,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PAUSE_BACKUP_20261116.json": {
+   "bytes": 647,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PAUSE_COMMIT_045_RESULT.json": {
+   "bytes": 479,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PAUSE_COMMIT_050_RESULT.json": {
+   "bytes": 395,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PAUSE_OPS_045_RESULT.json": {
+   "bytes": 1464,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PAUSE_VERIFY_045_RESULT.json": {
+   "bytes": 457,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_002.json": {
+   "bytes": 1647,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_003.json": {
+   "bytes": 868,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_004.json": {
+   "bytes": 1389,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_005.json": {
+   "bytes": 1145,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_006.json": {
+   "bytes": 1027,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_007.json": {
+   "bytes": 1026,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_008.json": {
+   "bytes": 397,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_009.json": {
+   "bytes": 392,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_010.json": {
+   "bytes": 392,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_011.json": {
+   "bytes": 392,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_B02B_DOSE_20261112.json": {
+   "bytes": 833,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_BOTTLENECK_001.json": {
+   "bytes": 521,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_BOTTLENECK_002.json": {
+   "bytes": 497,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_BOTTLENECK_003.json": {
+   "bytes": 310,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_CONTINUATION_20261113.json": {
+   "bytes": 792,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_CORRECTION_PREPARATION_20261114.json": {
+   "bytes": 679,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_CPU_AND_FORMAL_20261113.json": {
+   "bytes": 757,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_LONG_CORRECTION_SUBMITTED_20261114.json": {
+   "bytes": 507,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_LR_20261113.json": {
+   "bytes": 641,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_NATIVE_CLOSEOUT_AND_HANDBACK_20261114.json": {
+   "bytes": 741,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_NATIVE_QUAL_20261113.json": {
+   "bytes": 690,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_PHYSICAL_AND_FORMAL002_20261113.json": {
+   "bytes": 859,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVATE_BACKUP_WAIT_REPAIR_20261114.json": {
+   "bytes": 1018,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "PRIVILEGED_STATE_FIT_BACKUP_20261115.json": {
+   "bytes": 890,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "READOUT_VALIDATION_BACKUP_20261115.json": {
+   "bytes": 566,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RECOVERY_CPU_CLOSEOUT_BACKUP_20261115.json": {
+   "bytes": 990,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RECOVERY_CPU_PREPARATION_BACKUP_20261115.json": {
+   "bytes": 788,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RECOVERY_QUALIFIED_BACKUP_20261115.json": {
+   "bytes": 946,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "REFLECTED_SPLIT_BACKUP_20261118.json": {
+   "bytes": 317,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "REFLECTED_SPLIT_COMMIT_056.json": {
+   "bytes": 357,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RENEWAL_BACKUP_20261117.json": {
+   "bytes": 271,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RESOURCE_BACKUP_20261117.json": {
+   "bytes": 272,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RESUME_BACKUP_20261117.json": {
+   "bytes": 358,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "RGB_CONTEXT_FIT_BACKUP_20261115.json": {
+   "bytes": 896,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "USER_PAUSE_REQUEST_20261115.json": {
+   "bytes": 667,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "USER_RESUME_20261116.json": {
+   "bytes": 988,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "VISUAL_PAUSE_BACKUP_20261114.json": {
+   "bytes": 3554,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "VISUAL_REPLAY_PREPARATION_BACKUP_20261115.json": {
+   "bytes": 8159,
+   "members": 1,
+   "verdict": "receipt-bound"
+  },
+  "archived_visual_reconstruction_cpu_001": {
+   "bytes": 1179967,
+   "members": 11,
+   "verdict": "receipt-bound"
+  },
+  "b02a": {
+   "bytes": 319198,
+   "members": 18,
+   "verdict": "receipt-bound"
+  },
+  "b02a_drive_probe_001": {
+   "bytes": 45384,
+   "members": 4,
+   "verdict": "receipt-bound"
+  },
+  "b02a_graph": {
+   "bytes": 1065066,
+   "members": 59,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_formal_001": {
+   "bytes": 247585,
+   "members": 7,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_formal_002": {
+   "bytes": 406083,
+   "members": 32,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_inputs_001": {
+   "bytes": 120568998,
+   "members": 35,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_qualification_001": {
+   "bytes": 165937,
+   "members": 4,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_qualification_002": {
+   "bytes": 331172,
+   "members": 11,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_qualification_003": {
+   "bytes": 299712,
+   "members": 18,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_remaining_seed_001": {
+   "bytes": 422893,
+   "members": 19,
+   "verdict": "receipt-bound"
+  },
+  "bottleneck_remaining_visual_001": {
+   "bytes": 291090,
+   "members": 17,
+   "verdict": "receipt-bound"
+  },
+  "checkpoint_neargoal_049.py": {
+   "bytes": 2364,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "checkpoint_pause_045.py": {
+   "bytes": 2465,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "checkpoint_pause_050.py": {
+   "bytes": 12809,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "cloud_native_001": {
+   "bytes": 170199,
+   "members": 21,
+   "verdict": "receipt-bound"
+  },
+  "cloud_preflight_001": {
+   "bytes": 51176,
+   "members": 9,
+   "verdict": "receipt-bound"
+  },
+  "commit_pause_045.py": {
+   "bytes": 3628,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "coverage_cache_cpu_001": {
+   "bytes": 100709,
+   "members": 3,
+   "verdict": "receipt-bound"
+  },
+  "dose_probe_001": {
+   "bytes": 41141,
+   "members": 2,
+   "verdict": "receipt-bound"
+  },
+  "farama_notifications-0.0.6-py3-none-any.whl": {
+   "bytes": 2897,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "finalize_pause_045.py": {
+   "bytes": 4056,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "pilot_matrix_fixture_001.py": {
+   "bytes": 4519,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "prepare_pause_handoff_20261115.py": {
+   "bytes": 7296,
+   "members": 1,
+   "verdict": "ops-log-only"
+  },
+  "verify_pause_045.py": {
+   "bytes": 715,
+   "members": 1,
+   "verdict": "ops-log-only"
+  }
+ },
+ "checks": {
+  "manifest_members_byte_identical": true,
+  "no_claim_conflicts": true,
+  "split_reassembly": true
+ },
+ "claims": {
+  "contract_id": [
+   "0718c1f36481bf2c99f4043add12550f5030a0db20fc8cc3e054c474a35b2aed",
+   "08550fcb752071c41f3cbbdaa6442a69e098b6366d5884c354856ce900f7031c",
+   "33fd64f0cedd5373a166366f9cc96e1e1f38085cbc528697da515fbc31783440",
+   "48bb66ce027bf1c167c5a168ca7b7e5a13a21fd60083eadc31d28f39957b21c3",
+   "565db500213605298cd2d150fab73519422afae744516f325bf593cd1eebd443",
+   "592512c5468618c15c6f97fb6a72613ea35d98c792d21040e322d926de170b70",
+   "78cbd2b2c8261a94842be5e1f80718b2ebcb344c66f4b5dd9affecfb51e7a69e",
+   "902f6c042389bbb1a7d5ad74c6ba83472d8f737d934aad64ceb115a11822a51c",
+   "9470b8ca8e0943a42f60bc911c63d13fc5cca6091387c5e0f2cb5ebc250a7b5d",
+   "a1e431344b819082ce08e3f1fb3a8b9cc3b68e100b380e2979d5f2683a12c9b8",
+   "b9786e98707ad9565e6948727ac76951f6c721c8180395e38127ef9997792053",
+   "d362a393daa38a04bb5d1bba0a1e491215512a856c6de2e34e93f02c5886b791",
+   "df05e1a4d9a12f0d1380d88d7c03ce678debca3f525c8e034b4ebba85d596a3a",
+   "e62b2f8c367645a6a7a68398370ab09d5c902e407c9924c9a3923b666e9e2f5a"
+  ],
+  "endpoint": [
+   "fte256-s2",
+   "fte384-s2"
+  ],
+  "file_id": [
+   "11WfTsb9esLOz5wvz2Y4RqVY0NtmQn-oX",
+   "13u4typYTX25BxNk20BONnLIeA3mZPQay",
+   "16a-nSnAFFeID2IXrCaprWPvmpIKyzpAc",
+   "1874oL4wuG1ov64HlbsrYGdqgLKpX-Um-",
+   "1AQV7p50XHa_0-6BnW9rd-jvv4sva5kMm",
+   "1BurHgUo_LHfOWQbpLBmG7HlYt7APdWDo",
+   "1DWm4Oz-NYVc8u2ecLaN_U6u9mF5MjaWo",
+   "1EBUxJL8Lm-OJebUQA6gk4KG3GIof34l_",
+   "1HZ7mE5_aP3OIggsCexLXyptQNUQpTaf_",
+   "1PCvQLydrRZ7QwdwGE_nqmUxy-5FcUyd-",
+   "1RiB9Dm6QlzzF65yBHzrpFenB4dG8GsDl",
+   "1Wwky6hINn3P-wxOq0WIztoNEm19i2BRR",
+   "1Y52pqnzo9nJ1Txy4vA9JnAwS3KHeEI4g",
+   "1ZyVS6RkOzD6xCL951Z4I2UR0V7kso7k6",
+   "1a9ivYTdpv59_SY_GUubibxifc8LFt-XQ",
+   "1d2Aei0aVbjA0c9nm4CmkUlB6SVk6YX5i",
+   "1gwSULx_n41Qwr86zS28vNHYqk6NWl2L8",
+   "1lsjyv0BcyD0iDTiHOSmT59kK-CgKI6HU",
+   "1pKet5yRpMus0dvJRsssjh0nfrR0D1ga1",
+   "1wGB9uZ02RY6Ssjn8pWDA_tvDdhVxJtTf",
+   "1y8-k0wiWBvmXpqMluNTNZDuAxrnGUmhW"
+  ],
+  "notebook_uuid": []
+ },
+ "conflicts": [],
+ "counts": {
+  "audited": 0,
+  "members": 383,
+  "ops_log_only": 15,
+  "receipt_bound": 114,
+  "top_level_artifacts": 129,
+  "unopened_roots_with_evidence": []
+ },
+ "member_failures": {
+  "mismatched": [],
+  "missing": []
+ },
+ "pass": true,
+ "ref": "origin/codex/devin-r0",
+ "schema": "b-ab-b-local-20261110-reconciliation-v1",
+ "unopened_mentions": [],
+ "whole_blob": {
+  "bytes": 108133940,
+  "sha256": "c554b58d49564bd9ac9f465b9896fb79401a28ed1218c55a60df90354f5c0d63"
+ }
+}

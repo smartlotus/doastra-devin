@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "entries_byte_identical": false,
+    "entries_present": true,
+    "group_bytes_match": true,
+    "logical_bytes_match": true,
+    "paths_within_repo": true,
+    "readback_indexed": true,
+    "split_blobs_reassemble": true
+  },
+  "drive_readbacks": {
+    "checked_file_ids": 0,
+    "failures": []
+  },
+  "failures": [],
+  "group_bytes": {
+    "computed": {
+      "a": 36757728,
+      "act": 14290106,
+      "b": 2407368,
+      "papers": 514184,
+      "recovery": 4048247,
+      "s1": 15528661,
+      "shared": 225771
+    },
+    "declared": {
+      "a": 36757728,
+      "act": 14290106,
+      "b": 2407368,
+      "papers": 514184,
+      "recovery": 4048247,
+      "s1": 15528661,
+      "shared": 225771
+    }
+  },
+  "mismatched": [
+    {
+      "actual_bytes": 25607,
+      "actual_sha256": "0f9b4c7cacb0772c9944773ff5892b6e65bcf994854769bd7ed7927152ee9153",
+      "expected_bytes": 25459,
+      "expected_sha256": "7437324774918626ba337fda352640eaec72a3a1a013281e87128ae4d427cc7c",
+      "path": "papers/20261105_strong_model_comparison/manuscript.tex"
+    }
+  ],
+  "missing": [],
+  "pass": false,
+  "ref": "origin/codex/devin-r0",
+  "split_blobs": {
+    "count": 0,
+    "failures": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "classes": {
+  "sustained": 2,
+  "transient": 3,
+  "non_divergent": 2,
+  "excluded_short": 1,
+  "six_obs_no_24": 1
+ },
+ "sustained_pairs": {
+  "SUCCESS/TIMEOUT": 2
+ },
+ "transient_pairs": {
+  "TIMEOUT/SUCCESS": 1,
+  "TIMEOUT/TIMEOUT": 1,
+  "SUCCESS/TIMEOUT": 1
+ },
+ "non_divergent_pairs": {
+  "SUCCESS/SUCCESS": 1,
+  "SUCCESS/TIMEOUT": 1
+ },
+ "strata_24_1_n": 5
+}

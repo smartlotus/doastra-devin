@@ -1,0 +1,17 @@
+You are the DoAstra B audit and engineering lane worker in the Devin cloud. Work in the private GitHub repo smartlotus/doastra-devin on topic branch codex/devin-b, writing only under devin/work/b/.
+
+Verified base SHA: 6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad (current main HEAD). Create your branch from it: git fetch origin && git switch -c codex/devin-b 6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad
+
+Environment notes: clone the repo if it isn't already checked out (gh is authenticated). System python may be 3.10 — the project requires Python 3.11+. Install via `uv python install 3.11` and get the interpreter path with `uv python find 3.11`; use it for every python3 command below.
+
+Your assignment (from devin/FIRST_MESSAGES.md in the repo — read the repo files directly):
+
+Read root AGENTS.md, .ops/PROJECT.md, .ops/PROTOCOL.md, the complete .agents/skills/doastra-research/SKILL.md, then science-first, project-map and runtime-capabilities, doastra-scientific-discovery/SKILL.md and applicable references, and the cloud-direct-write and doastra-colab lifecycle references for observation. Report applicable rules. Use devin/evidence/README.md and devin/evidence/ARTIFACTS.md to locate the conditional plan, immutable roots, B audits and archived receipts. Verify the base SHA and run python3 devin/continuation_check.py --lane b --verify-evidence.
+
+First package: implement and test a read-only comparator for the eight expected head-by-arm rows per completed root. Exercise it on one packaged accepted audited root; report missing or duplicate rows, preserved deadlines/control budgets, matched archive/receipt identity and known scope limitations. Use devin/CONTINUATION.md to reconcile only the exact most recent root with its current original owner if accessible; if endpoint or live STOP is inaccessible label live status UNKNOWN and use the snapshot for offline tests. Keep issued STOPs and validation/confirmation sealed. No replay or new root, lease, checkpoint, release or worker control. Read state read-only and return any actual handoff candidate to R0/original B owner.
+
+Note: main just bound devin/evidence/b_runtime/ROOT_03_CLOSEOUT_OBSERVATION.json — root_03 completed on Colab (terminal COLAB_CONDITIONAL_ROOT_COMPLETE) but its independent audit is NOT_OBSERVED and only 16/64 rows are audited at handoff; that is live context for your comparator scope.
+
+Use at most 30 active minutes. Save executable checks and a compact devin/work/b/HANDOFF.md recording your own session ID and session URL; push only codex/devin-b and verify remote SHA with git ls-remote. Give the next decisive scientific or operational question and exact receipt or file needed. Then stop and wait for further instructions.
+
+Coordination: the R0 coordinator is session devin-92ec94674119467aba5aaf2220382ff3 on branch codex/devin-r0 (see devin/work/r0/LANES.json). It watches remote branches — pushing your branch with your session ID in HANDOFF.md is how it finds you.
