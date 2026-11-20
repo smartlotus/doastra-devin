@@ -2,12 +2,20 @@
 
 **方向**：弄清模仿策略在目标被挪动后是否真的跟随目标，并比较哪种低成本办法能修好。目标是 12 周内投出一篇 SCI 期刊论文。
 
+## 怎么运转
+
+```
+架构师（本地对话）──▶ 协调员 R0 ──▶ EVID、PUB、ARM 三个执行对话
+```
+
+协调员按 [手册](COORDINATOR.md) 自动循环：用固定规则验收每个工作包，通过就合入并派发下一个，不通过就退回，判定门不过或需要人拿主意时开一个 `[needs-human]` 事项。全部工作包完成后交付稿件与复现包。
+
 ## 你（用户）要做的
 
-1. 合入启动 PR。
-2. 按 [第一条消息](FIRST_MESSAGES.md) 开四个云端对话：已有的 R0，加上 EVID、PUB、ARM 三个新对话。
-3. 某条线说“已交付，等待验收”时，告诉本地架构师。架构师在 PR 里评论后，回到该云端对话说一句“读 PR 最新的 [ARCHITECT] 评论并继续”。
-4. 看 [状态板](STATUS.md) 了解进度。
+1. 看 [状态板](STATUS.md) 了解进度。
+2. 仓库里出现标题带 `[needs-human]` 的事项时，把它交给本地架构师，或直接在事项里回复决定。
+3. 交付完成后：提供作者信息、选定期刊、决定是否做实机验收。
+4. 想叫停：在控制 PR（标题 `[sprint/control] coordinator thread`）评论“STOP”。
 
 ## 每周用三个问题检查进度
 
@@ -24,7 +32,10 @@
 | [PLAN.md](PLAN.md) | 研究问题、已有证据、实验设计、判定门、预算与时间表 |
 | [PROTOCOL.md](PROTOCOL.md) | 各线怎么干活、怎么交付、架构师怎么验收 |
 | [STATUS.md](STATUS.md) | 当前进度与已验收的结论 |
-| [FIRST_MESSAGES.md](FIRST_MESSAGES.md) | 各云端对话的第一条消息 |
+| [COORDINATOR.md](COORDINATOR.md) | 协调员的循环、升级条件和完成条件 |
+| [FIRST_MESSAGES.md](FIRST_MESSAGES.md) | 各云端对话的启动消息 |
+| `pipeline.json`、`state.json` | 工作包的依赖与判定门；当前进度的机器可读记录 |
+| `tools/` | 验收、摘要、派发三个固定规则的工具 |
 | `lanes/<线>/BRIEF.md` | 各线任务书 |
 | `lib/goalmetrics.py` | 全项目统一的指标定义 |
 | `data/`、`precheck/` | 已打包的历史回合记录与架构师的预检 |

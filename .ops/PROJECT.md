@@ -6,13 +6,13 @@ The user closed the earlier research lines and started a 12-week sprint toward o
 
 | Lane | Scope | Compute |
 |---|---|---|
-| R0 | Read-only environment reconnaissance for the other lanes. [Brief](../sprint/lanes/r0/BRIEF.md) | None |
+| R0 | Coordinator: accepts, merges and dispatches work packages by fixed rules and escalates to the user. [Handbook](../sprint/COORDINATOR.md) | None |
 | EVID | Figures and tables from existing evidence, provenance of earlier results, verified related work. [Brief](../sprint/lanes/evid/BRIEF.md) | CPU |
 | PUB | Diagnosis and remedy fine-tuning on the public PushT benchmark. [Brief](../sprint/lanes/pub/BRIEF.md) | Colab, 45 units |
 | ARM | Re-evaluation, baselines and remedies on the SO100 MuJoCo arm. [Brief](../sprint/lanes/arm/BRIEF.md) | Colab, 110 units |
-| PAPER | Manuscript and reproduction package, started by the architect after gate G3. [Brief](../sprint/lanes/paper/BRIEF.md) | CPU |
+| PAPER | Manuscript, independent review and reproduction package, executed by the EVID and PUB sessions. [Brief](../sprint/lanes/paper/BRIEF.md) | CPU |
 
-User authorization of 2026-11-20: the PUB and ARM lanes may run the experiments in their briefs on Colab within these caps. The authorization covers simulation only. Lines A, B and ACT, the conditional B pilot with its sealed roots 004–008, SmolVLA, π0, CubePlace and Can are closed; the scheduled wake-up stays disabled. The original Windows owners hold no sprint work and should stay idle so that they do not draw on the same Colab balance.
+User authorization of 2026-11-20: the sprint advances automatically until the full delivery exists or a human decision is needed. The coordinator may keep its own wake-up, message the three lane sessions, merge accepted pull requests and commit the sprint state to `main`. The PUB and ARM lanes may run the experiments in their briefs on Colab within these caps. The authorization covers simulation only. Lines A, B and ACT, the conditional B pilot with its sealed roots 004–008, SmolVLA, π0, CubePlace and Can are closed; the scheduled wake-up stays disabled. The original Windows owners hold no sprint work and should stay idle so that they do not draw on the same Colab balance.
 
 ## Record before the sprint
 

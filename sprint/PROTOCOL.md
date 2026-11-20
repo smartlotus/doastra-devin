@@ -7,22 +7,25 @@
 | 角色 | 谁 | 负责 |
 |---|---|---|
 | 用户 | 项目所有者 | 合入 PR、开云端对话、转达消息、决定投稿与实机 |
-| 架构师 | 用户指定的本地 Devin 对话 | 总计划、任务书、`sprint/lib`、判定门、PR 验收、状态板 |
-| R0 | 已有云端对话 | 只读侦察与环境答疑，不做科研实验 |
+| 架构师 | 用户指定的本地 Devin 对话 | 总计划、任务书、`sprint/pipeline.json`、`sprint/lib`、`sprint/tools`；处理升级事项，抽查验收 |
+| 协调员 R0 | 已有云端对话 | 按 [协调员手册](COORDINATOR.md) 自动验收、合入、派发、记账、升级；不做科研实验，不改门槛 |
 | EVID、PUB、ARM、PAPER | 各一个云端对话 | 各自任务书内的实现、运行、分析和报告 |
 
 ## 分支与写入范围
 
 - 每条线一个分支：`sprint/evid`、`sprint/pub`、`sprint/arm`、`sprint/paper`、`sprint/r0`，从含有本文件的 `main` 拉出。
-- 只写自己的目录 `sprint/lanes/<线>/`。不改 `sprint/PLAN.md`、`sprint/PROTOCOL.md`、`sprint/STATUS.md`、`sprint/lib/`、`sprint/data/`、别的线的目录，也不改仓库其他位置。需要改公共部分时，在报告里提出，由架构师改。
-- 不直接推送或合入 `main`。不开新的云端对话、自动化或定时任务。
+- 只写自己的目录 `sprint/lanes/<线>/`。不改 `sprint/` 下的公共文件（计划、协议、`pipeline.json`、`state.json`、状态板、`lib/`、`tools/`、`data/`）、别的线的目录，也不改仓库其他位置。需要改公共部分时，在报告里提出，由架构师改。
+- 执行线不直接推送或合入 `main`，不开新的云端对话、自动化或定时任务。合入由协调员在验收通过后完成。
+- 工作包的编号、依赖和判定门以 `sprint/pipeline.json` 为准。稿件类工作包（W1、W2、W3、RT1）写入 `sprint/lanes/paper/`，由 `pipeline.json` 里 `executor` 指定的对话执行，每个包从最新 `main` 新开一个分支 `sprint/paper-<包号>`。
 
 ## 一个工作包的循环
 
 1. 读任务书里当前工作包，开工前用三句话写明：要回答的问题、要跑的东西、预计额度。
 2. 执行。遇到任务书没写的选择，取最简单且不影响结论的做法，并在报告的“偏离”里写明。
-3. 写报告和结果文件，提交并推送自己的分支，开一个指向 `main` 的 PR（已有则更新），标题以 `[sprint/<线>]` 开头。
-4. **停下等待验收。** 架构师在 PR 里以 `[ARCHITECT]` 开头评论，结论为 `ACCEPT`（进入下一个工作包）、`REVISE`（按评论修改）或 `STOP`。下一个工作包开工前先读 PR 的最新评论。
+3. 写报告和结果文件。交付前自检：`python3 -B sprint/tools/accept.py --package <包号> --tree .`，结果是 `REVISE` 就先改好。
+4. 提交并推送自己的分支，开一个指向 `main` 的 PR，标题为 `[sprint/<线>] <包号>: <一句话>`，一个工作包一个 PR。然后在控制 PR（标题 `[sprint/control] coordinator thread`）评论 `[LANE <线>] <包号> delivered, PR #<号>`。
+5. **等协调员裁决。** 协调员在 PR 里评论 `[COORDINATOR] ACCEPT`（已合入，等派发下一个包）、`REVISE`（按列出的检查项修改后重新推送并再次评论）或 `ESCALATE`（等待人工，不要自行改设计）。`[ARCHITECT]` 或用户的评论优先于协调员。
+6. **不要空等。** 交付后结束本轮工作，不轮询、不定时自检。协调员的评论或消息会唤醒你；`ACCEPT` 评论里会写明下一个工作包，开工前先把最新 `main` 合并进自己的分支。
 
 ## 报告格式
 
@@ -35,7 +38,11 @@
 5. **偏离与问题**：与任务书不同之处、失败的尝试、未解决的问题。
 6. **成本与下一步**：GPU 小时、Colab 额度前后读数、墙钟时间；建议的下一步及其预计成本。
 
-同目录附 `<工作包>.json`（报告里每个数字的机器可读版本）和每回合一行的 JSONL。
+同目录附 `<工作包>.json`：报告里每个数字的机器可读版本，且必须含 `"cost": {"colab_units_used": 数字, "gpu_hours": 数字, "wall_hours": 数字}` 和 `"deviations": [..]`（没有偏离就给空列表）。
+
+产生回合记录的工作包（`pipeline.json` 里 `type` 为 `rows`）另需：
+- 回合记录存为 `sprint/lanes/<线>/rows/<包号>.<任意名>.jsonl.gz`，每回合一行；
+- 运行 `python3 -B sprint/tools/summarize.py --lane <线> --package <包号>` 生成 `reports/<包号>.summary.json`。验收工具会从回合记录重算，两者必须完全相等。
 
 ## 回合记录字段
 
@@ -44,7 +51,7 @@
 | 字段 | 含义 |
 |---|---|
 | `platform`, `run_id`, `git_sha` | `gym_pusht` 或 `so100_mujoco`；运行标识；代码提交号 |
-| `policy_id`, `arm`, `train_seed` | 模型标识；实验臂名称；训练种子（公开权重填 `null`） |
+| `policy_id`, `arm`, `train_seed` | 模型标识；实验臂名称；训练种子（非本冲刺训练的权重填 `null`）。取值见各任务书，判定门按这些名字取数 |
 | `kind` | `home`、`object`、`goal`（仅目标）、`joint`（物体与目标同移） |
 | `g`, `object_shift` | 目标位移与物体位移，二维；gym-pusht 用像素，SO100 用米 |
 | `reset_seed`, `valid` | 评测初态种子；复位即达标或初态不可行时为 `false`，对所有臂同时剔除 |
@@ -55,10 +62,16 @@
 | `endpoint` | 末帧积木位置减原位目标位置，二维 |
 | `wall_s` | 该回合墙钟秒数 |
 
-分析必须调用 `sprint/lib/goalmetrics.py`（`sprint_flags`、`decompose`、`tracking_gain`、`paired_contrast` 等），不要另写一套指标。
+分析必须调用 `sprint/lib/goalmetrics.py`（`sprint_flags`、`standard_summary`、`tracking_gain`、`paired_contrast` 等），不要另写一套指标。判定门的规则写在同一个文件里（`gate_diagnosis`、`gate_g2`、`gate_g3`），任何人都能事先看到。
 
-## 验收清单（架构师逐项检查）
+## 验收清单
 
+前四项由 `sprint/tools/accept.py` 自动检查，其余由架构师抽查：
+
+- 只改了本线目录；单文件不超过 2 MB，本线合计不超过 8 MB。
+- 报告六段齐全；结果 JSON 含成本与偏离；单包额度不超过 `pipeline.json` 的上限。
+- 回合记录逐行通过字段检查；各模型、各条件使用同一组评测初态且剔除一致；每格有效样本数达标。
+- 提交的摘要与工具重算结果相等；带判定门的包按固定规则得出结论。
 - 报告里的数字能用 `sprint/lib` 从提交的 JSONL 重算出来。
 - 分母、剔除规则、配对方式与任务书一致；各臂使用相同的评测初态。
 - 基线能力达到任务书门槛，否则不解读位移效应。
@@ -70,7 +83,7 @@
 
 - GPU 只用 Colab。每条线同一时刻最多一个运行时，工作包结束即释放。开工前后各记录一次额度读数。
 - 正式运行前先用不超过 20 回合测吞吐，据此估算整包成本；估算超过任务书预算就先停下报告。
-- Git 里单个文件不超过 1 MB，每条线合计不超过 5 MB。逐步轨迹、模型权重、渲染帧放 Drive 的 `doastra-sprint/<线>/`，报告里列路径、字节数、SHA-256。
+- Git 里单个文件不超过 2 MB，每条线合计不超过 8 MB。逐步轨迹、模型权重、渲染帧放 Drive 的 `doastra-sprint/<线>/`，报告里列路径、字节数、SHA-256。
 - 凭据只通过 Devin 的密钥机制或云端运行时提供，不写进仓库、报告或提示词。
 
 ## 何时停下
