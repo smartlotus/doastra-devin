@@ -1,0 +1,713 @@
+{
+  "audit": "offline_f4_sensitivity_checkpoint_reproduction",
+  "checks": [
+    {
+      "name": "F4 rows",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "name": "F4 roots",
+      "expected": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "name": "F4 arm set",
+      "expected": [
+        "execution_aligned_6101",
+        "execution_aligned_6101_te",
+        "execution_aligned_6102",
+        "execution_aligned_6102_te",
+        "old_fte_6101",
+        "old_fte_6102",
+        "uniform_dense_6101",
+        "uniform_dense_6101_te",
+        "uniform_dense_6102",
+        "uniform_dense_6102_te"
+      ],
+      "actual": [
+        "execution_aligned_6101",
+        "execution_aligned_6101_te",
+        "execution_aligned_6102",
+        "execution_aligned_6102_te",
+        "old_fte_6101",
+        "old_fte_6102",
+        "uniform_dense_6101",
+        "uniform_dense_6101_te",
+        "uniform_dense_6102",
+        "uniform_dense_6102_te"
+      ],
+      "ok": true
+    },
+    {
+      "name": "F4 20 rows per arm",
+      "expected": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "actual": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "ok": true
+    },
+    {
+      "name": "F4 all home/valid/unmet",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "F4 arms disjoint from primary interface arms",
+      "expected": [],
+      "actual": [],
+      "ok": true,
+      "detail": "supports 'learning-intervention archive excluded from primary interface analysis'"
+    },
+    {
+      "name": "F4 roots disjoint from primary pools",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "F4 H6 counts 9->1 at 6101",
+      "expected": [
+        9,
+        1
+      ],
+      "actual": [
+        9,
+        1
+      ],
+      "ok": true,
+      "detail": "supplement.tex S5: 'H6 counts are 9$\\rightarrow$1 at seed 6101'"
+    },
+    {
+      "name": "F4 H6 counts 0->0 at 6102",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "F4 -40 pp arithmetic",
+      "expected": -40.0,
+      "actual": -40.0,
+      "ok": true
+    },
+    {
+      "name": "F4 all four new-head TE entries 0/20",
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "F4 old_fte reference 0/20 both seeds",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "ok": true,
+      "detail": "supplement calls the old reference anomalous"
+    },
+    {
+      "name": "F4 outcome census",
+      "expected": {
+        "neither_reached": 125,
+        "yaw_only": 48,
+        "position_only": 13,
+        "both_unsynchronized": 4,
+        "joint_success": 10
+      },
+      "actual": {
+        "neither_reached": 125,
+        "yaw_only": 48,
+        "position_only": 13,
+        "joint_success": 10,
+        "both_unsynchronized": 4
+      },
+      "ok": true
+    },
+    {
+      "name": "Step4 roots disjoint from F3",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "primary conditions all home",
+      "expected": [
+        "home"
+      ],
+      "actual": [
+        "home"
+      ],
+      "ok": true
+    },
+    {
+      "name": "F3/F4/Step4 episode totals",
+      "expected": [
+        240,
+        200,
+        240
+      ],
+      "actual": [
+        240,
+        200,
+        240
+      ],
+      "ok": true,
+      "detail": "supplement.tex S5 receipt recount claim"
+    },
+    {
+      "name": "twelve success counts match supplement S5 table",
+      "expected": {
+        "F3 6101": [
+          18,
+          3,
+          18
+        ],
+        "F3 6102": [
+          21,
+          6,
+          21
+        ],
+        "Step4 6101": [
+          20,
+          5,
+          17
+        ],
+        "Step4 6102": [
+          0,
+          0,
+          0
+        ]
+      },
+      "actual": {
+        "F3 6101": [
+          18,
+          3,
+          18
+        ],
+        "F3 6102": [
+          21,
+          6,
+          21
+        ],
+        "Step4 6101": [
+          20,
+          5,
+          17
+        ],
+        "Step4 6102": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "S5 row text F3 6101",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "S5 row text F3 6102",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "S5 row text Step4 6101",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "S5 row text Step4 6102",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "S5 learning-intervention prose",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "scan rows",
+      "expected": 1520,
+      "actual": 1520,
+      "ok": true
+    },
+    {
+      "name": "scan grid 2x38x20",
+      "expected": [
+        2,
+        38,
+        20
+      ],
+      "actual": [
+        2,
+        38,
+        20
+      ],
+      "ok": true
+    },
+    {
+      "name": "scan kind census",
+      "expected": {
+        "target": 520,
+        "joint": 480,
+        "object": 480,
+        "home": 40
+      },
+      "actual": {
+        "joint": 480,
+        "object": 480,
+        "target": 520,
+        "home": 40
+      },
+      "ok": true,
+      "detail": "per model: 13 target + 12 joint + 12 object + 1 home = 38 conditions"
+    },
+    {
+      "name": "scan offsets 10/20/40 + asymmetric probe",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "[-51.7, -40.0, -20.0, -10.0, 0.0, 10.0, 20.0, 40.0]"
+    },
+    {
+      "name": "scan 4 initial-success exclusions",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "name": "scan both-unmet records per model",
+      "expected": {
+        "act_a2": 683,
+        "diffusion": 683
+      },
+      "actual": {
+        "act_a2": 683,
+        "diffusion": 683
+      },
+      "ok": true
+    },
+    {
+      "name": "scan async in unmet stratum",
+      "expected": {
+        "act_a2": 63,
+        "diffusion": 65
+      },
+      "actual": {
+        "act_a2": 63,
+        "diffusion": 65
+      },
+      "ok": true
+    },
+    {
+      "name": "D1a rows",
+      "expected": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "name": "D1a four roots x five conditions",
+      "expected": [
+        4,
+        5
+      ],
+      "actual": [
+        4,
+        5
+      ],
+      "ok": true
+    },
+    {
+      "name": "D1a condition set",
+      "expected": [
+        "home",
+        "target_x_m030",
+        "target_x_p030",
+        "target_y_m030",
+        "target_y_p030"
+      ],
+      "actual": [
+        "home",
+        "target_x_m030",
+        "target_x_p030",
+        "target_y_m030",
+        "target_y_p030"
+      ],
+      "ok": true
+    },
+    {
+      "name": "D1a roots overlap retained identifier set",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "D1a all valid+unmet",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "D1a categories",
+      "expected": {
+        "yaw_only": 8,
+        "joint_success": 6,
+        "both_unsynchronized": 6
+      },
+      "actual": {
+        "joint_success": 6,
+        "yaw_only": 8,
+        "both_unsynchronized": 6
+      },
+      "ok": true
+    },
+    {
+      "name": "D1a attainment yaw/position/joint",
+      "expected": [
+        20,
+        12,
+        6
+      ],
+      "actual": [
+        20,
+        12,
+        6
+      ],
+      "ok": true
+    },
+    {
+      "name": "D1a failures 14 = 8 yaw-only + 6 async",
+      "expected": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "name": "grid rows",
+      "expected": 72,
+      "actual": 72,
+      "ok": true
+    },
+    {
+      "name": "grid cells",
+      "expected": [
+        [
+          "10",
+          "3"
+        ],
+        [
+          "10",
+          "5"
+        ],
+        [
+          "10",
+          "7"
+        ],
+        [
+          "15",
+          "3"
+        ],
+        [
+          "15",
+          "5"
+        ],
+        [
+          "15",
+          "7"
+        ],
+        [
+          "20",
+          "3"
+        ],
+        [
+          "20",
+          "5"
+        ],
+        [
+          "20",
+          "7"
+        ]
+      ],
+      "actual": [
+        [
+          "10",
+          "3"
+        ],
+        [
+          "10",
+          "5"
+        ],
+        [
+          "10",
+          "7"
+        ],
+        [
+          "15",
+          "3"
+        ],
+        [
+          "15",
+          "5"
+        ],
+        [
+          "15",
+          "7"
+        ],
+        [
+          "20",
+          "3"
+        ],
+        [
+          "20",
+          "5"
+        ],
+        [
+          "20",
+          "7"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "name": "grid census 9x4x2",
+      "expected": [
+        9,
+        4,
+        2
+      ],
+      "actual": [
+        9,
+        4,
+        2
+      ],
+      "ok": true
+    },
+    {
+      "name": "grid 'all' stratum n=40",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "grid unmet stratum n<=40",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "tighter grid thresholds make some episodes initially satisfied; the unmet stratum legitimately drops below 40"
+    },
+    {
+      "name": "grid per-row arithmetic",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "grid missing-component ranges",
+      "expected": {
+        "F3 6101": [
+          7.5,
+          40.0
+        ],
+        "F3 6102": [
+          7.5,
+          52.5
+        ],
+        "Step4 6101": [
+          17.5,
+          45.0
+        ],
+        "Step4 6102": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual": {
+        "F3 6101": [
+          7.5,
+          40.0
+        ],
+        "F3 6102": [
+          7.5,
+          52.5
+        ],
+        "Step4 6101": [
+          17.5,
+          45.0
+        ],
+        "Step4 6102": [
+          0.0,
+          0.0
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "grid direction positive in all 9 cells, non-floor",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "grid floor cell all-zero",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "grid direction persists in unmet stratum, non-floor",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "manuscript: 'The direction also persists when both tolerances are initially unmet'"
+    },
+    {
+      "name": "grid unmet floor cell all-zero",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "checkpoint evidence files exist",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "[['papers/20261031_component_attainment_rss2027/revision_20261118/audit.json'], ['papers/20261031_component_attainment_rss2027/revision_20261118/raw_audit.json'], ['papers/20261031_component_attainment_rss2027/revision_20261118/manuscript.pdf']]"
+    },
+    {
+      "name": "checkpoint entry1: 480 records",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "checkpoint entry1: 129 hits / 351 timeouts",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "checkpoint entry2: 480 receipts/digests, zero differences",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "revision pdf nine page objects (byte-level)",
+      "expected": 9,
+      "actual": 9,
+      "ok": true,
+      "detail": "heuristic count; 'nonblank + plots' render check needs PyMuPDF"
+    },
+    {
+      "name": "VERIFICATION_SUMMARY pdf_sha256",
+      "expected": "70ccebcc51d628a56249468914a69ebe5eec12055456fa07996dd92fae78dda1",
+      "actual": "70ccebcc51d628a56249468914a69ebe5eec12055456fa07996dd92fae78dda1",
+      "ok": true
+    },
+    {
+      "name": "VERIFICATION_SUMMARY source_sha256 (manuscript.tex)",
+      "expected": "f5ad9e72bcf3694e898228c9982c9c089672ff7523e9be266ff372da4327a640",
+      "actual": "f5ad9e72bcf3694e898228c9982c9c089672ff7523e9be266ff372da4327a640",
+      "ok": true
+    },
+    {
+      "name": "VERIFICATION_SUMMARY valid_records 4200",
+      "expected": 4200,
+      "actual": 4200,
+      "ok": true
+    },
+    {
+      "name": "checkpoint commands vendored",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "no new training flag",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "not_recomputable": [
+    {
+      "name": "six rendered_pages PNGs",
+      "reason": "hashes recorded in VERIFICATION_SUMMARY.json; the PNGs themselves are not vendored"
+    },
+    {
+      "name": "reproduce_raw.py NPZ pass",
+      "reason": "needs the original 480 NPZ + receipts under a project root; only the event table is vendored"
+    },
+    {
+      "name": "bootstrap CI draws (10000 x seed 20261031)",
+      "reason": "point differences recomputed in audit_recovery_claims.py; draws need numpy RNG parity"
+    },
+    {
+      "name": "registration audit vs 25 development-pool manifests",
+      "reason": "supplement.tex S5 references it; manifest list is not vendored"
+    },
+    {
+      "name": "PyMuPDF nine-nonblank-page visual inspection",
+      "reason": "byte-level page-object count done instead (9); visual render needs PyMuPDF"
+    },
+    {
+      "name": "top-level manuscript.pdf page count",
+      "reason": "compressed object streams defeat the byte-level count; sha256 binding verifies the file"
+    }
+  ],
+  "summary": {
+    "checks": 58,
+    "failures": 0,
+    "not_recomputable": 6
+  }
+}
