@@ -226,6 +226,30 @@ def main():
     expect(gates.get("root_01") == "NO_AUDIT" and gates.get("root_03") == "PENDING-AUDIT",
            "ledger: failed transport NO_AUDIT, root_03 pending")
 
+    # check_roster_binding.py: sealed-roster binding, including substitution.
+    binder = REPO_ROOT / "devin/work/b/check_roster_binding.py"
+    proc = subprocess.run([PY, str(binder)], capture_output=True, text=True,
+                          cwd=REPO_ROOT, check=False)
+    binding = json.loads(proc.stdout)
+    expect(proc.returncode == 0 and binding["pass"]
+           and all(r["pass"] for r in binding["roots"]),
+           "roster binding: all packaged audits bound to sealed roster")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        sub = tmp / "substituted"
+        shutil.copytree(EVIDENCE / "root_02", sub)
+        audit = json.loads((sub / "INDEPENDENT_AUDIT.json").read_text())
+        audit["rows"][1]["arm"] = "reflected_sibling"  # not a frozen arm name
+        audit["rows"][1]["exposure"] = "NOT_REACHED"
+        audit["rows"][1]["assigned_step"] = 120
+        (sub / "INDEPENDENT_AUDIT.json").write_text(json.dumps(audit))
+        proc = subprocess.run([PY, str(binder), str(sub)],
+                              capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+        binding = json.loads(proc.stdout)
+        expect(proc.returncode == 2
+               and binding["roots"][0]["substituted_arms"] == ["reflected_sibling"],
+               "roster binding: substituted arm reported")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

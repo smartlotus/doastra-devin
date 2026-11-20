@@ -64,6 +64,10 @@ Proven by `test_comparator.py` (now 28 assertions, ALL PASS): both packaged audi
 
 `devin/work/b/audit_ledger.py` emits a per-root gate verdict (PASS / DISCREPANCY / PENDING-AUDIT / NO_AUDIT) plus a cumulative ledger row, and builds `devin/work/b/AUDIT_LEDGER.json` (schema `doastra-b-conditional-audit-ledger-v1`): root_01 → NO_AUDIT (failed transport, zero cells opened), root_01_transport_02 + root_02 → PASS at FULL_RECEIPTS (cumulative 8, 16), root_03 → PENDING-AUDIT at OBSERVATION level. Denominator 16 audited + 8 pending + 40 unopened = 64; cumulative charges within total caps. `test_comparator.py` now 33 assertions, ALL PASS.
 
+## Package 5: sealed-roster binding check
+
+`devin/work/b/check_roster_binding.py` verifies each packaged audited root binds exactly to the sealed prospective roster: audit.root identity fields identical across frozen plan and the vendored seal audit (168 roots; status `PROSPECTIVE_RESET_SEAL_VERIFIED_ADMISSION_PENDING`); every row's seed ∈ {954111001, 954111002} and arm ∈ the four frozen arms with each (seed, arm) cell exactly once; row.root names the audited root; arm policy holds (original unassigned/unexposed, intervention arms carry a step — the exact PCG64 grid step is not re-derivable offline). Report: `devin/work/b/roster_binding_check.json` — both audits bound, no substitutions. A substituted-arm fixture is reported. `test_comparator.py` now 35 assertions, ALL PASS.
+
 ## Next decisive question
 
 Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.

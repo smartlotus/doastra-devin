@@ -1,0 +1,45 @@
+{
+  "pass": true,
+  "roots": [
+    {
+      "arm_policy_violations": [],
+      "cells_exact": true,
+      "foreign_rows": [],
+      "identity_mismatches": {},
+      "pass": true,
+      "root_dir": "root_01_transport_02",
+      "root_id": "feasibility-001",
+      "rows_naming_other_root": [],
+      "sealed_scope": {
+        "counts": {
+          "confirmation": 128,
+          "feasibility": 8,
+          "validation": 32
+        },
+        "status": "PROSPECTIVE_RESET_SEAL_VERIFIED_ADMISSION_PENDING"
+      },
+      "substituted_arms": [],
+      "substituted_seeds": []
+    },
+    {
+      "arm_policy_violations": [],
+      "cells_exact": true,
+      "foreign_rows": [],
+      "identity_mismatches": {},
+      "pass": true,
+      "root_dir": "root_02",
+      "root_id": "feasibility-002",
+      "rows_naming_other_root": [],
+      "sealed_scope": {
+        "counts": {
+          "confirmation": 128,
+          "feasibility": 8,
+          "validation": 32
+        },
+        "status": "PROSPECTIVE_RESET_SEAL_VERIFIED_ADMISSION_PENDING"
+      },
+      "substituted_arms": [],
+      "substituted_seeds": []
+    }
+  ]
+}
