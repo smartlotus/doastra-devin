@@ -112,6 +112,92 @@ def main():
     expect(obs_report["cumulative_denominator"]["within_total_caps"],
            "cumulative charges within total caps")
 
+    # validate_root_audit.py: drop-in harness proof.
+    validator = REPO_ROOT / "devin/work/b/validate_root_audit.py"
+
+    def run_validator(audit_path, root_dir=None):
+        cmd = [PY, str(validator), str(audit_path)]
+        if root_dir:
+            cmd += ["--root-dir", str(root_dir)]
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+        return proc.returncode, json.loads(proc.stdout)
+
+    for name in ("root_01_transport_02", "root_02"):
+        code, report = run_validator(EVIDENCE / name / "INDEPENDENT_AUDIT.json")
+        expect(code == 0 and report["status"] == "PASS" and report["checks"]["identity"]["level"] == "FULL_RECEIPTS",
+               f"validator {name}: PASS with full receipts")
+        expect(report["cumulative_ledger"]["independently_audited_cells"] == 16,
+               f"validator {name}: ledger stays 16/64")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        # Tampered audit: drop one row -> DISCREPANCY naming the missing cell.
+        bad = tmp / "bad_audit.json"
+        audit = json.loads((EVIDENCE / "root_02" / "INDEPENDENT_AUDIT.json").read_text())
+        audit["rows"] = audit["rows"][:-1]
+        bad.write_text(json.dumps(audit))
+        code, report = run_validator(bad, root_dir=EVIDENCE / "root_02")
+        expect(code == 2 and report["checks"]["rows"]["missing"] == [[954111002, "fixed_reflected"]],
+               "validator: tampered audit reports the missing cell")
+
+        # Synthetic feasibility-003 audit consistent with the vendored
+        # closeout observation -> observation-level PASS, ledger 24/64.
+        # (Fixture only; no fabricated row is committed as evidence.)
+        obs = json.loads((EVIDENCE / "ROOT_03_CLOSEOUT_OBSERVATION.json").read_text())
+        plan = json.loads((REPO_ROOT / "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_PLAN_001.json").read_text())
+        roster = {r["id"]: r for r in plan["roots"]}
+        arms = ("original", "fixed_sibling", "random_sibling", "fixed_reflected")
+        controls = [570, 575, 580, 575, 585, 580, 585, 570]
+        queries = [97, 98, 97, 98, 97, 98, 97, 97]
+        rows = []
+        for i, (seed, arm) in enumerate([(s, a) for s in (954111001, 954111002) for a in arms]):
+            c = controls[i]
+            rows.append({
+                "root": "feasibility-003", "seed": seed, "arm": arm,
+                "status": "SUCCESS", "controls": c,
+                "assigned_step": None if arm == "original" else 120,
+                "exposure": "NO_INTERVENTION" if arm == "original" else "NOT_REACHED",
+                "initial_observation_sha256": "ab" * 32,
+                "technical_error": None, "pending": None,
+                "charges": {
+                    "controls": c, "physics_steps": c * 50, "teacher_queries": 0,
+                    "teacher_nfe": 0, "fte_queries": queries[i], "resets": 1,
+                    "optimizer_updates": 0, "native_policy_queries": queries[i],
+                },
+                "seconds": 200.0, "trace": {"bytes": 1000, "sha256": "cd" * 32},
+            })
+        synth = {
+            "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED", "rows": rows,
+            "missing": [], "counts": obs["counts"], "pending": None,
+            "full_run_completeness": "COMPLETE",
+            "root": roster["feasibility-003"],
+            "status_at_provider": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+            "archive": obs["archive"],
+            "release": {"endpoint": obs["colab_endpoint"], "notebook_uuid": obs["notebook_uuid"],
+                        "status": "RELEASE_CONFIRMED"},
+            "automatic_replay": False, "unknown_original_g03_g04": 50,
+        }
+        synth_path = tmp / "INDEPENDENT_AUDIT.json"
+        synth_path.write_text(json.dumps(synth))
+        code, report = run_validator(synth_path)
+        ident = report["checks"]["identity"]
+        expect(code == 0 and ident["level"] == "OBSERVATION" and ident["archive_match"]
+               and ident["counts_match_observation"],
+               "validator: synthetic root_03 audit passes at observation level")
+        led = report["cumulative_ledger"]
+        expect(led["independently_audited_cells"] == 24 and led["observed_complete_pending_audit_cells"] == 0
+               and led["unopened_cells"] == 40 and led["planned_cells"] == 64,
+               "validator: ledger advances to 24/64 on root_03")
+
+        # Audit-only mode: same audit without receipts -> AUDIT_ONLY identity.
+        alone_dir = tmp / "alone"
+        alone_dir.mkdir()
+        (alone_dir / "INDEPENDENT_AUDIT.json").write_text(
+            (EVIDENCE / "root_02" / "INDEPENDENT_AUDIT.json").read_text())
+        code, report = run_validator(alone_dir / "INDEPENDENT_AUDIT.json")
+        expect(code == 0 and report["checks"]["identity"]["level"] == "AUDIT_ONLY",
+               "validator: audit-only mode marks receipts not verifiable")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

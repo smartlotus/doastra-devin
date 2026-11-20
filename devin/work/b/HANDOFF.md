@@ -54,6 +54,12 @@ Extend the comparator to the root_03 independent audit once the original owner p
 
 **Cumulative 64-cell denominator**: 16 independently audited (roots 01t02, 02) + 8 observed-complete pending audit (root_03) + 40 unopened (roots 04–08) = 64. Cumulative observed charges within total caps (controls 9,744 ≤ 64,000; resets 24 ≤ 64).
 
+## Package 3: drop-in audit-ingestion validator
+
+`devin/work/b/validate_root_audit.py` validates one root's `INDEPENDENT_AUDIT.json` end-to-end: shared `check_*` functions from `compare_root.py` (rows, budgets, root binding, semantics) plus receipt identity at whichever level is vendored — `FULL_RECEIPTS` (sibling acceptance/closeout/provenance files), `OBSERVATION` (feasibility-003 cross-checked against `ROOT_03_CLOSEOUT_OBSERVATION.json`: archive file_id/bytes/sha256, terminal counts, release endpoint/UUID), or `AUDIT_ONLY` (receipt checks marked not-verifiable, non-deciding). Emits a cumulative 64-cell ledger deduplicated by root id.
+
+Proven by `test_comparator.py` (now 28 assertions, ALL PASS): both packaged audits PASS at FULL_RECEIPTS; a tampered audit reports the exact missing cell; a synthetic feasibility-003 fixture consistent with the closeout observation PASSes at OBSERVATION level and advances the ledger to 24 audited / 0 pending / 40 unopened; an audit-only copy marks receipts not verifiable. When the real root_03 audit lands in `devin/evidence/b_runtime/root_03/`, the same command becomes the drop-in validator.
+
 ## Next decisive question
 
 Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.

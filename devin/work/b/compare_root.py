@@ -14,8 +14,9 @@ CONDITIONAL_PLAN_001.json expectations:
   * root identity bound to the sealed prospective roster;
   * sealed-scope facts preserved (G03/G04 unknown count, cohort role).
 
-The tool reads files only. It never writes, never contacts a provider, and
-issues no run control. Usage:
+The check_* functions are shared with validate_root_audit.py (the drop-in
+audit-ingestion harness). The tool reads files only. It never writes, never
+contacts a provider, and issues no run control. Usage:
 
   python3 devin/work/b/compare_root.py devin/evidence/b_runtime/root_02 \
       [--plan reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_PLAN_001.json]
@@ -49,30 +50,15 @@ def expected_cells(plan):
     return [(seed, arm) for seed in seeds for arm in EXPECTED_ARMS]
 
 
-def compare(root_dir, plan):
-    findings = []
-    audit_path = root_dir / "INDEPENDENT_AUDIT.json"
-    audit = load_json(audit_path) if audit_path.exists() else None
-    report = {
-        "root_dir": str(root_dir.relative_to(REPO_ROOT) if root_dir.is_relative_to(REPO_ROOT) else root_dir),
-        "audit_present": audit is not None,
-        "checks": {},
-    }
-    if audit is None:
-        report["status"] = "AUDIT_NOT_OBSERVED"
-        report["scope"] = "root has no packaged independent audit; comparator does not apply"
-        return report, findings
-
+def check_rows(audit, plan):
     rows = audit.get("rows") or []
     missing = audit.get("missing")
-
-    # 1. head-by-arm coverage: exactly the expected (seed, arm) cells, once each
     expected = expected_cells(plan)
     seen = [(r.get("seed"), r.get("arm")) for r in rows]
     missing_rows = [list(c) for c in expected if c not in seen]
     unexpected = [list(c) for c in seen if c not in expected]
     duplicates = [list(c) for c in sorted({tuple(c) for c in seen if seen.count(c) > 1})]
-    report["checks"]["rows"] = {
+    return {
         "expected": len(expected),
         "present": len(rows),
         "missing": missing_rows,
@@ -82,20 +68,22 @@ def compare(root_dir, plan):
         "pass": not missing_rows and not unexpected and not duplicates and missing == [],
     }
 
-    # 2. horizon and per-root charge budgets
+
+def check_budgets(audit, plan):
+    rows = audit.get("rows") or []
+    caps = plan["per_root_caps"]
+    charge_keys = sorted(caps.keys())
     over_horizon = [
         [r.get("seed"), r.get("arm"), r.get("controls")]
         for r in rows
         if (r.get("controls") or 0) > ABSOLUTE_HORIZON_CONTROLS
     ]
-    charge_keys = sorted(plan["per_root_caps"].keys())
     summed = {k: sum((r.get("charges") or {}).get(k, 0) for r in rows) for k in charge_keys}
-    caps = plan["per_root_caps"]
     cap_breaches = {k: {"sum": summed[k], "cap": caps[k]} for k in charge_keys if summed[k] > caps[k]}
     declared = audit.get("counts") or {}
     count_mismatch = {k: {"declared": declared.get(k), "summed": summed[k]}
                       for k in charge_keys if declared.get(k) != summed[k]}
-    report["checks"]["budgets"] = {
+    return {
         "absolute_horizon_controls": ABSOLUTE_HORIZON_CONTROLS,
         "rows_over_horizon": over_horizon,
         "summed_charges": summed,
@@ -105,10 +93,13 @@ def compare(root_dir, plan):
         "pass": not over_horizon and not cap_breaches and not count_mismatch,
     }
 
-    # 3. acceptance/closeout/provenance identity
+
+def check_identity(root_dir, audit, plan):
+    root_dir = Path(root_dir)
     acceptance = load_json(root_dir / "ARCHIVE_ACCEPTANCE.json") if (root_dir / "ARCHIVE_ACCEPTANCE.json").exists() else None
     closeout = load_json(root_dir / "GUARD_CLOSEOUT.json") if (root_dir / "GUARD_CLOSEOUT.json").exists() else None
     provenance = load_json(root_dir / "CONTRACT_PROVENANCE.json") if (root_dir / "CONTRACT_PROVENANCE.json").exists() else None
+    declared = audit.get("counts") or {}
     identity = {"receipts_present": {
         "ARCHIVE_ACCEPTANCE.json": acceptance is not None,
         "GUARD_CLOSEOUT.json": closeout is not None,
@@ -163,33 +154,58 @@ def compare(root_dir, plan):
         and identity["time"]["audit_time_caps_pass"] is True
         and all(v is False for v in identity["automatic_replay_flags"].values() if v is not None)
     )
-    report["checks"]["identity"] = identity
+    return identity
 
-    # 4. root identity vs sealed roster; sealed scope facts
+
+def check_root_binding(audit, plan):
     roster = {r["id"]: r for r in plan["roots"]}
     audit_root = audit.get("root") or {}
     planned = roster.get(audit_root.get("id"), {})
-    report["checks"]["root_binding"] = {
+    binding = {
         "root_id": audit_root.get("id"),
         "in_registered_roster": bool(planned),
         "reset_seed_match": planned.get("reset_seed") == audit_root.get("reset_seed"),
         "physical_reset_match": planned.get("physical_reset_sha256") == audit_root.get("physical_reset_sha256"),
         "native_vector_match": planned.get("native_vector_sha256") == audit_root.get("native_vector_sha256"),
     }
-    report["checks"]["root_binding"]["pass"] = all(
-        v for k, v in report["checks"]["root_binding"].items() if k != "pass"
-    )
+    binding["pass"] = all(v for k, v in binding.items() if k != "pass")
+    return binding
+
+
+def check_semantics(audit):
+    rows = audit.get("rows") or []
     same_obs = len({r.get("initial_observation_sha256") for r in rows}) == 1
     original_ok = all(
         r.get("assigned_step") is None and r.get("exposure") == "NO_INTERVENTION"
         for r in rows if r.get("arm") == "original"
     )
-    report["checks"]["semantics"] = {
+    return {
         "single_initial_observation_per_root": same_obs,
         "original_arm_unassigned_unexposed": original_ok,
         "unknown_original_g03_g04": audit.get("unknown_original_g03_g04"),
         "pass": same_obs and original_ok and audit.get("unknown_original_g03_g04") == 50,
     }
+
+
+def compare(root_dir, plan):
+    findings = []
+    audit_path = root_dir / "INDEPENDENT_AUDIT.json"
+    audit = load_json(audit_path) if audit_path.exists() else None
+    report = {
+        "root_dir": str(root_dir.relative_to(REPO_ROOT) if root_dir.is_relative_to(REPO_ROOT) else root_dir),
+        "audit_present": audit is not None,
+        "checks": {},
+    }
+    if audit is None:
+        report["status"] = "AUDIT_NOT_OBSERVED"
+        report["scope"] = "root has no packaged independent audit; comparator does not apply"
+        return report, findings
+
+    report["checks"]["rows"] = check_rows(audit, plan)
+    report["checks"]["budgets"] = check_budgets(audit, plan)
+    report["checks"]["identity"] = check_identity(root_dir, audit, plan)
+    report["checks"]["root_binding"] = check_root_binding(audit, plan)
+    report["checks"]["semantics"] = check_semantics(audit)
 
     report["status"] = (
         "PASS"
