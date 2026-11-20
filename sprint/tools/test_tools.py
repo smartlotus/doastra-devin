@@ -121,5 +121,70 @@ class NextTests(unittest.TestCase):
             nxt.plan(["ZZ"])
 
 
+class CoordinateTests(unittest.TestCase):
+    def setUp(self):
+        from sprint.tools import coordinate
+        self.co = coordinate
+        self.pipeline = json.loads((nxt.ROOT / "sprint/pipeline.json").read_text())
+        self.state = {"accepted": ["E1", "P1"], "in_flight": {"E2": "evid", "P2": "pub", "S1": "arm"},
+                      "colab": {"balance_last": 195.0, "used": {"pub": 2.0}}}
+
+    def result(self, verdict, gate=None, failed=("report",)):
+        checks = [{"check": "scope", "ok": True, "detail": ""}]
+        if verdict != "ACCEPT":
+            checks += [{"check": c, "ok": False, "detail": "x"} for c in failed]
+        return {"verdict": verdict, "checks": checks, "gate": gate}
+
+    def pr(self, package, number=13, sha="a"):
+        return {"number": number, "package": package, "sha": sha}
+
+    def test_accept_merges_and_dispatches_own_lane(self):
+        state, actions = self.co.decide(self.state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.5, "t")
+        self.assertEqual([a["type"] for a in actions], ["comment", "merge"])
+        self.assertIn("**P3**", actions[0]["body"])
+        self.assertEqual(state["in_flight"], {"E2": "evid", "S1": "arm", "P3": "pub"})
+        self.assertEqual((state["accepted"][-1], state["colab"]["used"]["pub"], state["last_pr"]["pub"]), ("P2", 3.5, 13))
+
+    def test_same_commit_is_handled_once_and_revisions_escalate(self):
+        state, actions = self.co.decide(self.state, self.pipeline, self.pr("P2"), self.result("REVISE"), now="t")
+        self.assertEqual((state["revise_counts"]["P2"], actions[0]["type"]), (1, "comment"))
+        again, none = self.co.decide(state, self.pipeline, self.pr("P2"), self.result("REVISE"), now="t")
+        self.assertEqual((none, again["revise_counts"]["P2"]), ([], 1))
+        for sha in ("b", "c"):
+            state, actions = self.co.decide(state, self.pipeline, self.pr("P2", sha=sha), self.result("REVISE"), now="t")
+        self.assertEqual(sorted(a["type"] for a in actions), ["comment", "issue"])
+        self.assertIn("P2", state["blocked"])
+
+    def test_gate_failure_blocks_only_its_lane(self):
+        state = dict(self.state, accepted=["E1", "P1", "P2"], in_flight={"E2": "evid", "P3": "pub", "S1": "arm"})
+        gate = {"gate": "G1", "overall": "FAIL"}
+        state, actions = self.co.decide(state, self.pipeline, self.pr("P3"), self.result("ESCALATE", gate, ("gate",)), now="t")
+        self.assertEqual(sorted(a["type"] for a in actions), ["comment", "issue"])
+        self.assertEqual((state["blocked"]["P3"], state["in_flight"]), ("FAIL", {"E2": "evid", "S1": "arm"}))
+
+    def test_dependencies_cross_lane_dispatch_and_completion(self):
+        waiting, actions = self.co.decide(self.state, self.pipeline, self.pr("P4"), self.result("ACCEPT"), now="t")
+        self.assertIn("WAIT", actions[0]["body"])
+        self.assertNotIn("P4", waiting["accepted"])
+        state = {"accepted": ["E1", "E2", "E3", "E4", "P1", "P2", "P3", "S1", "S2"], "in_flight": {"S3": "arm", "P4": "pub"},
+                 "last_pr": {"evid": 30}, "colab": {"balance_last": 195.0, "used": {}}}
+        state, actions = self.co.decide(state, self.pipeline, self.pr("S3", 40), self.result("ACCEPT"), now="t")
+        self.assertEqual([(a["type"], a["pr"]) for a in actions], [("comment", 40), ("merge", 40), ("comment", 30)])
+        self.assertIn("W1", actions[2]["body"])
+        self.assertEqual(state["pending_dispatch"]["W1"]["executor"], "evid")
+        everything = [p["id"] for p in self.pipeline["packages"]]
+        final = {"accepted": [x for x in everything if x != "W3"], "in_flight": {"W3": "evid"},
+                 "colab": {"balance_last": 195.0, "used": {}}}
+        final, actions = self.co.decide(final, self.pipeline, self.pr("W3", 50), self.result("ACCEPT"), now="t")
+        self.assertTrue(any(a["type"] == "issue" and "交付完成" in a["title"] for a in actions))
+        self.assertIn("已验收", self.co.status_markdown(dict(final, updated_utc="t"), self.pipeline))
+
+    def test_budget_hold_stops_colab_packages(self):
+        state = dict(self.state, colab={"balance_last": 42.0, "used": {"pub": 2.0}})  # 39 left, reserve 40
+        state, actions = self.co.decide(state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.0, "t")
+        self.assertTrue(any(a["type"] == "issue" for a in actions))
+        self.assertNotIn("P3", state["in_flight"])
+
+
 if __name__ == "__main__":
     unittest.main()
