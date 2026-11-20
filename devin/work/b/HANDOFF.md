@@ -86,6 +86,12 @@ R0 vendored the byte-verified archive (2,119,680 B, sha256 `9e178df7…`, copied
 
 Result: **CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED**, COMPLETE, 8/8 rows trace-verified (per-row trace sha256, prefix identity to the original arm up to the intervention boundary, proposed-m recomputation per arm, count reconciliation ledger↔dossier↔terminal). Row outcomes: 5 SUCCESS, 3 TIMEOUT-at-1000-control-horizon (seed 954111002 intervention arms; deadline respected, not an audit fault). Counts 4620 controls / 231,000 physics / 779+779 queries / 8 resets — within per-root caps; paid lease 4,115.1 s (vendored GUARD_DISPATCH→WORKER_OPENED window) ≤ 4,320, active 1,933.9 s ≤ 4,080. Gate: `audit_ledger.py --gate devin/work/b/root_03` → PASS at OBSERVATION level; `AUDIT_LEDGER.json` now **24 audited + 40 unopened = 64**. Awaiting R0's official vendoring into devin/evidence/.
 
+## Package 10+11: vendored-audit binding + unopened-root sweep
+
+`check_b_runtime_consistency.py` now binds the root_03 audit (evidence copy preferred, my produced copy fallback — R0 confirmed byte-identical sha256 `9acbc71…`): root == sealed roster entry, status INDEPENDENTLY_AUDITED, 8 rows/no missing, counts == observation block, terminal == observation, release endpoint/uuid == observation, archive dict == observation, sha256(ARCHIVE.tar) + size bind to declared identity, time_caps_pass. Missing INTENT/CONTROLLER_FINAL recorded as declared limitations, not conflicts. Sweep result: still **0 conflicts**, all binding checks true.
+
+`roster_evidence` inventory: feasibility-001→root_01_transport_02, 002→root_02, 003 audited (audit in devin/work/b/root_03/, R0-vendored on codex/devin-r0), **feasibility-004..008 have no vendored evidence — genuinely unopened**; root_01 remains NO_AUDIT (failed transport). `AUDIT_LEDGER.json` notes updated.
+
 ## Next decisive question
 
 ~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.

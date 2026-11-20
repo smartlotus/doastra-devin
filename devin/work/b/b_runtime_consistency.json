@@ -162,6 +162,63 @@
     "root_02"
   ],
   "pass": true,
+  "root_03_audit": {
+    "audit_path": "/home/ubuntu/repos/doastra-devin/devin/work/b/root_03/INDEPENDENT_AUDIT.json",
+    "checks": {
+      "archive_binds_to_tar": true,
+      "archive_identity_match": true,
+      "counts_match_observation": true,
+      "release_endpoint_match": true,
+      "root_matches_roster": true,
+      "rows_eight_no_missing": true,
+      "status_independently_audited": true,
+      "terminal_matches_observation": true,
+      "time_caps_pass": true
+    },
+    "declared_limitations": [
+      "release epochs derived from vendored GUARD_DISPATCH/WORKER_OPENED receipts (INTENT/CONTROLLER_FINAL absent)",
+      "audit produced in-cloud by B lane; officially vendored by R0 at devin/evidence/b_runtime/root_03/"
+    ],
+    "present": true
+  },
+  "roster_evidence": [
+    {
+      "root_id": "feasibility-001",
+      "vendored_audit_dirs": [
+        "root_01_transport_02"
+      ]
+    },
+    {
+      "root_id": "feasibility-002",
+      "vendored_audit_dirs": [
+        "root_02"
+      ]
+    },
+    {
+      "root_id": "feasibility-003",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-004",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-005",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-006",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-007",
+      "vendored_audit_dirs": []
+    },
+    {
+      "root_id": "feasibility-008",
+      "vendored_audit_dirs": []
+    }
+  ],
   "subjects": {
     "ROOT_03_CLOSEOUT_OBSERVATION": {
       "obs.bytes": {

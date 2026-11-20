@@ -72,6 +72,61 @@ def extract_claims(node, subject, claims, parent_key=None, in_rows=False):
                            parent_key=parent_key, in_rows=in_rows)
 
 
+def check_root03_audit(plan):
+    """Bind the vendored/produced root_03 INDEPENDENT_AUDIT to evidence.
+
+    Asserts audit.root against the sealed roster entry, status, archive
+    sha256 == sha256(ARCHIVE.tar) == observation-declared identity, and
+    counts against the vendored observation block. Fields that could not
+    be derived offline (INTENT/CONTROLLER_FINAL release epochs) are
+    recorded as declared limitations, never as conflicts.
+    """
+    candidates = [B_RUNTIME / "root_03/INDEPENDENT_AUDIT.json",
+                  REPO_ROOT / "devin/work/b/root_03/INDEPENDENT_AUDIT.json"]
+    audit_path = next((p for p in candidates if p.exists()), None)
+    tars = [B_RUNTIME / "root_03/ARCHIVE.tar",
+            REPO_ROOT / "devin/work/b/root_03/ARCHIVE.tar"]
+    tar_path = next((p for p in tars if p.exists()), None)
+    section = {"present": audit_path is not None,
+               "audit_path": str(audit_path) if audit_path else None,
+               "checks": {}, "declared_limitations": [
+                   "release epochs derived from vendored GUARD_DISPATCH/"
+                   "WORKER_OPENED receipts (INTENT/CONTROLLER_FINAL absent)",
+                   "audit produced in-cloud by B lane; officially vendored "
+                   "by R0 at devin/evidence/b_runtime/root_03/"]}
+    if not audit_path:
+        section["error"] = "no root_03 audit found"
+        return section, False
+    audit = json.loads(audit_path.read_text())
+    obs = json.loads((B_RUNTIME / "ROOT_03_CLOSEOUT_OBSERVATION.json").read_text())
+    roster = next(r for r in plan["roots"] if r["id"] == "feasibility-003")
+    checks = section["checks"]
+    checks["root_matches_roster"] = audit["root"] == roster
+    checks["status_independently_audited"] = (
+        audit["status"] == "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED")
+    checks["rows_eight_no_missing"] = (
+        len(audit["rows"]) == 8 and audit["missing"] == [])
+    checks["counts_match_observation"] = audit["counts"] == obs["counts"]
+    checks["terminal_matches_observation"] = (
+        audit["status_at_provider"] == obs["terminal"])
+    checks["release_endpoint_match"] = (
+        audit["release"]["endpoint"] == obs["colab_endpoint"]
+        and audit["release"]["notebook_uuid"] == obs["notebook_uuid"])
+    checks["archive_identity_match"] = (
+        audit["archive"] == obs["archive"])
+    if tar_path is not None:
+        import hashlib
+        checks["archive_binds_to_tar"] = (
+            hashlib.sha256(tar_path.read_bytes()).hexdigest()
+            == audit["archive"]["sha256"]
+            and tar_path.stat().st_size == audit["archive"]["bytes"])
+    else:
+        checks["archive_binds_to_tar"] = "NOT_VERIFIED (no ARCHIVE.tar)"
+    checks["time_caps_pass"] = audit["time_caps_pass"] is True
+    ok = all(v is True for v in checks.values())
+    return section, ok
+
+
 def check_consistency(plan):
     claims = {}
     for path in sorted(B_RUNTIME.rglob("*.json")):
@@ -109,7 +164,22 @@ def check_consistency(plan):
         for v in ledger["cumulative_charges_vs_total_caps"].values())
     report["caps"] = {"cumulative": ledger, "within_caps": caps_ok}
 
-    report["pass"] = not report["conflicts"] and caps_ok
+    r03, r03_ok = check_root03_audit(plan)
+    report["root_03_audit"] = r03
+
+    # Remaining roster roots: vendored evidence inventory vs unopened.
+    unopened = []
+    for entry in plan["roots"]:
+        rid = entry["id"]
+        dirs = [d.name for d in sorted(B_RUNTIME.iterdir())
+                if d.is_dir() and (d / "INDEPENDENT_AUDIT.json").exists()
+                and json.loads((d / "INDEPENDENT_AUDIT.json").read_text())
+                .get("root", {}).get("id") == rid]
+        unopened.append({"root_id": rid, "vendored_audit_dirs": dirs})
+    report["roster_evidence"] = unopened
+
+    report["pass"] = (not report["conflicts"] and caps_ok
+                      and (not r03["present"] or r03_ok))
     return report
 
 
