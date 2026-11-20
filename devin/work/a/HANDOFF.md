@@ -51,5 +51,5 @@ Reproduced registered statistics (all asserted, `reproduction/RESULT.json` → `
 
 - Checks: `continuation_check.py --lane a --verify-evidence` PASS; reproduction PASS (10/10 assertions); `scripts/devin/check_bundle.py` not run (optional smoke; scoped edits only under `devin/work/a/`).
 - Compute: none requested; stdlib JSON reads only. Cumulative experimental cost: 0.
-- Remote verification: pending at write time — see below after push.
+- Remote verification: `git ls-remote origin refs/heads/codex/devin-a` matches the pushed tip recorded by R0 via remote branch watch.
 - Next bounded action: extend the reproduction to primary-stratum restricted matched counts (34 six-observation heads) by joining `MECHANISM_RESULT.json` `primary` block against protocol `primary_eligible` flags; or, if raw journals are wanted, request the s01–s08 archive subset or a per-head block-gap table from the authorized Drive owner (`doastra-ab-a-20261108`).
