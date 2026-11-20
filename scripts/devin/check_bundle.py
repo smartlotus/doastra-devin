@@ -16,7 +16,7 @@ from export_source import SKILLS, secret_findings
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path("devin/BUNDLE_MANIFEST.json")
-CHECKOUT_BUDGET = 150_000_000
+CHECKOUT_BUDGET = 175_000_000  # raised from 150 MB on 2026-11-20 to leave room for compact sprint results
 FILE_BUDGET = 5_000_000
 REQUIRED = (
     "AGENTS.md", ".ops/PROJECT.md", ".ops/PROTOCOL.md", ".ops/config.json", ".ops/tools/ops.py",

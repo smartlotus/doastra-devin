@@ -1,5 +1,23 @@
 # DoAstra Devin handoff
 
+## Current direction: paper sprint (2026-11-20)
+
+The user closed the earlier research lines and started a 12-week sprint toward one SCI journal paper on whether visuomotor imitation policies follow a displaced goal. A local architect session designated by the user owns [the plan](../sprint/PLAN.md), [the protocol](../sprint/PROTOCOL.md) and [the status board](../sprint/STATUS.md), and reviews every delivery. Read [the sprint overview](../sprint/README.md) first.
+
+| Lane | Scope | Compute |
+|---|---|---|
+| R0 | Read-only environment reconnaissance for the other lanes. [Brief](../sprint/lanes/r0/BRIEF.md) | None |
+| EVID | Figures and tables from existing evidence, provenance of earlier results, verified related work. [Brief](../sprint/lanes/evid/BRIEF.md) | CPU |
+| PUB | Diagnosis and remedy fine-tuning on the public PushT benchmark. [Brief](../sprint/lanes/pub/BRIEF.md) | Colab, 45 units |
+| ARM | Re-evaluation, baselines and remedies on the SO100 MuJoCo arm. [Brief](../sprint/lanes/arm/BRIEF.md) | Colab, 110 units |
+| PAPER | Manuscript and reproduction package, started by the architect after gate G3. [Brief](../sprint/lanes/paper/BRIEF.md) | CPU |
+
+User authorization of 2026-11-20: the PUB and ARM lanes may run the experiments in their briefs on Colab within these caps. The authorization covers simulation only. Lines A, B and ACT, the conditional B pilot with its sealed roots 004–008, SmolVLA, π0, CubePlace and Can are closed; the scheduled wake-up stays disabled. The original Windows owners hold no sprint work and should stay idle so that they do not draw on the same Colab balance.
+
+## Record before the sprint
+
+The sections below are the handoff as of the cloud migration. They locate historical evidence and no longer assign work.
+
 This is the shared development handoff for the private `smartlotus/doastra-devin` repository. Start with the root `AGENTS.md` and [portable protocol](PROTOCOL.md). The original project, frozen source identities, and live run owners remain in `smartlotus/doastraforgpt` and its existing runtime and private artifact storage. Devin R0 maintains this handoff after checking the original owner's evidence. A separate Devin worktree has no authority over the original runtime.
 
 The initial transfer opens Linux development, evidence verification and offline reproduction. Research execution in the migrated sessions is held pending a separately documented delegation of an exact work package, budget, provider identity, and writer. Preserve every existing scope-specific STOP or pause; carry forward missing status as `UNKNOWN`. The original B owner remains responsible for the active conditional contrast and any authorized continuation.
