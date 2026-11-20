@@ -1,4 +1,4 @@
-# Lane A handoff — package 5: prospective signal pre-registration
+# Lane A handoff — package 6: prospective-signal scaffold
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -65,6 +65,11 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 ## Package 5 — sealed prospective signal (R0 queue)
 
 - `PROSPECTIVE_SIGNAL.md` + `prospective_signal.json` freeze `a-sustained-divergence-v1`: sustained-vs-transient pose divergence (ε = 2.0 mm/°) as mediator test — denominators (42h/22r all-strata, 34h/18r primary), divergence classes, root-clustered stratified comparison, bootstrap intervals, explicit failure condition, and limits of retrospective evidence.
+
+## Package 6 — signal scaffold + fixtures (R0 queue)
+
+- `prospective_signal_check.py` (stdlib): ingests per-head shared-control pose journals, classifies sustained/transient/non_divergent/excluded_short/six_obs_no_24 per `a-sustained-divergence-v1`, computes class-stratified outcome contrasts + root-clustered bootstrap envelope (seed 2611161401, 5000 reps).
+- Validated on `fixtures/heads.json` (9 synthetic heads: positive sustained wins, negative transient losses, ε=2.0 boundaries both sides, <6-control exclusion, missing-24 case): 7/7 checks PASS → `reproduction/PROSPECTIVE_FIXTURE_RESULT.json`. Real-data path emits `INPUT_REQUIRED` (exit 3) until gap journals are vendored.
 
 ## Prospective falsifiable signal (distinct follow-up mechanism)
 
