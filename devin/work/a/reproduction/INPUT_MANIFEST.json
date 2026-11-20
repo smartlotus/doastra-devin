@@ -1,78 +1,108 @@
 {
-  "schema": "devin-a-reproduction-input-manifest-v1",
-  "generated_by": "devin/work/a/reproduce_a2_stats.py",
-  "inputs": [
-    {
-      "path": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json",
-      "role": "frozen A2 prospective protocol (root/stratum bindings)",
-      "bytes": 31864,
-      "sha256": "8b3aff119d8c7b34182d5fc72b574dce3957d615c1fce9a527ae2012aa5d2c4f"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_analysis_cpu_001/FINAL_ANALYSIS.json",
-      "role": "registered scoped analysis result",
-      "bytes": 9003,
-      "sha256": "a27cef361566479902d4a8407bd11165daf2185495b148eece6d148109c32580"
-    },
-    {
-      "path": "reports/ab_a_next/commitment_diagnostic_cpu_001/MECHANISM_RESULT.json",
-      "role": "registered commitment diagnostic result",
-      "bytes": 38179,
-      "sha256": "bbb97c17867347894d1bc5bf578c6fa0aabaf194cf490018c2d52e9f0b45ac28"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_analysis_cpu_001/COST_REPORT.json",
-      "role": "registered shard cost report",
-      "bytes": 3289,
-      "sha256": "3d47fef279cafb3bde2449fb18c454f883a543b92510230684d83e5702887944"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s01/VERIFICATION.json",
-      "role": "accepted shard journal s01",
-      "bytes": 5810,
-      "sha256": "5bd02225f384e96b9d267c6e4fa3bb265b4808b2c0b387d143c761d8d06d95c8"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s02/VERIFICATION.json",
-      "role": "accepted shard journal s02",
-      "bytes": 4886,
-      "sha256": "0b714ad346d6eb7e109a9182c41e1102ca66e0a4bde9c0aef6571472bf24f6f6"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s03/VERIFICATION.json",
-      "role": "accepted shard journal s03",
-      "bytes": 5756,
-      "sha256": "a43ea2676274cf6ad64bc34992daf6e85d7105edfe46aa18f3047673bd67e03a"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s04/VERIFICATION.json",
-      "role": "accepted shard journal s04",
-      "bytes": 4020,
-      "sha256": "148bec1f53dbcfef840cb13ffd42bb6696022aead4f75a1b843fae59fa0987ad"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s05/VERIFICATION.json",
-      "role": "accepted shard journal s05",
-      "bytes": 5327,
-      "sha256": "a8dbb9a1799b6372051a745e9016f55f46cc995dcd507e1ff28dcc4dd8d123e3"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s06/VERIFICATION.json",
-      "role": "accepted shard journal s06",
-      "bytes": 3142,
-      "sha256": "f9cab74b7e818cd9efaa7dc40fe6164d6bc759f3e87e881132aff3a9efedcebc"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s07/VERIFICATION.json",
-      "role": "accepted shard journal s07",
-      "bytes": 4892,
-      "sha256": "495ca5fea86dcbdd088802a342cc44079098fdf649c68c4199fdcdf9eee9f1c0"
-    },
-    {
-      "path": "reports/ab_a_next/scoped_pilot_s08/VERIFICATION.json",
-      "role": "accepted shard journal s08",
-      "bytes": 3142,
-      "sha256": "e65f1422d2218cef065bbbc1b1278d88a7b13434f1c19d2ec87075068a702afc"
-    }
-  ]
+ "schema": "devin-a-reproduction-input-manifest-v1",
+ "generated_by": "devin/work/a/reproduce_a2_stats.py + reproduce_a2_journals.py",
+ "inputs": [
+  {
+   "path": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json",
+   "role": "frozen A2 prospective protocol (root/stratum bindings)",
+   "bytes": 31864,
+   "sha256": "8b3aff119d8c7b34182d5fc72b574dce3957d615c1fce9a527ae2012aa5d2c4f"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_analysis_cpu_001/FINAL_ANALYSIS.json",
+   "role": "registered scoped analysis result",
+   "bytes": 9003,
+   "sha256": "a27cef361566479902d4a8407bd11165daf2185495b148eece6d148109c32580"
+  },
+  {
+   "path": "reports/ab_a_next/commitment_diagnostic_cpu_001/MECHANISM_RESULT.json",
+   "role": "registered commitment diagnostic result",
+   "bytes": 38179,
+   "sha256": "bbb97c17867347894d1bc5bf578c6fa0aabaf194cf490018c2d52e9f0b45ac28"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_analysis_cpu_001/COST_REPORT.json",
+   "role": "registered shard cost report",
+   "bytes": 3289,
+   "sha256": "3d47fef279cafb3bde2449fb18c454f883a543b92510230684d83e5702887944"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s01/VERIFICATION.json",
+   "role": "accepted shard journal s01",
+   "bytes": 5810,
+   "sha256": "5bd02225f384e96b9d267c6e4fa3bb265b4808b2c0b387d143c761d8d06d95c8"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s02/VERIFICATION.json",
+   "role": "accepted shard journal s02",
+   "bytes": 4886,
+   "sha256": "0b714ad346d6eb7e109a9182c41e1102ca66e0a4bde9c0aef6571472bf24f6f6"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s03/VERIFICATION.json",
+   "role": "accepted shard journal s03",
+   "bytes": 5756,
+   "sha256": "a43ea2676274cf6ad64bc34992daf6e85d7105edfe46aa18f3047673bd67e03a"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s04/VERIFICATION.json",
+   "role": "accepted shard journal s04",
+   "bytes": 4020,
+   "sha256": "148bec1f53dbcfef840cb13ffd42bb6696022aead4f75a1b843fae59fa0987ad"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s05/VERIFICATION.json",
+   "role": "accepted shard journal s05",
+   "bytes": 5327,
+   "sha256": "a8dbb9a1799b6372051a745e9016f55f46cc995dcd507e1ff28dcc4dd8d123e3"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s06/VERIFICATION.json",
+   "role": "accepted shard journal s06",
+   "bytes": 3142,
+   "sha256": "f9cab74b7e818cd9efaa7dc40fe6164d6bc759f3e87e881132aff3a9efedcebc"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s07/VERIFICATION.json",
+   "role": "accepted shard journal s07",
+   "bytes": 4892,
+   "sha256": "495ca5fea86dcbdd088802a342cc44079098fdf649c68c4199fdcdf9eee9f1c0"
+  },
+  {
+   "path": "reports/ab_a_next/scoped_pilot_s08/VERIFICATION.json",
+   "role": "accepted shard journal s08",
+   "bytes": 3142,
+   "sha256": "e65f1422d2218cef065bbbc1b1278d88a7b13434f1c19d2ec87075068a702afc"
+  },
+  {
+   "path": "plans/20261112_ab_a_next/commitment_diagnostic_cpu_001/INPUTS.json",
+   "role": "frozen diagnostic inputs (pose_geometry, parent pins, root order)",
+   "bytes": 10725,
+   "sha256": "935a420fc2f20266e8e542040a086f0e6176e67f95c38fe7f7f2ccf5cd35bbd2"
+  },
+  {
+   "path": "devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz",
+   "role": "vendored a2s journal archive (PROCESS members of s01-s08, minus .npz); raw journals for reproduce_a2_journals.py",
+   "bytes": 36359731,
+   "sha256": "675f9b81bd8c3d3d69b189cb5b191e863ad48b71a265ae831d76453ea0905ecb"
+  },
+  {
+   "path": "research/ab_a_next/a2_commitment_diagnostic.py",
+   "role": "frozen derivation: compare/summarize/resolution_counts",
+   "bytes": 13687,
+   "sha256": "3ebede7947ec0be9a83152a4b5a3a3c9c8c0b1d36a6ad054e19a10bb3bd412da"
+  },
+  {
+   "path": "research/ab_a_next/scoped_pilot_analysis.py",
+   "role": "frozen derivation: pose_endpoints",
+   "bytes": 16906,
+   "sha256": "67612828176ba3faf469fe16415b68b4186c09d7bae24e4fd5cc606417306561"
+  },
+  {
+   "path": "research/ab_a_next/scoped_pilot_audit.py",
+   "role": "frozen derivation: records/require",
+   "bytes": 8999,
+   "sha256": "a03b6db53bc2c09b45cb671faebb71c432460ef2af7e20bdae801bc3fd5abb11"
+  }
+ ]
 }
