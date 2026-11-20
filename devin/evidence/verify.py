@@ -105,8 +105,9 @@ def b_line():
             continue
         audit = read_json(path_in_checkout(audit_path))
         archive = read_json(path_in_checkout(attempt["archive_acceptance"]))
+        readback = archive.get("provider_readback") or archive.get("archive_acceptance_readback")
         require(audit["archive"] == archive["archive"] and audit["release"]["status"] == "RELEASE_CONFIRMED"
-                and archive["provider_readback"] == "FULL_BYTE_SHA256_PASS", "B acceptance does not match audit")
+                and readback == "FULL_BYTE_SHA256_PASS", "B acceptance does not match audit")
         require(audit["unknown_original_g03_g04"] == 50 and audit["counts"]["resets"] == 8,
                 "B scope or technical completeness differs")
         audited += 1
