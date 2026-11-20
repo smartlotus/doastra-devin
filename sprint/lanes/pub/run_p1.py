@@ -40,7 +40,7 @@ from huggingface_hub import snapshot_download  # noqa: E402
 SUCCESS_THRESHOLD = 0.95
 
 
-def patched_policy_dir(repo_id: str) -> str:
+def patched_policy_dir(repo_id: str, cfg_patch: dict | None = None) -> str:
     src = Path(snapshot_download(repo_id))
     dst = Path(tempfile.mkdtemp(prefix="pusht_policy_")) / "model"
     # dereference: HF snapshot files are relative symlinks into blobs/, which
@@ -50,6 +50,8 @@ def patched_policy_dir(repo_id: str) -> str:
     cfg = json.loads(cfg_path.read_text())
     for k in ("device", "use_amp"):
         cfg.pop(k, None)
+    if cfg_patch:  # e.g. {"num_inference_steps": 10, "noise_scheduler_type": "DDIM"}
+        cfg.update(cfg_patch)
     cfg_path.write_text(json.dumps(cfg, indent=2))
     return str(dst)
 
