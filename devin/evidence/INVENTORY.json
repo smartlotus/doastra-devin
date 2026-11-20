@@ -16,15 +16,16 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 35436266,
+  "logical_bytes": 37190782,
   "group_bytes": {
     "act": 14290106,
-    "shared": 231649,
+    "shared": 268528,
     "b": 391650,
     "papers": 547956,
     "s1": 15528661,
     "recovery": 4048247,
-    "a": 397997
+    "a": 397997,
+    "evidence": 1717637
   },
   "files": [
     {
@@ -48,8 +49,8 @@
     {
       "path": "devin/evidence/DRIVE_INDEX.json",
       "group": "shared",
-      "bytes": 12989,
-      "sha256": "d334a0bb3424526ae726ff8da684ce4e0574fb5271382813547af624f2ead80c"
+      "bytes": 49791,
+      "sha256": "9ecdc189db49ba84444a499152c23c357d7de3abd49cd1de25a9d3f00e9ba71f"
     },
     {
       "path": "devin/evidence/EXTERNAL_INPUTS.json",
@@ -322,8 +323,8 @@
     {
       "path": "devin/evidence/check_drive.py",
       "group": "shared",
-      "bytes": 5402,
-      "sha256": "7f93f9c4ae7a8e708c7fb5a651b93b4b9275bf044886d52b86b77cb1396597f4"
+      "bytes": 5479,
+      "sha256": "d8921c790d5e2aa15c6c585022d58f3b4f27165e874840ff7e38d99d89f620ca"
     },
     {
       "path": "devin/evidence/pack_recovery_npz.py",
@@ -5204,6 +5205,12 @@
       "group": "s1",
       "bytes": 4484,
       "sha256": "0adeb0b898267734ede7cd75b10a7eca4942e90620eaf3af2e60a7c0db489e9b"
+    },
+    {
+      "path": "devin/evidence/DRIVE_SURVEY_20261120.json",
+      "group": "evidence",
+      "bytes": 1717637,
+      "sha256": "c26befdb4e3d693280d2408e360bf5cba53bb160bac1fccab34f134d6385dd4e"
     }
   ],
   "remote_blobs": {

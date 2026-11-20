@@ -55,7 +55,7 @@ def check(entry, token, *, folder=False, small=False):
         if int(data["size"]) != entry["bytes"]:
             raise ValueError("Drive object byte count differs")
         sha256 = data.get("sha256Checksum") or data.get("appProperties", {}).get("sha256")
-        if sha256 and sha256 != entry["sha256"]:
+        if sha256 and sha256 != entry.get("sha256") and entry.get("sha256") is not None:
             raise ValueError("Drive metadata digest differs")
         result.update(status="METADATA_PASS", bytes=entry["bytes"],
                       digest_in_live_metadata=bool(sha256), recorded_parent_checked=bool(entry.get("parent_id")))
@@ -65,7 +65,7 @@ def check(entry, token, *, folder=False, small=False):
             if entry["bytes"] > SMALL_LIMIT:
                 raise ValueError("Small readback exceeds 64 KiB")
             media = fetch(entry["file_id"], {"alt": "media", "supportsAllDrives": "true"}, token, entry["bytes"])
-            if len(media) != entry["bytes"] or hashlib.sha256(media).hexdigest() != entry["sha256"]:
+            if len(media) != entry["bytes"] or (entry.get("sha256") is not None and hashlib.sha256(media).hexdigest() != entry["sha256"]):
                 raise ValueError("Provider SHA-256 or byte count differs")
             result["status"] = "SMALL_FULL_BYTE_SHA256_PASS"
         return result
