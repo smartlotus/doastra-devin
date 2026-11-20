@@ -29,3 +29,7 @@ python3.11 devin/reentry_check.py --lane r0
 - Live B run control remains with the original owner; no delegation received.
 
 Cost: offline development only; zero provider compute.
+
+## Drive metadata readback (2026-11-20)
+
+Operator provided `drive.metadata.readonly` access token. Ran `devin/evidence/check_drive.py --check-folders`: all 24 indexed objects PASS (23 METADATA_PASS + 1 FOLDER_METADATA_PASS); byte counts and live sha256Checksum match DRIVE_INDEX.json. Receipt: `devin/work/r0/DRIVE_READBACK_20261120.json`. Token is short-lived; no byte readback of large objects attempted (metadata scope only).
