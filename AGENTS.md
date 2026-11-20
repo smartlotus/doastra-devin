@@ -5,7 +5,7 @@
 The user redirected the project to a 12-week sprint toward one SCI journal paper. A local architect session designated by the user owns the plan and reviews every delivery. The sprint files take precedence over the rest of this file, the legacy handoff and protocol, and the project skills.
 
 - Before any work, read [the sprint overview](sprint/README.md), [the plan](sprint/PLAN.md), [the execution protocol](sprint/PROTOCOL.md) and your lane brief under `sprint/lanes/<lane>/`. For a sprint lane these are the required reading. The legacy documents and skills are optional references.
-- Work only inside your lane's directory on its `sprint/<lane>` branch. Deliver each work package through a pull request and stop until the architect answers there with an `[ARCHITECT]` comment.
+- Work only inside your lane's directory on its `sprint/<lane>` branch. Deliver each work package through its own pull request and end your turn. The coordinator session accepts, merges and dispatches by the fixed rules in [the coordinator handbook](sprint/COORDINATOR.md); `[ARCHITECT]` and user comments override it.
 - Compute every metric with `sprint/lib/goalmetrics.py`. Record evidence to the minimal standard in the plan. Leases, guards, wake-up schedules and byte-readback receipts are not part of sprint work.
 - The A, B, ACT, SmolVLA, π0, CubePlace and Can lines, their audits and the cloud migration are closed. Leave them as they are.
 - Real-robot motion, manuscript submission, public release and new automations each need the user's explicit instruction.
