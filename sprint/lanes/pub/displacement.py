@@ -72,6 +72,45 @@ def coverage(env, block_pose, goal_pose) -> float:
     return bg.intersection(gg).area / gg.area
 
 
+class CoverageOracle:
+    """Fast coverage evaluator: caches the env's own shapely polygons in
+    body-local frame once, then applies the same local_to_world rigid map
+    (rotate about the local origin, then translate) per query. Identical to
+    `coverage()`/env `_get_coverage` (asserted in tests) but ~100x faster,
+    which matters for post-hoc scoring of millions of steps."""
+
+    def __init__(self, env):
+        u = env.unwrapped
+        saved_pos, saved_ang = tuple(u.block.position), u.block.angle
+        try:
+            u.block.angle = 0.0
+            u.block.position = [0.0, 0.0]
+            self._block_local = pymunk_to_shapely(u.block, u.block.shapes)
+        finally:
+            u.block.angle = saved_ang
+            u.block.position = saved_pos
+        goal0 = PushTEnv.get_goal_pose_body(np.array([0.0, 0.0, 0.0]))
+        self._goal_local = pymunk_to_shapely(goal0, u.block.shapes)
+        self._goal_area = self._goal_local.area
+
+    @staticmethod
+    def _at(geom, pose):
+        return affinity.translate(
+            affinity.rotate(geom, float(pose[2]), origin=(0.0, 0.0),
+                            use_radians=True),
+            float(pose[0]), float(pose[1]))
+
+    def block_at(self, pose):
+        return self._at(self._block_local, pose)
+
+    def goal_at(self, pose):
+        return self._at(self._goal_local, pose)
+
+    def coverage(self, block_pose, goal_pose) -> float:
+        g = self.goal_at(goal_pose)
+        return self.block_at(block_pose).intersection(g).area / g.area
+
+
 def agent_geom(env) -> sg.Polygon:
     c = env.unwrapped.agent.position
     return sg.Point(float(c[0]), float(c[1])).buffer(AGENT_RADIUS, resolution=32)

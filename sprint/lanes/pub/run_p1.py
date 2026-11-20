@@ -42,8 +42,10 @@ SUCCESS_THRESHOLD = 0.95
 
 def patched_policy_dir(repo_id: str) -> str:
     src = Path(snapshot_download(repo_id))
-    dst = Path(tempfile.mkdtemp(prefix="pusht_policy_"))
-    shutil.copytree(src, dst, symlinks=True)
+    dst = Path(tempfile.mkdtemp(prefix="pusht_policy_")) / "model"
+    # dereference: HF snapshot files are relative symlinks into blobs/, which
+    # would break after copying into /tmp
+    shutil.copytree(src, dst, symlinks=False)
     cfg_path = dst / "config.json"
     cfg = json.loads(cfg_path.read_text())
     for k in ("device", "use_amp"):

@@ -30,7 +30,7 @@ if os.path.isdir(LEROBOT_SRC) and LEROBOT_SRC not in sys.path:
 from huggingface_hub import snapshot_download  # noqa: E402
 
 from displacement import (  # noqa: E402
-    DisplacedPushTEnv, SUCCESS_THRESHOLD, coverage,
+    CoverageOracle, DisplacedPushTEnv, SUCCESS_THRESHOLD,
     displaced_state_feasible, screen_seeds,
 )
 from run_p1 import patched_policy_dir  # noqa: E402
@@ -69,6 +69,7 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
         np.random.seed(int(seeds[0]))
 
     records, trajs = [], []
+    oracle = None  # built lazily: block bodies exist only after a reset
     t_run = time.time()
     n_batches = -(-len(seeds) // batch_size)
     for batch_ix in range(n_batches):
@@ -81,26 +82,32 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
         feasible = [displaced_state_feasible(
             _probe_state(probe, int(batch[i])), HOME_GOAL)
             for i in range(len(batch))]
+        if oracle is None:
+            oracle = CoverageOracle(probe)
         bp_seq = [[] for _ in range(env.num_envs)]
         ap_seq = [[] for _ in range(env.num_envs)]
         t_b0 = time.time()
+        t_policy = t_envstep = 0.0
         for step in range(horizon):
             obs = preprocess_observation(observation)
             obs = {k: obs[k].to(device, non_blocking=True) for k in obs}
+            t_p = time.time()
             with torch.inference_mode():
                 action = policy.select_action(obs)
+            t_policy += time.time() - t_p
+            t_e = time.time()
             observation, _, _, _, info = env.step(action.to("cpu").numpy())
+            t_envstep += time.time() - t_e
             for i in range(len(batch)):
                 bp_seq[i].append([float(x) for x in info["block_pose"][i]])
                 ap_seq[i].append([float(x) for x in info["pos_agent"][i]])
-        probe.reset(seed=batch[0])  # geometry templates only
         for i in range(len(batch)):
             block_reset = np.asarray(block0[i])
             goal_cur = np.asarray(goal_pose[i])
             bp = np.array(bp_seq[i])
-            cov_cur = [float(coverage(probe, p, goal_cur)) for p in
+            cov_cur = [float(oracle.coverage(p, goal_cur)) for p in
                        [block_reset] + list(bp)]
-            cov_home = [float(coverage(probe, p, HOME_GOAL)) for p in
+            cov_home = [float(oracle.coverage(p, HOME_GOAL)) for p in
                         [block_reset] + list(bp)]
             hit_cur = [s for s, c in enumerate(cov_cur) if c > SUCCESS_THRESHOLD]
             hit_home = [s for s, c in enumerate(cov_home) if c > SUCCESS_THRESHOLD]
@@ -150,18 +157,22 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
                           "agent_pos": [[float(a) for a in p] for p in ap_seq[i]],
                           "cov_current": cov_cur, "cov_home": cov_home})
         print(f"batch {batch_ix + 1}/{n_batches} "
-              f"{time.time() - t_b0:.0f}s", flush=True)
+              f"{time.time() - t_b0:.0f}s "
+              f"(policy {t_policy:.0f}s env {t_envstep:.0f}s)", flush=True)
 
     total_wall = time.time() - t_run
     for r in records:
         r["wall_s"] = round(total_wall / len(records), 3)
-    Path(out_jsonl).parent.mkdir(parents=True, exist_ok=True)
-    with open(out_jsonl, "w") as f:
-        for r in records:
-            f.write(json.dumps(r) + "\n")
+    if out_jsonl:
+        Path(out_jsonl).parent.mkdir(parents=True, exist_ok=True)
+        with open(out_jsonl, "w") as f:
+            for r in records:
+                f.write(json.dumps(r) + "\n")
     if out_traj:
         Path(out_traj).parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(out_traj, trajectories=json.dumps(trajs))
+    env.close()
+    probe.close()
     return records
 
 

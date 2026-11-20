@@ -88,6 +88,20 @@ def test_shift_is_exact():
     assert np.allclose(moved, [24.0, 0.0], atol=1e-6)
 
 
+def test_coverage_oracle_matches_slow():
+    env = DisplacedPushTEnv(kind="home", **GYM_KW)
+    env.reset(seed=SEED)
+    from displacement import CoverageOracle, coverage
+    oracle = CoverageOracle(env)
+    rng = np.random.RandomState(0)
+    for _ in range(30):
+        bp = [rng.uniform(100, 400, 2).tolist() + [rng.uniform(-np.pi, np.pi)]]
+        bp = bp[0]
+        gp = list(env.unwrapped.goal_pose)
+        gp = [gp[0] + rng.uniform(-60, 60), gp[1] + rng.uniform(-60, 60), gp[2]]
+        assert abs(oracle.coverage(bp, gp) - coverage(env, bp, gp)) < 1e-9
+
+
 def test_unscreened_seed_marks_invalid(tmp_path=None):
     # a seed/condition outside the screened set must land valid=False
     import tempfile
