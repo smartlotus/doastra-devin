@@ -47,3 +47,16 @@ Applied the act lane's proposed correction to `papers/20261105_strong_model_comp
 ## Continuous-advancement mechanism (2026-11-20, operator-authorized)
 
 Lane stop-and-wait lifted. Each lane holds an explicit bounded package QUEUE from R0: after each package it commits, pushes its own branch, updates HANDOFF.md, verifies remote SHA, checks for new R0 messages, and proceeds to the next queued item when none. R0 subscribes notify_on_response on every dispatch — woken on each lane settle for verify+refill; 30-min branch-watch reminder is the backstop. Human-intervention items (root_03 INDEPENDENT_AUDIT.json from original owner; vendored-evidence gaps) are escalated to the operator and do not block other lanes.
+
+## Final delivery state (2026-11-20 07:00 UTC)
+
+All lane work complete and independently re-verified by R0:
+
+- **Lane A** (`codex/devin-a @ 344661f`): A2 reproduction coverage 46 REPRODUCED / 4 PROVENANCE / 0 NOT_VENDORED / 0 PARTIAL. All 11 missing-input claims closed after R0 downloaded + vendored s01–s08 journal archives (sha256-verified vs DRIVE_INDEX; `devin/evidence/a_runtime/a2_journals/` — actually `devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz`). Mechanism blocks byte-identical; prospective-signal real-data path live.
+- **Lane B** (`codex/devin-b @ 67faf8f`): audit ledger 24/64 — root_01t02, root_02, and root_03 all `INDEPENDENTLY_AUDITED`; feasibility-004..008 confirmed unopened (no evidence exists anywhere). root_03 audit produced in-cloud by B from R0-vendored `devin/evidence/b_runtime/root_03/ARCHIVE.tar` (Drive download, sha256-verified); R0 independently reran `produce_root03_audit.py` → byte-identical output.
+- **Lane ACT** (`codex/devin-act @ 98d5770`): 550 numeric checks across 6 audit packages, 0 failures, 1 cosmetic finding (numerical README manifest drift — fixed by R0 @ 3da7349).
+- **R0** also applied the authorized manuscript correction (`9f54211`), vendored Drive-readback receipts (`DRIVE_A2_READBACK.json`, `DRIVE_READBACK_20261120.json`, `ROOT03_ARCHIVE_DRIVE_XCHECK.json`), and fixed INVENTORY for all new evidence.
+
+## Open item — permanent Drive access
+
+Operator has access-token → temporary full-drive access worked (all archives pulled). Permanent path: OAuth client `504350426432-np6fh2i6ka4stff95kkdf5slm9k5ol3k.apps.googleusercontent.com` ("Doastra Drive CLI", project voltaic-tooling-512306-g1). Token exchange requires its `client_secret` — pending operator paste of the secret value (Credentials → Doastra Drive CLI → right panel "Client secrets" or DOWNLOAD JSON). Once received: store client_id+secret+refresh_token as session secret → fully automatic refresh, zero manual steps.
