@@ -32,8 +32,10 @@ Exit code 0 on PASS, 2 on any assertion failure.
 
 import hashlib
 import json
+import random
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -224,6 +226,171 @@ def main() -> int:
              and reg["aligned_counts"]["6"]["roots"] == 18,
              f"{got['matched_heads']}-{short}={got['matched_heads']-short}"))
 
+    # --- per-stratum matched tables + root-cluster bootstrap -------------------
+    # Mirrors research/ab_a_next/full_prefix_analysis.py + prospective_strata.py:
+    # cluster = one planned root with both heads and all branch outcomes;
+    # eligibility 'excluded' when a head lacks all-3 coverage (0 unknown
+    # registered); root bounds per prospective_strata.root_success_bounds;
+    # stratum/overall means in Fraction arithmetic; strata ordered
+    # EPOCHS x AGES = (24,1) (24,2) (24,3) (120,1) (120,2) (120,3).
+    EPOCHS, AGES = (24, 120), (1, 2, 3)
+    COMPARATORS = {"primary": "COMPLETE_OLD_TAIL", "sequence_vs_first": "NEW_FIRST_ACTION_ONLY"}
+
+    def bounds_for(root_id, comparator_arm):
+        lo = hi = Fraction(0)
+        for h in HEADS:
+            yn = BRANCH_Y.get(by_arm[REFERENCE_ARM].get((root_id, h)))
+            yo = BRANCH_Y.get(by_arm[comparator_arm].get((root_id, h)))
+            lo += ((0 if yn is None else yn) - (1 if yo is None else yo)) / 2
+            hi += ((1 if yn is None else yn) - (0 if yo is None else yo)) / 2
+        return lo, hi
+
+    groups = []          # six primary strata, EPOCHS x AGES order
+    strata_report = []   # per-stratum matched tables for RESULT.json
+    reg_strata = diag["strata"]
+    reg_final_strata = final["statistics"]["strata"]
+    for epoch in EPOCHS:
+        for age in AGES:
+            roots = [r for r in protocol["roots"]
+                     if (r["nominal_time_epoch"], r["old_age"]) == (epoch, age)]
+            clusters, stratum_rows = [], {"stratum": f"{epoch}/{age}", "planned_roots": len(roots)}
+            for r in roots:
+                rid = r["root_id"]
+                eligible = all((rid, h) in new_y and (rid, h) in old_y
+                               and (rid, h) in by_arm["NEW_FIRST_ACTION_ONLY"] for h in HEADS)
+                cluster = {"root_id": rid,
+                           "eligibility": "eligible" if eligible else "excluded"}
+                if eligible:
+                    for name, arm in COMPARATORS.items():
+                        cluster[name] = bounds_for(rid, arm)
+                clusters.append(cluster)
+            groups.append(clusters)
+            stratum_rows["root_eligibility"] = dict(
+                Counter(c["eligibility"] for c in clusters))
+            for arm in COMPARED_ARMS:
+                other = {k: v for k, v in by_arm[arm].items() if k[0] in {c["root_id"] for c in clusters}}
+                nwp = {k: v for k, v in new.items() if k[0] in {c["root_id"] for c in clusters}}
+                keys = set(other) & set(nwp)
+                signs = {}
+                for k in keys:
+                    signs.setdefault(k[0], []).append(
+                        int(nwp[k] == "SUCCESS") - int(other[k] == "SUCCESS"))
+                stratum_rows[arm] = {
+                    "matched_heads": len(keys),
+                    "matched_roots": len({k[0] for k in keys}),
+                    "outcome_pairs": dict(Counter(f"{nwp[k]}/{other[k]}" for k in keys)),
+                    "roots_with_opposite_head_outcomes": sum(
+                        -1 in s and 1 in s for s in signs.values()),
+                }
+            strata_report.append(stratum_rows)
+
+    def mean_bounds(bounds_list, optional=0):
+        required = [b for b in bounds_list if b is not None]
+        lo = (sum(Fraction(b[0]) for b in required) - optional) / (len(required) + optional)
+        hi = (sum(Fraction(b[1]) for b in required) + optional) / (len(required) + optional)
+        return lo, hi
+
+    def quantile(values, probability):
+        ordered = sorted(values)
+        pos = (len(ordered) - 1) * probability
+        left = int(pos)
+        right = min(left + 1, len(ordered) - 1)
+        return ordered[left] + (ordered[right] - ordered[left]) * (pos - left)
+
+    # Observed contrasts: stratum means over eligible roots, overall = mean of six.
+    observed_bounds = {}
+    for name in COMPARATORS:
+        per_stratum = []
+        for clusters in groups:
+            eligible = [c[name] for c in clusters if c["eligibility"] == "eligible"]
+            per_stratum.append(mean_bounds(eligible))
+        observed_bounds[name] = tuple(
+            sum(s[i] for s in per_stratum) / len(per_stratum) for i in range(2))
+
+    # Frozen bootstrap: seed 2611161401, 5000 draws, percentile envelope.
+    seed, replicates, confidence = 2611161401, 5000, 0.95
+    rng = random.Random(seed)
+    samples = {name: {"lower": [], "upper": []} for name in COMPARATORS}
+    empty_by_stratum = [0] * 6
+    for _ in range(replicates):
+        endpoints = {name: [0.0, 0.0] for name in COMPARATORS}
+        for index, group in enumerate(groups):
+            draw = [group[rng.randrange(len(group))] for _ in group]
+            required = [row for row in draw if row["eligibility"] == "eligible"]
+            optional = sum(row["eligibility"] == "eligibility_unknown" for row in draw)
+            if not required:
+                empty_by_stratum[index] += 1
+            for name in COMPARATORS:
+                if not required:
+                    lower, upper = -1.0, 1.0
+                else:
+                    lower, upper = map(float, mean_bounds(
+                        [row[name] for row in required], optional))
+                endpoints[name][0] += lower / 6
+                endpoints[name][1] += upper / 6
+        for name, (lower, upper) in endpoints.items():
+            samples[name]["lower"].append(lower)
+            samples[name]["upper"].append(upper)
+    tail = (1 - confidence) / 2
+    boot_contrasts = {}
+    for name in COMPARATORS:
+        boot_contrasts[name] = {
+            "lower": min(float(observed_bounds[name][0]),
+                         quantile(samples[name]["lower"], tail)),
+            "upper": max(float(observed_bounds[name][1]),
+                         quantile(samples[name]["upper"], 1 - tail)),
+        }
+
+    reg_boot = final["statistics"]["bootstrap"]
+    checks += [
+        ("strata eligibility counts",
+         [{ "stratum": r["stratum"],
+            "eligibility": {k: r["root_eligibility"].get(k, 0) for k in ("eligible","excluded","eligibility_unknown")}}
+          for r in strata_report]
+         == [{"stratum": f"{s['nominal_time_epoch']}/{s['old_age']}",
+              "eligibility": s["root_eligibility"]} for s in reg_final_strata if s["primary_eligible"]],
+         [r["root_eligibility"] for r in strata_report]),
+        ("observed primary contrast", [float(x) for x in observed_bounds["primary"]]
+         == [final["statistics"]["contrasts"]["primary"]["lower"],
+             final["statistics"]["contrasts"]["primary"]["upper"]],
+         [float(x) for x in observed_bounds["primary"]]),
+        ("observed sequence_vs_first contrast", [float(x) for x in observed_bounds["sequence_vs_first"]]
+         == [final["statistics"]["contrasts"]["sequence_vs_first"]["lower"],
+             final["statistics"]["contrasts"]["sequence_vs_first"]["upper"]],
+         [float(x) for x in observed_bounds["sequence_vs_first"]]),
+        ("bootstrap seed/replicates/unit",
+         reg_boot["seed"] == seed and reg_boot["replicates_completed"] == replicates
+         and reg_boot["independent_planned_roots"] == 24,
+         f"{seed}/{replicates}/24"),
+        ("bootstrap empty draws by stratum (bit-exact rng order)",
+         empty_by_stratum == reg_boot["empty_conditional_draws_by_primary_stratum"],
+         f"{empty_by_stratum} vs {reg_boot['empty_conditional_draws_by_primary_stratum']}"),
+        ("bootstrap primary endpoints",
+         boot_contrasts["primary"] == reg_boot["contrasts"]["primary"],
+         f"{boot_contrasts['primary']} vs {reg_boot['contrasts']['primary']}"),
+        ("bootstrap sequence_vs_first endpoints",
+         boot_contrasts["sequence_vs_first"] == reg_boot["contrasts"]["sequence_vs_first"],
+         f"{boot_contrasts['sequence_vs_first']} vs {reg_boot['contrasts']['sequence_vs_first']}"),
+    ]
+    for row in strata_report:
+        key = row["stratum"]
+        reg = reg_strata[key]
+        for arm in COMPARED_ARMS:
+            got, want = row[arm], reg[arm]
+            checks.append(
+                (f"stratum {key} {arm} matched",
+                 got["matched_heads"] == want["matched_heads"]
+                 and got["matched_roots"] == want["matched_roots"],
+                 f"{got['matched_heads']}h/{got['matched_roots']}r"))
+            checks.append(
+                (f"stratum {key} {arm} outcome_pairs",
+                 got["outcome_pairs"] == want["outcome_pairs"], got["outcome_pairs"]))
+            checks.append(
+                (f"stratum {key} {arm} opposite-head roots",
+                 got["roots_with_opposite_head_outcomes"]
+                 == want["roots_with_opposite_head_outcomes"],
+                 got["roots_with_opposite_head_outcomes"]))
+
     ok = all(c[1] for c in checks)
     result = {
         "status": "REPRODUCTION_PASS" if ok else "REPRODUCTION_FAIL",
@@ -240,6 +407,16 @@ def main() -> int:
                 "tie_fraction": label_counts["tie"] / eligible_primary,
                 "strata_with_nonzero": len(nonzero_strata),
                 "split_support": {k: dict(v) for k, v in split_support.items()},
+            },
+            "strata_matched_tables": strata_report,
+            "bootstrap": {
+                "seed": seed,
+                "replicates_completed": replicates,
+                "confidence": confidence,
+                "method": "stdlib random.Random stratified whole-root draws, Fraction means, percentile envelope",
+                "empty_conditional_draws_by_primary_stratum": empty_by_stratum,
+                "observed_bounds": {n: [float(x) for x in b] for n, b in observed_bounds.items()},
+                "contrasts": boot_contrasts,
             },
         },
         "registered": {

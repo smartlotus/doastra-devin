@@ -9,16 +9,16 @@
     },
     "normalized_cells_per_arm": {
       "COMPLETE_NEW_PREFIX": 43,
-      "NEW_FIRST_ACTION_ONLY": 43,
-      "COMPLETE_OLD_TAIL": 43
+      "COMPLETE_OLD_TAIL": 43,
+      "NEW_FIRST_ACTION_ONLY": 43
     },
     "matched_vs_COMPLETE_NEW_PREFIX": {
       "NEW_FIRST_ACTION_ONLY": {
         "matched_heads": 43,
         "matched_roots": 22,
         "outcome_pairs": {
-          "SUCCESS/SUCCESS": 13,
           "TIMEOUT/TIMEOUT": 19,
+          "SUCCESS/SUCCESS": 13,
           "TIMEOUT/SUCCESS": 3,
           "SUCCESS/TIMEOUT": 6,
           "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
@@ -28,11 +28,11 @@
         "matched_heads": 43,
         "matched_roots": 22,
         "outcome_pairs": {
-          "SUCCESS/SUCCESS": 15,
           "TIMEOUT/TIMEOUT": 20,
+          "SUCCESS/SUCCESS": 15,
           "SUCCESS/TIMEOUT": 4,
-          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
-          "TIMEOUT/SUCCESS": 2
+          "TIMEOUT/SUCCESS": 2,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
         }
       }
     },
@@ -42,8 +42,8 @@
           "matched_heads": 35,
           "matched_roots": 18,
           "outcome_pairs": {
-            "SUCCESS/SUCCESS": 8,
             "TIMEOUT/TIMEOUT": 16,
+            "SUCCESS/SUCCESS": 8,
             "TIMEOUT/SUCCESS": 3,
             "SUCCESS/TIMEOUT": 6,
             "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
@@ -54,11 +54,11 @@
           "matched_heads": 35,
           "matched_roots": 18,
           "outcome_pairs": {
-            "SUCCESS/SUCCESS": 10,
             "TIMEOUT/TIMEOUT": 17,
+            "SUCCESS/SUCCESS": 10,
             "SUCCESS/TIMEOUT": 4,
-            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
-            "TIMEOUT/SUCCESS": 2
+            "TIMEOUT/SUCCESS": 2,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
           },
           "roots_with_opposite_head_outcomes": 2
         }
@@ -81,6 +81,204 @@
         },
         "held_out": {
           "tie": 4
+        }
+      }
+    },
+    "strata_matched_tables": [
+      {
+        "stratum": "24/1",
+        "planned_roots": 4,
+        "root_eligibility": {
+          "eligible": 4
+        },
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 4,
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 1
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 5,
+            "SUCCESS/SUCCESS": 3
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "24/2",
+        "planned_roots": 4,
+        "root_eligibility": {
+          "eligible": 3,
+          "excluded": 1
+        },
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 7,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 3,
+            "SUCCESS/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 7,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 2,
+            "SUCCESS/SUCCESS": 2,
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 1
+        }
+      },
+      {
+        "stratum": "24/3",
+        "planned_roots": 4,
+        "root_eligibility": {
+          "eligible": 4
+        },
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "SUCCESS/SUCCESS": 4,
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 8,
+          "matched_roots": 4,
+          "outcome_pairs": {
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "SUCCESS/SUCCESS": 4,
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "120/1",
+        "planned_roots": 4,
+        "root_eligibility": {
+          "eligible": 2,
+          "excluded": 2
+        },
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 4,
+          "matched_roots": 2,
+          "outcome_pairs": {
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/TIMEOUT": 2,
+            "TIMEOUT/TIMEOUT": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 4,
+          "matched_roots": 2,
+          "outcome_pairs": {
+            "TIMEOUT/SUCCESS": 1,
+            "SUCCESS/TIMEOUT": 2,
+            "TIMEOUT/TIMEOUT": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        }
+      },
+      {
+        "stratum": "120/2",
+        "planned_roots": 4,
+        "root_eligibility": {
+          "eligible": 3,
+          "excluded": 1
+        },
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 6,
+          "matched_roots": 3,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 4,
+            "SUCCESS/TIMEOUT": 1,
+            "TIMEOUT/SUCCESS": 1
+          },
+          "roots_with_opposite_head_outcomes": 1
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 6,
+          "matched_roots": 3,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 5,
+            "SUCCESS/SUCCESS": 1
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      },
+      {
+        "stratum": "120/3",
+        "planned_roots": 4,
+        "root_eligibility": {
+          "excluded": 3,
+          "eligible": 1
+        },
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 2,
+          "matched_roots": 1,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 2,
+          "matched_roots": 1,
+          "outcome_pairs": {
+            "TIMEOUT/TIMEOUT": 2
+          },
+          "roots_with_opposite_head_outcomes": 0
+        }
+      }
+    ],
+    "bootstrap": {
+      "seed": 2611161401,
+      "replicates_completed": 5000,
+      "confidence": 0.95,
+      "method": "stdlib random.Random stratified whole-root draws, Fraction means, percentile envelope",
+      "empty_conditional_draws_by_primary_stratum": [
+        0,
+        20,
+        0,
+        314,
+        28,
+        1551
+      ],
+      "observed_bounds": {
+        "primary": [
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        "sequence_vs_first": [
+          0.06944444444444445,
+          0.06944444444444445
+        ]
+      },
+      "contrasts": {
+        "primary": {
+          "lower": -0.16666666666666666,
+          "upper": 0.25
+        },
+        "sequence_vs_first": {
+          "lower": -0.22239583333333257,
+          "upper": 0.3333333333333333
         }
       }
     }
@@ -196,8 +394,8 @@
       "pass": true,
       "detail": {
         "COMPLETE_NEW_PREFIX": 43,
-        "NEW_FIRST_ACTION_ONLY": 43,
-        "COMPLETE_OLD_TAIL": 43
+        "COMPLETE_OLD_TAIL": 43,
+        "NEW_FIRST_ACTION_ONLY": 43
       }
     },
     {
@@ -208,7 +406,7 @@
     {
       "check": "NEW_FIRST_ACTION_ONLY outcome_pairs match diagnostic",
       "pass": true,
-      "detail": "{'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+      "detail": "{'TIMEOUT/TIMEOUT': 19, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
     },
     {
       "check": "COMPLETE_OLD_TAIL matched heads/roots",
@@ -218,7 +416,7 @@
     {
       "check": "COMPLETE_OLD_TAIL outcome_pairs match diagnostic",
       "pass": true,
-      "detail": "{'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'SUCCESS/TIMEOUT': 4, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+      "detail": "{'TIMEOUT/TIMEOUT': 20, 'SUCCESS/SUCCESS': 15, 'SUCCESS/TIMEOUT': 4, 'TIMEOUT/SUCCESS': 2, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
     },
     {
       "check": "complete-coverage heads == 43 ELIGIBLE cuts",
@@ -282,7 +480,7 @@
     {
       "check": "primary NEW_FIRST_ACTION_ONLY outcome_pairs",
       "pass": true,
-      "detail": "{'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+      "detail": "{'TIMEOUT/TIMEOUT': 16, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
     },
     {
       "check": "primary NEW_FIRST_ACTION_ONLY opposite-head roots",
@@ -302,7 +500,7 @@
     {
       "check": "primary COMPLETE_OLD_TAIL outcome_pairs",
       "pass": true,
-      "detail": "{'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'SUCCESS/TIMEOUT': 4, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+      "detail": "{'TIMEOUT/TIMEOUT': 17, 'SUCCESS/SUCCESS': 10, 'SUCCESS/TIMEOUT': 4, 'TIMEOUT/SUCCESS': 2, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
     },
     {
       "check": "primary COMPLETE_OLD_TAIL opposite-head roots",
@@ -313,6 +511,294 @@
       "check": "primary COMPLETE_OLD_TAIL six-observation identity 35-1=34",
       "pass": true,
       "detail": "35-1=34"
+    },
+    {
+      "check": "strata eligibility counts",
+      "pass": true,
+      "detail": [
+        {
+          "eligible": 4
+        },
+        {
+          "eligible": 3,
+          "excluded": 1
+        },
+        {
+          "eligible": 4
+        },
+        {
+          "eligible": 2,
+          "excluded": 2
+        },
+        {
+          "eligible": 3,
+          "excluded": 1
+        },
+        {
+          "excluded": 3,
+          "eligible": 1
+        }
+      ]
+    },
+    {
+      "check": "observed primary contrast",
+      "pass": true,
+      "detail": [
+        0.041666666666666664,
+        0.041666666666666664
+      ]
+    },
+    {
+      "check": "observed sequence_vs_first contrast",
+      "pass": true,
+      "detail": [
+        0.06944444444444445,
+        0.06944444444444445
+      ]
+    },
+    {
+      "check": "bootstrap seed/replicates/unit",
+      "pass": true,
+      "detail": "2611161401/5000/24"
+    },
+    {
+      "check": "bootstrap empty draws by stratum (bit-exact rng order)",
+      "pass": true,
+      "detail": "[0, 20, 0, 314, 28, 1551] vs [0, 20, 0, 314, 28, 1551]"
+    },
+    {
+      "check": "bootstrap primary endpoints",
+      "pass": true,
+      "detail": "{'lower': -0.16666666666666666, 'upper': 0.25} vs {'lower': -0.16666666666666666, 'upper': 0.25}"
+    },
+    {
+      "check": "bootstrap sequence_vs_first endpoints",
+      "pass": true,
+      "detail": "{'lower': -0.22239583333333257, 'upper': 0.3333333333333333} vs {'lower': -0.22239583333333257, 'upper': 0.3333333333333333}"
+    },
+    {
+      "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 4,
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/SUCCESS": 2,
+        "SUCCESS/TIMEOUT": 1
+      }
+    },
+    {
+      "check": "stratum 24/1 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/1 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/1 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 5,
+        "SUCCESS/SUCCESS": 3
+      }
+    },
+    {
+      "check": "stratum 24/1 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/2 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "7h/4r"
+    },
+    {
+      "check": "stratum 24/2 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 3,
+        "SUCCESS/SUCCESS": 2,
+        "SUCCESS/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/2 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/2 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "7h/4r"
+    },
+    {
+      "check": "stratum 24/2 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 2,
+        "SUCCESS/SUCCESS": 2,
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/2 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+        "SUCCESS/SUCCESS": 4,
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/3 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 24/3 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "8h/4r"
+    },
+    {
+      "check": "stratum 24/3 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+        "SUCCESS/SUCCESS": 4,
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 24/3 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "4h/2r"
+    },
+    {
+      "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/TIMEOUT": 2,
+        "TIMEOUT/TIMEOUT": 1
+      }
+    },
+    {
+      "check": "stratum 120/1 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 120/1 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "4h/2r"
+    },
+    {
+      "check": "stratum 120/1 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/SUCCESS": 1,
+        "SUCCESS/TIMEOUT": 2,
+        "TIMEOUT/TIMEOUT": 1
+      }
+    },
+    {
+      "check": "stratum 120/1 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 120/2 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "6h/3r"
+    },
+    {
+      "check": "stratum 120/2 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 4,
+        "SUCCESS/TIMEOUT": 1,
+        "TIMEOUT/SUCCESS": 1
+      }
+    },
+    {
+      "check": "stratum 120/2 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "stratum 120/2 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "6h/3r"
+    },
+    {
+      "check": "stratum 120/2 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 5,
+        "SUCCESS/SUCCESS": 1
+      }
+    },
+    {
+      "check": "stratum 120/2 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/3 NEW_FIRST_ACTION_ONLY matched",
+      "pass": true,
+      "detail": "2h/1r"
+    },
+    {
+      "check": "stratum 120/3 NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 120/3 NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "stratum 120/3 COMPLETE_OLD_TAIL matched",
+      "pass": true,
+      "detail": "2h/1r"
+    },
+    {
+      "check": "stratum 120/3 COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": {
+        "TIMEOUT/TIMEOUT": 2
+      }
+    },
+    {
+      "check": "stratum 120/3 COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 0
     }
   ],
   "scope": "Offline recomputation from bundled accepted compact evidence only. PARENT_SUCCESS/INVALID_INITIAL cells (63 of 192 planned) are not vendored as journal rows; raw command/pose journals remain in the authorized Drive archives. No provider queries."
