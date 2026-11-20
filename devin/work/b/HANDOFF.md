@@ -72,6 +72,14 @@ Proven by `test_comparator.py` (now 28 assertions, ALL PASS): both packaged audi
 
 `check_root03_observation.py --xcheck <receipt>` now consumes an external Drive metadata x-check. Against R0's `devin/work/r0/ROOT03_ARCHIVE_DRIVE_XCHECK.json` (on codex/devin-r0) the observation-declared archive identity is cross-validated: `DRIVE_METADATA_XCHECK_PASS`, identity_match true (file_id, 2,119,680 bytes, sha256 `9e178df7…`). The prior "observation-declared only" caveat is closed for the archive; all row-level items still await the real `INDEPENDENT_AUDIT.json`. Queue exhausted — root_03 audit is the only open dependency; `validate_root_audit.py` is the drop-in gate when it lands.
 
+## Package 7: b_runtime consistency sweep
+
+`devin/work/b/check_b_runtime_consistency.py` builds a claim graph over every JSON in `devin/evidence/b_runtime/` plus DRIVE_INDEX group "b" entries — archive claims (file_id/sha256/bytes), endpoint/notebook_uuid, terminal states, and observed-vs-cap counts (row internals excluded; cap-vs-observed separated by parent key). Report: `devin/work/b/b_runtime_consistency.json` — **0 conflicts**, all overlapping declarations agree; 17 declared-only claims (root_03's observation block, causal-prefix endpoint, root_01 failed-transport endpoint); cumulative charges within total caps. A tampered index entry is reported as a conflict. `test_comparator.py` now 40 assertions, ALL PASS.
+
+## Package 8: root_03 audit runbook
+
+`devin/work/b/ROOT03_AUDIT_RUNBOOK.md` — drop-in instructions: audit lands at `devin/evidence/b_runtime/root_03/INDEPENDENT_AUDIT.json`; gate via `audit_ledger.py --gate`; regenerate `AUDIT_LEDGER.json` → 24/64 on PASS.
+
 ## Next decisive question
 
 Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.

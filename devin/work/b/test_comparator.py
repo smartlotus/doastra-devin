@@ -20,6 +20,9 @@ COMPARATOR = REPO_ROOT / "devin/work/b/compare_root.py"
 EVIDENCE = REPO_ROOT / "devin/evidence/b_runtime"
 PY = sys.executable
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_b_runtime_consistency as sweep_mod  # noqa: E402
+
 
 def run(root_dir):
     proc = subprocess.run(
@@ -249,6 +252,36 @@ def main():
         expect(proc.returncode == 2
                and binding["roots"][0]["substituted_arms"] == ["reflected_sibling"],
                "roster binding: substituted arm reported")
+
+    # check_b_runtime_consistency.py: claim-graph sweep incl. tampered index.
+    sweep = REPO_ROOT / "devin/work/b/check_b_runtime_consistency.py"
+    proc = subprocess.run([PY, str(sweep)], capture_output=True, text=True,
+                          cwd=REPO_ROOT, check=False)
+    consistency = json.loads(proc.stdout)
+    expect(proc.returncode == 0 and consistency["pass"]
+           and consistency["conflicts"] == [],
+           "consistency sweep: no conflicts across b_runtime + DRIVE_INDEX")
+    expect(consistency["caps"]["within_caps"],
+           "consistency sweep: cumulative charges within total caps")
+    with tempfile.TemporaryDirectory() as tmp:
+        idx = json.loads((REPO_ROOT / "devin/evidence/DRIVE_INDEX.json")
+                         .read_text())
+        idx["files"] = [f for f in idx["files"]
+                        if f.get("group") != "b"
+                        or f.get("label") != "root_02"]
+        idx["files"].append({"file_id": "WRONG", "bytes": 409600,
+                             "sha256": "00" * 32, "group": "b",
+                             "label": "root_02"})
+        real_index = sweep_mod.DRIVE_INDEX_PATH
+        sweep_mod.DRIVE_INDEX_PATH = Path(tmp) / "INDEX.json"
+        sweep_mod.DRIVE_INDEX_PATH.write_text(json.dumps(idx))
+        report = sweep_mod.check_consistency(sweep_mod.json.loads(
+            sweep_mod.PLAN_PATH.read_text()))
+        sweep_mod.DRIVE_INDEX_PATH = real_index
+        expect(not report["pass"]
+               and any(c["subject"] == "root_02" and c["field"] == "obs.file_id"
+                       for c in report["conflicts"]),
+               "consistency sweep: tampered index entry reported as conflict")
 
     print("ALL COMPARATOR CHECKS PASS")
     return 0
