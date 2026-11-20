@@ -8,7 +8,18 @@
         └────────── 升级事项（Issue） ◀──────┘
 ```
 
-- **架构师**拥有计划、任务书、`sprint/pipeline.json`、`sprint/lib`、`sprint/tools`，处理升级事项，抽查已验收的包。
+例行验收只有一条命令：`python3 -B sprint/tools/coordinate.py --pr <PR号>`。它在 `main` 的检出里运行，只读交付内容、不运行它，然后完成评论、合入、派发本线的下一个包、记账、开人工事项，并把 `state.json` 与 `STATUS.md` 提交到 `main`。同一个提交不会被重复裁决。
+
+谁来运行这条命令：
+- **GitHub Actions 工作流**（模板在 `sprint/tools/sprint-coordinator.workflow.yml`）。装好后，任何标题以 `[sprint/<线>] <包号>` 开头的 PR 一打开或一有新推送就自动运行。安装需要仓库所有者授权一次（见未结的人工事项）；装好之前这条路不存在。
+- **R0**。每次醒来，对每个还没有针对当前提交的 `[COORDINATOR]` 评论的冲刺 PR 运行它。
+- **架构师**，在两者都没反应时兜底。
+
+`state.json` 只由这条命令写入。R0 只可以改其中的 `sessions`、`pending_dispatch` 和 `colab.balance_last`。
+
+除此之外 **R0 负责命令做不了的事**：建立和更换执行对话、把跨线派发送达、跟进人工事项。
+
+- **架构师**拥有计划、任务书、`sprint/pipeline.json`、`sprint/lib`、`sprint/tools`、工作流，处理升级事项，抽查已验收的包。
 - **协调员**按本手册循环：验收、合入、派发、记账、升级。协调员不做科研判断，不改门槛，不改计划。
 - **执行对话**只做任务书里的工作包。
 
@@ -21,7 +32,15 @@
 3. 唤醒以事件为主：控制 PR 上的新评论、执行对话的回复通知。另设一个兜底自检，仅在有包处于进行中时每 4 小时一次；没有进行中的包、或所有未完成的包都在等人工时，停掉自检，等评论唤醒。不要用更密的轮询。
 4. 向三个执行对话说明：协议已更新，重读 `sprint/PROTOCOL.md`，交付后到控制 PR 评论。
 
-## 每次醒来执行的循环
+## R0 每次醒来做什么
+
+1. 读 `main` 上的 `sprint/state.json`。`pending_dispatch` 里的每一项是工作流已经决定、但可能还没送达的跨线派发：给对应执行对话发消息“做工作包 X，任务书见其线的 BRIEF.md，先合并最新 `main`”，送达后从 `pending_dispatch` 删掉该项并提交。
+2. 对每个未合入、标题以 `[sprint/` 开头、且当前提交还没有 `[COORDINATOR]` 评论的 PR，运行 `python3 -B sprint/tools/coordinate.py --pr <PR号>`。命令报错时才用下面的手动循环裁决这一个 PR，并在控制 PR 报告。
+3. 用 `colab usage` 读一次余额，写入 `state.json` 的 `colab.balance_last`。
+4. 检查未结的 `[needs-human]` 事项：有了答复就执行答复、解除对应的 `blocked`；没有答复就不动。
+5. 某执行对话 6 小时没有任何提交，且 `in_flight` 里有它的包：发消息询问，1 小时后仍无响应就升级。
+
+## 手动循环（仅在 `coordinate.py` 报错时使用）
 
 所有判断用 `main` 上的工具，在一份干净的 `origin/main` 检出里运行，绝不运行执行线分支里的代码。
 
