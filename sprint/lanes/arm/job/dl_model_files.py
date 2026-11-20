@@ -36,6 +36,7 @@ def fetch(token_path, final_dir):
     for name, (fid, size, sha) in FILES.items():
         dst, tmp = out / name, out / (name + ".part")
         have = tmp.stat().st_size if tmp.exists() else 0
+        done = False
         for tries in range(12):
             try:
                 req = urllib.request.Request(
@@ -50,10 +51,15 @@ def fetch(token_path, final_dir):
                             break
                         f.write(b)
                         have += len(b)
-                break
+                if have >= size:
+                    done = True
+                    break
+                print(f"[dl_model] {name} truncated at {have}/{size}, retrying", flush=True)
             except Exception as exc:
                 print(f"[dl_model] {name} retry {tries} {type(exc).__name__} have={have}", flush=True)
                 time.sleep(3)
+        if not done:
+            raise SystemExit(f"final_model {name}: download truncated at {have}/{size} bytes")
         tmp.rename(dst)
         got = hashlib.sha256(dst.read_bytes()).hexdigest()
         if dst.stat().st_size != size or got != sha:
