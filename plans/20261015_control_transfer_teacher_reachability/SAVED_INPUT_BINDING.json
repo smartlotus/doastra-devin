@@ -1,0 +1,99 @@
+{
+  "status": "PASS_SAVED_INPUT_BINDING_ONLY",
+  "created_utc": "2026-10-15T11:52:27.590574+00:00",
+  "source_contract_digest": "481491f1b634d08ac5298c1af4594ee28754e75fda275004de92c05b7358608c",
+  "cases": [
+    {
+      "key": "6101|recovery|2161015004",
+      "root_seed": 2161015004,
+      "cut_step": 360,
+      "maximum_new_controls": 640,
+      "maximum_h6_queries": 107,
+      "native_data_bytes": 17515456,
+      "native_data_sha256": "cf2fb9b1c79de223a1a99f56154e4117399cbe7bdac1cdf0ba6750c449dfd3df",
+      "input_sha256": "01b51a3eda884b132d6fbbbb7de0dfeb8ed7f3602c5677b6721ec73935e2484e",
+      "distance_m": 0.02351700666751336,
+      "yaw_error_deg": 113.25868387451527,
+      "first_proposed_sampling_seed": 2060791316,
+      "control_success": false,
+      "candidate_success": false
+    },
+    {
+      "key": "6102|recovery|2161015008",
+      "root_seed": 2161015008,
+      "cut_step": 300,
+      "maximum_new_controls": 700,
+      "maximum_h6_queries": 117,
+      "native_data_bytes": 17515456,
+      "native_data_sha256": "99c96b11cd5d016bab9d101f6bc990b8abfd98e977c82ab613f6b36436e6715b",
+      "input_sha256": "b410122d5474c034d9807eba4b4f5c90e86851f487f0c073469207e48634b73e",
+      "distance_m": 0.021565074444620067,
+      "yaw_error_deg": 37.017428561347046,
+      "first_proposed_sampling_seed": 672047023,
+      "control_success": false,
+      "candidate_success": false
+    }
+  ],
+  "files": {
+    "research/control_induced_transfer/native_entry.py": "b3ee432c0df56209f8a458a690eadbc22d24cf5e97c264c6371a4e418be688f5",
+    "research/teacher_state_effect/branch.py": "939943b785b02b573db8f8b575d3050fdf5782c906465edbc0c75627e2a50dc9",
+    "research/rotation_reference/runner.py": "582a751d9e84688e6691a40777972ed7989cb519ce3b47cb73029787696110d6",
+    "research/student636_points_run.py": "e194599df35c5562c545fbcfa1cc1889c28194e8bad8e9b47152a5a497473d43",
+    "runs/control_induced_transfer_20261015/units/sources/8cb22db9b21f3011d107fc9087198fefc79c02ad9a780be8e437335003b5e8ea.json": "8cc9eddffd66b551f66d3249e685cdeb313974b2aa470c0bc9ae8349854f6225",
+    "runs/control_induced_transfer_20261015/units/sources/8cb22db9b21f3011d107fc9087198fefc79c02ad9a780be8e437335003b5e8ea.npz": "bb9e8f37c60e353f43060162e9100da7a182a27a900ded6821150592b65cbbf0",
+    "runs/control_induced_transfer_20261015/units/cuts/8cb22db9b21f3011d107fc9087198fefc79c02ad9a780be8e437335003b5e8ea.json": "f83458e8b7ac431d8f38750b7e67c12099ea52b5807e10d8b888501f7564af1c",
+    "runs/control_induced_transfer_20261015/units/cuts/8cb22db9b21f3011d107fc9087198fefc79c02ad9a780be8e437335003b5e8ea.npz": "965895dc8e5193e19b89ee7f1a2a9a8d1ee08ac21f893918c1df05a6c88ba3a1",
+    "runs/control_induced_transfer_20261015/units/candidates/8cb22db9b21f3011d107fc9087198fefc79c02ad9a780be8e437335003b5e8ea.json": "ab55f9ab6c2407092f46b16b94c170374c9f569a7a0b0370400802632e6cbd4b",
+    "runs/control_induced_transfer_20261015/units/candidates/8cb22db9b21f3011d107fc9087198fefc79c02ad9a780be8e437335003b5e8ea.npz": "1cdfc379150413fa7a41e1a3fd580b77a92239b3d6ab1dd638b210ae0684c23f",
+    "runs/control_induced_transfer_20261015/units/sources/7d6253f501b369e73fa55654825e619d3d59f04b68705f82083331f4db91029d.json": "c34cb1b8cda31c6d9efd82429694724a0530b265c2c110475ddc469ed0f0865a",
+    "runs/control_induced_transfer_20261015/units/sources/7d6253f501b369e73fa55654825e619d3d59f04b68705f82083331f4db91029d.npz": "0ddec9a86f0d61cebf2826b6bee7d948c642ae6eeec29c30d67053aa826250b3",
+    "runs/control_induced_transfer_20261015/units/cuts/7d6253f501b369e73fa55654825e619d3d59f04b68705f82083331f4db91029d.json": "c7b61bb59c6c0af92da4d25a18228ef3688071badb1bc6fecee6333f45ded255",
+    "runs/control_induced_transfer_20261015/units/cuts/7d6253f501b369e73fa55654825e619d3d59f04b68705f82083331f4db91029d.npz": "82f175b1b000276a0ef02d65e545ff035681a965bf6007f4a937e2630e56e0eb",
+    "runs/control_induced_transfer_20261015/units/candidates/7d6253f501b369e73fa55654825e619d3d59f04b68705f82083331f4db91029d.json": "61e279bf5f4d2ac1aaceedcbcd4ea3d1f6db9491cc0dfd0c75296d5ce03f397a",
+    "runs/control_induced_transfer_20261015/units/candidates/7d6253f501b369e73fa55654825e619d3d59f04b68705f82083331f4db91029d.npz": "87899c3da73f63649413d47682e937578b04827b4a7c091728ba7621cab5998e",
+    "plans/20261015_control_induced_transfer/TRANSFER_CONTRACT_FROZEN.json": "4599c60e2a6db55188b5ad75070dccc88b37e3b2ee404a60d17c2c32e7a25ac7",
+    "runs/control_induced_transfer_20261015/RESULT.json": "cd3d980a02ef2d8c38126130eb22152d17e040bd024a633d3a03385807c59ce3",
+    "runs/control_induced_transfer_20261015/RAW_AUDIT.json": "01ae2c0aeef0823f2f5a145e89dcbccafc3e9708459e95c5286b2b6c406dfa0c",
+    "runs/control_induced_transfer_20261015/SOURCE_POOL_SEAL.json": "dff10763c1a501f15ae60a9400a1b7faedd0f475547a727c2715817a3c7dd17f",
+    "reports/deployment_direction_20261003/G05_PROTOCOL.json": "8322ac1a2654a8feff5990233e9d78ff8e3f9491c86211e02451a3b696dd0ca5",
+    "reports/control_transfer_teacher_reachability_20261015/prepare_saved_inputs.py": "898876aae9be27174582facac3f4416f692c724afb42a19e7856074789aa006d"
+  },
+  "teacher": {
+    "scheduler": "DDPM",
+    "nfe": 100,
+    "raw_shape": [
+      16,
+      2
+    ],
+    "served_slice": [
+      1,
+      7
+    ],
+    "weights_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "readonly_files": {
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\.gitattributes": "88023d0a029a0c409b30c03b689c68605b559f5cefe06376e4a26b38ed795269",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\config.json": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\model.safetensors": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_postprocessor.json": "3efed8e9bf3bf2d77d090a4ea2d278ea806f8ec07d90922ddcd30824510e6927",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_postprocessor_step_0_unnormalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_preprocessor.json": "aaf87d7915b08ff410b12b73242c3d2a8c5dd89660deed2c6dd0b069bedc2f60",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_preprocessor_step_3_normalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+      "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\README.md": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17"
+    }
+  },
+  "proposed_seed_rule": "SHA256(teacher weights SHA|root seed|cut step|absolute query step); first8 bytes little endian modulo(2^31-1)",
+  "executed": {
+    "model_forwards": 0,
+    "teacher_queries": 0,
+    "simulation_controls": 0,
+    "resets": 0,
+    "native_restores": 0,
+    "optimizer_updates": 0
+  },
+  "limits": [
+    "No new native restore/rerender performed; actual teacher-entry identity must be verified before its first query.",
+    "No proof that the teacher can recover either state.",
+    "Posthoc development cases; no independent confirmation or novelty claim.",
+    "Controller, pause/restore caps, wall-time budget and explicit launch authorization remain pending."
+  ]
+}

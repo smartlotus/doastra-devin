@@ -1,0 +1,691 @@
+{
+  "schema": "doastra.can.min_path.diag.v4",
+  "status": "FROZEN_CAN_MIN_PATH_DIAG_R4",
+  "job": "CAN_MIN_PATH_DIAG_R4",
+  "owner": "01a15680-b37d-7193-9190-f5410765f9a7",
+  "created_epoch": 1792587650.356102,
+  "authority": "DIRECT_HUMAN_01a15ede_c5a0_01a15edf_8748_20261021",
+  "parent_web": "b3r2_006_c1_memory_and_schedule_20261021",
+  "controls": 1,
+  "teacher_controls": 0,
+  "free_replay_controls": 0,
+  "conditions": [
+    {
+      "id": "x_negative",
+      "action": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "rgb_indices": {},
+  "cameras": [],
+  "engineering_seed": 20261021,
+  "tiny_xml": "<mujoco><option timestep=\"0.002\"/><worldbody><body><joint name=\"tiny_hinge\"/><geom type=\"sphere\" size=\"0.01\" mass=\"0.1\"/></body></worldbody></mujoco>",
+  "raw_xml_sha256": "38ab4b1c15e8d4c69f1bbe17382a1023eb77bebe0f415b1e9a949f45594055cf",
+  "joint_whitelist": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2"
+  ],
+  "assets": {
+    "textures/light-gray-floor-tile.png": {
+      "bytes": 73373,
+      "sha256": "a2aae4ba3b38c3ab9851eca9ad6e76cef9357ef75b3e9a4b280f694ca30acbc5"
+    },
+    "textures/steel-brushed.png": {
+      "bytes": 275192,
+      "sha256": "43f30e7a2d0e8085aa15f58623b1753a003f93e5fe336eeaf65c146f955a81d5"
+    },
+    "textures/light-gray-plaster.png": {
+      "bytes": 516639,
+      "sha256": "d0bdaf13b44ab6ef3122451f6b3853e40bdf20bb9be7662649683ba525dfe191"
+    },
+    "textures/light-wood.png": {
+      "bytes": 801173,
+      "sha256": "967be64bdb170d36283bc43c2ae5d525ec88f78bc837dc7d0efc9a28d68caad1"
+    },
+    "textures/dark-wood.png": {
+      "bytes": 239227,
+      "sha256": "5da8dbf7af06ecd251840aceec25fedcfa98267041cea289b2829c982e008dc3"
+    },
+    "textures/ceramic.png": {
+      "bytes": 1442030,
+      "sha256": "beef464a2aa9143ba6a25a44adcbfd1f1aff16c5969edbf08019b61025388402"
+    },
+    "textures/bread.png": {
+      "bytes": 518677,
+      "sha256": "22814a06ae3c7dc097801887e6aec97f830b7368b611cab56d1c4ad5ae57bddc"
+    },
+    "textures/cereal.png": {
+      "bytes": 542717,
+      "sha256": "aa0be8e701b41b3a7284bcd1e6e18adb541d007d00b2dbfe69772620bea790c8"
+    },
+    "textures/soda.png": {
+      "bytes": 627792,
+      "sha256": "2774d29c6c16e1a3b3156e6679897a1695127ec59463d2de1a7ffd7f11b41b4d"
+    },
+    "robots/panda/meshes/link0.stl": {
+      "bytes": 10084,
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    "robots/panda/meshes/link1.stl": {
+      "bytes": 625884,
+      "sha256": "d24e332dffccf260b91d05dde17c5998bb9559d37da8608a8ee5213d9661f603"
+    },
+    "robots/panda/meshes/link2.stl": {
+      "bytes": 15084,
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    "robots/panda/meshes/link3.stl": {
+      "bytes": 15084,
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    "robots/panda/meshes/link4.stl": {
+      "bytes": 15084,
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    "robots/panda/meshes/link5.stl": {
+      "bytes": 15084,
+      "sha256": "dd17e688c7870e722283525879643d53a74c0024d328b0e14b034b54c8b6c31a"
+    },
+    "robots/panda/meshes/link6.stl": {
+      "bytes": 10084,
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    "robots/panda/meshes/link7.stl": {
+      "bytes": 10084,
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_0.obj": {
+      "bytes": 358725,
+      "sha256": "ff032aa0aa3514c0820f8c07a676892fe5a7a85977ed3e4818d8ee8080cd8a2c"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_1.obj": {
+      "bytes": 122052,
+      "sha256": "d033464e59f40a3096d2d6cf7853afb5bdb258bf19accefa24fa040ea73763e2"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_2.obj": {
+      "bytes": 731627,
+      "sha256": "5f8782b8a222da3981d0c0108930fb8dadf44639a16bd85bc89cd7401ee5a766"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_3.obj": {
+      "bytes": 58037,
+      "sha256": "3fc91c0cd10c4aef9a493699fa83457c225d0854b28d55ccb0b47fe38f412f28"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_4.obj": {
+      "bytes": 256094,
+      "sha256": "f23819a788f7ce26965e540cef7a9bf5970ed99da3c1b875a91b0e544511e39d"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_5.obj": {
+      "bytes": 21416,
+      "sha256": "e8e5ff98258aaca852979fd62a39d929c1d726d9e6fa19f1acc030553cdf2ed3"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_6.obj": {
+      "bytes": 4495,
+      "sha256": "41be78cbdc6b0d401efe4fa630fe6924ee3312e294403aa35a4e18a70f99139e"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_7.obj": {
+      "bytes": 34000,
+      "sha256": "75e3a2661f6366bb6c665282cd77f18b0da09ec1eaa8df29617fccf279970f6f"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_8.obj": {
+      "bytes": 3621712,
+      "sha256": "d751e2ad68ca735b0c3b0f8f11f7364026fe64166ebf4aab69446d4465c6129d"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_9.obj": {
+      "bytes": 125294,
+      "sha256": "19817601101caeea79826ffe057ad0481b97f60e80870ee768fe32b6855ab9d2"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_10.obj": {
+      "bytes": 407944,
+      "sha256": "5d879fddef79581242c8d28bc4dea19759712f5d83820b9a7c8bf519035d52d3"
+    },
+    "robots/panda/obj_meshes/link0_vis/link0_vis_11.obj": {
+      "bytes": 24799,
+      "sha256": "1f47131b0f4a638b64065fa9d7fa0f6d196c7aa56ba717ce9d127d36a67338a5"
+    },
+    "robots/panda/obj_meshes/link1_vis/link1_vis.obj": {
+      "bytes": 3676668,
+      "sha256": "7e6cffc2656cac8c8faa9b43e41cba312b35519c9cc4c5bddd7159f14df50f2d"
+    },
+    "robots/panda/obj_meshes/link2_vis/link2_vis.obj": {
+      "bytes": 3713545,
+      "sha256": "42ada2805819bd9364e567e23b4c1b71b91d9ac02525598d823c14bf8d25dabd"
+    },
+    "robots/panda/obj_meshes/link3_vis/link3_vis_0.obj": {
+      "bytes": 3499294,
+      "sha256": "6a1f18e21663f2acea23752dcb79b2a8e8ae96ab286dd9d90de1d61c0dd87c0b"
+    },
+    "robots/panda/obj_meshes/link3_vis/link3_vis_1.obj": {
+      "bytes": 81340,
+      "sha256": "73ad9e69c96283cc865424a64e38b53b7cd4385a0ff9834cae91a258ab92cb97"
+    },
+    "robots/panda/obj_meshes/link3_vis/link3_vis_2.obj": {
+      "bytes": 98021,
+      "sha256": "9cd5a95e3599005bfc76e3700f1e3b3051efe07665b0ae6efbce75860a89e7f9"
+    },
+    "robots/panda/obj_meshes/link3_vis/link3_vis_3.obj": {
+      "bytes": 571618,
+      "sha256": "01f69ca50a96cceb1bc1a0fcb4de9a7fe2b5b11d1d2e2a5c445723acef7eb483"
+    },
+    "robots/panda/obj_meshes/link4_vis/link4_vis_0.obj": {
+      "bytes": 99644,
+      "sha256": "76f42fd26edf4a6b78b055d3b48c4df59cebb93ffc36fc6e6e6c8d441dbec3c9"
+    },
+    "robots/panda/obj_meshes/link4_vis/link4_vis_1.obj": {
+      "bytes": 3608854,
+      "sha256": "85907c1c058ea1133cd6cf5a23535a1b77257b4852c753e08cbf87f79c4003c2"
+    },
+    "robots/panda/obj_meshes/link4_vis/link4_vis_2.obj": {
+      "bytes": 566926,
+      "sha256": "a019f7f862b782af509f649050ef45354ff73642742dea7525d8e1369a07fd94"
+    },
+    "robots/panda/obj_meshes/link4_vis/link4_vis_3.obj": {
+      "bytes": 80397,
+      "sha256": "b0fcc4417a0680860ee11af60df227ecc328b4b1c66908b9872dedfa8620d992"
+    },
+    "robots/panda/obj_meshes/link5_vis/link5_vis_0.obj": {
+      "bytes": 907061,
+      "sha256": "e30aa36ca950b2b57ba695423ee30da5da662b1a70b72d1533c5cd435b88355d"
+    },
+    "robots/panda/obj_meshes/link5_vis/link5_vis_1.obj": {
+      "bytes": 45788,
+      "sha256": "1d4089d9f2d26ef677ff42b27a2cb4ba9691a8fcd19ac665ac5203b23d22b876"
+    },
+    "robots/panda/obj_meshes/link5_vis/link5_vis_2.obj": {
+      "bytes": 4535777,
+      "sha256": "c095257424ff95526d2ebab4f396833a2d77227e0d2b3bb899a0019d19c38c49"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_0.obj": {
+      "bytes": 181786,
+      "sha256": "ca3ca6f238a0ed1138bfd5d11982f610d96dfc98d2d663646f07fc4c2a3ea7b0"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_1.obj": {
+      "bytes": 23299,
+      "sha256": "a96dc760e3b8b0f6ab4e098248e4019e67ec9fcf404c6ab944e216dfc752e590"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_2.obj": {
+      "bytes": 10246,
+      "sha256": "bef85a944a58e7032a765cbb10445ac44450fe047f3fefe501e3a3ac90dd6caf"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_3.obj": {
+      "bytes": 15976,
+      "sha256": "a8f1f77b3978a16fcc8b4dd00af50431d1bca26576ef92f73d90d984dd188211"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_4.obj": {
+      "bytes": 18377,
+      "sha256": "0cf60228d09854089185c5bf9f23004603b3aef874b61b2b8dad7bdcc29178e1"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_5.obj": {
+      "bytes": 15690,
+      "sha256": "dfdcbfb610c052e2a4830fbc26a53ec99c0658ec3664a179c5471ff42d6a60de"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_6.obj": {
+      "bytes": 16884,
+      "sha256": "b13bafd7d8cee84a07e5a0667da8d1e1d9467112415332f23ef79c582421f8ce"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_7.obj": {
+      "bytes": 2464,
+      "sha256": "52d8f9cac4326716f46fad9aa1314491d377b1b36a374258a97aae196b006e51"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_8.obj": {
+      "bytes": 6323,
+      "sha256": "5e586f0aaa641cdae0d372bd2fb689600cf13fc629a52ba4ad6076bfa7b0834f"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_9.obj": {
+      "bytes": 16367,
+      "sha256": "3a3caf4c3596ff2661d559ee291a9ac7f66a6d943ebfcc417f229de72962d0dc"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_10.obj": {
+      "bytes": 462054,
+      "sha256": "915c2eedef0d04869814126a96da1ff70d1fc89fc65ac80021084b00cad5d757"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_11.obj": {
+      "bytes": 30999,
+      "sha256": "6edb35baa656d0b647541ab9de4706c4d471ec831e732955f9f4d347f4bc02fb"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_12.obj": {
+      "bytes": 4214,
+      "sha256": "5af3b6bdecc4de424eb0217627bf0f6185f126dbb0bc1a7fe39253f0a26f2907"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_13.obj": {
+      "bytes": 4327,
+      "sha256": "21dfaf6cb5f27a8593be82cee6ca3023e3829d5f2be5e30af54b5955ea87a554"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_14.obj": {
+      "bytes": 533553,
+      "sha256": "8aa89ae8b85fb54400771754d25d6813dfb41299821bc984f37498ac0d9cba14"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_15.obj": {
+      "bytes": 819438,
+      "sha256": "a9c3bcfb59c80b0e9f67c62775ea7564f1f11f55faf94b971c7fa2ee436e91bc"
+    },
+    "robots/panda/obj_meshes/link6_vis/link6_vis_16.obj": {
+      "bytes": 4284801,
+      "sha256": "0e76221e7c530dde22117afc57d95d48ddf30a5e586e3bd99ba6777a30b50e58"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_0.obj": {
+      "bytes": 1831721,
+      "sha256": "4a43571b6feb5dbb0b6f5b3d0a06f51f356371d27a10fc580c985107db16f2ac"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_1.obj": {
+      "bytes": 162840,
+      "sha256": "0fefd18ce20e90dac5ce7d181e676e6cf7504cca1f050c4d05c098169b417116"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_2.obj": {
+      "bytes": 280928,
+      "sha256": "44ae15f4a83bd36f4de3cce78e3f592c8a070ca1fd4539be3b1c58e21d8d8671"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_3.obj": {
+      "bytes": 164977,
+      "sha256": "08c6308530928ae7234edd1297039aff02b0d84d8bbfec8d01c5ab104fc4209b"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_4.obj": {
+      "bytes": 114146,
+      "sha256": "53e0bffb56a0fe9ebab0f43dc997512287ab14d8f9b2d77f1baf7f0c96367f59"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_5.obj": {
+      "bytes": 304295,
+      "sha256": "1fd161fb00e729732950770f20fb6e75c5a5ca1620bceac9d550c54f322d469d"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_6.obj": {
+      "bytes": 133885,
+      "sha256": "cd4f2b39adfd4857f922f3104fdd4cef01390265a5f2582c73d97f39dbc1755b"
+    },
+    "robots/panda/obj_meshes/link7_vis/link7_vis_7.obj": {
+      "bytes": 1058189,
+      "sha256": "f4f9e3c8532df4d1588e1c2ff82fae10facfb30a52329b7f595ee37d7bad6229"
+    },
+    "bases/meshes/rethink_mount/pedestal.stl": {
+      "bytes": 1647684,
+      "sha256": "f96ff12bfb347c77580e4392556b15e47ef7228711c45b0f1193b100af22866a"
+    },
+    "grippers/meshes/panda_gripper/hand.stl": {
+      "bytes": 10084,
+      "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed"
+    },
+    "grippers/meshes/panda_gripper/hand_vis.stl": {
+      "bytes": 353984,
+      "sha256": "fdeb1a924b8d0f1f997f47d6d8af102c7290a1d5144145efdc39501dc13f0fa1"
+    },
+    "grippers/meshes/panda_gripper/finger.stl": {
+      "bytes": 1684,
+      "sha256": "2d07a740392f3b9b0816f65d64fff9927d3d57c897870fc4b6ff9c56fff3a0c8"
+    },
+    "grippers/meshes/panda_gripper/finger_vis.stl": {
+      "bytes": 31284,
+      "sha256": "e49613148a74f1ba9b5793813078e5becf15833e0296073dc1c523508be35ae4"
+    },
+    "grippers/meshes/panda_gripper/finger_longer.stl": {
+      "bytes": 2884,
+      "sha256": "8857e33ee59c3a395c3036a11e4f1731c88c203c821bb03ca97737a2d04cba27"
+    },
+    "objects/meshes/milk.stl": {
+      "bytes": 12184,
+      "sha256": "e7880b8da658d7612990cbafa83fb8d358005319a5cab7be6db6993b4b830b6b"
+    },
+    "objects/meshes/bread.stl": {
+      "bytes": 5284,
+      "sha256": "7c6646bcf9ec086d972d4d89141e8bb8081f14170306376bae59d3be59a6ace2"
+    },
+    "objects/meshes/cereal.stl": {
+      "bytes": 5784,
+      "sha256": "fd415818056831cb6fa4b40112280f463de8624b06e23d188a7e0f83ae5be1df"
+    },
+    "objects/meshes/can.stl": {
+      "bytes": 47884,
+      "sha256": "cb459d8f0dcfc855aadc91815462d69ba58b4f5bcc289631043f17eccbf937d3"
+    },
+    "objects/meshes/milk.msh": {
+      "bytes": 26152,
+      "sha256": "92dbdf689a2fc2a46ddf3d5390cac3bde7fba9bfec642e6693acf205a201a40d"
+    },
+    "objects/meshes/cereal.msh": {
+      "bytes": 12328,
+      "sha256": "baee1abe4b11299a3cacab3db566273953f6444241c92a32ba3c8dcbf7fe8d5d"
+    },
+    "objects/meshes/can.msh": {
+      "bytes": 103264,
+      "sha256": "3a0e736201604130d47abe6f93e9173b11b1d49df6e2f7093537a435c061cbb8"
+    }
+  },
+  "input_files": {
+    "env_args.json": {
+      "bytes": 2104,
+      "sha256": "296468c9bd7e015eb2d795b4bdd39e6c64219b0ffe57e013147382f8752a322b"
+    },
+    "demo_1/MODEL_ORIGINAL.xml": {
+      "bytes": 46310,
+      "sha256": "38ab4b1c15e8d4c69f1bbe17382a1023eb77bebe0f415b1e9a949f45594055cf"
+    },
+    "demo_1/raw_action.npy": {
+      "bytes": 6736,
+      "sha256": "3a28509a78cc25c6ff60ca43e438b37576f28f36159a208f786edfc4458e5556"
+    },
+    "demo_1/raw_state_audit_only.npy": {
+      "bytes": 67152,
+      "sha256": "2737a8ddc4be886e3da8d49218dacec6bf7506feccc84b119565721de9fae8aa"
+    },
+    "demo_2/MODEL_ORIGINAL.xml": {
+      "bytes": 46310,
+      "sha256": "38ab4b1c15e8d4c69f1bbe17382a1023eb77bebe0f415b1e9a949f45594055cf"
+    },
+    "demo_2/raw_action.npy": {
+      "bytes": 6456,
+      "sha256": "3b050525eb322a49d816cffa689c8314a5fac1b438679fc4cc6ff8f4367a2319"
+    },
+    "demo_2/raw_state_audit_only.npy": {
+      "bytes": 64312,
+      "sha256": "0f01fb7c6edbc3599892e1c1e820643bb822132bb22faed0e3bcf89a0fe70caf"
+    }
+  },
+  "installed_source_files": {
+    "mujoco/renderer.py": "fe2df3b61b813dfe93f76c0d066aaf9181a739bff3f0fdfd342e1a12921cb399",
+    "mujoco/__init__.py": "f8e5b528617004b6215e16cb0c945faf1f8c7b5d798e5b92e3aabce19c838497",
+    "mujoco/osmesa/__init__.py": "3f3dd69f62d0362a5832387f5171ac56bdf0fc0c4e33e862c1bb5086fe0a26c0",
+    "OpenGL/platform/ctypesloader.py": "e01b523a054b7222ec062ec7eced097b659d6fcfb32ed340292d9e139b8b74b3",
+    "OpenGL/platform/osmesa.py": "7b06e76de289861adf72b656986cf2ffd4574b7c6c66c05ef13087d0ec65770d",
+    "robosuite/controllers/composite/composite_controller.py": "335147a75b4a7fca6b79456037723bfab953536a9fef60086532af20f6ce695e",
+    "robosuite/controllers/composite/composite_controller_factory.py": "94361e300c4174979d044e2bdc5e97649a4964a3613fc9622aea20314ee27a5c",
+    "robosuite/controllers/parts/controller.py": "dabc92411886895be495ca920459c00433f17be7240510872a6fd5c005545e20",
+    "robosuite/controllers/parts/controller_factory.py": "72158e6aef28494770af0ae0d8b4e1be3b88478d5e29da2856cef35d8299e7e3",
+    "robosuite/controllers/parts/arm/osc.py": "cb2c16d1128ea7ca78ebbb2a9a5440c6856ae8a3f3af370a4214858640fb1df5",
+    "robosuite/controllers/parts/gripper/gripper_controller.py": "8cd31a8683f9e6da11623f0aa83eab8a3678c165d4f1b86a1b47f17e9798f460",
+    "robosuite/controllers/parts/gripper/simple_grip.py": "2207911877d3416ae7dd247c948eeae9c684c511e92cb9dc5410668b40a90c4c",
+    "robosuite/environments/base.py": "c9fe873edd598f54db3e24146dac07d3ffbc91e0dc48774ad1e1925ba11e4d28",
+    "robosuite/environments/robot_env.py": "222042bea966aad1374ad6b478c254a50507d2e817adfeba4348c350a802ac03",
+    "robosuite/environments/manipulation/manipulation_env.py": "d38108ebb68f44d2f8c87fe15588c7d966acd995dd69ecc27941e8277a4a8809",
+    "robosuite/environments/manipulation/pick_place.py": "1abafb93f272c6ccda7f207b6c5c12c0c9b2f97087d60754dba402786c70c4ee",
+    "robosuite/models/base.py": "5bc7f3d8ca37ad1ff747942885981748d57717f269808cd194164f7b41c31a07",
+    "robosuite/models/grippers/gripper_model.py": "b4582d448add9f4726a343a257fa32932465360b2bbc0362665846828a1356cb",
+    "robosuite/models/grippers/panda_gripper.py": "df0449a9b003e9a019fad4ef59b435ae2b9accd2705026da041165dd99faab8d",
+    "robosuite/models/robots/robot_model.py": "aede2469d909d82d86a80a6bfad0928cf7dcd24d21b8163541726c7460acb392",
+    "robosuite/renderers/context/osmesa_context.py": "6bdfb87d115674de396892a7ed7d104abe374143166ad9770c2ed2bfd08e67a8",
+    "robosuite/robots/fixed_base_robot.py": "411e829051bb57197bba981c5337fd1854fd46b16792338a16cad3a19e2cfe1e",
+    "robosuite/robots/robot.py": "f55a83f0d1d26799cd5a1bd52756b5fd50a1a3fef396bcdbbdc68a03f0e7e85a",
+    "robosuite/utils/binding_utils.py": "418a67d8cb4af0ffe612a10511f6c15fe8c1f781d29941092bf964c81177e5de",
+    "robosuite/utils/control_utils.py": "c599f39eaae07b581155ec42c498cb3888cd3e50f72062bd1d2ff13b69e164b5",
+    "robosuite/utils/mjcf_utils.py": "6c905e9feaef447b8ea74ca91adc269f69edca2973a4526b284bf0214639ace7",
+    "robosuite/utils/observables.py": "83e7bc67745477d207c09c4a5eb86e280909b06531ab7346595a45a84200dcfd",
+    "robosuite/utils/transform_utils.py": "bd96a08eab2c7dc2dde6f9363ed3595b41105e70cde2dca6a6c2fed27160c445",
+    "robosuite/renderers/mjviewer/mjviewer_renderer.py": "4e213baf7f0a867e91ec616a03baf758a7bf7bf0126090baa996987375b639b0",
+    "OpenGL/__init__.py": "ba2435443911e23bc9033a366ba1e8e2e4160913c8e7952594ad1a18d7309f7d",
+    "OpenGL/version.py": "2ca66604493a62c1df1f685d6d175816fff6aa461e61f898afd4b3ad1e4e6d30",
+    "OpenGL/plugins.py": "a027253cfc0656512354026617f4ca595376186b45a93eaa95b4734d9dd75e2a",
+    "OpenGL/platform/__init__.py": "221133e4015d861f915c94461379bc4f83dc7fd66afe39758774bc756c2aa156",
+    "OpenGL/platform/baseplatform.py": "7636dbc27767d338077d91665077af12e09447335a07daf978450bf56e5ba9e0"
+  },
+  "source_files": {
+    "extensions/can_r2/min_path_worker_v4.py": "495b85aa5f72c9ba6312a0c69db25dae51656c9d8f8f72f91a57ca9b6d88150c",
+    "extensions/can_r2/min_path_core_v4.py": "c33db7dd3ea6e50ae403df6fea69d1c289a0875aa08f9bdcfc26396042c7d3ef",
+    "extensions/can_r2/c4_provider.py": "f733e7c4e2e06fe111b36723ae3f0ca907519fd0aab171c7c064b334a8624b67",
+    "extensions/can_r2/min_path_restore_v4.py": "707433d5ed5f93bbba72f91d4fddb2b8cbe0df51a61b92291364cb8d1ce69004",
+    "extensions/can_r2/min_path_supervisor_v4.py": "7cc4aacec2c758a15f599fecfde718c74eb58f6df616a4b288c78cf7fdd60048",
+    "extensions/can_r2/c3_local_loader.py": "95b6c330e76ddbe45730881c8efb433e061dc9b71f71c592590695873778d32c",
+    "extensions/can_r2/c3_osmesa_platform.py": "01bf00728b80f35de17113255886b5ea12fb7675689793ca62f78b76853d337c",
+    "extensions/can_r2/native_accounting.py": "64beb17061f745faac2428b9971c91bde3370086fec10e0f06c81c9355c0681b",
+    "extensions/can_r2/calibration.py": "8433477f40bb8130d8a7f142255237e45421ead0edb77c0e1d44c8efabbd1384",
+    "extensions/can_r2/camera_direction.py": "c443f18fa522e6df30ca0d48f0855a80566e004ee4f4698429dc5d7deaa100ed",
+    "research/p3a_integration_r1/__init__.py": "8a99c5f1c19820ad64bfed65b84bf175e2c2e3803d8362c2ce67b953d4bdcd88",
+    "research/p3a_integration_r1/io.py": "c49535df3b2cfccbd360d3174940d23623ceb097915a5ce2362ec4690c20bc47",
+    "research/p3a_integration_r1/transactions.py": "6f6bc81ce0109a9961f6bd1077527d8c94fc41bbcecaa4f987f11d93da5e504c",
+    "extensions/can_r2/min_path_drive_v2.py": "a8f7d5610835eb07fb61a0f686e1a28b7b4ec13a351030f8c73ce9f7e18b6834",
+    "extensions/can_r2/min_path_snapshot_v2.py": "0d627b1707ad23aba956a7b052d8c46e4c3cad3b33746aab9e7d8714164acabb",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa",
+    "extensions/can_r2/min_path_artifacts.py": "3f561c0d8cfdbb560a99d9314e02cae769431ce4dfdffaa0dc195ecaa1e487e0",
+    "extensions/can_r2/min_path_diagnostic_v3.py": "f5c39ea695bde49903d0bb19818eca715fd4eb10d0bcf68324fff63de49fbc52"
+  },
+  "call_caps": {
+    "model_factory": 5,
+    "data_factory": 4,
+    "physics": 25,
+    "split_step": 0,
+    "reset_data": 5,
+    "flat_get": 6,
+    "flat_set": 4,
+    "state_get": 4,
+    "state_set": 0,
+    "state_size": 1,
+    "model_state_get": 4,
+    "forward": 300,
+    "mass_matrix": 100,
+    "jacobian": 1000,
+    "name_query": 2000,
+    "callback_query": 20,
+    "mjr_context": 0,
+    "scene_factory": 0,
+    "gl_context": 0,
+    "render": 0,
+    "pixels": 0,
+    "scene_update": 0,
+    "render_setup": 0
+  },
+  "output_bytes": "NO_USER_CAP",
+  "ledger_bytes": "DERIVED_FROM_FIXED_NATIVE_CALL_RANGE",
+  "disk_floor_bytes": 0,
+  "checkpoint_max_bytes": "NO_USER_CAP",
+  "environment_drive_path": "/content/drive/MyDrive/doastraforgpt/can_r2_20261020/c1_recovery_v3_20261021/environment/db1accf72b29bcec5a89008f8d3edd48170f17a1b479070d34664e05400b9db2_ENVIRONMENT.tar",
+  "drive_run_root": "/content/drive/MyDrive/doastraforgpt/can_r2_20261020/c1_prerequisite_c_v1_20261021",
+  "success": "Component evidence collected; original gate verdict retained; no C1 promotion",
+  "action_alignment": "UNQUALIFIED",
+  "student": "NOT_MEASURED",
+  "raw_numeric_policy": "Directtime/qpos/qvel byteidentity before and afterforward; no state rounding or quaternion normalization to forcepass",
+  "rgb_policy": "84x84x3uint8/nonconstant; byteidenticalsamecontextrepeat;OpenGLorientationpreserved/nohistoricalRGBclaim",
+  "physical_transition_tolerance": "UNKNOWN; physicalresponsesdiagnosticonly",
+  "command_numeric_policy": {
+    "position_and_gripper": "1024*eps64*max(1,maxabs(reference))",
+    "orientation": "256*eps32*max(1,infnorm(reference)); exactsourcequat2matcastsfloat32",
+    "basis": "Shortboundednon-singularcommandalgebra, notphysicalerror; originalfloat64-onlycandidatefailedsourceCPUtestandpreserved"
+  },
+  "independent_start": "16canonicalresetrecipes:2baseline+14conditions; eachmj_resetData+deterministic_reset_internal+rawstateinject+forward+part.update+goalreset+zero-command(noenv.step)+fullsignature; unsupportedmemorytype/differentdigeststops",
+  "zero_action_controls": 0,
+  "zero_command_queries": 4,
+  "high_level_goal_calls": 5,
+  "checkpoint_policy": "Four reset component checkpoints before original gate plus one completed-control checkpoint; provider confirms each, no images",
+  "hook_scope": "Python-visibleAPIonly;Cinternalworkunobserved;destructorcleanupseparate;noPythonmjcbcallbacks",
+  "stop_on": [
+    "source/library/inputdrift",
+    "hookunsupportedbeforemodel",
+    "nativeexception/pendingUNKNOWN",
+    "caps/deadline/diskfloor",
+    "RGB/statecopymismatch",
+    "independent-startsignaturemismatch",
+    "goal/formatupdatefrequency!=1percontrol",
+    "commandalgebrafailure",
+    "checkpointwrite/readbackfailure",
+    "cleanupunraisableerror"
+  ],
+  "future_work_retained": [
+    "teacher/freevalidityandhiddenhistoricalmemory",
+    "externalphysicaltransitioncriterion",
+    "full180conversion",
+    "joint45/180recipeandsixmodels",
+    "registeredholdoutevaluation"
+  ],
+  "revision": "PRE_ALLOCATION_COUNT_AND_RELEASE_FIX_R3",
+  "parent_draft_sha256": "c08b18004c722b37289030f27208cf04b9a84bd88ef580200ab0c4b90b7df1ce",
+  "original_osmesa_library_path": "/content/doastra_can_c1_recovery_v3/system_prefix/usr/lib/x86_64-linux-gnu/libOSMesa.so.8.0.0",
+  "osmesa_library_sha256": "40e28f0f15c4cd13ad3c353509eb2fad79d8041528c59dc56d6e68fae8d1677a",
+  "restore_cache_bytes": "NO_USER_CAP",
+  "orientation_landmarks": [
+    "VisualMilk_g0",
+    "VisualBread_g0",
+    "VisualCereal_g0",
+    "VisualCan_g0",
+    "Milk_g0_visual",
+    "Bread_g0_visual",
+    "Cereal_g0_visual",
+    "Can_g0_visual",
+    "bin1_leg1_visual",
+    "bin1_leg2_visual",
+    "bin1_leg3_visual",
+    "bin1_leg4_visual",
+    "bin2_leg1_visual",
+    "bin2_leg2_visual",
+    "bin2_leg3_visual",
+    "bin2_leg4_visual"
+  ],
+  "orientation_minimum_pixels": 4,
+  "orientation_minimum_separation_pixels": 8,
+  "orientation_acceptance": "Existing identifiable geometry projections inside visible labelboundingboxes; maximum-separation eligible pair peraxis mustagreeinsign. NoXMLchange; insufficientlandmarks=>CAMERA_ORIENTATION_UNQUALIFIED.",
+  "cloud_state_policy": "Four original reset points; components provider-confirmed before original gate",
+  "callable_signature_policy": "Frozenactualsourcehash/qualname/code/defaults/closurecontents;admittedenv/robotreferenceidentitiesbyrole;nomemoryaddresshash;unknownmutableclosurefails",
+  "checkpoint_generations_max": 16,
+  "call_budget_derivation": {
+    "model_factory": "upper5; construction path3 expected",
+    "data_factory": "upper4; construction path2 expected",
+    "reset_data": "one XML reset + four recipes =5",
+    "flat_get": "two env setup + four recipes =6",
+    "flat_set": "four recipes =4",
+    "state_get": "four recipe reads =4",
+    "model_state_get": "four recipe reads =4",
+    "physics": "one env.step x25 =25",
+    "contexts": "zero",
+    "render": "zero"
+  },
+  "runtime_revision": "FINITE_SINGLE_LAYER_SAFE_GET_RETRIES_NO_MUTATION_RETRY_NO_SCIENTIFIC_CHANGE",
+  "original_c1_contract_sha256": "b6d6f74d4bc094ebe43afa6abd6700e812c3b53ae18e11442c8de4118eb36ca4",
+  "child_rss_soft_stop_bytes": 3221225472,
+  "explicit_neural_model_count": 0,
+  "training": 0,
+  "physics_per_control": 25,
+  "control_frequency_hz_source": "OLD_C1_PROTOCOL_REFERENCE.json verifiedrawHDF520Hz",
+  "superseded_entry_failure": "c4_local_prerequisite_v1/PREALLOCATION_FAILURE.json",
+  "owner_chat": "01a15680-b37d-7193-9190-f5410765f9a7",
+  "no_G2_or_render_prehistory": true,
+  "original_C4_result_immutable": true,
+  "native_admission": "Actual observed credential/provider expiry only; no user wall/CU cap",
+  "storage": {
+    "kind": "PUBLIC_DRIVE_API_V1",
+    "source_file": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py",
+    "source_sha256": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa",
+    "namespace_sha256": "c6784f5fae38f569651ccf4fa631e1e79da3653965be0841302700ff60da6d19",
+    "namespace_parent_id": "1qieLVVOBdmSlahWJSo4UP_JTg-5GXnVV",
+    "t0_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+    "environment": {
+      "file_id": "1SvlDOlx1gJMox31Ab_z_-EwqohOJpipr",
+      "bytes": 365117440,
+      "sha256": "db1accf72b29bcec5a89008f8d3edd48170f17a1b479070d34664e05400b9db2",
+      "tier": "UNIQUE_PATH_METADATA_BINDING_NOT_CONTENT_READBACK"
+    },
+    "token_private_path": "/content/.doastra_private/can_can_min_path_diag_v4/access_only.json"
+  },
+  "auxiliary_files": {
+    "DRIVE_NAMESPACE_CAN.json": {
+      "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/namespace-can.json",
+      "sha256": "c6784f5fae38f569651ccf4fa631e1e79da3653965be0841302700ff60da6d19"
+    },
+    "PUBLIC_T0_ADMISSION.json": {
+      "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+      "sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5"
+    }
+  },
+  "activation_mechanism": "Unchanged cold-start nested CLI exec; observability repair only, not claimed fixed",
+  "sdk_response_capture_policy": "Full SDK model_dump(mode=json,by_alias=True), protected private fsync and full-byte readback BEFORE sanitized proof/binding/alias; exact UUID GET same, no assign replay",
+  "max_allocations": 1,
+  "authorized_VM": "ONE_PRIMARY_ENDPOINT_FOR_THIS_DIAGNOSTIC_ATTEMPT",
+  "authorized_RPC": true,
+  "authorized_native": "EXACT_WORKLOAD_CAPS",
+  "authorized_training": 0,
+  "cloud_execution": "R0 CAN-MIN-PATH direct human scope; public actual quota/balance/source admission",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_daily_cutoff": "NOT_APPLICABLE",
+  "technical_no_progress_seconds": 605,
+  "future_small_training_batch": {
+    "status": "PREREGISTERED_NOT_QUALIFIED_NOT_EXPORTED",
+    "episode": "demo_1",
+    "rows": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw_source_sha256": "86961df85af1b9c6b9d4182a3755a8a4db6d0660cd550e45cca1f7accdb6d73d",
+    "use": "Only after actual minimum data/action/timing qualification; no held-out inputs/no synthetic update"
+  },
+  "credential_control_policy": "Runtime content/new work respects real expiry; controller-accountOAuth exactUUID GET/inventory/unassign remains available under technical request bounds after proxy expiry. Proxy is not VM lease.",
+  "artifact_policy": "Actual filesystem capacity and format-derived streaming reservations; fingerprint before raw; full provider archive and compact local proof",
+  "artifact_storage": "Actual disk capacity only, not inherited output/file/checkpoint quota",
+  "local_evidence": "Compact fingerprints/member index/ledger; full model bytes remain in independently-readback provider final archive",
+  "runtime_sources": {
+    "extensions/can_r2/min_path_control_v4.py": "5bbca51fce4914ac1cb6d35e16b936a787155534553ffda38ceff2f1ae745499",
+    "extensions/can_r2/min_path_cli_v4.py": "06403ee6c03cedf3f9bcb446aee074333e04fdd8424574bcd9556d5bb2c46e28",
+    "extensions/can_r2/min_path_deadline_v4.py": "a5a98ca3ea458ee273f4b21b42778385130b6ed1033f94b4dd4f3439a912bac5",
+    "extensions/can_r2/min_path_allocation_v4.py": "55ab984f0070dd5205fd4b4c4266d2806d38bb404efc2054bba740a37cd0bce9",
+    "extensions/can_r2/min_path_closeout_v4.py": "68e73e3f9b93ccb331f90a110d7e26e8373e1bb7c9ce89a2359d34c2a74f0ad6",
+    "extensions/can_r2/min_path_binding_v4.py": "e276e34e05eafa0b24d158a451635f4b044a1a2a163d0a048ab6dd6d759271ef",
+    "extensions/can_r2/min_path_status_v4.py": "cb6562bd0417b891189acb18a2d1a1b16c91620b1b8e156896949d15d65d975c",
+    "extensions/can_r2/publish_min_path_access_v4.py": "712cea2e4145fe839d688bceac4b027023ef1083669c19bf8164636be9e3d66f",
+    "extensions/can_r2/min_path_policy.py": "5a99a12104aa7285c576898dd590936544014a934be791a1ea834490a16a76f8",
+    "extensions/can_r2/min_path_artifacts.py": "3f561c0d8cfdbb560a99d9314e02cae769431ce4dfdffaa0dc195ecaa1e487e0",
+    "extensions/can_r2/min_path_diagnostic_v3.py": "f5c39ea695bde49903d0bb19818eca715fd4eb10d0bcf68324fff63de49fbc52",
+    "extensions/can_r2/publication_evidence_r2.py": "18e64972fcb61675c8362f608890792bf6f158a8d20e35c858ade8b4f8c0130b",
+    "extensions/can_r2/c4_read_budget_r3.py": "3db193217119153e36605472d36ef9412c9cac32673f13cb560d954aefb36c94",
+    "extensions/can_r2/construction_binding.py": "c95180fb032ee74c69e235d900096c91e43a6fd20a1f33c3a0d0fd7ca0dc47ce",
+    "extensions/can_r2/owned_transport.py": "7b5cd1b800e89ce6438da41c0b419158ae2b7b22eb9ed70c917200e8aa650a40",
+    "extensions/can_r2/cost_admission.py": "d34565d34d6a6fece9f53367783ddab425e357c2065df285b770d176a4ca3e0d",
+    "extensions/can_r2/scripts/cli.py": "b1514bee9d6456add8c31a82ea3879c1960de3287f7ad948f28630948ac94ecc"
+  },
+  "transport_revision": {
+    "account_read_allowlist": [
+      "/tun/m/assignments",
+      "/tun/m/ccu-info"
+    ],
+    "max_attempts": 3,
+    "GET_assign_retries": 0,
+    "mutation_retries": 0,
+    "nested_retry_multiplication": false,
+    "single_original_operation_window": true,
+    "source_upload_intent_is_not_scientific_dispatch": true
+  },
+  "candidate_sha256": "a95771f6e2c7df91a43c0a13ff8d3215efd032fc7060742b5efd3bec7e67ab87",
+  "resource_grant_sha256": "daa6aaa40c5665e3ed3fb830ba82a276c330fefd132f3e7f9fd15fa81488358a",
+  "local_sources": {
+    "extensions/can_r2/c3_local_loader.py": "95b6c330e76ddbe45730881c8efb433e061dc9b71f71c592590695873778d32c",
+    "extensions/can_r2/c3_osmesa_platform.py": "01bf00728b80f35de17113255886b5ea12fb7675689793ca62f78b76853d337c",
+    "extensions/can_r2/c4_provider.py": "f733e7c4e2e06fe111b36723ae3f0ca907519fd0aab171c7c064b334a8624b67",
+    "extensions/can_r2/c4_read_budget_r3.py": "3db193217119153e36605472d36ef9412c9cac32673f13cb560d954aefb36c94",
+    "extensions/can_r2/calibration.py": "8433477f40bb8130d8a7f142255237e45421ead0edb77c0e1d44c8efabbd1384",
+    "extensions/can_r2/camera_direction.py": "c443f18fa522e6df30ca0d48f0855a80566e004ee4f4698429dc5d7deaa100ed",
+    "extensions/can_r2/construction_binding.py": "c95180fb032ee74c69e235d900096c91e43a6fd20a1f33c3a0d0fd7ca0dc47ce",
+    "extensions/can_r2/cost_admission.py": "d34565d34d6a6fece9f53367783ddab425e357c2065df285b770d176a4ca3e0d",
+    "extensions/can_r2/min_path_allocation_v4.py": "55ab984f0070dd5205fd4b4c4266d2806d38bb404efc2054bba740a37cd0bce9",
+    "extensions/can_r2/min_path_artifacts.py": "3f561c0d8cfdbb560a99d9314e02cae769431ce4dfdffaa0dc195ecaa1e487e0",
+    "extensions/can_r2/min_path_binding_v4.py": "e276e34e05eafa0b24d158a451635f4b044a1a2a163d0a048ab6dd6d759271ef",
+    "extensions/can_r2/min_path_cli_v4.py": "06403ee6c03cedf3f9bcb446aee074333e04fdd8424574bcd9556d5bb2c46e28",
+    "extensions/can_r2/min_path_closeout_v4.py": "68e73e3f9b93ccb331f90a110d7e26e8373e1bb7c9ce89a2359d34c2a74f0ad6",
+    "extensions/can_r2/min_path_control_v4.py": "5bbca51fce4914ac1cb6d35e16b936a787155534553ffda38ceff2f1ae745499",
+    "extensions/can_r2/min_path_core_v4.py": "c33db7dd3ea6e50ae403df6fea69d1c289a0875aa08f9bdcfc26396042c7d3ef",
+    "extensions/can_r2/min_path_deadline_v4.py": "a5a98ca3ea458ee273f4b21b42778385130b6ed1033f94b4dd4f3439a912bac5",
+    "extensions/can_r2/min_path_diagnostic_v3.py": "f5c39ea695bde49903d0bb19818eca715fd4eb10d0bcf68324fff63de49fbc52",
+    "extensions/can_r2/min_path_drive_v2.py": "a8f7d5610835eb07fb61a0f686e1a28b7b4ec13a351030f8c73ce9f7e18b6834",
+    "extensions/can_r2/min_path_policy.py": "5a99a12104aa7285c576898dd590936544014a934be791a1ea834490a16a76f8",
+    "extensions/can_r2/min_path_restore_v4.py": "707433d5ed5f93bbba72f91d4fddb2b8cbe0df51a61b92291364cb8d1ce69004",
+    "extensions/can_r2/min_path_snapshot_v2.py": "0d627b1707ad23aba956a7b052d8c46e4c3cad3b33746aab9e7d8714164acabb",
+    "extensions/can_r2/min_path_supervisor_v4.py": "7cc4aacec2c758a15f599fecfde718c74eb58f6df616a4b288c78cf7fdd60048",
+    "extensions/can_r2/min_path_worker_v4.py": "495b85aa5f72c9ba6312a0c69db25dae51656c9d8f8f72f91a57ca9b6d88150c",
+    "extensions/can_r2/native_accounting.py": "64beb17061f745faac2428b9971c91bde3370086fec10e0f06c81c9355c0681b",
+    "extensions/can_r2/owned_transport.py": "7b5cd1b800e89ce6438da41c0b419158ae2b7b22eb9ed70c917200e8aa650a40",
+    "extensions/can_r2/publication_evidence_r2.py": "18e64972fcb61675c8362f608890792bf6f158a8d20e35c858ade8b4f8c0130b",
+    "extensions/can_r2/publish_min_path_access_v4.py": "712cea2e4145fe839d688bceac4b027023ef1083669c19bf8164636be9e3d66f",
+    "extensions/can_r2/scripts/cli.py": "b1514bee9d6456add8c31a82ea3879c1960de3287f7ad948f28630948ac94ecc",
+    "research/p3a_integration_r1/__init__.py": "8a99c5f1c19820ad64bfed65b84bf175e2c2e3803d8362c2ce67b953d4bdcd88",
+    "research/p3a_integration_r1/io.py": "c49535df3b2cfccbd360d3174940d23623ceb097915a5ce2362ec4690c20bc47",
+    "research/p3a_integration_r1/transactions.py": "6f6bc81ce0109a9961f6bd1077527d8c94fc41bbcecaa4f987f11d93da5e504c",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa"
+  }
+}

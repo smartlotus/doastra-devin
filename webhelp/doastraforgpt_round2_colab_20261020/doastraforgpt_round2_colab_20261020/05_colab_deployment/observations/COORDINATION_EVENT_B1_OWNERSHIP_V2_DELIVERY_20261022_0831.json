@@ -1,0 +1,43 @@
+{
+  "schema": "doastra.colab.engineering_event.v1",
+  "observed_at_utc": "2026-10-22T00:31:23.176527+00:00",
+  "observed_at_beijing": "2026-10-22T08:31:23.174411+08:00",
+  "full_five_line_poll_performed": false,
+  "B1_v2_owner_readiness": {
+    "observed_at_epoch": 1792629083.174411,
+    "observed_at_beijing": "2026-10-22T08:31:23.174411+08:00",
+    "scope": "B1 ownership v2 local repair delivery, original B1 owner freeze pending",
+    "L": {
+      "source_path": "scripts/colab_maintenance_20261021/runtime/lifecycle_v2.py",
+      "source_sha256": "8715e9369048c7340e7c5a21c22c2bd786de6a80387dea38f14d348c191a9510",
+      "verification_path": "reports/colab_maintenance_20261021/execution/b1_windows_v2/VERIFICATION_1792628834784169700.json",
+      "verification_sha256": "caa71e6cde046b3626b1278cdaef2b5f65ee05df1d8de4ced1f4b93c548f06f4",
+      "private_remote_backup_commit": "a4b9433db4451a11d083dcddc991338c9bf43071",
+      "actual_cloud_calls": 0,
+      "actual_VM": 0
+    },
+    "E": {
+      "delivery_path": "reports/colab_maintenance_20261021/execution/b1_windows_v2/release_b1_ownership002/DELIVERY.json",
+      "delivery_sha256": "f60ed6ade83a39f5f7474f6b17f6b5440f453bdb5fedf3d36e9f6f65c215de87",
+      "host_binding_candidate": "reports/colab_maintenance_20261021/execution/b1_windows_v2/release_b1_ownership002/B1_HOST_BINDING_OWNERSHIP_V2_CANDIDATE.json",
+      "host_binding_candidate_sha256": "c5ff77f22e408c04fe7857d6c81e6b99d6fc94f813080db67c6b16f0051a4e67",
+      "clean_entry_exit": 0,
+      "actual_cloud_requests": 0,
+      "actual_VM": 0
+    },
+    "B1_owner_freeze": {
+      "owner_request_path": "reports/branch1_min_train_windows_20261022/OWNER_REQUEST_OWNERSHIP_V2.json",
+      "status": "OWNER_PATHS_OWNERSHIP_V2_NOT_SOURCE_FROZEN_NOT_A_PUBLIC_TICKET",
+      "canonical_HOST_BINDING_sha256": "dd79599a0900f7a5fdc15bf42230d739042d0938371509dc8f96e20d81658987",
+      "ticket_925_consumed": false
+    }
+  },
+  "ticket_created_or_consumed": false,
+  "actual_assignments_last_official_sample": 0,
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  }
+}

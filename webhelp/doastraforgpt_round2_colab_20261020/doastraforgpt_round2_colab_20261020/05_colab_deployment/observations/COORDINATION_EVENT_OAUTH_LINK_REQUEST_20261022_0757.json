@@ -1,0 +1,17 @@
+{
+  "schema": "doastra.colab.user_action_handoff.v1",
+  "observed_at_utc": "2026-10-21T23:57:08.971849+00:00",
+  "observed_at_beijing": "2026-10-22T07:57:08.971849+08:00",
+  "handoff_id": "COLAB-CLI-AUTH-LINK|human:01a15cf7-188b-7cb3-ab0d-fa9cb24085a1|owner:S01a15f13-f79c-7e02-9bcf-6468db3dc782",
+  "human_source_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+  "human_message_id": "01a15cf7-188b-7cb3-ab0d-fa9cb24085a1",
+  "exact_request_summary": "Run official Colab CLI and show a Google authorization link for the user to copy to a browser and return the code.",
+  "owner_thread": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+  "owner_turn": "01a160e0-e7a3-7442-8090-9f85125779cc",
+  "owner_turn_status": "inProgress",
+  "authorization_link_displayed": false,
+  "VM_calls": 0,
+  "shared_credentials_modified": false,
+  "user_code_received": false,
+  "next_checkpoint": "Owner provides proof the isolated visible terminal reached the real authorization-code prompt; then user may perform the requested browser copy/paste."
+}

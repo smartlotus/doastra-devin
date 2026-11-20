@@ -1,0 +1,138 @@
+{
+  "schema": "doastra.public.budget_review.v1",
+  "task_id": "MIN-TRAIN-01",
+  "observed_at_utc": "2026-10-21T14:20:23Z",
+  "human_priority": {
+    "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+    "message_id": "01a15ed1-c1b3-72e3-a4f2-f7e8eadcae85",
+    "text": "我感觉应该听从这个AI的建议。现在我发现它一直在频繁地报错，频繁地出现问题，又浪费时间又浪费精力。我觉得现在各个支线对于这个Colab的云端部署的话，下一步应先打通一个最小训练闭环，而不是继续增加同时推进的模块：固定一套环境和真实小批数据，完成模型加载、少量真实更新、checkpoint 保存、重载及下一步对照；通过后再验换机恢复和长时间无人值守。数据、预算和释放检查仍保留，但不要把所有长期自动化功能都混在第一次训练验收里。\n尤其要坚持：能在本地干净目录发现的缺文件、旧绝对路径、未定义变量，不能再靠租 GPU 排错。\n",
+    "direct_user_message_read": true
+  },
+  "new_paid_admission_only": "MIN-TRAIN-01",
+  "resource_limit": {
+    "max_L4": 1,
+    "max_lease_seconds": 3300,
+    "min_closeout_seconds": 600,
+    "replacement": 0,
+    "new_total_budget": false,
+    "Smol_slice_cap_CU": 3,
+    "global_cap_CU": 20
+  },
+  "actual_latest_account": {
+    "sample_epoch": 1792592334.735641,
+    "balance_CU": 193.5074318339777,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD"
+      }
+    ]
+  },
+  "global_drawdown_once": 1.492568166022295,
+  "global_hard_headroom_CU": 18.507431833977705,
+  "prior_Smol_distinct_scope_caps_conservatively_retained": {
+    "SMOL_S1_CPU_001": 0.15,
+    "SMOL_S1_R2_CPU_001": 0.1,
+    "SMOL_G1_L4_001": 1
+  },
+  "prior_scope_max_reservations_sum_CU": 1.25,
+  "strict_scope_reconciled_shared_decline": {
+    "original_scope_baseline": 193.96647036102124,
+    "first_official_sample_after_release": {
+      "sample_epoch": 1792590610.131625,
+      "balance_CU": 193.54742488533907,
+      "account_rate_CUh": 0.08,
+      "assignments": [
+        {
+          "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+          "accelerator": "Accelerator.NONE",
+          "shape": "Shape.STANDARD"
+        }
+      ]
+    },
+    "shared_decline_CU": 0.419045475682168,
+    "preassign_wait_already_included_not_added_twice": true,
+    "old_1_5_reservation_not_added_on_top_of_reconciled_decline": true,
+    "per_VM_exact_cost": "UNKNOWN_SHARED_ACCOUNT"
+  },
+  "minimum_conservative_Smol_headroom_CU": 1.330954524317832,
+  "not_exact_remaining_own_CU": true,
+  "planning_rate": {
+    "actual_existing_account_CUh": 0.08,
+    "additional_L4_estimate_CUh": 1.54,
+    "estimate_basis": "Prior actual official account aggregate with same L4 type; not a fresh perVM tariff or quota guarantee",
+    "estimated_total_account_CUh": 1.62
+  },
+  "whole_account_reserve_examples": [
+    {
+      "lease_seconds": 3300,
+      "full_lease_including_closeout_reserve_CU": 1.485,
+      "fit_conservative_headroom": false
+    },
+    {
+      "lease_seconds": 2940,
+      "full_lease_including_closeout_reserve_CU": 1.323,
+      "fit_conservative_headroom": true
+    },
+    {
+      "lease_seconds": 2700,
+      "full_lease_including_closeout_reserve_CU": 1.215,
+      "fit_conservative_headroom": true
+    }
+  ],
+  "current_admission": "NO_TICKET_NO_VM_FINAL_CONTRACT_NOT_YET_READY; 3300fulllease estimate does not fit conservative headroom; shorter bounded complete job may fit but scientific sequence/time must be frozen by R0/owner",
+  "no_budget_reset_no_purchase": true,
+  "other_unconsumed_scopes": "Withdrawn from activequeue by newhumanpriority; requested/UNKNOWN runtimeownership not inferred or stopped",
+  "existing_receipts_review_utc": "2026-10-21T14:28:39.070121+00:00",
+  "existing_prior_cost_receipts": [
+    {
+      "scope": "smolvla_s1_env_20261021",
+      "initial_raw_balance": 194.91857092157346,
+      "last_raw_balance": 194.90614979833947,
+      "last_sample_epoch": 1792572388.9358492,
+      "released_confirmed_epoch": 1792572439.4745576,
+      "uncovered_tail_seconds": 50.538708448410034,
+      "valid_complete_postrelease_cost_pair": false,
+      "conservative_prior_cap_retained_CU": 0.15,
+      "receipt_sha256": {
+        "ALLOCATION.json": "2f98c77034c32bb4c3209ff597d4f4ff3726510850b6e9a1f99a2646d47660b9",
+        "RELEASE.json": "e13e04ead959d0fc2a57e4b80f734383f0f146b7d5b0618f64c77df46059ff53",
+        "COST_GUARD.json": "dc922fcbc481d40ba852c97fefb7f166596d0ca3a0d60020f172ce1d98362dbe"
+      }
+    },
+    {
+      "scope": "smolvla_s1_r2_20261021",
+      "initial_raw_balance": 194.87404943374733,
+      "last_raw_balance": 194.85471199871577,
+      "last_sample_epoch": 1792576013.653804,
+      "released_confirmed_epoch": 1792576062.0218127,
+      "uncovered_tail_seconds": 48.368008613586426,
+      "valid_complete_postrelease_cost_pair": false,
+      "conservative_prior_cap_retained_CU": 0.1,
+      "receipt_sha256": {
+        "ALLOCATION.json": "999e8a344cc7733d8f97168926ef5ee901374f4a00408dd9f223e38ea7466270",
+        "RELEASE.json": "e684c01ace36642ee448bf08e7a979220b8ecb7349e6ee71fbbf256926e98eef",
+        "COST_GUARD.json": "b8167877bbf70cd8a18ea986a984bc306a4985d94c26fcd3071a4dd6bb4ef363"
+      }
+    },
+    {
+      "scope": "smolvla_g1_20261021",
+      "initial_raw_balance": 194.83371280745692,
+      "last_raw_balance": 194.0623373842635,
+      "last_sample_epoch": 1792584581.8134573,
+      "released_confirmed_epoch": 1792584686.8309352,
+      "uncovered_tail_seconds": 105.01747798919678,
+      "valid_complete_postrelease_cost_pair": false,
+      "conservative_prior_cap_retained_CU": 1.0,
+      "receipt_sha256": {
+        "ALLOCATION.json": "88756fb9c3e491c16e9da04cb347fd5f30b123f05aea5747c1aeed340fda416a",
+        "RELEASE.json": "241158ee20b5a225524c8dafa0496d0f0a59017d92359044842a1e8d1ab9209a",
+        "COST_GUARD.json": "71adf9d90acfb8c337a7e9be7cf2b5f531385896c008a9cfd53d4dba116d4928"
+      }
+    }
+  ],
+  "cost_reconciliation_decision": "Retain1.25 priorworstreservations: all three lastactual samples precede release, no verified postreleasecosttail upperbound from these smallreceipts. No extra cloudqueries/broad audit; no false ownfee refund.",
+  "canonical_minimum_loop_plan": "plans/project_review_merged_20261021/MINIMAL_TRAINING_LOOP.md"
+}

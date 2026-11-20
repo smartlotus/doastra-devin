@@ -1,0 +1,49 @@
+{
+  "status": "CONDITIONAL_RECONSTRUCTIONS_COMPARED",
+  "comparison_count": 8400,
+  "sealed_candidates": 168,
+  "archived_vetoes": 50,
+  "unknown_original_states": 50,
+  "original_state_scope_unchanged": true,
+  "collisions": [],
+  "v1_physical_exclusions_passed": false,
+  "omitted_goal_rotation_is_conservative": true,
+  "prospective_outcomes_opened": 0,
+  "source_configuration": {
+    "name": "CONDITIONAL_CONFIGURATIONS.json",
+    "bytes": 36286,
+    "sha256": "7b82278a593ff3a34ae55726b348a698d9d80ad5e83fa494ddfc847ff2dd8a20"
+  },
+  "archive": {
+    "name": "doastra_ab_a_next_a2_capture_projection_20261116_001_96b4996b2a4fcbfe.tar.gz",
+    "bytes": 14398,
+    "sha256": "96b4996b2a4fcbfe79fd43aedf9da4df8466dac76cc79554fa71f69d88feec00",
+    "file_id": "1eDpQ1KP5S9WA5LpguNI6PRohOhfokIBO",
+    "provider_readback": "FULL_BYTE_SHA256_PASS"
+  },
+  "resolved_original_manifests": {
+    "G03": {
+      "bytes": 2643,
+      "sha256": "978a30cf09b30957d28358630ed2ba688925ed0aa886321e2b650af98649a418"
+    },
+    "G04": {
+      "bytes": 2552,
+      "sha256": "ed6d14c75fcc3aea9065eb498f86d5e2835a45459b97c858256e0f51b8835378"
+    }
+  },
+  "sealed_records": {
+    "bytes": 179447,
+    "sha256": "755e825826a9c1cf30159d529b1281469dfabb3264960dba3568c131807db57a"
+  },
+  "historical_original_observations_used_only_for_identity": true,
+  "conservative_comparator": {
+    "bytes": 9971,
+    "sha256": "d1597e355d3916cde7e3f684887f4598156feb14eaecda9413314d26869075e2"
+  },
+  "comparison_tolerances": {
+    "robot_joint_native_units": 1e-09,
+    "block_position_m": 1e-06,
+    "target_position_m": 1e-06,
+    "block_rotation_rad": 1e-06
+  }
+}

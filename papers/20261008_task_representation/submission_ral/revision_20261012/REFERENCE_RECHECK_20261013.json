@@ -1,0 +1,75 @@
+{
+  "checked_utc": "2026-10-13T09:33:32.353910+00:00",
+  "scope": "Targeted bibliographic identity refresh, not exhaustive novelty search or reproduction of cited results.",
+  "entries": {
+    "diffusion": {
+      "source": "https://www.roboticsproceedings.org/rss19/p026.html",
+      "check": "RSS 2023; seven proceedings authors and DOI match"
+    },
+    "r3m": {
+      "source": "https://proceedings.mlr.press/v205/nair23a.html",
+      "check": "CoRL proceedings PMLR205,892-909,2023;authors match"
+    },
+    "robotdift": {
+      "source": "https://arxiv.org/abs/2602.11934v2",
+      "check": "Version2 June2026 title and six authors match"
+    },
+    "ddim": {
+      "source": "https://arxiv.org/abs/2010.02502",
+      "check": "Author record identifies ICLR2021;citation updated from2020 preprint;OpenReview challenged access"
+    },
+    "consistency": {
+      "source": "https://consistency-policy.github.io/",
+      "check": "Author project identifies RSS2024 and five authors;title matches"
+    },
+    "onedp": {
+      "source": "https://proceedings.mlr.press/v267/wang25ba.html",
+      "check": "ICML2025,PMLR267,63399-63416;title and first author match"
+    },
+    "freeze": {
+      "source": "https://arxiv.org/abs/2511.12101v3",
+      "check": "Version3 September2026 title and six authors match"
+    },
+    "dagger": {
+      "source": "https://proceedings.mlr.press/v15/ross11a.html",
+      "check": "AISTATS2011,PMLR15,627-635;three authors match"
+    },
+    "resnet": {
+      "source": "https://api.crossref.org/works/10.1109/CVPR.2016.90",
+      "check": "DOI registry metadata queried;see raw retrieval status below"
+    },
+    "imagenet": {
+      "source": "https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf",
+      "check": "Author-hosted paper title and author list match"
+    },
+    "lightdp": {
+      "source": "https://openaccess.thecvf.com/content/ICCV2025/html/Wu_On-Device_Diffusion_Transformer_Policy_for_Efficient_Robot_Manipulation_ICCV_2025_paper.html",
+      "check": "CVF citation metadata confirms five authors,2025 and14073-14083"
+    },
+    "hcp": {
+      "source": "https://api.crossref.org/works/10.1109/LRA.2026.3701559",
+      "check": "DOI registry confirms title,first author,11(7),8825-8832,July2026"
+    },
+    "vinn": {
+      "source": "https://www.roboticsproceedings.org/rss18/p010.html",
+      "check": "RSS2022 title,four authors and DOI match"
+    }
+  },
+  "venue_instruction_refresh": "RA-L official page timed out/403;do not claim newly verified policy. Prior2026-10-12 venue check retained.",
+  "resnet_registry": {
+    "title": [
+      "Deep Residual Learning for Image Recognition"
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2016,
+          6
+        ]
+      ]
+    },
+    "page": "770-778",
+    "DOI": "10.1109/cvpr.2016.90"
+  },
+  "manuscript_source_sha256": "378dd37e10d7227d84d03fdb117031922a96a3ebfe2e9ee5fafcbe80a5df260a"
+}

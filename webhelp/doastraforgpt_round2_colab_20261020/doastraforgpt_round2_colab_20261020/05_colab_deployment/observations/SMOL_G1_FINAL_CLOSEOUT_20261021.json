@@ -1,0 +1,43 @@
+{
+  "schema": "doastra.public.closeout.v1",
+  "status": "G1_PROCESSOR_GATE_PASS_MODEL_CONSTRUCTION_FAILED_ZERO_UPDATES_RELEASED",
+  "observed_at_utc": "2026-10-21T12:41:53.043508+00:00",
+  "endpoint": "gpu-l4-s-ass1a1-25mmpm6ag0ytm",
+  "allocation_epoch": 1792582717.4943445,
+  "release_confirmed_epoch": 1792584686.8309352,
+  "lease_seconds": 1969.3365907669067,
+  "processor_full_provider_and_native_reload": true,
+  "model_phase": "main_construct_model",
+  "error_type": "RuntimeError",
+  "underlying_model_error": "Originalowner log investigation; not yet attributed to OOM/budget/version",
+  "forward_started": 0,
+  "optimizer_returned": 0,
+  "closeout": "COMPLETE_PROVIDER_API_FULL_BYTE_READBACK",
+  "no_replacement": true,
+  "refs": {
+    "ALLOCATION.json": {
+      "path": "reports/smolvla_g1_20261021/ALLOCATION.json",
+      "sha256": "88756fb9c3e491c16e9da04cb347fd5f30b123f05aea5747c1aeed340fda416a"
+    },
+    "RELEASE.json": {
+      "path": "reports/smolvla_g1_20261021/RELEASE.json",
+      "sha256": "241158ee20b5a225524c8dafa0496d0f0a59017d92359044842a1e8d1ab9209a"
+    },
+    "returned/FINAL.json": {
+      "path": "reports/smolvla_g1_20261021/returned/FINAL.json",
+      "sha256": "1157a9929421717acdab4b60d69f277d124bef19dd35a29ce2f8f86d95ef8d7c"
+    },
+    "returned/PROCESSOR_GATE.json": {
+      "path": "reports/smolvla_g1_20261021/returned/PROCESSOR_GATE.json",
+      "sha256": "2aeb062f8c9c32cf37bc8e603b834e6510d2e96fd73f7c0e4f633c186d9da09a"
+    },
+    "returned/G1_UPDATE_LEDGER.json": {
+      "path": "reports/smolvla_g1_20261021/returned/G1_UPDATE_LEDGER.json",
+      "sha256": "eeb0dae65b62fbf0e7fb5b8ad5c507b431eefc721498681b28077197eb2f1684"
+    },
+    "returned/CLOSEOUT_STATUS.json": {
+      "path": "reports/smolvla_g1_20261021/returned/CLOSEOUT_STATUS.json",
+      "sha256": "776e3e00badbe096906006c13efe916d097422331ac4f3302f3c7e9360fc46ba"
+    }
+  }
+}

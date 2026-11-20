@@ -1,0 +1,11 @@
+# Narrow fixed-stage continuation
+
+Purpose: avoid an unnecessary chat boundary between already accepted training and already accepted serving/evaluation. `tools/short01_fixed_chain.py` attaches a Windows native process handle to the exact current trainingPID53084/create1792235661.994306, then waits for exit without polling experiment state. It is one finite local process, not a scheduler, model call, recurring automation or new research planner.
+
+After a zero-exit event it requires the original worker owner to be absent, no STOP/INCOMPLETE/pending work, clean training-complete budget, exactly two5000endpoints, matching contract and modelSHAs, and the accepted immutable evaluator source hashes. Only then it calls the original runtime entrypoint once for `research.short01_act_evaluation_20261017 run`. The parent evaluator retains sole cumulative-budget ownership and serialGPU semantics. The chain writes its own dispatch/status/log/result only under `.runtime/short01_fixed_chain_20261017`; it never modifies training or evaluation state itself.
+
+Any failure refuses dispatch/continuation and preserves evidence. There is no automatic OOM repair, scientific plan revision, retry, budget refund, source-hash bypass or user-STOP override. One STARTED journal prevents duplicate controllers. The execution AI must not independently launch the same evaluator while this chain owns the pending transition. Existing independent observer remains a read-only observer, not another controller.
+
+Four CPU checks passed, including exact-endpoint admission, source-state failure/UNKNOWN refusal, changed-weight refusal and real Windows native exit on an isolated .5-second CPU process. The added nonzero-exit check is a direct fail-closed condition. These checks do not constitute a new ACT experiment or evaluation result. Actual process identities and completed-stage evidence must still be checked.
+
+The chain ends after fixed compute. It cannot wake a terminated AI chat or supply a scientific paper review. The active execution conversation consumes actual outcomes, interprets them, performs the existing webpage paper review, builds and visually checks V2, delivers it, then resumes L1 under the human's direct conditional instruction. No paper or L1 completion is inferred from a running chain.

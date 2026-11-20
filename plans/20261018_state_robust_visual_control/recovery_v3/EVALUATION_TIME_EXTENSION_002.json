@@ -1,0 +1,78 @@
+{
+  "schema": "user-authorized-evaluation-recovery-extension-v2",
+  "authority": "USER_DIRECT_CONTINUE_AFTER_SLEEP_IGNORE_TIME_CAP_20261019",
+  "direct_user_instruction": "继续在原有基础上完成训练！我授权，忽略时间限额！继续进行",
+  "base_contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+  "base_protocol_digest": "ffb01c506bbf4298e231d917e2b23c8299d0114c52d4abc7ed2bbab97bd93f67",
+  "base_contract_sha256": "94ca9e233674926a7b889eb8e13896f31b732a89ef21061228e7fed4bed98422",
+  "base_protocol_sha256": "81d235693cd559fc97bd89a249446339ba8dc2b1871091c41b1efbc45d8a4878",
+  "base_extension_001_sha256": "bccbcd3e2e8ad2256d302190707a1d9bb067334e9a3c02a4064db22cf6bc0d66",
+  "base_effective_caps": {
+    "stage_s": {
+      "preparation": 1200,
+      "training": 24000,
+      "evaluation": 15600,
+      "audit": 1200
+    },
+    "total_s": 31200,
+    "actual": {
+      "updates": 41002,
+      "sampled_windows": 656032,
+      "diagnostic_windows": 60000,
+      "queries": 133610,
+      "attempts": 802,
+      "controls": 800012,
+      "physics": 40000600,
+      "renders": 1604000,
+      "constructors": 22
+    },
+    "output_bytes": 13958643712,
+    "free_floor_bytes": 2147483648,
+    "checkpoint_temp_bytes": 734003200
+  },
+  "change": {
+    "evaluation_before": 15600,
+    "evaluation_after": 72000,
+    "total_before": 31200,
+    "total_after": 86400
+  },
+  "source_replacements": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_evaluation.py": {
+      "previous_sha256": "4c7fda15238cf5f2dffc8c607606d6154e42c58ebb5f8af9d4aa4c16011408d7",
+      "sha256": "cbab4fb14318a63f032d3fb8dcbeb512b73a4dff25ace59174144c90f0e6995b"
+    },
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\operations\\state_robust_visual_control\\evaluation_control.py": {
+      "previous_sha256": "1ae44d2d8311e6b2ea87ac7e41d02a4c9e23c195614c2807dd278b087532250c",
+      "sha256": "4cc3094cbbabb8355ab13c0cd5cf446bdd3be9a6bb9e19b9ff26efaed76a8a23"
+    },
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\evaluation_budget_extension.py": {
+      "previous_sha256": "1d677eb9ad124c13332a94baa395b8e47bc28467436c04836c0fe138a1409f7a",
+      "sha256": "a363b2bc688c458a5d74645df1d32e0ac1054555e9bd04e0f743cb79377a6742"
+    }
+  },
+  "prior_incomplete_budget": {
+    "path": "plans\\20261018_state_robust_visual_control\\recovery_v3\\BUDGET_INCOMPLETE_BEFORE_EXTENSION_002.json",
+    "sha256": "16567aaef325542f8878ab50b0e5fe38f179b25bb6fc4002aa19bba265a8bf31"
+  },
+  "scientific_scope": "Same eight trained endpoints, same 800 registered units, roots, seeds, actions, success predicate and statistics; only time capacity and process-awake protection changed",
+  "host_awake_protection": "Windows SetThreadExecutionState ES_SYSTEM_REQUIRED|ES_DISPLAY_REQUIRED scoped to evaluation process and cleared in finally",
+  "counter_caps_unchanged": {
+    "updates": 41002,
+    "sampled_windows": 656032,
+    "diagnostic_windows": 60000,
+    "queries": 133610,
+    "attempts": 802,
+    "controls": 800012,
+    "physics": 40000600,
+    "renders": 1604000,
+    "constructors": 22
+  },
+  "no_new_training": false,
+  "rearmed_budget": {
+    "path": "runs\\state_robust_p2_recovery_v3_20261018\\BUDGET.json",
+    "sha256": "049b88f44a1b4ba39df8b55b19f777b234cd4d485175062752695dcab0ccbcc4",
+    "record_path": "reports\\state_robust_visual_control_20261018\\REARM_002.json",
+    "record_sha256": "992fdd99d804748e0537fd461cfc0bb69b3147957d011db464d6bdd4b7736c17"
+  },
+  "digest": "272d50f8a060683c693981f79b978bdf2d00aaa26a4b2413bf25ea2c146b6aae"
+}

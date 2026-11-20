@@ -1,0 +1,154 @@
+{
+  "schema": "n21-fixed-endpoint-execution-length-v1",
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\terminal_execution_diagnostic_20261012",
+  "sources": {
+    "research/terminal_horizon/config.py": "a934a03b0e7443473f2ca9923629767fbe8ed2ee87ecd714452e11cb4d5745b0",
+    "research/terminal_horizon/control.py": "280fd5e0f69d45d05d04675e782f080b4497a2c38e512e1a1eb3d531357f73df",
+    "research/terminal_horizon/evaluation.py": "6fb08004aa04e11a665728182baa1b3a162104a7b5450c628898159a5593638b",
+    "research/terminal_horizon/__init__.py": "8e22e17d1641239b439133c515919489a9538327e62ebcf870b6df77384521ad",
+    "operations/terminal_horizon/entry.ps1": "e8fa2fd205885996e3b8ea140becdb5f8330ab7628623713de4f02b9a5504d0b",
+    "发车N21终止执行长度诊断.bat": "d73a0909decf382e4d4ec4f6b9ba67596324650262e8fb219be0ac566f6d45c5",
+    "恢复N21终止执行长度诊断.bat": "bc1ccd5361ee7bdc5bd441e3de9c068fa66ecccc12e12d49af46cdf7761ead31",
+    "暂停N21终止执行长度诊断.bat": "a6a66a48254e7d876c6bc1020e05d7e6b9164aeff33e4a89f5ee0e1f158fb54e",
+    "查看N21终止执行长度诊断.bat": "e991e33d747c2236da0f80d1759f899031028f80c128ba8c2ff8c588340c60e8",
+    "监控N21终止执行长度诊断.bat": "c9a4a409b3ce42358e34741633f849f6d6bccfdb8f03d8d43b40dafee8461830"
+  },
+  "inputs": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261012_masked_terminal_repair\\CONTRACT.json": "368fbf3054d85df8d8a7e530be5467abab930367d625080ad7dc30a885734d3b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\RESULT.json": "016e7d3d295f6b6fb2aab8f110bbcbe4766e522879de507a4db93ce5ccc5e226",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101\\RESULT.json": "d46333ff6967ccb28f8ded58902d3c6689d1cc2ae625148e28bef36e988e929a",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101\\CHECKPOINT.json": "b889137f1ecec585b629c2f3da07c0b93549b283d8797b6eb2c71b3e95fb4be5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101\\checkpoints\\update_000200_1791738330157658500.pt": "8f27dec49fcb1d6e987e2d24caf8ff748950f4915f4cd443f5b4ab07fb0094cf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101\\RESULT.json": "58a1b1038f49968def4957b6a93612d4221ff1bc655b0baaaedfcdd02381b19c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101\\CHECKPOINT.json": "e251d3a60917ba72529a3c802f426448faa95409413e54be1328d76cbd1d1e0b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101\\checkpoints\\update_000200_1791738342571944900.pt": "f97277ffddf0f1d30a27e5271582e24c26f4abf1af37277835b53b37299daeaf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102\\RESULT.json": "fdd171ec7da3612362cdfa45696bb748a212cbbb9d358a74f5fa61f4e7b98bd5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102\\CHECKPOINT.json": "d828f4aa17719696a4a2cc5756396ef7fe71fc25379bae57f8357e6aab992b02",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102\\checkpoints\\update_000200_1791738355185327900.pt": "44912b02c735e8cae3d30fb9c0ee86f72db8c71659e35bd36c25274d0a909476",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102\\RESULT.json": "7e7911cbe8f27f6e860b3246132b9bc6064e8278360afcd4a23e608c3ccf60d2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102\\CHECKPOINT.json": "4a5ba36f3be015c9cdbd34766210cfb8fb099b42a1b07f1a0f3d8ee5629cffbf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102\\checkpoints\\update_000200_1791738369782804300.pt": "29d685e8084b739fad8883fc0f0569d261950b4ca4d6a73ce9c5d91f03c80d44",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel\\RESULT.json": "8f965b89187c985de84da7add4aae9b4b4209824179a7a23e49497d8a8eaad68"
+  },
+  "parent_contract_digest": "a69944d79168e0dcb29711682ba0a79dcd776a3aaec58c4f82341a9660cf9d6b",
+  "endpoints": {
+    "control_6101": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101",
+      "endpoint_sha256": "8f27dec49fcb1d6e987e2d24caf8ff748950f4915f4cd443f5b4ab07fb0094cf",
+      "updates": 200
+    },
+    "candidate_6101": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101",
+      "endpoint_sha256": "f97277ffddf0f1d30a27e5271582e24c26f4abf1af37277835b53b37299daeaf",
+      "updates": 200
+    },
+    "control_6102": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102",
+      "endpoint_sha256": "44912b02c735e8cae3d30fb9c0ee86f72db8c71659e35bd36c25274d0a909476",
+      "updates": 200
+    },
+    "candidate_6102": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102",
+      "endpoint_sha256": "29d685e8084b739fad8883fc0f0569d261950b4ca4d6a73ce9c5d91f03c80d44",
+      "updates": 200
+    }
+  },
+  "models": [
+    "control_6101",
+    "candidate_6101",
+    "control_6102",
+    "candidate_6102"
+  ],
+  "seeds": [
+    6101,
+    6102
+  ],
+  "selection": [
+    {
+      "seed": 20287007,
+      "initial_state_sha256": "c4aa4583e3848a83470702f4f44430653bd046b8c8bc42a8a47373eeb7784a2f",
+      "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel",
+      "source_key": "candidate_6101|20287007|h6",
+      "previous_failure": "endgame",
+      "late_state_sha256": "f2bd025fb579d9cd633e83ad5c49c847bd0a14b277375b6e47155a1a4843ad8a",
+      "late_camera_sha256": [
+        {
+          "cam_top": "3e2f2ab30860fba5a5d855e401dc40c49aafda4a3092ad1b578eb39d7efb908f",
+          "cam_side": "ee77d9dccfc732049fb30b2ebbe5441c5dc824cb6651ce8c4960a639b88c8f4a"
+        },
+        {
+          "cam_top": "f4bdde3554f4ac51c9a1b99027ebec2d60bb4449d054ec0cdcbe88fc1f9a8f98",
+          "cam_side": "e96a201e137ce3aff8cd4c17d01646cddd8023456ad4c8a01d51b96984744343"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "seed": 20287007,
+    "initial_state_sha256": "c4aa4583e3848a83470702f4f44430653bd046b8c8bc42a8a47373eeb7784a2f",
+    "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel",
+    "source_key": "candidate_6101|20287007|h6",
+    "previous_failure": "endgame",
+    "late_state_sha256": "f2bd025fb579d9cd633e83ad5c49c847bd0a14b277375b6e47155a1a4843ad8a",
+    "late_camera_sha256": [
+      {
+        "cam_top": "3e2f2ab30860fba5a5d855e401dc40c49aafda4a3092ad1b578eb39d7efb908f",
+        "cam_side": "ee77d9dccfc732049fb30b2ebbe5441c5dc824cb6651ce8c4960a639b88c8f4a"
+      },
+      {
+        "cam_top": "f4bdde3554f4ac51c9a1b99027ebec2d60bb4449d054ec0cdcbe88fc1f9a8f98",
+        "cam_side": "e96a201e137ce3aff8cd4c17d01646cddd8023456ad4c8a01d51b96984744343"
+      }
+    ]
+  },
+  "initial_state_sha256": "c4aa4583e3848a83470702f4f44430653bd046b8c8bc42a8a47373eeb7784a2f",
+  "late_state_sha256": "f2bd025fb579d9cd633e83ad5c49c847bd0a14b277375b6e47155a1a4843ad8a",
+  "late_camera_sha256": [
+    {
+      "cam_top": "3e2f2ab30860fba5a5d855e401dc40c49aafda4a3092ad1b578eb39d7efb908f",
+      "cam_side": "ee77d9dccfc732049fb30b2ebbe5441c5dc824cb6651ce8c4960a639b88c8f4a"
+    },
+    {
+      "cam_top": "f4bdde3554f4ac51c9a1b99027ebec2d60bb4449d054ec0cdcbe88fc1f9a8f98",
+      "cam_side": "e96a201e137ce3aff8cd4c17d01646cddd8023456ad4c8a01d51b96984744343"
+    }
+  ],
+  "feature_dim": 266,
+  "head": {
+    "hidden": 256
+  },
+  "action_stats": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\ACTION_STATS.json",
+  "train": {
+    "updates": 200,
+    "batch": 64,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "beta": 0.02,
+    "checkpoint_every": 25,
+    "precision": "float32",
+    "selection": "fixed endpoint",
+    "rng": "seed Python, NumPy, Torch, CUDA BEFORE head construction; sampler seed=seed",
+    "total_contexts": 384,
+    "candidate_late_contexts": 192,
+    "late_rng_offset": 100000,
+    "optimizer": "clone matched original AdamW moments"
+  },
+  "camera_health": {
+    "min_std_uint8": 1.0,
+    "max_zero_fraction": 0.99
+  },
+  "prefix_steps": 600,
+  "max_steps": 1000,
+  "execution_length": 5,
+  "horizon": 6,
+  "cap_hours": 0.3333333333333333,
+  "episodes": 4,
+  "teacher_action_queries": 0,
+  "new_reset_states": 0,
+  "reading_rules": {
+    "terminal_lane_execution_resolves": "candidate_6101 succeeds with five-lane execution while control_6101 remains successful and candidate_6102 does not regress",
+    "terminal_lane_execution_not_resolved": "any other complete four-endpoint pattern; close the execution-length diagnostic without training or expansion"
+  },
+  "scope": "fixed N20 endpoints on one known late state; execution-length diagnostic only, no training, fresh-state generalization, confirmation or novelty",
+  "digest": "3aa328000979e3882fcff8b0d35593338bbf6f933ccd7f52bf240d7dd7ba1be0"
+}

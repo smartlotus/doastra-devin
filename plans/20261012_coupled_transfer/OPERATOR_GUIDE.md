@@ -1,0 +1,13 @@
+# N31 controls and reproduction
+
+Exact project: `C:/Users/28389/Desktop/doastraforgpt`. Exact scientific run: `runs/coupled_transfer_20261012`. Read RESEARCH_PLAN.md and CONTRACT.json first. No latest-directory inference.
+
+User controls: 准备N31耦合迁移.bat (new contract only before launch), 发车N31耦合迁移.bat (new run only), 暂停N31耦合迁移.bat, 恢复N31耦合迁移.bat (this exact unfinished run), 查看N31耦合迁移.bat, 监控N31耦合迁移.bat (read-only; Q closes observation). Closing monitor leaves the detached worker alive. Manual root STOP is never removed automatically; use the explicit Resume entry after confirming the owner exited. Preparation cannot change a launched contract.
+
+Agent/CLI: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File operations/coupled_transfer/entry.ps1 -Action <Tests|UpstreamAudit|Rehearsal|Prepare|Launch|Pause|Resume|Status|Monitor|Audit>`. `Monitor -Once` is a read-only snapshot. Tests and Rehearsal are engineering work; do not repeat the completed native run. Audit recomputes statistics, physical termination, paired inputs and raw actions from committed evidence without changing runtime state. UpstreamAudit compares the full N30 verifier's reconstructed reports to existing bytes and never rewrites N30.
+
+Screen and conditional confirmation each own a pool and evaluation stage under the same frozen comparison identity. Single existing supervisor owns stage promotion. GPU/rendering serial via project worker_session/ProjectLock and native-lab admission. Each episode has stable key model|reset_seed, immutable NPZ and SHA receipt. Pause requested at the next H6 boundary; an unfinished episode restarts from its fixed initial state, committed units stay skipped. Actual attempted forwards and reset probes are cumulatively charged before execution; failures do not replenish work counts. An exhausted work budget is not resumable or extendable without a new reviewed decision.
+
+Engineering only uses old reset20287007. Scientific screen consumes ascending20300001..20300100 (first20 valid). Confirmation20301001..20301200 remains unopened unless the registered screen gate passes. No teacher denoising, helper or training occurs in this run. The frozen four model pointers and their3600-update optimizer histories remain unchanged.
+
+Raw evidence: `runs/coupled_transfer_20261012/<phase>/pool/units/resets/`, `<phase>/evaluation/units/evaluation/`, stage budget_ledger.json, GPU_ADMISSION.json, heartbeat.json and parent PIPELINE_STATE/RESULT/DISPATCH/logs. Check PID plus creation time, not heartbeat age alone. Results/audit: `reports/coupled_transfer_20261012/`. Model checkpoints remain local in the N30 training runs; GitHub code backup is not a checkpoint/data disaster recovery copy.

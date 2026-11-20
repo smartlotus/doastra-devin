@@ -1,0 +1,18 @@
+{
+  "status": "PASS_CPU_CONTROLS_ONLY",
+  "measured_cpu_controls_s": 17.136373300006518,
+  "measurement_source": "actual pinnedPython exec_command wall_time_seconds for test_act_smoke_controls.py on2026-10-17",
+  "command": "pinnedPython -Xutf8 -B reports/fte_paper_act_baseline_20261017/test_act_smoke_controls.py",
+  "exit_code": 0,
+  "no_ACT_model_or_CUDA_or_physics": true,
+  "tests": [
+    "pinned nativeconfig doc",
+    "atomic checkpoint/readback",
+    "diskfloor refusal",
+    "sampler/exposure recovery",
+    "microbatch guards and preoptimizer refusal"
+  ],
+  "not_gpu_smoke": true,
+  "last_cpu_repeat_s": 8.15700000000652,
+  "last_adapter_train_serve_equality_s": 0.8039669
+}

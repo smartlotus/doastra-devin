@@ -1,0 +1,88 @@
+{
+  "schema": "ab-a-next-frozen-RNG-source-cpu-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_rng_source_20261113_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-rng-source-20261113-001",
+  "purpose": "Inspect exact frozen training/native dependency bytes,resolve actual NumPy/Gym override precedence,and exercise original RNG/reset pose sources in an isolated pinned-NumPy CPU process against104accepted configurations;no model/native/render/newroot",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 180,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-next-a2-config-bridge-20261113-001/1",
+    "lotus30/doastra-ab-a-next-a2-reset-sources-20261113-001/1"
+  ],
+  "dataset_sources": [
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1"
+  ],
+  "inputs": {
+    "pins_sha256": "c06d806a734096760f8060af542be11143e7b5d0cfec49793d627dd6ff096351",
+    "archive_count": 1,
+    "member_count": 104,
+    "input_cloud_bytes": 34088960
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/rng_source_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/rng_source_cpu_001/source/frozen_rng_cpu.py",
+      "bytes": 9366,
+      "sha256": "78ba623109900771098ca26850a91d1b021e23fefc212079c3ddae615d9b2480"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/rng_source_cpu_001/source/frozen_rng_worker.py",
+      "bytes": 6205,
+      "sha256": "8cbc7b623d8018a31a5bb4481c241f020814bdf29f1fa70c48c34427bf82fe16"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/rng_source_cpu_001/source/ORIGINAL_ENV_STACK_MANIFEST.json",
+      "bytes": 39017,
+      "sha256": "008c68fb8cbf2ba08c103d5770bafb1138259768b409dcbe286d4e78fa192c0c"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 107789,
+    "sha256": "7f9bf229dd733e246d41f7ef1516860f0035e6f400517b8b3b255aefbe7e0552"
+  },
+  "compact_result_names": [
+    "FROZEN_RNG_AUDIT.json"
+  ],
+  "transfer_worker": "research/ab_a_next/rng_source_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 262144,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

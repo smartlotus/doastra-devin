@@ -1,0 +1,121 @@
+{
+ "coverage_gate": {
+  "status": "PASS",
+  "train_dx_moving_fraction": 0.07663551401869159
+ },
+ "dataset": "datasets/c3_x_offset_20260924_001",
+ "dataset_bundle_file_sha256": "002b80a3c7b18523b0fce0b9f7e3ce1b9cd962730a83f2efb227c031eee9a6bd",
+ "dataset_bundle_sha256": "55da9c09724a480ca7727d5e08fe4439842fb06fb7602cb1518c8ff26b1dd7aa",
+ "dose_manifests": {
+  "12": "d3e7979ad6bfcc0728f467482925d252146265b18b9c5f4a55738429e52eac34",
+  "4": "2394ecc8621985cba4de9d94313b0c6fabc9426626e757340e225979f6a33ed4",
+  "8": "f98053a954d89db770a115031ef2ae9a5b615c5ca58fdfabe31bdaa56e082f8e"
+ },
+ "estimator_gate": {
+  "path": "reports/r1_contract_20260924/estimator_001/ESTIMATOR_GATE.json",
+  "status": "FAIL"
+ },
+ "expected_levels": [
+  4,
+  8,
+  12
+ ],
+ "frozen_at_local": "2026-09-25",
+ "gpu": {
+  "device": "cuda",
+  "guard": "require_dedicated_gpu fails closed unless torch resolves the NVIDIA dGPU"
+ },
+ "home_seeds": [
+  875300,
+  875301,
+  875302,
+  875303
+ ],
+ "n9_state_checked": false,
+ "purpose": "development_only",
+ "recipe": {
+  "action_steps": 4,
+  "batch_size": 4,
+  "budget_contract_version": 2,
+  "checkpoint_every": 100,
+  "chunk_size": 16,
+  "device": "cuda",
+  "dim_model": 128,
+  "encoder_layers": 2,
+  "finalization_reserve_seconds": 10.0,
+  "initialization_reserve_seconds": 15.0,
+  "learning_rate": 0.0001,
+  "max_seconds": 600,
+  "motion_branch_probability": 0.5,
+  "movement_threshold": 0.2,
+  "movement_window": 4,
+  "purpose": "development_only",
+  "resource_scope": "manipulation_lab",
+  "sampler_seed": 875202,
+  "sampling_mode": "uniform",
+  "seed": 875201,
+  "step_admission_reserve_seconds": 20.0,
+  "task_reference": "goal_position_v1",
+  "updates": 1000
+ },
+ "repair_note": "001 crashed at run_dose_matrix compare() arity after a complete dose-4 arm, and its baseline eval used the trained checkpoint; see experiment_002/METHODS.md appendix A for both fixes",
+ "repair_of": "configs/c4_dose_freeze_20260925_001.json",
+ "schema_version": "c4-dose-freeze-v1",
+ "seed_audit": {
+  "home_seeds": [
+   875300,
+   875301,
+   875302,
+   875303
+  ],
+  "new_seed_count": 0,
+  "note": "seeds deliberately reused so the ladder differs from the R2 arm only in dose; not an independent confirmation",
+  "sampler_seed": 875202,
+  "training_seed": 875201
+ },
+ "sha256": {
+  "Start_C4_Dose_Matrix.bat": "ea05847058c48dbdcd47e15371ac1c75100853305d42d888a6404eba58eb7ce5",
+  "configs/c4_dose_manifests_20260925_001/dose_004.json": "2394ecc8621985cba4de9d94313b0c6fabc9426626e757340e225979f6a33ed4",
+  "configs/c4_dose_manifests_20260925_001/dose_008.json": "f98053a954d89db770a115031ef2ae9a5b615c5ca58fdfabe31bdaa56e082f8e",
+  "configs/c4_dose_manifests_20260925_001/dose_012.json": "d3e7979ad6bfcc0728f467482925d252146265b18b9c5f4a55738429e52eac34",
+  "configs/c4_dose_train_20260925_001.json": "d97a5b89308af4b1b7bab92a7bb263b744afd10f1777c65ad1425ec3f1128c8f",
+  "configs/r1_estimator_calibration_20260924.json": "4c30cb679b2419c9366ac1e765c8e0ac89fea803e1cc395e7fee4875aba57698",
+  "pyproject.toml": "a2788c2f1d374efb403ae328494061e4463a14b1ded6ad06ab033940e3d5ffa7",
+  "reports/c4_dose_20260925/experiment_002/METHODS.md": "73a97a1bce0498421f55be031ccb93990aedf0c9fd750bb6159f554dc85d52ae",
+  "reports/r1_contract_20260924/estimator_001/ESTIMATOR_GATE.json": "719527f7b0fb69c89dcf60d9544a1efb04baa45144d5e61505ab84be8fd5b983",
+  "requirements.lock": "2001dc625df67bc949809a118f099e447d35971181795172e728fc001e4b670a",
+  "scripts/build_dose_manifest.py": "4e0b36f9f32ca6270d51c37b98b442cd2af286e3ed47f4ec44eb0cbe78545f94",
+  "scripts/freeze_c4_dose.py": "9bb91a02cebc19b0be5eec76c7d2daceea103398a6b7caa0a56a6292809d4ff2",
+  "scripts/run.ps1": "7dfc658c4531ec0e5eb8001888a942b7f8a48c906ff1776629182cac43667396",
+  "scripts/run_dose_matrix.py": "bc330bb34143aba30d351d9eab4250430ae72e3aa89584f75663846ee5b2eba9",
+  "scripts/worker.ps1": "4fc22b31aae3172f6a1fa17050f3aaa59d0facf691f5895c2e3ecb22250a9ff4",
+  "src/manipulation_lab/__init__.py": "4fa91cea1cd2026bba6974ba66d98803ddd46e62663120bd358bf50dc09336f7",
+  "src/manipulation_lab/__main__.py": "01875219ac9ec0dced9fcc565ed1ff66cdaedc80eeb8337434eb0da11d95921c",
+  "src/manipulation_lab/budget.py": "04d4182d68e93d52b9b6dddcc981e25a983406605ccdf79081d93f8ab52cae8b",
+  "src/manipulation_lab/c3_home_report.py": "b781cbf0bd05ed84ab8d4001cbb2f300f82ffbadd8d06746307cfa73df55cd84",
+  "src/manipulation_lab/c3_pilot.py": "560c709439cdbcc0c597049708cfc304f3276f95345be7121bf180ae3ffd67b5",
+  "src/manipulation_lab/c4_dose.py": "df4e8480d6e59e871d4ab4e15381e35b310795cae75f14f17b945fa7bc02e520",
+  "src/manipulation_lab/confirmation_stats.py": "a707e0d0b82d2553671d374f1eb58fed238cd5ce439d3b619276084f76a2adc0",
+  "src/manipulation_lab/dataset.py": "9c16633cd987577dde709e916daaf3048605887de589ea422c594a7336837e10",
+  "src/manipulation_lab/env.py": "7d473590fa0706496b1a5e23b49a00f18f4f2497d603ce0c3e9fc26b65b4f737",
+  "src/manipulation_lab/estimates.py": "afa8f0763014aedf44f75107486b81c635184bfd6e19866298c7cfac0f2a223f",
+  "src/manipulation_lab/evaluation.py": "62b901b8b0d930a3f97850b8ac0925a4712454e35715226f8254d71f80fcdc89",
+  "src/manipulation_lab/expert.py": "86bb48544a72cd4ce76564fd9b704de6c4c51bc899b836be7832717cc1105238",
+  "src/manipulation_lab/learning.py": "c04e5034951356febc64fc921bbab6dd888ce8539479112d7138e52e9f511cd4",
+  "src/manipulation_lab/operator.py": "70324af64f848cb340d51a9314442775583a0fc983df8bc05d892a096ee2d2d9",
+  "src/manipulation_lab/preview.py": "b4f942cb849a6beaded5eaf31ae68a5b208e804d981cd5c0a74ede2b8637a16e",
+  "src/manipulation_lab/r1_estimator.py": "3bc7bef350867bb7d421d3a3895dec28aac60c1b698b38067eef104247b44dc5",
+  "src/manipulation_lab/r1_pilot.py": "305f1cc6d59b16e487fed900bd2607a170da44c33207ac54f9bddfb37e9456c0",
+  "src/manipulation_lab/r2_pilot.py": "cc015bf09c7e62e078abe77b5852614a1d32b19cfa56218fcace1362185c203d",
+  "src/manipulation_lab/runner.py": "5174835755aa4eb9ebeda4d7fecc2a30ea705e37cee3c00e87492f0eed614417",
+  "src/manipulation_lab/runtime.py": "221d2965863e72bfce3bbfe027d646c41541740ec2f014f394bead76a07133b9",
+  "src/manipulation_lab/spatial_feasibility.py": "0ab2e8ffa51318b70bc4ac80e48b439015d9032e62b95d2b0fd1e477b4c0cf66",
+  "src/manipulation_lab/specs.py": "2046ab26ef46c4034c7f8ad073a99faa48916fa6370cf01ae68a61e9ab993e57",
+  "src/manipulation_lab/storage.py": "2b9d76f51b2871d1215e6ea547320a3b6faef69ab0755ab3ad41aa27d7e0771d",
+  "src/manipulation_lab/telemetry.py": "7840216aa2228a8139ab9aa505d3fa1b4e9886bd62119524b97cb5a0d205fec1",
+  "src/manipulation_lab/tui.py": "ea2debdccf5c419ba1a8ab923e715236ba37a13cd393f32663545d6f2637e089"
+ },
+ "single_factor_change": "train_episode_manifest only (nested dose 4/8/12)",
+ "spatial_permitted": false,
+ "status": "PREPARED_NOT_LAUNCHED"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "NEW_WORKER_ALL_GENERATION_RETENTION_AND_BOUNDED_STORAGE_ENGINEERING_PASS",
+  "observed_at_utc": "2026-10-20T15:25:40.826701+00:00",
+  "affected_sources_sha256": {
+    "portable_unit/checkpoint_store.py": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30",
+    "portable_unit/train_worker.py": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0",
+    "cubeplace_unit/worker.py": "0fe8808d2e7e87176578e704a91a188ec4ca10305fd3688f8f6b0b5ad58f5a54",
+    "cubeplace_unit/export.py": "97497f5e89cabf075b5aa52083585899055c5a4880a5c6b4343811a817418913"
+  },
+  "tests": [
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_cloud_checkpoint_retention.py tests/test_portable.py tests/test_cubeplace_adapter.py --basetemp verification/all_generation_storage_20261020",
+      "passed": 41,
+      "failed": 1,
+      "elapsed_s": 47.68,
+      "failure": "NewtestpassedPathparentunlikeproductionstringparent;testinputcorrected;productcodeunchangedafterthisresult"
+    },
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_cloud_checkpoint_retention.py --basetemp verification/cloud_capacity_final_20261020",
+      "passed": 3,
+      "failed": 0,
+      "elapsed_s": 0.22
+    }
+  ],
+  "current_distinct_tests_with_pass_evidence": 42,
+  "synthetic_cpu_worker_recovery_only": true,
+  "new_source_ACT_GPU_qualification": "NOT_RUN",
+  "old_archives_modified": false,
+  "old_B1_qualification_scope": "Stillvalidonlyforitsimmutablev2archiveandplatform",
+  "deployment_source": {
+    "status": "SOURCE_DELIVERY_BUILT_NOT_GPU_QUALIFIED",
+    "source_archive": "round2_colab_tools_3ad9e9bbc5ab0d46.tar",
+    "sha256": "df2a2e9cb341b6b418611ae6db3ba487610a69a7569f635a2c8dff53c0b9e176",
+    "bytes": 81920,
+    "source_contract": "3ad9e9bbc5ab0d468f02451a2b0bf411223f9605b914d79328ad089f04356d88"
+  },
+  "explicit_budget_required": [
+    "min_free_bytes",
+    "checkpoint_reserve_bytes",
+    "max_output_bytes"
+  ],
+  "complete_cloud_generations_auto_deleted_by_new_workers": false,
+  "durability_level": "DESTINATION_FILESYSTEM_READBACK_ONLY",
+  "unavailable_features": [
+    "Independentproviderreadback",
+    "FreshVMfulltrainingrestore",
+    "NetworkmountIOboundedtimeout",
+    "AutomaticremoteVMselfreleasesupervisor"
+  ],
+  "active_jobs_changed": false,
+  "vm_allocated": false
+}

@@ -1,0 +1,23 @@
+{
+  "status": "RESOLVED_VIA_NORMAL_HOST_MECHANISM",
+  "observed_at_utc": "2026-10-21T05:50:03.049566+00:00",
+  "original_block_sha256": "896286d563d7d9cacd63917d943fa8782cb7ad9a9ee03707a40673d9a7ce24ae",
+  "original_call_id": "call_7625f65754fd418a8373fe6c93a2a68e",
+  "original_command_sha256": "9d06f59ce00f99592083249359d6d4f86705b548ed2e7ec4b52fd629a4a91dc3",
+  "original_log_lines": [
+    5505,
+    5507
+  ],
+  "human_source_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "human_message_id": "01a15d00-63e9-76b2-9148-fc9efcbb549e",
+  "human_reply_call": "call_dd6422a0c9854e688a889ecc9d812138",
+  "human_answer": "Approved this operation through host",
+  "mechanism": "One normal exec_command attempt after direct human reported host approval; no escalation or policy/config change",
+  "normal_command_body_reached_readback": true,
+  "ticket_sha256": "8b0d88ad0ba51a39a110aadea00154ea209ffc9600961ce303fa4c2eae5af973",
+  "scope": "Only1CPU2700s0.4CUroot944000; no GPU/formaltrain/full133",
+  "prior_block_unchanged": true,
+  "public_VM_allocations": 0,
+  "specific_original_rejection_cause": "UNKNOWN",
+  "candidate_revision": "Refresh clock/inventory, correct JSON newline, preserve already delivered SOURCE_AUDIT; append this resolution after successful normal write/readback"
+}

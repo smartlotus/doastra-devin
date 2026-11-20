@@ -1,0 +1,68 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "MIN_TRAIN_01_L4_001_R2C",
+  "task_id": "MIN-TRAIN-01-R2C",
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "ADMITTED_MIN_TRAIN_01_L4_NO_USER_CAP",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "gpu_type": "L4",
+  "max_allocations": 1,
+  "replacement": 0,
+  "lease_s": "NO_USER_CAP",
+  "stage_cap_cu": "NO_USER_CAP",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_request_cutoff": "NOT_APPLICABLE",
+  "contract": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2c/G1_CONTRACT.json",
+  "contract_digest": "797059a8a1698db658661e9d413801b56ea32bfa5bb7a36300274df498504e0a",
+  "contract_file_sha256": "5e1dbb5f8cf1ad81dccd4eef7b6fb16e169e48a0d9864cc41811fd412dfa8508",
+  "consumer_abi": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2c/CONSUMER_ABI.json",
+  "consumer_abi_sha256": "89ae542605ac7d349d1bc526387ec98b5a843ce28ae6b8f213c80f22a0212a77",
+  "local_admission": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2c/LOCAL_ADMISSION.json",
+  "local_admission_sha256": "e3be39b2bcddd5d99bc1dd780114a74c3ff3fa3d60dc6af6b51d3a10079abe38",
+  "input_bindings": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2c/INPUT_BINDINGS.json",
+  "input_bindings_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "t0_receipt": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+  "t0_receipt_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+  "frozen_small_source_tar_sha256": "1c00e05850de296016688c8fa1a8c246e697446b098c71792a3eb3c8d55f3828",
+  "frozen_small_source_tar_bytes": 624640,
+  "human_authority": {
+    "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+    "message_ids": [
+      "01a15ede-c5a0-7551-ac81-dd5beeb4baa3",
+      "01a15edf-8748-7bd3-bcbb-ec34f313eb46"
+    ],
+    "direct_human_read": true
+  },
+  "actual_inventory": {
+    "last_successful_sample_epoch": 1792599274.6581056,
+    "last_successful_balance_CU": 193.2830750423268,
+    "last_successful_rate_CUh": 0.0,
+    "last_successful_assignments": [],
+    "latest_sessions_attempt": "DNS_NAME_RESOLUTION_FAILED; current inventory UNKNOWN"
+  },
+  "provider_lease_expiry": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "credential_expiry": "Original guard must check actual current token expiry before assign",
+  "actual_quota": "Unique actual L4 assign response decides availability; no fallback hardware",
+  "workload": {
+    "main_optimizer_updates": 3,
+    "same_VM_fresh_process_step2_replay_updates": 1,
+    "total_optimizer_updates": 4,
+    "training_forward_calls": 4,
+    "checkpoint_generations": [
+      "main_step0",
+      "main_step2",
+      "main_step3",
+      "resume_step3"
+    ],
+    "formal250_or1000": 0,
+    "native_evaluation": 0
+  },
+  "old_R2_and_R2B_attempts_and_costs_preserved": true,
+  "no_purchase": true,
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "issued_at_utc": "2026-10-21T16:29:50.893967+00:00",
+  "same_run_one_writer": true
+}

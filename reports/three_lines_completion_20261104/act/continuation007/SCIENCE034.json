@@ -1,0 +1,78 @@
+{
+  "status": "ACT034_ACCEPTED_TRACE_REHASH_PASS",
+  "acceptance": {
+    "bytes": 29829,
+    "sha256": "d3b062ea759dc07fcfef91b2b7c3e15d355309048a938c8b4e4df7e268020641"
+  },
+  "new_results": [
+    {
+      "id": "2036103208/target_x_p030/24_7102",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 34.9860662301797,
+      "yaw_at_min_dxy_deg": 85.77582254176417,
+      "final_dxy_mm": 159.89126689372586,
+      "final_yaw_deg": 112.10665409562496,
+      "position_ever": false,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103208/target_x_p030/96_7102",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 70.01061543470958,
+      "yaw_at_min_dxy_deg": 36.93114088219349,
+      "final_dxy_mm": 70.03480520384768,
+      "final_yaw_deg": 36.87745529189684,
+      "position_ever": false,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103209/home/24_7101",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 11.6940027592113,
+      "yaw_at_min_dxy_deg": 18.908051098928137,
+      "final_dxy_mm": 27.558233698636418,
+      "final_yaw_deg": 1.1845616113508273,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103209/home/96_7101",
+      "success": true,
+      "outcome": "SUCCESS",
+      "controls": 81,
+      "queries": 14,
+      "min_dxy_mm": 14.261833424912849,
+      "yaw_at_min_dxy_deg": 3.523523349002961,
+      "final_dxy_mm": 14.261833424912849,
+      "final_yaw_deg": 3.523523349002961,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": 81
+    }
+  ],
+  "new_success": 1,
+  "partition": {
+    "accepted": 72,
+    "unknown_no_replay": 2,
+    "known_unexecuted": 310
+  },
+  "costs_new": {
+    "controls": 3081,
+    "physics_steps": 154050,
+    "neural_queries": 515
+  },
+  "provider_mutations": 0,
+  "scientific_calls": 0
+}

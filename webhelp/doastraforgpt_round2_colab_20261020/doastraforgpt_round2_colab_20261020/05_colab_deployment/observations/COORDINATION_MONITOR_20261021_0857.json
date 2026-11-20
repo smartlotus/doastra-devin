@@ -1,0 +1,308 @@
+{
+  "schema": "doastra.coordination.monitor.v1",
+  "check_started_at_utc": "2026-10-21T08:57:29.074Z",
+  "completed_at_utc": "2026-10-21T09:40:47.787371+00:00",
+  "last_five_line_checked_utc": "2026-10-21T09:38:42Z",
+  "thread_snapshots": {
+    "01a1425a-d16e-7612-a366-4d9ce6d6d060": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "f3823d03-86c8-4866-afc8-c87380b5747d:32",
+          "revision": 32,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15db7-74d9-7780-bb74-b6fa2edd9886",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792573666,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_04c9eb0d94fb4a5d016ad8861f42a0819397ee48eba1f4aa4b",
+          "latestAssistantMessage": {
+            "id": "msg_04c9eb0d94fb4a5d016ad8861f42a0819397ee48eba1f4aa4b",
+            "turnId": "01a15db7-74d9-7780-bb74-b6fa2edd9886",
+            "phase": "commentary",
+            "text": "已接入官方原始余额字段，预算判断不再读取 CLI 四舍五入后的两位显示值。续期链路将按“先上传未选中的凭据文件、读回核对 SHA、再切换引用”实现；旧凭据保留到新引用确认。接下来把它接到逐 root 的开启、审计和提交边界。"
+          },
+          "latestToolMarkerId": "exec-34017d54-2539-4cdd-8c02-c452cea610cd",
+          "latestToolMarker": {
+            "id": "exec-34017d54-2539-4cdd-8c02-c452cea610cd",
+            "turnId": "01a15db7-74d9-7780-bb74-b6fa2edd9886",
+            "type": "fileChange",
+            "name": "fileChange",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a11e67-45f2-75d1-ac54-8e365ce67942": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "d5e70565-8a8d-43c5-9fed-2d608631ae6e:46",
+          "revision": 46,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d9d-165f-78b1-8846-166655a0740a",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792571938,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad88816fea4819e948dece90e287b0b",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad88816fea4819e948dece90e287b0b",
+            "turnId": "01a15d9d-165f-78b1-8846-166655a0740a",
+            "phase": "commentary",
+            "text": "最近完整观察为 34/120 条合格轨迹，944034 正在执行，暂无已审计失败。本租期已接近启动新根的边界；当前根完成后，程序会保存最终状态并按剩余预算决定收尾。"
+          },
+          "latestToolMarkerId": "exec-74782482-3af5-465c-a839-ebc87ac75c84",
+          "latestToolMarker": {
+            "id": "exec-74782482-3af5-465c-a839-ebc87ac75c84",
+            "turnId": "01a15d9d-165f-78b1-8846-166655a0740a",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee": {
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15dcd-f79f-75c3-ad35-8c097d51a921",
+        "threadId": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "a99e3568-ef36-4040-b041-a9339bac5660:22",
+          "revision": 22,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15dcd-f79f-75c3-ad35-8c097d51a921",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792575141,
+            "completedAt": 1792575150,
+            "durationMs": 8466
+          },
+          "latestAssistantMessageId": "msg_0259d44b30433bbf016ad886ad66bc819082b83f747b5adfef",
+          "latestAssistantMessage": {
+            "id": "msg_0259d44b30433bbf016ad886ad66bc819082b83f747b5adfef",
+            "turnId": "01a15dcd-f79f-75c3-ad35-8c097d51a921",
+            "phase": "final_answer",
+            "text": "本轮已收口，成果与入口保留。等待总调度新的具名任务；完整 B2 研究目标仍未完成。"
+          },
+          "latestToolMarkerId": null,
+          "latestToolMarker": null
+        }
+      ]
+    },
+    "01a15680-b37d-7193-9190-f5410765f9a7": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "6cb3d297-6afa-417d-a181-37c325e2cb8e:16",
+          "revision": 16,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d91-e815-76a1-b75b-dedc301273ac",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792571205,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0a0f7f6f308b1edb016ad887e71d7c8196a90420b6c53d8410",
+          "latestAssistantMessage": {
+            "id": "msg_0a0f7f6f308b1edb016ad887e71d7c8196a90420b6c53d8410",
+            "turnId": "01a15d91-e815-76a1-b75b-dedc301273ac",
+            "phase": "commentary",
+            "text": "源码检查确认了一条可验证路径：在 OpenGL.platform 导入前，选择真实 OSMesa 平台的子类，只把原加载调用的标志改成 RTLD_LOCAL。5 项轻量检查已通过；它们验证了注册时机、首步失败时禁止创建环境、同步失败停止等规则，尚未证明真实绑定可用。新包已交公共端核发 C3 票。"
+          },
+          "latestToolMarkerId": "exec-771eca15-044c-463c-bfca-8140d493ab83",
+          "latestToolMarker": {
+            "id": "exec-771eca15-044c-463c-bfca-8140d493ab83",
+            "turnId": "01a15d91-e815-76a1-b75b-dedc301273ac",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a14c8a-1adb-77c2-b608-bcc0d219a0a9": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "54bebcc9-a81b-4570-b0e1-9af2838a1c86:13",
+          "revision": 13,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15dce-7844-75e2-9e6e-6a887ef6b771",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792575174,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0ed116e3dcf5b52e016ad887b1aa5481a3bb808efa0e25ae71",
+          "latestAssistantMessage": {
+            "id": "msg_0ed116e3dcf5b52e016ad887b1aa5481a3bb808efa0e25ae71",
+            "turnId": "01a15dce-7844-75e2-9e6e-6a887ef6b771",
+            "phase": "commentary",
+            "text": "R2 CPU 已启动，独立 worker 已接手，CLI 文件通道和短期凭据发布检查通过。接下来会先验证本实例的 provider 写回，再按完整 SHA 校验恢复原环境链和输入包。"
+          },
+          "latestToolMarkerId": "exec-8b8f4640-e66b-4964-b839-544b55b5cb39",
+          "latestToolMarker": {
+            "id": "exec-8b8f4640-e66b-4964-b839-544b55b5cb39",
+            "turnId": "01a15dce-7844-75e2-9e6e-6a887ef6b771",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  },
+  "official_resource": {
+    "balance_CU": 194.87404943374733,
+    "account_total_rate_CU_hour": 0.16,
+    "observed_epoch": 1792575409.1672633,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usc1b0-2s02s9svgxyo1",
+        "hardware": "NONE",
+        "shape": "STANDARD"
+      },
+      {
+        "endpoint": "m-s-usc1b9-17gqd5gdocad7",
+        "hardware": "NONE",
+        "shape": "STANDARD"
+      }
+    ]
+  },
+  "resource_sample_actual_epoch": 1792575409.1672633,
+  "B1": {
+    "owner_sample_epoch": 1792575546.3759766,
+    "full_denominator": 133,
+    "counts": {
+      "COMPLETED_SUCCESS": 35,
+      "NOT_RUN": 98
+    },
+    "active_root": null,
+    "opened_UNKNOWN_not_terminal": true,
+    "new_provider_commits": 34
+  },
+  "B2": {
+    "imported_parent": 1,
+    "stable_lift5": 0,
+    "charge_total_CPU": 35.321700112,
+    "old71_preserved": true,
+    "release_confirmed": true
+  },
+  "C2": {
+    "cells_run": 4,
+    "passed": 2,
+    "SIGSEGV": 2,
+    "provider_archive_SHA": "5cfdfeb819cb466e6024d0563dfaa4579b5a16d6057cfd50b682680e17b190ce",
+    "released": true,
+    "wholeenvironment_qualified": false
+  },
+  "Smol": {
+    "parentS1_qualified_batches": 0,
+    "required": 2,
+    "R2_actual_allocated": true,
+    "R2_supervisor": "Ownerreported937/boot2e86d283-b79b-406d-a38b-7ff7a84c1f84; no batchPASSyet",
+    "R2_endpoint": "m-s-kkb-usc1b0-2s02s9svgxyo1",
+    "hard_deadline": 1792577001.7255633
+  },
+  "user_action": "NONE",
+  "new_formal_training": false,
+  "public_VM_allocations": 0,
+  "latest_event_update_utc": "2026-10-21T10:04:39.429471+00:00",
+  "latest_resource": {
+    "sample_epoch": 1792576747.463846,
+    "CPU": 1,
+    "GPU": 0,
+    "balance_CU": 194.8468034875377,
+    "account_rate": 0.08,
+    "owner": "Can C3",
+    "endpoint": "m-s-kkb-usw4a1-mk1j07xw8air"
+  },
+  "B1_final": {
+    "lease1_SUCCESS": 35,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "NOT_RUN": 98,
+    "lease2": "KNOWN_BINDING_BYTE_FAILURE_BEFORE_NEWROOT;exit1/released;noauto3",
+    "V2_paid_seconds": 1900.317232,
+    "waiting": "R0authorizedminimalV3 exactbytes/earlyfailurepreservation"
+  },
+  "SmolR2_final": {
+    "status": "BATCH_CHECKS_PASSED_CONFIG_RELOAD_FAILED",
+    "passed_batch_checks": 2,
+    "required": 2,
+    "overall": "FAILED_CONFIG_RELOAD",
+    "released": true
+  },
+  "C3_actual": {
+    "endpoint": "m-s-kkb-usw4a1-mk1j07xw8air",
+    "allocation_start": 1792576630.0774055,
+    "hard_deadline": 1792577530.0774055,
+    "results": "PENDING"
+  }
+}

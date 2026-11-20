@@ -1,0 +1,104 @@
+{
+  "status": "FINAL_TRAINING_EVIDENCE_ZIP_READY",
+  "archive": "/content/doastra_round2/B1_TRAIN_FINAL_EVIDENCE_960678caa560.zip",
+  "bytes": 434954,
+  "sha256": "8dde9866c6ae0a0c37690b2834524c2d9fd3a7ba702c8c68dd6bfdcb5f07bd05",
+  "summary": {
+    "status": "FIXED_FINAL10000_TRAINING_AND_RETAINED_DRIVE_OBJECTS_VERIFIED",
+    "run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+    "training_contract": "fd806a8c3721d5150a71d45ad638cb7a6ad4a6b311d3e077815f58a737833a60",
+    "actual_optimizer_updates": 10000,
+    "sampled_windows": 40000,
+    "elapsed_training_s": 993.350225272,
+    "events": 444,
+    "first_loss": 52.019920349121094,
+    "last_loss": 0.07429510354995728,
+    "retained_complete_generations": [
+      {
+        "receipt": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_000000_e46fa317648a4090a9951ef2deeca848.COMMITTED.json",
+        "object": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_000000_e46fa317648a4090a9951ef2deeca848.pt",
+        "step": 0,
+        "bytes": 48587679,
+        "sha256": "41c0fddd7af31e4e4cef59cc1205c242940f88c91f841e86cad123a3ff6e6f6c"
+      },
+      {
+        "receipt": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_002500_6a87b239f5504afcaeaa4d4607e15f3f.COMMITTED.json",
+        "object": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_002500_6a87b239f5504afcaeaa4d4607e15f3f.pt",
+        "step": 2500,
+        "bytes": 145999409,
+        "sha256": "d8f0ce0e44cbeab772f805f6032d187b2aab42cf26dcad3637ca45334a65035f"
+      },
+      {
+        "receipt": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_005000_1872d31cdf4f4dddad04cf178ff8ece6.COMMITTED.json",
+        "object": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_005000_1872d31cdf4f4dddad04cf178ff8ece6.pt",
+        "step": 5000,
+        "bytes": 146491953,
+        "sha256": "1805e639c8a591b90d05cce65b7aa9712c539935ae3db87e510841ff87ec00f5"
+      },
+      {
+        "receipt": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_010000_408563fdf62f414ebbcfc7aaccb914dc.COMMITTED.json",
+        "object": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_010000_408563fdf62f414ebbcfc7aaccb914dc.pt",
+        "step": 10000,
+        "bytes": 147476913,
+        "sha256": "2fb778723bd5d884dd846f98e52e672b360f061ab23acee722068b528ef44438"
+      },
+      {
+        "receipt": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_010000_865c580373b747abb610ff0454fbc69a.COMMITTED.json",
+        "object": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_010000_865c580373b747abb610ff0454fbc69a.pt",
+        "step": 10000,
+        "bytes": 147476913,
+        "sha256": "2964f2dc0ed3b7eb7c2febde8b004a5ae143834786606f356c344f964b8825a5"
+      }
+    ],
+    "retired_receipts": 37,
+    "retention_policy": "Frozen original two latest plus initial and2500/5000/10000; new cloud skill all-generation policy is not retroactively claimed",
+    "inference_export": {
+      "status": "COMMITTED_INFERENCE_ARCHIVE_DRIVE_MOUNT_READBACK",
+      "archive": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/exports/fixed_final10000_v2/b1_linux_base30_seed886101_20261020_v1_export_v2.tar.xz",
+      "local_archive": "/content/doastra_round2/inference_exports/b1_linux_base30_seed886101_20261020_v1_export_v2.tar.xz",
+      "sha256": "6af6ac499b58430393142d6db59d84203295d11189cb5ca80d452343d06a3a7d",
+      "bytes": 45002360,
+      "contract_id": "0a9c21e4f249e763e6db363c757666ca825139d9dbf69645cd8346717b22d9fd",
+      "training_contract": "fd806a8c3721d5150a71d45ad638cb7a6ad4a6b311d3e077815f58a737833a60",
+      "step": 10000,
+      "verification": {
+        "status": "ACTUAL_FINAL_ACT_CPU_INFERENCE_LOAD_AND_FORWARD_PASS",
+        "shape": [
+          2,
+          16,
+          4
+        ],
+        "tensor_fingerprint": "5bda81e879f1f2e5d0c489bb097ab5278679459e0bbdddf4da98f3efa33f737a",
+        "train_anchors": [
+          [
+            "c03f3e1a53d7dc230bf9",
+            0
+          ],
+          [
+            "c03f3e1a53d7dc230bf9",
+            44
+          ]
+        ],
+        "target_platform_comparison": {
+          "rtol": 1.3e-06,
+          "atol": 1e-05,
+          "scope": "FP32 compatibility only; fail without relaxing, retain actual error"
+        },
+        "optimizer_updates": 0,
+        "closed_loop_evaluation": false,
+        "student_learning": "NOT_EVALUATED"
+      },
+      "optimizer_included": false,
+      "recovery_capsule_in_drive": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_010000_865c580373b747abb610ff0454fbc69a.COMMITTED.json",
+      "durability_level": "DRIVE_MOUNT_READBACK_NOT_INDEPENDENT_PROVIDER_OR_FRESH_VM_RESTORE"
+    },
+    "optimizer_state_remains_in_drive": true,
+    "durability_level": "DRIVE_MOUNT_READBACK_NOT_PROVIDER_OR_FRESH_VM_RESTORE",
+    "closed_loop_evaluation": "NOT_RUN",
+    "student_learning": "NOT_EVALUATED",
+    "paired_dose_comparison": false,
+    "observed_at_utc": "2026-10-20T14:30:45.007759+00:00"
+  },
+  "release_allowed": true,
+  "scope": "Release exact ownedT4 after small receipts downloaded; no freshVMrestore/independentproviderdurabilityclaim"
+}

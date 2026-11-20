@@ -1,0 +1,97 @@
+{
+  "schema": "doastra.public.closeout.v1",
+  "observed_at_utc": "2026-10-21T13:25:41.928849+00:00",
+  "task_id": "CAN-PUBLICATION-EVIDENCE-R2",
+  "status": "CALIBRATION_SETUP_NAMEERROR_STATES_CLOSED_PROVIDER_SAVED_RELEASED",
+  "endpoint": "m-s-kkb-use4a0-17xjnqz5bdz80",
+  "native_exit": {
+    "stage": "native",
+    "pid": 1313,
+    "start_ticks": 31947,
+    "start_epoch": 1792588829.0634816,
+    "end_epoch": 1792588852.9458227,
+    "exit_code": 0,
+    "timed_out": false,
+    "rss_guard_triggered": false,
+    "peak_rss_bytes_observed": 741322752
+  },
+  "result_phase": "CALIBRATION_SETUP",
+  "error_type": "NameError",
+  "error": "name 'states' is not defined",
+  "completed_reset_recipes": 0,
+  "controls": 0,
+  "physics": 0,
+  "render": 0,
+  "observed_native_initialization": {
+    "forward": 12,
+    "model_factory": 3,
+    "jacobian": 12
+  },
+  "last_confirmed_transaction": 594,
+  "pending": null,
+  "final_provider_receipt": {
+    "status": "PROVIDER_API_COMMITTED",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "provider_readback": true,
+    "bytes": 1228800,
+    "sha256": "a93dcfcae3af60a198d73be2ad33dfa8d48829c24669b86492f12ad82988d188",
+    "file_id": "1XvAPjg6Wres2eQyA7Ag9dx75xR1ODrZg",
+    "parent_id": "1qieLVVOBdmSlahWJSo4UP_JTg-5GXnVV",
+    "generation": "can-reset-component-r1-final",
+    "provider_receipt": {
+      "file_id": "1XvAPjg6Wres2eQyA7Ag9dx75xR1ODrZg",
+      "parent_id": "1qieLVVOBdmSlahWJSo4UP_JTg-5GXnVV",
+      "line": "can",
+      "generation": "can-reset-component-r1-final",
+      "bytes": 1228800,
+      "sha256": "a93dcfcae3af60a198d73be2ad33dfa8d48829c24669b86492f12ad82988d188",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T13:20:57.917213+00:00"
+    },
+    "epoch": 1792588857.9567966,
+    "name": "final"
+  },
+  "owner_fullbytes_member_verification": {
+    "status": "FINAL_ARCHIVE_AND_EVERY_MEMBER_BYTE_VERIFIED",
+    "bytes": 1228800,
+    "sha256": "a93dcfcae3af60a198d73be2ad33dfa8d48829c24669b86492f12ad82988d188",
+    "files": 238
+  },
+  "release": {
+    "status": "RELEASE_CONFIRMED_BY_OFFICIAL_ABSENCE",
+    "endpoint": "m-s-kkb-use4a0-17xjnqz5bdz80",
+    "attempts": [
+      {
+        "epoch": 1792588886.2840533,
+        "exit_code": 0,
+        "stdout": "{\"status\": \"OWN_STOP_REQUEST_RETURNED_INVENTORY_STILL_REQUIRED\", \"endpoint\": \"m-s-kkb-use4a0-17xjnqz5bdz80\"}\n",
+        "stderr": ""
+      }
+    ],
+    "inventories": [
+      {
+        "epoch": 1792588892.9701488,
+        "exit_code": 0,
+        "stdout": "{\"status\": \"OFFICIAL_ACCOUNT_INVENTORY\", \"endpoints\": [\"m-s-kkb-usw4a2-25d5j4fmlgugh\"], \"observed_epoch\": 1792588892.9194913}\n",
+        "stderr": ""
+      }
+    ],
+    "hard_deadline": 1792589574.693186,
+    "closed_epoch": 1792588892.9702215,
+    "client_wait_past_hard_seconds": 0.0,
+    "provider_release_guaranteed": true
+  },
+  "actual_CPU_lease_to_official_absence_seconds": 218.22630524635315,
+  "science_reset_hypothesis_tested": false,
+  "old_NEGATIVE_UNKNOWN_costs_preserved": true,
+  "ownfee": "UNKNOWN_SHARED_ACCOUNT",
+  "refs_sha256": {
+    "LOCAL_RUNTIME_STATUS.json": "2414d693f6e43626d773cc6581aacc9ae8d6081a3bbb5f29ca80389884f362b1",
+    "RELEASE_READY.json": "36648f8ad3d54d525b24d0b874d3ba95aca6bbc81a47752e8bae0ea9c191b10b",
+    "RELEASE_COMMAND.json": "5b08cb00bc2ed365c67cdc10e31de0fbb7bc7507e978abcfd8915c51dca44770",
+    "POST_RELEASE_INVENTORY.json": "5a080803c0c4e0328ceac2b64c1f10df9c7e9e3550e3f2035e46d5dfc7cd62c1",
+    "CPU_BINDING.json": "d4aa4be44c82a6540ba507cb85d92d74ba0250431928a7ede5b4d7817d55a132",
+    "ACCESS_PUBLICATION_RECEIPT.json": "b10f3a0e114aefb285eea4faed1aeed3000c0d19a060c2d330227379b5330af4"
+  },
+  "official_absent_epoch": 1792588892.9194913
+}

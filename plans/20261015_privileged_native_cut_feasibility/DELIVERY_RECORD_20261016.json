@@ -1,0 +1,39 @@
+{
+  "schema": "ops-pipeline-delivery-record-v1",
+  "recorded_local_date": "2026-10-16",
+  "task": "resume L1 research after completed web review",
+  "branch": "codex/n20-repair-20261012",
+  "browser": {
+    "status": "reconnected_and_verified",
+    "conversation_url": "https://chatgpt.com/c/6ace3132-3fac-83ec-9256-bd52e0490976",
+    "endpoint": "ws://127.0.0.1:9222/devtools/browser/26d686d0-77a4-44d4-b33b-d62504076cb7",
+    "chrome_product": "Chrome/155.0.8059.41",
+    "listener_owner_pid": 30300,
+    "model_observed": "极高",
+    "composer_selector": "[data-composer-body] [contenteditable=\"true\"][role=\"textbox\"]",
+    "composer_count": 1,
+    "composer_empty": true,
+    "task_reused": "teacher_new_states_result_decision_20261015_v1",
+    "task_resend": false
+  },
+  "local_verification": {
+    "teacher_raw_lineage": "PASS_ACTUAL_TEACHER_RAW_STATS_AND_DENSE_LABEL_LINEAGE",
+    "teacher_raw_lineage_command": "python plans/20261015_student636_targeted_correction/audit_teacher_raw_lineage.py",
+    "teacher_raw_lineage_counts": {"train_episodes": 24, "validation_episodes": 4, "dense_groups": 27},
+    "design_calculation": "DESIGN_CALCULATIONS_ONLY",
+    "design_calculation_command": "python plans/20261015_student636_targeted_correction/paired_design_precision.py",
+    "native_cut_preparation": "PASS_CPU_EXECUTABLE_PREPARATION_ACTUAL_NATIVE_QUALIFICATION_PENDING",
+    "native_cut_cpu_exit_code": 0,
+    "native_cut_cpu_fixture_count": 27
+  },
+  "scientific_status": {
+    "student636_targeted_cycle": "COMPLETE_DEVELOPMENT_SIGNAL_ONLY",
+    "level_a_independent_disjointness": "UNKNOWN",
+    "privileged_native_cut_run": "NOT_LAUNCHED",
+    "new_training": "NOT_STARTED",
+    "stage_one_paper": "UNCHANGED_AND_SEPARATE",
+    "launch_authorized": false
+  },
+  "next_action": "source-bound contract and adapter review with bounded CPU verification; await a new explicit launch instruction before any native run",
+  "unrelated_worktree_changes_preserved": true
+}

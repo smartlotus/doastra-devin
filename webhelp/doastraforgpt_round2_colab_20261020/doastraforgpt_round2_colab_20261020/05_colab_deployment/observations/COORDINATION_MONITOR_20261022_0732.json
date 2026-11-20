@@ -1,0 +1,129 @@
+{
+  "schema": "doastra.colab.coordination_monitor.v1",
+  "observed_at_utc": "2026-10-21T23:33:21.364743+00:00",
+  "beijing_time": "2026-10-22T07:33:21.364743+08:00",
+  "five_line_check": {
+    "method": "five separate wait_threads(timeoutMs=0) calls, one per required thread; all returned in this heartbeat",
+    "time_bounds_beijing": "2026-10-22T07:29:46+08:00 through official resource sample at 2026-10-22T07:31:34.259695+08:00",
+    "titles": {
+      "mainline": "主线",
+      "b1": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "b2": "🧩 B2 父批次｜接收与诊断",
+      "can": "🧩 Can 原生先决包｜恢复检查与控制校准",
+      "smol": "🧩 SmolVLA CLI｜连接 Drive 并继续部署"
+    }
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "sample_epoch": 1792625494.259695,
+    "sample_beijing": "2026-10-22T07:31:34.259695+08:00",
+    "assignment_count": 1,
+    "cpu": 0,
+    "gpu": 1,
+    "assignments": [
+      {
+        "endpoint": "gpu-t4-s-kkb-ass1c0-1tnp6wtjut9wm",
+        "hardware": "T4",
+        "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+        "ticket": "PUSHT_MIN_TRAIN_R5_T4_20261022_001",
+        "phase": "remote kernel start request timed out; no model/update receipt"
+      }
+    ],
+    "balance_CU": 192.78701684262612,
+    "account_total_rate_CUh": 1.07,
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "inventory_after_sample": "UNKNOWN"
+  },
+  "five_lines": {
+    "mainline": {
+      "thread_status": "active/inProgress",
+      "stage": "R5 allocated; actual Contents/Jupyter kernel start request timed out",
+      "reliable_counts": {
+        "model_loads": 0,
+        "optimizer_updates": 0,
+        "formal_models": 0,
+        "new_32_collection": 0
+      },
+      "blocker": "Remote kernel start ReadTimeout; endpoint remains present in official sample; do not infer worker/VM stopped",
+      "next": "original owner reconciles same endpoint and preserves/releases via its guard; no second assignment"
+    },
+    "b1": {
+      "thread_status": "active/inProgress",
+      "stage": "MIN-TRAIN OBSERVE V3 ticket superseded preallocation; owner assembling B1-only Windows consumer handoff",
+      "reliable_counts": {
+        "new_training_updates": 0,
+        "new_student_roots": 0,
+        "prior_expert_roots_success": 35,
+        "root_registry_denominator": 133,
+        "prior_registered_not_run": 98
+      },
+      "blocker": "Linux SDK refresh/login fallback ended EOF before POST; new Windows consumer not ready",
+      "next": "finish bounded consumer/interface work, then freeze a new source-bound contract and ticket; no use of superseded ticket"
+    },
+    "b2": {
+      "thread_status": "idle/completed",
+      "stage": "B2 continuation 34 expert diagnostics closed; waiting real student trajectory",
+      "reliable_counts": {
+        "expert_roots": 34,
+        "contact": 34,
+        "historical_lift": 34,
+        "place": 34,
+        "full_success": 34,
+        "student_trajectories": 0
+      },
+      "blocker": "No B1 student checkpoint/root artifact received",
+      "next": "accept one exact student trajectory when present; no repeat expert work"
+    },
+    "can": {
+      "thread_status": "active/inProgress",
+      "stage": "current local ACT/config adapter work; no cloud assignment",
+      "reliable_counts": {
+        "new_cloud_diagnostics": 0,
+        "latest_closed_C4_controls": 1,
+        "C4_control_denominator": 14,
+        "C4_physics": 25,
+        "C4_render": 34
+      },
+      "blocker": "R4-002 credential export/control path failed before assignment; frozen ticket unconsumed",
+      "next": "continue local binding/adapter work; no retry of old preallocation ticket"
+    },
+    "smol": {
+      "thread_status": "active/inProgress",
+      "stage": "initial CPU publication package blocked by control route",
+      "reliable_counts": {
+        "new_optimizer_updates": 0,
+        "new_models": 0,
+        "R2_batch_checks_passed": 2,
+        "R2_required_batches": 2,
+        "G1_strict_load_passed": false
+      },
+      "blocker": "Existing WSL Colab route read timed out then SDK interactive fallback EOF; not proof OAuth revoked",
+      "next": "wait for a real usable control route, no CPU/GPU allocation or login"
+    }
+  },
+  "models": {
+    "pi0": {
+      "status": "waiting fixed tokenizer asset access verification; no VM/updates"
+    },
+    "act_time": {
+      "status": "old attempt endpoint disappearance remains UNKNOWN; no confirmed updates"
+    },
+    "mx01": {
+      "status": "fresh access available; host binding missing; no cloud assignment or confirmed updates"
+    }
+  },
+  "events": [
+    {
+      "event": "PUSHT-MIN-TRAIN R5 actual assignment started, then kernel-start read timeout"
+    },
+    {
+      "event": "One current official Windows SDK read-only sample confirms assignment present and account usage"
+    }
+  ],
+  "user_action": "本轮无需额外操作"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "ab-a-a02-kaggle-native-continuation-contract-v1",
+  "status": "READY_AFTER_DIRECT_DRIVE_PROBE",
+  "purpose": "Bind the recovered G05 teacher to the custom native PushT environment in one bounded Kaggle continuation probe",
+  "provider": "kaggle",
+  "compute": "GPU_T4",
+  "enable_gpu": true,
+  "enable_internet": true,
+  "persistent_notebook": true,
+  "cloud_inputs": {
+    "teacher_dataset": {
+      "slug": "lotus30/doastra-ab-a-g05-teacher-input-20261107-001",
+      "version": 2,
+      "teacher_model_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14"
+    },
+    "native_drive_archive": {
+      "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+      "file_id": "14N-w7UWie126wyzmdkj5conDLilPbhY2",
+      "bytes": 5335040,
+      "sha256": "a0adc50522d82fdcde2a37490ae75cae7dfd06c79657715a9704fb62ca22307a",
+      "archive_manifest_sha256": "0fbe68f00ba4ed380bf01734d7ee2f84c4ad2f108359cd05d1eb64ffa4a83d5b"
+    },
+    "environment_dataset": {
+      "slug": "lotus30/doastra-original-cp313-environment-20261024-v2",
+      "manifest_sha256": "008c68fb8cbf2ba08c103d5770bafb1138259768b409dcbe286d4e78fa192c0c"
+    }
+  },
+  "bounded_scope": {
+    "reset_seed": 46005,
+    "native_controls": 1,
+    "model_constructions": 1,
+    "model_queries": 1,
+    "optimizer_steps": 0,
+    "action_units": "absolute_xy",
+    "action": [
+      0.25,
+      0.0
+    ],
+    "scientific_claim": "none",
+    "purpose": "Verify cloud input restore, one native observation transition, teacher query alignment, and receipt export"
+  },
+  "outputs": [
+    "/kaggle/working/AB_A_NATIVE_CONTINUATION_RESULT.json",
+    "/kaggle/working/AB_A_NATIVE_KERNEL_STATUS.json"
+  ],
+  "storage": {
+    "secret_name": "DOASTRA_GDRIVE_OAUTH_JSON",
+    "large_outputs": "upload directly from /kaggle/working to Drive",
+    "local_return": "download only JSON receipts"
+  },
+  "gate_effect": "Does not open A03 and does not certify formal 512-control A02",
+  "kernel_source": "research/ab_a/kaggle_native_continuation_kernel.py",
+  "direct_drive_probe_required": "reports/ab_a/A02/KAGGLE_DRIVE_PROBE_CELL.py"
+}

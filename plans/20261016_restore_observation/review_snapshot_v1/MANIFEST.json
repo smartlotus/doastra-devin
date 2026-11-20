@@ -1,0 +1,42 @@
+{
+  "status": "STABLE_CPU_TESTED_NOT_LAUNCHED",
+  "files": {
+    "research/restore_observation.py": "f2c0810ed8b1def1252bcf876755fb85de5253f801cc59c994df3ee50cc8cee8",
+    "tests/test_restore_observation.py": "017c056f3f1f1ae5507362be73f7ea48726a53573763b211bc529e6ebb54ac19",
+    "operations/restore_observation/entry.ps1": "31dbc7d9fed0348abd68ba4bea82449ed5d6b2d5da2fac718d53869b93feab64",
+    "scripts/run.ps1": "fb1cb7e5495755692f29c40854ea072f75a59e2a92b38a5a0899a5d230d2cc74",
+    "research/privileged_native_cut/native.py": "a475f6c0ab07c693a313ec87c31882ec0c4e35e9fa1a8d710caccc42d482d87e",
+    "research/synchronized_visual_capture/ledger.py": "e3c7082c527b97eeaa8edb91d0d1c22f7ee7139927c4eb33823adf578f9517da",
+    "research/synchronized_visual_capture/worker.py": "77488eb3fb581d07c1dc9ecc040cb3cecb5d780d4d6ee8b45586dbe811f7fd8d",
+    "research/skill_recovery/common.py": "93c6ea4f1f935dc06c5e55e6401043adfaa0fefbc70a25526b4d31ad1ec1ee91",
+    "research/skill_recovery/cycle_control.py": "40df78abd6c12d9ec3e2238ffe2ab5d27a3612d529723de3c66c4988b8808f88",
+    "research/control_induced_transfer/native_entry.py": "b3ee432c0df56209f8a458a690eadbc22d24cf5e97c264c6371a4e418be688f5",
+    "research/rotation_reference/runner.py": "582a751d9e84688e6691a40777972ed7989cb519ce3b47cb73029787696110d6",
+    "research/student636_points_run.py": "e194599df35c5562c545fbcfa1cc1889c28194e8bad8e9b47152a5a497473d43",
+    "src/spatial/backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "src/spatial/runtime.py": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+    "research/shared_cut/gpu.py": "a4cc92b1ffba4482862fbcb2d59c06ffdd6aa140644d751c4875aa995b4752ae",
+    "research/perception_lifecycle/probe.py": "72e56e48d08ed03cc9937be174b442e353ed7c091d328e77a1f8067b1a81f459",
+    "research/p1_closeout/monitor.py": "926398b20227d0dbd2ad269f3bfeaf31db4e0709954760fc6337fa84b4b99805",
+    "research/teacher_state_effect/branch.py": "939943b785b02b573db8f8b575d3050fdf5782c906465edbc0c75627e2a50dc9",
+    "plans/20261016_restore_observation/FACTORY_PREFLIGHT_PREPARED.json": "916b95b1349e82318ef2ddddc2deb0918b8ade9291c1e94757a40258b3dc3041",
+    "reports/l1_coordination_20261016/C006_CPU_TESTS_FINAL.xml": "bd4fa97bd23b25a5e02c1009375dcd3c529bb176c26666dacdfc9de6ce396e3d",
+    "plans/20260922_long_term_generalization/coordination/C006_RESTORE_OBSERVATION_v1.md": "8bccc530d364407cdc6438cb204f42c27346da61a220d2d9cae19a833733a7e7",
+    "reports/l1_coordination_20261016/C006_ENV_CONTEXT.md": "d31fd66ec9a387a1b7da76b9b134a618d539440927338903269ab9314f5b69c8",
+    "发车原生恢复观测诊断.bat": "1e0ba0c11ac1c4407d8f701d47b194e90ffe82cdd5ef8b6f793bfc929ffa72cd",
+    "恢复原生恢复观测诊断.bat": "44308671ce7d373d0b091b148c948b240cead12159180fb8e7b3050b8111b417",
+    "暂停原生恢复观测诊断.bat": "7d5b1cb1292d6fbf159119a2bceeb2b6afa88a5739f0f8723750c559960b0753",
+    "查看原生恢复观测诊断状态.bat": "d75611c225bc4abdbbc9ce074d7c4b82a46f79b9e3b49c45bc56f70157722479",
+    "检查原生恢复观测诊断准备.bat": "4102746e2bc314cdacae12ea845d2686c88308a3477814323c6477b25da0f2e1",
+    "监控原生恢复观测诊断.bat": "e16e1085cd1d72cf34ce2edb7af4973512fbc0f1aee629eed839cf08f685ea24"
+  },
+  "base": "77eb82ab401b51ce2dcca518a5bd1fac27a939b5",
+  "main_changes": [
+    "research/restore_observation.py",
+    "tests/test_restore_observation.py",
+    "operations/restore_observation/entry.ps1",
+    "scripts/run.ps1"
+  ],
+  "tests": "11 passed, 1.07 s; CPU fakes only; prior three failures were a fixture missing input_sha256 and are retained",
+  "source_contract": "plans/20260922_long_term_generalization/coordination/C006_RESTORE_OBSERVATION_v1.md"
+}

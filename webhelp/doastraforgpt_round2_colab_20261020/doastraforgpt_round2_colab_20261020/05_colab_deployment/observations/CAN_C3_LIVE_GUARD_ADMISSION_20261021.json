@@ -1,0 +1,30 @@
+{
+  "status": "OFFICIAL_RAW_C3_CLI_TO_ACTUAL_GUARD_PARSER_PASS",
+  "observed_epoch": 1792576613.480123,
+  "CLI_exit": 0,
+  "raw_sample": {
+    "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+    "sample_epoch": 1792576613.4223557,
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.84798736078045,
+    "phase_baseline": 194.84798736078045,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.92201263921955",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "guard_verdict": {
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.84798736078045,
+    "phase_baseline": 194.84798736078045,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.92201263921955",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "VM_allocations": 0
+}

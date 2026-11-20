@@ -1,0 +1,141 @@
+{
+  "status": "PASS_ANONYMOUS_ACT_NUMERICAL_RECOMPUTATION",
+  "ACT_outcomes": 200,
+  "historical_outcomes": 1300,
+  "new_contrasts": 6,
+  "new_Holm_families": 1,
+  "fresh_profile_processes": 4,
+  "serving_queries": 444,
+  "statistics": {
+    "summary": {
+      "act_7101": {
+        "successes": 34,
+        "n": 100
+      },
+      "act_7102": {
+        "successes": 33,
+        "n": 100
+      }
+    },
+    "contrasts": {
+      "act_7101_minus_fte_6101": {
+        "pairs": 100,
+        "wins": 14,
+        "losses": 30,
+        "difference_pp": -16.0,
+        "exact_mcnemar_p": 0.022628841205914796,
+        "pointwise_paired_bootstrap_95_pp": [
+          -28.000000000000004,
+          -3.0
+        ],
+        "holm_family": "new_six_ACT_retained_contrasts",
+        "holm_p": 0.06788652361774439
+      },
+      "act_7101_minus_fte_6102": {
+        "pairs": 100,
+        "wins": 20,
+        "losses": 27,
+        "difference_pp": -7.000000000000001,
+        "exact_mcnemar_p": 0.38169339766321286,
+        "pointwise_paired_bootstrap_95_pp": [
+          -20.0,
+          6.0
+        ],
+        "holm_family": "new_six_ACT_retained_contrasts",
+        "holm_p": 0.5599124770578783
+      },
+      "act_7101_minus_ddim25": {
+        "pairs": 100,
+        "wins": 7,
+        "losses": 47,
+        "difference_pp": -40.0,
+        "exact_mcnemar_p": 2.2918642095248742e-08,
+        "pointwise_paired_bootstrap_95_pp": [
+          -52.0,
+          -28.000000000000004
+        ],
+        "holm_family": "new_six_ACT_retained_contrasts",
+        "holm_p": 1.1459321047624371e-07
+      },
+      "act_7102_minus_fte_6101": {
+        "pairs": 100,
+        "wins": 13,
+        "losses": 30,
+        "difference_pp": -17.0,
+        "exact_mcnemar_p": 0.0137181850586785,
+        "pointwise_paired_bootstrap_95_pp": [
+          -28.999999999999996,
+          -5.0
+        ],
+        "holm_family": "new_six_ACT_retained_contrasts",
+        "holm_p": 0.054872740234714
+      },
+      "act_7102_minus_fte_6102": {
+        "pairs": 100,
+        "wins": 17,
+        "losses": 25,
+        "difference_pp": -8.0,
+        "exact_mcnemar_p": 0.27995623852893914,
+        "pointwise_paired_bootstrap_95_pp": [
+          -20.0,
+          5.0
+        ],
+        "holm_family": "new_six_ACT_retained_contrasts",
+        "holm_p": 0.5599124770578783
+      },
+      "act_7102_minus_ddim25": {
+        "pairs": 100,
+        "wins": 4,
+        "losses": 45,
+        "difference_pp": -41.0,
+        "exact_mcnemar_p": 8.225455871979648e-10,
+        "pointwise_paired_bootstrap_95_pp": [
+          -52.0,
+          -30.0
+        ],
+        "holm_family": "new_six_ACT_retained_contrasts",
+        "holm_p": 4.935273523187789e-09
+      }
+    },
+    "scope": "Two fixed training seeds; inspected retained roots; not independent method confirmation"
+  },
+  "profile_summary": [
+    {
+      "seed": 7101,
+      "repeat": 1,
+      "query_p50_ms": 14.557249989593402,
+      "query_p95_ms": 16.5284999893629,
+      "peak_allocated_bytes": 291196416,
+      "peak_reserved_bytes": 367001600,
+      "deployed_parameters": 51549058
+    },
+    {
+      "seed": 7101,
+      "repeat": 2,
+      "query_p50_ms": 15.11685001605656,
+      "query_p95_ms": 17.973909988359082,
+      "peak_allocated_bytes": 291196416,
+      "peak_reserved_bytes": 367001600,
+      "deployed_parameters": 51549058
+    },
+    {
+      "seed": 7102,
+      "repeat": 1,
+      "query_p50_ms": 15.006800007540733,
+      "query_p95_ms": 18.360569984361064,
+      "peak_allocated_bytes": 291196416,
+      "peak_reserved_bytes": 367001600,
+      "deployed_parameters": 51549058
+    },
+    {
+      "seed": 7102,
+      "repeat": 2,
+      "query_p50_ms": 14.491950001684017,
+      "query_p95_ms": 18.063564991462044,
+      "peak_allocated_bytes": 291196416,
+      "peak_reserved_bytes": 367001600,
+      "deployed_parameters": 51549058
+    }
+  ],
+  "scope": "Numerical CSV/profile reproduction only; does not execute training/physics/models or independently confirm method efficacy"
+}

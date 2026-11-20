@@ -1,0 +1,90 @@
+{
+  "task": "ACT-TIME/CMP-03/MIN-002",
+  "owner_chat": "01a15f00-677a-7382-b9ae-2cfbdee04592",
+  "authority": "Direct user in owner chat on2026-10-22: 继续进行; autonomous scoped repair and new finite engineering continuation; public exact resource admission still required",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "optimizer_updates": 0,
+  "arms": {
+    "ACT_H6": [
+      16,
+      6,
+      null
+    ],
+    "ACT_H1": [
+      16,
+      1,
+      null
+    ],
+    "ACT_TE": [
+      16,
+      1,
+      0.01
+    ]
+  },
+  "native_version": "lerobot 0.4.4 local wheel 1doastra565be0384b32",
+  "native_wheel_sha256": "f701eac90cb37adf47460761883a22f8244f0d1ba12d61ab2d99c42e291d3865",
+  "alignment": "P_s[j] -> s+j; oldest covering prediction weight exp(-0.01*0); newer predictions receive progressively smaller weights",
+  "action": "2D absolute XY metres; normalize and denormalize once using checkpoint-bound statistics",
+  "input": "Only pre-action top/side RGB and state5; no expert actions, future observation or task truth",
+  "engineering": {
+    "scope": "Historical final5000 seed7101/24demo; not new formal96 model",
+    "steps_per_arm": 8,
+    "save_after_steps": 2,
+    "fresh_process_replay_steps": 6,
+    "model_loads": 2,
+    "neural_queries_A": 18,
+    "neural_queries_B": 13,
+    "served_actions_A": 24,
+    "served_actions_B": 18,
+    "comparison": "exact next input/output within same environment; independent reconstruction rtol2e-6 atol2e-6",
+    "checkpoint_ref": "HISTORICAL_SPEC_LOCAL.json; SHA aaa8e9de746db76e68286e078c8b12281ad43c92e63bbbf5b187f071dacb7569",
+    "input_ref": "reports/act_time_20261021/PACKAGE_004.json; 8 real root2036103000 observations with historical24 statistics"
+  },
+  "science": {
+    "status": "NOT_STARTED_INPUT_DEPENDENT",
+    "checkpoint": "new large-dose seed7101 fixed final checkpoint",
+    "development_roots": null,
+    "root_count": 6,
+    "conditions": [
+      "home",
+      "target_x_p030"
+    ],
+    "episodes": 36,
+    "confirmation_pool": "EXCLUDED",
+    "primary_contrast": "ACT_TE-ACT_H6",
+    "secondary_contrasts": [
+      "ACT_TE-ACT_H1",
+      "ACT_H1-ACT_H6"
+    ],
+    "parameter_search": false
+  },
+  "stop": "Save and close on actual load/identity/reconstruction failure; no replacement or changed coefficient to force PASS",
+  "limits": "Provider quota, valid credentials, single writer and save/release apply. No package purchase or platform bypass. Old FAIL/UNKNOWN/costs remain immutable.",
+  "predecessor": {
+    "contract_sha256": "856c2903939b6723dc1697cea59064bf8a46db8c29babdb7f19a231cf2967c36",
+    "case_sha256": "75f9a23192194ba6485f98beb2c96a48ad7563a5c91b8d9107c7dedd6da0592d",
+    "closeout_sha256": "b47d3729b687785153b09bc760b3054d0f1f1988df601f9abdf307cbc1f8acff",
+    "status": "CLOSED_ENDPOINT_ABSENT_SCIENTIFIC_OUTCOME_NOT_ESTABLISHED",
+    "original_model_queries": "UNKNOWN_NO_RECEIPT",
+    "old_UUID_not_reused": true,
+    "old_ticket_not_reused": true
+  },
+  "host_revision": {
+    "reason": "Original Linux controller absent after interruption and WSL Colab account443 ConnectTimeout; Windows same officialSDK account/Contents read path previously worked",
+    "desired_consumer": "Existing shared E Windows finite-case seam plus qualified L/S primitives; no new science driver/controller framework",
+    "actual_WSS_acceptance": "NOT_YET_RUN; verify exact owned endpoint first, retain failure and release",
+    "no_global_network_change": true,
+    "no_new_environment_installation": true
+  },
+  "new_resource_scope": {
+    "max_allocations": 1,
+    "replacement": 0,
+    "hardware": "T4",
+    "user_time_cap": "NO_USER_CAP",
+    "user_CU_cap": "NO_USER_CAP",
+    "freeze_binding_after_consumer_validation": true,
+    "original_attempt001_remains_closed": true
+  },
+  "created_at_utc": "2026-10-21T23:28:48.146410+00:00"
+}

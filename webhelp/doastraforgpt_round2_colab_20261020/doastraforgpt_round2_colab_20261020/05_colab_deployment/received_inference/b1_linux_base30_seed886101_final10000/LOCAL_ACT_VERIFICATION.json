@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_LOCAL_CPU_ACT_IMPORT_AND_INFERENCE_COMPATIBILITY_PASS",
+  "step": 10000,
+  "model_tensors_identical": true,
+  "max_absolute_prediction_error": 1.1920928955078125e-06,
+  "rtol": 1.3e-06,
+  "atol": 1e-05,
+  "shape": [
+    2,
+    16,
+    4
+  ],
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "numpy": "2.2.6"
+  },
+  "device": "cpu",
+  "optimizer_updates": 0,
+  "physics": 0,
+  "renders": 0,
+  "closed_loop_evaluation": false,
+  "student_learning": "NOT_EVALUATED"
+}

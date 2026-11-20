@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "deployment_identity": "2bebad7a09dbe39cfa7abe90a35a6b5edea178301fca690a19bb8f4c4d2a7b44",
+  "platform": {
+    "test": "synthetic_CPU_not_ACT_or_Colab"
+  },
+  "comparisons": {
+    "model": true,
+    "optimizer": true,
+    "scheduler": true,
+    "sampler": true,
+    "rng": true
+  },
+  "metrics_equal": true,
+  "actual_optimizer_updates": 3,
+  "formal_optimizer_updates": 0,
+  "seconds_per_update_observed": 0.01,
+  "reference_receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\source_worker_tests_20261020\\test_worker_two_process_cpu_fi0\\run\\checkpoints\\g_000002_50141dc2baed4e1f958477af3d1a39f8.COMMITTED.json",
+  "replay_receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\source_worker_tests_20261020\\test_worker_two_process_cpu_fi0\\run\\checkpoints\\g_000002_0c80e48651fc4ec499f8496e84c29f04.COMMITTED.json",
+  "terminal_kind": "QUALIFICATION_COMPLETE"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "recorded_at_utc": "2026-10-22T02:07:07.153217+00:00",
+  "five_line_check_utc": "2026-10-22T02:04:22+00:00",
+  "time_precision": "minute-level thread check; official epoch separately recorded",
+  "resource_sample": {
+    "status": "PASS",
+    "official_SDK": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\colab_cli_20261020\\venv\\lib\\python3.12\\site-packages\\colab_cli\\client.py",
+    "SDK_sha256": "af6cb28c96ac9dc3d1d1a0a7587ad87acc8e0eed36b63de301ce4b9f026755b1",
+    "credential_source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\colab_cli_20261020\\private\\token.json",
+    "credential_file_written": false,
+    "observed_epoch": 1792634662.972103,
+    "inventory": {
+      "status": "PASS",
+      "assignment_count": 3,
+      "assignments": [
+        {
+          "endpoint": "gpu-l4-s-kkb-ass1a0-ha0xc06m5fgu",
+          "accelerator": "L4"
+        },
+        {
+          "endpoint": "gpu-t4-s-kkb-use1c1-3gdpnggilduk7",
+          "accelerator": "T4"
+        },
+        {
+          "endpoint": "m-s-kkb-usc1c1-18efp5nr0od3s",
+          "accelerator": "NONE"
+        }
+      ]
+    },
+    "usage": {
+      "status": "PASS",
+      "paid_compute_units_balance": 192.0576166052524,
+      "consumption_rate_hourly": 2.6900000000000004
+    }
+  },
+  "resource_evidence": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/OFFICIAL_ACCOUNT_1792634682052202400.json",
+  "scientific_delta_since_0948_heartbeat": {
+    "qualified_independent_data": 0,
+    "confirmed_optimizer_updates": 0,
+    "formal_models": 0,
+    "bounded_scientific_diagnostic_results": 1
+  },
+  "diagnostic": "Can RESET_COMPONENT_DRIFT_CAPTURED; one control/25physics, action_alignment UNQUALIFIED; provider readback complete; release not yet confirmed",
+  "lines": {
+    "mainline": "new32 executable package preparation;0newcollection",
+    "B1": "instrumented004 closed before allocation;TransportError/ProxyError/MaxRetryError/TimeoutError",
+    "B2": "34 expert diagnostics complete; awaiting student artifacts",
+    "Can": "native exit0, drift evidence persisted; final release receipts absent",
+    "Smol": "L4 allocated; input SHA passed; environment restore; no optimizer receipt",
+    "MX": "T4 allocated; environment restore; no optimizer receipt",
+    "ACT": "SSL terminal; RELEASE_CONFIRMED"
+  },
+  "user_action_required": false
+}

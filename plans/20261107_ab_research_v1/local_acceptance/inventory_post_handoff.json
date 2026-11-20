@@ -1,0 +1,100 @@
+{
+  "schema": "ab-readonly-text-inventory-v1",
+  "observed_at_utc": "2026-11-07T10:49:52.457605+00:00",
+  "project_root": "C:\\Users\\28389\\Desktop\\doastraforgpt",
+  "status": "READONLY_TEXT_INVENTORY_COMPLETE",
+  "file_count": 12,
+  "gaps": 0,
+  "rows": [
+    {
+      "id": "E01",
+      "relative_path": ".ops/PROJECT.md",
+      "size_bytes": 7613,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "92dda718ac3946518dbd2c11ec135b9f137bdfe5dc83f9cef9b0258f54554c6a"
+    },
+    {
+      "id": "E02",
+      "relative_path": "papers/20261031_encoder_reuse_submission/manuscript.md",
+      "size_bytes": 66956,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "5aba86af2437ae2fba70a81b09b22af367763061c56d29cfb180c501fbf6b42c"
+    },
+    {
+      "id": "E03",
+      "relative_path": "research/skill_recovery/teacher_feature_bridge.py",
+      "size_bytes": 76428,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec"
+    },
+    {
+      "id": "E04",
+      "relative_path": "reports/feedback_cycle_20261010/F1_RESULT_REPORT.md",
+      "size_bytes": 10527,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "0ce572980734273ccdc74eeccbe29fa4d89a0774e6c49ff75e741dd40d963eec"
+    },
+    {
+      "id": "E05",
+      "relative_path": "reports/execution_split_20261010/RESULT_REPORT.md",
+      "size_bytes": 13790,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "96873f00eb306bf468d39be1e0772aaa7fe917db5419fd7f1ee0d90eb72d091f"
+    },
+    {
+      "id": "E06",
+      "relative_path": "reports/project_realignment_20261021/evidence_digest/paper_review/MANUSCRIPT_OVERLAP.md",
+      "size_bytes": 9122,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "8bd532eb09736d5e05d23ce697d911098a57c657ffb10bdbf41e79fe26a5c2bf"
+    },
+    {
+      "id": "E07",
+      "relative_path": "reports/recovery_learning_20261012/N33_RESULT_REPORT.md",
+      "size_bytes": 11314,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "bd3356386e9fd4513155a2c46f2561e055fc64864e5c8264c8d8c909421f0bd0"
+    },
+    {
+      "id": "E08",
+      "relative_path": "reports/temporal_memory_pilot_20261018/RESULT_REPORT.md",
+      "size_bytes": 7618,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "597acb3c132e7c31a642d6c270667574c341d8474d8b66161ef2c6f304b2875e"
+    },
+    {
+      "id": "E09",
+      "relative_path": "reports/spatial_projection_pilot_20261018/supervision_ambiguity/RESULT_REPORT.md",
+      "size_bytes": 5218,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "6f966c1f896d3eb6239c1063c1633525ea6912455c82454fb30205a56e85d0af"
+    },
+    {
+      "id": "E10",
+      "relative_path": "reports/first_outcome_campaign_20261018/RESULT_REPORT.md",
+      "size_bytes": 9691,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "64ce8eff3fb6b0d7855e079a02c4c86c58f13d148b57b2a79243dda480c2d20a"
+    },
+    {
+      "id": "E11",
+      "relative_path": "papers/20261031_component_attainment_rss2027/VERIFICATION_SUMMARY.json",
+      "size_bytes": 2395,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "dd338c87d1ca8d60c6f0ef1a0abfa7f57df02ca045455f86c701bc3956f1f650"
+    },
+    {
+      "id": "E12",
+      "relative_path": "papers/20261105_strong_model_comparison/README.md",
+      "size_bytes": 4774,
+      "status": "TEXT_BYTES_HASHED",
+      "sha256": "562a8e9e7620293c906ba6a46d510f06c59cfd134b398d4084e1ea0f5e6e66eb"
+    }
+  ],
+  "scientific_readiness": "NOT_ESTABLISHED",
+  "limits": [
+    "No model, raw trajectory, checkpoint or provider state audit.",
+    "Each file is an observation; this is not an atomic repository snapshot.",
+    "The tool does not alter project inputs or grant execution permission."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "OFFLINE_DEVELOPMENT_SELECTION_NOT_LAUNCHED",
+  "source_contract_digest": "fad69747fa3088c2446e46f8b8a864ba1781aed68dd81090585e576cee773d89",
+  "selection": [
+    {
+      "model": "candidate_6101",
+      "optimizer_seed": 6101,
+      "reset_seed": 20300014,
+      "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\coupled_transfer_20261012\\screen\\evaluation",
+      "source_stage": "evaluation",
+      "source_key": "candidate_6101|20300014",
+      "source_npz_sha256": "d1aa3ee565c0957df5a8d5d50094201e14888b83b0d1dd2e9b8567166762c9be",
+      "source_receipt_sha256": "e8ef6e6e16d2ceab7d1d214265d4d42bd53bd57baa82165e1a84665b3d953d80",
+      "source_initial_state_sha256": "d5d6dbb63d86ac30f7f745cdfcd685e63ec4fbb946a49be40f9e2ad6b2c52ba0",
+      "cut_step": 600,
+      "continuation_steps": 400,
+      "source_prefix_action_sha256": "a674a78f2d2e6bc077bb03ea0b38c8ff5ac7ba7049bc6405284c0cbb4ad58e17",
+      "at_cut_dxy_mm": 29.809328361744807,
+      "at_cut_yaw_deg": 7.432724566997213,
+      "selection_rule": "first ascending candidate loss to its matched control per optimizer seed; fixed600-step H6 boundary before new teacher results"
+    },
+    {
+      "model": "candidate_6102",
+      "optimizer_seed": 6102,
+      "reset_seed": 20300005,
+      "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\coupled_transfer_20261012\\screen\\evaluation",
+      "source_stage": "evaluation",
+      "source_key": "candidate_6102|20300005",
+      "source_npz_sha256": "ca30601bbd7d329e27e30e34515ebfbd6c214f3706dc017c28106f0d90c2d454",
+      "source_receipt_sha256": "f9755b0c4a25722a5c1dbac3ea5095ddc7bcf7ef2e2a19818824099c5fe199cf",
+      "source_initial_state_sha256": "6903898b1a2f7256396dd43febfe761373221d98da23c391b93cfd93d753d725",
+      "cut_step": 600,
+      "continuation_steps": 400,
+      "source_prefix_action_sha256": "12c9a8149ce7905500cb6aac881858ff9b64cd101f56806d1f92a046372830a1",
+      "at_cut_dxy_mm": 19.492885158437122,
+      "at_cut_yaw_deg": 10.559058446015557,
+      "selection_rule": "first ascending candidate loss to its matched control per optimizer seed; fixed600-step H6 boundary before new teacher results"
+    }
+  ],
+  "new_teacher_queries": 0,
+  "new_simulation": 0,
+  "scope": "two result-selected development failures, not confirmation"
+}

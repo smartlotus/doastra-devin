@@ -1,0 +1,79 @@
+{
+  "status": "PREPARATION_INCOMPLETE_NO_LAUNCH",
+  "dataset": "datasets/c_base_v2_pool_20261001",
+  "bundle_identity": "100262943cef72f2795c1a54c817af2171a35032640e4a6adbab7fe354607146",
+  "train_members": [
+    "c03f3e1a53d7dc230bf9",
+    "1d2d6737f4c44171ea56",
+    "a5f0dc653562bef31b13",
+    "ff10960330299fe08270",
+    "023c47be63eb938eac66",
+    "2a5b05bdd5a51cfaef62",
+    "58a34fc145b5caf5361e",
+    "63b248b13641e48e01ee",
+    "4e5eb60d2ebd0186bd5a",
+    "a2b09b62a07f43d10b07",
+    "fd5bdb0cb41f5e8fb373",
+    "fccbc60fad295c51398f",
+    "a3139dea846cc42e9a2b",
+    "6243d0287fc5bc97d2e6",
+    "7071ec38d8c27e018059",
+    "4be697d426cc1985964e",
+    "1c00ac8ebef6acab4755",
+    "899f2311f44f689e0eb8",
+    "241182e8a7822c9098ee",
+    "fa8ff0d17c5391b87d2a",
+    "c72f66997f93b3d4e512",
+    "a604f78231e889b68f4c",
+    "bece1929d9cefbdaa24e",
+    "35575f7aff3ea64b7232",
+    "ede6ac916d97e4da3015",
+    "7e5eda2bff5044471b11",
+    "60935fe9f74f82131596",
+    "58d6e56dd7991f6cb92e",
+    "cec55a9d5973665e5980",
+    "ba83c732fde08df23088"
+  ],
+  "jobs": [
+    {
+      "arm": "A",
+      "seed": 886101,
+      "config": "configs/cubeplace_memory_20261009/A_seed886101.json",
+      "run": "runs/training/cubeplace_memory_20261009_A_seed886101"
+    },
+    {
+      "arm": "B",
+      "seed": 886101,
+      "config": "configs/cubeplace_memory_20261009/B_seed886101.json",
+      "run": "runs/training/cubeplace_memory_20261009_B_seed886101"
+    },
+    {
+      "arm": "A",
+      "seed": 886102,
+      "config": "configs/cubeplace_memory_20261009/A_seed886102.json",
+      "run": "runs/training/cubeplace_memory_20261009_A_seed886102"
+    },
+    {
+      "arm": "B",
+      "seed": 886102,
+      "config": "configs/cubeplace_memory_20261009/B_seed886102.json",
+      "run": "runs/training/cubeplace_memory_20261009_B_seed886102"
+    }
+  ],
+  "development_active_seconds_cap": 14400,
+  "confirmation_active_seconds_cap": 7200,
+  "episode_caps": {
+    "CP1": 8,
+    "CP3": 100,
+    "CP4": 200
+  },
+  "cp1_required_before_training": true,
+  "cp4_requires_new_authorization": true,
+  "initial_state_lists": "configs/cubeplace_memory_20261009/INITIAL_STATES.json",
+  "remaining": [
+    "materialize and verify physical initial states at authorized launch",
+    "integrate existing lifecycle and cumulative stage budget dispatch",
+    "prepare BAT controls and read-only monitoring",
+    "verify complete preparation against the plan"
+  ]
+}

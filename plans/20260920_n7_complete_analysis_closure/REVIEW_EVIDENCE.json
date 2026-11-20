@@ -1,0 +1,141 @@
+{
+  "captured_at": "2026-09-20T14:18:29.7836007+08:00",
+  "role": "planning-only",
+  "n7_terminal": {
+    "status": "COMPLETE",
+    "scope": "n6b_diffusion_eval",
+    "finished": "2026-09-20T13:55:00.453958+08:00",
+    "nodes": 4
+  },
+  "cells": [
+    {
+      "run": "n7_act_paired",
+      "node": "eval_g_d24_3101_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 35
+    },
+    {
+      "run": "n7_act_paired",
+      "node": "eval_g_d24_3102_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 39
+    },
+    {
+      "run": "n7_act_paired",
+      "node": "eval_g_d8_3101_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 22
+    },
+    {
+      "run": "n7_act_paired",
+      "node": "eval_g_d8_3102_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 19
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d24_4201_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 4
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d24_4202_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 4
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d8_4201_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 8
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d8_4202_final",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 7
+    },
+    {
+      "run": "n6f_d4000_b10",
+      "node": "eval_f_d24_4201_u4000",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 6
+    },
+    {
+      "run": "n6f_d4000_b10",
+      "node": "eval_f_d24_4202_u4000",
+      "verdict": "PASS",
+      "recorded": 150,
+      "planned": 150,
+      "valid": 148,
+      "successes": 18
+    }
+  ],
+  "registered_comparisons": 12,
+  "frozen_at": "2026-09-20T00:09:37+08:00",
+  "matrix_content_hash": "754474911b4127b8a1d5cced905658d1bf5f5cdc4e657ef5f73a81fead807655",
+  "parser_reproduction": {
+    "seed_token": "g",
+    "run_token": "runs",
+    "node_token": "n7_act_paired/eval_g_d8_3101_final",
+    "label": "runs/n7_act_paired/eval_g_d8_3101_final"
+  },
+  "source_observations": {
+    "parser_still_present": true,
+    "component_default_alpha_calls": true
+  },
+  "audit_scope": "Targeted source, generated-artifact and gate review; no script execution, replay, raw-trace audit or model-binary rehash.",
+  "source_hashes": {
+    "reports\\post_n6f_final_v3_20260920\\INDEX.md": "cf3b47c4546b1190d8aada3096ac2c01445433d0d53c43692103d14c2543131a",
+    "runs\\n7_act_paired\\eval_g_d24_3102_final\\gate.json": "60b0aec1a6f03138460ae24e46699a7f58b510340cbbc545f3bddeb0e44ac3b0",
+    "runs\\n6d_highpower_b10\\eval_b_d8_4201_final\\gate.json": "4cc231738b69c56190a882f99a4b3404bb082fbd7cdad08aafde45c6fd3b1296",
+    "runs\\n7_act_paired\\terminal.json": "6b48e76b145a43487b3f9802b53ec6e39198c14af9c2b6a16ed06c39c3ac3e9d",
+    "scripts\\pf4_n7_matrix.py": "595baf83e1a6f8958cd65529ba5dcb5be1e7bd8d46476f26141d680921626996",
+    "runs\\n7_act_paired\\eval_g_d24_3101_final\\gate.json": "433464af507a7670c3e4d331bb412947f5873cce7183493bcd81c839e0ad3bb7",
+    "scripts\\pf1_ledger.py": "e8b895c2cde15d059803156a6453e84f9263d673fc31d79a92ad72c725b5b3ef",
+    "reports\\post_n6f_final_v3_20260920\\pf3\\LATER_PATH_CONTRACT_AUDIT.json": "9794bfe2ea75208ec943e63987d42203e81ba7c5698533f4e5ae0a173ffe49b8",
+    "runs\\n6d_highpower_b10\\eval_b_d24_4201_final\\gate.json": "b0a8f8fc500b4a3f2f17cf08a7d4268deb062be47a8b0de2c2330ab34968b451",
+    "runs\\n7_act_paired\\eval_g_d8_3102_final\\gate.json": "29f0523b204d2ffb5f5be16d736e0630c6a346b3db2208442170fc4260b224af",
+    "scripts\\pf3_contract.py": "b8d05323672e1ef33a12cbaa761e4861bf9f779676f2a7962ea95e48d7389964",
+    "scripts\\pf2_paired.py": "d842374d51e8b9177c63fee3df1bcce6c55a739421e5dca87a8a5e74a52cd8c4",
+    "configs\\n7_act_paired.json": "401153c4d8a742445ad87c7299fbb19721a87739049220d7c6a2e0b3df6431d3",
+    "runs\\n7_act_paired\\eval_g_d8_3101_final\\gate.json": "42e4ca8757b79893c3eec44faf988e0c14edb02a4e167d1efdb2c7850a0e7174",
+    "runs\\n7_act_paired\\manifest.json": "830f67d57fe5ee0a4008343e0eb6640ce09b19cbedfa7eb2b217899aad60e500",
+    "reports\\post_n6f_final_v3_20260920\\pf2\\paired_budget_contrasts.csv": "b10f097ed03216d3448fa798f140cd03700a8577f4efbf366c7fd8c33b11083e",
+    "runs\\n6f_d4000_b10\\eval_f_d24_4202_u4000\\gate.json": "4469c05304ff850a6329d858b70a03fb09ff2d30ba0234c35cce5ecf4663e38a",
+    "scripts\\pf_evidence.py": "721e489b98ceb52d3c7510826daeb117fff02109f0ca1ed68a71ed9baa7c57ed",
+    "runs\\n6d_highpower_b10\\eval_b_d24_4202_final\\gate.json": "ad5f2c5545eeb2e0118a46c9659d6611657a5210d200c686e1da7f60cb232ae6",
+    "reports\\post_n6f_final_v3_20260920\\pf4\\N7_CONTRAST_MATRIX.json": "aac76482cf01bb07ea4195819d847238b5122551c7de3892fe2bda24ac3da45f",
+    "runs\\n6d_highpower_b10\\eval_b_d8_4202_final\\gate.json": "135eff6ef839e190cc77db6325bcac0764cc365789d4a7ba4d284fabef84e050",
+    "tests\\test_pf_evidence.py": "64189a6a2c8da6e2847ef8dbe71c8916f96b58206ac987069cec39a8db8492d0",
+    "runs\\n6f_d4000_b10\\eval_f_d24_4201_u4000\\gate.json": "c98c584e25bc12bbf4c6854850476dab9238f4ae9fe83cf3a343e6667ba9ef67"
+  }
+}

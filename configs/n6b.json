@@ -1,0 +1,16 @@
+{
+  "schema": "n6b-diffusion-eval-v1",
+  "source_run": "runs/n6_coverage_diffusion",
+  "policy": "diffusion",
+  "mode": "diffusion",
+  "condition": "home",
+  "arms": ["d8", "d24"],
+  "seeds": [4201, 4202],
+  "eval_seed_base": 85000,
+  "eval_count": 20,
+  "max_steps": 1000,
+  "workers": 1,
+  "node_hours": 4,
+  "total_hours": 30,
+  "min_free_gib": 5
+}

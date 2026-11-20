@@ -1,0 +1,34 @@
+{
+  "observed_at_utc": "2026-10-21T05:53:08.688399+00:00",
+  "type": "SUBSTANTIVE_RESOURCE_EVENT_PARTIAL_CHECK",
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "account_balance_cu": 194.97,
+    "account_rate_cu_per_hour": 0.08
+  },
+  "binding": {
+    "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+    "owner": "B1",
+    "endpoint": "m-s-kkb-use1c2-xgasxxoln0b7",
+    "session": "b1-cloud-fresh120-qualify-cpu-20261021",
+    "hardware": "CPU_STANDARD_CPU_MODEL_NOT_EXPORTED",
+    "phase": "VM_ASSIGNED; owner reports Drive/environment preparation; native/updates0 at last owner report",
+    "allocation_start_epoch": 1792561860.3551166,
+    "stop_new_epoch": 1792563960.3551166,
+    "release_start_epoch": 1792564260.3551166,
+    "hard_deadline_epoch": 1792564560.3551166,
+    "binding_source": "reports/branch1_cloud_migration_20261021/CPU_ALLOCATIONS.json",
+    "binding_sha256": "6f72a9cb27422e4166ec7ee10c7613eebff684194517cfd6e80719aea372807f",
+    "guard_source": "reports/branch1_cloud_migration_20261021/LEASE_GUARD_DISPATCH.json",
+    "guard_sha256": "2c64de242d5d78a865bb2e0692a5626bd3df0df23942f863468319c1581faf1f",
+    "guard_requires_local_Windows_WSL_network": true,
+    "worker_health": "NO_REMOTE_PROCESS_OBSERVATION_BY_PUBLIC_OWNER"
+  },
+  "normal_host_reentry": true,
+  "public_VM_allocations": 0,
+  "public_worker_controls": 0,
+  "full_five_thread_check": false,
+  "backup_commit": "ad9afb78e448f2d49f36b154b74f1e6f04a3c7e5"
+}

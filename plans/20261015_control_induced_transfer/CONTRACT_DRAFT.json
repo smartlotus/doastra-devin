@@ -1,0 +1,110 @@
+{
+  "schema": "control-induced-recovery-transfer-preparation-v1",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "launch_authorized": false,
+  "execution_enabled": false,
+  "automatic_downstream": false,
+  "endpoints": {
+    "control_6101": {
+      "file": "runs/recovery_learning_20261012/training/control_6101/checkpoints/update_000200_1791794403282253400.pt",
+      "sha256": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11",
+      "continuation_updates": 200,
+      "actual_optimizer_steps_verified_by_prior_audit": 3800
+    },
+    "candidate_6101": {
+      "file": "runs/student636_targeted_correction_20261015/training/candidate_6101/checkpoints/update_000200_1792029827547906500.pt",
+      "sha256": "f8a9c8b0a9c197af09edede7b581a24a8b8c92e47d0afaa61db61173d622dff6",
+      "continuation_updates": 200,
+      "actual_optimizer_steps_verified_by_prior_audit": 3800
+    },
+    "control_6102": {
+      "file": "runs/recovery_learning_20261012/training/control_6102/checkpoints/update_000200_1791794480494460600.pt",
+      "sha256": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f",
+      "continuation_updates": 200,
+      "actual_optimizer_steps_verified_by_prior_audit": 3800
+    },
+    "candidate_6102": {
+      "file": "runs/student636_targeted_correction_20261015/training/candidate_6102/checkpoints/update_000200_1792029835618803100.pt",
+      "sha256": "a05cd26a4377d1b15bd285cd93165b5ef0406c80e803135895797a3339113b84",
+      "continuation_updates": 200,
+      "actual_optimizer_steps_verified_by_prior_audit": 3800
+    }
+  },
+  "action_stats": "runs/fte_bridge_20261007/ACTION_STATS.json",
+  "input_files": {
+    "plans\\20261015_student636_targeted_correction\\CONTRACT_FROZEN.json": "6dc506eeda255cc9ce738bb9fc701fb3bc611de478f99a50b0be954708b50ffd",
+    "reports\\student636_targeted_correction_20261015\\INDEPENDENT_AUDIT.json": "6b01fb6471f43ea5d085414cc29b6048c7fcd1ab032f8ff9f9c88c42cab63c89",
+    "runs\\student636_targeted_correction_20261015\\RESULT.json": "0e98142f5350924593c24d52c9b6c391e1990f9faddcec0301b408515a9998ab",
+    "runs/recovery_learning_20261012/training/control_6101/CHECKPOINT.json": "18dc7d65b186bd657decb30cf2e6ad2d778c6d2d2ba27a9f280a814a1eac8840",
+    "runs/recovery_learning_20261012/training/control_6101/RESULT.json": "fdb2b8e1f726bfcc2d9ee25dd535f25d8b33cac9b61e01ca280f87ba99b5ab9a",
+    "runs/recovery_learning_20261012/training/control_6101/checkpoints/update_000200_1791794403282253400.pt": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11",
+    "runs/student636_targeted_correction_20261015/training/candidate_6101/CHECKPOINT.json": "915816e1dade6a9a0e167e7ce51bada605a631527f203f72ee4dfbc6ac6d59eb",
+    "runs/student636_targeted_correction_20261015/training/candidate_6101/RESULT.json": "b578020e14e08e1ee2a1b0e61ce45190e59891477e278c359857a863ff793e66",
+    "runs/student636_targeted_correction_20261015/training/candidate_6101/checkpoints/update_000200_1792029827547906500.pt": "f8a9c8b0a9c197af09edede7b581a24a8b8c92e47d0afaa61db61173d622dff6",
+    "runs/recovery_learning_20261012/training/control_6102/CHECKPOINT.json": "b66c1ce0921a88c677b77d8330313427b2c79d114a75d1cbbf1204aaef5247ff",
+    "runs/recovery_learning_20261012/training/control_6102/RESULT.json": "f97860707ec65b91b49ab4c4a12279af74da25035a9e88c8e47a2010828857b5",
+    "runs/recovery_learning_20261012/training/control_6102/checkpoints/update_000200_1791794480494460600.pt": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f",
+    "runs/student636_targeted_correction_20261015/training/candidate_6102/CHECKPOINT.json": "58efae08bcbcdbb2a0abf95e01678b91cb001859535037833184d970f94457c3",
+    "runs/student636_targeted_correction_20261015/training/candidate_6102/RESULT.json": "0bff6cd1c42c8beb9ab94e9646a4c8dbba3631ea88a9a92614797854d4558004",
+    "runs/student636_targeted_correction_20261015/training/candidate_6102/checkpoints/update_000200_1792029835618803100.pt": "a05cd26a4377d1b15bd285cd93165b5ef0406c80e803135895797a3339113b84",
+    "runs/fte_bridge_20261007/ACTION_STATS.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "plans/20261015_control_induced_transfer/L1_CONTROL_INDUCED_RECOVERY_TRANSFER_PROPOSAL.md": "f6e598cb2f3fa9cc8a6b995b9e3100f58b5d3ce61b52c88e54adc68873c504dc"
+  },
+  "sources": {
+    "research/control_induced_transfer/native_entry.py": "c98084e4a3118f3817ac7e5fd5eb85ad12abde0b5859e378de3c53012263d409",
+    "research/control_induced_transfer/prepare.py": "260b169282ae78d392dc0ed37c9cd87832b452a530d2447fa66676196f4abe44",
+    "research/control_induced_transfer/protocol.py": "e5f03ef9e8eb6cfe2dafb7232a60242c7f8371d62bd772e5081827a141eafb92",
+    "research/control_induced_transfer/__init__.py": "9db9203f6451160c110bb159ccd65f0a5d7c1e8f22a890b854073e2aeb665644"
+  },
+  "selection": {
+    "first_step": 300,
+    "last_step": 900,
+    "decision_stride": 6,
+    "absolute_horizon": 1000,
+    "recovery_distance_min_m": 0.015,
+    "near_distance_max_m": 0.035,
+    "yaw_above_deg": 5.0,
+    "motion_window_controls": 12,
+    "max_block_net_m": 0.0002
+  },
+  "recovery_root_ids": null,
+  "finishing_root_ids": null,
+  "root_allocation_status": "NOT_RESERVED_NOT_MATERIALIZED",
+  "nominal_geometry": {
+    "selection": {
+      "first_step": 300,
+      "last_step": 900,
+      "decision_stride": 6,
+      "absolute_horizon": 1000,
+      "recovery_distance_min_m": 0.015,
+      "near_distance_max_m": 0.035,
+      "yaw_above_deg": 5.0,
+      "motion_window_controls": 12,
+      "max_block_net_m": 0.0002
+    },
+    "distinct_root_id_cap": 36,
+    "control_source_rollouts_cap": 72,
+    "candidate_branches_cap": 40,
+    "nominal_control_steps": 100000,
+    "components": {
+      "recovery_source": 48000,
+      "recovery_candidate": 16800,
+      "sentinel_source": 24000,
+      "sentinel_candidate": 11200
+    },
+    "total_actual_control_cap_proposed": 100000,
+    "qualification_controls_proposed": 2000,
+    "qualification_separate_from_main": true,
+    "critical_assumption": "Exact direct native cut restoration and reused source-Control suffixes. Any replay/retry consumes the same100000 cap and may leave an incomplete result; no implicit budget extension.",
+    "execution_enabled": false
+  },
+  "optimizer_updates": 0,
+  "teacher_queries": 0,
+  "qualification_status": "PENDING_AUTHORIZED_NATIVE_RESTORE_AND_LIVE_OBSERVATION_PROOF",
+  "worker_status": "NOT_IMPLEMENTED",
+  "operator_launch_status": "UNAVAILABLE_UNTIL_FULL_VALIDATION",
+  "historical_global_disjointness": "UNKNOWN",
+  "finishing_sentinel_scope": "Control-success joint-goal completion on separate prospective roots; not a certified broad old-coupled skill distribution.",
+  "scope": "Prospective conditional-transfer SCREEN only; no experiment, training or model operation performed by prepare.",
+  "digest": "72b5dce178a813899fa03d90ba3d202ac8a62c0da2d06c2cbb5a3e154ad54b8c"
+}

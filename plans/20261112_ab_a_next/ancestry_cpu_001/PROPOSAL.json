@@ -1,0 +1,83 @@
+{
+  "schema": "ab-a-next-ancestry-cpu-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_ancestry_20261113_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-ancestry-20261113-001",
+  "purpose": "Actual cloud CPU closure of36explicit byte-pinned historical contracts;preserve alloriginal metadata inonecompressed capsule;verify fixed time/age rules without selectingroots or outcomes",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 120,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [],
+  "inputs": {
+    "pins_sha256": "cb053f7ca37643c934819d7269424749244711500035eda73406e5eda65e0668",
+    "archive_count": 0,
+    "member_count": 38,
+    "original_document_bytes": 3553835,
+    "capsule_bytes": 234100
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/ancestry_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/ancestry_cpu_001/source/root_exclusion_collector.py",
+      "bytes": 12949,
+      "sha256": "6dc43d66bf2f87f9a3493daf66e928ab5c5d667ff6ef2cfe92c49b96ec983a41"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/ancestry_cpu_001/source/ancestry_exclusions.py",
+      "bytes": 8040,
+      "sha256": "d656da4c7e403d168bf4986f13c33227f13e746faacf5c81a5e8a09e209ca718"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/ancestry_cpu_001/source/prospective_strata.py",
+      "bytes": 5571,
+      "sha256": "b0ade67b0a0a2faaa7a62bdb126c52cef1b826bf4c07fa49222c24d2dc653717"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 389025,
+    "sha256": "35c7e4c6a59f027ac042dc53448346d304885da3eb3c2db9ac7fcb0e12cb999a"
+  },
+  "compact_result_names": [
+    "ANCESTRY_EXCLUSIONS.json",
+    "SELECTION_RULES.json"
+  ],
+  "transfer_worker": "research/ab_a_next/ancestry_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 393216,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

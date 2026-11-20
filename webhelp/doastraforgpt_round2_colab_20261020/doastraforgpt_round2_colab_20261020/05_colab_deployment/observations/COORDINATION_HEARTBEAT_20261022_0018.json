@@ -1,0 +1,74 @@
+{
+  "schema": "doastra.coordination.heartbeat.v1",
+  "observed_at_utc": "2026-10-21T16:19:35.133131+00:00",
+  "client_timezone": "Asia/Shanghai",
+  "resource_sample": {
+    "sample_epoch": 1792599274.6581056,
+    "sample_utc": "2026-10-21T16:14:34.658106+00:00",
+    "balance_CU": 193.2830750423268,
+    "account_total_rate_CUh": 0.0,
+    "assignments": [],
+    "sample_age_seconds_at_write": 300.47502541542053,
+    "current_inventory_status": "UNKNOWN_AFTER_SUBSEQUENT_DNS_FAILURE"
+  },
+  "latest_sessions_attempt": {
+    "status": "FAILED_DNS_NAME_RESOLUTION",
+    "owner": "NOT_APPLICABLE_READ_ONLY",
+    "observed_at_utc": "2026-10-21T16:19:35.133131+00:00",
+    "current_assignments": "UNKNOWN"
+  },
+  "science_counts": {
+    "new_qualified_independent_data_units": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_successful_student_behavior_results": 0,
+    "new_valid_reset_comparisons": 0,
+    "closed_attempts_with_new_native_work": 1
+  },
+  "threads": {
+    "mainline": {
+      "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "status": "active",
+      "stage": "R3 owner reissued exact single launch; actual assignment reconciliation in progress",
+      "worker": "UNKNOWN_AFTER_LATEST_INVENTORY_FAILURE"
+    },
+    "b1": {
+      "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "status": "active",
+      "stage": "same-attempt closeout reconciliation",
+      "worker": "original T4 attempt closed after ReadTimeout; release confirmed",
+      "confirmed_optimizer_updates": 0,
+      "remote_optimizer_updates": "UNKNOWN"
+    },
+    "b2": {
+      "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "status": "active",
+      "stage": "awaiting actual named B1 student trajectory; existing 34 expert parents already closed",
+      "worker": "none evidenced"
+    },
+    "can": {
+      "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "status": "active",
+      "stage": "repairing pre-reset diagnostic object-array snapshot after closed run",
+      "worker": "closed and official absence confirmed"
+    },
+    "smol": {
+      "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "status": "active",
+      "stage": "R2B byte-preserving source and final admission ticket issued",
+      "worker": "no R2B allocation evidenced"
+    }
+  },
+  "maintenance_chats": {
+    "L": "active; delivered runtime module/report and remote checkpoint per owner note",
+    "S": "active; delivered bootstrap access and resuming MX stable-ID provider transfer",
+    "E": "active; ACT/MX binding in progress"
+  },
+  "workload_distinctions": {
+    "B1_old_base30_10000_updates": "historical independent single-model completion; not this task or six-model study",
+    "CAN_attempt": "3/4 canonical reset points completed; one control and 25 physics; failure before post-control reset comparison",
+    "Smol_R2B": "new ticket admitted after exact byte repair; no VM yet"
+  },
+  "historical_closed_costs_preserved": true,
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT"
+}

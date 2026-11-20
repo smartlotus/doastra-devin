@@ -1,0 +1,264 @@
+{
+  "status": "AUTHORIZED_CAN_REPAIR_CPU_ACTIVE_ORIGINAL_OWNERS_CONTINUE",
+  "observed_at_utc": "2026-10-21T00:29:49+00:00",
+  "check_started_at_utc": "2026-10-21T00:26:37.717Z",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "0d668e81-07f5-48b3-81b6-12193f900c63:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541052,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0a8f79d445690b4a016ad8061c0f9c81998bce927f83b00b77",
+          "latestAssistantMessage": {
+            "id": "msg_0a8f79d445690b4a016ad8061c0f9c81998bce927f83b00b77",
+            "turnId": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "phase": "commentary",
+            "text": "新版本已冻结，原采集算法和旧结果未改。CPU 检查已通过，包括“兼容性失败时不开任何新 root，并完整保留160分母”的流程测试。网页端正在审议这份代码；目前尚未分配新 VM，也没有新增原生调用或训练。"
+          },
+          "latestToolMarkerId": "exec-351cbf54-fd49-4451-8523-691d916972df",
+          "latestToolMarker": {
+            "id": "exec-351cbf54-fd49-4451-8523-691d916972df",
+            "turnId": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "type": "mcpToolCall",
+            "name": "js",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "05376d69-6d8f-4854-a54d-ff8096ca2db4:3",
+          "revision": 3,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541353,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_05e367bebf85575c016ad80629fd2c8198a8237448357b6a0c",
+          "latestAssistantMessage": {
+            "id": "msg_05e367bebf85575c016ad80629fd2c8198a8237448357b6a0c",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "phase": "commentary",
+            "text": "B1-R2-01 已通过本次来源绑定验收：39条训练／验证源轨迹、156个特征文件核对通过，9个真实锚点的新旧 batch 完全一致，120条数据未齐时正式训练入口会拒绝启动。 旧数据的环境、专家、任务、资产、依赖版本和初态采样合同也已核对一致，因此选定计划的默认分支：保留base30，在最多100个新根中获取90条合格完整示范。"
+          },
+          "latestToolMarkerId": "exec-01a02d92-700e-48c5-a5f6-8185af1d4811",
+          "latestToolMarker": {
+            "id": "exec-01a02d92-700e-48c5-a5f6-8185af1d4811",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "daa615d2-ea59-45fb-936a-27607a695e8e:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bd5-226a-72e0-a7f5-a8d7905d4d35",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792542057,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "call_9ac7899fec474b70828f5093b59026e3",
+          "latestAssistantMessage": {
+            "id": "call_9ac7899fec474b70828f5093b59026e3",
+            "turnId": "01a15bd5-226a-72e0-a7f5-a8d7905d4d35",
+            "phase": "final_answer",
+            "text": "Allow已生效，Chrome连接正常；但指定支线02对话标签当前未打开，现有浏览器工具也未提供Chrome开页功能。请在刚授权的Chrome中打开 https://chatgpt.com/c/6ad711d5-2ac0-83ee-9d87-032fb1abd7d6 ，我会复用同一连接接入，无需再次Allow。 已打开该对话 稍后打开"
+          },
+          "latestToolMarkerId": "exec-e5001309-1606-4724-92b3-8ca157e3646e",
+          "latestToolMarker": {
+            "id": "exec-e5001309-1606-4724-92b3-8ca157e3646e",
+            "turnId": "01a15bd5-226a-72e0-a7f5-a8d7905d4d35",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "8dbfbeff-292f-452b-9362-9bb1fecc6bd8:3",
+          "revision": 3,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792539251,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad80692e56c819db78fac9c45cf30e3",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad80692e56c819db78fac9c45cf30e3",
+            "turnId": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "phase": "commentary",
+            "text": "原网页已完成五份文件复核，建议继续有界环境修复。容量预检也已通过：按官方 wheel 文件目录计算，准备阶段预计上限约 1.83 GB；归档前移除本任务已关闭的临时环境后，预计上限约 1.33 GB。两者都低于 2 GiB，实际运行仍会检查字节数。现在冻结修复源码和预算，分配你刚授权的 CPU。"
+          },
+          "latestToolMarkerId": "exec-de341b39-c5f1-4795-8226-d3015cf06c0e",
+          "latestToolMarker": {
+            "id": "exec-de341b39-c5f1-4795-8226-d3015cf06c0e",
+            "turnId": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": false,
+      "wake": {
+        "reason": "inactiveStatus",
+        "threadId": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5b3b7d49-8ea1-4a79-8aaa-6306439a3250:1",
+          "revision": 1,
+          "changed": false,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "notLoaded"
+            }
+          },
+          "latestTurn": {
+            "id": "01a151ec-30d0-7672-989b-ec1397f21bc6",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792375795,
+            "completedAt": 1792376651,
+            "durationMs": 855699
+          },
+          "latestAssistantMessageId": "msg_0047e8b1a93ae2a1016ad57f46d8c081988f2f53fa658b0857",
+          "latestAssistantMessage": null,
+          "latestToolMarkerId": "exec-82e13659-3139-43c8-b3ff-ee5bac592f4c",
+          "latestToolMarker": null
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "endpoint": "m-s-kkb-usw3b0-1fqy3zbajlvg3",
+    "owner_thread": "01a15680-b37d-7193-9190-f5410765f9a7",
+    "session": "doastra-can-c1-repair-cpu-v2-20261021",
+    "binding": "reports/branch3_can_r2_20261020/c1_repair_v2/CPU_BINDING.json",
+    "source": "Actual sessions inventory after owner announced newly authorized allocation; preceding user-query0VM inventory superseded"
+  },
+  "can": {
+    "old_preparation": "CLOSED_INCOMPLETE_ENV_NOT_PERSISTED_CPU_RELEASED",
+    "old_source": "reports/branch3_can_r2_20261020/c1_prepare_v1/CLOSEOUT.json",
+    "new_scope": "Original owner active on newly human-authorized finite environment repair v2",
+    "capacity_preflight": "reports/branch3_can_r2_20261020/c1_repair_v2/CAPACITY_PREFLIGHT.json",
+    "status_scope": "VM allocated; this monitor did not sample live remote worker identity or successful archive persistence",
+    "native_or_training_success": "NOT_ESTABLISHED"
+  },
+  "mainline": {
+    "scope": "Human-authorized Pool A160 prepared; original owner reviewing exact source in original web; no VM/native/training yet",
+    "source": "reports/pusht_pool_a160_20261021_v1/EXECUTION_BRIEF.json",
+    "cpu_verification": "reports/pusht_pool_a160_20261021_v1/ADDITIONAL_CPU_CHECKS.json",
+    "old128_closed_unchanged": true
+  },
+  "b1": {
+    "owner": "active",
+    "scope": "Owner reports B1-R2-01 source-bound acceptance on39train/valid episodes,156feature files,9actual anchors; preparing base30+90new qualified demonstrations within100new roots",
+    "verification_limit": "Owner commentary only this check; no actual90episode collection or six-model training inferred",
+    "old_fixed_model_eval": "CLOSED_TECHNICAL_UNKNOWN preserved"
+  },
+  "b2": {
+    "owner": "active",
+    "scope": "Original owner handling original Chrome page; no cross-thread message sent"
+  },
+  "smolvla": "Manual-only unchanged",
+  "actions": {
+    "messages": 0,
+    "vm_allocations": 0,
+    "worker_controls": 0,
+    "new_observers": 0,
+    "source_edits": 0,
+    "server_queries": 1
+  },
+  "next": "Leave active owners uninterrupted; next check >=15min unless real event. Skill review remains assessment-only, no skill edits performed.",
+  "binding_sha256": "49886bd2f1e4d202faeb5b619569cecef681136b5bd5aac8d3680ed0117271a7"
+}

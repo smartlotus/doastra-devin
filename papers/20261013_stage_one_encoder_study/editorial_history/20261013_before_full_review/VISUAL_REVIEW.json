@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "reviewed_utc": "2026-10-13T11:35:04.514888+00:00",
+  "pdf_sha256": "989ffded02e05df32d3efc6755d2286921897082514f94689e35876e61827e2f",
+  "pages": 8,
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rendered_pages": {
+    "rendered/current/page_1.png": "f2279b53e40adec610c442e8cea12da57c8f5ead916c4b79296b2d2adcb76317",
+    "rendered/current/page_2.png": "f3bab9600e795f32911a38ef7b8dda68f2d294146333aeb24c670acd267b040c",
+    "rendered/current/page_3.png": "46622f9a573ff3b48b398072b028822d7b8ab25f134a226cf990a3c3626df09b",
+    "rendered/current/page_4.png": "ab299a88ca438dbd42b6bcb39d5553467d099eb763090416ca7ac6b7a2b314a8",
+    "rendered/current/page_5.png": "1f7851847b5f2b9bca7fb82c24933511fb6070b47977c997b3378148b92f1394",
+    "rendered/current/page_6.png": "764a0a65f717f96e2a120de2d442644c01ce5d21732a7eae5257a27d5dd7e614",
+    "rendered/current/page_7.png": "84e2e2b3871e45cf1efc765a13834dcec4006bb7498c7d3883cbbc5674bf174d",
+    "rendered/current/page_8.png": "9d6c570b4014ed335263abeb2e79e2069a7a431ab52d64b5cf267a5fef2bd99a"
+  },
+  "checks": [
+    "All eight current pages inspected at2x; no clipping,overlap,missing formulas or unreadable tables observed.",
+    "Page1 was byte-identical to the prior validated rendering; pages2-8 were re-inspected after the citation edits. Page8 was re-inspected after accurate ChatGPT disclosure."
+  ],
+  "scope": "executing-agent visual review of this exact PDF; focused web citation review is not peer review or experimental replication"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "scope": "affected_tests",
+    "path": "reports/horizon_preparation_20261009/TESTS.log",
+    "sha256": "55e1f78315955a2e31b76253302a1b8f1462522a8c6f67fce9630760f13a8c00",
+    "exit_code": 0,
+    "command": ".venv-train/Scripts/python.exe -B -m pytest tests/test_horizon*.py plus the nine listed affected legacy modules -q --basetemp .runtime/horizon_verified_test_tmp -p no:cacheprovider"
+  },
+  {
+    "scope": "real_inference_pause_resume",
+    "path": "reports/horizon_preparation_20261009/REAL_INFERENCE.json",
+    "sha256": "f1462c7c33417f538ec7721f8b65c8722d238fdd3be080c4e2bca61692107799",
+    "exit_code": 0,
+    "command": ".venv-train/Scripts/python.exe -B scripts/horizon_inference_probe.py --name horizon_20261009_r4"
+  },
+  {
+    "scope": "windows_lifecycle",
+    "path": "reports/horizon_preparation_20261009/WINDOWS_LIFECYCLE.json",
+    "sha256": "8a774163a9389ec920b39021d1233d322540d3367a338662222a5f0fb848b913",
+    "exit_code": 0,
+    "command": ".venv/Scripts/python.exe -B scripts/horizon_lifecycle_probe.py --name horizon_lifecycle_20261009"
+  },
+  {
+    "scope": "buttons_preview",
+    "path": "reports/horizon_preparation_20261009/BUTTONS.json",
+    "sha256": "3c2fe4e7b5a3a4b9224836429813ef1108ab013899de6f0589a73d9973a78956",
+    "exit_code": 0,
+    "command": "PowerShell Parser.ParseFile of horizon.ps1/run.ps1; six BAT action/execute/exit-code checks; scripts/horizon.ps1 -Action preview"
+  }
+]

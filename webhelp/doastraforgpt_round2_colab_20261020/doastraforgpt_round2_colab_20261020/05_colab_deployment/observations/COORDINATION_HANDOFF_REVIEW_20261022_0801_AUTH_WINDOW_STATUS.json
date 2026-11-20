@@ -1,0 +1,153 @@
+{
+  "schema": "doastra.handoff_review.v1",
+  "observed_at_epoch": 1792627272.9979076,
+  "observed_at_beijing": "2026-10-22T08:01:12.997908+08:00",
+  "mode": "READ_ONLY_ADVICE_NO_NETWORK_NO_STATE_WRITES",
+  "actions": [
+    {
+      "handoff_id": "PUBLIC-WIN-ALLOC-TX-01|4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0|d457d32684ff7a87a3dc331a096a9a36725a204d16c59a6b378f071639ae4c54",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "346960a8035853af690842e7a78d241245d18e19255d007411f0e06bd2248253",
+      "delivery_key": null,
+      "receiver": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "sender": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "S-WIN-DRIVE-ABI-012|ac084728ca4abb255dcdbb3c88fd2f23a2c4dd84d9281efc3b6601a40068c12b|d457d32684ff7a87a3dc331a096a9a36725a204d16c59a6b378f071639ae4c54",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "119b2fa9edb1a22d7f0e6dae90bce490c5a49d30db05133ca23ebb44a2770e59",
+      "delivery_key": null,
+      "receiver": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "sender": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "E-WIN-B1-TO-B1|d457d32684ff7a87a3dc331a096a9a36725a204d16c59a6b378f071639ae4c54|5e0951d7ec8ae6ea34cd7c302181d2871781d0eb51ec209102c1c5ddc429d9a2",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "ffbfc1d82299c431f9cce89322247c43d15d42c1e62fdc072b2c753b3833510a",
+      "delivery_key": null,
+      "receiver": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "sender": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "ACT-WIN-CASE002-HOST|1be4168aac120ecbfec51c9f98ac0dd985495c201dd1d44b75e2c9e0cacf9439|72cbcee5e250a64e330393e4f7fea09fb08aed6a7821762b9ff9c977e3bece5e",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "6392a0a96aac77b67abc04d7a177fbcc19c21d20a8411881101006db1d4af92f",
+      "delivery_key": null,
+      "receiver": "01a15f00-677a-7382-b9ae-2cfbdee04592",
+      "sender": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "MX-WIN-R4-HOST|6013c5d8091ab4ec985cc16134f29c84ae745c07dbe9b3e074aaf2fd7f145d5d|d24992a270cd2676cab9a64d3037553a923b05891435791ab7ff49f26d145319",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "b8a4a8fd5fdbacc1f4920d2c1e8cd7a4368c7540937110555add704aaf0ca41b",
+      "delivery_key": null,
+      "receiver": "01a15f00-70bc-78e2-a595-8e064a81be57",
+      "sender": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "PUSHT-R5/attempt003/380922/access1792628835|6a6912d011a439038f9ec915e7286926ee7d72b5a5d9279c949a3bb4d08bd591|b7b48c0b1d84b635c6f06bb7deb46321c96f4a07323cfefdabea179931fc22f6",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "a237f00a1b8da53e51bd25aaa12fdea4625f4e2447decd9285164f8abdf39529",
+      "delivery_key": null,
+      "receiver": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "sender": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "B1-V3-CREDENTIAL-AUDIT-011|04c175b402a84add7bbd6b882830a9c2d53294d6db65169f86cba7f4b443a550|81cf6a17bb5df1d4aeb5e29f01c941c1ad2a5e8b98d6ef95eb55aac86e4d6034",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "e580e4838680deff4344a649b5bf60c43dcac277e3a3da20a2cdafac3dce14ef",
+      "delivery_key": "e580e4838680deff4344a649b5bf60c43dcac277e3a3da20a2cdafac3dce14ef",
+      "receiver": "01a15d04-fa0b-77f2-96f1-9310ae8e1785;01a15f13-e8b3-7af2-b16a-f39c20c255e8;01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "sender": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "MX01-R4/access1792628835|b8dd905d595846755b2a9a72718e036c1847f709809e73f100317215b6981067|1639f80145dc443b8d26301afba76c849b8dc37ca356630a1522d7d5a2d5cf63",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "f8afb747abe907296c1c8528a6158cfb3dac8a403a60f9704f7242b1554d59ad",
+      "delivery_key": "f8afb747abe907296c1c8528a6158cfb3dac8a403a60f9704f7242b1554d59ad",
+      "receiver": "01a15f00-70bc-78e2-a595-8e064a81be57",
+      "sender": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "PI0-FIXED-TOKEN-ASSET|WINDOWS-AUTH-HANDOFF-013|579ba82a2e974f6102a32687f2601ee5cb42e23ceb8f7b35f988de9c4201a89d",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "4b1b10531b3020a43e4fd6c935dc63d0dccaa7b71e8fa6e7ae899e7510e3fb9b",
+      "delivery_key": null,
+      "receiver": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+      "sender": "01a15efa-5115-7262-9b5e-9f2796bd831e",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "CAN-WIN-DIAG-R4-HOST|old-ticket:daa6aaa40c5665e3ed3fb830ba82a276c330fefd132f3e7f9fd15fa81488358a|packet:3da219e42f49a47f40fb0e61b4c0e08aee621714642bf0d711ba1fd03237473f",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "7250e867e7ad420a4233fe2437e8bd8d620faac275bb4610d10c0eb7e8142887",
+      "delivery_key": null,
+      "receiver": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "sender": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "PUSHT-R5-WEBSOCKET-SELECTOR|closed-attempt003|9a3334ba5be89b1d77217b6ddd9143781dcd35b2fe865bb3e3603299c3c1f3cc|41bb5592a2b2b8252554d5d3d2221761abf0b25398154d2776d33fe876d0a7fa",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "d3ac159d8ad439be23415b5179f459d52562c82fd773f0c96623dc3665eaeab2",
+      "delivery_key": null,
+      "receiver": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "sender": "01a15f13-e8b3-7af2-b16a-f39c20c255e8",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "COLAB-CLI-AUTH-LINK|human:01a15cf7-188b-7cb3-ab0d-fa9cb24085a1|owner:S01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "89839b18343fd9c719985e6d8077ac1dbf83861eb8a96c44dfde6b6fb2e35d5d",
+      "delivery_key": null,
+      "receiver": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "sender": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "CLI-ISOLATED-AUTH-WINDOW-RELAY-CHECK|S-window|no-new-human-message-id",
+      "action": "NO_ACTION",
+      "reason": "Within the recorded next review point",
+      "action_key": "8012a44c689747e27fce503a6f941f7608e92b88c0d27a9232b4a1c5e40714d8",
+      "delivery_key": null,
+      "receiver": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+      "sender": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    }
+  ],
+  "reminders_sent": 0,
+  "automatic_reassignment": false
+}

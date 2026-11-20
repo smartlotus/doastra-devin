@@ -1,0 +1,74 @@
+{
+  "schema": "teacher-state-effect-qualification-draft-v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "launch_authorized": false,
+  "scientific_run_started": false,
+  "question": "Can the archived B teacher state at control step 636 be reconstructed and can the archived teacher 636-642 block reproduce its local physical effect?",
+  "scope": "technical qualification before any student branch; one already inspected/supervised development state",
+  "case": {
+    "reset_seed": 20300005,
+    "optimizer_seed": 6102,
+    "cut_step": 600,
+    "qualification_step": 636,
+    "teacher_end_step": 642,
+    "source": "candidate_6102|20300005|cut600",
+    "source_initial_state_sha256": "6903898b1a2f7256396dd43febfe761373221d98da23c391b93cfd93d753d725"
+  },
+  "phases": [
+    {
+      "id": "Q1A_RECONSTRUCT",
+      "purpose": "Reconstruct the archived prefix and qualify the real step-636 state.",
+      "actions": ["replay the archived 600 source controls", "replay the archived 36 teacher-prefix controls", "capture full mjSTATE_INTEGRATION plus wrapper, target, time, observation and RNG fields"],
+      "new_teacher_queries": 0,
+      "new_reset_ids": 0,
+      "student_branches": 0
+    },
+    {
+      "id": "Q1B_TEACHER_POSITIVE_CONTROL",
+      "purpose": "Run only the archived teacher 636-642 block from the qualified snapshot.",
+      "max_controls": 6,
+      "stop_on": ["state/input identity mismatch", "snapshot mutation", "teacher trajectory mismatch", "renderer or GPU identity failure", "budget or ownership failure"],
+      "scientific_failure_interpretation": "none; a failed teacher replay is a technical qualification failure"
+    },
+    {
+      "id": "Q2_STUDENT_BRANCHES",
+      "status": "DISABLED_UNTIL_Q1_PASS_AND_NEW_AUTHORIZATION",
+      "arms": ["control_6101", "candidate_6101", "candidate_6102", "control_6102"],
+      "max_controls_per_arm": 6,
+      "new_training": 0,
+      "new_teacher_queries": 0,
+      "new_reset_ids": 0
+    }
+  ],
+  "required_evidence": [
+    "source and action hashes match INPUT_PREPARATION.json",
+    "full integration snapshot is independently copied and restored",
+    "wrapper counters, model target fields, observation window and RNG identity are bound",
+    "teacher replay reproduces the archived 636-642 control-boundary trajectory within a predeclared tolerance",
+    "all actual controls, terminal reason, block/EE/distance/yaw traces and source labels are write-once audited"
+  ],
+  "failure_policy": {
+    "teacher_replay_failure": "STOP_Q1; do not execute student branches and do not score a scientific model failure",
+    "unknown_cost_or_identity": "STOP_AND_REPORT_UNKNOWN",
+    "no_posthoc_threshold_or_length_search": true
+  },
+  "resource_and_budget": {
+    "gpu": "NVIDIA RTX5060Laptop required if rendering/serving is used",
+    "wall_time_seconds": "UNKNOWN until a separately authorized native qualification",
+    "prefix_control_count": 636,
+    "teacher_control_count": 6,
+    "student_branch_control_count": "DISABLED",
+    "budget_is_authorized": false
+  },
+  "pause_resume": {
+    "required": true,
+    "safe_boundary": "after complete prefix or complete branch receipt",
+    "resume_identity": "this draft is not a run identity; a frozen contract and run must be created separately"
+  },
+  "scientific_limits": [
+    "one known state and four correlated endpoint descendants are not independent confirmation",
+    "teacher local effect does not establish autonomous recovery or transfer",
+    "a candidate physical effect does not prove N33 mixture or representation causation",
+    "step-end Fixed_Jaw flags are not complete contact histories"
+  ]
+}

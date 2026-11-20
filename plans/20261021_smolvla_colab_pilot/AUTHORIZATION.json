@@ -1,0 +1,18 @@
+{
+  "status": "USER_AUTHORIZED",
+  "observed_epoch": 1792546851.0116901,
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "human_answer": "按此上限执行（1台L4／4小时／20 CU）",
+  "max_allocations": 1,
+  "gpu": "L4",
+  "max_lease_seconds": 14400,
+  "max_total_cu": 20,
+  "max_recovery_allocations": 0,
+  "purchase_more_units": false,
+  "scope": "Existing Base/250/conditional1000 pilot in independent Colab lineage; supersedes local manual-only restriction for THIS cloud run only",
+  "execution_request": {
+    "source_thread": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+    "human_turn": "01a15c0c-5cb7-7223-bc9d-255530ebdc94",
+    "text": "SmolVLA开跑一下，就是使用coalb进行训练和开跑，你为他发送消息开跑，让那个对话配置好相关的环境然后在coab上进行训练"
+  }
+}

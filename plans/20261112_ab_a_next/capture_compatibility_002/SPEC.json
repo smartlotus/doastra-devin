@@ -1,0 +1,568 @@
+{
+  "schema": "ab-a-original-capture-compatibility-v1",
+  "run_id": "ab_a_next_capture_20261115_002",
+  "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+  "archive_id": "1iRowXyb5IbHJX4Q_QYHbulh34PJ8slSl",
+  "runtime": {
+    "run_id": "ab_a_a02_native_20261110_006",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "native": {
+      "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+      "file_id": "14N-w7UWie126wyzmdkj5conDLilPbhY2",
+      "bytes": 5335040,
+      "sha256": "a0adc50522d82fdcde2a37490ae75cae7dfd06c79657715a9704fb62ca22307a",
+      "archive_manifest_sha256": "0fbe68f00ba4ed380bf01734d7ee2f84c4ad2f108359cd05d1eb64ffa4a83d5b"
+    },
+    "native_paths": {
+      "scene": {
+        "name": "human_env.xml",
+        "sha256": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a"
+      },
+      "info": {
+        "name": "info.json",
+        "sha256": "2d0d2e6e8053a3c6de5b6a5354d7d324ea90ddae794da7e16cce340be16fbf96"
+      },
+      "env": {
+        "name": "env_gym_ee.py",
+        "sha256": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284"
+      }
+    },
+    "reset_seed": 46010,
+    "action": [
+      0.25,
+      0.0
+    ],
+    "noise_seed": 9217,
+    "diffusion_seed": 9218,
+    "work_seconds": 2100,
+    "teacher_manifest_sha256": "6e281dd8aa3d46d9a39760df73890224f21c1c7efcd0c0e852319e438e695b16",
+    "teacher_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "environment_manifest_sha256": "008c68fb8cbf2ba08c103d5770bafb1138259768b409dcbe286d4e78fa192c0c",
+    "mode": "compute",
+    "native_environment": {
+      "bytes": 34088960,
+      "sha256": "6cf319965ab52bbeb48c49dd918c0f3e9496070478405921738956ec85057378",
+      "manifest_sha256": "198c2e4592432598ceb3180917f39a653bd496988eebdf3abc1d1171103e3bc6"
+    },
+    "native_packet": {
+      "bytes": 32409600,
+      "sha256": "5cba33ae4118d741bd732335be5f6ea88a48045dc55852ef8c9928d3a774d863",
+      "manifest_sha256": "e617ac57f44c2df30f1897c9843d3fc0d2dbd1632e57e1bf17b327c9787b6237"
+    },
+    "native_lock_function": "def native_lock_without_fsspec(text):\n    \"\"\"Retain training fsspec2026.2.0; preserve both original lock files.\"\"\"\n    import re\n    lines=text.replace('\\\\\\n',' ').splitlines();kept=[];removed=[]\n    for line in lines:\n        stripped=line.strip()\n        if re.match(r'^fsspec(?:\\[.*?\\])?==',stripped,re.I):\n            if not re.match(r'^fsspec==2026\\.9\\.0(?:\\s|$)',stripped,re.I):raise ValueError('Unexpected native fsspec lock')\n            removed.append(line)\n        else:kept.append(line)\n    if len(removed)!=1:raise ValueError('Expected exactly the conflicting native fsspec pin')\n    return '\\n'.join(kept)+'\\n'",
+    "native_lock_source_sha256": "c4d48592a4ff9895b0d9fbbb9ea0c881c43ad178fed980ff55e1b9ed55d10137",
+    "mujoco_library_sha256": "23841520ecf60ad648405674a757f260949f7cf6b44deb284398b9851b3f061d"
+  },
+  "cohorts": [
+    {
+      "name": "G03",
+      "run_id": "g03_peval_v2_92059f43fbd0",
+      "npz": {
+        "name": "G03.npz",
+        "bytes": 433307,
+        "sha256": "98feede8a8ed1cb931361f426191c01a86eb4a2e394b31816bc8c7610fad6c36"
+      },
+      "drive_source": {
+        "name": "ab_a_next_capture_20261115_001_G03_98feede8a8ed1cb9.npz",
+        "file_id": "1ycS_YnV0imqarxnXVgrEVi4c9tVaKxNE",
+        "bytes": 433307,
+        "sha256": "98feede8a8ed1cb931361f426191c01a86eb4a2e394b31816bc8c7610fad6c36"
+      },
+      "observation_manifest": {
+        "name": "G03_OBSERVATION_MANIFEST.json",
+        "bytes": 2643,
+        "sha256": "978a30cf09b30957d28358630ed2ba688925ed0aa886321e2b650af98649a418",
+        "data_base64": "ew0KICAiZmlsZSI6ICJPQlNFUlZBVElPTl9TRVQubnB6IiwNCiAgImNvdW50IjogMjUsDQogICJtYW5pZmVzdCI6IFsNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMDJfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDAyDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMDRfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDA0DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMDVfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDA1DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMDZfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDA2DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMDhfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDA4DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTBfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDEwDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTFfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDExDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTNfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDEzDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTRfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDE0DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTZfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDE2DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTdfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDE3DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMThfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDE4DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMTlfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDE5DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjBfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDIwDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjFfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDIxDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjJfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDIyDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjNfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDIzDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjRfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDI0DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjVfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDI1DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjZfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDI2DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjdfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDI3DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjhfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDI4DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMjlfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDI5DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMzFfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDMxDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjEwMzJfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMDMyDQogICAgfQ0KICBdLA0KICAic291cmNlIjogInJlZ2lzdGVyZWQgaG9tZSByZXNldHM7IGV4cG9zZWQgZGV2ZWxvcG1lbnQgc3RhdGVzLCBubyBjb25maXJtYXRpb24gZnJhbWVzIg0KfQ0K",
+        "document": {
+          "file": "OBSERVATION_SET.npz",
+          "count": 25,
+          "manifest": [
+            {
+              "observation_id": "reset_20261002_frame_0000",
+              "reset_seed": 20261002
+            },
+            {
+              "observation_id": "reset_20261004_frame_0000",
+              "reset_seed": 20261004
+            },
+            {
+              "observation_id": "reset_20261005_frame_0000",
+              "reset_seed": 20261005
+            },
+            {
+              "observation_id": "reset_20261006_frame_0000",
+              "reset_seed": 20261006
+            },
+            {
+              "observation_id": "reset_20261008_frame_0000",
+              "reset_seed": 20261008
+            },
+            {
+              "observation_id": "reset_20261010_frame_0000",
+              "reset_seed": 20261010
+            },
+            {
+              "observation_id": "reset_20261011_frame_0000",
+              "reset_seed": 20261011
+            },
+            {
+              "observation_id": "reset_20261013_frame_0000",
+              "reset_seed": 20261013
+            },
+            {
+              "observation_id": "reset_20261014_frame_0000",
+              "reset_seed": 20261014
+            },
+            {
+              "observation_id": "reset_20261016_frame_0000",
+              "reset_seed": 20261016
+            },
+            {
+              "observation_id": "reset_20261017_frame_0000",
+              "reset_seed": 20261017
+            },
+            {
+              "observation_id": "reset_20261018_frame_0000",
+              "reset_seed": 20261018
+            },
+            {
+              "observation_id": "reset_20261019_frame_0000",
+              "reset_seed": 20261019
+            },
+            {
+              "observation_id": "reset_20261020_frame_0000",
+              "reset_seed": 20261020
+            },
+            {
+              "observation_id": "reset_20261021_frame_0000",
+              "reset_seed": 20261021
+            },
+            {
+              "observation_id": "reset_20261022_frame_0000",
+              "reset_seed": 20261022
+            },
+            {
+              "observation_id": "reset_20261023_frame_0000",
+              "reset_seed": 20261023
+            },
+            {
+              "observation_id": "reset_20261024_frame_0000",
+              "reset_seed": 20261024
+            },
+            {
+              "observation_id": "reset_20261025_frame_0000",
+              "reset_seed": 20261025
+            },
+            {
+              "observation_id": "reset_20261026_frame_0000",
+              "reset_seed": 20261026
+            },
+            {
+              "observation_id": "reset_20261027_frame_0000",
+              "reset_seed": 20261027
+            },
+            {
+              "observation_id": "reset_20261028_frame_0000",
+              "reset_seed": 20261028
+            },
+            {
+              "observation_id": "reset_20261029_frame_0000",
+              "reset_seed": 20261029
+            },
+            {
+              "observation_id": "reset_20261031_frame_0000",
+              "reset_seed": 20261031
+            },
+            {
+              "observation_id": "reset_20261032_frame_0000",
+              "reset_seed": 20261032
+            }
+          ],
+          "source": "registered home resets; exposed development states, no confirmation frames"
+        }
+      }
+    },
+    {
+      "name": "G04",
+      "run_id": "g04_fewstep_9efc1be07c05",
+      "npz": {
+        "name": "G04.npz",
+        "bytes": 433400,
+        "sha256": "90a9d3485df601480eb47a14c2c8cc837d481a81bcf619d356fa06c9c361311c"
+      },
+      "drive_source": {
+        "name": "ab_a_next_capture_20261115_001_G04_90a9d3485df60148.npz",
+        "file_id": "1kgLegFFhmH6eHgEnazLzf-imKKiM-5_j",
+        "bytes": 433400,
+        "sha256": "90a9d3485df601480eb47a14c2c8cc837d481a81bcf619d356fa06c9c361311c"
+      },
+      "observation_manifest": {
+        "name": "G04_OBSERVATION_MANIFEST.json",
+        "bytes": 2552,
+        "sha256": "ed6d14c75fcc3aea9065eb498f86d5e2835a45459b97c858256e0f51b8835378",
+        "data_base64": "ew0KICAiZmlsZSI6ICJPQlNFUlZBVElPTl9TRVQubnB6IiwNCiAgImNvdW50IjogMjUsDQogICJtYW5pZmVzdCI6IFsNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDJfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTAyDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDNfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTAzDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDRfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTA0DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDVfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTA1DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDZfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTA2DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDdfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTA3DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDhfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTA4DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMDlfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTA5DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTBfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTEwDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTFfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTExDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTJfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTEyDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTNfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTEzDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTRfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTE0DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTVfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTE1DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTZfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTE2DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTdfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTE3DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMTlfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTE5DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjBfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTIwDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjFfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTIxDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjJfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTIyDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjNfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTIzDQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjRfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTI0DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjVfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTI1DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjhfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTI4DQogICAgfSwNCiAgICB7DQogICAgICAib2JzZXJ2YXRpb25faWQiOiAicmVzZXRfMjAyNjExMjlfZnJhbWVfMDAwMCIsDQogICAgICAicmVzZXRfc2VlZCI6IDIwMjYxMTI5DQogICAgfQ0KICBdDQp9DQo=",
+        "document": {
+          "file": "OBSERVATION_SET.npz",
+          "count": 25,
+          "manifest": [
+            {
+              "observation_id": "reset_20261102_frame_0000",
+              "reset_seed": 20261102
+            },
+            {
+              "observation_id": "reset_20261103_frame_0000",
+              "reset_seed": 20261103
+            },
+            {
+              "observation_id": "reset_20261104_frame_0000",
+              "reset_seed": 20261104
+            },
+            {
+              "observation_id": "reset_20261105_frame_0000",
+              "reset_seed": 20261105
+            },
+            {
+              "observation_id": "reset_20261106_frame_0000",
+              "reset_seed": 20261106
+            },
+            {
+              "observation_id": "reset_20261107_frame_0000",
+              "reset_seed": 20261107
+            },
+            {
+              "observation_id": "reset_20261108_frame_0000",
+              "reset_seed": 20261108
+            },
+            {
+              "observation_id": "reset_20261109_frame_0000",
+              "reset_seed": 20261109
+            },
+            {
+              "observation_id": "reset_20261110_frame_0000",
+              "reset_seed": 20261110
+            },
+            {
+              "observation_id": "reset_20261111_frame_0000",
+              "reset_seed": 20261111
+            },
+            {
+              "observation_id": "reset_20261112_frame_0000",
+              "reset_seed": 20261112
+            },
+            {
+              "observation_id": "reset_20261113_frame_0000",
+              "reset_seed": 20261113
+            },
+            {
+              "observation_id": "reset_20261114_frame_0000",
+              "reset_seed": 20261114
+            },
+            {
+              "observation_id": "reset_20261115_frame_0000",
+              "reset_seed": 20261115
+            },
+            {
+              "observation_id": "reset_20261116_frame_0000",
+              "reset_seed": 20261116
+            },
+            {
+              "observation_id": "reset_20261117_frame_0000",
+              "reset_seed": 20261117
+            },
+            {
+              "observation_id": "reset_20261119_frame_0000",
+              "reset_seed": 20261119
+            },
+            {
+              "observation_id": "reset_20261120_frame_0000",
+              "reset_seed": 20261120
+            },
+            {
+              "observation_id": "reset_20261121_frame_0000",
+              "reset_seed": 20261121
+            },
+            {
+              "observation_id": "reset_20261122_frame_0000",
+              "reset_seed": 20261122
+            },
+            {
+              "observation_id": "reset_20261123_frame_0000",
+              "reset_seed": 20261123
+            },
+            {
+              "observation_id": "reset_20261124_frame_0000",
+              "reset_seed": 20261124
+            },
+            {
+              "observation_id": "reset_20261125_frame_0000",
+              "reset_seed": 20261125
+            },
+            {
+              "observation_id": "reset_20261128_frame_0000",
+              "reset_seed": 20261128
+            },
+            {
+              "observation_id": "reset_20261129_frame_0000",
+              "reset_seed": 20261129
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "historical_backend_sha256": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+  "historical_environment_resources": [
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Base.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Base.stl",
+      "bytes": 443484,
+      "sha256": "bb8afb0303c0125f265a797625cfaf646ac214d5d2dc9c986348c415755e2a74"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Base_Motor.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Base_Motor.stl",
+      "bytes": 154284,
+      "sha256": "aac4485d448eca418d2a93df3f78f449bd59b21ec1af2a579171819fd44ea576"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Fixed_Jaw.stl",
+      "bytes": 264584,
+      "sha256": "5528867073033eaa4c27a8087180954f3f0635bd69d517d5cace92f01dd266b2"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw_Collision_1.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Fixed_Jaw_Collision_1.stl",
+      "bytes": 1484,
+      "sha256": "c6f83e6b45d9bd3e3af5f624bd514604230609ff9a941702ab890cf366c684dd"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw_Collision_2.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Fixed_Jaw_Collision_2.stl",
+      "bytes": 22284,
+      "sha256": "4b142e4390f13b15982612e705fa8e593a84c735ed4744aa72e555c06144a740"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw_Motor.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Fixed_Jaw_Motor.stl",
+      "bytes": 151884,
+      "sha256": "0321bfb902d5a119c4f2a934ab4be7e9ea8c93a02e1685f066f99c24a5ca3ecf"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Lower_Arm.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Lower_Arm.stl",
+      "bytes": 347184,
+      "sha256": "a04511bc65cbb702b2d6023764de947888b06a09fbf272803f39c22724329a3e"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Lower_Arm_Motor.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Lower_Arm_Motor.stl",
+      "bytes": 151884,
+      "sha256": "07368fa4c50dea70e8157accee71072120c0cb374f672c85aba1d081702bc476"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Moving_Jaw.stl",
+      "bytes": 177184,
+      "sha256": "6d9c923024c75e6f0a8d8300317c4d8a17dd49880260cbc60b7fe5e0c6dadfa8"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw_Collision_1.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Moving_Jaw_Collision_1.stl",
+      "bytes": 1084,
+      "sha256": "2221d6aab391dda19dd6a65e20d6a6fab3614e375e4b663ec48bc6e71f5bd258"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw_Collision_2.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Moving_Jaw_Collision_2.stl",
+      "bytes": 684,
+      "sha256": "090684040392589bdb07436debf17da0af8998c7b954c252fecf7a59515da020"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw_Collision_3.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Moving_Jaw_Collision_3.stl",
+      "bytes": 18884,
+      "sha256": "f7fd477de449365ba659425a01ac8c3c0f299b8609a6b832968b7fdb616d3746"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Rotation_Pitch.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Rotation_Pitch.stl",
+      "bytes": 347584,
+      "sha256": "4a1476f57d28d2c065bc0ede6a674cb3ebacf1193372916ef1e0ff32eeb92cf0"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Rotation_Pitch_Motor.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Rotation_Pitch_Motor.stl",
+      "bytes": 154284,
+      "sha256": "f4fbcf18d8f2e91d12a767c1679430140dce0c81ea1478cc153bfce3a162db61"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Upper_Arm.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Upper_Arm.stl",
+      "bytes": 215184,
+      "sha256": "d97ad37c90400fe39bb2d5ace8b4290f3d1262e13f1d4f166494421752d5f3b7"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Upper_Arm_Motor.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Upper_Arm_Motor.stl",
+      "bytes": 152284,
+      "sha256": "bafdb2cb9e9a884e62b5fbf15b1f706a65771da82764dbe703df128d9f34d723"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Wrist_Pitch_Roll.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Wrist_Pitch_Roll.stl",
+      "bytes": 341684,
+      "sha256": "58e83ce1c8b24e1fa3a79672ea965ea4143986c81a21386dcd6da1cbcfdc94bb"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Wrist_Pitch_Roll_Motor.stl",
+      "kaggle_native_packet_member": "environment/model/assets/Wrist_Pitch_Roll_Motor.stl",
+      "bytes": 133684,
+      "sha256": "89ac3fb1d2536fa4f7c40e7449be4b934d7d776f9cd0453c842767f980ff6c18"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml",
+      "kaggle_native_packet_member": "environment/model/human_env.xml",
+      "bytes": 2462,
+      "sha256": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\scene.xml",
+      "kaggle_native_packet_member": "environment/model/scene.xml",
+      "bytes": 897,
+      "sha256": "afea80878c8a687d20d07c30c13ce85e4354eaac4671fd7f589a6b7f04a1bc45"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100.xml",
+      "kaggle_native_packet_member": "environment/model/so_arm100.xml",
+      "bytes": 8327,
+      "sha256": "2b951b1930d6334150bebb2948003168ebd60ad21294c235f28f1c6b973439b3"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100_leader.xml",
+      "kaggle_native_packet_member": "environment/model/so_arm100_leader.xml",
+      "bytes": 8831,
+      "sha256": "8ccdc8af86e9897f84eb89b191897428e53b8632f9ea39ef853f87e4b1223a33"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\test_env.xml",
+      "kaggle_native_packet_member": "environment/model/test_env.xml",
+      "bytes": 2341,
+      "sha256": "af63a6339e59e523bb507c0a6abff77a17a2e0bf6c7b1f61d832eaeb144c3412"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py",
+      "kaggle_native_packet_member": "environment/src/env_gym_ee.py",
+      "bytes": 8993,
+      "sha256": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284"
+    },
+    {
+      "historical_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\helper.py",
+      "kaggle_native_packet_member": "environment/src/helper.py",
+      "bytes": 7589,
+      "sha256": "01bf678a259f85c222bb70e60753f5858eee628bc9d4013008c31d255e0a8d59"
+    }
+  ],
+  "modules": {
+    "_pace/__init__.py": "47b5eb5b95dbb6eae6fc32ffc4628249999a297a4b180996f86714ba8c8e473d",
+    "_pace/calibration.py": "930fa22b1621bef85ac22a5f1f628503eabebda59e6d72504190134298dcca33",
+    "_pace/core.py": "2681dc9221ae41852cbfb1bde20bea869e111e32d72e2bab3996777593b0e56e",
+    "_shared/__init__.py": "9af75491f3d8c9c4abbc649415c469c10b66be03ef8115b3d1370505b734de8e",
+    "_shared/native_policy.py": "f095670119ded7cfa622d23c239d69492f92f3d54baea8e2b78f226995addb9a",
+    "_shared/native_state.py": "5a58830010b41de6f5e3964855e73cb4e7e22d9535a6a1de64f5832cababd93d",
+    "_shared/serving.py": "05425bc96ce33e645d97c2427152e98b6a6b9396688b3934c26eb37ee47817a1",
+    "a02_cloud_native.py": "200d4b36b2a0d326c057f64f1597e142a5ba607756bf66868afb224ff3f202fd",
+    "a02_cloud_runtime.py": "3785985bcf57893b13b77613f046d737efa2dcadaf3b1965b167b1f01b7f9f36",
+    "a02_interface_cloud.py": "cff1ab8ea8ada84c52b1d2c191662a7e7433b7d0b86ef279a4454c9cabdf5e25",
+    "a03_baseline_cloud.py": "a1d14eb621208529abfb077598234cab1abeef5319fa38384105a98589e77285",
+    "a03_mechanism_cloud.py": "fa90299de691200275bc9a0ddfd50ff791f2b2fd93917ad2fd1e44ff15f017d2",
+    "a04_cloud.py": "45b15e2fa9077577cc8b6705342d89031e6e398e6c88c64266d89e52a8a2335d",
+    "ab_a/__init__.py": "0abc7a577277d5deaec5da0bc32e313fa3e9934142c0ddd1f870e39e67f91601",
+    "ab_a/a03_baseline_qualification.py": "bdddb17f4860bc29914f2d6a65a2597e8591274a85cd9b98919c56f7fe2b6c9f",
+    "ab_a/a03_mechanism_matrix.py": "5333858f0577e4e8cd815eab5791d239d74013359c5ebec7bd989c3eeb7e1874",
+    "ab_a/a04_gate_training.py": "c3e71bf2312cd332cc9355ab1b7617390bd1faab23160523fbe20baffccfd230",
+    "ab_a/a04_native_pairs.py": "6f409618db184c55c423bc4b3fc6db8f3b788ea1b6df008175a175a6e3c49a51",
+    "ab_a/a04_pair_data.py": "a5dd7da69c3819e1f391d7860e4f9a048782864ff0e3b98901e0ce5bff92dc9c",
+    "ab_a/bank.py": "8ca2d34313cfd4273e9cec77904423e793e3caaf7e9afe7d93adc0c6345825b2",
+    "ab_a/execution_arms.py": "165a3c0eeb5f3119df0b151eaff3edecdf9f53d19eb4ea919c2e482372a76cd4",
+    "ab_a/gate.py": "8e0540eb0b753b3a684c3d2ce3ee220d4505bad7034046a206cd382455067f58",
+    "ab_a/interface.py": "a2c13d82e8ee2a2567e31ec2dd0b31eaa8873002f3f7ec44e1fa12c9d5f0e6df",
+    "ab_a/ledger.py": "de6402ad193d17544d531f171b287bf41c63f984e39149bbfd98ad4341b4767d",
+    "ab_a/native_interface.py": "eee3f1ce321b617e9337bdecea76cbf08c053f7f28fa73e812fd6f316a50c252",
+    "ab_a/pace_pusht.py": "83d9fef8fb55ca17f4d8e2414405475182f15cdd366fba0bf4b41194f9358b95",
+    "ab_a/proposals.py": "255c80c843d5c7149a6946bd7ebe930fc083a59bbab3ae08235695b29f9d5c74",
+    "ab_a/random_delay.py": "7bcfc1d1631f0a4887f21b4ee40056dadb3d576907ab85306ab71d2176b35d77",
+    "calibration_inputs/061ed52fe7fc7b2ed338372b02ceaa3df0032f8cd1b747fe853c4b84ee60c824.npy": "7cb77756a0f9764f53b8336e0329d53b4c477806f8867481b42fec71163b7056",
+    "calibration_inputs/1208249d007021f1c744fbbb03f3f36dfff7cab6a607b0a82c36b36e9462b19e.npy": "944916f8f5130a56d47eb48dea774933be4e1a8f6d4abdad1e13b867caabdb8b",
+    "calibration_inputs/138e8d1cf0f6b1690d63d4f08d25d73f9e37f38c93fcfa222c5f53f9497ffdb8.npy": "420a58c81dd575251bf509b85ef65e43e0dbf5c7220e911ce32c84722541cee5",
+    "calibration_inputs/14857642517b1220a1c1d95674323034ea86ce8ec1c66dc418a98e38edb2db2a.npy": "cff68cf3b471aa44a98dffc9d9a47219dd8de862e0b40c9c708f158ac0182e50",
+    "calibration_inputs/1a1ef922585ae228564098009eda8b7382da4ce89f9446d6e5aa10ac56850c66.npy": "c785e4702bcf057dc580ef9c89473854e264170af88b75cdab569c545e873494",
+    "calibration_inputs/24f54cfd17bc2d5127355a720afff0cb5ccebf891071b32151b0615a3e4d1427.npy": "c461e66c457a842899c2751a18fb7c521dabf719b49258bde6c80d6f0ea9eb32",
+    "calibration_inputs/391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2.npy": "38b111067a571261f8afa3d42c161489331be95c58207e1937853c9e1036be17",
+    "calibration_inputs/46b63f137de96979c01c7bff1077ebcbe4833b7464a5d01fed7d83451409b616.npy": "8e56f87d9093bc861eea3942f5414997c21fe5fbdf0f50ba493972ace8c6e47e",
+    "calibration_inputs/46d2415d5b5bca22bf0befc84079d28cd500ea3dd746cdd4236f78ec7fa9a22e.npy": "e0d4474e6ddc9e87667cb460e99fddfeeac2755451e2f7657ac90961652cde9c",
+    "calibration_inputs/47430c32b5a2bdc46e2135c888bbbdbef468573e524c3b8fe1e377bedbe74871.npy": "8d5ab452a564fc84cb698dcbada1d06f14cc356163da420a89fbb4358f8663f9",
+    "calibration_inputs/4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81.npy": "5c7ce963fe806e24c1bf79f21e919cd18d96da5d4a43e21167570d7485474485",
+    "calibration_inputs/519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b.npy": "c6f896334c875898096af5690615e86c098a29541d06db69aa25f59b79413305",
+    "calibration_inputs/5844b826f15cb8b71034420c2daae8c575e9357939c0a9476acb718dd72ece06.npy": "656c54ecb499ac0f5f83d6c19d9e59b5c8959cfe821db65d2ee927b5ec09ba4a",
+    "calibration_inputs/6ac0153afdf3968c0e6feb53b5eb1ee35077a14ce7734e9ac6d1fb21eda5a5c1.npy": "798f4b315b0fe3b32754505926bb511c38cef6404929dcba1994b5724ae4e45f",
+    "calibration_inputs/6d8064f92b9fa20771159250a45fa92f035dda5e69b6524d2c2e45d49cbe942c.npy": "02555869593c98f0b6b62a9b3c46ca1a7a46fccf6d48ebae0664a2e06f409aac",
+    "calibration_inputs/86192324dc02a16024590e11c89d0956fcd753545c1897848aff402de3d796f5.npy": "ad6d42bfbfa1e5f2a01ed2f13cdfbba07b34a16338afb1e12e9990d5c9d292f3",
+    "calibration_inputs/9c8f52de6db4793a364f24532058b56005291d94e6d4f34065e51d0e8d8a978f.npy": "c61b62541c48c4bdf2b2a9b35efbf8b4d84bd6d2ac1833cf08e27623ee05b6e4",
+    "calibration_inputs/a13879549195d4d94446970a2d0c1881b8c52aab3ff5bb1b9ef179a579d2a5e4.npy": "cabec4c87ff9ad4292a7937dd04eb3637e45886d4de092c48f13fd08239cd940",
+    "calibration_inputs/ba8c94789a635b5fc560dd0617243942e080078722eb0e78549b9e751bb7ddf0.npy": "7037123ff568d019b6b027e04be14c075c529a91e75122607d0152f4f6ae5e70",
+    "calibration_inputs/be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad.npy": "93165dd6b328944d19d80ca0af1fba9c0e0ebbf4786996d6be9e13962e5f84c2",
+    "calibration_inputs/e05d950e0528afd82b364001b593a24970646a620820548920f4eff7655b565a.npy": "1785556f55df9bba42f4d8baba70c7ea7207bf2eb9ff34d559f6a0b1a4f76ac3",
+    "calibration_inputs/e42dddc91b07ced8f18ba685edb7f24542068120e75f6b4bccd4d07022cbf8b3.npy": "440c06a487d79695b802686b187a1af565f9985972ba12f3d8f597aac8dff326",
+    "calibration_inputs/e7e0a03f3df4f6b5aa629ff62194961976c198e027410ebbe41c816be10db0ae.npy": "e6eb31b3af67b299518e33e558d5bfe7cb795a7186ed3015d19e8d9d99384c22",
+    "calibration_inputs/e9c1079c9c656074f4166806b9476e7f7bed2e214639f33f05b79358cf01beb9.npy": "78c02839a7d46e6b5f8e88a3ccb0f54909276a7b55f89ccbae078865d75890a3",
+    "cloud_journal_audit.py": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1",
+    "drive_export.py": "df966e19dc16fa498b0feb827a7553fa47c110d549436bc24af79fea94c83292",
+    "historical_source_bridge.py": "48869088fb558723a5ffa48695dafd6b7b456be492bcd00a5987d746002ae62a",
+    "live_stop_rehearsal.py": "bf4b5d77abd9969944fba68db50c9e5b30d54033f41861e4c267c92e5469a1ec",
+    "native_branch_adapter.py": "4ab638a929cb9aae88cafc7708d7ce202b1a07c50e52bf9f2de38e6b69ee0934",
+    "native_checkpoint.py": "24f3b49bb0c01b55352a1ee69cd64a394f2d87fbe7ca43dc06de0d69a1922abf",
+    "native_input_staging.py": "5abdc811c1d7f8eeab06db4558ab9e9d542f2f616a191134b8b2f31a6932cb8f",
+    "native_live_cloud.py": "fe07d4b7917057d3b23cf9de998a052021d99161d0f3b3b9807b37bd79f190d9",
+    "native_live_worker.py": "f3f45c7bfedbd04cc924400657d64afe493111601131e87863bd58b517d29438",
+    "native_manifest_resolver.py": "8723b78a353072d2c45b5cb26863878c95cabc376087a2ddd932e4bef53ae96c",
+    "native_qualification.py": "f85ddef448a470564001bb74e5dc225ada73566ad2010ad6b5f77fc99cfcfe18",
+    "native_qualification_cloud.py": "736c703ac5502234b39887540b8eeaf8df51a7bb3c0ed88ac598855e872c966e",
+    "native_qualification_worker.py": "a9c81923f670868db5d2b230de47137f97e839bb2c20ff63108bfa4d2c7aea22",
+    "qualification_process.py": "69256043b9e0b44225341251e5f0c4df5976d369ef3885281cd3d0f98c35f3b2",
+    "sequence_protocol.py": "5159f4ef43cae8e7cff3fcaaf72f662c3006ecc7626de49b8e304f0f9114e431",
+    "capture_compatibility_worker.py": "77ae65bdba199b9735d0d26464d352e122a5b508a12b2501c065efddf9276cfb",
+    "capture_compatibility_cloud.py": "2af55c5448a4be0bb5cf5211a5db52ce64e5be0f3ae74bc54d214ad1691c57a0",
+    "historical_spatial_backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b"
+  },
+  "source_bundle": {
+    "name": "ab_a_next_capture_20261115_002_source.json.xz",
+    "bytes": 183948,
+    "sha256": "337d3255bcf35a0566d14181cad80c7c5eb9e487519f457fe60acd41316c2ba5"
+  },
+  "active_seconds": 600,
+  "finalization_seconds": 120,
+  "min_free_bytes": 12884901888,
+  "evidence_cap_bytes": 67108864,
+  "native_reset_cap": 50,
+  "native_forward_cap": 100,
+  "renders_cap": 200,
+  "model_compilation_cap": 1,
+  "physics_steps_cap": 0,
+  "policy_queries_cap": 0,
+  "optimizer_updates_cap": 0,
+  "new_Y_labels": 0,
+  "condition": {
+    "id": "home",
+    "kind": "home",
+    "delta": [
+      0.0,
+      0.0
+    ]
+  },
+  "comparison": "ALL_ORIGINAL_ARRAYS_EXACT_EQUALITY_AND_DESCRIPTIVE_DIFFERENCES_NO_FITTING",
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "formal_A2_execution_enabled": false,
+  "automatic_replay": false,
+  "binding": "90a13c38a7151f832861619a291921ec47bb38958e8876bc8b51b9c2f6819283"
+}

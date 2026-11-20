@@ -1,0 +1,174 @@
+{
+  "status": "STATIC_ASSETS_AND_ABI_BOUND_DATA_PENDING",
+  "science_contract_sha256": "822d0732d1b0a94cd4351cc9e8ec3119df6f1e9908ea5bfded6782d9997eb648",
+  "R3_case_sha256": "9af957f4f892999101e2c38104e1debe2e1fa28e99940c961ed18c9312027a92",
+  "environment": {
+    "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+    "bytes": 4531578880
+  },
+  "environment_support": {
+    "bootstrap": {
+      "file_id": "1U91PVUxBVvLngFBhg2xnrxwZ_9FpbNfw",
+      "sha256": "6d67a2b4e7f14d8b31b8b52648866fa717f45a1eb70e83002f4331d07e953717",
+      "bytes": 1752557
+    },
+    "supplements": {
+      "file_id": "1aMAUHC1hfgUoBjfbM31kCHyFMWvBAQHZ",
+      "sha256": "23d9c5933b92fc7d6930d86026c2fdb13d553b2db04ea00a08734a2e4b498d19",
+      "bytes": 16025600
+    }
+  },
+  "public_base": {
+    "repo": "lerobot/pi0_base",
+    "revision": "6e245399ad403ccf02b8112b73cfdc2633068f38",
+    "bytes": 14005618584,
+    "sha256": "8229fd9a7c3c2aafc1e223567b61b5fe3e25eef873bb4233928dbee4bd836303",
+    "url": "https://huggingface.co/lerobot/pi0_base/resolve/6e245399ad403ccf02b8112b73cfdc2633068f38/model.safetensors",
+    "target": "base/model.safetensors",
+    "local_download_forbidden": true,
+    "credentials_required": false
+  },
+  "pi0_overlay_plan": {
+    "plan": "ENVIRONMENT_OVERLAY_R2.json",
+    "source_lock": "ENVIRONMENT_SOURCE_LOCK.json",
+    "argv": [
+      "{python}",
+      "-B",
+      "-m",
+      "research.pi0_min_train_20261021.environment_overlay",
+      "install",
+      "--plan",
+      "{package_root}/ENVIRONMENT_OVERLAY_R2.json",
+      "--case-root",
+      "{package_root}",
+      "--logs",
+      "{run_root}/overlay",
+      "--installer-python",
+      "{host_python}"
+    ],
+    "shared_environment_mutations": false
+  },
+  "actual_R3_overlay_archive": {
+    "file_id": "1Z1DdYR4gW5ytCIPkkIZztelPvKAo1e15",
+    "parent_id": "1NM0d_3xEb8J0PQ6syubuKtw69TwA9Wcf",
+    "line": "pi0",
+    "generation": "PI0-MIN-TRAIN-20261022-R3-fd85a100b2e5-ENVIRONMENT",
+    "bytes": 54763520,
+    "sha256": "eb1ad7e6d63eac9c8b8ad9ec5011525a0b1e2481c8eae2d3647abcd44413370a",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "committed_at_utc": "2026-10-22T02:39:53.409578+00:00"
+  },
+  "native_additions": {
+    "archive": {
+      "file_id": "1Wrf7P29z4Qub-NUI02LKOFGdpx0NhGSD",
+      "bytes": 34088960,
+      "sha256": "6cf319965ab52bbeb48c49dd918c0f3e9496070478405921738956ec85057378"
+    },
+    "selected_wheels": [
+      {
+        "path": "absl_py-2.5.1-py3-none-any.whl",
+        "bytes": 137673,
+        "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+      },
+      {
+        "path": "etils-1.14.0-py3-none-any.whl",
+        "bytes": 172934,
+        "sha256": "b5df7341f54dbe1405a4450b2741207b4a8c279780402b45f87202b94dfc52b4"
+      },
+      {
+        "path": "glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+        "bytes": 248539,
+        "sha256": "76484fae4a4ef0f778a05e02422ecbe6960ae23039087fe2e0ad9742ab8c7bbe"
+      },
+      {
+        "path": "mujoco-3.3.7-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 6853525,
+        "sha256": "1657312f4f4591ade7c7a21187065e3ab16e6a45d9c8c6abe8772fdc4b585789"
+      },
+      {
+        "path": "pyopengl-3.1.10-py3-none-any.whl",
+        "bytes": 3194996,
+        "sha256": "794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f"
+      }
+    ],
+    "install": "host python -m pip --python taskvenv install --no-index --no-deps <five exact hash verified wheels>; pip check",
+    "preserved_R3_versions": {
+      "numpy": "2.2.6",
+      "pillow": "11.3.0",
+      "fsspec": "2026.2.0",
+      "typing-extensions": "4.16.0",
+      "zipp": "4.1.1"
+    },
+    "OSMesa": "Reuse existing libOSMesa when present; otherwise existing apt libosmesa6 cloud-only route; frozen native gate verifies actual library/environment"
+  },
+  "namespace": {
+    "path": "webhelp/old/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/model_namespaces_v2/namespace-pi0.json",
+    "sha256": "0a9ab9490488fa5d8114140436ff6fcba643668399f109479387e1ca643cbba8",
+    "parent_id": "1NM0d_3xEb8J0PQ6syubuKtw69TwA9Wcf",
+    "line": "pi0"
+  },
+  "host_ABI": {
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/host_runner.py": "bc32565a81ae6169425e31645d386f6937269ab95c9a4669f888fc1a813e0d95",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/finite_launcher.py": "b865099cbbfa30a78a5bd0e310bc13bf36a1ef4d53a2a7c2cd8f1b91c9d66d6c",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/contents_readback_v4.py": "57cba517c5c656af92f5ea6eff9a9949f32cc3f3f770d007e76eb3d743a69dc0",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/oauth_evidence_v4.py": "57f9f2ade5ca17fc172cdfde3ad42de31f19de74b9e2b9f379c452dd67c06a61",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/binding.py": "ff1cfb09ee3289e0427c62dc866b382756da58c5194e04d1ba07c95f3187ef11",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/consumer.py": "0c76dcc0aac41f8d648acc64a8da841cc205a31b4a9473aeb2b2b91a6323f070",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v2/send_diagnostics_v3.py": "06cf6f8f7fc9f2cf60dad0b865d283d443f652749ae3de33ff11adfea7340991",
+    "scripts/colab_maintenance_20261021/runtime/lifecycle.py": "7f243f777408233b74b34220ed64fb90978c24233006708a41f92217ea171d8b",
+    "scripts/colab_maintenance_20261021/runtime/lifecycle_v2.py": "8715e9369048c7340e7c5a21c22c2bd786de6a80387dea38f14d348c191a9510",
+    "scripts/colab_maintenance_20261021/runtime/windows_guard_v1.py": "44b236e446971b7f702be52f7189f7354af789cd79516545ef852eac49152ee9",
+    "scripts/colab_maintenance_20261021/runtime/capture.py": "ab23c69f95159d237335b0a1a73ef2ba8aba36dbdc59c94a65485be08498186a",
+    "scripts/colab_maintenance_20261021/storage/pi0_access_export.py": "66c411ff11125f551027896feaf01a386c685a7287cd44f13eb5d19ee3b50f06"
+  },
+  "credentials": {
+    "producer": "scripts/colab_maintenance_20261021/storage/pi0_access_export.py",
+    "canonical_target": ".runtime/drive_transport_20261021/private/short/access-pi0.json",
+    "force_refresh_required": false,
+    "initial_access": null,
+    "historical_R3_access_reused": false,
+    "producer_network_calls_this_preparation": 0
+  },
+  "data_handoff": {
+    "path": "reports/pusht_dataset192_20261022/DATA_HANDOFF_CONTRACT.json",
+    "sha256": "5edbbbb3e56ab4a6a67e6d14593dc253f7329ae257679bd913819dc14a217205"
+  },
+  "data": null,
+  "late_bound_operational_values": [
+    "fresh public ticket",
+    "actual endpoint/notebook UUID after one allocation",
+    "fresh initial credential metadata after data admission",
+    "provider quota/capacity and closeout reserve"
+  ],
+  "old_engineering_normalizer_or_input_included": false,
+  "renewal_protocol": {
+    "module": "research/pi0_min_train_20261021/platform_v1/renewal.py",
+    "protocol": "doastra.pi0.safe_boundary.renewal.v1",
+    "producer_sha256": "66c411ff11125f551027896feaf01a386c685a7287cd44f13eb5d19ee3b50f06",
+    "force_refresh_required": false,
+    "required_validity_seconds": 3000,
+    "producer_additional_margin_seconds": 120,
+    "renew_before_seconds": 1800,
+    "save_reserve_seconds": 900,
+    "event_timeout_seconds": 240,
+    "qualification": "SYNTHETIC_WIRE_ONLY_NO_REAL_REFRESH_CLAIM",
+    "remote_private": "owned base/private, no hidden Contents path",
+    "active_slot": "package/.private/access.json symlink to owned base/private/access.json",
+    "host_slot_update": "only after worker TERMINAL + exact active readback + independent same-event probe"
+  },
+  "data_transport_consumer": {
+    "schema": "doastra.ordered-tar-shards.v1",
+    "adapter": "research.pi0_min_train_20261021.platform_v1.data_transport",
+    "upstream_sources": {
+      "research/pusht_dataset192_export_fix_20261023/sharded.py": "33c7f754e0bbd3719c97741f5e210b5cd77e6b0df50f24a12f3084c52c3ed990",
+      "research/pusht_dataset192_export_fix_20261023/download.py": "200dd1cf45355f3dead125a48232a33f55240f8910ba88cb01d700fb1c15a67a"
+    },
+    "upstream_verification": {
+      "path": "reports/pusht_dataset192_export_fix_20261023/parts003/VERIFICATION.json",
+      "sha256": "489e0c815edfab276f58e84828827c75b7469b769de3e9579fb7c2cd5b7c8426"
+    },
+    "descriptor": "Original provider full byte readback before any part; exact artifact/parts equality; no host JSON substitute",
+    "whole_archive": "Original ordered parts and final TAR SHA; fresh consumer paths only"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PLANNING_APPROXIMATION_ONLY",
+  "formula": "ceil((1.96+0.84)^2*q/delta^2)",
+  "assumptions": [
+    "independent paired roots",
+    "normal planning approximation",
+    "no multiplicity adjustment",
+    "no training-seed or condition clustering"
+  ],
+  "rows": [
+    {
+      "discordance": 0.2,
+      "difference": 0.1,
+      "approximate_roots": 157
+    },
+    {
+      "discordance": 0.2,
+      "difference": 0.05,
+      "approximate_roots": 628
+    },
+    {
+      "discordance": 0.4,
+      "difference": 0.1,
+      "approximate_roots": 314
+    },
+    {
+      "discordance": 0.4,
+      "difference": 0.05,
+      "approximate_roots": 1255
+    }
+  ],
+  "not_a_confirmation_sample_size": true
+}

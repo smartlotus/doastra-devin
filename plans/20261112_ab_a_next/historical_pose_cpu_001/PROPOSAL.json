@@ -1,0 +1,69 @@
+{
+  "schema": "ab-a-historical-pose-cpu-proposal-v1",
+  "run_id": "ab_a_next_a2_historical_pose_20261114_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-historical-pose-20261114-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "session_timeout_seconds": 300,
+  "is_private": true,
+  "dataset_sources": [
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-next-a2-rng-source-20261113-001/1",
+    "lotus30/doastra-ab-a-next-a2-act-source-20261114-001/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/historical_projection_cpu.py",
+    "bytes": 6971,
+    "sha256": "4d07932b534e91ba7e9e9e9c0f74793e187a05698f185d43f67718ae44ab9e45"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/historical_pose_cpu_001/historical_projection_cpu.py",
+      "bytes": 6971,
+      "sha256": "4d07932b534e91ba7e9e9e9c0f74793e187a05698f185d43f67718ae44ab9e45"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/historical_pose_cpu_001/reset_configuration_cpu.py",
+      "bytes": 9971,
+      "sha256": "d1597e355d3916cde7e3f684887f4598156feb14eaecda9413314d26869075e2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/historical_pose_cpu_001/frozen_rng_cpu.py",
+      "bytes": 9366,
+      "sha256": "78ba623109900771098ca26850a91d1b021e23fefc212079c3ddae615d9b2480"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/historical_pose_cpu_001/ACT_CONTRACT.json",
+      "bytes": 6892,
+      "sha256": "7be8aef5f9710c7f42e4ba0f87f3ee10618b0b11256216ef7c53c771a8cde7d8"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/historical_pose_cpu_001/B_HOME_CONTEXT.json",
+      "bytes": 2918,
+      "sha256": "87b4eb61d8f32f2e1afd5908f6290d492189b7406e0be2881db118365a6daea5"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/historical_pose_cpu_001/ACT_DEPENDENCY_CONTEXT.json",
+      "bytes": 1337,
+      "sha256": "2e37e79843b1a1d09f558bd52b8a851590e6470bdea181070f160ec9a2a3f943"
+    }
+  ],
+  "inputs": {
+    "pins_sha256": "71c34270298158849a57c8aeef4ed464c92d3bb5271f8dbf12fcc01c62239039"
+  },
+  "compact_result_names": [
+    "HISTORICAL_POSE_AUDIT.json"
+  ],
+  "notebook": {
+    "bytes": 74512,
+    "sha256": "c9cf3ccfe3d403301439f8464b65c3a71c1158d1354da4666740d747ed2a91f7"
+  },
+  "inputs_pinned": false,
+  "new_roots_selected": false,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "automatic_replay": false
+}

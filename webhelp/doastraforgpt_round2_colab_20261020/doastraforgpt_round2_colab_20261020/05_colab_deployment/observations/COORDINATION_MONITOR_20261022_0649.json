@@ -1,0 +1,48 @@
+{
+  "observed_at_utc": "2026-10-21T22:51:03.907305+00:00",
+  "beijing_time": "2026-10-22T06:45:51.637952+08:00",
+  "five_line_sample_completed_at_utc": "2026-10-21T22:43:36+00:00",
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "last_official_windows_sdk_sample_epoch": 1792622391.8825226,
+    "sample_beijing": "2026-10-22T06:39:51.882523+08:00",
+    "assignment_count_at_sample": 0,
+    "assignments": [],
+    "balance_CU": 192.78701684262612,
+    "account_total_rate_CUh": 0.0,
+    "account_sample_epoch": 1792622391.8825226,
+    "current_after_sample": "UNKNOWN; B1 V3 owner is validating/requesting through original entry",
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "evidence": "reports/colab_maintenance_20261021/runtime/NETWORK_PROBE_1792622420016211000.json",
+    "evidence_sha256": "a98cb2ec710519cd3ef2c78344837210c8d561519da0f276faaa7506a3632a2a",
+    "wsl_https_result": {
+      "status": "REQUEST_FAILED",
+      "error_type": "ConnectionError",
+      "elapsed_seconds": 15.397564298999999
+    },
+    "assignments_at_sample": 0
+  },
+  "threads": {
+    "mainline": "主线; active. R4 same UUID returned no endpoint after HTTP503; owner is testing a Windows task-local route, no retried assignment.",
+    "B1": "idle; old V3 ticket superseded before assignment; E-WIN-B1-CONSUMER-01 implementation pending; no new optimizer updates",
+    "B2": "🧩 B2 父批次｜接收与诊断; blocked waiting for an actual B1 student trajectory; expert-34 not student data.",
+    "Can": "🧩 Can 原生先决包｜恢复检查与控制校准; active. R3 closed. R4-001 ticket corrupt and unconsumed; unique R4-002 sent, original owner verifying before one launch.",
+    "Smol": "🧩 SmolVLA CLI｜连接 Drive 并继续部署; active. R2C closed with no worker; owner is checking storage publication diagnostic."
+  },
+  "other_model_owners": {
+    "ACT": "actual endpoint absent at official sample; absence cause and remote query result UNKNOWN; no model/optimizer receipt.",
+    "MX": "one HTTP503, same UUID no endpoint; no retry, 0 confirmed updates.",
+    "pi0": "no paid run/optimizer; tokenizer asset access unverified."
+  },
+  "tickets": {
+    "CAN_MIN_PATH_DIAG_R4_CPU_20261022_002": "consumer frozen PASS; preallocation credential export timeout 125s + stderr decode error; no allocation request/assign; ticket unconsumed",
+    "B1_MIN_TRAIN_OBSERVE_V3_T4_20261022_001": "source consumer PASS but WSL control failure; R0 superseded unconsumed ticket pending new B1-scoped Windows consumer freeze; no allocation"
+  },
+  "maintenance": "R0 authorized only a B1-scoped Windows consumer local implementation/verification by E; no general Windows controller or paid VM.",
+  "monitor_filename_correction": "This snapshot supersedes earlier 0643 label after timestamp correction; resource sample remains 06:39:51+08."
+}

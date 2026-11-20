@@ -1,0 +1,55 @@
+{
+  "schema": "user-approved-evaluation-time-extension-v1",
+  "authority": "USER_DIRECT_EVALUATION_PLUS_3H_20261018",
+  "direct_user_instruction": "保持其他完全不变，给评测预算加上3h，继续进行",
+  "base_contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+  "base_protocol_digest": "ffb01c506bbf4298e231d917e2b23c8299d0114c52d4abc7ed2bbab97bd93f67",
+  "base_contract_sha256": "94ca9e233674926a7b889eb8e13896f31b732a89ef21061228e7fed4bed98422",
+  "base_protocol_sha256": "81d235693cd559fc97bd89a249446339ba8dc2b1871091c41b1efbc45d8a4878",
+  "base_caps": {
+    "stage_s": {
+      "preparation": 1200,
+      "training": 24000,
+      "evaluation": 4800,
+      "audit": 1200
+    },
+    "total_s": 31200,
+    "actual": {
+      "updates": 41002,
+      "sampled_windows": 656032,
+      "diagnostic_windows": 60000,
+      "queries": 133610,
+      "attempts": 802,
+      "controls": 800012,
+      "physics": 40000600,
+      "renders": 1604000,
+      "constructors": 22
+    },
+    "output_bytes": 13958643712,
+    "free_floor_bytes": 2147483648,
+    "checkpoint_temp_bytes": 734003200
+  },
+  "change": {
+    "field": "caps.stage_s.evaluation",
+    "before": 4800,
+    "delta": 10800,
+    "after": 15600
+  },
+  "source_replacements": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_evaluation.py": {
+      "previous_sha256": "ad3dd205e3ebe6bfd526c4476cc3df7f1b6834965513bec922da08d7ea4ab1e3",
+      "sha256": "4c7fda15238cf5f2dffc8c607606d6154e42c58ebb5f8af9d4aa4c16011408d7"
+    }
+  },
+  "source_additions": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\evaluation_budget_extension.py": "1d677eb9ad124c13332a94baa395b8e47bc28467436c04836c0fe138a1409f7a"
+  },
+  "paused_budget": {
+    "path": "plans\\20261018_state_robust_visual_control\\recovery_v3\\BUDGET_BEFORE_TIME_EXTENSION_001.json",
+    "sha256": "07dad3d3ff0c416ce03822bc59a30ec5d617e5efd1005f6d09afbfb459729a07"
+  },
+  "preserved": "Same run, all counters and time, all87formal units and2qualifiers, datasets/checkpoints/roots/seeds/actions/statistics and all other caps unchanged",
+  "effective_total_s": 31200,
+  "no_claim_of_new_scientific_result": true,
+  "digest": "cc9c7c469b40f19bba790de52ee4695248f8ea9cdd8040a6fc1c881ff944c50b"
+}

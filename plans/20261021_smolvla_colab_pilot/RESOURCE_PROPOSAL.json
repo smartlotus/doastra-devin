@@ -1,0 +1,63 @@
+{
+  "status": "RESOURCE_LIMITS_AWAITING_HUMAN_CONFIRMATION_NO_ALLOCATION",
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "execution_authorization_verified": {
+    "source_thread": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+    "human_turn": "01a15c0c-5cb7-7223-bc9d-255530ebdc94",
+    "text": "SmolVLA开跑一下，就是使用coalb进行训练和开跑，你为他发送消息开跑，让那个对话配置好相关的环境然后在coab上进行训练"
+  },
+  "proposed_limits": {
+    "hardware": "one L4 GPU runtime only; no automatic T4/A100/H100 substitution",
+    "session_alias": "doastra-smolvla-l4-20261021",
+    "max_allocations": 1,
+    "max_recovery_allocations": 0,
+    "max_lease_seconds": 14400,
+    "max_total_cu": 20,
+    "cost_measurement": "Conservative whole-account balance decrease from actual preallocation sample; other-owner consumption also triggers stop, not claimed as this VM exact billing",
+    "setup_and_qualification_seconds": 1800,
+    "stop_new_work_reserve_seconds": 900,
+    "save_reserve_seconds": 180,
+    "sync_reserve_seconds": 360,
+    "shutdown_reserve_seconds": 180,
+    "safety_margin_seconds": 180,
+    "authorization_wait_seconds": 600,
+    "purchase_more_units": false,
+    "if_unavailable_or_insufficient": "No replacement allocation or cap increase; preserve evidence and return exact blocker"
+  },
+  "science_unchanged": {
+    "parent_contract_digest": "a4f1b886584f3160a8da31fa7ce1e62f667cf024de6282f46b609197ab06a8e1",
+    "optimizer_updates": "250 first; only existing behavior gate permits continuation to cumulative1000",
+    "episode_split": "166 train /21 validation /21 sealed development test",
+    "eval_roots": "same12 registered development roots; up to36 endpoint episodes total",
+    "new_platform_qualification_updates": 3,
+    "bf16_native_required": true,
+    "no_parameter_sweep": true,
+    "no_physical_robot": true
+  },
+  "hardware_reason": "Existing recipe requires explicit bfloat16 CUDA without a scaler. L4 supports native BF16; T4 does not. Do not silently switch to FP16 just to reuse another model's historical T4.",
+  "storage": {
+    "base_source_bytes": 906712520,
+    "tokenizer_files_bytes": 4854405,
+    "dataset_bytes": 79337356,
+    "existing_environment_archive_bytes": 4531578880,
+    "environment_reuse": "linux cp313 archive torch2.10+cu128/lerobot0.4.4; installed SmolVLA import/tokenizer/dependency identity must be qualified, ACT import is insufficient",
+    "cloud_checkpoint_policy": "retain every completed compact generation on Drive; never inherit local two-generation deletion policy",
+    "checkpoint_interval_updates": 50,
+    "max_unconfirmed_generations": 1,
+    "max_cloud_lag_seconds": 300,
+    "max_retained_cloud_bytes": 34359738368,
+    "min_vm_free_bytes": 8589934592,
+    "checkpoint_reserve_bytes": 2147483648,
+    "source_and_environment_before_training": true,
+    "download_weights_by_default": false
+  },
+  "read_only_account_observation": {
+    "observed_local": "2026-10-21 09:24 +08 approximate tool completion",
+    "current_balance_cu": 196.90,
+    "active_assignments": 1,
+    "other_owner_cpu_endpoint": "m-s-kkb-usw1b2-2ie1gad1uck9h",
+    "other_owner_controlled": false
+  },
+  "lifecycle_limit": "Remote compute and Drive persistence run independently; until cloud self-release is separately verified the existing local CLI lease controller/computer must remain online. Do not promise laptop-off deadline release.",
+  "not_executed": ["VM allocation", "Drive mount", "cloud environment setup", "cloud model load", "engineering update", "formal training", "evaluation"]
+}

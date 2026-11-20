@@ -1,0 +1,36 @@
+{
+  "schema": "n6-coverage-diffusion-v1",
+  "source_campaign": "runs/student_campaign_20260910_095428_89133ce2",
+  "source_n3": "runs/n3_learning_calibration",
+  "source_n4": "runs/n4_cohort_crossing",
+  "source_n5": "runs/n5_dose_response",
+  "groups": [
+    {
+      "group": "a",
+      "policy": "act",
+      "arms": ["tgt5s", "tgt5f", "cov13"],
+      "seeds": [4101, 4102]
+    },
+    {
+      "group": "b",
+      "policy": "diffusion",
+      "arms": ["d8", "d24"],
+      "seeds": [4201, 4202],
+      "doses": [8, 24]
+    }
+  ],
+  "updates": 1000,
+  "checkpoint_every": 1000,
+  "eval_seed_base_a": 82040,
+  "eval_count_a": 12,
+  "eval_seed_base_b": 85000,
+  "eval_count_b": 20,
+  "cpu_workers": 2,
+  "gpu_workers": 1,
+  "eval_workers": 2,
+  "total_active_hours": 8,
+  "train_hours": 3,
+  "eval_hours": 1,
+  "max_steps": 1000,
+  "auto_n7": false
+}

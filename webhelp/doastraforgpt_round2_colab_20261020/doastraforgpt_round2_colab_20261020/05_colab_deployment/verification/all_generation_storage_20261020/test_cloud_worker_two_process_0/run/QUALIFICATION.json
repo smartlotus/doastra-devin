@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "basis": "CPU_FIXTURE_BASIS",
+  "platform": {
+    "fixture": "SYNTHETIC_CPU_NOT_ACT_OR_CLOUD"
+  },
+  "checks": {
+    "model": true,
+    "optimizer": true,
+    "sampler": true,
+    "rng": true,
+    "stats": true,
+    "recipe": true
+  },
+  "metrics_identical": true,
+  "actual_optimizer_updates": 3,
+  "formal_optimizer_updates": 0,
+  "seconds_per_update_observed": 0.01,
+  "elapsed_s": 4.21900000000096,
+  "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\all_generation_storage_20261020\\test_cloud_worker_two_process_0\\run\\checkpoints\\g_000002_44a35401a9014410884e7cb07be60a8f.COMMITTED.json",
+  "profile": {
+    "fixture": true,
+    "gpu_executed": false
+  }
+}

@@ -1,0 +1,1777 @@
+{
+  "status": "AB11_12_A_LINE_EVIDENCE_LIMITED_CLOSEOUT_COMPLETE",
+  "observed_utc": "2026-11-17T00:33:52.234300+00:00",
+  "latest_a_line_closeout": "reports/ab_a_next/negative_result/CLOSURE.json",
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "repeat_phase_approval_required": false,
+  "a1": {
+    "kernel_id": 144713145,
+    "version": 1,
+    "source_archives": 5,
+    "verified_members": 667,
+    "a03_episodes": 288,
+    "a04_slots": 32,
+    "branch_journals": 60,
+    "cpu_active_seconds": 67.43912700599998,
+    "host_download_bytes": 581340
+  },
+  "durable": {
+    "provider": "Google Drive",
+    "file_id": "1-knZG6gusgUwkJcnjEO3UlZZnBMwuLCE",
+    "bytes": 136365,
+    "sha256": "e29432f3bf0bb05617af3aa86ff97393d1ccf2335818f3e78173b3b02b177b1e",
+    "status": "FULL_BYTE_SHA256_PASS",
+    "github_run": 43364243337,
+    "local_raw_archive": false
+  },
+  "a2": {
+    "state": "VALUE_CONTRACT_DRAFTED",
+    "execution_enabled": false,
+    "pure_sequence_kernel_implemented": true,
+    "native_qualified": true,
+    "inputs_pinned": false,
+    "resources_bound": false,
+    "root_count_selected": false,
+    "native_branch_adapter_implemented": true,
+    "native_checkpoint_callback_implemented": true,
+    "native_resume_loop_implemented": true,
+    "qualification_prefix_orchestration_implemented": true,
+    "historical_source_bridge_implemented": true,
+    "historical_source_packet_audit_accepted": true,
+    "actual_fresh_process_native_driver_implemented": true,
+    "native_worker_and_cloud_staging_implemented": true,
+    "OS_process_gate_cloud_accepted": true,
+    "native_checkpoint_schema": "ab-a-next-native-checkpoint-v2",
+    "native_qualification_prepared": {
+      "run_id": "ab_a_next_a2_native_20261114_003",
+      "binding": "88ece4e3441d362e90d3d13f25827ec094e9d0cdbee8945ada5adc3a572c1de4",
+      "notebook": {
+        "name": "notebook.ipynb",
+        "bytes": 234178,
+        "sha256": "63a271b344916f9c68d251cd866a9d1f937ff871286bb1a7122ec45b90162ee4"
+      },
+      "status": "NATIVE_QUALIFICATION_ACCEPTED",
+      "native_qualified": true,
+      "kernel_id": 144899964,
+      "version": 1
+    },
+    "manual_live_Windows_to_cloud_STOP_qualified": true,
+    "native_dispatch_and_archive_acceptance_implemented": true,
+    "operator_status": "NATIVE003_ENGINEERING_AND_DURABLE_ACCEPTANCE_PASS",
+    "resource_gate": {
+      "status": "NATIVE_QUALIFICATION_ACCEPTED_FORMAL_INPUTS_AND_BUDGET_PENDING",
+      "resource": {
+        "observed_utc": "2026-11-14T03:47:03.953851+00:00",
+        "remaining_gpu_seconds": 101751.75,
+        "reserved_gpu_seconds": 0,
+        "refresh_utc": "2026-11-21T00:00:00Z"
+      },
+      "required_gpu_seconds": 1560,
+      "Save_attempted": true,
+      "native_qualified": true
+    },
+    "installed_notebook_SDK_supports_secret_binding_fields": false,
+    "provider_cancellation_is_checkpoint_acknowledgement": false,
+    "control_interface_evidence": "reports/ab_a_next/PROVIDER_CONTROL_INTERFACE_001.md",
+    "actual_initial_state_generator_CPU_qualified_for_104retained_home_context": true,
+    "generator_CPU_evidence": "reports/ab_a_next/native_reset_cloud_002/VERIFICATION.json",
+    "historical_exclusion_catalog_extension": {
+      "status": "CATALOG_EXTENSION_AND_DURABLE_ACCEPTANCE_PASS",
+      "report": "reports/ab_a_next/catalog_extension_cloud_001/VERIFICATION.json",
+      "potential_pose_rows": 4723,
+      "validation_checks": 162,
+      "declared_scope_blockers": [
+        {
+          "reason": "20261301-20261501 stays numeric-only",
+          "scope": "DEFAULT_DEVELOPMENT_CALLER_CONTEXT"
+        },
+        {
+          "reason": "Older G/B and20310001/20320001 materialized families remain separately typed",
+          "scope": "OLDER_REGISTERED_RESET_CONTEXTS"
+        }
+      ],
+      "inputs_pinned": false
+    },
+    "legacy_exclusion_preparation": {
+      "status": "LEGACY_CATALOG_COMPILED_DURABLE_ACCEPTANCE_PASS",
+      "run_id": "ab_a_next_a2_catalog_legacy_20261114_001",
+      "report": "reports/ab_a_next/legacy_catalog_cloud_001/VERIFICATION.json",
+      "cloud_executed": true,
+      "formal_inputs_pinned": false,
+      "potential_pose_rows": 6730,
+      "numeric_seed_reservations": 9420,
+      "validation_checks": 171
+    },
+    "legacy_reset_scalar_crosscheck": {
+      "status": "LEGACY_SCALARS_COMPARED_DURABLE_ACCEPTANCE_PASS",
+      "run_id": "ab_a_next_a2_legacy_scalar_20261114_001",
+      "report": "reports/ab_a_next/legacy_scalar_cloud_001/VERIFICATION.json",
+      "compared": 176,
+      "mismatches": 0,
+      "missing_accepted": 50,
+      "formal_inputs_pinned": false
+    },
+    "legacy_observation_source_assessment": {
+      "source": "reports/ab_a_next/image_exclusion_preparation_001/SOURCE_ASSESSMENT.md",
+      "status": "CAPTURE_SEED_BINDING_CONFIRMED_PHYSICAL_MAPPING_UNRESOLVED",
+      "original_seed_bound_rows": 50,
+      "distinct_recorded_joint_vectors": 1,
+      "pixel_audit_submitted": false,
+      "physical_exclusion_verified": false
+    },
+    "full_prefix_analysis_preparation": {
+      "source": "research/ab_a_next/full_prefix_analysis.py",
+      "report": "reports/ab_a_next/image_exclusion_preparation_001/A2_ANALYSIS_PREPARATION.md",
+      "fixture_tests": 6,
+      "regression_tests": 6,
+      "accepted_scientific_rows": 0,
+      "conditional_estimand": "equal fixed-head contrast on eligible physical roots with equal time/age stratum weights",
+      "unknown_propagated": true,
+      "real_ledger_integration_pending": true,
+      "root_cluster_bootstrap_implemented": true,
+      "bootstrap_cli_fixture": "reports/ab_a_next/image_exclusion_preparation_001/BOOTSTRAP_VERIFICATION.json",
+      "formal_bootstrap_settings_selected": false,
+      "approximate_sampling_inference_only": true
+    },
+    "live_stop_rehearsal": {
+      "schema": "ab-a-next-live-cloud-transport-verification-v1",
+      "observed_utc": "2026-11-15T08:28:12.514176+00:00",
+      "status": "CLOUD_STOP_TRANSPORT_FIXTURE_ACCEPTED",
+      "compute": {
+        "ref": "lotus30/doastra-ab-a-next-live-stop-20261115-001",
+        "kernel_id": 145145744,
+        "version": 7,
+        "provider_status": "COMPLETE"
+      },
+      "run_id": "ab_a_next_live_stop_20261115_001",
+      "trial": "f837f625409f42f2871a71ebcd699a9f",
+      "secret_name": "DOASTRA_GDRIVE_OAUTH_JSON02FORALINE",
+      "source_sha256": "4ccf96aab541e91fdf75d04e67406d251a97eb7f3942de0aaf6c554787251ba7",
+      "original_embedded_module_pins_preserved": true,
+      "stop_request_utc": "2026-11-15T08:25:25.831849+00:00",
+      "resume_request_utc": "2026-11-15T08:25:42.276498+00:00",
+      "pause_committed": 4,
+      "resumed_first": 4,
+      "fixture_committed": 16,
+      "checkpoint_sha256": "af5535b14d9bfc6cf91a87ba9fb1cffa202910acd72541481cfd559c5ca10347",
+      "clean_worker_exit": true,
+      "exact_continuous_reference_match": true,
+      "archive_manifest": [
+        {
+          "bytes": 256,
+          "name": "CHECKPOINT.json",
+          "sha256": "af5535b14d9bfc6cf91a87ba9fb1cffa202910acd72541481cfd559c5ca10347"
+        },
+        {
+          "bytes": 3668,
+          "name": "MANIFEST.json",
+          "sha256": "dd67cc0c4352e12e04e9d4575ecf32e8449d57dabd6febc15a549fa8bfe2292e"
+        },
+        {
+          "bytes": 209,
+          "name": "PAUSE_ACK.json",
+          "sha256": "56ebe62243bb00ee774b7fd043b9a691032ea9f018d800deddda9b349bea182b"
+        },
+        {
+          "bytes": 376,
+          "name": "RESULT_SUMMARY.json",
+          "sha256": "37f3f9a48f0e3287cd343fa801ef4af10678cfea8254a2642c305be10bf7512b"
+        },
+        {
+          "bytes": 195,
+          "name": "RESUME_REQUEST.json",
+          "sha256": "b8522c9fbfc5b7ab97bc4905dd1817ffa642464111c35aa408564cb5476ec74a"
+        },
+        {
+          "bytes": 16,
+          "name": "SAFE_BOUNDARY.json",
+          "sha256": "8b201113dc2fdeaa0fcc1a2934a0e83957db64c56ba97b5cc1faf09e27c7ece1"
+        },
+        {
+          "bytes": 282,
+          "name": "SPEC.json",
+          "sha256": "988a4868f14330ff232ac0beafa76b283ed8d35c5583149e2d3ae535547e6216"
+        },
+        {
+          "bytes": 106,
+          "name": "STOP.json",
+          "sha256": "cd6214534a9afc92aae065aab46e26eee2c3ade827031e0b6b31ab7f9e483649"
+        },
+        {
+          "bytes": 13230,
+          "name": "drive_export.py",
+          "sha256": "df966e19dc16fa498b0feb827a7553fa47c110d549436bc24af79fea94c83292"
+        },
+        {
+          "bytes": 9558,
+          "name": "live_stop_rehearsal.py",
+          "sha256": "bf4b5d77abd9969944fba68db50c9e5b30d54033f41861e4c267c92e5469a1ec"
+        },
+        {
+          "bytes": 9054,
+          "name": "qualification_process.py",
+          "sha256": "69256043b9e0b44225341251e5f0c4df5976d369ef3885281cd3d0f98c35f3b2"
+        },
+        {
+          "bytes": 728,
+          "name": "reference/OS_VERIFIED.json",
+          "sha256": "b3206b7a91211cb446889ecf212ef757e5465d28403eadbb702236556e547bbf"
+        },
+        {
+          "bytes": 497,
+          "name": "reference/READY.json",
+          "sha256": "9cd056c54d1577b2bf77d8b45e88c000097a7ea0a1b462474b5475eaca992f61"
+        },
+        {
+          "bytes": 711,
+          "name": "reference/REQUEST.json",
+          "sha256": "4f8628982746419f77d2509a18fd6c3b952fbf4f8d5c0c61cbb77529c7e58b82"
+        },
+        {
+          "bytes": 597,
+          "name": "reference/RESULT.json",
+          "sha256": "14a675426dc36c5478cd0f720b21bcaa900d4551b7dbb1fed582d311b62d7998"
+        },
+        {
+          "bytes": 247,
+          "name": "reference/RETURN.json",
+          "sha256": "465bb3b81e4ee141aadf335ab777d7aff6539c698f06522cb1712084a6d03231"
+        },
+        {
+          "bytes": 0,
+          "name": "reference/STDERR.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "name": "reference/STDOUT.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 727,
+          "name": "resume/OS_VERIFIED.json",
+          "sha256": "fb32e833889ed83db96a5165b2a7352eb0268f5a8b6790dfb9d798d8fbca4c81"
+        },
+        {
+          "bytes": 495,
+          "name": "resume/READY.json",
+          "sha256": "6f2df36396ce0b37a5bc3f072b253efe12bd209a20354f36dceebfda63efa898"
+        },
+        {
+          "bytes": 795,
+          "name": "resume/REQUEST.json",
+          "sha256": "a3a270aac8a226f8d29d10916a1f2bbca256ce1c72287077d30b8514a15b8e8d"
+        },
+        {
+          "bytes": 592,
+          "name": "resume/RESULT.json",
+          "sha256": "f3a20e8fe8c321a9bf24e4275ce681bb46b4917e9ff92482a5434a60887d0a3a"
+        },
+        {
+          "bytes": 248,
+          "name": "resume/RETURN.json",
+          "sha256": "2f49176fd569580aada813c7fcbd9c28d5c82a76f630fd0a210f44181b57ca36"
+        },
+        {
+          "bytes": 0,
+          "name": "resume/STDERR.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "name": "resume/STDOUT.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 726,
+          "name": "start/OS_VERIFIED.json",
+          "sha256": "720cb259074163b37ebdb7813592e41c664a4f516c20c502a630667930a51195"
+        },
+        {
+          "bytes": 494,
+          "name": "start/READY.json",
+          "sha256": "0a1be9a1f4dcb00e2779e05dd94412570a9d0f2bc511b9cfb44135a28fed120e"
+        },
+        {
+          "bytes": 707,
+          "name": "start/REQUEST.json",
+          "sha256": "588be046945f0e4af293d9f0452fc7ac9b8963658856ae526f712de1f6a90aec"
+        },
+        {
+          "bytes": 591,
+          "name": "start/RESULT.json",
+          "sha256": "70c05829d6492b241f8a59ab701769af586cc473f371b0f7a1641058d509e35b"
+        },
+        {
+          "bytes": 248,
+          "name": "start/RETURN.json",
+          "sha256": "ab8089ce7d381d901db135e0fd5c3d30d61db23c780e41eb50d2e2184f62cce8"
+        },
+        {
+          "bytes": 0,
+          "name": "start/STDERR.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "name": "start/STDOUT.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "archive": {
+        "bytes": 14131,
+        "file_id": "17-JoNndWainc1q86NSsh4fgSdEUdQEre",
+        "name": "doastra_ab_a_next_live_stop_20261115_001_bd95ae193e866e87.tar.gz",
+        "provider_readback": "FULL_BYTE_SHA256_PASS",
+        "sha256": "bd95ae193e866e872cfedda1c8602308f1c65ec579652ca539dafa2b13d97b36"
+      },
+      "archive_member_count": 32,
+      "full_byte_readback_location": "Kaggle cloud runtime",
+      "independent_Drive_metadata_match": true,
+      "local_compact_files": [
+        {
+          "name": "ACCEPTANCE.json",
+          "bytes": 6839,
+          "sha256": "dfc450e2bea8f407b0a2b473a31c0ac9402db1bed20c9af0d36f492dc12eb029"
+        },
+        {
+          "name": "LIVE_STOP_RECEIPT.json",
+          "bytes": 6166,
+          "sha256": "b09334f86b12549d5895f1bbb7a788b900eb2b9fed99d8e1b3e3cfc18ef668d1"
+        },
+        {
+          "name": "LIVE_STOP_ARCHIVE_INTENT.json",
+          "bytes": 5453,
+          "sha256": "1d57e70558124e5679399430df2faa74b12006c5aa535e7e4e10cfa2d61cf228"
+        },
+        {
+          "name": "STOP_INTENT.json",
+          "bytes": 359,
+          "sha256": "8bbd4b6e63d269e27a33b453e9fecb726d04ce11eabe1d45b9ce497850a51ac5"
+        },
+        {
+          "name": "RESUME_INTENT.json",
+          "bytes": 548,
+          "sha256": "defa246f940407d7fa3705d02bf6fa0ef79079c972ccaf77c46f1a1b642be5cf"
+        },
+        {
+          "name": "EDITOR_SAVE_INTENT.json",
+          "bytes": 625,
+          "sha256": "c280aa4e3529898369697ccc4e3ad3aef1aa9fd7755ee9e5c7164f0ce0b01fda"
+        }
+      ],
+      "local_compact_bytes": 19990,
+      "local_archive_download": false,
+      "real_native_qualified": false,
+      "model_loads": 0,
+      "policy_queries": 0,
+      "optimizer_updates": 0,
+      "formal_A2_execution_enabled": false,
+      "automatic_replay": false
+    },
+    "live_stop_credential_diagnosis": {
+      "schema": "ab-a-next-drive-authorization-diagnostic-v1",
+      "observed_utc": "2026-11-15T07:14:17.494129+00:00",
+      "run_id": "ab_a_next_live_stop_20261115_001",
+      "trial": "f837f625409f42f2871a71ebcd699a9f",
+      "kernel_id": 145145744,
+      "closed_saved_version": 2,
+      "notebook_sha256": "84904936f58cd719653d1e935e871502b63c46849feb76766029181286f5d16e",
+      "kaggle_editor_probe": {
+        "source": "existing private Notebook draft console",
+        "stage": "oauth_refresh",
+        "http_status": 400,
+        "error": "invalid_grant"
+      },
+      "host_refresh": {
+        "source": "existing rclone gdrive drive.file authorization",
+        "forced_refresh": "PASS",
+        "private_writable_folder": true,
+        "mailboxes": {
+          "request": "WAIT",
+          "proof": "WAIT"
+        }
+      },
+      "clipboard_helper_shape_check": "PASS",
+      "credentials_logged": false,
+      "archive_upload_started": false,
+      "scientific_work_started": false,
+      "next_saved_version": 3,
+      "cloud_credential_replacement_confirmed": false,
+      "recovery_preflight_passed": false,
+      "online_live_stop_qualified": false,
+      "formal_A2_execution_enabled": false,
+      "automatic_replay": false
+    },
+    "current_kaggle_secret_reconciliation": {
+      "status": "A_ONLY_SECRET_EDITOR_V7_TRANSPORT_AND_ARCHIVE_PASS",
+      "secret_name": "DOASTRA_GDRIVE_OAUTH_JSON02FORALINE",
+      "shared_secret_modified": false,
+      "API_saved_v6_secret_access": false,
+      "editor_saved_v7_secret_access": true,
+      "report": "reports/ab_a_next/live_stop_rehearsal_001/saved_v7/VERIFICATION.json",
+      "credential_reconfiguration_required_for_current_notebook": false,
+      "formal_A2_execution_enabled": false
+    },
+    "credential_route": "plans/20261112_ab_a_next/A_LINE_CREDENTIAL_ROUTE.json",
+    "synthetic_live_Windows_to_cloud_STOP_qualified": true,
+    "combined_native_live_STOP_qualified": false,
+    "native_live_preparation": {
+      "observed_utc": "2026-11-15T09:36:42.220035+00:00",
+      "status": "CORRECTED_NATIVE_LIVE_PACKAGE_TESTED_PRIVATE_V10_DRAFT",
+      "run_id": "ab_a_next_native_live_20261115_002",
+      "binding": "e9bb997ddbd9de3729d242c4cb06ab515ae5655f77f6a0346076d0d163607db5",
+      "notebook_sha256": "3b374c6e1660b17584f8ab8c8bb0026f81e7dd1c10d8c211f08660be2662d7a3",
+      "kernel_id": 145145744,
+      "draft_version": 10,
+      "expected_editor_version": 11,
+      "source_private_GPU_internet_readback": true,
+      "provider_observation": "AWAITING_EDITOR_SAVE",
+      "focused_tests": 20,
+      "new_staging_integration_tests": 3,
+      "independent_review": "PASS",
+      "qualified_staging_sha256": "5abdc811c1d7f8eeab06db4558ab9e9d542f2f616a191134b8b2f31a6932cb8f",
+      "input_source_contexts": {
+        "heads": {
+          "ref": "lotus30/doastra-ab-a-fte-heads-20261110-001/1",
+          "kind": "dataset"
+        }
+      },
+      "limits": {
+        "controls": 12,
+        "physics_steps": 600,
+        "resets": 0,
+        "renders": 14,
+        "restores": 2,
+        "active_queries": 1,
+        "shadow_queries": 0,
+        "optimizer_updates": 0,
+        "capture_controls": 0,
+        "branch_controls": 12,
+        "initial_controls": 0
+      },
+      "active_seconds": 600,
+      "finalization_seconds": 120,
+      "provider_lease_seconds": 900,
+      "real_native_work_started": false,
+      "predecessor_failure": "reports/ab_a_next/native_live_001/FAILURE_ACCEPTANCE.json",
+      "formal_A2_execution_enabled": false,
+      "automatic_replay": false
+    },
+    "native_live_failed_predecessor": {
+      "observed_utc": "2026-11-15T09:30:44.106584+00:00",
+      "status": "INPUT_STAGE_FAILURE_DURABLY_PRESERVED",
+      "run_id": "ab_a_next_native_live_20261115_001",
+      "binding": "aeb0f38dc37b1d7f0ddc921c0e69cb008ea83545438a279c081dd6b71e02043f",
+      "compute": {
+        "ref": "lotus30/doastra-ab-a-next-live-stop-20261115-001",
+        "kernel_id": 145145744,
+        "version": 9,
+        "provider_status": "COMPLETE"
+      },
+      "active_seconds": 188.054620268,
+      "failure": {
+        "automatic_replay": false,
+        "error_type": "ValueError",
+        "stage": "inputs"
+      },
+      "archive": {
+        "bytes": 41797865,
+        "file_id": "1s1v0FDfucK2semvMMUOfj4odR6O08aI_",
+        "name": "doastra_ab_a_next_native_live_20261115_001_eaf660781e8f5c43.tar.gz",
+        "provider_readback": "FULL_BYTE_SHA256_PASS",
+        "sha256": "eaf660781e8f5c4316939eaa9f9f6e7b6efecc7f4e84a99dcf023496622d40b0"
+      },
+      "archive_member_count": 12,
+      "original_source_manifest_matched": true,
+      "independent_drive_metadata_match": true,
+      "full_byte_readback_location": "Kaggle runtime",
+      "native_budget_ledger_created": false,
+      "model_loads": 0,
+      "policy_queries": 0,
+      "native_controls": 0,
+      "new_Y_labels": 0,
+      "optimizer_updates": 0,
+      "stop_sent": false,
+      "resume_sent": false,
+      "local_raw_archive": false,
+      "formal_A2_execution_enabled": false,
+      "automatic_replay": false,
+      "diagnosis": "Qualified native003 input_source_contexts and native_input_staging were omitted;independent review identified old duplicate-manifest singleton lookup before native work"
+    },
+    "native_live_STOP_scope": "Historical head6102 NEW arm,6committed post-query pause and12control resumed reference comparison",
+    "current_scientific_admission_blocker": "FULL_TASK_GPU_THROUGHPUT_AND_FORMAL_BUDGET_NOT_BOUND",
+    "operation_ceiling": {
+      "status": "DESIGN_OPERATION_CEILINGS_VERIFIED",
+      "entrypoint": "research/ab_a_next/full_prefix_budget.py",
+      "roots_per_block": 32,
+      "maximum_primary_roots_per_block": 24,
+      "three_arms": {
+        "controls": 182432,
+        "active_queries": 30416
+      },
+      "four_arms_conditional": {
+        "controls": 241648,
+        "active_queries": 40256
+      },
+      "observed_throughput": false,
+      "resource_bound": false,
+      "root_count_selected": false,
+      "execution_enabled": false
+    },
+    "scoped_successor": {
+      "scope_id": "AB11.12-A2-SCOPED-001",
+      "user_selected": true,
+      "contract": "plans/20261112_ab_a_next/A2_SCOPED_CONTRACT_DRAFT_001.json",
+      "reconstruction_cloud_accepted": true,
+      "verification": "reports/ab_a_next/capture_projection_cloud_001/VERIFICATION.json",
+      "precheck": "research/ab_a_next/scoped_admission.py",
+      "precheck_fixture_cases": 22,
+      "actual_candidates_checked": 320,
+      "inputs_pinned": true,
+      "resource_bound": true,
+      "execution_enabled": true,
+      "scope_clear_candidates": 320,
+      "recent_B_full_state_matches": 9,
+      "screening_verification": "reports/ab_a_next/scoped_candidate_cloud_001/VERIFICATION.json",
+      "throughput_draft": "plans/20261112_ab_a_next/A2_SCOPED_THROUGHPUT_DRAFT_001.json",
+      "gpu_capacity_observed_available": true,
+      "throughput_runtime": {
+        "status": "FULL_HORIZON_BRANCH_TIMING_AND_DURABILITY_VERIFIED",
+        "kernel_id": 145303179,
+        "version": 1,
+        "verification": "reports/ab_a_next/scoped_throughput_cloud_004/VERIFICATION.json",
+        "formal_labels": 0
+      },
+      "exact_label_support_implemented": true,
+      "exact_label_support_verified_tests": 13,
+      "branch_timing_draft": "plans/20261112_ab_a_next/A2_SCOPED_BRANCH_TIMING_DRAFT_001.json",
+      "excluded_engineering_candidate_orders": [
+        318,
+        319
+      ],
+      "root_count_selected": true,
+      "prospective_pilot": {
+        "protocol": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json",
+        "root_count": 32,
+        "independent_primary_roots_maximum": 24,
+        "shards": 8,
+        "session_seconds_cap": 13920,
+        "first_run": {
+          "kernel_id": 145307781,
+          "version": 1,
+          "status": "SCOPED_SCIENTIFIC_SHARD_AND_DURABILITY_PASS"
+        },
+        "dispatch_repair": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PRELAUNCH_DISPATCH_REPAIR_002.json",
+        "new_scientific_results_accepted": true,
+        "automatic_replay": false,
+        "accepted_shards": 8,
+        "accepted_scientific_roots": 32,
+        "accepted_branch_outcomes": 129,
+        "first_verification": "reports/ab_a_next/scoped_pilot_s01/VERIFICATION.json",
+        "current_run": null,
+        "controller": {
+          "pid": 115008,
+          "exec_session": 59821,
+          "state": "EXITED_AFTER_ALL_EIGHT_ACCEPTED"
+        },
+        "source_verifications": [
+          "reports/ab_a_next/scoped_pilot_s01/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s02/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s03/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s04/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s05/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s06/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s07/VERIFICATION.json",
+          "reports/ab_a_next/scoped_pilot_s08/VERIFICATION.json"
+        ],
+        "accepted_analysis_input_qualification": {
+          "kernel_id": 145375191,
+          "version": 1,
+          "verification": "reports/ab_a_next/scoped_analysis_probe_cpu_001/VERIFICATION.json",
+          "post_step_pose_samples": 8458,
+          "journals": 24,
+          "cut_feature_packets": 8
+        },
+        "user_pause_boundary": "reports/ab_a_next/PAUSE_AFTER_CURRENT_A2_001.json",
+        "pause_effective": true,
+        "closeout": {
+          "pid": 125656,
+          "exec_session": 22734,
+          "state": "EXITED_AFTER_AGGREGATE_ACCEPTANCE"
+        },
+        "observer_elapsed_seconds_cap": 86400,
+        "final_analysis": {
+          "kernel_id": 145452413,
+          "version": 1,
+          "status": "SCOPED_A2_ANALYSIS_AND_DURABILITY_PASS",
+          "archive": {
+            "name": "doastra_ab_a_next_a2_scoped_analysis_20261116_001_062cf1be012039ed.tar.gz",
+            "bytes": 73130,
+            "sha256": "062cf1be012039ed93ee0dcaf2c51a61b21cd432caacc413021f679c5dc37bcc",
+            "file_id": "1EPicerPnqovR4LLZvi-ApdKTuJMd6uMr",
+            "provider_readback": "FULL_BYTE_SHA256_PASS"
+          },
+          "receipt": "reports/ab_a_next/scoped_analysis_cpu_001/FINAL_RECEIPT.json",
+          "report": "reports/ab_a_next/scoped_analysis_cpu_001/REPORT.md",
+          "learning_disposition": "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED"
+        },
+        "scoped_stop": "reports/ab_a_next/STOP",
+        "resume_requires_explicit_user_instruction": true
+      }
+    }
+  },
+  "verification": {
+    "historical_parser_tests": 8,
+    "notebook_failure_fixture_tests": 1,
+    "new_cloud_transfer_profile_tests": 9,
+    "new_sequence_protocol_tests": 10,
+    "new_power_reference_tests": 1,
+    "total_relevant_passing_tests": 198,
+    "actual_cpu_cloud_execution_and_durability": true,
+    "test_command": "Latest affected operator suite plus retained prior evidence",
+    "test_exit_code": 0,
+    "tests": {
+      "a1_transfer": 9,
+      "a2_transfer": 1,
+      "notebook_failure": 1,
+      "journal_parser": 8,
+      "native_adapter": 19,
+      "native_checkpoint": 7,
+      "power_reference": 1,
+      "protocol_archive": 5,
+      "root_collector": 6,
+      "sequence": 10,
+      "historical_source_bridge": 2,
+      "native_packets": 4,
+      "native_qualification": 5,
+      "packet_transfer": 1,
+      "OS_process": 4,
+      "process_transfer": 1,
+      "native_cloud_preparation": 4,
+      "native_operator": 5,
+      "native_archive": 4,
+      "native_archive_operator": 3,
+      "reset_encoding": 4,
+      "historical_origin": 3,
+      "retained_reset_and_transfer": 4,
+      "ancestry_strata_and_archive": 6,
+      "frozen_reset_sources_and_versions": 4,
+      "potential_pool_ranges": 2,
+      "legacy_source_serializer": 1,
+      "retained_configuration_bridge": 4,
+      "frozen_rng_dependencies": 3,
+      "native_reset_cpu": 12,
+      "native_reset_archive_profile": 3,
+      "prospective_admission": 21,
+      "native_manifest_resolver": 11,
+      "native_publisher_bootstrap": 2,
+      "native_input_staging_integration": 3,
+      "version003_operator_archive": 11,
+      "kaggle_native_full_byte_receipt": 1,
+      "native_transfer_envelope": 2,
+      "auxiliary_cpu_transfer": 1
+    },
+    "validation_scope": "Native003 full execution archive and full Drive bytes accepted. Two auxiliary CPU archives accepted. Two envelope tests, one repair-parser test and one two-profile CPU archive test passed, with unchanged earlier evidence reused.",
+    "latest_commands": [
+      {
+        "command": "python -B -m unittest discover -s tests/ab_a_next -p test_native_transfer_envelope.py -v",
+        "tests": 2,
+        "exit_code": 0
+      },
+      {
+        "command": "python -B -m unittest discover -s tests/ab_a_next -p test_native_archive_operator_003.py -v",
+        "tests": 5,
+        "exit_code": 0
+      },
+      {
+        "command": "python -B -m unittest discover -s tests/ab_a_next -p test_auxiliary_cpu_transfer.py -v",
+        "tests": 1,
+        "exit_code": 0
+      },
+      {
+        "command": "Private cloud 43568117013 / 43568726116 / 43568726475 and independent Drive metadata",
+        "exit_code": 0
+      }
+    ]
+  },
+  "student_behavior": "No new training or learned behavior; all historical results unchanged",
+  "gpu_wait": {
+    "status": "GPU_QUOTA_AVAILABLE_NOT_RESOURCE_BLOCKED",
+    "observed_utc": "2026-11-14T03:47:03.953851+00:00",
+    "quota": {
+      "gpuQuota": {
+        "timeUsed": "6248.250s",
+        "timeReserved": "0s",
+        "totalTimeAllowed": "108000s"
+      },
+      "quotaRefreshTime": "2026-11-21T00:00:00Z"
+    },
+    "source": "Exact provider JSON before lossy SDK duration conversion",
+    "free_gpu_seconds": 101751.75,
+    "training_launched": false,
+    "GPU_session_reserved": false,
+    "paid_capacity": false,
+    "user_steering": "Continue Kaggle CPU and code preparation while freeGPU quota is insufficient"
+  },
+  "next": [
+    "Merge the accepted cloud historical ACT/B pose table into the exclusion catalog and resolve default/older source coverage.",
+    "Freeze prospective physical roots, phase/head/order, sample size and measured finite budget after source coverage.",
+    "Qualify the formal runtime control path, then execute the bounded full-prefix study in Kaggle and write its complete evidence directly to Drive."
+  ],
+  "automatic_replay": false,
+  "input_preparation": {
+    "model_heads_metadata_pinned": 2,
+    "root_exclusion_sources_rehashed": 52,
+    "physical_deduplication_verified": false,
+    "remaining_gaps": [
+      {
+        "area": "Exact current A03 physical reset fingerprints",
+        "status": "24_ACCEPTED_A03_METADATA_IDENTITIES_PINNED",
+        "next": "Preserve accepted24A03 identities;global historical andnew candidate physical coverage remains separate."
+      },
+      {
+        "area": "ACT exact384 unit/condition contract and physical fingerprints",
+        "status": "ALL48_ROOT_FAMILIES_CONSERVATIVELY_EXCLUDED_ALL_CONDITIONS_MODELS_PHYSICAL_MANIFEST_PARTIAL",
+        "next": "Preserve all48families inclbothUNKNOWNacrossallconditions/models. Do notclaimcomplete384physical-state manifest;candidate clock-insensitive bridge remains required."
+      },
+      {
+        "area": "Old model-selection and N33 descendant ancestor completeness",
+        "status": "ENUMERATED_REFERENCES_AND13SOURCE_BOUND_POTENTIAL_POOLS_RESERVED_GLOBAL_UNKNOWN",
+        "next": "Consume ROOT_FAMILY_RESERVATIONS_010(9038conservativeblocked IDs),not acceptedcount-only ranges. N31producer-derived edgeand inclusiveprobe endpoint preserved. No global/unregistered proof."
+      },
+      {
+        "area": "Historical physical-hash namespace equivalence",
+        "status": "ALL104_ORIGINAL_ENCODERS_AND_REAL_NATIVE_HOME_CONFIGURATION_GENERATION_VERIFIED_3FULLDIGEST_DIFFERENCES_RETAINED",
+        "next": "Use cloud-only actual native records and typed seed reservations in prospective admission. Compare geometry with fixed tolerances;do not equate full-digest inequality with independent physical roots. Other historical contexts and actualnew candidates remain separate."
+      },
+      {
+        "area": "B descendant and shared-pool changes after inspected LR freeze",
+        "status": "CURRENT_FORMAL_RESERVATIONS_METADATA_PINNED",
+        "next": "SixBformal002reservedresetIDs955113001-006 excludedprospectively;321declarednativehashes/322seeds retained. ActualnewBrootmaterialization/namespace equivalence not established here."
+      },
+      {
+        "area": "Teacher pretraining / unregistered historical exposures",
+        "status": "UNKNOWN",
+        "next": "Retain explicit limitation; no global novelty/freshness proof from these bounded records."
+      }
+    ],
+    "new_roots_selected": false,
+    "union_path": "reports/ab_a_next/input_preparation/ROOT_EXCLUSION_UNION_002.json",
+    "byte_pinned_sources": 56,
+    "a03_materialized_root_identities": 24,
+    "preserved_UNKNOWN_ids": [
+      "2036103200/home/24_7101",
+      "2036103204/home/24_7101"
+    ],
+    "unresolved_selectors": [],
+    "allphysicalcomplete": false,
+    "historical_engineering_source_admission": "plans/20261112_ab_a_next/NATIVE_SOURCE_ADMISSION_001.json",
+    "shared_pool_reservation_supplement": "reports/ab_a_next/input_preparation/SHARED_POOL_RESERVATIONS_003.json",
+    "B_reserved_roots_pinned": 6,
+    "B_declared_forbidden_native_hashes_retained_separately": 321,
+    "reset_encoding_audit": "reports/ab_a_next/input_preparation/reset_encoding_004/VERIFICATION.json",
+    "A_B_frozen_reset_encoding_AST_equivalent": true,
+    "B20_accepted_archive_identity_maps_crosschecked": 20,
+    "same_encoding_declared_union_count": 45,
+    "B_unattributed_exclusion_hashes": 0,
+    "encoder_equivalence_does_not_establish_all_declared_hash_provenance": false,
+    "historical_origins_reconciliation": "reports/ab_a_next/input_preparation/historical_origins_006/VERIFICATION.json",
+    "historical_hash_origins_276_mapped": 276,
+    "P1_actual_cloud_array_encoding_verified": 100,
+    "all_declared_hash_encodings_verified": false,
+    "engineering_origin_link": "ORIGINAL_COMPACT_AND_ACCEPTED_ARCHIVE_POINTER_RAW_NOT_REAUDITED",
+    "active_root_family_supplement": "reports/ab_a_next/input_preparation/ROOT_FAMILY_RESERVATIONS_010.json",
+    "enumerated_contract_ancestry_closed": true,
+    "ancestry_source_contract_count": 36,
+    "ancestry_reference_edges": 388,
+    "additional_exposed_root_families": [
+      20292005
+    ],
+    "clock_sensitive_logical_hash_is_not_physical_configuration_deduplication": true,
+    "physical_configuration_deduplication_verified": false,
+    "prior_explicit_ancestry_supplement": "reports/ab_a_next/ancestry_cloud_001/ANCESTRY_EXCLUSIONS.json",
+    "additional_source_bound_potential_pool_ranges": 13,
+    "additional_potential_seeds_reserved": 4626,
+    "candidate_blocked_seed_count_including_conservative_reservations": 9038,
+    "potential_reservations_are_not_actual_exposure_counts": true,
+    "reset_generator_source_review": "reports/ab_a_next/input_preparation/reset_generator_009/VERIFICATION.json",
+    "legacy_reset_payloads_located_and_container_hashed": 4,
+    "clock_free_numeric_bridge_104_complete": false,
+    "retained_104_original_numeric_encoder_bridge_verified": true,
+    "retained_104_configuration_pairwise_comparison_verified": true,
+    "retained_configuration_evidence": "reports/ab_a_next/config_bridge_cloud_001/VERIFICATION.json",
+    "seed_projection_calibrated_retained_states": 104,
+    "seed_projection_generator_qualified_for_candidate_admission": false,
+    "frozen_dependency_rng_pose_layer_qualified": true,
+    "frozen_rng_scope": "Home target; exact Gymnasium1.4.0/NumPy2.2.6/reset sources; native and rendering stubbed",
+    "frozen_rng_evidence": "reports/ab_a_next/rng_source_cloud_001/VERIFICATION.json",
+    "actual_native_home_generator_qualified_retained_states": 104,
+    "retained_native_full_state_digest_matches": 101,
+    "retained_native_full_state_digest_differences": 3,
+    "retained_native_full_state_difference_records_cloud_only": {
+      "member": {
+        "name": "NATIVE_RESET_RECORDS.json",
+        "bytes": 119534,
+        "sha256": "cd4bd919eab62ea756a9e9a828217e34d215ef6a213380b3d956ffe597cf228e"
+      },
+      "downloaded": false
+    },
+    "prospective_candidate_admission_complete": false,
+    "prospective_admission_core_implemented": true,
+    "bounded_cloud_exclusion_catalog": {
+      "member": {
+        "name": "ADMISSION_CATALOG.xz",
+        "bytes": 416644,
+        "sha256": "164d7a6f66641dce582d9c48da0bc5daf7571e06cdd750bc0375ed9033d50dcc"
+      },
+      "downloaded": false
+    },
+    "declared_scope_coverage_blockers": [
+      {
+        "reason": "20261301-20261501 stays numeric-only",
+        "scope": "DEFAULT_DEVELOPMENT_CALLER_CONTEXT"
+      },
+      {
+        "reason": "All48families andbothUNKNOWNs remain numerically reserved;no home projection assumed",
+        "scope": "ACT_48_GENERATOR_CONTEXT"
+      },
+      {
+        "reason": "B6assets match;exact seed/reset application not yet proved",
+        "scope": "B_NATIVE_LOADER_AND_CONDITION_APPLICATION"
+      },
+      {
+        "reason": "Older G/B and20310001/20320001 materialized families remain separately typed",
+        "scope": "OLDER_REGISTERED_RESET_CONTEXTS"
+      }
+    ],
+    "b_frozen_home_source_evidence": "reports/ab_a_next/input_preparation/B_HOME_SOURCE_WITNESS_011.json",
+    "act_frozen_reset_source_evidence": "reports/ab_a_next/act_source_cloud_001/ACT_SOURCE_AUDIT.json",
+    "act_b_pose_assignment_CPU_verified": true,
+    "act_b_projection_table_cloud_only": {
+      "name": "HISTORICAL_POSES.json",
+      "bytes": 28658,
+      "sha256": "32188ddc23d1ab197af84ebacc571fb5b17e8e95e0a5e25b9f88dab23dccec5d"
+    },
+    "act_b_geometry_catalog_merge_complete": false
+  },
+  "protocol_cpu": {
+    "status": "REAL_METADATA_PROTOCOL_COMPATIBILITY_PASS",
+    "observed_utc": "2026-11-13T07:35:52.800107+00:00",
+    "kernel_id": 144719166,
+    "version": 1,
+    "planned_slots": 32,
+    "materialized_cuts": 30,
+    "parent_missing": 2,
+    "candidate_schedules": 90,
+    "candidate_actions": 540,
+    "primary_eligible_historical_cuts": 16,
+    "m1_diagnostic_cuts": 14,
+    "first_block_candidate_refusals": 0,
+    "cpu_active_seconds": 4.969090171999994,
+    "host_compact_download_bytes": 96137,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_protocol_20261112_001_b45b7eed4a8b137c.tar.gz",
+      "bytes": 37743,
+      "sha256": "b45b7eed4a8b137c7e390c974f97eaad98cf9ab548bd3d59d6c0cacc644d6af0",
+      "file_id": "1kdm0Gxt7YJIG81DUpoIFVkzA0pZmq7Ih",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43385851661,
+    "local_raw_archive": false,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_task_outcomes": 0,
+    "native_qualified": false,
+    "root_selection_uses_historical_outcomes": false,
+    "interpretation": "Actual historical saved plan metadata exercised in CPU, not new rollout or full native qualification"
+  },
+  "packet_cpu": {
+    "status": "ARCHIVED_NATIVE_PACKET_AUDIT_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T08:28:15.334190+00:00",
+    "run_id": "ab_a_next_a2_packets_20261113_003",
+    "kernel_id": 144755799,
+    "version": 1,
+    "planned_slots": 32,
+    "materialized_cuts": 30,
+    "parent_missing": 2,
+    "native_blob_bytes_stream_hashed": 524535528,
+    "compressed_NPZ_bytes_inspected": 166183737,
+    "source_archive_bytes": 225560270,
+    "source_members_verified": 171,
+    "cpu_active_seconds": 13.014088152000028,
+    "host_compact_download_bytes": 34058,
+    "source_admission_sha256": "59ca584a6fcf4dbaf3cc26ec7121ee2938a768012140ddfac8bf1ee2baace224",
+    "source_admission_heads": [
+      6101,
+      6102
+    ],
+    "native_qualified": false,
+    "formal_fresh_inputs_pinned": false,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_packets_20261113_003_8ab9e1bddf00ed60.tar.gz",
+      "bytes": 33247,
+      "sha256": "8ab9e1bddf00ed602aaae8855d2dcab673a3437024685cdbde66cf0c658b077d",
+      "file_id": "1OR5El-t9MdQdHv1STbLB8rqsa8wkxJae",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43393096086,
+    "local_raw_archive": false,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_task_outcomes": 0,
+    "automatic_replay": false,
+    "failed_predecessor": {
+      "kernel_id": 144754789,
+      "version": 1,
+      "cpu_active_seconds": 4.254437458999973,
+      "decoded_packets": 0,
+      "status": "CLOSED_FAILED_CPU_AUDIT_DURABLE",
+      "drive_file_id": "1VcSyyuZhOWSVMncs4OP_sVrAa_TEngtk"
+    }
+  },
+  "process_cpu": {
+    "status": "CLOUD_OS_PROCESS_REHEARSAL_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T09:01:15.989010+00:00",
+    "run_id": "ab_a_next_a2_process_20261113_001",
+    "kernel_id": 144759639,
+    "version": 1,
+    "cpu_active_seconds": 0.5464273190000313,
+    "python": "3.13.18",
+    "actual_OS_processes": 3,
+    "source_gate_verified": true,
+    "serialized_CPU_fixture_continuation": true,
+    "duplicate_and_source_mismatch_refused": true,
+    "expected_child_failure_retained": true,
+    "archive_members": 30,
+    "host_compact_download_bytes": 8397,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_process_20261113_001_aa24b0ea6628bb2e.tar.gz",
+      "bytes": 14474,
+      "sha256": "aa24b0ea6628bb2e8d9f0a36da664306fc51624349df82798d21346b353933bd",
+      "file_id": "1mXq38fLnd5H7fxQckjd87lmCLO6Q8xFL",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43396553283,
+    "native_qualified": false,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_task_outcomes": 0,
+    "local_raw_archive": false,
+    "automatic_replay": false
+  },
+  "retained_reset_cpu": {
+    "status": "RETAINED_RESET_ARRAY_CLOUD_AUDIT_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T11:04:30.391250+00:00",
+    "run_id": "ab_a_next_a2_retained_resets_20261113_002",
+    "kernel_id": 144780356,
+    "version": 1,
+    "active_seconds": 0.24355934500005105,
+    "error": null,
+    "archive_member_count": 107,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_retained_resets_20261113_002_0b97fc0ca321ff54.tar.gz",
+      "bytes": 45179,
+      "sha256": "0b97fc0ca321ff549495073ff1fe6adcc024a93a8e51fe34766a5aa2a8271180",
+      "file_id": "1cTx2X7YukflksreXM4pYzZGXLa8_xaA3",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43413765679,
+    "host_compact_download_bytes": 56752,
+    "local_raw_archive": false,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_Y_labels": 0,
+    "inputs_pinned": false,
+    "native_qualified": false,
+    "automatic_replay": false,
+    "verified_retained_states": 100,
+    "namespace": "SO100_SORTED_NATIVE_RESET_VECTOR_V1",
+    "source_compressed_bytes": 223134,
+    "native_clock_values": [
+      76.026
+    ],
+    "wrapper_step_values": [
+      0
+    ]
+  },
+  "ancestry_cpu": {
+    "status": "CLOUD_ANCESTRY_CLOSURE_DESIGN_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T11:40:23.644587+00:00",
+    "run_id": "ab_a_next_a2_ancestry_20261113_001",
+    "kernel_id": 144785832,
+    "version": 1,
+    "active_seconds": 0.17733891900002163,
+    "source_contracts": 36,
+    "metadata_capsule_documents": 38,
+    "metadata_original_bytes": 3553835,
+    "metadata_capsule": {
+      "name": "IDENTITY_INPUTS.xz",
+      "bytes": 234100,
+      "sha256": "794788ef0867c6f05df7e0292ca0bebc213296dd0cdc1dce2cf823faff4154c7"
+    },
+    "reference_edges": 388,
+    "inherited_state_records": 10,
+    "newly_added_root_family_seeds": [
+      20292005
+    ],
+    "enumerated_contract_reference_closure_complete": true,
+    "global_ancestry_complete": false,
+    "physical_configuration_deduplication_verified": false,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_ancestry_20261113_001_a9c557ea1af40cd3.tar.gz",
+      "bytes": 285099,
+      "sha256": "a9c557ea1af40cd3bb3a42bfefc5ab70cd4913a4af5ba4144bd7a6deace0fc37",
+      "file_id": "1VsrD0AWEXyWA7E-qZPBa4xjbQM0cciFm",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 10,
+    "github_run": 43418372408,
+    "host_compact_download_bytes": 151959,
+    "same_scientific_structure_as_local_projection": true,
+    "original_metadata_credential_pattern_matches": 0,
+    "local_raw_archive": false,
+    "temporary_secret_removed": true,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_Y_labels": 0,
+    "inputs_pinned": false,
+    "native_qualified": false,
+    "new_roots_selected": false,
+    "automatic_replay": false
+  },
+  "prospective_design": {
+    "path": "plans/20261112_ab_a_next/PROSPECTIVE_SELECTION_RULES_001.json",
+    "status": "OUTCOME_INDEPENDENT_RULES_PREPARED_NOT_FROZEN",
+    "time_epochs": [
+      24,
+      120
+    ],
+    "ages": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "primary_ages": [
+      1,
+      2,
+      3
+    ],
+    "diagnostic_age5": true,
+    "complete_balancing_block": 32,
+    "maximum_primary_fraction": 0.75,
+    "actual_root_count_selected": false,
+    "roots_selected": false,
+    "execution_enabled": false,
+    "physicalroot_is_cluster": true,
+    "technical_UNKNOWN_as_identification_interval": true
+  },
+  "reset_source_cpu": {
+    "status": "CLOUD_FROZEN_RESET_SOURCE_RECOVERY_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T13:11:14.339217+00:00",
+    "run_id": "ab_a_next_a2_reset_sources_20261113_001",
+    "kernel_id": 144789583,
+    "version": 1,
+    "active_seconds": 1.0995917520000376,
+    "source_dataset": "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+    "cloud_input_bytes": 32409600,
+    "cloud_input_sha256": "5cba33ae4118d741bd732335be5f6ea88a48045dc55852ef8c9928d3a774d863",
+    "full_input_members_verified": 50,
+    "recovered_source_files": 7,
+    "recovered_source_bytes": 39440,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_reset_sources_20261113_001_4efbb0c64e129932.tar.gz",
+      "bytes": 22493,
+      "sha256": "4efbb0c64e129932ea65abdc8318ba9c3049976f5d4c26c3475819a14be22731",
+      "file_id": "1xOi0rGTX8NtctcsI23TLk6e0eoeitqym",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 7,
+    "github_run": 43427090494,
+    "host_compact_download_bytes": 49080,
+    "local_raw_archive": false,
+    "temporary_secret_removed": true,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_Y_labels": 0,
+    "physical_configuration_bridge_qualified": false,
+    "inputs_pinned": false,
+    "native_qualified": false,
+    "automatic_replay": false
+  },
+  "config_bridge_cpu": {
+    "status": "CLOUD_ALL104_RETAINED_CONFIGURATION_BRIDGE_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T14:07:53.006496+00:00",
+    "run_id": "ab_a_next_a2_config_bridge_20261113_001",
+    "kernel_id": 144809330,
+    "version": 1,
+    "active_seconds": 12.154763457000001,
+    "retained_state_count": 104,
+    "original_both_encoder_identity_checks_passed": 104,
+    "P1_count": 100,
+    "legacy_count": 4,
+    "numeric_pair_comparisons": 5356,
+    "unique_original_vectors": 104,
+    "unique_clock_free_dynamic_digests": 104,
+    "unique_qpos_target_digests": 104,
+    "numerical_configuration_duplicate_pairs": [],
+    "PCG64_projection": {
+      "hypothesis": "ExplicitPCG64/SeedSequence thenfrozen3draw pose formula",
+      "tested_original_states": 104,
+      "max_abs_error": 1.1102230246251565e-16,
+      "all_within_fixed_1e_minus12": true,
+      "frozen_Gym_RNG_source_loaded": false,
+      "generator_qualified_for_candidate_admission": false
+    },
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_config_bridge_20261113_001_a21a6dbab1f6a40f.tar.gz",
+      "bytes": 126571,
+      "sha256": "a21a6dbab1f6a40f183430ee914787d2cfac845a112d962163c6f6d32210d00b",
+      "file_id": "1h8MB2-VEqL6kNjs76w12m3JF3Q31synC",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 10,
+    "full_configuration_table_cloud_only": {
+      "member": {
+        "name": "CONFIG_BRIDGE_RECORDS.json",
+        "bytes": 73154,
+        "sha256": "706d845aaf0cedd77fcbd34bdc0e705d82328c27a8824f00ef3c59c6f7d7bf36"
+      },
+      "downloaded": false
+    },
+    "github_run": 43439675074,
+    "host_compact_download_bytes": 6267,
+    "local_raw_archive": false,
+    "temporary_secret_removed": true,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_Y_labels": 0,
+    "inputs_pinned": false,
+    "native_qualified": false,
+    "automatic_replay": false
+  },
+  "rng_source_cpu": {
+    "status": "CLOUD_FROZEN_RNG_POSE_LAYER_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T14:29:12.433777+00:00",
+    "run_id": "ab_a_next_a2_rng_source_20261113_001",
+    "kernel_id": 144812647,
+    "version": 1,
+    "active_seconds": 4.360286834999897,
+    "retained_configurations_checked": 104,
+    "original_reset_source_invocations": 109,
+    "numpy_from_exact_wheel": true,
+    "selected": {
+      "gymnasium": {
+        "version": "1.4.0",
+        "origin": "training",
+        "bytes": 476306,
+        "sha256": "1cb947c59e7c72d8eabb2c2274c00cd20948e69f8452a9ef4092223be24fdf0e"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "origin": "native_override",
+        "bytes": 16526072,
+        "sha256": "1bc23a79bfabc5d056d106f9befb8d50c31ced2fbc70eedb8155aec74a45798f"
+      }
+    },
+    "max_abs_error": 1.1102230246251565e-16,
+    "native_overlay_assets_verified": 11,
+    "native_overlay_asset_bytes": 34055150,
+    "qualified_scope": "Home-target seed-to-qpos/target RNG and pose-assignment layer with exact frozen NumPy/Gym/reset sources; native calls stubbed",
+    "source_member_hashes": {
+      "gymnasium/core.py": "2a7a1bef059c8be021a53540bff4ea6393a853e0205c5cce28f8ba24bad304eb",
+      "gymnasium/utils/seeding.py": "eb2a223b92604b7d1df2a859338e4a175c60f3fb11b87f8f316f306f1b97de53"
+    },
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_rng_source_20261113_001_96248e0a97aaef0f.tar.gz",
+      "bytes": 47166,
+      "sha256": "96248e0a97aaef0fcccf7807804677ffd2146aae66e2b42b6e5db1f8b1560427",
+      "file_id": "1rSkP-SO3-uIYP6UZ1gNH1ZHjy_JCl8B-",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 10,
+    "cloud_only_witnesses": [
+      {
+        "name": "FROZEN_RNG_RECORDS.json",
+        "bytes": 14212,
+        "sha256": "e5a28c01537873f0d8b591dc21adcb3220405bbbca7999a1f4928d5c578ac56a"
+      },
+      {
+        "name": "FROZEN_RNG_SOURCES.json",
+        "bytes": 62258,
+        "sha256": "87bd35f0c866ef7db2062a3f5cfa810a02ad757ea80f86f7094ce8db220a107b"
+      }
+    ],
+    "github_run": 43442446515,
+    "host_compact_download_bytes": 6195,
+    "local_raw_archive": false,
+    "local_raw_dependencies": false,
+    "temporary_secret_removed": true,
+    "stubbed_native_functions": [
+      "mj_resetDataKeyframe",
+      "mj_forward"
+    ],
+    "observation_rendering_stubbed": true,
+    "Gym_error_type_stubbed": true,
+    "actual_native_restore_qualified": false,
+    "prospective_candidate_admission_complete": false,
+    "inputs_pinned": false,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_Y_labels": 0,
+    "automatic_replay": false
+  },
+  "native_reset_cpu": {
+    "status": "CLOUD_REAL_NATIVE_RETAINED_HOME_GENERATOR_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-13T15:09:56.453979+00:00",
+    "run_id": "ab_a_next_a2_native_reset_20261113_002",
+    "kernel_id": 144818739,
+    "version": 1,
+    "active_seconds": 10.166706149999982,
+    "retained_configurations_checked": 104,
+    "native_api_attempted": 212,
+    "native_api_completed": 212,
+    "method_counts": {
+      "MjData": {
+        "attempted": 1,
+        "completed": 1
+      },
+      "compile_model": {
+        "attempted": 1,
+        "completed": 1
+      },
+      "mj_forward": {
+        "attempted": 104,
+        "completed": 104
+      },
+      "mj_name2id": {
+        "attempted": 2,
+        "completed": 2
+      },
+      "mj_resetDataKeyframe": {
+        "attempted": 104,
+        "completed": 104
+      }
+    },
+    "native_api_calls_cap": 256,
+    "numpy_version": "2.2.6",
+    "mujoco_version": "3.3.7",
+    "loaded_library_sha256": "23841520ecf60ad648405674a757f260949f7cf6b44deb284398b9851b3f061d",
+    "loaded_library_from_pinned_wheel": true,
+    "max_abs_error": 1.1102230246251565e-16,
+    "tolerance": 1e-12,
+    "full_state_digest_equal_count": 101,
+    "full_state_digest_different_count": 3,
+    "full_state_equality_is_descriptive": true,
+    "retained_full_field_differences_available": false,
+    "native_overlay_assets_verified": 11,
+    "native_packet_members_verified": 50,
+    "staged_wheels": 9,
+    "qualified_scope": "Exact104 retained home resets using real pinned MuJoCo keyframe/forward; observation rendering stubbed",
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_native_reset_20261113_002_4fe910b15f72073f.tar.gz",
+      "bytes": 37639,
+      "sha256": "4fe910b15f72073f762e34b886d19125da297e0aa0d1b49434a3ac49d041d563",
+      "file_id": "18xlo4VrhtNlUGzkq_RbN94c-AWM4JmFg",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 12,
+    "full_native_records_cloud_only": {
+      "member": {
+        "name": "NATIVE_RESET_RECORDS.json",
+        "bytes": 119534,
+        "sha256": "cd4bd919eab62ea756a9e9a828217e34d215ef6a213380b3d956ffe597cf228e"
+      },
+      "downloaded": false
+    },
+    "github_run": 43448851634,
+    "host_compact_download_bytes": 21460,
+    "local_raw_archive": false,
+    "local_raw_dependencies": false,
+    "temporary_secret_removed": true,
+    "observation_rendering_stubbed": true,
+    "Gym_error_type_stubbed": true,
+    "actual_initial_state_generator_qualified_for_retained_home_context": true,
+    "actual_native_restore_qualified": false,
+    "prospective_candidate_admission_complete": false,
+    "inputs_pinned": false,
+    "policy_model_loads": 0,
+    "policy_queries": 0,
+    "optimizer_updates": 0,
+    "new_Y_labels": 0,
+    "physics_steps": 0,
+    "renders": 0,
+    "automatic_replay": false,
+    "predecessor": "ab_a_next_a2_native_reset_20261113_001",
+    "predecessor_failed_before_native_execution": true
+  },
+  "native_reset_failed_predecessor": {
+    "status": "FAILED_BEFORE_NATIVE_EXECUTION_DURABLY_PRESERVED",
+    "run_id": "ab_a_next_a2_native_reset_20261113_001",
+    "kernel_id": 144817348,
+    "version": 1,
+    "active_seconds": 3.742991174999986,
+    "native_calls": 0,
+    "native_api_completed": 0,
+    "rows_completed": 0,
+    "cause": {
+      "type": "ValueError",
+      "message": "Locked native reset dependency unavailable: importlib-resources"
+    },
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_native_reset_20261113_001_fe4310aecc85b5fd.tar.gz",
+      "bytes": 24313,
+      "sha256": "fe4310aecc85b5fd4edb6e3c9d2c2f4f137943a777d5e1d7196ce7b1d4374c0d",
+      "file_id": "17t2Vc518lReesc4E-R06mHwZ5FT0fFL4",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43447286804,
+    "temporary_secret_removed": true,
+    "host_compact_download_bytes": 7476,
+    "automatic_replay": false,
+    "successor": "ab_a_next_a2_native_reset_20261113_002",
+    "native_qualified": false
+  },
+  "admission_cpu": {
+    "status": "CLOUD_BOUNDED_EXCLUSION_CATALOG_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-14T01:18:53.381384+00:00",
+    "run_id": "ab_a_next_a2_admission_20261114_001",
+    "kernel_id": 144896919,
+    "version": 1,
+    "active_seconds": 24.01353690100001,
+    "actual_native_references": 104,
+    "numeric_seed_reservations": 9038,
+    "potential_pool_pose_rows": 4669,
+    "unique_potential_seeds": 4668,
+    "potential_pool_count": 12,
+    "virtual_pose_rows_are_not_actual_exposures": true,
+    "original_native_digest_differences": 3,
+    "validation_only_checks": 108,
+    "new_scientific_candidates": 0,
+    "inputs_pinned": false,
+    "new_roots_selected": false,
+    "declared_scope_blockers": [
+      {
+        "reason": "20261301-20261501 stays numeric-only",
+        "scope": "DEFAULT_DEVELOPMENT_CALLER_CONTEXT"
+      },
+      {
+        "reason": "All48families andbothUNKNOWNs remain numerically reserved;no home projection assumed",
+        "scope": "ACT_48_GENERATOR_CONTEXT"
+      },
+      {
+        "reason": "B6assets match;exact seed/reset application not yet proved",
+        "scope": "B_NATIVE_LOADER_AND_CONDITION_APPLICATION"
+      },
+      {
+        "reason": "Older G/B and20310001/20320001 materialized families remain separately typed",
+        "scope": "OLDER_REGISTERED_RESET_CONTEXTS"
+      }
+    ],
+    "global_limitations": [
+      "Teacher pretraining and unregistered exposure remain UNKNOWN;not proof of global physical novelty"
+    ],
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_admission_20261114_001_7f78a87944c21b27.tar.gz",
+      "bytes": 681695,
+      "sha256": "7f78a87944c21b27458d2ef0a9446ad3c9ce89bacaa799b23fb9b8c9849a2aef",
+      "file_id": "1XJs5oJmf2XQ-SvSBHUBaaKvKDj0KWCV5",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 12,
+    "full_catalog_cloud_only": {
+      "member": {
+        "name": "ADMISSION_CATALOG.xz",
+        "bytes": 416644,
+        "sha256": "164d7a6f66641dce582d9c48da0bc5daf7571e06cdd750bc0375ed9033d50dcc"
+      },
+      "downloaded": false
+    },
+    "github_run": 43539373572,
+    "host_compact_download_bytes": 6546,
+    "temporary_secret_removed": true,
+    "local_raw_archive": false,
+    "native_calls": 0,
+    "policy_queries": 0,
+    "optimizer_updates": 0,
+    "new_Y_labels": 0,
+    "automatic_replay": false
+  },
+  "native_gpu_002": {
+    "status": "NATIVE_INPUT_FAILURE_DURABLY_PRESERVED_NOT_QUALIFIED",
+    "observed_utc": "2026-11-14T01:22:12.010676+00:00",
+    "run_id": "ab_a_next_a2_native_20261113_002",
+    "binding": "849b2e026ab6b01f7a33467e8f97eae6e2968841e0253cebaf19aa339ddc7ec6",
+    "kernel_id": 144896367,
+    "version": 1,
+    "provider_status": "COMPLETE",
+    "active_seconds": 178.721998515,
+    "cloud_failure": {
+      "stage": "inputs",
+      "error_type": "ValueError",
+      "error": "Expected one hash-bound AB_A_FTE_MANIFEST.json; found 2",
+      "automatic_replay": false
+    },
+    "planned_units": 24,
+    "not_run_units": 24,
+    "budget": {
+      "run_id": "ab_a_next_a2_native_20261113_002",
+      "binding": "849b2e026ab6b01f7a33467e8f97eae6e2968841e0253cebaf19aa339ddc7ec6",
+      "pending": null,
+      "counts": {
+        "controls": 0,
+        "physics_steps": 0,
+        "resets": 0,
+        "renders": 0,
+        "restores": 0,
+        "active_queries": 0,
+        "shadow_queries": 0,
+        "optimizer_updates": 0,
+        "capture_controls": 0,
+        "branch_controls": 0
+      }
+    },
+    "native_qualified": false,
+    "durable_archive": {
+      "bytes": 41762168,
+      "file_id": "17RC7uZXlA5bMH7OSIK3vN0xQ4eF4xyi7",
+      "name": "doastra_ab_a_next_a2_native_20261113_002_d890b6af4a4c0507.tar.gz",
+      "provider_readback": "FULL_BYTE_SHA256_PASS",
+      "sha256": "d890b6af4a4c05070608b536f323f7da473f76a0619ac46c345d2b07932f2ba9"
+    },
+    "archive_member_count": 11,
+    "github_run": 43539776610,
+    "initial_publisher_failed_before_import_run": 43539214682,
+    "publisher_repair_same_object_and_upload_session": true,
+    "temporary_secret_removed": true,
+    "host_compact_download_bytes": 7441,
+    "local_raw_archive": false,
+    "new_Y_labels": 0,
+    "optimizer_updates": 0,
+    "automatic_replay": false
+  },
+  "input_staging_cpu": {
+    "status": "CLOUD_REAL_SOURCE_BOUND_INPUT_STAGING_AND_DURABILITY_PASS",
+    "observed_utc": "2026-11-14T01:35:15.872209+00:00",
+    "run_id": "ab_a_next_a2_input_staging_20261114_001",
+    "kernel_id": 144898823,
+    "version": 1,
+    "active_seconds": 4.071038981000015,
+    "staged_file_count": 14,
+    "derivative_sha256": "5abdc811c1d7f8eeab06db4558ab9e9d542f2f616a191134b8b2f31a6932cb8f",
+    "original_staging_sha256": "cff1ab8ea8ada84c52b1d2c191662a7e7433b7d0b86ef279a4454c9cabdf5e25",
+    "heads_source_ref": "lotus30/doastra-ab-a-fte-heads-20261110-001/1",
+    "actual_heads_mount": "/kaggle/input/datasets/lotus30/doastra-ab-a-fte-heads-20261110-001",
+    "complete_pinned_aliases": 1,
+    "all_original_payload_pins_preserved": true,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_input_staging_20261114_001_8843fdbda7cec2a1.tar.gz",
+      "bytes": 34760,
+      "sha256": "8843fdbda7cec2a12974135639c15005274dc953dae4d9647ea2b45fe235e3e4",
+      "file_id": "1u7QRbrulJlHRI_TGOF3zrlNtPjDgbkxN",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "archive_member_count": 11,
+    "github_run": 43541359436,
+    "host_compact_download_bytes": 9292,
+    "temporary_secret_removed": true,
+    "local_raw_archive": false,
+    "staged_raw_inputs_cloud_temporary_existing_sources_preserved": true,
+    "native_calls": 0,
+    "model_loads": 0,
+    "policy_queries": 0,
+    "optimizer_updates": 0,
+    "new_Y_labels": 0,
+    "inputs_pinned": false,
+    "native_qualified": false,
+    "automatic_replay": false,
+    "proposal_metadata_correction": "Generic inherited member_count104 is not actual stage count;actual14files independently verified;frozen proposal unchanged"
+  },
+  "native_003_prepared": {
+    "run_id": "ab_a_next_a2_native_20261114_003",
+    "binding": "88ece4e3441d362e90d3d13f25827ec094e9d0cdbee8945ada5adc3a572c1de4",
+    "notebook": {
+      "name": "notebook.ipynb",
+      "bytes": 234178,
+      "sha256": "63a271b344916f9c68d251cd866a9d1f937ff871286bb1a7122ec45b90162ee4"
+    },
+    "status": "NATIVE_QUALIFICATION_ACCEPTED",
+    "native_qualified": true,
+    "kernel_id": 144899964,
+    "version": 1
+  },
+  "native_gpu_003": {
+    "status": "NATIVE_QUALIFICATION_ACCEPTED",
+    "compute": {
+      "automatic_replay": false,
+      "kernel_id": 144899964,
+      "provider_status": "COMPLETE",
+      "ref": "lotus30/doastra-ab-a-next-a2-native-20261114-003",
+      "run_id": "ab_a_next_a2_native_20261114_003",
+      "source_sha256": "c62233295b3d57adc2b8f1df86ed6244915c8cb6b5bc7751ad7a9a6f0ef23631",
+      "version": 1
+    },
+    "active_seconds": 501.22253281299993,
+    "cumulative_counts": {
+      "controls": 288,
+      "physics_steps": 14400,
+      "resets": 0,
+      "renders": 328,
+      "restores": 40,
+      "active_queries": 24,
+      "shadow_queries": 0,
+      "optimizer_updates": 0,
+      "capture_controls": 0,
+      "branch_controls": 288
+    },
+    "units": 24,
+    "replay_comparisons_passed": 16,
+    "workers": 40,
+    "archive": {
+      "name": "doastra_ab_a_next_a2_native_20261114_003_7902368dcdc6fa40.tar.gz",
+      "bytes": 142050623,
+      "sha256": "7902368dcdc6fa4042ddbab92332d7871eaedc38325be15ea51b6c35866e5355"
+    },
+    "archive_members": 489,
+    "native_qualified": true,
+    "automatic_replay": false,
+    "drive_file_id": "1BT8IhuuKoHdTeK0JcX2SE2BbOdcUNxqz",
+    "drive_full_byte_readback": true,
+    "publisher_state": "PRIVATE_CLOUD_SAME_SESSION_REPAIR_ACCEPTED",
+    "publisher_notebook_sha256": "34e14918705e42f1448a2dd5748bcec21a18f2a018baa9250866a0f4f7ac8916",
+    "gpu_quota": {
+      "observed_utc": "2026-11-14T03:47:03.953851+00:00",
+      "remaining_gpu_seconds": 101751.75,
+      "reserved_gpu_seconds": 0,
+      "refresh_utc": "2026-11-21T00:00:00Z"
+    },
+    "publisher_credential_route_auto_review": "USER_RESUMED_AFTER_DISCLOSURE_REPAIR_EXECUTED",
+    "observed_utc": "2026-11-14T07:00:09.380753+00:00",
+    "durable_archive": {
+      "bytes": 142050623,
+      "file_id": "1BT8IhuuKoHdTeK0JcX2SE2BbOdcUNxqz",
+      "name": "doastra_ab_a_next_a2_native_20261114_003_7902368dcdc6fa40.tar.gz",
+      "provider_readback": "FULL_BYTE_SHA256_PASS",
+      "sha256": "7902368dcdc6fa4042ddbab92332d7871eaedc38325be15ea51b6c35866e5355"
+    },
+    "github_run": 43568117013,
+    "temporary_secret_removed": true,
+    "publisher": {
+      "provider": "GitHub Actions",
+      "branch": "codex/ab-a-next-native-transfer-native_1794627214463685100",
+      "github_run": 43568117013,
+      "head": "254be6735c28c02deee0ed1251f97aea2a173ad5"
+    },
+    "fallback_kaggle_publisher_kernel_id": 144914893,
+    "fallback_kaggle_publisher_version": 1,
+    "host_kaggle_compact_bytes": 196572,
+    "compact_acceptance_stored_bytes": 73422
+  },
+  "act_source_cpu": {
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-next-a2-act-source-20261114-001",
+      "kernel_id": 144916325,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_act_source_20261114_001",
+      "source_sha256": "1e787735586a180a755fa1161f530e4c55185ea97a3bc8b5cedebd3f4464462f",
+      "automatic_replay": false
+    },
+    "run_id": "ab_a_next_a2_act_source_20261114_001",
+    "status": "CPU_AUDIT_DURABLE_ARCHIVE_ACCEPTED",
+    "observed_utc": "2026-11-14T07:00:09.018335+00:00",
+    "durable_accepted": true,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_act_source_20261114_001_554b0142b2bfe92b.tar.gz",
+      "bytes": 3599,
+      "sha256": "554b0142b2bfe92b1ee80904572781a252460d7e96a717411fbfcbb0db3c50f6",
+      "file_id": "1C50dqPL44h-VShP3rNk69i7Ahl1DQsG0",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43568726116,
+    "temporary_secret_removed": true,
+    "local_raw_archive": false
+  },
+  "historical_pose_cpu": {
+    "status": "CPU_AUDIT_DURABLE_ARCHIVE_ACCEPTED",
+    "observed_utc": "2026-11-14T07:00:09.374895+00:00",
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-next-a2-historical-pose-20261114-001",
+      "kernel_id": 144941467,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_historical_pose_20261114_001",
+      "source_sha256": "5e049571adefbe4184d631a56dd1fe4fecdfc6fcabd013db0974d513927d9ed1",
+      "automatic_replay": false
+    },
+    "active_seconds": 2.717583506999972,
+    "act_families": 48,
+    "act_condition_rows": 96,
+    "b_home_rows": 6,
+    "max_pose_error": 0.0,
+    "minimum_shift_target_separation_m": 0.030000000000000027,
+    "target_collision_tolerance_m": 1e-06,
+    "cloud_full_table": {
+      "name": "HISTORICAL_POSES.json",
+      "bytes": 28658,
+      "sha256": "32188ddc23d1ab197af84ebacc571fb5b17e8e95e0a5e25b9f88dab23dccec5d"
+    },
+    "host_download_bytes": 3055,
+    "archive": {
+      "name": "doastra_ab_a_next_a2_historical_pose_20261114_001_f4b3a9833d10aaa5.tar.gz",
+      "bytes": 17957,
+      "sha256": "f4b3a9833d10aaa5c660f229f9b41a6b1520b82c14d2c3d1c79ac68f3093256a"
+    },
+    "archive_member_count": 11,
+    "durable_accepted": true,
+    "catalog_updated": false,
+    "inputs_pinned": false,
+    "actual_simulator_executed": false,
+    "automatic_replay": false,
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_historical_pose_20261114_001_f4b3a9833d10aaa5.tar.gz",
+      "bytes": 17957,
+      "sha256": "f4b3a9833d10aaa5c660f229f9b41a6b1520b82c14d2c3d1c79ac68f3093256a",
+      "file_id": "1hFHQdrNMxMDbS00Gd0anXgCf543Ao38u",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "github_run": 43568726475,
+    "temporary_secret_removed": true,
+    "local_raw_archive": false
+  },
+  "archive_recovery": {
+    "status": "CLOUD_ARCHIVE_RECONCILIATION_ACCEPTED",
+    "observed_utc": "2026-11-14T07:03:51.072106+00:00",
+    "run_id": "ab_a_next_a2_native_20261114_003",
+    "original_head": "20057882e1b45e58c0ecf92fc48fec470a056960",
+    "publisher": {
+      "branch": "codex/ab-a-next-native-transfer-native_1794627214463685100",
+      "github_run": 43568117013,
+      "head": "254be6735c28c02deee0ed1251f97aea2a173ad5"
+    },
+    "same_upload_session": true,
+    "same_archive": true,
+    "uploaded": {
+      "bytes": 142050623,
+      "file_id": "1BT8IhuuKoHdTeK0JcX2SE2BbOdcUNxqz",
+      "name": "doastra_ab_a_next_a2_native_20261114_003_7902368dcdc6fa40.tar.gz",
+      "provider_readback": "FULL_BYTE_SHA256_PASS",
+      "sha256": "7902368dcdc6fa4042ddbab92332d7871eaedc38325be15ea51b6c35866e5355"
+    },
+    "credential_secret_bytes": 1601,
+    "immutable_manifest_sha256": "98591a1ba0ded61efebc639eacfe996703d66da98a0ead0f6ba9d31415b4b70f",
+    "authorization_text": "\u7ee7\u7eed\u8fdb\u884c\uff0c\u6211\u5df2\u7ecf\u6388\u6743",
+    "credential_destination": "smartlotus/doastraforgpt repository Secrets",
+    "temporary_credentials_removed": 3,
+    "automatic_replay": false,
+    "local_raw_archive": false
+  },
+  "continuation": {
+    "status": "CONTINUATION_OPEN",
+    "observed_control_status": "CONTINUATION_OPEN",
+    "resume_receipt": "reports/ab_a_next/RESUME_20261116_001.json",
+    "latest_user_goal_status": "resumed",
+    "completed_scientific_runs_remain_closed": true,
+    "pause_receipt": "reports/ab_a_next/PAUSE_CLOSEOUT_20261115.json"
+  },
+  "native_live_cloud": {
+    "status": "V13_POST_QUERY_STOP_TIMEOUT_DURABLY_PRESERVED",
+    "kernel_id": 145145744,
+    "version": 13,
+    "run_id": "ab_a_next_native_live_20261115_003",
+    "binding": "d7ee0dbaf7fa5592362433d2e3170f0112c5dc245751879e28a2f041be01aa49",
+    "previous_failure": "reports/ab_a_next/native_live_002/FAILURE_ACCEPTANCE.json",
+    "current_report": "reports/ab_a_next/native_live_003/REPORT.md",
+    "working_volume_reserve_bytes": 12884901888,
+    "combined_native_live_STOP_qualified": false,
+    "formal_A2_execution_enabled": false,
+    "automatic_replay": false,
+    "matched_reference_controls": 6,
+    "matched_query_absolute_control": 13,
+    "checkpoint_available": false,
+    "acceptance": "reports/ab_a_next/native_live_003/FAILURE_ACCEPTANCE.json",
+    "host_queue_observation_seconds": 7200,
+    "host_running_observation_seconds": 960
+  },
+  "g03_g04_historical_source_recovery": {
+    "status": "CAPTURE_ADJACENT_ENVIRONMENT_FOUND_G03_G04_EXECUTED_BINDING_UNKNOWN",
+    "source_binding_to_capture_run": false,
+    "original_native_state_per_seed_recovered": 0,
+    "formal_inputs_pinned": false,
+    "formal_A2_execution_enabled": false,
+    "matched_environment_resources": 25,
+    "observation_seed_bindings": 50,
+    "evidence": "reports/ab_a_next/image_exclusion_preparation_001/SOURCE_RECOVERY_002.json"
+  },
+  "native_live_second_cut": {
+    "status": "NATIVE_LIVE_SECOND_CUT_CONTROL_AND_DURABILITY_VERIFIED",
+    "run_id": "ab_a_next_native_live_20261115_004",
+    "kernel_id": 145145744,
+    "draft_version": 14,
+    "editor_version": 15,
+    "reference_unit": 15,
+    "head": 6102,
+    "host_watcher_started": false,
+    "formal_A2_execution_enabled": false,
+    "automatic_replay": false,
+    "report": "reports/ab_a_next/native_live_004/REPORT.md",
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-next-live-stop-20261115-001",
+      "kernel_id": 145145744,
+      "version": 15,
+      "provider_status": "COMPLETE"
+    },
+    "combined_native_live_STOP_qualified": true,
+    "durable_archive": {
+      "bytes": 59322913,
+      "file_id": "1e03QYG-8usnB9CViR6uwIfWXBhGzc5Vb",
+      "name": "doastra_ab_a_next_native_live_20261115_004_b239050ea7103a95.tar.gz",
+      "provider_readback": "FULL_BYTE_SHA256_PASS",
+      "sha256": "b239050ea7103a9568c8a7cfbe3f91c715b4ee0ea38cffeeabd54edc54e5c402"
+    },
+    "verification": "reports/ab_a_next/native_live_004/VERIFICATION.json",
+    "active_seconds": 237.27567420199998,
+    "ledger_counts": {
+      "controls": 12,
+      "physics_steps": 600,
+      "resets": 0,
+      "renders": 14,
+      "restores": 2,
+      "active_queries": 1,
+      "shadow_queries": 0,
+      "optimizer_updates": 0,
+      "capture_controls": 0,
+      "branch_controls": 12
+    }
+  },
+  "capture_compatibility_preparation": {
+    "status": "CAPTURE_COMPARISON_EXECUTION_AND_DURABILITY_ACCEPTED",
+    "draft_version": 17,
+    "frozen_package_issue": "V16_SAFE_STOP_CALLBACK_PATH_CORRECTED_IN_V17",
+    "local_corrected_revision": 2,
+    "actual_native_comparison_executed": true,
+    "report": "reports/ab_a_next/capture_compatibility_002/REPORT.md",
+    "editor_version": 18,
+    "run_id": "ab_a_next_capture_20261115_002",
+    "preflight": "reports/ab_a_next/capture_compatibility_002/PREFLIGHT.json",
+    "actual_compute": {
+      "ref": "lotus30/doastra-ab-a-next-live-stop-20261115-001",
+      "kernel_id": 145145744,
+      "version": 18,
+      "provider_status": "COMPLETE",
+      "notebook_sha256": "c27fd5540cb73886c5bc1b7609c6c23075b030f33724bacfb1acf07c9d52fca5"
+    },
+    "accepted_archive": {
+      "bytes": 1815648,
+      "file_id": "1iRowXyb5IbHJX4Q_QYHbulh34PJ8slSl",
+      "name": "doastra_ab_a_next_capture_20261115_002_1ec63db3b1d4248e.tar.gz",
+      "provider_readback": "FULL_BYTE_SHA256_PASS",
+      "sha256": "1ec63db3b1d4248e240df3f31745302a8fc526460368e1c1992351712abe55af"
+    },
+    "science_summary": "reports/ab_a_next/capture_compatibility_002/SCIENCE_SUMMARY.json",
+    "physical_exclusions_admitted": false,
+    "formal_A2_execution_enabled": false,
+    "scope_decision": "plans/20261112_ab_a_next/A2_EXCLUSION_SCOPE_AFTER_V18.md"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "error": "RuntimeError('simulated install error')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\COLAB_ENV_RESUME_V2.py\", line 76, in main\n    execute([py,\"-m\",\"pip\",\"install\",\"--no-index\",\"--require-hashes\",\"--find-links\",frozen/\"wheels\",\n  File \"C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\tests\\test_environment_recovery.py\", line 42, in execute\n    if fail_install:raise RuntimeError(\"simulated install error\")\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: simulated install error\n",
+  "work": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\notebook_recovery_tests_20261020\\test_failure_packages_logs_and0\\work",
+  "payload": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\notebook_recovery_tests_20261020\\test_failure_packages_logs_and0\\payload"
+}

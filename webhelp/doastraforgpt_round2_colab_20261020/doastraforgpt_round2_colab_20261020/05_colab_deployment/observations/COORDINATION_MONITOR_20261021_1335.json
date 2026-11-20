@@ -1,0 +1,153 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "observed_at_utc": "2026-10-21T13:35:02Z",
+  "five_thread_checks_completed_utc": "2026-10-21T13:35:02Z",
+  "resource_sample_epoch": 1792589667.6070197,
+  "resources": {
+    "active_assignments": 2,
+    "cpu": 1,
+    "gpu": 1,
+    "balance_CU": 193.94647255011998,
+    "account_total_rate_CUh": 1.62,
+    "assignments": [
+      {
+        "endpoint": "gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy",
+        "accelerator": "Accelerator.L4",
+        "shape": "Shape.STANDARD",
+        "owner": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "stage": "STRICT_LOAD_R1_DEPLOYMENT_T1_ENV",
+        "worker_activity": "Guard/controller active; no neuralforward/optimizer confirmed yet"
+      },
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD",
+        "owner": "UNKNOWN",
+        "stage": "UNKNOWN",
+        "worker_activity": "UNKNOWN"
+      }
+    ]
+  },
+  "thread_checks": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "cursor": "bd15461f-218b-4dc9-be33-cac62f656ee6:4",
+      "thread_status": {
+        "type": "idle"
+      },
+      "turn_status": "completed",
+      "latest_message": "本地输入准备已完成，已备份 GitHub：4507b891。 完整源码启动包：1.30 MB，不含凭据、权重或数组。 真实合格轨迹的113个动作、114个状态和228幅图像通过输入验证。 Linux CLI/SDK 离线中断恢复通过；实际导出器正确拒绝52/47条不足的数据。 详细报告已交总调度。尚缺一条合格 shifted 示范；本轮没有新建 VM、仿真或训练，旧目标仍保持受阻状态。"
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "cursor": "5664a289-6ab8-461c-a01a-dfa884ab0ba7:7",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "新的独立资格包已准备好，包含受限重读修复、部署包和私有目录权限验证。按总调度的费用安排，它会在 Can、SmolVLA 已承诺任务满足释放条件后接续；现在没有占用新云机等待，训练仍未开始。"
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "cursor": "8191d45b-395b-41cd-b75c-a1c1c3a1d91d:1",
+      "thread_status": {
+        "type": "idle"
+      },
+      "turn_status": "completed",
+      "latest_message": "目标已重新标记为 blocked（等待外部输入），尚未完成。 B1仍为35/120条数据、0/6个新模型，学生开发/确认轨迹尚未产生。B2的34条专家诊断及备份保持完整，需实际学生工件和具名接收范围到达后才能继续。"
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "cursor": "e34785a6-b68d-4371-b8f2-6e47cc34378e:6",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "R3 的本地修复已通过：生产加载函数实际读取了两份固定状态文件，并将真实 demo_1 首状态送到模拟接口边界。测试没有替换数据读取或状态选取；缺失、损坏的输入也会在进入仿真前被拒绝。 这覆盖了刚才的变量缺失问题。修复后的 MuJoCo 复位和物理控制尚未运行，本轮没有再租机器。"
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "cursor": "12207473-90c3-4e02-9dc3-9382f216392b:8",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "L4 已实际分配，运行时接口可访问；监督进程也已建立并核对了 PID/创建时间。当前正在发布短期 Drive 凭据、准备恢复环境，尚未开始神经 forward 或 optimizer 更新。 原租期已固定，最迟约 22:28 收尾释放；后续准备步骤不会重置计时。"
+    }
+  ],
+  "lines": {
+    "mainline": {
+      "title": "主线",
+      "stage": "MAINLINE_INPUT_READY_LOCAL_COMPLETE;M2_REQUEST_OUTCOME_UNKNOWN_NO_NEW_CLOUD_WINDOW",
+      "qualified": 99,
+      "home": 52,
+      "shift": 47,
+      "new32_NOT_RUN": 32,
+      "missing": "One qualified shifted demonstration; true24/96 not established",
+      "local_consumer": "113actions114states228images fixture inputs PASS, real52/47 dose rejects"
+    },
+    "B1": {
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "stage": "T1_R1_INITIAL_AND_RENEWAL_WORKER_PROBES_PASS_BUT_CONFIRM2_TIMEOUT_CLOSED;NEW_R2_QUAL_READY_COST_QUEUE",
+      "SUCCESS": 35,
+      "NOT_RUN": 98,
+      "registered": 133,
+      "target": 120,
+      "new_formal_models": 0,
+      "old_R1_lease_seconds": 87.98559212684631,
+      "next_contract_sha256": "1ad2df9a1a840fb19812b80734aeedb500e81688ac6af830df471dda439b05b9",
+      "next": "New900s/.15 qualification after actualSmolterminal/provider/release unless full simultaneouscapsfit; no new B1VM waiting"
+    },
+    "B2": {
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "stage": "34_EXPERT_DIAGNOSTICS_COMPLETE_WAIT_REAL_STUDENT_INPUT",
+      "continuation_unique": 34,
+      "stable5": 0,
+      "old71_first1_separate": true,
+      "new_VM": 0
+    },
+    "Can": {
+      "title": "支线03",
+      "stage": "PUBLICATION_R2_REAL_PASS;RESET_SETUP_NAMEERROR_SAVED_RELEASED;R3_LOCAL_LOADER_FIX_ONLY",
+      "reset_complete": 0,
+      "controls": 0,
+      "physics": 0,
+      "render": 0,
+      "native_initialization_executed": true,
+      "confirmed_transactions": 594,
+      "pending": null,
+      "final_provider_bytes": 1228800,
+      "final_provider_sha256": "a93dcfcae3af60a198d73be2ad33dfa8d48829c24669b86492f12ad82988d188",
+      "official_absent_epoch": 1792588892.9194913,
+      "next": "R0 local R3 loader fix, not automatically newVM"
+    },
+    "Smol": {
+      "title": "🧩 SmolVLA｜CLI 连接 Drive 并完成部署",
+      "stage": "ACTUAL_L4_ALLOCATED_STRICT_LOAD_R1_ENTRY_R2_DEPLOYING",
+      "endpoint": "gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy",
+      "allocation_start_epoch": 1792589595.5471864,
+      "actual_lease_seconds": 3291,
+      "actual_hard_deadline_epoch": 1792592886.5471864,
+      "local_admission_sha256": "9b1091b8adeca4349c08555ba3ab6e0b838edc70ed73ec49cc3c1935d95a2618",
+      "max_optimizer": 4,
+      "max_training_forward": 4,
+      "training_updates_confirmed": 0,
+      "no_native_or_formal2501000": true,
+      "old_preassign_no_VM_failure_preserved": true
+    }
+  },
+  "human_action": {
+    "needed": true,
+    "item": "Exact unknownCPU disposal question already pending in R0 originalchat; no repeated approval request here"
+  },
+  "new_progress": [
+    "B1 actualtwo-event qualification completed first197B and second211Bworkerproviderprobes, confirm2ReadTimeout means wholequalificationFAIL;87.99sreleased, localreadfixandnewscope ready",
+    "Can actualprivateSDKdurability/publication/providerprobe/envPASS, native setupNameError states,0resetcontrolsphysicsrender;1.2288MBprovider preserved andCPUreleased",
+    "After actualCanofficialabsence, Smol originalpathpreassign0VM failure preserved; exactR2newsource ticket/consumerPASS andactualoneL4 allocated within originalwindow, deploymentnow"
+  ],
+  "old_single_model_training": "B1 historicalbase30ACT10000 completed, separate from currentformalnewmodelcomparison; no studentlearningclaim",
+  "account_fee_attribution": "UNKNOWN_SHARED_ACCOUNT; globaldrawdown recordedonce"
+}

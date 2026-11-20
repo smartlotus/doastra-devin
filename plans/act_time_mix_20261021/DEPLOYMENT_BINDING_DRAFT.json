@@ -1,0 +1,48 @@
+{
+  "task_id": "MX01_MINIMAL_TWO_ARMS_R4",
+  "status": "READY_SCIENTIFIC_PACKAGE_WAIT_EXACT_STORAGE_EXECUTION_BINDING",
+  "owner_thread": "01a15f00-70bc-78e2-a595-8e064a81be57",
+  "observed_at": "2026-10-21T15:37:12.718996+00:00",
+  "bundle": {
+    "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_time_mix_20261021\\local\\package_final_r4.tar",
+    "bytes": 81346560,
+    "sha256": "785cecf0e74ea6dee4f2229fe06791eaf3c9b74f93d4d2adefa3e866c00c3cd7",
+    "case_id": "93abbd50b31067745144c2606d33a5ada202408c3ffa308a1078e20e045addc5"
+  },
+  "line_id": "mx01",
+  "transport_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport_models_v2.py",
+  "transport_sha256": "442887732886fdaa2477aee965194407ab91d961fcb87fa8c7f4e73a9e360bb1",
+  "namespace": {
+    "schema": "doastra.drive.namespace.v1",
+    "line": "mx01",
+    "parent_id": "1iR13YCRiZvHKdyEZzdFmTC0pwkWOGKHI",
+    "app_property_key": "doastra_line",
+    "app_property_value": "mx01"
+  },
+  "environment": {
+    "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+    "bytes": 4531578880,
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f"
+  },
+  "execution_owner": "01a15f14-0504-7290-aa55-b08f1e783882",
+  "storage_owner": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+  "resource_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "user_authorization": "20261021 current chat direct user: deploy and train when ready; inherited R0 exact engineering scope",
+  "workload": {
+    "actual_optimizer_updates": 8,
+    "current_forward": 8,
+    "anchor_forward": 8,
+    "backward": 8,
+    "formal_updates": 0,
+    "native_rollouts": 0
+  },
+  "new_VM": 0,
+  "allocation_uuid": null,
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "missing": [
+    "S: source provider ref/full SHA and access-only credential",
+    "E: exact frozen cp313 environment/child binding",
+    "public: ticket matching final bound contract"
+  ]
+}

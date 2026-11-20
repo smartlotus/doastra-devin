@@ -1,0 +1,117 @@
+{
+  "captured_at": "2026-09-20T20:55:25.0322436+08:00",
+  "role": "planner_only",
+  "audit_scope": "Read-only source, frozen configs, gate/terminal and v4 report inspection. No raw-trace replay or execution of analysis scripts.",
+  "stages": [
+    {
+      "run": "n8a_schedule_isolated_b10",
+      "directory_present": true,
+      "terminal": {
+        "identity": "n8a-schedule-isolated-1000u-stretched-cosine",
+        "nodes": 4,
+        "complete": 4,
+        "trains_complete": 2,
+        "trains": 2,
+        "evals_complete": 2,
+        "evals": 2,
+        "updates": 1000,
+        "baseline_updates": 1000,
+        "eval_count": 150,
+        "paired_with": "runs/n6d_highpower_b10",
+        "episodes_planned": 300,
+        "status": "COMPLETE",
+        "finished": "2026-09-20T20:34:24.349934+08:00"
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "node": "",
+        "updated": "2026-09-20T20:34:24.354765+08:00",
+        "used_seconds": 11064.6,
+        "identity": "n8a-schedule-isolated-1000u-stretched-cosine",
+        "nodes": 4,
+        "complete": 4,
+        "trains_complete": 2,
+        "trains": 2,
+        "evals_complete": 2,
+        "evals": 2,
+        "updates": 1000,
+        "baseline_updates": 1000,
+        "eval_count": 150,
+        "paired_with": "runs/n6d_highpower_b10",
+        "episodes_planned": 300
+      }
+    },
+    {
+      "run": "n8b_replicate_1000u_b10",
+      "directory_present": true,
+      "terminal": null,
+      "heartbeat": {
+        "status": "RUNNING",
+        "node": "eval_i_d24_4301_r1000",
+        "updated": "2026-09-20T20:55:17.942304+08:00",
+        "used_seconds": 1212.2,
+        "cap_seconds": 32400,
+        "batch": 10,
+        "kind": "eval",
+        "progress": {
+          "node": "eval_i_d24_4301_r1000",
+          "kind": "eval",
+          "arm": "d24",
+          "seed": 4301,
+          "episodes_done": 10,
+          "episodes_expected": 150,
+          "elapsed_s": 0.0,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "run": "n8b_replicate_4000u_b10",
+      "directory_present": false,
+      "terminal": null,
+      "heartbeat": null
+    }
+  ],
+  "committed_eval_gates": [
+    {
+      "run": "n8a_schedule_isolated_b10",
+      "node": "eval_h_d24_4201_u1000s4000",
+      "success": 9,
+      "valid": 148,
+      "observed": 150,
+      "verdict": "PASS"
+    },
+    {
+      "run": "n8a_schedule_isolated_b10",
+      "node": "eval_h_d24_4202_u1000s4000",
+      "success": 5,
+      "valid": 148,
+      "observed": 150,
+      "verdict": "PASS"
+    }
+  ],
+  "source_hashes": {
+    "scripts\\pf2_paired.py": "00e74e33262b009e6f76271302e22f158807a9c309199c7a52959d4a4e587f5b",
+    "分析PF2N8B同种子配对.bat": "9fe64d5fae1b7d2230050a7b98158aa7edc985c6594aacec245c41a2e5359d2d",
+    "reports\\n8b_frozen_design_20260920\\pf4\\N8B_CONTRAST_MATRIX.json": "6e3c587c3fc907fa693cab2f19d5c319fd7e603dce8e766c1c31c4c9c0713a6c",
+    "reports\\post_n7_final_v4_20260920_160235\\METHOD_CORRECTIONS.md": "34559a6aaf3d10761c87642d96ec8825a8d8c4553d0f1d4888acc6fc483b12d9",
+    "runs\\n8a_schedule_isolated_b10\\terminal.json": "15a215d85ab216cf8c0bbdd493825d63881740a953c2050611f653b2d4f23110",
+    "scripts\\n6_diffusion.py": "20ae04982325f1e9638c0b2d0e983ef82a8292e77e2d1107bb585f480507aa91",
+    "scripts\\n6f_train_eval.py": "51bf94520ad4ae4c5c492bc89870734bf09f888f2933ccaa73f5da536036bbc0",
+    "configs\\n8b_replicate_4000u.json": "d27f7f314099998c1622ef07bb7426fb7cd27ff572041618a0b97e64f2bfc419",
+    "runs\\n8b_replicate_1000u_b10\\manifest.json": "6b185c760eb28c7c7185f55425d6370f7051c3aeef8e2cc2ef772ace23a31a91",
+    "scripts\\pf_evidence.py": "7e159ec36916a286d1a8086350ae91ca33944e9e6cc65ebdfd46403f8ea1a32e",
+    "runs\\n8a_schedule_isolated_b10\\eval_h_d24_4201_u1000s4000\\gate.json": "307dc7e8fd0237654fac4877394f2d1fbf9efb99c64719d0053999472e2b6b5a",
+    "configs\\n8b_replicate_1000u.json": "561b46f00d91f331c871f42e1715b8fa2c7a7529c870aaba1cce3ed2b90f5c2e",
+    "configs\\n8a_schedule_isolated.json": "88f3d4c8919c127543e9911121556207ea85294a0f677aa1949061d3f17f0303",
+    "scripts\\n6_chain.py": "50fc97ec7ff888c2c7380cdf7dc0292f51d2fc0634ef1cbeda116e80a8ff2d00",
+    "scripts\\pf4_n7_matrix.py": "6e6876696b225d934de0da840d34ff4fde3206589e0e6f5dee3a962543c2ac77",
+    "分析PF2N8A调度隔离.bat": "0e6c4bc5c6ab6c87b1f100bc47e9b776165b787e99ec7220287d426160c6c2a2",
+    "runs\\n8b_replicate_1000u_b10\\heartbeat.json": "3ef0f1ce9b3fe843074b086c6f36465f54fe6d5a6b2da964d73fd68701922d48",
+    "runs\\n8a_schedule_isolated_b10\\eval_h_d24_4202_u1000s4000\\gate.json": "78fa99091ac97a677856c10426c028639cec57b770ca6dc8f78e681299143eb0",
+    "runs\\n8a_schedule_isolated_b10\\heartbeat.json": "6b9cfa73b30845e6bc00ca934eeb4587023d4a22287140ad6af424a522af78b8",
+    "reports\\post_n7_final_v4_20260920_160235\\FINAL_SYNTHESIS.md": "b81c040a391befa355a71cc0c983916ee70118e70c9cb1e73977987dd68c1e27",
+    "runs\\n8a_schedule_isolated_b10\\manifest.json": "8de657527402ee0c2719039f56e2514f923fe22efb1411d865dd970135d06065"
+  },
+  "reporting_issue": "Both current PF-2 wrappers use reports/post_n8_final and collide on the pf2 fixed filenames; use independent contrast output directories."
+}

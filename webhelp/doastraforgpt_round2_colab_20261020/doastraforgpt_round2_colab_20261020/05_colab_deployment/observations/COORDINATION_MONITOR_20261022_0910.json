@@ -1,0 +1,158 @@
+{
+  "schema": "doastra.colab.coordination_monitor.v1",
+  "observed_at_utc": "2026-10-22T01:11:27.855921+00:00",
+  "beijing_time": "2026-10-22T09:10:00+08:00",
+  "five_line_check": {
+    "method": "Each exact thread queried separately with wait_threads(timeoutMs=0); no multi-target early-return ambiguity.",
+    "window_start_utc": "2026-10-22T01:10:11Z",
+    "window_end_utc": "2026-10-22T01:10:11Z",
+    "threads": {
+      "mainline": {
+        "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+        "title": "主线",
+        "thread_status": "active/inProgress"
+      },
+      "b1": {
+        "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+        "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+        "thread_status": "active/inProgress"
+      },
+      "b2": {
+        "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+        "title": "🧩 B2 父批次｜接收与诊断",
+        "thread_status": "idle/completed; goal blocked"
+      },
+      "can": {
+        "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+        "title": "🧩 Can 原生先决包｜恢复检查与控制校准",
+        "thread_status": "active/inProgress"
+      },
+      "smol": {
+        "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "title": "🧩 SmolVLA CLI｜连接 Drive 并继续部署",
+        "thread_status": "active/inProgress"
+      }
+    }
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "successful_optimizer_updates": 1,
+    "optimizer_update_scope": "Mainline fresh-VM engineering restoration only",
+    "formal_models": 0,
+    "effective_science_diagnostics": 0,
+    "student_learning": "NOT_EVALUATED"
+  },
+  "resources": {
+    "official_sample_epoch": 1792631040.838024,
+    "official_sample_beijing": "2026-10-22T09:04:00.838024+08:00",
+    "sample_age_seconds": 447,
+    "assignment_count": 0,
+    "CPU": 0,
+    "GPU": 0,
+    "assignments": [],
+    "balance_CU": 192.40364863629543,
+    "account_total_rate_CUh": 0.0,
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "current_after_sample": "UNKNOWN",
+    "evidence_path": "reports/colab_maintenance_20261021/runtime/WINDOWS_OFFICIAL_SAMPLE_1792631043541833900.json",
+    "evidence_sha256": "c32f23032bbcdb5e9b1bab07873b7a7893fdffb8d981bffa8d911ee52631daac"
+  },
+  "lines": {
+    "mainline": {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "title": "主线",
+      "thread_status": "active/inProgress",
+      "stage": "Fresh VM restoration pass; endpoint released; provider full-byte readback after release passed.",
+      "counts": {
+        "model_loads": 1,
+        "optimizer_updates": 1,
+        "training_forward": 4,
+        "new_qualified_independent_data": 0,
+        "formal_models": 0,
+        "formal_eval_episodes": 0,
+        "student_learning_evaluation": 0
+      },
+      "blocker": "Research goal remains incomplete; formal evaluation and student task behavior not established.",
+      "next": "Keep this completed engineering restore receipt; continue only under new frozen science scope."
+    },
+    "b1": {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "thread_status": "active/inProgress",
+      "stage": "READRETRY003 ticket consumed; account-info GET returned SSLError before assignment request.",
+      "counts": {
+        "historical_root_success": 35,
+        "registered_denominator": 133,
+        "historical_not_run": 98,
+        "new_assignment_requests": 0,
+        "new_optimizer_updates": 0
+      },
+      "blocker": "Repeated production account GET SSL failure; no assignment, no endpoint, no model update.",
+      "next": "No fourth attempt. E/B1 investigate the exact GET path and preserve error chain before any new scope."
+    },
+    "b2": {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "thread_status": "idle/completed; goal blocked",
+      "stage": "Frozen 34 expert diagnostics remain complete; no student trajectory received.",
+      "counts": {
+        "expert_roots": 34,
+        "student_trajectories": 0,
+        "new_student_updates": 0
+      },
+      "blocker": "Await actual student trajectory/model/source split inputs.",
+      "next": "No repeated expert batch."
+    },
+    "can": {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "title": "🧩 Can 原生先决包｜恢复检查与控制校准",
+      "thread_status": "active/inProgress",
+      "stage": "R4 Windows CPU attempt consumed and release confirmed; RuntimeError at first private-directory RPC before compute dispatch.",
+      "counts": {
+        "new_cloud_diagnostics_passed": 0,
+        "compute_dispatches": 0,
+        "native_calls": 0,
+        "physics_steps": 0,
+        "render_calls": 0,
+        "optimizer_updates": 0
+      },
+      "blocker": "Exact RuntimeError message/stack was not retained; failure stage is known, root cause UNKNOWN.",
+      "next": "E inspect exact production initialization path/exception preservation; no replay of consumed ticket."
+    },
+    "smol": {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "title": "🧩 SmolVLA CLI｜连接 Drive 并继续部署",
+      "thread_status": "active/inProgress",
+      "stage": "Windows initial-publication route and shared remote-init path under inspection; no new ticket/instance.",
+      "counts": {
+        "new_model_loads": 0,
+        "optimizer_updates": 0,
+        "formal_models": 0,
+        "new_CPU_or_GPU_allocations": 0
+      },
+      "blocker": "Shared Windows remote initialization is not yet qualified.",
+      "next": "Finish exact route fix and source-bound package before any new CPU ticket."
+    }
+  },
+  "additional_models": {
+    "ACT-TIME": {
+      "ticket": "ACT_WINDOWS_CASE002_T4_20261022_001",
+      "status": "Consumed, endpoint release confirmed before compute; no serving result receipt.",
+      "optimizer_updates": 0,
+      "formal_models": 0
+    },
+    "MX-01": {
+      "attempt001_ticket": "MX_WINDOWS_R4_T4_20261022_001",
+      "status": "POST TooManyAssignmentsError; frozen SDK maps to 412; four same-UUID GETs found no endpoint; terminal ALLOCATION_UNKNOWN_NO_REPLAY.",
+      "optimizer_updates": 0,
+      "attempt002": "Binding/access validated but public ticket held by R0 pending shared Windows initialization fix."
+    },
+    "π0": {
+      "thread_id": "01a15efa-5115-7262-9b5e-9f2796bd831e",
+      "status": "Owner checking five fixed-revision tokenizer assets; no cloud ticket or model update observed in latest thread sample.",
+      "optimizer_updates": 0
+    }
+  },
+  "engineering_only": "Mainline fresh-VM checkpoint restore; not formal training, evaluation, student learning, or scientific support. ACT/Can/B1 failures are preserved separately.",
+  "user_action": "本轮无需额外用户操作。"
+}

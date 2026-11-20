@@ -1,0 +1,115 @@
+{
+  "schema": "ab-delivery-validation-v1",
+  "checked_at_utc": "2026-11-07T05:08:03.817894+00:00",
+  "planning_date": "2026-11-07",
+  "test_count": 48,
+  "test_status": "PASS_SYNTHETIC_ENGINEERING_ONLY",
+  "contract_templates": {
+    "A": {
+      "structural": "PASS",
+      "launch": "BLOCKED_AS_DESIGNED",
+      "launch_error_count": 21,
+      "launch_errors": [
+        "contract is not FROZEN",
+        "execution_enabled is false",
+        "bounded stage resource approval is absent",
+        "novelty admission unresolved/not distinct",
+        "one or more immutable inputs are unbound/unverified",
+        "confirm pool is not sealed",
+        "design.inference_plan is missing",
+        "design.baseline_qualification_record is missing",
+        "budget is still a proposal",
+        "resources.owner_id is missing",
+        "resources.lease_id is missing",
+        "resources.hardware is missing",
+        "resources.precision is missing",
+        "resources.physical_storage_id is missing",
+        "existing worker conflict unresolved",
+        "provider/resource ownership unresolved",
+        "storage capacity unbound",
+        "resource times unbound/invalid: missing UTC timestamp",
+        "engineering qualification not complete",
+        "STOP path not bound",
+        "--project-root is required for documentary receipt checks"
+      ]
+    },
+    "B": {
+      "structural": "PASS",
+      "launch": "BLOCKED_AS_DESIGNED",
+      "launch_error_count": 22,
+      "launch_errors": [
+        "contract is not FROZEN",
+        "execution_enabled is false",
+        "bounded stage resource approval is absent",
+        "novelty admission unresolved/not distinct",
+        "one or more immutable inputs are unbound/unverified",
+        "confirm pool is not sealed",
+        "design.inference_plan is missing",
+        "design.baseline_qualification_record is missing",
+        "budget is still a proposal",
+        "budget.teacher_nfe is unbounded",
+        "resources.owner_id is missing",
+        "resources.lease_id is missing",
+        "resources.hardware is missing",
+        "resources.precision is missing",
+        "resources.physical_storage_id is missing",
+        "existing worker conflict unresolved",
+        "provider/resource ownership unresolved",
+        "storage capacity unbound",
+        "resource times unbound/invalid: missing UTC timestamp",
+        "engineering qualification not complete",
+        "STOP path not bound",
+        "--project-root is required for documentary receipt checks"
+      ]
+    }
+  },
+  "documents": {
+    "A": {
+      "file": "human/A_HUMAN_PLAN.docx",
+      "sha256": "b53f801e539ce3515c4e058ccce77abefcf3b7286ef537d4756bf009ba24e089",
+      "rendered_pages": 7,
+      "source_text_lines_checked": 119,
+      "missing_source_lines": 0,
+      "visual_check": "All 7 pages inspected; final changed pages 1/7 reinspected, pages 2-6 byte-identical to inspected renders.",
+      "render_hashes": {
+        "page-1.png": "7b2b14015e678e96c77cca15273161980162f0b1397adbce423b7bee661220ac",
+        "page-2.png": "196b97306cd26ac8ba72390e349a99d460cb1c3ad077965fd30726f14d02f324",
+        "page-3.png": "37a8832bfd0d83c7a76c839220abfce25940f5b0d3a75561bfe97d44ba9e4c78",
+        "page-4.png": "c67f88bba868cfe725d0c48ae80a9d081323b809d6e38d36a53e0c54a18803bf",
+        "page-5.png": "b067dd48fb1b3b48693d142d20bd9f3af9757cfcd21531764b553216dfc83384",
+        "page-6.png": "1438bf6bf8af79f31ba97d4810b9633a6f6a510aa52f5e96f9e752a85b895a79",
+        "page-7.png": "e4c73bb98b8b47fb4b2c53585f21e5341714be5ad5c19ce5f3f52a4cbe7139f9"
+      }
+    },
+    "B": {
+      "file": "human/B_HUMAN_PLAN.docx",
+      "sha256": "696f4c5071ced59a7dfc85fe912af27834c06052723c8bcf94a34c16c3a84769",
+      "rendered_pages": 7,
+      "source_text_lines_checked": 115,
+      "missing_source_lines": 0,
+      "visual_check": "All 7 pages inspected; final changed pages 1/7 reinspected, pages 2-6 byte-identical to inspected renders.",
+      "render_hashes": {
+        "page-1.png": "9ed9ec5808b6acd94b4077140891b8c7ca8d24d32f27a555a115f55b7cd3fad4",
+        "page-2.png": "e9fcb73745180d067438e71c518d38ce813f88b9872d599c48acc1301d11b0c9",
+        "page-3.png": "30d6b6e2b65f3ceec636198462a1cf09b9f259d6d051df73123e8c1899a0ab00",
+        "page-4.png": "0342f9eb18db95f294bf2b80415dab0b7c438a958bcf3c5ad5646ded918f6401",
+        "page-5.png": "aca2fdf92d1d5307fbcfa544412508dac6e5ef6749c73269ae005b7dfd1a7881",
+        "page-6.png": "7babb25e016a3d93b4b11949316e507d39293456ad202b5e6522218fc3c30fae",
+        "page-7.png": "01fa47047e7636479dbb0703da1a6bcaa94d251e110e2e011887a2b07ea41f87"
+      }
+    }
+  },
+  "task_count": 19,
+  "task_dag": "PASS",
+  "remote_project_modified": false,
+  "real_subagents_launched": 0,
+  "new_model_updates": 0,
+  "new_native_rollouts": 0,
+  "powershell_installer": "STATIC_REVIEW_ONLY_NOT_EXECUTED_ON_WINDOWS",
+  "scientific_effectiveness": "NOT_ESTABLISHED_BY_THIS_DELIVERY",
+  "limits": [
+    "The tools do not implement trained A/B policies.",
+    "Text audit is targeted, not an exhaustive raw-state/model-file audit.",
+    "No independent human peer review or venue readiness is claimed."
+  ]
+}

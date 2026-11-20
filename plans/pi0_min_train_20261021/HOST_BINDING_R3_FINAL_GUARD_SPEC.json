@@ -1,0 +1,28 @@
+{
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pi0_min_train_20261021\\run_r3_001",
+  "controller_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pi0_min_train_20261021\\runtime_r3\\host_entry.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pi0_min_train_20261021\\HOST_BINDING_R3_FINAL.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pi0_min_train_20261021\\PUBLIC_TICKET_R3.json"
+  ],
+  "closeout_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pi0_min_train_20261021\\runtime_r3\\host_entry.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pi0_min_train_20261021\\HOST_BINDING_R3_FINAL.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pi0_min_train_20261021\\PUBLIC_TICKET_R3.json",
+    "--closeout"
+  ],
+  "cwd": "C:\\Users\\28389\\Desktop\\doastraforgpt",
+  "credential_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pi0_min_train_20261021\\local_assets\\private_r3_001\\access_initial.json",
+  "stop_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pi0_min_train_20261021\\run_r3_001\\STOP",
+  "safety_reserve_seconds": 300,
+  "stop_grace_seconds": 10,
+  "closeout_timeout_seconds": 120
+}

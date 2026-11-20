@@ -1,0 +1,35 @@
+{
+  "controller": {
+    "child": {
+      "pid": 30816,
+      "creation_epoch": 1795145865.2900314
+    },
+    "exit_code": 2,
+    "error_type": null,
+    "reason": null,
+    "local_control_action": null,
+    "stdout_closed": true,
+    "stdout_sha256": "d35723dd90bac22027381217879bdc5854cc547e17c270f045dddb7ad63a74dc",
+    "finished_epoch": 1795145959.9910028,
+    "remote_worker_failure_inferred": false
+  },
+  "closeout": {
+    "child": {
+      "pid": 46432,
+      "creation_epoch": 1795145959.9986477
+    },
+    "exit_code": 0,
+    "error_type": null,
+    "timed_out": false,
+    "local_control_action": null,
+    "stdout_closed": true,
+    "stdout_sha256": "d35723dd90bac22027381217879bdc5854cc547e17c270f045dddb7ad63a74dc",
+    "started_epoch": 1795145959.9930034,
+    "finished_epoch": 1795145961.7002943,
+    "cloud_release_verified": false
+  },
+  "status": "LOCAL_CONTROLLER_AND_CLOSEOUT_RECORDED",
+  "cloud_release_verified": false,
+  "Windows_shutdown_survival_verified": false,
+  "descendant_tree_cleanup_verified": false
+}

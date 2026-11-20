@@ -1,0 +1,496 @@
+{
+  "revision": "B2_HOLD008_CPU_LAUNCH",
+  "python_dataset_ref": "lotus30/act-exact-runtime-cpu001-input/1",
+  "python_files": {
+    "python3.13_amd64.changes": {
+      "bytes": 8923,
+      "sha256": "3c424cff843105e1524ebc10be22ce5daa859ec4683dc369b1f6bb108dfaf963"
+    },
+    "packages/libpython3.13-stdlib_3.13.16-1+noble1_amd64.deb": {
+      "bytes": 2909938,
+      "sha256": "4fb3770f3ab105c0716e460f7b657c7c046b74981e84bc350e9f5a5574d445b9"
+    },
+    "packages/libpython3.13_3.13.16-1+noble1_amd64.deb": {
+      "bytes": 2302824,
+      "sha256": "8f4022babf4ea0a40c23bb4770d9f4bed1babd77a0c27063dc02e2c347205ae1"
+    },
+    "packages/python3.13-venv_3.13.16-1+noble1_amd64.deb": {
+      "bytes": 1732340,
+      "sha256": "54e328143e07372e2c340e2055d29726c626049c35ffe4f901ca681d89565a75"
+    },
+    "packages/python3.13_3.13.16-1+noble1_amd64.deb": {
+      "bytes": 2306336,
+      "sha256": "7188094935630338f1c820efd4d186a83f68dd68197116d90f5c25a221247e09"
+    }
+  },
+  "plan_sha256": "cf482c94759577e768dfc69db37801c0e7c5acd4aa13c8188aba276f091ff920",
+  "freeze_sha256": "035bdd35cf02dbf687e1dc8fcbe79434612e4f41d442f6f7f0e0e29fad10f4d1",
+  "source_packet": {
+    "bytes": 16373760,
+    "sha256": "26dcc15b513885787b74cc9c21f7f11f4f83614197706a6868161c6b54e29524",
+    "local_path": "research/b2_kaggle_20261026/hold008_launch/hold006_source_inputs.tar",
+    "kaggle_ref": null
+  },
+  "source_files": {
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944095/CONTRACT.json": {
+      "bytes": 6863,
+      "sha256": "0b5cb7d2ff7fb20086fa238b1b4041316b4cfc563076faeb62aefe0e87910888"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944095/episodes/944095/trace.npz": {
+      "bytes": 3217882,
+      "sha256": "e63f0d17d32d28d087e8f2b9994d65648018d01d945c70f539ba2a8c6067dd5e"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944096/CONTRACT.json": {
+      "bytes": 6863,
+      "sha256": "0b7004b68809b476620602e4772ce68d18e36a0926f560e9413e822e209f3651"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944096/episodes/944096/trace.npz": {
+      "bytes": 3220871,
+      "sha256": "eea3b37b4e6fd3b345023747119ecf6122cd2551b04684b80c0f24af80028fd7"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944097/CONTRACT.json": {
+      "bytes": 6863,
+      "sha256": "f089eab4bf3aab7f874f515890af8d0e1e3d0a24e99d438631a3a211dd70b64d"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944097/episodes/944097/trace.npz": {
+      "bytes": 3296411,
+      "sha256": "4c84481cb3c8976327cf464db0be43c6abf8e0f1ffc9bd0718bbb9502b0f4bda"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944098/CONTRACT.json": {
+      "bytes": 6863,
+      "sha256": "a60208cc32b6ca0c7c044812a4dd0f34e65fd108c817d9333832c0f4c792d48c"
+    },
+    "reports/b2_kaggle_20261026/batch04_recovery002/inputs/source_944098/episodes/944098/trace.npz": {
+      "bytes": 3263654,
+      "sha256": "851c86849befca61fa13ed84ae9af6a8e32674e16615f36dfb7b2bea20bf877e"
+    },
+    "reports/b2_kaggle_20261026/hold005/PLAN.json": {
+      "bytes": 13908,
+      "sha256": "cf482c94759577e768dfc69db37801c0e7c5acd4aa13c8188aba276f091ff920"
+    },
+    "reports/branch1_fresh_batch04_20261023/runtime/ORIGINAL_UNIT_CONTRACT.json": {
+      "bytes": 6663,
+      "sha256": "adc0abef84a0b4f44a2b3bda78dd935dc31c8bf44f1d83045f3c83686c1daac6"
+    },
+    "research/b2_kaggle_20261026/hold005/freeze.py": {
+      "bytes": 6417,
+      "sha256": "ef428dce6f50efd02e4540e527ed17f88ab3156cfab003e9674865cca4bbd3d1"
+    },
+    "research/b2_kaggle_20261026/hold005/original_teacher.py": {
+      "bytes": 2289,
+      "sha256": "86bb48544a72cd4ce76564fd9b704de6c4c51bc899b836be7832717cc1105238"
+    },
+    "research/b2_kaggle_20261026/hold005/task_spec.py": {
+      "bytes": 3524,
+      "sha256": "2046ab26ef46c4034c7f8ad073a99faa48916fa6370cf01ae68a61e9ab993e57"
+    },
+    "research/b2_kaggle_20261026/hold005/teacher.py": {
+      "bytes": 2850,
+      "sha256": "8574301f3746744b018a435117982068f521fd65add29cf9d64f1cc3c7d1cbc2"
+    },
+    "research/b2_kaggle_20261026/hold005/test_teacher.py": {
+      "bytes": 3452,
+      "sha256": "3b7507370cab896ee8f9c31dd9f247d98e99d9d969c2c928b19e298dac5c581b"
+    },
+    "research/b2_kaggle_20261026/hold006/fake_backend.py": {
+      "bytes": 4068,
+      "sha256": "3331714f14d337515569b658ad80d6a5537bfea0153e284d47998ecae963644a"
+    },
+    "research/b2_kaggle_20261026/hold006/freeze_sources.py": {
+      "bytes": 1572,
+      "sha256": "14b2ab56af8c4a5db514013a8dc595252a9bcf23d4a810f9aae91011dd932ce3"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/BUNDLE_MANIFEST.json": {
+      "bytes": 5645,
+      "sha256": "39b51f4550e307093884d16b34c90d8708792438b876f604a8ff7442d69f5d12"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Base.stl": {
+      "bytes": 443484,
+      "sha256": "bb8afb0303c0125f265a797625cfaf646ac214d5d2dc9c986348c415755e2a74"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Base_Motor.stl": {
+      "bytes": 154284,
+      "sha256": "aac4485d448eca418d2a93df3f78f449bd59b21ec1af2a579171819fd44ea576"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Fixed_Jaw.stl": {
+      "bytes": 264584,
+      "sha256": "5528867073033eaa4c27a8087180954f3f0635bd69d517d5cace92f01dd266b2"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Fixed_Jaw_Collision_1.stl": {
+      "bytes": 1484,
+      "sha256": "c6f83e6b45d9bd3e3af5f624bd514604230609ff9a941702ab890cf366c684dd"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Fixed_Jaw_Collision_2.stl": {
+      "bytes": 22284,
+      "sha256": "4b142e4390f13b15982612e705fa8e593a84c735ed4744aa72e555c06144a740"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Fixed_Jaw_Motor.stl": {
+      "bytes": 151884,
+      "sha256": "0321bfb902d5a119c4f2a934ab4be7e9ea8c93a02e1685f066f99c24a5ca3ecf"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Lower_Arm.stl": {
+      "bytes": 347184,
+      "sha256": "a04511bc65cbb702b2d6023764de947888b06a09fbf272803f39c22724329a3e"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Lower_Arm_Motor.stl": {
+      "bytes": 151884,
+      "sha256": "07368fa4c50dea70e8157accee71072120c0cb374f672c85aba1d081702bc476"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Moving_Jaw.stl": {
+      "bytes": 177184,
+      "sha256": "6d9c923024c75e6f0a8d8300317c4d8a17dd49880260cbc60b7fe5e0c6dadfa8"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Moving_Jaw_Collision_1.stl": {
+      "bytes": 1084,
+      "sha256": "2221d6aab391dda19dd6a65e20d6a6fab3614e375e4b663ec48bc6e71f5bd258"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Moving_Jaw_Collision_2.stl": {
+      "bytes": 684,
+      "sha256": "090684040392589bdb07436debf17da0af8998c7b954c252fecf7a59515da020"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Moving_Jaw_Collision_3.stl": {
+      "bytes": 18884,
+      "sha256": "f7fd477de449365ba659425a01ac8c3c0f299b8609a6b832968b7fdb616d3746"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Rotation_Pitch.stl": {
+      "bytes": 347584,
+      "sha256": "4a1476f57d28d2c065bc0ede6a674cb3ebacf1193372916ef1e0ff32eeb92cf0"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Rotation_Pitch_Motor.stl": {
+      "bytes": 154284,
+      "sha256": "f4fbcf18d8f2e91d12a767c1679430140dce0c81ea1478cc153bfce3a162db61"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Upper_Arm.stl": {
+      "bytes": 215184,
+      "sha256": "d97ad37c90400fe39bb2d5ace8b4290f3d1262e13f1d4f166494421752d5f3b7"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Upper_Arm_Motor.stl": {
+      "bytes": 152284,
+      "sha256": "bafdb2cb9e9a884e62b5fbf15b1f706a65771da82764dbe703df128d9f34d723"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Wrist_Pitch_Roll.stl": {
+      "bytes": 341684,
+      "sha256": "58e83ce1c8b24e1fa3a79672ea965ea4143986c81a21386dcd6da1cbcfdc94bb"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/assets/Wrist_Pitch_Roll_Motor.stl": {
+      "bytes": 133684,
+      "sha256": "89ac3fb1d2536fa4f7c40e7449be4b934d7d776f9cd0453c842767f980ff6c18"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/LICENSE": {
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/PROVENANCE.json": {
+      "bytes": 3762,
+      "sha256": "8adac09c8fc9d1e384fc9a2d1e345b6d0fe389dcdd5b63f332650f23bc78c59c"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/README.md": {
+      "bytes": 1627,
+      "sha256": "ac4dbb5a3623da792db88341ea131349b49282a714eeed2e3bf0f598d4ad3176"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/assets/so100/so_arm100_leader.xml": {
+      "bytes": 8831,
+      "sha256": "8ccdc8af86e9897f84eb89b191897428e53b8632f9ea39ef853f87e4b1223a33"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/src/manipulation_lab/__init__.py": {
+      "bytes": 106,
+      "sha256": "4fa91cea1cd2026bba6974ba66d98803ddd46e62663120bd358bf50dc09336f7"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/src/manipulation_lab/cloud_raw.py": {
+      "bytes": 7408,
+      "sha256": "27415fc7ebcb9f6016c335033e3ebc363d7b76bf997749e6e70ee25c90207aa2"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/src/manipulation_lab/env.py": {
+      "bytes": 10526,
+      "sha256": "7d473590fa0706496b1a5e23b49a00f18f4f2497d603ce0c3e9fc26b65b4f737"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/src/manipulation_lab/expert.py": {
+      "bytes": 2289,
+      "sha256": "86bb48544a72cd4ce76564fd9b704de6c4c51bc899b836be7832717cc1105238"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/lab/src/manipulation_lab/specs.py": {
+      "bytes": 3524,
+      "sha256": "2046ab26ef46c4034c7f8ad073a99faa48916fa6370cf01ae68a61e9ab993e57"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/native_support.py": {
+      "bytes": 7035,
+      "sha256": "a42749f59474355204556d51c4aa2a51f48ba32fc515a6a46d5971b5f703393d"
+    },
+    "research/b2_kaggle_20261026/hold006/native_bundle/semantics.py": {
+      "bytes": 2166,
+      "sha256": "f953c370bf03038838c1e8d3e8109b2e6c26a70b446c9baa8d618d885adffed0"
+    },
+    "research/b2_kaggle_20261026/hold006/test_worker.py": {
+      "bytes": 9095,
+      "sha256": "a0d296cb1ab4fa744e41578185fc0e52044298d77b84ce30ab74102a469bdc39"
+    },
+    "research/b2_kaggle_20261026/hold006/worker.py": {
+      "bytes": 19637,
+      "sha256": "e5d3f71e32e3d2350f30d33b1090ee30386e9f13cfa8b262fb099850dd87fa76"
+    },
+    "research/b2_kaggle_20261026/predicate_core.py": {
+      "bytes": 20790,
+      "sha256": "5c69062ed5cd658bcec8b8f35d9a28f2234ab727943539c1b80850841bf56d64"
+    },
+    "research/b2_kaggle_20261026/hold006/FREEZE.json": {
+      "bytes": 7900,
+      "sha256": "035bdd35cf02dbf687e1dc8fcbe79434612e4f41d442f6f7f0e0e29fad10f4d1"
+    }
+  },
+  "native_environment": {
+    "bytes": 34088960,
+    "file_id": "1Wrf7P29z4Qub-NUI02LKOFGdpx0NhGSD",
+    "sha256": "6cf319965ab52bbeb48c49dd918c0f3e9496070478405921738956ec85057378",
+    "local_path": null,
+    "kaggle_ref": null
+  },
+  "psutil_supplement": {
+    "bytes": 163840,
+    "committed_at_utc": "2026-10-21T08:07:05.997878+00:00",
+    "file_id": "1hm3tt5KPttHoa-iC5S493UAQ-T8z9mkw",
+    "generation": "b1-1-env-psutil-ebc44f35ac2d8fe0",
+    "line": "b1",
+    "parent_id": "1CnEC9iU0jTBs3N4kvNfa7PUC-SujCSTh",
+    "sha256": "ebc44f35ac2d8fe05df6cd0aa5d035fb8993a435e0d1632109626f447aec0932",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "local_path": null,
+    "kaggle_ref": null
+  },
+  "environment_manifest_sha256": "198c2e4592432598ceb3180917f39a653bd496988eebdf3abc1d1171103e3bc6",
+  "versions": {
+    "absl-py": "2.5.1",
+    "etils": "1.14.0",
+    "fsspec": "2026.9.0",
+    "glfw": "2.11.0",
+    "mujoco": "3.3.7",
+    "numpy": "2.2.6",
+    "pillow": "11.3.0",
+    "pyopengl": "3.1.10",
+    "typing-extensions": "4.16.0",
+    "zipp": "4.1.1",
+    "psutil": "7.2.2"
+  },
+  "libraries": {
+    "/content/doastra_can_c1_recovery_v3/system_prefix/usr/lib/x86_64-linux-gnu/libOSMesa.so.8.0.0": {
+      "bytes": 15565176,
+      "sha256": "40e28f0f15c4cd13ad3c353509eb2fad79d8041528c59dc56d6e68fae8d1677a"
+    },
+    "/usr/lib/x86_64-linux-gnu/libLLVM.so.20.1": {
+      "bytes": 143545784,
+      "sha256": "4b93481bd1c9d42c0951275dd275d4a9d30db78c309ae2cc0405669bc6dbbf8a"
+    },
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3": {
+      "bytes": 113000,
+      "sha256": "86200da370f20476a2507e9097a789b5ef97269b4ca8d5e164ad82dab9d99892"
+    },
+    "/usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0": {
+      "bytes": 92760,
+      "sha256": "ff39219aa058421e46afd36851342370cd1932d2557eb22f54e129755642bf67"
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": {
+      "bytes": 2592224,
+      "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 952616,
+      "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 183024,
+      "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 2129424,
+      "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf"
+    },
+    "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4": {
+      "bytes": 47672,
+      "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153"
+    },
+    "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.72": {
+      "bytes": 220472,
+      "sha256": "195c607216f8581dbf516346ed38f4c73500cac4b84e18eb0a4fd49931e4cd56"
+    },
+    "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5": {
+      "bytes": 755864,
+      "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14": {
+      "bytes": 1967424,
+      "sha256": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485"
+    },
+    "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.4": {
+      "bytes": 208328,
+      "sha256": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306"
+    },
+    "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1": {
+      "bytes": 80888,
+      "sha256": "e86cd4f0019f42c2ba5e60602e0edc8694d2948377d98c3654d0f6bddb5254bb"
+    },
+    "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2": {
+      "bytes": 2140336,
+      "sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901"
+    },
+    "/usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5": {
+      "bytes": 202904,
+      "sha256": "696e868dd0700a19a6d65fc01608ec2d70d3cb91f65710e89180cd2e688f30cb"
+    },
+    "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0": {
+      "bytes": 55536,
+      "sha256": "423e18586b6ea740f4465afd64f7a9a4cb7264ed979c8e7256f9085af5345fef"
+    },
+    "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2": {
+      "bytes": 30795392,
+      "sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e"
+    }
+  },
+  "library_publication": "PENDING_ROOT_PUBLICATION_OR_MATCHING_INPUT; not implied by Can011 preparation",
+  "bootstrap_reuse": {
+    "path": "research/can_kaggle_20261026/runtime011_cloud/exact_runtime.py",
+    "sha256": "26f67ff214e8cd21162e278a3f1a98594b0cff746faa18efcb33306cf12ecf32"
+  },
+  "process_function_reuse": {
+    "path": "research/can_kaggle_20261026/runtime011_cloud/worker.py",
+    "sha256": "b67450fc6302d25c05d9e227acd30ebe0eafa96ab85bf90cee122ae791e49368",
+    "function": "run; exact AST source extraction"
+  },
+  "source_status": "LOCAL_GENERATED_NOT_PUBLISHED",
+  "only_confirmed_kaggle_input": "lotus30/act-exact-runtime-cpu001-input/1",
+  "library_local_map": {
+    "version": "CAN_LOCAL_LIBRARY_MAP_009",
+    "files": [
+      {
+        "original_path": "/content/doastra_can_c1_recovery_v3/system_prefix/usr/lib/x86_64-linux-gnu/libOSMesa.so.8.0.0",
+        "mapped_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/runtime009/lib/libOSMesa.so.8.0.0",
+        "bytes": 15565176,
+        "sha256": "40e28f0f15c4cd13ad3c353509eb2fad79d8041528c59dc56d6e68fae8d1677a"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.20.1",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.20.1",
+        "bytes": 143545784,
+        "sha256": "4b93481bd1c9d42c0951275dd275d4a9d30db78c309ae2cc0405669bc6dbbf8a"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+        "mapped_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/runtime009/lib/libz.so.1.3",
+        "bytes": 113000,
+        "sha256": "86200da370f20476a2507e9097a789b5ef97269b4ca8d5e164ad82dab9d99892"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0",
+        "bytes": 92760,
+        "sha256": "ff39219aa058421e46afd36851342370cd1932d2557eb22f54e129755642bf67"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "bytes": 2592224,
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "bytes": 952616,
+        "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "bytes": 183024,
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "bytes": 2129424,
+        "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+        "bytes": 47672,
+        "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.72",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.72",
+        "bytes": 220472,
+        "sha256": "195c607216f8581dbf516346ed38f4c73500cac4b84e18eb0a4fd49931e4cd56"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+        "bytes": 755864,
+        "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+        "bytes": 1967424,
+        "sha256": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.4",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.4",
+        "bytes": 208328,
+        "sha256": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1",
+        "bytes": 80888,
+        "sha256": "e86cd4f0019f42c2ba5e60602e0edc8694d2948377d98c3654d0f6bddb5254bb"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+        "bytes": 2140336,
+        "sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5",
+        "mapped_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/runtime009/lib/liblzma.so.5.4.5",
+        "bytes": 202904,
+        "sha256": "696e868dd0700a19a6d65fc01608ec2d70d3cb91f65710e89180cd2e688f30cb"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+        "bytes": 55536,
+        "sha256": "423e18586b6ea740f4465afd64f7a9a4cb7264ed979c8e7256f9085af5345fef"
+      },
+      {
+        "original_path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+        "mapped_path": "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+        "bytes": 30795392,
+        "sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e"
+      }
+    ],
+    "mapping_only": true,
+    "original_contract_unchanged": true,
+    "inputs": [
+      {
+        "source": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/library_source008/liblzma5_5.6.1+really5.4.5-1ubuntu0.3_amd64.deb.extracted/liblzma.so.5.4.5",
+        "target": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/runtime009/lib/liblzma.so.5.4.5",
+        "sha256": "696e868dd0700a19a6d65fc01608ec2d70d3cb91f65710e89180cd2e688f30cb",
+        "bytes": 202904
+      },
+      {
+        "source": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/library_source008/zlib1g_1.3.dfsg-3.1ubuntu2.2_amd64.deb.extracted/libz.so.1.3",
+        "target": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/runtime009/lib/libz.so.1.3",
+        "sha256": "86200da370f20476a2507e9097a789b5ef97269b4ca8d5e164ad82dab9d99892",
+        "bytes": 113000
+      },
+      {
+        "source": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/environment_restore006/environment.tar::system_prefix/usr/lib/x86_64-linux-gnu/libOSMesa.so.8.0.0",
+        "target": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/can_kaggle_20261026/runtime009/lib/libOSMesa.so.8.0.0",
+        "sha256": "40e28f0f15c4cd13ad3c353509eb2fad79d8041528c59dc56d6e68fae8d1677a",
+        "bytes": 15565176
+      }
+    ],
+    "source_receipt_sha256": "49350a28b8e2a72570d6f61df599b9fe22c6cbe1af7001c9c3235bbcb98340c5",
+    "archive_sha256": "db1accf72b29bcec5a89008f8d3edd48170f17a1b479070d34664e05400b9db2"
+  }
+}

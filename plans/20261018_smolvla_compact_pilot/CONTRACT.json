@@ -1,0 +1,185 @@
+{
+  "id": "smolvla_compact_pilot_20261018_v1",
+  "scope": "Full pretrainedBase finite PushT simulation adaptation; storage-optimized execution revision",
+  "authority": "Human user2026-10-18:\u73b0\u5728\u5f00\u8dd1smolva\u7684\u771f\u5b9e\u90e8\u7f72;checkpoint\u5f04\u5c11\u4e00\u70b9;\u5728\u5f53\u524d\u78c1\u76d8\u7a7a\u95f4\u6761\u4ef6\u4e0b\u8dd1\u5b8c\u6574\u4e2a. MuJoCosimulationonly, no physicalrobot.",
+  "execution_authorized": true,
+  "parent_contract_sha256": "77b847900486e0d52bc8ee2dfba92a7cef0b0a21438bfc4a3be257350a3c5d55",
+  "scientific_design": "Unchanged166/21/21 andtrain-onlystats; one250conditional1000recipe; Basepaired12roots; samelearningbehaviorgate",
+  "roots": [
+    18103000,
+    18103001,
+    18103002,
+    18103003,
+    18103004,
+    18103005,
+    18103006,
+    18103007,
+    18103008,
+    18103009,
+    18103010,
+    18103011
+  ],
+  "promotion": {
+    "mandatory": [
+      "allidentity/numerical/freeze/loss/savegatespass",
+      "candidatelegalproposalrate>=0.95",
+      "Baseandcandidate evaluated onallregisteredroots unless fixedsafety stop"
+    ],
+    "behavioral_OR": [
+      "candidate successes-Base successes>=2 onsharedvalidroots",
+      ">=8/12registeredroots finaltargetdistance improves>=0.010m AND >=4/12 roots blocknetdisplacement>=0.010m; requireall12validfor this denominator-boundbranch"
+    ],
+    "if_no_signal": "Close fixedpilot at250, no750updates. Offline loss alone cannot promote; provide behavior/timing diagnosis.",
+    "permission": "Even if gatepasses, transition stays within later explicit human launch authority; currently no stage authorized."
+  },
+  "recipe": {
+    "seed": 18102030,
+    "optimizer": "Adam",
+    "batch_size": 1,
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "gradient_clip_norm": 10,
+    "warmup": 0,
+    "lr_schedule": "max(0.05,0.5*(1+cos(pi*logical_update/1000))) fixed1000-step horizon even if stopped250",
+    "precision": "Keep currently verified mixed parameter dtypes and explicit CUDA bf16 autocast/noGradScaler. No silent FP32 conversion or precision search.",
+    "frozen": "entire VLM",
+    "trainable": "action expert, state/action/time projection layers",
+    "loss": "true first2 action dimensions, action_is_pad mask, normalize by real timestep count; reject all-pad samples",
+    "chunk_size": 16,
+    "n_action_steps": 6,
+    "n_obs_steps": 1,
+    "flow_inference_steps": 10
+  },
+  "base_binding": {
+    "repo": "lerobot/smolvla_base",
+    "revision": "c83c3163b8ca9b7e67c509fffd9121e66cb96205",
+    "source_file": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\cache\\hf\\hub\\models--lerobot--smolvla_base\\snapshots\\c83c3163b8ca9b7e67c509fffd9121e66cb96205\\model.safetensors",
+    "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "config_sha256": "650584b56c104720f7a3c91d1ec6bec9e8de8ac11e60c92ba2fa82d93eda147d",
+    "vlm_revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467"
+  },
+  "caps": {
+    "wall_total_s": 12000,
+    "first250_training_s": 1800,
+    "training_s": 7200,
+    "evaluation_s": 3600,
+    "optimizer_updates": 1000,
+    "engineering_optimizer_updates": 3,
+    "engineering_process_seconds": 120,
+    "engineering_total_seconds": 240,
+    "validation_forwards": 252,
+    "episodes": 36,
+    "controls": 36000,
+    "queries": 6012,
+    "flow_steps": 60120,
+    "output_bytes": 4294967296,
+    "free_floor_bytes": 2147483648,
+    "host_available_min_bytes": 2147483648,
+    "VRAM_free_min_MiB": 6000
+  },
+  "resource_revision": "Newcompactprospectivecapacityqualification uses>=2GiBavailableaftertorchimport; scientificstart additionally requires twofresh-processrealcapacitypasses. No oldrun3GiBgatechanged. ActualRSS/VRAM/disk recorded; stop onOOM/floor/cap. Fewer frozenweightcopies andnoextra live-modelcopy.",
+  "retention": {
+    "frozenVLM": "reconstruct fromalreadycachedimmutableBase; verifyfrozenmanifestandsourceSHA, never arithmeticdelta",
+    "heads": [
+      0,
+      250,
+      500,
+      1000
+    ],
+    "head_format": "all155rawtrainabletensors, originaldtype, config/processors/Base+frozenreference",
+    "full_recovery": "twoalternatingatomicbundles, 25updatecadence andcleanSTOP, preservepriorgeneration untilnewvalidated",
+    "permanent250": "milestone_250_full.pt withAdam/scheduler/RNG/exactsampler/cumulativebudget",
+    "permanent1000": "LATEST.json andtwofinalrollings, finalpointersealedonceCOMPLETE",
+    "temporarypeak": "two recovery archives plus atomicthird, allheads/milestone250/traces/images must fit4GiB",
+    "allowed_retirement": "Onlythisnewrun temporaryqualification_u1.pt afterfreshprocessequivalencereceipt; rollingoldslot atomicallysuperseded. Neverolderresearchdata."
+  },
+  "pause_boundary": "optimizerstep; validation block63forwards; closedloopepisode<=1000controls. Requestsdeferred withinvalidation/episode, allrecordedcontrols retained. No mid-episode restart/resample.",
+  "existing_user_STOP": false,
+  "evaluation": {
+    "endpoint_updates": [
+      0,
+      250,
+      1000
+    ],
+    "development_roots": [
+      18103000,
+      18103001,
+      18103002,
+      18103003,
+      18103004,
+      18103005,
+      18103006,
+      18103007,
+      18103008,
+      18103009,
+      18103010,
+      18103011
+    ],
+    "episodes_per_endpoint": 12,
+    "max_controls_per_episode": 1000,
+    "registered_episode_cap": 36,
+    "environment_control_cap": 36000,
+    "neural_chunk_query_cap": 6012,
+    "flow_step_cap": 60120,
+    "training_forward_cap": 1000,
+    "validation_forward_cap": 252,
+    "all_neural_policy_forward_cap": 7264,
+    "same_processor_stats_all_endpoints": true,
+    "seed_per_root": "torch seed18102032+rootid, reset per endpoint/root; save RNG and chunk receipts",
+    "success": "first native joint position error<=15mm AND absolute yaw error<=5deg; no broadened metric",
+    "primary": [
+      "success_count/actualvalidn plus12registered",
+      "final target position error meters",
+      "finalyawerror degrees",
+      "normalized paired distance gain candidatevsBase"
+    ],
+    "diagnostics": [
+      "block net displacement frominitial",
+      "legal proposals/allproposals",
+      "empiricalOODfraction",
+      "allrawnormalized/physical/proposed/servedactions withchunkid",
+      "initialfullstate andnative percontroltime/state",
+      "rawcamera audit set andper-observation SHA/mean/std/nonblack",
+      "allfailure/invalid/abortrows remain inmanifest"
+    ],
+    "camera_storage": "Lossless initial/first3/each100th/final rawRGB pair perroot+hashedframe receipts for all inputs. Not a claim of all-frame pixel reconstruction.",
+    "invalid_action": "Stop this episode beforeenv.step, record failure+admission denominator; neverclip/resample/substitute seed; stop wholepilot on nonfinite model/physics.",
+    "simulation_only_action_bounds": {
+      "low": [
+        -1.0,
+        -1.0
+      ],
+      "high": [
+        1.0,
+        1.0
+      ],
+      "basis": "env_gym_ee.PushT.action_space Box and direct absoluteXY setter. New independent simulation envelope only; not robot reachability/safety certification.",
+      "empirical_bounds_role": "OODreport only; oldsmoke retains its narrower bound and failedthirdproposal unchanged."
+    },
+    "real_robot_motion_authorized": false,
+    "physical_workspace_safety": "UNKNOWN"
+  },
+  "unknowns": [
+    "exacthistoricalcollector",
+    "causal actionlag",
+    "tasklearning effectiveness",
+    "physicalrobotworkspace"
+  ],
+  "web_review": "webhelp/chatgpt_review/c_smolvla_compact_launch_20261018_v1/LOCAL_REVIEW.md",
+  "stopping": [
+    "frozenidentitydrift",
+    "nonfinite/missinggradients",
+    "restoreinequality",
+    "diskfloor/cap",
+    "count/wallcap",
+    "STOP",
+    "250behaviorgatefail"
+  ],
+  "negative_result": "Closeexactpilotat250whenpromotefalse; noextra750/seed/recipe rescue. Completionofbudgetpathdoesnotmeanmethodsuccess.",
+  "contract_digest": "a4f1b886584f3160a8da31fa7ce1e62f667cf024de6282f46b609197ab06a8e1"
+}

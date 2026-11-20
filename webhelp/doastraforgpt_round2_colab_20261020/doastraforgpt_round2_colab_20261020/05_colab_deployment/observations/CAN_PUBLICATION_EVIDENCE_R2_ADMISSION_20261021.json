@@ -1,0 +1,85 @@
+{
+  "schema": "doastra.public.admission.event.v1",
+  "observed_at_utc": "2026-10-21T13:17:57.651914+00:00",
+  "task_id": "CAN-PUBLICATION-EVIDENCE-R2",
+  "status": "UNIQUE_ACCURATE_TICKET_ISSUED_NOT_ASSIGNMENT_PROOF",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_PUBLICATION_EVIDENCE_R2_CPU_20261021_001.json",
+  "ticket_sha256": "c2bd3e0a133e430b6e67a3a4a90cd703c983b1c95573d9ed4adc19c9e1a88919",
+  "candidate_sha256": "02dd5e16bfeb9f2f95065afa0c71d374c7164d7a056d833efdced7ad16def648",
+  "bundle": {
+    "path": ".runtime/can_publication_evidence_r2_SDK_CAPTURE_PUBLIC_PREVIEW.tar.gz",
+    "bytes": 46712,
+    "members": 19,
+    "sha256": "8722e5af2a009694a86ede643b3faaa5b7b87ff357bdc211fb18c47f95c283fc"
+  },
+  "source_sha256": {
+    "extensions/can_r2/reset_component_worker.py": "ad093386105a882adb5698c6b3f03b39eae55e54b80df4a5775f52c3e4153d7d",
+    "extensions/can_r2/reset_component_core.py": "a49d82587191d669b3f9780afc4fc1d515efa1125a6ece0fef979732d621ce75",
+    "extensions/can_r2/c4_provider.py": "f733e7c4e2e06fe111b36723ae3f0ca907519fd0aab171c7c064b334a8624b67",
+    "extensions/can_r2/reset_component_restore.py": "b08fc18cadc87b3b5277ec4e30700705bbd2df704d8be4c7dd3921d987724ecc",
+    "extensions/can_r2/reset_component_supervisor.py": "919100da904e3c8aeb721c64596165893bfb8cc70a41b645b63b8c0f91c74eac",
+    "extensions/can_r2/c3_local_loader.py": "95b6c330e76ddbe45730881c8efb433e061dc9b71f71c592590695873778d32c",
+    "extensions/can_r2/c3_osmesa_platform.py": "01bf00728b80f35de17113255886b5ea12fb7675689793ca62f78b76853d337c",
+    "extensions/can_r2/native_accounting.py": "64beb17061f745faac2428b9971c91bde3370086fec10e0f06c81c9355c0681b",
+    "extensions/can_r2/calibration.py": "8433477f40bb8130d8a7f142255237e45421ead0edb77c0e1d44c8efabbd1384",
+    "extensions/can_r2/camera_direction.py": "c443f18fa522e6df30ca0d48f0855a80566e004ee4f4698429dc5d7deaa100ed",
+    "research/p3a_integration_r1/__init__.py": "8a99c5f1c19820ad64bfed65b84bf175e2c2e3803d8362c2ce67b953d4bdcd88",
+    "research/p3a_integration_r1/io.py": "c49535df3b2cfccbd360d3174940d23623ceb097915a5ce2362ec4690c20bc47",
+    "research/p3a_integration_r1/transactions.py": "6f6bc81ce0109a9961f6bd1077527d8c94fc41bbcecaa4f987f11d93da5e504c",
+    "extensions/can_r2/public_drive_adapter.py": "7a331fb4d6d63fed7344cf89c5299d6f4ae73c58ed6cb0643450c5cc49dd08bf",
+    "extensions/can_r2/reset_component_snapshot.py": "8a5a29b8f4bafcfcc5241673ffdb804019e7fe13d1be5786a90c6bbe22e68b0c",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa",
+    "extensions/can_r2/reset_publication_control_r2.py": "60dc883f8709ef14c2045ea49f1f280ec4ec11d8bdf35f01940d6e632beb9124",
+    "extensions/can_r2/reset_publication_cli_r2.py": "6b8f856dbbf39655fe676a81dc6608e710a636d89136334994201b71de65c9d6",
+    "extensions/can_r2/reset_publication_deadline_r2.py": "f9a2534940cd61dda28d27594d9e5d6838b7f29a65e0bada4717e55eb5b2a1b1",
+    "extensions/can_r2/reset_publication_allocation_r2.py": "e77435f46bc88614ca6da3b2602bb85d321697a53f939a0e2de29a59e20140b8",
+    "extensions/can_r2/reset_publication_closeout_r2.py": "fa7b04d1c15d73eadcd33ff7998dd31b47e2926da12a818445bdd60479bed4d1",
+    "extensions/can_r2/reset_publication_binding_r2.py": "cf7fc835bc876b79b68dca757ba1aaae58993539751bf6bbd5c54bb23d7d8e7d",
+    "extensions/can_r2/reset_publication_status_r2.py": "fecd0392f74e985cfdac31582366cbd46a787324b36f2cb2c49e8998d11d02f9",
+    "extensions/can_r2/publish_reset_access_r2.py": "8e7f2ade6505bb4960e01cd1327d3aedb424505dbdcaf65b1920fc618cbe6104",
+    "extensions/can_r2/publication_evidence_r2.py": "18e64972fcb61675c8362f608890792bf6f158a8d20e35c858ade8b4f8c0130b",
+    "extensions/can_r2/c4_read_budget_r2.py": "43039e36fbcced18e2c1e74de9ca0ebc4ecf63c091f25a6d16b67bf718b1da5e"
+  },
+  "evidence_sha256": {
+    "CONTRACT_CANDIDATE.json": "02dd5e16bfeb9f2f95065afa0c71d374c7164d7a056d833efdced7ad16def648",
+    "FINAL_LOCAL_PACKAGE.json": "93b65377deadac2182d8bc6f70e7b847e6a3a451bafc328e9aaa1bf974711de5",
+    "SDK_CAPTURE_ORDER_VERIFICATION.json": "191b6686b48266b374f4632437a786ae1f5761eb6834d6f7553745feb9a099f0",
+    "FINAL_LOCAL_VERIFICATION.json": "c68f70b277f7a54318afa272fe5cfa594ad8ed05e0a4f1b83f5da32c56d5d314",
+    "FREEZE_BUDGET_VERIFICATION.json": "ad813b3cab34fc0a0e177f140146578062f511c847876684652506a5df550654",
+    "SDK_DURABILITY_ADMISSION_REVISION.json": "1c840e5a60c6a8452c00e85d52a3f5615e0e4f624fe935e2c36aaacebbc049c4"
+  },
+  "actual_inventory": {
+    "sample_epoch": 1792588494.7126148,
+    "balance_CU": 193.97315228424338,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD"
+      }
+    ]
+  },
+  "whole_account_reserve": {
+    "actual_account_rate_CUh": 0.08,
+    "committed_unallocated_additional_rate_CUh": 0,
+    "additional_CPU_increment_estimate_CUh": 0.08,
+    "CPU_increment_basis": "Historical official same-account standard CPU aggregate rate evidence; planning estimate, not exact perVM fee",
+    "reserved_full_900s_whole_account_CU": 0.04,
+    "new_phase_cap_CU": 0.1,
+    "old_shared_drawdown": 1.796847715756627,
+    "old_shared_remaining_CU": 0.20315228424337306,
+    "old_shared_after_reserve_remaining_CU": 0.16315228424337305,
+    "decision": "ADMIT",
+    "owner_must_fresh_recheck_before_assign": true,
+    "rate_changes_keep_original_stop_rules": true
+  },
+  "budget_order": {
+    "owner": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+    "decision": "Can finite CPU first, then refresh budget and admit readySmol3300 after actualCancloseout+officialabsence",
+    "reason": "Simultaneous whole-account reserve conflicts with Can.1 and Smol1.5 caps; not project VM quantity limit",
+    "no_renewed_human_approval_required": true
+  },
+  "ownfee": "UNKNOWN_SHARED_ACCOUNT",
+  "no_activation_repair_claim": true
+}

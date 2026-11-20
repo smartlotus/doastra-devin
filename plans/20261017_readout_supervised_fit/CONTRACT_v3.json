@@ -1,0 +1,164 @@
+{
+  "schema": "frozen-eight-endpoint-supervised-fit-v3",
+  "frozen_utc": "2026-10-17T06:24:59.094253+00:00",
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; Astra inference-only dispatch2026-10-17",
+  "question": "Do complete demonstration-split fitting differences align with the observed closed-loop differences?",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 2,
+  "batch_windows": 4,
+  "fixed_order": [
+    "task",
+    "random42001"
+  ],
+  "models": [
+    {
+      "name": "task_GAP_seed6101",
+      "endpoint_sha256": "f8d1880cd167ffbb2f547f67998e8d7b84942b1b5045ff7ecf4cecebb7757b48"
+    },
+    {
+      "name": "task_GAP_seed6102",
+      "endpoint_sha256": "398acf57460c5e39d5c873ccbf3754cffadf0042a1397e5257ab3ee2f4328282"
+    },
+    {
+      "name": "task_spatial_seed6101",
+      "endpoint_sha256": "d9b6b9abcc6223cb60bc0c8ed8901325d3d0cb3fb5e2b7e6916614c5a4e6ed6b"
+    },
+    {
+      "name": "task_spatial_seed6102",
+      "endpoint_sha256": "6f51d22eb3ed4e11560643d18f39e6f2784c6e1c0090e5137d8e85ac1b05fd7e"
+    },
+    {
+      "name": "random42001_GAP_seed6101",
+      "endpoint_sha256": "34561bf49f8e2b2a8faf79e70db0e21cad94fe90ead84a833dc02b2452756e36"
+    },
+    {
+      "name": "random42001_GAP_seed6102",
+      "endpoint_sha256": "e3b7634fa05c50bbadb34b95b1cb8a543fcf2ab59262565a0cfed301b1c22951"
+    },
+    {
+      "name": "random42001_spatial_seed6101",
+      "endpoint_sha256": "fd35de55d8983b587ad517b45e29953110e8e25cf00a606c4ad126ed3700e1f0"
+    },
+    {
+      "name": "random42001_spatial_seed6102",
+      "endpoint_sha256": "ae4b3d79a4bd84e58542fdc6832a39a2edc49857b7a42b0e625d6dde3803dd79"
+    }
+  ],
+  "splits": {
+    "train": {
+      "windows": 945,
+      "trajectories": 24
+    },
+    "validation": {
+      "windows": 223,
+      "trajectories": 4
+    }
+  },
+  "window_endpoint_cap": 9344,
+  "activity_cap_s": 600,
+  "derived_output_cap_bytes": 67108864,
+  "no_optimizer_backbone_extraction_physics_render_teacher_newroots": true,
+  "readout": "original constructors, strict saved state, LN64 affine=false eps1e-5, spatialtemperature1",
+  "conditioning": "twoframes/twocameras,4maps/window,2x(5joints+128features)=266,H6XY",
+  "primary_metric": "normalized SmoothL1 beta0.02 reduction mean over all actual scalar action elements",
+  "aggregation": "element-weighted fullsplit and equal-trajectory average separately; no unequal-batch averaging",
+  "auxiliary": "physical XY action-label vectorL2 meters, perlane/alllanes/firstlane; not tracking or object error",
+  "comparisons": [
+    "6102-minus6101 perorigin/readout",
+    "spatial-minusGAP perorigin/seed"
+  ],
+  "selection": "all8 endpoints; no model or validation-based checkpoint selection; no new significance/equivalence thresholds",
+  "independent_recomputation": "saved predictions/targets, float64 numpy piecewise SmoothL1 and L2, no secondforward",
+  "stop": [
+    "600secondactivity",
+    "9344windowendpointcap",
+    "64MiBoutputcap",
+    "inputdrift",
+    "userSTOP"
+  ],
+  "source_runs": "closed and immutable; do not resume",
+  "input_sha256": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_full_cost_20261017\\task_train_backbone_cache.npz": "d63d0415023ccfd0468aa9ac63cd87a88681476554f2360fffaf2de45e95ef18",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_full_cost_20261017\\task_validation_backbone_cache.npz": "7d63e14124883eed5e3d2b73d9fba85ac0d6123c06e7de9006783212850e65a8",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_full_cost_20261017\\random42001_train_backbone_cache.npz": "fba79f595cb590bb43aebde20477d56a6125daf3b9d44abdb8e7695067150bc4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_full_cost_20261017\\random42001_validation_backbone_cache.npz": "f868ae9b1492905c97f317b3fd34741476837f03e520f9750cb614f6ce3e1da2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\action_stats_6101.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\head_config_6101.json": "1b2416716a90eb21ced64a5866a87ade744befb740ddbca9bc256f4726814b62",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6101\\checkpoints\\checkpoint_03000.pt": "f8d1880cd167ffbb2f547f67998e8d7b84942b1b5045ff7ecf4cecebb7757b48",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6101\\CHECKPOINT.json": "272c451d971f07a522fb73a7c7c8029d855d2b23e4e173afcd9e2d374b393ed8",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6101\\RESULT.json": "4e938852d3adfa91568f9a0efe4188e9d6059965932ec847369ca430dfdee9d9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6102\\checkpoints\\checkpoint_03000.pt": "398acf57460c5e39d5c873ccbf3754cffadf0042a1397e5257ab3ee2f4328282",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6102\\CHECKPOINT.json": "96391217bc5398cc98fa157bb370d8ba60bdb73a92645e2399a155760300d4bc",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6102\\RESULT.json": "d25998390c3a6f9418d5bcb1f05bf03689c0b8bb14d8c8eb01e401cec52a3e93",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6101\\checkpoints\\checkpoint_03000.pt": "d9b6b9abcc6223cb60bc0c8ed8901325d3d0cb3fb5e2b7e6916614c5a4e6ed6b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6101\\CHECKPOINT.json": "5bb9bd0c788cd964c2793eecb121800143b9b9f18008416320a4435b09fa4ae0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6101\\RESULT.json": "16507ac378f39a6b21f57d1af4c16cba65b4bc1fcfbdcf03192e8c20a864cf4d",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6102\\checkpoints\\checkpoint_03000.pt": "6f51d22eb3ed4e11560643d18f39e6f2784c6e1c0090e5137d8e85ac1b05fd7e",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6102\\CHECKPOINT.json": "3e434743658611fd4f51239d062c65ca636218f34932baf48c26dc027fd01d43",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6102\\RESULT.json": "3192ab283d66a51da19c8c72d3637a81bcdbea364364639ec71ad0a6326ac3f6",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6101\\checkpoints\\checkpoint_03000.pt": "34561bf49f8e2b2a8faf79e70db0e21cad94fe90ead84a833dc02b2452756e36",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6101\\CHECKPOINT.json": "4be3830e946e95371fc026eb50e0280d4ad74ee4f97038ecc4d172500a2dfbcf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6101\\RESULT.json": "6e1645f57224b104614bbadc7bacafc269b34b68aa87244ac1b411c5a27f4d2c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6102\\checkpoints\\checkpoint_03000.pt": "e3b7634fa05c50bbadb34b95b1cb8a543fcf2ab59262565a0cfed301b1c22951",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6102\\CHECKPOINT.json": "0d7e43926e1a47347dc1a47161be2418842832f966519accc1991dc92335cb63",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6102\\RESULT.json": "af72bcb1e55260d26f65f75ffc09afa388977943eb8adeac295bec03661ef317",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6101\\checkpoints\\checkpoint_03000.pt": "fd35de55d8983b587ad517b45e29953110e8e25cf00a606c4ad126ed3700e1f0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6101\\CHECKPOINT.json": "f666eb19141f5be6ff197f2555115526c5833227e287498cd90a4a487e10d2be",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6101\\RESULT.json": "381328e8709c1ee934d9bfe36244421b0052179612851b2d6e2b754b9ecd23f4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6102\\checkpoints\\checkpoint_03000.pt": "ae4b3d79a4bd84e58542fdc6832a39a2edc49857b7a42b0e625d6dde3803dd79",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6102\\CHECKPOINT.json": "f95f7fdedf75e4c930ec3078797689c50b036fb9401781ddc7ff5e049c85de5e",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6102\\RESULT.json": "d3143e11d79d86cb4f74e455c2d5ba8aab7e94315c41845f4e2ca336a299a3d5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_supervised_fit_20261017.py": "62022d01ced7d70c1504b1d94ac45d4732463694424817ea955b29e436eab9d2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_full_cost_20261017.py": "27060bd58678fc8f3703a5e18499e69bfc198a5a378201409479a0bbbbb5889d",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_recovery_20261017.py": "4a0620a68ae7a8a67e39eb1f3356b8fa6921b9029e7847e3094febc1054cd775",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\scripts\\run.ps1": "0ec33b7752b048fc0de2c8907d0584361c4a1ca2c8b4a976eea75e2212239b44",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\CONTRACT_FROZEN.json": "672331019e345479e252042fccb258cc6baaffe2a140b02f6a2840976ab5ab5f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261017_readout_pilot_preparation\\FULL_CACHE_CONTRACT.json": "993eec3bb0db650cd38d3608db0b33179c31876275fd0dc442fd7caac9c3bf2f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_full_cost_20261017\\FULL_CACHE_RESULT.json": "4d8cb9e3ebfae79c4005f792a1efb33a8e83e8b6e626c2639e0810f8a73d3cbb",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_recovery_audit_20261017\\NUMERICAL_IDENTITY.json": "7537fdcf434f32e0a9b9714a004f5a54e8a7f00f26816f87bf5bdb9e629cab4d",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\lerobot\\policies\\diffusion\\modeling_diffusion.py": "3692491e0306bb505465c4ac76de3cce6e4a0ff5cd900b26b4c4c1e3ab7261a4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_formal_pilot_20261017.py": "582f5a7c4b421d1182166ad85684052577f994111965422414dcbc611f29b778",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\061ed52fe7fc7b2ed338372b02ceaa3df0032f8cd1b747fe853c4b84ee60c824\\action_xy.npy": "7cb77756a0f9764f53b8336e0329d53b4c477806f8867481b42fec71163b7056",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\1208249d007021f1c744fbbb03f3f36dfff7cab6a607b0a82c36b36e9462b19e\\action_xy.npy": "944916f8f5130a56d47eb48dea774933be4e1a8f6d4abdad1e13b867caabdb8b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\138e8d1cf0f6b1690d63d4f08d25d73f9e37f38c93fcfa222c5f53f9497ffdb8\\action_xy.npy": "420a58c81dd575251bf509b85ef65e43e0dbf5c7220e911ce32c84722541cee5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\14857642517b1220a1c1d95674323034ea86ce8ec1c66dc418a98e38edb2db2a\\action_xy.npy": "cff68cf3b471aa44a98dffc9d9a47219dd8de862e0b40c9c708f158ac0182e50",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\1a1ef922585ae228564098009eda8b7382da4ce89f9446d6e5aa10ac56850c66\\action_xy.npy": "c785e4702bcf057dc580ef9c89473854e264170af88b75cdab569c545e873494",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\24f54cfd17bc2d5127355a720afff0cb5ccebf891071b32151b0615a3e4d1427\\action_xy.npy": "c461e66c457a842899c2751a18fb7c521dabf719b49258bde6c80d6f0ea9eb32",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2\\action_xy.npy": "38b111067a571261f8afa3d42c161489331be95c58207e1937853c9e1036be17",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\46b63f137de96979c01c7bff1077ebcbe4833b7464a5d01fed7d83451409b616\\action_xy.npy": "8e56f87d9093bc861eea3942f5414997c21fe5fbdf0f50ba493972ace8c6e47e",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\46d2415d5b5bca22bf0befc84079d28cd500ea3dd746cdd4236f78ec7fa9a22e\\action_xy.npy": "e0d4474e6ddc9e87667cb460e99fddfeeac2755451e2f7657ac90961652cde9c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\47430c32b5a2bdc46e2135c888bbbdbef468573e524c3b8fe1e377bedbe74871\\action_xy.npy": "8d5ab452a564fc84cb698dcbada1d06f14cc356163da420a89fbb4358f8663f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81\\action_xy.npy": "5c7ce963fe806e24c1bf79f21e919cd18d96da5d4a43e21167570d7485474485",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b\\action_xy.npy": "c6f896334c875898096af5690615e86c098a29541d06db69aa25f59b79413305",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\5844b826f15cb8b71034420c2daae8c575e9357939c0a9476acb718dd72ece06\\action_xy.npy": "656c54ecb499ac0f5f83d6c19d9e59b5c8959cfe821db65d2ee927b5ec09ba4a",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\6ac0153afdf3968c0e6feb53b5eb1ee35077a14ce7734e9ac6d1fb21eda5a5c1\\action_xy.npy": "798f4b315b0fe3b32754505926bb511c38cef6404929dcba1994b5724ae4e45f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\6d8064f92b9fa20771159250a45fa92f035dda5e69b6524d2c2e45d49cbe942c\\action_xy.npy": "02555869593c98f0b6b62a9b3c46ca1a7a46fccf6d48ebae0664a2e06f409aac",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\86192324dc02a16024590e11c89d0956fcd753545c1897848aff402de3d796f5\\action_xy.npy": "ad6d42bfbfa1e5f2a01ed2f13cdfbba07b34a16338afb1e12e9990d5c9d292f3",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\9c8f52de6db4793a364f24532058b56005291d94e6d4f34065e51d0e8d8a978f\\action_xy.npy": "c61b62541c48c4bdf2b2a9b35efbf8b4d84bd6d2ac1833cf08e27623ee05b6e4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\a13879549195d4d94446970a2d0c1881b8c52aab3ff5bb1b9ef179a579d2a5e4\\action_xy.npy": "cabec4c87ff9ad4292a7937dd04eb3637e45886d4de092c48f13fd08239cd940",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\ba8c94789a635b5fc560dd0617243942e080078722eb0e78549b9e751bb7ddf0\\action_xy.npy": "7037123ff568d019b6b027e04be14c075c529a91e75122607d0152f4f6ae5e70",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad\\action_xy.npy": "93165dd6b328944d19d80ca0af1fba9c0e0ebbf4786996d6be9e13962e5f84c2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\e05d950e0528afd82b364001b593a24970646a620820548920f4eff7655b565a\\action_xy.npy": "1785556f55df9bba42f4d8baba70c7ea7207bf2eb9ff34d559f6a0b1a4f76ac3",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\e42dddc91b07ced8f18ba685edb7f24542068120e75f6b4bccd4d07022cbf8b3\\action_xy.npy": "440c06a487d79695b802686b187a1af565f9985972ba12f3d8f597aac8dff326",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\e7e0a03f3df4f6b5aa629ff62194961976c198e027410ebbe41c816be10db0ae\\action_xy.npy": "e6eb31b3af67b299518e33e558d5bfe7cb795a7186ed3015d19e8d9d99384c22",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\e9c1079c9c656074f4166806b9476e7f7bed2e214639f33f05b79358cf01beb9\\action_xy.npy": "78c02839a7d46e6b5f8e88a3ccb0f54909276a7b55f89ccbae078865d75890a3",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\415d7fdb03e60e848a8d3051bfd3750419faa42a95498d0b25cf69e565c9279e\\action_xy.npy": "7c075d7891684a65398db4e9dee3af6b9f49adb86329eaf5060aa462c771686c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\49c505550d69820da35791f8b3efd13a12d0d2d265c45c1d6cc6375e44a9d9e1\\action_xy.npy": "a1ccf8294706e223a3b69bc4fc6bb41a46d7584e5169a840bf9b6f45165ef512",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\6d270278b62e027164f9596efcf31011392d57ed05395328eaded437e03189e5\\action_xy.npy": "06a671c4f61c4debf120959942d8e4772f757223ce4a8c62ab008b8a2d26aac6",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\9dba5d25921832737097406c308c2b9e57640480017c74011e2f6828d5a72abf\\action_xy.npy": "dd9e81f0565e02d49ff1bb2be785561c0379922884829c016d4eefb29155eda1"
+  },
+  "supersedes_contract_sha256": "10a116d240ab5b1404012d71248dba815deef980bdee901fe5358f6cb49ab6d1",
+  "revision_reason": "c025 terminal-only fixes: seal after child/log close and receipt creation; allow designated terminal reserve use. No metrics, counts or endpoints changed; no inference yet.",
+  "preparation_conservative_charge_s": 30,
+  "execution_wall_cap_s": 570,
+  "cache_alignment": "Original exporter pinned source: frozen windows iterated in order and maps/states/labels appended together. Independently join every cached label to SHA-pinned source action sequence by episode_id/anchor; no backbone regeneration.",
+  "training_provenance": "Original train_model uses shared action_stats_6101 for every origin/readout/seed; build_head uses hidden256,H6XY. Shared head config asserts hidden256; saved tensors load strict and identity hashes match.",
+  "accounting": "Separate reservations/attempts and completed forwards; no refunds after attempted forward failure. Parent owns/kills/waits only its child at570seconds;30second conservative preparation charge retained.",
+  "additional_outputs": [
+    "PAIRED_TRAJECTORY_DIFFS.csv",
+    "paired_trajectory_heterogeneity",
+    "DISPATCH_RECEIPT.json"
+  ]
+}

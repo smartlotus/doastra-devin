@@ -1,0 +1,154 @@
+{
+  "status": "INCOMPLETE_SEMANTIC_LEDGER_NOT_CONFIRMATION_POOL",
+  "generated_local": "2026-10-15",
+  "purpose": "Record current L1 student636-related reset/state identities and prevent accidental reuse as independent confirmation.",
+  "records": [
+    {
+      "identity": "20300005",
+      "semantic_status": [
+        "TRAIN_USED",
+        "DEV_USED",
+        "EVAL_OPENED",
+        "ATTEMPTED"
+      ],
+      "scope": "student636_6101/student636_6102; Q1/Q2 teacher qualification and continuation; targeted correction training and known-state evaluation",
+      "sources": [
+        "plans/20261015_student636_targeted_correction/CONTRACT_FROZEN.json",
+        "plans/20261015_student636_teacher/CONTRACT_FROZEN.json",
+        "plans/20261014_teacher_state_effect/CONTRACT_R6.json",
+        "plans/20261014_teacher_state_effect/Q2_CONTRACT_R3.json"
+      ],
+      "source_sha256": {
+        "plans/20261015_student636_targeted_correction/CONTRACT_FROZEN.json": "6dc506eeda255cc9ce738bb9fc701fb3bc611de478f99a50b0be954708b50ffd"
+      }
+    },
+    {
+      "identity": "20292018",
+      "semantic_status": [
+        "DEV_USED",
+        "EVAL_OPENED",
+        "ATTEMPTED"
+      ],
+      "scope": "retention870 known-state evaluation; source coupled_6102_20292018_870",
+      "sources": [
+        "plans/20261015_student636_targeted_correction/CONTRACT_FROZEN.json",
+        "runs/coupled_goal_20261012/bank"
+      ],
+      "source_sha256": {
+        "plans/20261015_student636_targeted_correction/CONTRACT_FROZEN.json": "6dc506eeda255cc9ce738bb9fc701fb3bc611de478f99a50b0be954708b50ffd"
+      }
+    },
+    {
+      "identity": "20300014",
+      "semantic_status": [
+        "DEV_USED",
+        "EVAL_OPENED",
+        "ATTEMPTED",
+        "SOURCE_MANIFEST_MISSING"
+      ],
+      "scope": "historical recovery_learning_20261012 evaluation state candidate_6101|20300014|cut600",
+      "sources": [
+        "runs/recovery_learning_20261012/evaluation/RESULT.json"
+      ],
+      "source_sha256": {
+        "runs/recovery_learning_20261012/evaluation/RESULT.json": "954891f84a7c13078d251e7b88bdeb3d0399300420dc84eff01df3c35f55bfef"
+      }
+    },
+    {
+      "identity": "20292005",
+      "semantic_status": [
+        "DEV_USED",
+        "EVAL_OPENED",
+        "ATTEMPTED",
+        "SOURCE_MANIFEST_MISSING"
+      ],
+      "scope": "historical initial_block_20261012 evaluation state angular_6102",
+      "sources": [
+        "runs/initial_block_20261012/evaluation/RESULT.json"
+      ],
+      "source_sha256": {
+        "runs/initial_block_20261012/evaluation/RESULT.json": "6d0edaaad5df83075c9ac56fe2411d65f4ac75c7b672d2d4ade936fc91bf95fb"
+      }
+    },
+    {
+      "identity_set": "L1_20261012_result_observed_reset_ids",
+      "count": 105,
+      "semantic_status": [
+        "RESULT_OBSERVED",
+        "HISTORICAL_EVAL_OR_DEVELOPMENT",
+        "NOT_QUALIFIED_FOR_INDEPENDENT_POOL"
+      ],
+      "scope": "15 20261012 L1 result-bearing runs including paper-prior/sampler and recovery/development diagnostics",
+      "sources": [
+        "plans/20261015_student636_targeted_correction/L1_20261012_RESULT_HISTORY_SCAN_20261015.json"
+      ],
+      "note": "Every observed reset identity is conservatively excluded until manifest/state provenance is closed."
+    },
+    {
+      "identity_set": "F4_dense_cache_reset_ids",
+      "count": 27,
+      "identities": [
+        46000,
+        46001,
+        46002,
+        46003,
+        46005,
+        46010,
+        46011,
+        46013,
+        46016,
+        46017,
+        46019,
+        46020,
+        46021,
+        46023,
+        46024,
+        46025,
+        46026,
+        46027,
+        46028,
+        46029,
+        46030,
+        46032,
+        46033,
+        46034,
+        46035,
+        46037,
+        46039
+      ],
+      "semantic_status": [
+        "TRAIN_USED_OR_VALIDATION_USED",
+        "EVAL_SOURCE",
+        "NOT_QUALIFIED_FOR_INDEPENDENT_POOL"
+      ],
+      "scope": "F4 dense-cache groups mapped via FTE_SPLIT.json; 24 train groups and 4 validation groups plus recorded materialized group",
+      "sources": [
+        "runs/fte_bridge_20261007/FTE_SPLIT.json",
+        "runs/f4_learning_20261010/dense_cache/MANIFEST.json",
+        "plans/20261015_student636_targeted_correction/EXPERT_DENSE_CACHE_LINEAGE_CHECK_20261015.json"
+      ]
+    },
+    {
+      "identity_range": "20340001-20340020",
+      "semantic_status": [
+        "MENTIONED_ONLY_CANDIDATE_PROBE",
+        "NOT_RESERVED",
+        "NOT_QUALIFIED"
+      ],
+      "scope": "text-scan/audit proposal only; no execution evidence",
+      "sources": [
+        "plans/20261015_student636_targeted_correction/RESET_REGISTRY_TEXT_SCAN_20261015.json",
+        "plans/20261015_student636_targeted_correction/RESET_REGISTRY_AUTHORITY_AUDIT_20261015.json"
+      ]
+    }
+  ],
+  "limits": [
+    "This ledger is limited to current L1 student636-related sources and is not a global reset registry.",
+    "Historical runs, binary/external/runtime sources and simulator state identity still require authoritative coverage.",
+    "No confirmation pool is reserved or frozen; no experiment was launched.",
+    "Historical evaluation closure found 20300014 and 20292005; their source directories lack MANIFEST.json and remain ineligible for independent confirmation.",
+    "The 20261012 result scan adds 105 observed reset identities; the ledger now excludes them as a set pending provenance classification.",
+    "F4 dense-cache lineage adds 27 explicit train/validation reset identities; they remain excluded from any future confirmation pool."
+  ],
+  "next_gate": "Complete authoritative source coverage and physical-state mapping before selecting or freezing any independent reset pool."
+}

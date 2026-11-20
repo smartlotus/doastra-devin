@@ -1,0 +1,53 @@
+test_aligned_old_tail (test_tools.AlignmentTests.test_aligned_old_tail) ... ok
+test_continue_not_new_lane (test_tools.AlignmentTests.test_continue_not_new_lane) ... ok
+test_forced_new (test_tools.AlignmentTests.test_forced_new) ... ok
+test_future_unavailable (test_tools.AlignmentTests.test_future_unavailable) ... ok
+test_nan_rejected (test_tools.AlignmentTests.test_nan_rejected) ... ok
+test_negative_time_rejected (test_tools.AlignmentTests.test_negative_time_rejected) ... ok
+test_no_last_action_repeat (test_tools.AlignmentTests.test_no_last_action_repeat) ... ok
+test_no_plan (test_tools.AlignmentTests.test_no_plan) ... ok
+test_both_templates_block_launch (test_tools.ContractTests.test_both_templates_block_launch) ... ok
+test_both_templates_structural (test_tools.ContractTests.test_both_templates_structural) ... ok
+test_extra_key_rejected (test_tools.ContractTests.test_extra_key_rejected) ... ok
+test_frozen_document_only_fixture (test_tools.ContractTests.test_frozen_document_only_fixture) ... ok
+test_hash_format_rejected (test_tools.ContractTests.test_hash_format_rejected) ... ok
+test_missing_dependency_fields (test_tools.ContractTests.test_missing_dependency_fields) ... ok
+test_output_reserve_additive (test_tools.ContractTests.test_output_reserve_additive) ... ok
+test_receipt_tamper_blocked (test_tools.ContractTests.test_receipt_tamper_blocked) ... ok
+test_stale_proof_blocked (test_tools.ContractTests.test_stale_proof_blocked) ... ok
+test_stop_exists_blocked (test_tools.ContractTests.test_stop_exists_blocked) ... ok
+test_unknown_replay_forbidden (test_tools.ContractTests.test_unknown_replay_forbidden) ... ok
+test_denied_secret (test_tools.InventoryTests.test_denied_secret) ... ok
+test_denied_traversal (test_tools.InventoryTests.test_denied_traversal) ... ok
+test_large_not_partial_hash (test_tools.InventoryTests.test_large_not_partial_hash) ... ok
+test_missing (test_tools.InventoryTests.test_missing) ... ok
+test_no_overwrite (test_tools.InventoryTests.test_no_overwrite) ... ok
+test_output_escape (test_tools.InventoryTests.test_output_escape) ... ok
+test_symlink_escape (test_tools.InventoryTests.test_symlink_escape) ... ok
+test_text_hashed_unchanged (test_tools.InventoryTests.test_text_hashed_unchanged) ... ok
+test_mcnemar_exact (test_tools.PairedStatsTests.test_mcnemar_exact) ... ok
+test_mcnemar_invalid (test_tools.PairedStatsTests.test_mcnemar_invalid) ... ok
+test_mcnemar_large_balance (test_tools.PairedStatsTests.test_mcnemar_large_balance) ... ok
+test_mcnemar_no_discordance (test_tools.PairedStatsTests.test_mcnemar_no_discordance) ... ok
+test_mcnemar_symmetric (test_tools.PairedStatsTests.test_mcnemar_symmetric) ... ok
+test_missing_all_unknown (test_tools.PairedStatsTests.test_missing_all_unknown) ... ok
+test_missing_complete (test_tools.PairedStatsTests.test_missing_complete) ... ok
+test_missing_invalid (test_tools.PairedStatsTests.test_missing_invalid) ... ok
+test_missing_one_side (test_tools.PairedStatsTests.test_missing_one_side) ... ok
+test_power_invalid (test_tools.PairedStatsTests.test_power_invalid) ... ok
+test_power_table (test_tools.PairedStatsTests.test_power_table) ... ok
+test_wilson_full (test_tools.PairedStatsTests.test_wilson_full) ... ok
+test_wilson_rejects_invalid (test_tools.PairedStatsTests.test_wilson_rejects_invalid) ... ok
+test_wilson_symmetry (test_tools.PairedStatsTests.test_wilson_symmetry) ... ok
+test_wilson_zero (test_tools.PairedStatsTests.test_wilson_zero) ... ok
+test_dimensions (test_tools.ToleranceTests.test_dimensions) ... ok
+test_empty_positive_not_success (test_tools.ToleranceTests.test_empty_positive_not_success) ... ok
+test_nearest_not_mean (test_tools.ToleranceTests.test_nearest_not_mean) ... ok
+test_negative_hinge (test_tools.ToleranceTests.test_negative_hinge) ... ok
+test_only_positive (test_tools.ToleranceTests.test_only_positive) ... ok
+test_scale (test_tools.ToleranceTests.test_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.918s
+
+OK

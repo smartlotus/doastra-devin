@@ -1,0 +1,62 @@
+{
+  "status": "CAN_RESET_COMPONENT_R1_EXACT_GRANT_ISSUED_NOT_ALLOCATED",
+  "observed_at_utc": "2026-10-21T12:33:32.699834+00:00",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_RESET_COMPONENT_R1_CPU_20261021_001.json",
+  "ticket_sha256": "de326cc49e001fd034611ef40301d745a31f66f2adcaa38a6c175c7c94b6c41c",
+  "candidate_sha256": "1427e14b621394c819c93de4ff49d9789ff1893f9980cef3b6943447502873ab",
+  "source_count_verified": 25,
+  "actual_budget_decision": {
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.03567314658687,
+    "phase_baseline": 194.03567314658687,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "1.73432685341313",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "actual_account_sample": {
+    "observed_epoch": 1792585930.818457,
+    "balance_CU": 194.03567314658687,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "hardware": "STANDARD_CPU",
+        "owner": "UNKNOWN_DO_NOT_CLAIM_OR_STOP"
+      }
+    ]
+  },
+  "native": "NOT_RUN",
+  "old_existing_CPU_not_used": true,
+  "new_VM_by_public": 0,
+  "live_CLI_to_actual_guard": {
+    "exit_code": 0,
+    "sample": {
+      "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+      "sample_epoch": 1792586024.5100965,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+      "balance": 194.02901344898825,
+      "phase_baseline": 194.03567314658687,
+      "phase_drawdown": "0.00665969759862",
+      "historical_drawdown": "1.74098655101175",
+      "prior_attempt_costs_preserved": true,
+      "own_endpoint_fee": "UNKNOWN"
+    },
+    "decision": {
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+      "balance": 194.02901344898825,
+      "phase_baseline": 194.03567314658687,
+      "phase_drawdown": "0.00665969759862",
+      "historical_drawdown": "1.74098655101175",
+      "prior_attempt_costs_preserved": true,
+      "own_endpoint_fee": "UNKNOWN"
+    },
+    "sample_age": 0.05092453956604004
+  }
+}

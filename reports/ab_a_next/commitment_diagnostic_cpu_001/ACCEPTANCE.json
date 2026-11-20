@@ -1,0 +1,127 @@
+{
+  "status": "CPU_AUDIT_DURABLE_ARCHIVE_ACCEPTED",
+  "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+  "receipt": {
+    "schema": "cloud-direct-write-v1",
+    "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-a2-motion-diagnostic-20261117-001",
+      "kernel_id": 145502354,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+      "source_sha256": "c33bfded100866e7781f57d2ab90c1e95c5d1ff9fca5327a78f59a175dfd0d3e",
+      "automatic_replay": false,
+      "compact_names": [
+        "COMPUTE.json"
+      ],
+      "archive": {
+        "name": "doastra_ab_a_next_a2_commitment_diagnostic_20261117_001_8c6a055e46e54683.tar.gz",
+        "bytes": 31897,
+        "sha256": "8c6a055e46e54683b256894cd2a0547f292a09e4dd3f825391d312495eaf0731"
+      }
+    },
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "archive": {
+      "name": "doastra_ab_a_next_a2_commitment_diagnostic_20261117_001_8c6a055e46e54683.tar.gz",
+      "bytes": 31897,
+      "sha256": "8c6a055e46e54683b256894cd2a0547f292a09e4dd3f825391d312495eaf0731",
+      "files": [
+        {
+          "name": "INPUTS.json",
+          "bytes": 10725,
+          "sha256": "935a420fc2f20266e8e542040a086f0e6176e67f95c38fe7f7f2ccf5cd35bbd2"
+        },
+        {
+          "name": "SOURCES.xz",
+          "bytes": 9664,
+          "sha256": "ed71ebd469012891ef5b1361ff476c2daa23d00a35839f0f9969e599c2b8befc"
+        },
+        {
+          "name": "a2_commitment_diagnostic.py",
+          "bytes": 13687,
+          "sha256": "3ebede7947ec0be9a83152a4b5a3a3c9c8c0b1d36a6ad054e19a10bb3bd412da"
+        },
+        {
+          "name": "COMPUTE.json",
+          "bytes": 806,
+          "sha256": "6ae73201a7e286f5d600cc00b3e9c5042130e22ee8ea9b0d1acb94a71fdf0dfa"
+        },
+        {
+          "name": "MECHANISM_RESULT.json",
+          "bytes": 38179,
+          "sha256": "bbb97c17867347894d1bc5bf578c6fa0aabaf194cf490018c2d52e9f0b45ac28"
+        },
+        {
+          "name": "PAIR_DIAGNOSTICS.json",
+          "bytes": 61641,
+          "sha256": "1af46780c5ccd81f2d499ca9fb9ac35af8421ad4a44d7640017c30359a423216"
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 723,
+          "sha256": "ca1f50e1fe0f9ff54d5b29f55f3676618d436bb6ba798c91cefe65f4c17fa626"
+        }
+      ]
+    },
+    "uploaded": {
+      "name": "doastra_ab_a_next_a2_commitment_diagnostic_20261117_001_8c6a055e46e54683.tar.gz",
+      "bytes": 31897,
+      "sha256": "8c6a055e46e54683b256894cd2a0547f292a09e4dd3f825391d312495eaf0731",
+      "file_id": "1hV8rqX9mnlBmTF5mTi8csj4RBXLLj_X4",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "intended_file_id": "1hV8rqX9mnlBmTF5mTi8csj4RBXLLj_X4",
+    "compact_results": [
+      {
+        "name": "COMPUTE.json",
+        "bytes": 806,
+        "sha256": "6ae73201a7e286f5d600cc00b3e9c5042130e22ee8ea9b0d1acb94a71fdf0dfa"
+      }
+    ],
+    "status": "FULL_BYTE_SHA256_PASS",
+    "automatic_replay": false,
+    "provider_mutations": 1,
+    "scientific_calls": 0
+  },
+  "publisher": {
+    "github_run": 43987864177,
+    "head": "93f1f3b5d05324340d24c14a03605ce5e8f97c1d",
+    "branch": "codex/ab-a-next-transfer-a1_1794875280293193400"
+  },
+  "audit_compute": {
+    "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+    "source_sha256": "3ebede7947ec0be9a83152a4b5a3a3c9c8c0b1d36a6ad054e19a10bb3bd412da",
+    "pins_sha256": "935a420fc2f20266e8e542040a086f0e6176e67f95c38fe7f7f2ccf5cd35bbd2",
+    "python": "3.13.18",
+    "active_seconds": 41.848110065000014,
+    "native_calls": 0,
+    "model_loads": 0,
+    "policy_queries": 0,
+    "optimizer_updates": 0,
+    "new_Y_labels": 0,
+    "automatic_replay": false,
+    "error": null,
+    "completed_sources": [
+      "ab_a_next_a2_scoped_pilot_20261116_s01",
+      "ab_a_next_a2_scoped_pilot_20261116_s02",
+      "ab_a_next_a2_scoped_pilot_20261116_s03",
+      "ab_a_next_a2_scoped_pilot_20261116_s04",
+      "ab_a_next_a2_scoped_pilot_20261116_s05",
+      "ab_a_next_a2_scoped_pilot_20261116_s06",
+      "ab_a_next_a2_scoped_pilot_20261116_s07",
+      "ab_a_next_a2_scoped_pilot_20261116_s08"
+    ],
+    "status": "CPU_COMPUTED_DURABLE_UPLOAD_PENDING",
+    "archive": {
+      "name": "doastra_ab_a_next_a2_commitment_diagnostic_20261117_001_8c6a055e46e54683.tar.gz",
+      "bytes": 31897,
+      "sha256": "8c6a055e46e54683b256894cd2a0547f292a09e4dd3f825391d312495eaf0731"
+    },
+    "durable_accepted": false
+  },
+  "scientific_acceptance": false,
+  "automatic_replay": false,
+  "local_archive_download": false,
+  "temporary_secret_removed": true
+}

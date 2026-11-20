@@ -1,0 +1,15 @@
+{
+  "observed_at_utc": "2026-10-21T05:40:45.581417+00:00",
+  "offline_exit": 0,
+  "output": "test_actual_old_and_new_proxy_suffixes_need_exact_inventory_url (test_shared_drive.Tests.test_actual_old_and_new_proxy_suffixes_need_exact_inventory_url) ... ok\ntest_deadline_hierarchy_and_remaining_original_lease (test_shared_drive.Tests.test_deadline_hierarchy_and_remaining_original_lease) ... ok\ntest_drive_existing_scope_only (test_shared_drive.Tests.test_drive_existing_scope_only) ... ok\ntest_http_failure_is_stage_bound_and_redacted (test_shared_drive.Tests.test_http_failure_is_stage_bound_and_redacted) ... ok\ntest_one_small_write_readback_and_uncertain_write_never_reposted (test_shared_drive.Tests.test_one_small_write_readback_and_uncertain_write_never_reposted) ... ok\ntest_only_exact_mount_ast_rewritten (test_shared_drive.Tests.test_only_exact_mount_ast_rewritten) ... ok\ntest_process_local_adapter_restores_original_functions_on_failure (test_shared_drive.Tests.test_process_local_adapter_restores_original_functions_on_failure) ... ok\ntest_provider_response_bound (test_shared_drive.Tests.test_provider_response_bound) ... ok\ntest_service_disabled_is_not_api_success_and_cannot_be_promoted_by_exit_zero (test_shared_drive.Tests.test_service_disabled_is_not_api_success_and_cannot_be_promoted_by_exit_zero) ... ok\ntest_three_propagation_stages_no_authuser_or_headers_changed (test_shared_drive.Tests.test_three_propagation_stages_no_authuser_or_headers_changed) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK\n",
+  "source_sha256": {
+    "finish_delivery.py": "1692f99d1574b13de2a20560291c4c1cdbd307820f64a70ec3908a42a024e55d",
+    "mount_compat.py": "bd324df6d385d42d9b1faa9ca606e6451820ccec54ebb21195548cafc70bc121",
+    "provider_probe.py": "7f6730c1735123ed43708ecbb594115364eec88fbdb2d18cf6f6b3e4b8c67718",
+    "test_shared_drive.py": "866dcd5167bf245e4b94df459c9db17c4f1a0903e13513435d8335fd9960bbb5"
+  },
+  "actual_adapter_mount_tested": false,
+  "vm_allocations": 0,
+  "native_calls": 0,
+  "full_training_restore_tested": false
+}

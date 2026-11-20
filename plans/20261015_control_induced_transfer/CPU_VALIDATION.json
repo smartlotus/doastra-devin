@@ -1,0 +1,20 @@
+{
+  "status": "PASS_CPU_PROTOCOL_AND_FAKE_NATIVE_ENTRY",
+  "tests_passed": 15,
+  "command": "C:/Users/28389/anaconda3/python.exe -B -m unittest discover -s tests -p test_control_induced*.py -q",
+  "observed_utc": "2026-10-15T09:03:28.679422+00:00",
+  "sources": {
+    "research/control_induced_transfer/native_entry.py": "c98084e4a3118f3817ac7e5fd5eb85ad12abde0b5859e378de3c53012263d409",
+    "research/control_induced_transfer/prepare.py": "260b169282ae78d392dc0ed37c9cd87832b452a530d2447fa66676196f4abe44",
+    "research/control_induced_transfer/protocol.py": "e5f03ef9e8eb6cfe2dafb7232a60242c7f8371d62bd772e5081827a141eafb92",
+    "research/control_induced_transfer/__init__.py": "9db9203f6451160c110bb159ccd65f0a5d7c1e8f22a890b854073e2aeb665644",
+    "tests/test_control_induced_transfer_protocol.py": "cbf561c9bc30f3d853c3cca5c72fe38f97ad92f98f9ceda5923f845072812f71",
+    "tests/test_control_induced_native_entry.py": "807d155403efb251a18db74619e0c35d0434279b973195e243a06b26061fcbbc"
+  },
+  "actual_gpu_native_qualification": false,
+  "new_model_forward": 0,
+  "new_teacher_query": 0,
+  "new_training": 0,
+  "new_reset": 0,
+  "limits": "Fake-native tests establish refusal/restoration logic only;not actual MuJoCo/CUDA/pixel identity,worker lifecycle or launch readiness."
+}

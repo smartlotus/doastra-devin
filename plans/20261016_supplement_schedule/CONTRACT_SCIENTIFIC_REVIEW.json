@@ -1,0 +1,317 @@
+{
+  "schema": "C009-supplement-stream-swap-scientific-review-v1",
+  "status": "FROZEN_FOR_SCIENTIFIC_REVIEW",
+  "execution_enabled": false,
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "question": "Do parent-specific continuation retention contrasts persist under only a supplementary sampling stream swap?",
+  "arms": [
+    {
+      "parent_seed": 6101,
+      "source": {
+        "run": "runs/coupled_learning_20261012/training/candidate_6101",
+        "checkpoint": "runs/coupled_learning_20261012/training/candidate_6101/checkpoints/update_000200_1791784154944375400.pt",
+        "sha256": "5ea7e570a7cacfecf7d1b676b70f502d9d17bc05758938f5423de619e04ec3be",
+        "adamw_steps": 3600,
+        "sampler_streams": [
+          "angular",
+          "coupled",
+          "late",
+          "original"
+        ],
+        "head_tensor_shapes": {
+          "net.0.weight": [
+            256,
+            266
+          ],
+          "net.0.bias": [
+            256
+          ],
+          "net.1.weight": [
+            256
+          ],
+          "net.1.bias": [
+            256
+          ],
+          "net.3.weight": [
+            256,
+            256
+          ],
+          "net.3.bias": [
+            256
+          ],
+          "net.4.weight": [
+            256
+          ],
+          "net.4.bias": [
+            256
+          ],
+          "net.6.weight": [
+            12,
+            256
+          ],
+          "net.6.bias": [
+            12
+          ]
+        },
+        "n31_historical_successes": 11,
+        "n31_historical_n": 20
+      },
+      "data_arm": "control",
+      "original_supplement_rng_seed": 506101,
+      "alternate_supplement_rng_seed": 506102,
+      "updates": 200,
+      "initial_optimizer_steps": 3600,
+      "final_optimizer_steps": 3800
+    },
+    {
+      "parent_seed": 6101,
+      "source": {
+        "run": "runs/coupled_learning_20261012/training/candidate_6101",
+        "checkpoint": "runs/coupled_learning_20261012/training/candidate_6101/checkpoints/update_000200_1791784154944375400.pt",
+        "sha256": "5ea7e570a7cacfecf7d1b676b70f502d9d17bc05758938f5423de619e04ec3be",
+        "adamw_steps": 3600,
+        "sampler_streams": [
+          "angular",
+          "coupled",
+          "late",
+          "original"
+        ],
+        "head_tensor_shapes": {
+          "net.0.weight": [
+            256,
+            266
+          ],
+          "net.0.bias": [
+            256
+          ],
+          "net.1.weight": [
+            256
+          ],
+          "net.1.bias": [
+            256
+          ],
+          "net.3.weight": [
+            256,
+            256
+          ],
+          "net.3.bias": [
+            256
+          ],
+          "net.4.weight": [
+            256
+          ],
+          "net.4.bias": [
+            256
+          ],
+          "net.6.weight": [
+            12,
+            256
+          ],
+          "net.6.bias": [
+            12
+          ]
+        },
+        "n31_historical_successes": 11,
+        "n31_historical_n": 20
+      },
+      "data_arm": "candidate",
+      "original_supplement_rng_seed": 506101,
+      "alternate_supplement_rng_seed": 506102,
+      "updates": 200,
+      "initial_optimizer_steps": 3600,
+      "final_optimizer_steps": 3800
+    },
+    {
+      "parent_seed": 6102,
+      "source": {
+        "run": "runs/coupled_learning_20261012/training/candidate_6102",
+        "checkpoint": "runs/coupled_learning_20261012/training/candidate_6102/checkpoints/update_000200_1791784176393550500.pt",
+        "sha256": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4",
+        "adamw_steps": 3600,
+        "sampler_streams": [
+          "angular",
+          "coupled",
+          "late",
+          "original"
+        ],
+        "head_tensor_shapes": {
+          "net.0.weight": [
+            256,
+            266
+          ],
+          "net.0.bias": [
+            256
+          ],
+          "net.1.weight": [
+            256
+          ],
+          "net.1.bias": [
+            256
+          ],
+          "net.3.weight": [
+            256,
+            256
+          ],
+          "net.3.bias": [
+            256
+          ],
+          "net.4.weight": [
+            256
+          ],
+          "net.4.bias": [
+            256
+          ],
+          "net.6.weight": [
+            12,
+            256
+          ],
+          "net.6.bias": [
+            12
+          ]
+        },
+        "n31_historical_successes": 10,
+        "n31_historical_n": 20
+      },
+      "data_arm": "control",
+      "original_supplement_rng_seed": 506102,
+      "alternate_supplement_rng_seed": 506101,
+      "updates": 200,
+      "initial_optimizer_steps": 3600,
+      "final_optimizer_steps": 3800
+    },
+    {
+      "parent_seed": 6102,
+      "source": {
+        "run": "runs/coupled_learning_20261012/training/candidate_6102",
+        "checkpoint": "runs/coupled_learning_20261012/training/candidate_6102/checkpoints/update_000200_1791784176393550500.pt",
+        "sha256": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4",
+        "adamw_steps": 3600,
+        "sampler_streams": [
+          "angular",
+          "coupled",
+          "late",
+          "original"
+        ],
+        "head_tensor_shapes": {
+          "net.0.weight": [
+            256,
+            266
+          ],
+          "net.0.bias": [
+            256
+          ],
+          "net.1.weight": [
+            256
+          ],
+          "net.1.bias": [
+            256
+          ],
+          "net.3.weight": [
+            256,
+            256
+          ],
+          "net.3.bias": [
+            256
+          ],
+          "net.4.weight": [
+            256
+          ],
+          "net.4.bias": [
+            256
+          ],
+          "net.6.weight": [
+            12,
+            256
+          ],
+          "net.6.bias": [
+            12
+          ]
+        },
+        "n31_historical_successes": 10,
+        "n31_historical_n": 20
+      },
+      "data_arm": "candidate",
+      "original_supplement_rng_seed": 506102,
+      "alternate_supplement_rng_seed": 506101,
+      "updates": 200,
+      "initial_optimizer_steps": 3600,
+      "final_optimizer_steps": 3800
+    }
+  ],
+  "original_four_sampler_streams": "restore exact source states without changes",
+  "global_rng": "restore exact source Python/NumPy/Torch/CUDA states",
+  "mixture": {
+    "dense": 192,
+    "old_late": 96,
+    "angular": 48,
+    "coupled": 48,
+    "supplement": 96
+  },
+  "caps": {
+    "optimizer_attempts": 800,
+    "live_controls": 520,
+    "live_substeps": 26000,
+    "student_calls": 88,
+    "native_restores": 8,
+    "backends": 16,
+    "encoder_loads": 8,
+    "rendered_pairs": 528,
+    "resets": 0,
+    "conditioning_windows": 0,
+    "expert_attempts": 0
+  },
+  "seconds_cap": 1200,
+  "phase_seconds": {
+    "training": 600,
+    "retention": 600
+  },
+  "native_cut": 870,
+  "absolute_horizon": 1000,
+  "success_distance": 0.015,
+  "success_yaw_deg": 5.0,
+  "logical_storage_cap_bytes": 536870912,
+  "safe_unit_write_bytes": 268435456,
+  "free_floor_bytes": 536870912,
+  "independently_sampled_training_seeds": 0,
+  "new_roots": 0,
+  "new_home_evaluations": 0,
+  "decision_rules": "SCIENTIFIC_REVIEW.md registered branches1-6",
+  "inputs": {
+    "plans/20261016_cohort_completion/CONTRACT_FROZEN.json": "0fa040e844c89485d34a5398a14aa01dcb8c273e5a63275f9e4a3109d88f3eac",
+    "plans/20261016_retention_parent/CONTRACT_FROZEN.json": "6a154cda18782f1e0725a07b7b5e754b60aca6a7cc027721ab991c94e571f3b3",
+    "plans/20261016_supplement_schedule/SCIENTIFIC_REVIEW.md": "462ea41593a863c9b6b3037ecb965d88e23bacf6abf5e4d9d98b9f30eb09a500",
+    "reports/l1_coordination_20261016/C007_RESULT.md": "f4188c7d1431960c17467b1c000012d6660b8392ac7a96170533b071723fb774",
+    "reports/l1_coordination_20261016/C008_RESULT.md": "efba3c7e7b9ff02690eeee60eabf0108be9a9202d96e30b38d5660ed8ec2d4a5",
+    "reports/retention_parent_20261016/RESULT_RECOMPUTATION.json": "4fd01ecd86486b3e75c672293d76dbfbc6bdacfc2a417a1bdeb7a0b756ac16df",
+    "research/multiroot_correction/selection.py": "7eaf902698918e22ed7a27de0c2c17e953abd7fe8e285128aa7763dc895a6329",
+    "research/multiroot_correction/training.py": "5fbed2dfd72a500fe573604a5d985ad47b7f5097b36f914c9e747b3b01145ad3",
+    "research/recovery_learning/training.py": "2c324f86b87025d630d13dc34c1fda40ad354d598c5295130acd24502f5ab7ee",
+    "runs/angular_supervision_20261012/features/FEATURES.npz": "ff1f16437c196deed1ff7ebe6b22d2d10ad6d92483f0e261053db8ba35132ac4",
+    "runs/angular_supervision_20261012/features/RESULT.json": "e4f67a1ea016115a60a223c5f07fc6e9ca0b6f37d73aa961917a089bb50c5ed2",
+    "runs/cohort_completion_20261016/EVALUATION_RESULT.json": "e2c772bfebfaa54deae0623c02ccb400f009512aa4c698a99b27f17b72a4550a",
+    "runs/cohort_completion_20261016/training/candidate_6101/CHECKPOINT.json": "96afdd5cc3ef9d70388abe4403b0a4113ba09cd55e806e91e0bd36dd7b03ae07",
+    "runs/cohort_completion_20261016/training/candidate_6101/checkpoints/update_000200_1792141814646325000.pt": "cfda68af80d1021277eb23bc1f977c319866f1830b707f933ddf7e1aae2bb0dc",
+    "runs/cohort_completion_20261016/training/candidate_6102/CHECKPOINT.json": "00babeec255e0957e0f0763a1c221879910ffb501678fc5f8a2fbc761d10ac0e",
+    "runs/cohort_completion_20261016/training/candidate_6102/checkpoints/update_000200_1792141819920523200.pt": "9b2eae91c21c5e27b13bbe730a412b2de6dcee27c039f3cc878f596ec42dcf9d",
+    "runs/cohort_completion_20261016/training/control_6101/CHECKPOINT.json": "8106fc56c4fe5f4090abbb61680a1d40f3b2dd9ed63ad8eb41ab798ec434b49c",
+    "runs/cohort_completion_20261016/training/control_6101/checkpoints/update_000200_1792141810244972900.pt": "bcad3a8ae1c25676b725cd59588225a9dfafcdecaad4829963ae21e938f47cc5",
+    "runs/cohort_completion_20261016/training/control_6102/CHECKPOINT.json": "85941438d39c87e98a33edbef116b847a47761ddb753c7b35a522758ca764df4",
+    "runs/cohort_completion_20261016/training/control_6102/checkpoints/update_000200_1792141833359844200.pt": "cf77c207db0fe8f2e754dbf5a0fad711eb805d1d1412679298107c1ba484109e",
+    "runs/cohort_completion_20261016/units/feature_pool/34627e3242f2ca21f540951cb5376600aebba58675654dd5f61e860c6948bffa.json": "11553dbcae591821f932bbde2a4d58652886fa1122c9a9674cd7f89b765f5762",
+    "runs/cohort_completion_20261016/units/feature_pool/34627e3242f2ca21f540951cb5376600aebba58675654dd5f61e860c6948bffa.npz": "0f41a7de37ee47e2fcb97b3c320b6268991b9066a59f689d8e1672f1f9d42a7d",
+    "runs/coupled_learning_20261012/features/FEATURES.npz": "d612747cff19e941462351e6fca17236155cef3c9295b847fcf1dd1ba7fcf2d1",
+    "runs/coupled_learning_20261012/features/RESULT.json": "8cdba411cbd1ff6d83e0a0c523d3cec7ab46ab2a1f15187441a8d166709cf4ee",
+    "runs/coupled_learning_20261012/training/candidate_6101/checkpoints/update_000200_1791784154944375400.pt": "5ea7e570a7cacfecf7d1b676b70f502d9d17bc05758938f5423de619e04ec3be",
+    "runs/coupled_learning_20261012/training/candidate_6102/checkpoints/update_000200_1791784176393550500.pt": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4",
+    "runs/fte_bridge_20261007/ACTION_STATS.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "runs/fte_bridge_20261007/FTE_SPLIT.json": "07d4456aeab24700d4ab1ec0dd8373d6cf88df5083db9272d538ab88491f065b",
+    "runs/fte_bridge_20261007_dev/RESETS_MATERIALIZED.json": "fe2d5f52bf5b44a0c6c2e32bf8e3191a369b037870b928e9b9795694286c2c09",
+    "runs/fte_bridge_20261007_dev_r2/RESETS_MATERIALIZED.json": "fe2d5f52bf5b44a0c6c2e32bf8e3191a369b037870b928e9b9795694286c2c09",
+    "runs/matched_terminal_20261012/features/FEATURES.npz": "59a8eafa8bb0083a950dc0de8ebd188b58f2abd17fae3a883ae3fee3cb66e183",
+    "runs/matched_terminal_20261012/features/RESULT.json": "568ad3ccf2d05f740a2443f8f60d901b570114f266143c7feb99692835e65b2f",
+    "runs/partial_recovery_eval_20261016/units/native_entries/b6a772b2c7a3d65d8f843393cd76d39fc6d2d4bbacb16955c45660fd6f6268bc.json": "5b7189e23b12516cfcf33b0256bda513d1c263a05feedad2663d635051bc814c",
+    "runs/partial_recovery_eval_20261016/units/native_entries/b6a772b2c7a3d65d8f843393cd76d39fc6d2d4bbacb16955c45660fd6f6268bc.npz": "39ec1118289925a5ff72301e20e179f853833984096890d7520c414c3209b3c6"
+  },
+  "limits": "One sentinel and two already trained parents. Tests only supplementary schedule sensitivity; cannot identify all training randomness or broad generalization.",
+  "digest": "3c1aa5f86e9e7852eac66592be3080ae12b7134a9feb97d99334a2bbcccd55b7"
+}

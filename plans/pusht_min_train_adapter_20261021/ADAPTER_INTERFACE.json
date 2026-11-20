@@ -1,0 +1,62 @@
+{
+  "status": "SUPERSEDED_UNRUN_BY_PUSHT_MIN_TRAIN_NEW_AUTHORITY",
+  "scope_authorized_now": {
+    "VM": 0,
+    "native": 0,
+    "GPU": 0,
+    "optimizer_updates": 0
+  },
+  "input_interface": "research.pusht_min_train_adapter_20261021.input_interface.open_input",
+  "checkpoint_accounting": "research.pusht_min_train_adapter_20261021.input_interface.bind_checkpoint_accounting",
+  "reuse": {
+    "model_constructor": "research.pusht_act_pool_20261021.portable_unit.vendor_act.make_model",
+    "optimizer": "vendor_act.optimizer_and_scheduler(updates=5000); horizon unchanged, not5000 executed updates",
+    "payload": "portable_unit.state.payload; bind engineering counts afterwards",
+    "save": "portable_unit.state.save(local_step2.pt)",
+    "restore": "portable_unit.state.restore; strict=True model loading",
+    "compare": "portable_unit.state.fingerprint(model/optimizer/scheduler/rng/sampler) plus next-input SHA and finite metrics"
+  },
+  "do_not_reuse_unchanged": [
+    "vendor_act.update:4forwards per optimizer violates total forwardcap4",
+    "train_worker.qualify-start/resume:cut1/replay2 and3physicalupdates differs from newcut2/replay3/4physical",
+    "state.payload sampled_windows=step*16 must bindMIN batch4",
+    "formal validate_selection and24/96 stats are not satisfied by engineering one-root case"
+  ],
+  "stage_A": {
+    "optimizer_steps": [
+      1,
+      2,
+      3
+    ],
+    "local_checkpoint_after_step": 2,
+    "reference_step3": "Only full-state fingerprints/metrics/next-input receipt; no second recovery generation required"
+  },
+  "stage_B": {
+    "new_process_same_VM": true,
+    "restore_local_checkpoint_step": 2,
+    "optimizer_steps": [
+      3
+    ],
+    "physical_updates": 1
+  },
+  "predeclared_comparison": {
+    "model_optimizer_scheduler_rng_sampler": "EXACT_FINGERPRINT",
+    "same_next_input": "EXACT_BYTE_SHA",
+    "loss": "EXACT_FP32_SAME_VM; tolerance0, no post-result relaxation",
+    "elapsed_time": "EXCLUDED_FROM_EQUALITY"
+  },
+  "planned_generated_recovery_points": [
+    "local_step2.pt with complete model/optimizer/scheduler/RNG/cursor/identities; scalerNone"
+  ],
+  "terminal_persistence": "One bounded final archive with local_step2.pt/reference3/replay3/inputs/source/environment/logs; independent provider readback, then exactVM release; reuse validated Smol MIN finalization",
+  "not_in_scope": [
+    "New full trainer/deployment framework",
+    "CrossVM restore",
+    "Natural credential expiry/periodicrenewal tests",
+    "250/1000/formal5000 training or nativeeval",
+    "New cloud resource assignment"
+  ],
+  "external_dependency": "Original Smol owner MINIMAL_TRAINING_LOOP_PASS and concrete reusable runner/persistence interface; then migrate only ACT-specific deltas",
+  "previous_status": "ADAPTATION_ONLY_WAIT_FOR_SMOL_MIN_TRAIN_RESULT",
+  "current_contract": "plans/pusht_min_train_20261021/CONTRACT.json"
+}

@@ -1,0 +1,28 @@
+{
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_vm_loss_recovery_20261024\\run001",
+  "controller_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pusht_vm_loss_recovery_20261024\\entry.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pusht_vm_loss_recovery_20261024\\HOST_BINDING_FINAL.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\old\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\resource_tickets\\ACT_VM_LOSS_STEP250_CPU_20261024_001.json"
+  ],
+  "closeout_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pusht_vm_loss_recovery_20261024\\entry.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pusht_vm_loss_recovery_20261024\\HOST_BINDING_FINAL.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\old\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\resource_tickets\\ACT_VM_LOSS_STEP250_CPU_20261024_001.json",
+    "--closeout"
+  ],
+  "cwd": "C:\\Users\\28389\\Desktop\\doastraforgpt",
+  "credential_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_vm_loss_recovery_20261024\\.private\\attempt001\\CONTROL_EXPIRY.json",
+  "stop_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_vm_loss_recovery_20261024\\run001\\STOP",
+  "safety_reserve_seconds": 900,
+  "stop_grace_seconds": 600,
+  "closeout_timeout_seconds": 120
+}

@@ -1,0 +1,291 @@
+{
+  "status": "USER_STATUS_CHECK_MAINLINE_COMPATIBILITY_STOP_B1_OWNER_LOSS_B2_PARTIAL_RECEIVED",
+  "observed_at_utc": "2026-10-21T02:10:27+00:00",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "f4a3357d-9896-4115-bb79-df5766d0f845:1",
+          "revision": 1,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c27-ea7e-7032-9902-44dc83d1d677",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547482,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_096775a1973ac00f016ad81dab069c8190a17acbad557436b1",
+          "latestAssistantMessage": {
+            "id": "msg_096775a1973ac00f016ad81dab069c8190a17acbad557436b1",
+            "turnId": "01a15c27-ea7e-7032-9902-44dc83d1d677",
+            "phase": "commentary",
+            "text": "收到，我会复用这一个 Chrome 连接。离线证据还定位到一个关键点：旧归档第 1 帧中的关节位置与派生物体位置本身就有微小差异，且该差值与此次恢复检查一致。这支持“步进后的状态记录与重新计算的派生状态时序不同”这一解释；它还不足以证明修复后兼容，原失败门仍保持失败。"
+          },
+          "latestToolMarkerId": "exec-fff5bd07-e553-4db2-9eb5-9073973df54e",
+          "latestToolMarker": {
+            "id": "exec-fff5bd07-e553-4db2-9eb5-9073973df54e",
+            "turnId": "01a15c27-ea7e-7032-9902-44dc83d1d677",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "27af2121-07c1-48bb-87bd-d3286fcc30c9:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c28-a9ff-7033-9c1c-82e7ecd31659",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547531,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad81dbad8bc819e84a3ce779353662d",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad81dbad8bc819e84a3ce779353662d",
+            "turnId": "01a15c28-a9ff-7033-9c1c-82e7ecd31659",
+            "phase": "commentary",
+            "text": "同一个重连请求已恢复，原支线1网页对话已接通。我现在把最终审计和技术终态交回原规划端，重点核查：71条数据可支持什么结论，以及下一步应如何区分进程退出机制。"
+          },
+          "latestToolMarkerId": "exec-f8ee14d4-c27d-46e1-8fc2-93f5a1940799",
+          "latestToolMarker": {
+            "id": "exec-f8ee14d4-c27d-46e1-8fc2-93f5a1940799",
+            "turnId": "01a15c28-a9ff-7033-9c1c-82e7ecd31659",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5c5bff87-3266-44e7-8c15-6893c6a91bca:1",
+          "revision": 1,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c28-d72a-79a3-a591-266cf6e82cf6",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547542,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0115aa0597853035016ad81d976f70819aa3dc2e884321b8f6",
+          "latestAssistantMessage": {
+            "id": "msg_0115aa0597853035016ad81d976f70819aa3dc2e884321b8f6",
+            "turnId": "01a15c28-d72a-79a3-a591-266cf6e82cf6",
+            "phase": "commentary",
+            "text": "真实封包已收到：B2_PARTIAL_PARENT_DELIVERY.json明确标注71条、仅作阶段诊断、完整120条数据未准入，并保留100次尝试的全部处置。 我会保留原完整90条入口，使用一个明确的部分批次入口读取这个指针，再交给现有来源准入和增量处理器处理。"
+          },
+          "latestToolMarkerId": "exec-d9b0ed66-765d-4446-b21b-d401427c75dc",
+          "latestToolMarker": {
+            "id": "exec-d9b0ed66-765d-4446-b21b-d401427c75dc",
+            "turnId": "01a15c28-d72a-79a3-a591-266cf6e82cf6",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "12d0df06-b68e-4fb1-ae3e-60183d33ddda:1",
+          "revision": 1,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c29-1716-7021-8f43-90557515a1ae",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547559,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad81dc08128819d8e769569cc1db79c",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad81dc08128819d8e769569cc1db79c",
+            "turnId": "01a15c29-1716-7021-8f43-90557515a1ae",
+            "phase": "commentary",
+            "text": "网页 006 已选择先执行 C1 先决诊断包：新 VM 恢复、真实编译与计数、六个固定状态的图像检查，以及 14 个控制语义校准。完整历史动作重放仍需另行解决。接下来我会把每个校准条件的起点恢复方式和调用预算写成执行代码，避免累积状态影响结果。"
+          },
+          "latestToolMarkerId": "exec-6d44f339-b771-4173-b65e-8c116f97af41",
+          "latestToolMarker": {
+            "id": "exec-6d44f339-b771-4173-b65e-8c116f97af41",
+            "turnId": "01a15c29-1716-7021-8f43-90557515a1ae",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5c828f7c-5b7b-4718-9259-1ed2d150fc48:1",
+          "revision": 1,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c29-e0a5-72a1-b39f-ea933d77de8c",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547610,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "call_a2e97496abd445efaf3463b9ea22bdd9",
+          "latestAssistantMessage": {
+            "id": "call_a2e97496abd445efaf3463b9ea22bdd9",
+            "turnId": "01a15c29-e0a5-72a1-b39f-ea933d77de8c",
+            "phase": "final_answer",
+            "text": "已为你指定的新对话 https://chatgpt.com/c/6ad81780-eb58-83ec-930e-502373db3032 建立单一 Chrome 连接请求。请点击 Chrome 提示中的 Allow；旧请求已过期，本次请求会保留 10 分钟。 已点击 Allow 没有看到提示"
+          },
+          "latestToolMarkerId": "exec-a919c869-b8cb-439d-ad72-0442457f59d6",
+          "latestToolMarker": {
+            "id": "exec-a919c869-b8cb-439d-ad72-0442457f59d6",
+            "turnId": "01a15c29-e0a5-72a1-b39f-ea933d77de8c",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "source": "Actual Colab_Round2.ps1 sessions; no active server assignments",
+    "sample_utc": "2026-10-21T02:06:44Z"
+  },
+  "mainline": {
+    "source": "reports/pusht_pool_a160_20261021_v1/attempt002/CLOSEOUT_ACCEPTANCE.json",
+    "status": "CLOSED_COMPATIBILITY_FAIL_DATA_NOT_ADMITTED",
+    "old_raw_audited": 112,
+    "old_qualified": 99,
+    "qualified_by_condition": {
+      "home": 52,
+      "target_x_p030": 47
+    },
+    "new_roots_started": 0,
+    "new_roots_not_run": 32,
+    "formal_updates": 0,
+    "release": "CLOSED_RELEASE_CONFIRMED",
+    "problem": "Frame0 exact; frame1 derived-state/RGB mismatch; original exact compatibility gate failed",
+    "owner_next": "Offline diagnosis and original planner review; no third allocation or gate relaxation"
+  },
+  "b1": {
+    "source": "reports/branch1_round2_colab_20261021/FINAL_RESULT.json",
+    "status": "CLOSED_TECHNICAL_UNKNOWN_OWNER_LOST",
+    "registered_attempts": 100,
+    "qualified_new": 71,
+    "UNKNOWN": 2,
+    "NOT_RUN": 27,
+    "qualified_with_base30": 101,
+    "required": 120,
+    "missing": 19,
+    "formal_updates": 0,
+    "cloud_allocations": 0,
+    "loss_cause": "UNKNOWN_NOT_PROVEN_MEMORY_CAUSED",
+    "next": "Original planner terminal review; no replay/new roots/budget reset in closed version"
+  },
+  "b2": {
+    "source": "reports/branch1_round2_colab_20261021/B2_PARTIAL_PARENT_DELIVERY.json",
+    "actual_sealed_units": 71,
+    "diagnostic_only": true,
+    "full120_data_admitted": false,
+    "owner": "Active preparing explicit partial-batch admission/receiver route; no scientific output claimed yet"
+  },
+  "can": {
+    "owner": "Active preparing prerequisite C1 diagnostic package with actual compile/render/state/control counts",
+    "native_result": "NOT_YET_ESTABLISHED",
+    "environment": "Prior365117440byte package persisted/mount-readback; freshVM/native qualifications pending",
+    "cloud_allocations_in_inventory": 0
+  },
+  "smolvla": {
+    "cloud_launch_authorized": true,
+    "owner": "Active reconnecting user-selected web planner and preparing migration",
+    "GPU_in_inventory": 0,
+    "formal_training_updates_confirmed": false,
+    "manual_only_not_current_cloud_stop": true
+  },
+  "actions": {
+    "messages": 0,
+    "vm_allocations": 0,
+    "worker_controls": 0,
+    "source_changes": 0
+  },
+  "next": "Original owners review technical terminals and prepare admitted next steps; do not retry old UNKNOWN or allocate outside finite authorizations."
+}

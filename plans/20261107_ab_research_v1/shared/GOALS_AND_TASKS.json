@@ -1,0 +1,761 @@
+{
+  "schema": "ab-goals-and-tasks-v1",
+  "created": "2026-11-07",
+  "scope": "local planning package, not remote project adoption",
+  "goals": [
+    {
+      "id": "AB-A",
+      "status": "USER_REQUESTED_PLANNED",
+      "goal": "Novel, independently supported execution strategy with frozen base policies."
+    },
+    {
+      "id": "AB-B",
+      "status": "USER_REQUESTED_PLANNED",
+      "goal": "Novel, independently supported teacher-free lightweight training strategy with fixed execution."
+    }
+  ],
+  "roles": [
+    {
+      "role": "R0",
+      "purpose": "existing project owner / integrator",
+      "write_scope": "shared coordination, lease, provider and Git only when authorized",
+      "assigned_agent_id": null,
+      "launched": false
+    },
+    {
+      "role": "E",
+      "purpose": "evidence auditor",
+      "write_scope": "reports/ab_shared/evidence/",
+      "assigned_agent_id": null,
+      "launched": false
+    },
+    {
+      "role": "N",
+      "purpose": "novelty reviewer",
+      "write_scope": "reports/ab_shared/novelty/",
+      "assigned_agent_id": null,
+      "launched": false
+    },
+    {
+      "role": "S",
+      "purpose": "statistical designer",
+      "write_scope": "reports/ab_shared/statistics/",
+      "assigned_agent_id": null,
+      "launched": false
+    },
+    {
+      "role": "A",
+      "purpose": "execution-method researcher",
+      "write_scope": "research/ab_a/, plans/ab_a/, reports/ab_a/, tests/ab_a/",
+      "assigned_agent_id": null,
+      "launched": false
+    },
+    {
+      "role": "B",
+      "purpose": "distillation researcher",
+      "write_scope": "research/ab_b/, plans/ab_b/, reports/ab_b/, tests/ab_b/",
+      "assigned_agent_id": null,
+      "launched": false
+    },
+    {
+      "role": "V",
+      "purpose": "writing and reproduction",
+      "write_scope": "papers/ab_a_method/, papers/ab_b_method/",
+      "assigned_agent_id": null,
+      "launched": false
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "C00",
+      "branch": "SHARED",
+      "owner_role": "R0",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [],
+      "goal": "Live ownership/resource and current-run readback",
+      "human_book_mapping": null,
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "shared coordination, lease, provider and Git only when authorized",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 0,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A00",
+      "branch": "AB-A",
+      "owner_role": "E",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "C00"
+      ],
+      "goal": "Exact-source and closed-lineage inventory",
+      "human_book_mapping": "human A0",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "reports/ab_shared/evidence/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 0,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A01",
+      "branch": "AB-A",
+      "owner_role": "N",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "C00"
+      ],
+      "goal": "Direct-prior novelty and baseline admission",
+      "human_book_mapping": "human A0",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "reports/ab_shared/novelty/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 0,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A02",
+      "branch": "AB-A",
+      "owner_role": "A",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A00",
+        "A01"
+      ],
+      "goal": "Timing and restore engineering qualification",
+      "human_book_mapping": "human A1",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_a/, plans/ab_a/, reports/ab_a/, tests/ab_a/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 512,
+        "active_seconds": 3600,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A03",
+      "branch": "AB-A",
+      "owner_role": "A",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A02"
+      ],
+      "goal": "Six-arm developmental mechanism study, 288 episodes",
+      "human_book_mapping": "human A2",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_a/, plans/ab_a/, reports/ab_a/, tests/ab_a/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 288000,
+        "active_seconds": 14400,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A04",
+      "branch": "AB-A",
+      "owner_role": "A",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A03"
+      ],
+      "goal": "Paired-fork gate learning, including capture",
+      "human_book_mapping": "human A3",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_a/, plans/ab_a/, reports/ab_a/, tests/ab_a/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 80000,
+        "active_seconds": 14400,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A_BASELINE_Q",
+      "branch": "AB-A",
+      "owner_role": "A",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A01",
+        "A02"
+      ],
+      "goal": "BCP/native baselines training and qualification: budget must be independently frozen",
+      "human_book_mapping": "separate baseline qualification",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_a/, plans/ab_a/, reports/ab_a/, tests/ab_a/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A05",
+      "branch": "AB-A",
+      "owner_role": "A",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A04",
+        "A_BASELINE_Q"
+      ],
+      "goal": "480 native + 320 common-query validation episodes",
+      "human_book_mapping": "human A4",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_a/, plans/ab_a/, reports/ab_a/, tests/ab_a/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 800000,
+        "active_seconds": 28800,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A06",
+      "branch": "AB-A",
+      "owner_role": "S",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A05"
+      ],
+      "goal": "Prospective confirmation: power, frozen endpoints and untouched roots",
+      "human_book_mapping": "human A5",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "reports/ab_shared/statistics/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "A07",
+      "branch": "AB-A",
+      "owner_role": "V",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A06"
+      ],
+      "goal": "Second policy family/task, method paper and reproduction",
+      "human_book_mapping": "human A6",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "papers/ab_a_method/, papers/ab_b_method/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B00",
+      "branch": "AB-B",
+      "owner_role": "E",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "C00"
+      ],
+      "goal": "Source, bottleneck and direct-prior admission",
+      "human_book_mapping": "human B0",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "reports/ab_shared/evidence/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 0,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B01",
+      "branch": "AB-B",
+      "owner_role": "B",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B00"
+      ],
+      "goal": "Teacher/action and bank restore engineering qualification",
+      "human_book_mapping": "human B1",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_b/, plans/ab_b/, reports/ab_b/, tests/ab_b/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 512,
+        "active_seconds": 3600,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B02",
+      "branch": "AB-B",
+      "owner_role": "B",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B01"
+      ],
+      "goal": "48 teacher/base + 120 capacity diagnostic episodes",
+      "human_book_mapping": "human B2",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_b/, plans/ab_b/, reports/ab_b/, tests/ab_b/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 168000,
+        "active_seconds": 21600,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B03",
+      "branch": "AB-B",
+      "owner_role": "B",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B02"
+      ],
+      "goal": "16 capture + up to 192 proposals + 8 teacher recovery trajectories",
+      "human_book_mapping": "human B3",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_b/, plans/ab_b/, reports/ab_b/, tests/ab_b/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 216000,
+        "active_seconds": 28800,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B_BASELINE_Q",
+      "branch": "AB-B",
+      "owner_role": "B",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B00",
+        "B01"
+      ],
+      "goal": "OneDP/CP native training budgets and implementation qualification",
+      "human_book_mapping": "separate baseline qualification",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_b/, plans/ab_b/, reports/ab_b/, tests/ab_b/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B04",
+      "branch": "AB-B",
+      "owner_role": "B",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B03",
+        "B_BASELINE_Q"
+      ],
+      "goal": "640 full-reset validation + 32 projection-check continuations",
+      "human_book_mapping": "human B4",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "research/ab_b/, plans/ab_b/, reports/ab_b/, tests/ab_b/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": 672000,
+        "active_seconds": 43200,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B05",
+      "branch": "AB-B",
+      "owner_role": "S",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B04"
+      ],
+      "goal": "Independent confirmation and full deployment profile",
+      "human_book_mapping": "human B5",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "reports/ab_shared/statistics/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "B06",
+      "branch": "AB-B",
+      "owner_role": "V",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "B05"
+      ],
+      "goal": "Second qualified task and method paper",
+      "human_book_mapping": "human B6",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "papers/ab_a_method/, papers/ab_b_method/",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    },
+    {
+      "task_id": "AB_COMBINATION",
+      "branch": "SHARED",
+      "owner_role": "R0",
+      "owner_agent_id": null,
+      "status": "UNASSIGNED_PROPOSED",
+      "dependencies": [
+        "A07",
+        "B06"
+      ],
+      "goal": "Optional new 2x2 complementarity study, never rescue an individual failed method",
+      "human_book_mapping": "optional new contract",
+      "read_paths": [
+        "shared/COORDINATION.md",
+        "shared/EVIDENCE_AND_LITERATURE.md"
+      ],
+      "write_scope": "shared coordination, lease, provider and Git only when authorized",
+      "immutable_input_hashes_status": "UNBOUND",
+      "scientific_execution_started": false,
+      "proposed_caps": {
+        "controls": null,
+        "active_seconds": null,
+        "output_bytes": 2147483648,
+        "min_free_bytes": 8589934592
+      },
+      "cost_authority": "No unbound resource or fee authorized by this registry",
+      "deliverables": [
+        "RESULT.md",
+        "RESULT.json",
+        "SOURCE_MANIFEST.json",
+        "COST_LEDGER.json",
+        "HANDOFF.md"
+      ],
+      "acceptance_owner": "R0 with E/S/N according to domain; no independent review claimed",
+      "stop_condition": "Any binding/qualification failure, first budget limit, or registered scientific stop",
+      "next_receiver": "R0"
+    }
+  ],
+  "new_remote_agents_launched": 0,
+  "new_gpu_updates": 0,
+  "new_scientific_rollouts": 0
+}

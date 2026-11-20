@@ -1,0 +1,47 @@
+{
+  "schema": "doastra.colab.parallel_minimal_event.v1",
+  "observed_at_utc": "2026-10-22T00:24:54.003676+00:00",
+  "observed_at_beijing": "2026-10-22T08:24:54.003677+08:00",
+  "full_five_line_poll_performed": false,
+  "R6": {
+    "ticket": "PUSHT_MIN_TRAIN_R6_T4_20261022_001",
+    "endpoint": "gpu-t4-s-ass1c3-28uo5vugqx6xc",
+    "status": "MINIMAL_TRAINING_LOOP_LOCAL_PASS_PENDING_PERSISTENCE_RELEASE",
+    "model_loads": 2,
+    "optimizer_updates": 4,
+    "training_forward": 16,
+    "comparisons": {
+      "model": true,
+      "optimizer": true,
+      "scheduler": true,
+      "sampler": true,
+      "rng": true
+    },
+    "provider_archive_sha256": "5ccedc08a4b81c4a3bd95544937fd89ff6ac43f1e0a1701e87d79db2eb4aaa33",
+    "release_status": "RELEASE_CONFIRMED",
+    "postrelease_readback_error": "RuntimeError",
+    "cause": "UNKNOWN"
+  },
+  "B1": {
+    "ticket": "B1_MIN_TRAIN_WINDOWS_T4_20261022_001",
+    "ticket_sha256": "925ed0e07dc7a53ab6cb6d2688e5533de1cc211783446a1df8f2ebf844f9ca19",
+    "status": "HOLD_UNCONSUMED_HOST_OWNERSHIP_COUNTEREXAMPLE_REPAIR_REQUIRED",
+    "counterexample_sha256": "a8a9f49669acd8126e70bd7e2877fecd3a23c80c8388390360dfc4ad196b573c",
+    "real_cloud_requests": 0
+  },
+  "Can": {
+    "access_initial_delivered": true,
+    "private_sha256": "0538625f7aa821b7b1d6b9d32c56f8028eb95a23e3db39cabde338a1ba287468",
+    "expires_at_epoch": 1792630885.0,
+    "cloud_assignment": false
+  },
+  "official_sample_path": "reports/colab_maintenance_20261021/runtime/WINDOWS_OFFICIAL_SAMPLE_1792628448429507.json",
+  "official_sample_sha256": "07ba75684810f760939e0a698a9b34b3d55d3808a231cb3f6ea47b80f33169dd",
+  "official_assignment_count": 0,
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 4,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  }
+}

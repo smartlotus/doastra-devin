@@ -1,0 +1,56 @@
+{
+  "schema": "doastra.public.owner.diagnosis.observation.v1",
+  "observed_at_utc": "2026-10-21T12:46:12.586702+00:00",
+  "status": "G1_STRICT_LOADER_DTYPE_COMPATIBILITY_STRONGLY_SUPPORTED_NOT_FULL_MODEL_REPRODUCED",
+  "actual_phase": "CPU strict local Base load before model.to(cuda), before core500tensor postload verification",
+  "policy_instance_constructed_before_strict_load": 1,
+  "successful_pretrained_loads": 0,
+  "training_forward_optimizer_updates": 0,
+  "invalid_keys": 199,
+  "groups": {
+    "lm_head": 1,
+    "connector": 1,
+    "vision": 197
+  },
+  "all_names_present_in_Base": true,
+  "exact_rejected_keyset_matches_historical199_BF16_F32_casts": true,
+  "historical_aftercast_equal": true,
+  "library_difference": {
+    "cloud_locked_safetensors": "0.6.2",
+    "historical_qualified_safetensors": "0.8.0",
+    "other_primary_versions_unchanged": true
+  },
+  "actual_G1_target_shape_dtype_census": "UNKNOWN_NOT_EXPORTED",
+  "lightweight_reproduction": "Actual0.6.2 function rejects equalshape/differentdtype metadata before torchload; no Torch/largeweights/VM",
+  "proposed_bridge": "Requires actualtarget census/fullkeys/hash/shape/approved199cast/tiedalias/strictTrue/500valuecheck; not executed or accepted as real load",
+  "not_an_OOM_or_missing_cache_trace": true,
+  "old_processor_provider_native_gate": "PASS remains reusable for unchanged identities",
+  "new_resource_authority": false,
+  "no_environment_upgrade_or_strictFalse": true,
+  "refs": {
+    "RESULT.json": {
+      "path": "reports/smolvla_g1_20261021/RESULT.json",
+      "sha256": "1fae33279e687eca6ae2af25f6039e796ce4c67cace8d1327601fcaf788a9798"
+    },
+    "POST_RELEASE_SMALL_READBACK.json": {
+      "path": "reports/smolvla_g1_20261021/POST_RELEASE_SMALL_READBACK.json",
+      "sha256": "d6f8da089ae60b8aee58cc716079587b4e47d1bc9f1e294ae8b691bfd2f7bcc3"
+    },
+    "loader_diagnosis/INVALID_KEY_CENSUS.json": {
+      "path": "reports/smolvla_g1_20261021/loader_diagnosis/INVALID_KEY_CENSUS.json",
+      "sha256": "0989b7a75980f7339097bdfb90d5909b078222f1ee8bdb1cbc2de235112d055d"
+    },
+    "loader_diagnosis/HISTORICAL_CAST_CORRESPONDENCE.json": {
+      "path": "reports/smolvla_g1_20261021/loader_diagnosis/HISTORICAL_CAST_CORRESPONDENCE.json",
+      "sha256": "393618858cde26167d7ce7e5665fae69984387ce778d58a448f8f396dbcc4d2c"
+    },
+    "loader_diagnosis/STRICT_DTYPE_COUNTEREXAMPLE.json": {
+      "path": "reports/smolvla_g1_20261021/loader_diagnosis/STRICT_DTYPE_COUNTEREXAMPLE.json",
+      "sha256": "23eaef89b11c9b02d6759d36f8d54c1e3ae8fd98863ba2c430df8de4cf2276a0"
+    },
+    "loader_diagnosis/STRICT_CAST_PLAN_TEST.json": {
+      "path": "reports/smolvla_g1_20261021/loader_diagnosis/STRICT_CAST_PLAN_TEST.json",
+      "sha256": "28722150bc32a42a2d72bea315753a9993010ed11b89ceffce913f06a05ebc89"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "ab-a-next-source-bound-admission-cpu-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_admission_20261114_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-admission-20261114-001",
+  "purpose": "Compile source-bound exclusions from104accepted actual native home references,9038typed seed reservations and12potentialpool pose projections;retain unresolved contexts,all3digestaliases andUNKNOWNs;no freshroot orscientific sample selection",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 180,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-next-a2-native-reset-20261113-002/1",
+    "lotus30/doastra-ab-a-next-a2-rng-source-20261113-001/1"
+  ],
+  "dataset_sources": [
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1"
+  ],
+  "inputs": {
+    "pins_sha256": "9545ee7a5f8ee422ae752b8978bcc06133cea77b2847d780796bdc9f46ec02fb",
+    "archive_count": 1,
+    "member_count": 104,
+    "input_cloud_bytes": 16526072
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/admission_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/admission_cpu_001/source/frozen_rng_cpu.py",
+      "bytes": 9366,
+      "sha256": "78ba623109900771098ca26850a91d1b021e23fefc212079c3ddae615d9b2480"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/admission_cpu_001/source/reset_configuration_cpu.py",
+      "bytes": 9971,
+      "sha256": "d1597e355d3916cde7e3f684887f4598156feb14eaecda9413314d26869075e2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/admission_cpu_001/source/prospective_admission.py",
+      "bytes": 18239,
+      "sha256": "4f80063e34796b712bcd8c4090266853f96d5d704cfad5ff420e1cc5a0316e47"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/admission_cpu_001/source/admission_cpu.py",
+      "bytes": 13493,
+      "sha256": "58506cf06af67c6780fbf7f46547bddd22569c7f4225d7893dfe3ab943e2417e"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/admission_cpu_001/source/SCOPE_CAPSULE.xz",
+      "bytes": 235832,
+      "sha256": "41e973c66db656953c83e235dab4b06d9c77d077acda168e2c4561759d67887a"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 421430,
+    "sha256": "255f107527b7c134588fd17d1b141e310a4dd67ade414bfae76c65680134f07d"
+  },
+  "compact_result_names": [
+    "ADMISSION_AUDIT.json"
+  ],
+  "transfer_worker": "research/ab_a_next/admission_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 262144,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

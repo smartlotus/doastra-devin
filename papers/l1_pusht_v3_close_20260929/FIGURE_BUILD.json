@@ -1,0 +1,32 @@
+{
+  "schema": "l1-paper-figure-build-v1",
+  "renderer": "research/audits/visual_shift_repair_20260928/build_v3_figures.py",
+  "renderer_sha256": "c6affea7712d8736ab23bc4b4daa3959cf53dba2d7d589e69f5ab1e7655d7570",
+  "inputs_bound_to_accepted_package": {
+    "FULL_CONDITION_TABLE.csv": "013eca848055079b750073dcc1b433c8669f09e5ee58555e196b77327ff1aa0f",
+    "DECISION.json": "528070ff720ae0aeef14ec73dd518b64a24c5cc3b98fe5b2d6403b0be57d51d8",
+    "COST_LEDGER.json": "4f7d519aa698da71b0c5f92d44642d5ff389796faf4e6dd2444e1d8fb1cca794",
+    "CELL_COUNTS.csv": "88c6eafe01a370b0eff0da9b32978ad005fc5551eef20e1a7a02903b1b6b6afc",
+    "PAIRED_EFFECTS.csv": "6ef24df62b7b123d1c882ba0193fc63478bd38f6a54fc3af747e5ffbf5c24ae8"
+  },
+  "moved": [
+    "figure_data\\fig1_rates.csv",
+    "figure_data\\fig2_directions.csv",
+    "figure_data\\fig3_cost.csv",
+    "figures\\fig1_rates_by_seed_and_endpoint.png",
+    "figures\\fig2_shift_direction_effects.png",
+    "figures\\fig3_cost_ledger.png"
+  ],
+  "figure_hashes": {
+    "fig1_rates_by_seed_and_endpoint.png": "aafb307bfc39011ebfcd2a911bf7e734bbb940d31e079e8ee4841032f3651780",
+    "fig2_shift_direction_effects.png": "2c342deb4c5dc3c0c34cd769dddb5d62e6632c37e22cae0e0709f6e1e8b81ca6",
+    "fig3_cost_ledger.png": "4ab1d6f2c7829bd25b359ad8a2ac468c4728719b2fa903b4f7db350e5c23d6e8"
+  },
+  "figure_data_hashes": {
+    "fig1_rates.csv": "0704969c287276f112a88457d303088157371820d1a60eb61f01526e581c177d",
+    "fig2_directions.csv": "1547f547147d3dbe0ecbc781b14d371c54d7f51eb7f3ced186b9fc80d7c49230",
+    "fig3_cost.csv": "ee6288077737e6ff34f2db716f9704ef5441befd5b59c694b12616d992e452a5"
+  },
+  "determinism": "reproduced the previously committed figure_data byte for byte",
+  "no_image_generation": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "INFERENCE_EXPORT_V1_MAPPING_CONTAINER_FALSE_REJECTION_CORRECTED",
+  "original_failure": "model.safetensors saved; strict fingerprint includes OrderedDict vs dict type",
+  "diagnosis": "Actual original final capsule and safetensors save both succeeded with nooptimizer calls; local regression shows mappingtype-restored fingerprint equality and detects changedtensor",
+  "correction": "Reconstruct original state_dict mapping type for strict tensor fingerprint; new immutableexport_v2 directory, v1partial retained",
+  "model_or_training_changed": false,
+  "retraining": false,
+  "tests_passed": 3
+}

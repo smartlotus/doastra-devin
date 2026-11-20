@@ -1,0 +1,26 @@
+{
+  "run_id": "ab_a_next_capture_20261115_001",
+  "target_version": 16,
+  "source_sha256": "f6794d4d7472db76274fe9be52ea24e8c2111b341da86d48ba7c5767bc7c10c5",
+  "resource": {
+    "observed_utc": "2026-11-15T14:01:40.927093+00:00",
+    "raw_provider_quota": {
+      "quotaRefreshTime": "2026-11-21T00:00:00Z",
+      "gpuQuota": {
+        "timeUsed": "78265.246791700s",
+        "timeReserved": "0s",
+        "totalTimeAllowed": "108000s",
+        "minimumTimeAllowed": "108000s",
+        "hasEverRun": true
+      },
+      "tpuQuota": {
+        "timeUsed": "0s",
+        "timeReserved": "0s",
+        "totalTimeAllowed": "72000s",
+        "minimumTimeAllowed": "72000s"
+      }
+    },
+    "remaining_gpu_seconds": 29734.753208299997
+  },
+  "automatic_replay": false
+}

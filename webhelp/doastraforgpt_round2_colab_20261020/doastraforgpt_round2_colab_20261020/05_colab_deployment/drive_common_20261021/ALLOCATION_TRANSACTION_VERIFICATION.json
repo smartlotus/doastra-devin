@@ -1,0 +1,16 @@
+{
+  "status": "PASS_REAL_WSL_ALLOCATION_MUTEX_AND_EXPLICIT_PROVIDER_POLICY",
+  "at_utc": "2026-10-21T10:16:41.235573+00:00",
+  "cases": [
+    "parallel acquisition refused within timeout",
+    "normal release admits next transaction",
+    "abnormal child exit releases OS lock",
+    "lock file retained, no deletion workaround",
+    "explicit provider policy has no numeric/null project cap"
+  ],
+  "source_sha256": "4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0",
+  "API_calls": 0,
+  "VM_allocations": 0,
+  "computations_serialized": false,
+  "scope": "New helper only; existing active/frozen controllers not hotpatched; each new owner must explicitly integrate/pin before claiming serialized allocation"
+}

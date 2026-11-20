@@ -1,0 +1,10 @@
+\begin{table}[htbp]\centering\small
+\caption{Separate old P2 state-mask study. Counts retain the original denominator and unknown; sources, optimization seeds and shifted conditions are not pooled into an independent confirmation.}\label{tab:mask}
+\begin{tabular}{llrr}\toprule
+Conditional source & Arm & Home successes & Shifted successes\\\midrule
+A: DDPM100 demonstrations & FULL &7/40&10/160\\
+A: DDPM100 demonstrations & MASK &12/40&15/160\\
+B: simulation expert & FULL &12/40&13/160\\
+B: simulation expert & MASK &20/40&20/159 observed + 1 unknown\\\bottomrule
+\end{tabular}
+\end{table}

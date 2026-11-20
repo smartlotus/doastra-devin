@@ -1,0 +1,54 @@
+{
+  "schema": "doastra.public.event.v1",
+  "recorded_at_utc": "2026-10-21T10:49:15.299358+00:00",
+  "status": "B1_V3_FINAL_THIRD_ALLOCATION_EARLY_FAILURE_RELEASED",
+  "resource_sample": {
+    "observed_epoch": 1792579719.0952673,
+    "balance_CU": 194.8468034875377,
+    "account_rate_CUh": 0,
+    "assignments": []
+  },
+  "owner_final": {
+    "path": "reports/branch1_fresh120_continuation_v3_20261021/leases/03/FINAL.json",
+    "sha256": "87ed77b32cea655f3136180aa3b92fea71841d742abe2e6cc43874b0e4928302",
+    "allow_next_lease": false,
+    "released_confirmed": true
+  },
+  "early_failure": {
+    "path": "reports/branch1_fresh120_continuation_v3_20261021/leases/03/EARLY_STARTUP_FAILURE_RECEIPT.json",
+    "sha256": "c3427fe4c81cdd5a4aa7935bfb34ee0e89aeacb20ac8b59f7bbd13f1ca3ad7fa",
+    "exact_exit": {
+      "boot_id": "a6fc0db4-a7e5-4e28-9901-489a5f952b89",
+      "contract_sha256": "13ac70407d8b334039a6645d3bd039b6f38529e8b4eb133a0c01ed3404c05083",
+      "epoch": 1792579610.397663,
+      "exit_code": 1,
+      "interrupted": false,
+      "no_replay": true,
+      "pid": 842,
+      "start_ticks": 20585,
+      "status": "EXACT_QUEUE_CHILD_EXIT_OBSERVED"
+    },
+    "error": "FileNotFoundError HISTORICAL_ALLOCATIONS.json at remote_queue.py:121",
+    "stdout_bytes": 821,
+    "stdout_sha256": "e165b6f182fc92cdccd076e532a4a0ff9511e7258e82b4d02587feab2f818c0b"
+  },
+  "endpoint": "m-s-kkb-euw4b0-1fi6reg8l7494",
+  "released_confirmed_epoch": 1792579639.2583473,
+  "current_lease_seconds": 123.72103190422058,
+  "cross_V2_V3_allocations_consumed": 3,
+  "cross_V2_V3_lease_seconds_consumed": 2024.03826379776,
+  "old_costs_preserved": true,
+  "own_CU": "UNKNOWN_SHARED_ACCOUNT",
+  "no_new_native_claim": "PENDING_ORIGINAL_OWNER_PINNED_CONTROL_FLOW_RECONCILIATION",
+  "last_confirmed_pool": {
+    "SUCCESS": 35,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "NOT_RUN": 98,
+    "registered": 133
+  },
+  "no_automatic_fourth_allocation": true,
+  "next": "OriginalB1 persist/reconcile source exposure and send bounded next decision to R0; public does not replay",
+  "five_line_snapshot_reused": "COORDINATION_MONITOR_20261021_1045.json",
+  "five_line_thread_sample_utc": "2026-10-21T10:39:30Z"
+}

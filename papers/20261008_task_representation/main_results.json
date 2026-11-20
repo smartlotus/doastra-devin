@@ -1,0 +1,275 @@
+{
+  "summary": [
+    {
+      "model": "fte_6101",
+      "count": 100,
+      "successes": 50,
+      "success_rate": 0.5,
+      "wilson_95": [
+        0.4038315303659956,
+        0.5961684696340044
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 5,
+        "approach_no_contact": 11,
+        "complete": 0,
+        "endgame": 10,
+        "rotation_completion": 24
+      },
+      "parameters_total": 11335340,
+      "warm_ms_p50": 4.94674999936251,
+      "warm_ms_p95": 10.822089997964213
+    },
+    {
+      "model": "fte_6102",
+      "count": 100,
+      "successes": 41,
+      "success_rate": 0.41,
+      "wilson_95": [
+        0.3186731302113651,
+        0.5079856994658921
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 13,
+        "approach_no_contact": 15,
+        "complete": 0,
+        "endgame": 11,
+        "rotation_completion": 20
+      },
+      "parameters_total": 11335340,
+      "warm_ms_p50": 4.675700000007055,
+      "warm_ms_p95": 5.133394999938901
+    },
+    {
+      "model": "imagenet_frozen_6101",
+      "count": 100,
+      "successes": 19,
+      "success_rate": 0.19,
+      "wilson_95": [
+        0.12514751509768735,
+        0.27778845379064376
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 12,
+        "approach_no_contact": 21,
+        "complete": 0,
+        "endgame": 20,
+        "rotation_completion": 28
+      },
+      "parameters_total": 11773516,
+      "warm_ms_p50": 3.2248000006802613,
+      "warm_ms_p95": 5.7011950013475134
+    },
+    {
+      "model": "imagenet_frozen_6102",
+      "count": 100,
+      "successes": 10,
+      "success_rate": 0.1,
+      "wilson_95": [
+        0.0552291370606751,
+        0.17436566150491345
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 12,
+        "approach_no_contact": 38,
+        "complete": 0,
+        "endgame": 11,
+        "rotation_completion": 29
+      },
+      "parameters_total": 11773516,
+      "warm_ms_p50": 3.1724500004202127,
+      "warm_ms_p95": 5.924630001391051
+    },
+    {
+      "model": "imagenet_finetuned_6101",
+      "count": 100,
+      "successes": 16,
+      "success_rate": 0.16,
+      "wilson_95": [
+        0.10095288488804782,
+        0.24420269389270244
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 17,
+        "approach_no_contact": 25,
+        "complete": 0,
+        "endgame": 12,
+        "rotation_completion": 30
+      },
+      "parameters_total": 11773516,
+      "warm_ms_p50": 3.1731499984744005,
+      "warm_ms_p95": 5.65902999987884
+    },
+    {
+      "model": "imagenet_finetuned_6102",
+      "count": 100,
+      "successes": 15,
+      "success_rate": 0.15,
+      "wilson_95": [
+        0.0930598528365663,
+        0.23283559590832364
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 6,
+        "approach_no_contact": 24,
+        "complete": 0,
+        "endgame": 13,
+        "rotation_completion": 42
+      },
+      "parameters_total": 11773516,
+      "warm_ms_p50": 3.632000001744018,
+      "warm_ms_p95": 7.122260001960967
+    },
+    {
+      "model": "teacher",
+      "count": 100,
+      "successes": 71,
+      "success_rate": 0.71,
+      "wilson_95": [
+        0.6146110882442888,
+        0.7898516425087772
+      ],
+      "teacher_online_queries": 7366,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 3,
+        "complete": 0,
+        "endgame": 11,
+        "rotation_completion": 15
+      },
+      "parameters_total": 266551074,
+      "warm_ms_p50": 1845.205449999412,
+      "warm_ms_p95": 1854.903894999552
+    },
+    {
+      "model": "hold",
+      "count": 100,
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95": [
+        3.469446951953614e-18,
+        0.03699349820698568
+      ],
+      "teacher_online_queries": 0,
+      "failures_by_stage": {
+        "approach_contact_no_progress": 2,
+        "approach_no_contact": 70,
+        "rotation_completion": 28
+      },
+      "parameters_total": 0,
+      "warm_ms_p50": 0.012200001947348937,
+      "warm_ms_p95": 0.018689999706111845
+    }
+  ],
+  "paired": {
+    "fte_6101_vs_imagenet_frozen_6101": {
+      "pairs": 100,
+      "candidate_only_wins": 38,
+      "reference_only_wins": 7,
+      "success_count_difference": 31,
+      "difference_pp": 31.0,
+      "exact_two_sided_mcnemar_p": 3.1213096463034162e-06,
+      "paired_bootstrap_95_percent_interval_pp": [
+        19.0,
+        42.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6101_vs_imagenet_finetuned_6101": {
+      "pairs": 100,
+      "candidate_only_wins": 38,
+      "reference_only_wins": 4,
+      "success_count_difference": 34,
+      "difference_pp": 34.0,
+      "exact_two_sided_mcnemar_p": 5.65314621780999e-08,
+      "paired_bootstrap_95_percent_interval_pp": [
+        23.0,
+        45.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6101_vs_hold": {
+      "pairs": 100,
+      "candidate_only_wins": 50,
+      "reference_only_wins": 0,
+      "success_count_difference": 50,
+      "difference_pp": 50.0,
+      "exact_two_sided_mcnemar_p": 1.7763568394002505e-15,
+      "paired_bootstrap_95_percent_interval_pp": [
+        40.0,
+        60.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6101_vs_teacher": {
+      "pairs": 100,
+      "candidate_only_wins": 10,
+      "reference_only_wins": 31,
+      "success_count_difference": -21,
+      "difference_pp": -21.0,
+      "exact_two_sided_mcnemar_p": 0.0014504910141113214,
+      "paired_bootstrap_95_percent_interval_pp": [
+        -33.0,
+        -9.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6102_vs_imagenet_frozen_6102": {
+      "pairs": 100,
+      "candidate_only_wins": 35,
+      "reference_only_wins": 4,
+      "success_count_difference": 31,
+      "difference_pp": 31.0,
+      "exact_two_sided_mcnemar_p": 3.353161446284503e-07,
+      "paired_bootstrap_95_percent_interval_pp": [
+        20.975000000000023,
+        42.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6102_vs_imagenet_finetuned_6102": {
+      "pairs": 100,
+      "candidate_only_wins": 32,
+      "reference_only_wins": 6,
+      "success_count_difference": 26,
+      "difference_pp": 26.0,
+      "exact_two_sided_mcnemar_p": 2.4342560209333897e-05,
+      "paired_bootstrap_95_percent_interval_pp": [
+        15.0,
+        37.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6102_vs_hold": {
+      "pairs": 100,
+      "candidate_only_wins": 41,
+      "reference_only_wins": 0,
+      "success_count_difference": 41,
+      "difference_pp": 41.0,
+      "exact_two_sided_mcnemar_p": 9.094947017729282e-13,
+      "paired_bootstrap_95_percent_interval_pp": [
+        32.0,
+        51.0
+      ],
+      "bootstrap_seed": 7301
+    },
+    "fte_6102_vs_teacher": {
+      "pairs": 100,
+      "candidate_only_wins": 6,
+      "reference_only_wins": 36,
+      "success_count_difference": -30,
+      "difference_pp": -30.0,
+      "exact_two_sided_mcnemar_p": 2.8288777684792876e-06,
+      "paired_bootstrap_95_percent_interval_pp": [
+        -41.0,
+        -19.0
+      ],
+      "bootstrap_seed": 7301
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "observed_at_utc": "2026-10-21T23:24:06.860961+00:00",
+  "beijing_time": "2026-10-22T07:24:06.860961+08:00",
+  "five_line_sample_completed_at_utc": "2026-10-21T23:20:15+00:00",
+  "resource_sample_epoch": 1792622391.8825226,
+  "resource_sample_beijing": "2026-10-22T06:39:51.882522+08:00",
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "official_windows_sdk_sample_assignments": 0,
+    "balance_CU": 192.78701684262612,
+    "account_total_rate_CUh": 0.0,
+    "sample_age": "about 43 minutes at snapshot; current inventory not re-read",
+    "current_inventory": "UNKNOWN_AFTER_SAMPLE",
+    "known assignment intents after sample": "none from current B1/Can/Smol reports; mainline R5 ticket issued but no launch/assignment receipt",
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT"
+  },
+  "five_lines": {
+    "mainline": "R5 ticket PUSHT_MIN_TRAIN_R5_T4_20261022_001 signed (SHA36699a1a…); 37 sources/3 proof hashes pass. Fresh scope access still pending; R5 Contents/WSS not yet connected; no assignment. R4 HTTP503/same UUID no endpoint remains closed.",
+    "B1": "V3 source checks pass; original WSL auth refresh fallback EOFError before any assignment. Ticket 3ff… is superseded unconsumed by R0 E-WIN-B1-CONSUMER-01; no update.",
+    "B2": "blocked awaiting real B1 student trajectory; experts-34 are not student data.",
+    "Can": "R4 replacement 002 consumer/frozen PASS; preallocation export timed out at 125s, no request/POST/assignment. Ticket remains unconsumed; R4-001 all-zero bytes quarantined.",
+    "Smol": "R2C closed/no worker. R0 approved SMOL_INITIAL_PUBLICATION_CPU_001, but no ticket until fresh access and usable control path."
+  },
+  "related_owners": {
+    "ACT": "last official inventory absent endpoint; remote result/absence cause UNKNOWN.",
+    "MX": "HTTP503/no endpoint; no new optimizer updates.",
+    "L": "Windows account GET binding verified; not a full runtime lifecycle controller.",
+    "S": "fresh access-only for R5 in progress; no credential values disclosed.",
+    "E": "implementing B1-only Windows consumer after R0 scope; no VM/API actions."
+  },
+  "resource_ledger": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/CLOUD_PUSH_20261021_RESOURCE_INDEX.json",
+    "sha256": "9e3e6074423c46b3a15c9e4cd7d80d844601896d22ccd74ed2a16df6e3bd156f",
+    "reservations": 50,
+    "reconciled_ticket_manifest": 42,
+    "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS"
+  }
+}

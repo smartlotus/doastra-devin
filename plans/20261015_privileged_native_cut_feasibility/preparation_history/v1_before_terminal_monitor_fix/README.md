@@ -1,0 +1,1 @@
+Historical, unapproved preparation before terminal heartbeat/monitor metadata fix. Scientific settings and budgets did not change. The two changed source files are retained with their original draft hashes; remaining sources unchanged. Current CONTRACT_DRAFT.json in the parent plan is authoritative for preparation.

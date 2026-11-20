@@ -1,0 +1,19 @@
+{
+  "schema": "doastra.public.interface.review.v1",
+  "observed_at_utc": "2026-10-21T13:20:49.465918+00:00",
+  "scope": "ZeroVM actualcode/diff/eight existing production injection receipts review; no rerun",
+  "status": "INTERFACE_SCOPE_MATCH_NO_NEW_BLOCKER_NOT_CLOUD_PASS",
+  "read_only_GET_max_attempts": 2,
+  "per_attempt_seconds": 20,
+  "total_seconds": 45,
+  "only_active_slot_get": true,
+  "phase_and_hard_deadline_stricter": true,
+  "auth_write_probe_retry": false,
+  "old_R1_immutable": true,
+  "current_candidate_resource_execution_authorized": false,
+  "reviewed_sha256": {
+    "readonly_retry.py": "480d5f9025b895728c7319a596c61d3557e0a76614ae77828127bd40f2f40067",
+    "R1_TO_R2_PROPOSAL.patch": "6ce8336f46b8c046a9b6be4bd153f5c8478a6663c5ff656a28cbc33266da6cbe",
+    "PRODUCTION_CONFIRM_VERIFICATION.json": "727c961cdea8e9e7226416fcf1e16412ce146b2e3420c0071c337a274a1c9ad1"
+  }
+}

@@ -1,0 +1,33 @@
+def reset(self, known_goal):
+        import numpy as np
+        goal = np.array(known_goal, dtype=np.float32, copy=True)
+        if goal.shape != (2,) or not np.isfinite(goal).all():
+            raise ValueError('Invalid reset goal')
+        self.policy.reset()
+        self.memory.reset()
+        self.goal, self.pending, self.rejected = goal, None, False
+def propose(self, observation):
+        import numpy as np
+        import torch
+        if self.goal is None or self.pending is not None or self.rejected:
+            raise RuntimeError('Reset required, unacknowledged action or terminal rejection')
+        batch = observation_batch(observation, self.goal, self.memory, self.stats, self.device,
+                                  self.data_module, self.memory_module)
+        with torch.no_grad():
+            prediction = self.policy.select_action(batch).detach().cpu().numpy()
+        if prediction.shape != (1, 4) or not np.isfinite(prediction).all():
+            raise RuntimeError('Nonfinite or malformed policy action')
+        raw = prediction[0] * self.std + self.mean
+        self.pending = np.clip(raw, -1, 1)
+        return {'raw_action': raw.copy(), 'action': self.pending.copy(),
+                'memory_before': self.memory.channel().copy(), 'accepted': False}
+def accepted(self, action):
+        import numpy as np
+        if self.pending is None or not np.array_equal(np.asarray(action), self.pending):
+            raise ValueError('Only the exact pending accepted command can be committed')
+        self.memory.commit(self.pending)
+        self.pending = None
+def reject(self):
+        if self.pending is None:
+            raise RuntimeError('No pending command')
+        self.pending, self.rejected = None, True

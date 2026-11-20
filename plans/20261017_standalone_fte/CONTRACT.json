@@ -1,0 +1,97 @@
+{
+  "schema": "standalone-fte-serving-v1",
+  "authorization": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; user 2026-10-17 minimal paper deployment revision",
+  "question": "Can direct encoder/head loading preserve saved-input outputs while avoiding full-denoiser initialization?",
+  "seeds": [
+    6101,
+    6102
+  ],
+  "windows": [
+    {
+      "episode_id": "391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2",
+      "anchor": 0,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2"
+    },
+    {
+      "episode_id": "391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2",
+      "anchor": 6,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2"
+    },
+    {
+      "episode_id": "be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad",
+      "anchor": 0,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad"
+    },
+    {
+      "episode_id": "be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad",
+      "anchor": 6,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad"
+    },
+    {
+      "episode_id": "519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b",
+      "anchor": 0,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b"
+    },
+    {
+      "episode_id": "519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b",
+      "anchor": 6,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b"
+    },
+    {
+      "episode_id": "4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81",
+      "anchor": 0,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81"
+    },
+    {
+      "episode_id": "4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81",
+      "anchor": 6,
+      "folder": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81"
+    }
+  ],
+  "training": 0,
+  "physics": 0,
+  "renders": 0,
+  "teacher_action_queries": 0,
+  "fresh_processes": 4,
+  "wall_cap_per_process_s": 240,
+  "warmup": 10,
+  "repeats": 100,
+  "feature_atol": 1e-06,
+  "physical_action_atol_m": 1e-07,
+  "rtol": 0,
+  "stop": "STOP file, hash drift, equivalence failure, nonfinite output or wall cap; no result-dependent expansion",
+  "scope": "FP32 batch-one two-frame two-camera raw-observation to physical six-action CPU array; no environment construction",
+  "inputs": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\TEACHER_ROLLOUT_RECEIPT.json": "e3432d23d580d50159e69c31636b356c71fc902f3602c80b04bbd629d570cef2",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\info.json": "2d0d2e6e8053a3c6de5b6a5354d7d324ea90ddae794da7e16cce340be16fbf96",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_seed6102_20261008\\BRIDGE_CONFIG.json": "a09f70d35a2df3dfd4e9e874f9fb3f15015ba0c4f81ad4336302dbaef35c2fa6",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\config.json": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\model.safetensors": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad\\joint_state.npy": "43472f94f2e48ca3078b3d8ea3426c86cad3fb3d51629717672488077b864927",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\checkpoints\\fte_head_full_003000_1791422604610378500.pt": "c3b8a13456a867e0cac6d238c8f517cbfa511a44f07944e633030b890b410a6b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\BRIDGE_CONFIG.json": "1b2416716a90eb21ced64a5866a87ade744befb740ddbca9bc256f4726814b62",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_seed6102_20261008\\HEAD_POINTER.json": "b47934bb7d84700b918c012a9a7792bf2a8548873f55744e63963acf25b03902",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81\\joint_state.npy": "a550ca2ae3e1d7b47280a2403acc48a8464cad26934e5d843375bd79deaf983a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_preprocessor_step_3_normalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_postprocessor_step_0_unnormalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2\\cam_top.npy": "a9b487a166fbee6c8e8b2bf1f37262ffb593d7d0cffbda12ef3829bc7f0aca4f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b\\cam_top.npy": "166de165a213185e7f8dddf8e76382d7e5d67ab0338f86174c6ded60a5a499e8",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2\\cam_side.npy": "bf4790c1c145807dabcded30536a12cb2747e38e504a1384860d70fda61f77aa",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b\\cam_side.npy": "a28a782d82537ee0f4dbac6db96ecc36f0d2110a9c8b2ce1d94c2ad2b7cec885",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\standalone_fte_20261017.py": "a0b0b547803f352e791bc026feff4fadfb668725580c75654ff399778f906bf3",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_seed6102_20261008\\ACTION_STATS.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\HEAD_POINTER.json": "4385d7a65a54e02283d663d392aa82598142e1421c9d0d37ae33214b0ddaf79c",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\lerobot\\policies\\diffusion\\modeling_diffusion.py": "3692491e0306bb505465c4ac76de3cce6e4a0ff5cd900b26b4c4c1e3ab7261a4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\ACTION_STATS.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad\\cam_side.npy": "7640bc84e321f2a543eaed3226c3bb73592bf28b15c93293bd685226d786e9d0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\FTE_SPLIT.json": "07d4456aeab24700d4ab1ec0dd8373d6cf88df5083db9272d538ab88491f065b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2\\joint_state.npy": "d47b4874549430440709143deba77bc3b1ccc6cd3fb2fb3a9ff45c3838b201ae",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad\\cam_top.npy": "215fe0023f3816974461124d12aaba8937fd4e042200b7e8f3f3a5cdec090ef3",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b\\joint_state.npy": "243c24df64c2819f5b97c1f66c951e6545a97e8c808b4b0154cdded396ca8d5a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_preprocessor.json": "aaf87d7915b08ff410b12b73242c3d2a8c5dd89660deed2c6dd0b069bedc2f60",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_postprocessor.json": "3efed8e9bf3bf2d77d090a4ea2d278ea806f8ec07d90922ddcd30824510e6927",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81\\cam_top.npy": "d3692227a48fc11d4c74e32bf8b0609621e414ae485c6c3d01938d9c5069863f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\material\\4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81\\cam_side.npy": "394d2f744e9dc19b0f9a9d2a0610459320ef0bcb23c276e0dc843c4faff56d4c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_seed6102_20261008\\checkpoints\\fte_head_full_003000_1791437222223860600.pt": "4c5d13d4b419b4b9336a2b931088465716bd15c18b1442515598556966cd400f"
+  }
+}

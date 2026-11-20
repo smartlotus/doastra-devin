@@ -1,0 +1,49 @@
+{
+  "status": "OBSERVED_CAN_VM_STORAGE_WRITE_READBACK_AND_FRESH_ENV_RESTORE_PASS",
+  "observed_at_utc": "2026-10-21T05:23:10.213017+00:00",
+  "endpoint": "m-s-use4a4-vxxrhnv7cjo1",
+  "owner": "01a15680-b37d-7193-9190-f5410765f9a7",
+  "mount_probe": {
+    "bytes": 52,
+    "sha256": "e194eb03a92e20559eabfda679339bee7eb762dfeb049440bd4f43314dffe460",
+    "receipt": "reports\\branch3_can_r2_20261020\\c1_prerequisite_c_v2\\RECEIVED_MOUNT_PROBE.json",
+    "payload_source_bound": true
+  },
+  "checkpoint_receipt": "reports\\branch3_can_r2_20261020\\c1_prerequisite_c_v2\\RECEIVED_G2_DRIVE_RECEIPT.json",
+  "checkpoint_bytes": 798720,
+  "checkpoint_sha256": "6c6a8cc61829984410c039863c73a1b23c6b3bb0109aeb44d6644d9f662bd80e",
+  "environment_restored": "reports\\branch3_can_r2_20261020\\c1_prerequisite_c_v2\\RECEIVED_ENVIRONMENT_RESTORED.json",
+  "environment_mujoco": "3.6.0",
+  "B1_requires_separate_3_3_7": true,
+  "tier": "DRIVE_MOUNT_READBACK_PLUS_NEW_VM_OLD_ENVIRONMENT_RESTORE",
+  "not_proven": [
+    "Universal newVM mount success",
+    "Provider independent checkpoint readback",
+    "Complete training restore",
+    "B1 native equivalence",
+    "Can completeC1"
+  ],
+  "new_owner_requirements": [
+    "Keep own finite budget/lease and exact inventory owner binding",
+    "NewVM mount+smallwrite/readback before heavywork",
+    "No auto-browser OAuth; real Google consent if required",
+    "Separate actual native/model qualification"
+  ],
+  "drive_api_alternative": {
+    "status": "PROJECT_OBJECT_VISIBILITY_UNAVAILABLE",
+    "http_status": 403,
+    "provider_reasons": [
+      "SERVICE_DISABLED",
+      "accessNotConfigured"
+    ]
+  },
+  "api_new_write_attempts": 0,
+  "new_scopes": false,
+  "new_public_vms": 0,
+  "receipt_sha256": {
+    "RECEIVED_MOUNT_PROBE.json": "7535d9245c346e9171db6db5a34ea50c884838dd3ef89dc57e346561f590812c",
+    "RECEIVED_G2_DRIVE_RECEIPT.json": "cdfdae67d85f7134b5f128642dba0d491404aa0bde8a8f81d63f8375656d7d6a",
+    "RECEIVED_ENVIRONMENT_RESTORED.json": "ad4212c22e9ab7f7d309731bac8bee733a4e59b9885359e5eb1ac0e1627a02c7",
+    "RAW_DOWNLOAD_VERIFICATION.json": "e670d45b0d517e18f578d2c5dedddd1ed7715caf7ceb3fdfe451ef1f3250b073"
+  }
+}

@@ -1,0 +1,14 @@
+# DoAstra Devin handoff
+
+This is the shared development handoff for the private `smartlotus/doastra-devin` repository. Start with the root `AGENTS.md` and [portable protocol](PROTOCOL.md). The original project, frozen source identities, and live run owners remain in `smartlotus/doastraforgpt` and its existing runtime and private artifact storage. Devin R0 maintains this handoff after checking the original owner's evidence. A separate Devin worktree has no authority over the original runtime.
+
+The initial transfer opens Linux development, evidence verification and offline reproduction. Research execution in the migrated sessions is held pending a separately documented delegation of an exact work package, budget, provider identity, and writer. Preserve every existing scope-specific STOP or pause; carry forward missing status as `UNKNOWN`. The original B owner remains responsible for the active conditional contrast and any authorized continuation.
+
+| Work | Initial facts and usable entry |
+|---|---|
+| A | A2 completed all eight scoped Kaggle shards with evidence-limited results. A3/A4 failed original admission. The completed retrospective CPU analysis covered 34 matched six-control pairs. Use [the A evidence group](../devin/evidence/README.md) for statistics and candidate design. |
+| B | The original B owner remains responsible for conditional feasibility over eight roots, four arms and two heads. The 2026-11-20 04:33:46.949347Z historical handoff reports 16 of 64 rows independently audited from the first two roots. Root 3 retained the original guard and no new root was opened in the handover. Reconcile with the named original owner and exact current provider receipt before interpreting progress. [Original handover](../reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_HANDOVER_001.md) · [Original handoff receipt](../reports/ab_b/B02b/OPS_HANDOFF_069.json) · [Packaged evidence](../devin/evidence/README.md) |
+| ACT | 382 accepted, two original UNKNOWN, zero known unexecuted. Registered confirmation remains unavailable with those two missing outcomes. Use the [ACT evidence index](../devin/evidence/README.md). |
+| Papers and recovery | The 2026-09-22 S1 manuscript and the later ACT comparison remain distinct from the active L1 program. The recovery measurement package and synthetic scorer evidence support a separate reproduction task. Follow the [source map](../devin/SOURCE_MAP.md) and [evidence index](../devin/evidence/README.md). |
+
+Open the [four Devin conversations](../devin/FIRST_MESSAGES.md) after the [GitHub and Linux setup](../devin/SETUP.md). For a session returning from idle or a cloud job already in flight, start from the [continuation procedure](../devin/CONTINUATION.md). The [optional cloud wake-up](../devin/SCHEDULE.md) starts disabled.

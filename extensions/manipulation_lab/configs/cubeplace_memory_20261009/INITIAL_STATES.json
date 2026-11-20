@@ -1,0 +1,1115 @@
+{
+  "payload": {
+    "schema": "cubeplace-memory-initial-states-v1",
+    "bundle_file_sha256": "3d9a0a493d57ca3e18bc839711231435dc1556f8bc7245df57997986c07c75e9",
+    "environment_sha256": "7d473590fa0706496b1a5e23b49a00f18f4f2497d603ce0c3e9fc26b65b4f737",
+    "task_spec": {
+      "control_hz": 10,
+      "cube_half_size": 0.012,
+      "cube_mass": 0.02,
+      "image_size": 128,
+      "lift_height": 0.03,
+      "max_angular_speed": 0.5,
+      "max_delta": 0.008,
+      "max_linear_speed": 0.025,
+      "max_steps": 240,
+      "place_tolerance": 0.018,
+      "retreat_distance": 0.045,
+      "stable_seconds": 0.5,
+      "task": "cube_place",
+      "version": "so100-v1-dev"
+    },
+    "CP1": [
+      {
+        "id": "023c47be63eb938eac66",
+        "seed": 906022,
+        "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\extensions\\manipulation_lab\\runs\\expert\\c_base_v2_cohort_20261001_001",
+        "source_index": 22,
+        "source_manifest_sha256": "459b63640ab7280bc05bfae460a6a41bcd32ffca778449613c6ca14ac70e601a",
+        "trace_sha256": "371804dc1e21ab2becf8f21d081c2dd50e6d1971a21ff1783d78b26173ee41ba"
+      },
+      {
+        "id": "58d6e56dd7991f6cb92e",
+        "seed": 906029,
+        "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\extensions\\manipulation_lab\\runs\\expert\\c_base_v2_cohort_20261001_001",
+        "source_index": 29,
+        "source_manifest_sha256": "459b63640ab7280bc05bfae460a6a41bcd32ffca778449613c6ca14ac70e601a",
+        "trace_sha256": "a94708302c39df2a937135b0d2a5f6f9ef9df9c6130c9f56014bd3dccf12da80"
+      },
+      {
+        "id": "a604f78231e889b68f4c",
+        "seed": 906013,
+        "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\extensions\\manipulation_lab\\runs\\expert\\c_base_v2_cohort_20261001_001",
+        "source_index": 13,
+        "source_manifest_sha256": "459b63640ab7280bc05bfae460a6a41bcd32ffca778449613c6ca14ac70e601a",
+        "trace_sha256": "3dbfd9a22121a2988e5abcfb5c3896afa5bb0a8c95e566921fda4cb96efdcc8f"
+      },
+      {
+        "id": "ff10960330299fe08270",
+        "seed": 906030,
+        "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\extensions\\manipulation_lab\\runs\\expert\\c_base_v2_cohort_20261001_001",
+        "source_index": 30,
+        "source_manifest_sha256": "459b63640ab7280bc05bfae460a6a41bcd32ffca778449613c6ca14ac70e601a",
+        "trace_sha256": "78e4a77197e399021072aaf8dd82ba2f1b6447fbf80a12278543544bfaa742e3"
+      }
+    ],
+    "CP3": [
+      {
+        "seed": 910000,
+        "object_xy": [
+          0.24365352586210712,
+          0.005272335039369419
+        ],
+        "goal_xy": [
+          0.23956944952248332,
+          0.0681456362093016
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910001,
+        "object_xy": [
+          0.24727933011760295,
+          -0.005459858100507633
+        ],
+        "goal_xy": [
+          0.23377055120519613,
+          0.06156970611559968
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910002,
+        "object_xy": [
+          0.2422163145354142,
+          -0.001026713243641975
+        ],
+        "goal_xy": [
+          0.23839317312631897,
+          0.06439136778702614
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910003,
+        "object_xy": [
+          0.23220048174409408,
+          -0.0037215609977713894
+        ],
+        "goal_xy": [
+          0.24007139565993024,
+          0.07264994942524663
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910004,
+        "object_xy": [
+          0.24447793856268404,
+          -0.005337739005152812
+        ],
+        "goal_xy": [
+          0.23995598387711078,
+          0.07145463131791274
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910005,
+        "object_xy": [
+          0.24201545956699208,
+          -0.007763371642829151
+        ],
+        "goal_xy": [
+          0.24499922069664531,
+          0.06383060832673401
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910006,
+        "object_xy": [
+          0.24224869428858306,
+          0.0024549195649437566
+        ],
+        "goal_xy": [
+          0.2327011350119042,
+          0.06925270529462604
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910007,
+        "object_xy": [
+          0.2475901469991355,
+          -0.007606496973600569
+        ],
+        "goal_xy": [
+          0.24045014904151082,
+          0.06314834702540414
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910008,
+        "object_xy": [
+          0.24531936198168816,
+          0.0008193608504252006
+        ],
+        "goal_xy": [
+          0.24614129471132987,
+          0.07239883013359452
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910009,
+        "object_xy": [
+          0.24769617628930893,
+          0.0038601093859361255
+        ],
+        "goal_xy": [
+          0.23897089205152047,
+          0.062282822877229305
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910010,
+        "object_xy": [
+          0.2332238064957279,
+          0.00598948605765786
+        ],
+        "goal_xy": [
+          0.24383198111998547,
+          0.05904383102145889
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910011,
+        "object_xy": [
+          0.23266697414302046,
+          -0.0016869940832556834
+        ],
+        "goal_xy": [
+          0.24620077038065036,
+          0.07160290100484697
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910012,
+        "object_xy": [
+          0.2469879607296513,
+          0.006691286427050613
+        ],
+        "goal_xy": [
+          0.23986348704835553,
+          0.05973220185765091
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910013,
+        "object_xy": [
+          0.24407556733269622,
+          0.003175801297425519
+        ],
+        "goal_xy": [
+          0.238565352785331,
+          0.059158406756329995
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910014,
+        "object_xy": [
+          0.23459184127007077,
+          -0.007177359794894159
+        ],
+        "goal_xy": [
+          0.23806986989550208,
+          0.06570167926508536
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910015,
+        "object_xy": [
+          0.23729868228360698,
+          -0.007093704779921035
+        ],
+        "goal_xy": [
+          0.2357232705252718,
+          0.060301483519794676
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910016,
+        "object_xy": [
+          0.24078202996684675,
+          -0.007291974124463828
+        ],
+        "goal_xy": [
+          0.2431327709494046,
+          0.07020590946551587
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910017,
+        "object_xy": [
+          0.23534495794258725,
+          -0.00021867216780646886
+        ],
+        "goal_xy": [
+          0.23654928879965076,
+          0.06546214927864842
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910018,
+        "object_xy": [
+          0.24252808352593297,
+          0.005663520650896019
+        ],
+        "goal_xy": [
+          0.23825582263683978,
+          0.07224878654543829
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910019,
+        "object_xy": [
+          0.23767103594596262,
+          0.007122017907428795
+        ],
+        "goal_xy": [
+          0.23227278175010516,
+          0.0683374581946383
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      }
+    ],
+    "CP4": [
+      {
+        "seed": 910020,
+        "object_xy": [
+          0.2405171458233437,
+          -0.002222430844541998
+        ],
+        "goal_xy": [
+          0.23524794385744383,
+          0.06308010380032378
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910021,
+        "object_xy": [
+          0.2397438720416399,
+          -0.0019664167057016598
+        ],
+        "goal_xy": [
+          0.24132624421709006,
+          0.058548562063096984
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910022,
+        "object_xy": [
+          0.2445939089014392,
+          -0.006985565625223202
+        ],
+        "goal_xy": [
+          0.24162175253278684,
+          0.06073729089027688
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910023,
+        "object_xy": [
+          0.237421010218124,
+          0.003593051020823544
+        ],
+        "goal_xy": [
+          0.24730992354828832,
+          0.06663158784199412
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910024,
+        "object_xy": [
+          0.2437478490461578,
+          0.0022966336272564614
+        ],
+        "goal_xy": [
+          0.2415817849867986,
+          0.061688532731902564
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910025,
+        "object_xy": [
+          0.23926632139545664,
+          0.0005622313182811339
+        ],
+        "goal_xy": [
+          0.23820789072137924,
+          0.058592597999765385
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910026,
+        "object_xy": [
+          0.24454524401251118,
+          0.0017010557582531685
+        ],
+        "goal_xy": [
+          0.24466956902672182,
+          0.0698946896697
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910027,
+        "object_xy": [
+          0.24638019212662057,
+          0.002229501201049573
+        ],
+        "goal_xy": [
+          0.24272349325372528,
+          0.058399576271160186
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910028,
+        "object_xy": [
+          0.23930956263777337,
+          0.007837566251607954
+        ],
+        "goal_xy": [
+          0.24750019798383754,
+          0.06048304601139601
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910029,
+        "object_xy": [
+          0.24029765291598357,
+          0.0024011506062509864
+        ],
+        "goal_xy": [
+          0.2422566649055889,
+          0.06663558018983916
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910030,
+        "object_xy": [
+          0.24483500410414205,
+          0.0027648178306844406
+        ],
+        "goal_xy": [
+          0.23412749131517627,
+          0.07171556684054942
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910031,
+        "object_xy": [
+          0.2348008429408115,
+          -0.0036865103268934173
+        ],
+        "goal_xy": [
+          0.24123478643952712,
+          0.05862056855709388
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910032,
+        "object_xy": [
+          0.24406666767775223,
+          -0.0023279433231928708
+        ],
+        "goal_xy": [
+          0.24101421233408285,
+          0.06391423592843154
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910033,
+        "object_xy": [
+          0.24427103428228875,
+          -0.005121571599695004
+        ],
+        "goal_xy": [
+          0.23691164259431743,
+          0.059428335249162044
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910034,
+        "object_xy": [
+          0.2442505062942063,
+          -0.005887932778011761
+        ],
+        "goal_xy": [
+          0.23812430983647173,
+          0.06929287042854708
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910035,
+        "object_xy": [
+          0.24350897641791244,
+          0.005143629536166528
+        ],
+        "goal_xy": [
+          0.2471536584812757,
+          0.06680292820429555
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910036,
+        "object_xy": [
+          0.24064713371954738,
+          -0.004127722982022448
+        ],
+        "goal_xy": [
+          0.24020934188473148,
+          0.06873473493266222
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910037,
+        "object_xy": [
+          0.24768031762334486,
+          -0.0068976673707415535
+        ],
+        "goal_xy": [
+          0.23745400054652457,
+          0.06615135598080216
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910038,
+        "object_xy": [
+          0.23825795914544157,
+          -0.004219469585115167
+        ],
+        "goal_xy": [
+          0.23487992373423314,
+          0.06235243464213317
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910039,
+        "object_xy": [
+          0.24096059440420384,
+          0.003986472386549615
+        ],
+        "goal_xy": [
+          0.23302365305243092,
+          0.07024506034562891
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910040,
+        "object_xy": [
+          0.24026935282680326,
+          0.0033387261728004495
+        ],
+        "goal_xy": [
+          0.2393010700099056,
+          0.06615793494335881
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910041,
+        "object_xy": [
+          0.2426424877691355,
+          0.0015739887199020496
+        ],
+        "goal_xy": [
+          0.2403760532054446,
+          0.06077754131647276
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910042,
+        "object_xy": [
+          0.23946794060429738,
+          -0.005165411712533187
+        ],
+        "goal_xy": [
+          0.24006895643724438,
+          0.06905077469607368
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910043,
+        "object_xy": [
+          0.23460956582153372,
+          -0.0007535495754525511
+        ],
+        "goal_xy": [
+          0.2367722873990332,
+          0.06884292162026871
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910044,
+        "object_xy": [
+          0.2391003935461302,
+          -0.006004807023560804
+        ],
+        "goal_xy": [
+          0.23889239596367964,
+          0.06890762740226543
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910045,
+        "object_xy": [
+          0.2393190756767258,
+          0.0023057818085934993
+        ],
+        "goal_xy": [
+          0.23690755035797925,
+          0.06402315428941292
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910046,
+        "object_xy": [
+          0.2352038778787179,
+          -0.0073798263075343234
+        ],
+        "goal_xy": [
+          0.23781390487440898,
+          0.06445888691459167
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910047,
+        "object_xy": [
+          0.23525850394341002,
+          -0.00016175550308423874
+        ],
+        "goal_xy": [
+          0.24454851911186495,
+          0.06341259803496124
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910048,
+        "object_xy": [
+          0.24397844941991828,
+          -0.005945020430342913
+        ],
+        "goal_xy": [
+          0.24291592745057158,
+          0.062120805730221045
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910049,
+        "object_xy": [
+          0.23564995141536207,
+          0.003800951468604631
+        ],
+        "goal_xy": [
+          0.23267528958091868,
+          0.0664873477641599
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910050,
+        "object_xy": [
+          0.23386045901259733,
+          -0.007960252218547709
+        ],
+        "goal_xy": [
+          0.2370479791561722,
+          0.06045098764744064
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910051,
+        "object_xy": [
+          0.2342120307151884,
+          -0.001569547472914783
+        ],
+        "goal_xy": [
+          0.24421415139530686,
+          0.07215878126346845
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910052,
+        "object_xy": [
+          0.24211865938958715,
+          -0.006920028353199976
+        ],
+        "goal_xy": [
+          0.2335568770512424,
+          0.06604841106749602
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910053,
+        "object_xy": [
+          0.2386924936801287,
+          0.007099396425976004
+        ],
+        "goal_xy": [
+          0.24071075508351517,
+          0.06648399992033074
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910054,
+        "object_xy": [
+          0.24385934858836888,
+          -0.0025225514599346768
+        ],
+        "goal_xy": [
+          0.24518580299612056,
+          0.05934294337015823
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910055,
+        "object_xy": [
+          0.24433231030074432,
+          -0.0014430890310131181
+        ],
+        "goal_xy": [
+          0.2373528073145443,
+          0.06594421109971167
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910056,
+        "object_xy": [
+          0.2441583939465456,
+          -0.0014602365417265587
+        ],
+        "goal_xy": [
+          0.23791347292991108,
+          0.06165001549241364
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910057,
+        "object_xy": [
+          0.23640006661540328,
+          -0.005221418788107135
+        ],
+        "goal_xy": [
+          0.245910106302214,
+          0.05848538824635021
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910058,
+        "object_xy": [
+          0.23753258401306193,
+          0.0016540642696853385
+        ],
+        "goal_xy": [
+          0.23968124043121797,
+          0.05856456366837606
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      },
+      {
+        "seed": 910059,
+        "object_xy": [
+          0.234051084867995,
+          -0.0015702188669171925
+        ],
+        "goal_xy": [
+          0.24294111702650037,
+          0.06662635175586147
+        ],
+        "control_target": [
+          0.22,
+          -0.04,
+          0.09
+        ],
+        "reset_profile": "default"
+      }
+    ],
+    "registry_audit": {
+      "registry_names": [
+        "lab_dataset_bundles",
+        "lab_expert_manifests",
+        "lab_evaluation_manifests",
+        "lab_runtime_evaluation_manifests",
+        "lab_training_manifests",
+        "lab_runtime_training_manifests",
+        "lab_dev_dataset_bundles",
+        "lab_rehearsal_manifests",
+        "lab_configs",
+        "lab_plans",
+        "project_configs",
+        "project_plans",
+        "project_run_manifests",
+        "project_run_freezes"
+      ],
+      "files_scanned": 938,
+      "files_skipped_over_size": 0,
+      "files_unreadable": 0
+    },
+    "collision_check": "60 reset seed IDs absent from every scanned seed registry",
+    "physical_state_status": "RESET_RECIPES_FROZEN; settled simulator state must be materialized and checked at launch",
+    "reset_joint_recipe": [
+      0.0,
+      -1.7,
+      1.7,
+      1.3,
+      0.0,
+      0.8
+    ],
+    "settling_steps": 250,
+    "expert_or_student_episodes_executed": 0
+  },
+  "sha256": "4af6c3f3f39085eb6da8a6cc986d3a5af09d626ba46c9274968ebb63d6739b01"
+}

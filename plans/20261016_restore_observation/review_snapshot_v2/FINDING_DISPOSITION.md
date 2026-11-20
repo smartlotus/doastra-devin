@@ -1,0 +1,14 @@
+# C006 review findings: local disposition
+
+All four findings were reproduced directly in the old code and corrected within the new diagnostic module; original native.restore and upstream environment remain untouched. F/P/F sequence, thresholds and budgets are unchanged. This is implementation verification, not scientific validation.
+
+1. FIXED: checked_unit cross-verifies outcome/raw receipt+NPZ/contract/case/raw fields and payload receipt SHA. reconcile compares committed status in both directions and rejects orphan files or out-of-order evidence before any backend construction. Four damage fixtures show no factory or replay.
+2. FIXED: decide whether P mismatched before consulting STOP for the third case. P mismatch completes the two-unit branch even with boundary STOP. P MATCH + STOP after P releases B and writes terminal RESULT/PIPELINE_STATE STOPPED_PARTIAL, exact two rows, closed cumulative ledger, protocol_complete=false, automatic_resume=false. RESULT blocks further launch/resume; B is not recreated. CPU execute regression verifies persisted terminal.
+3. FIXED: write-once structured failure receipts retain exception type, message, exact observation phase, case, and durable payload pointer/SHA when available, without success outcome. Backend init heartbeat is set before factory invocation to avoid attributing the new failure to the previous case.
+4. FIXED: final Ledger.audit requires actual and reserved counts to agree with durable units (one restore/one getter/two renders each, expected backend count, all other counters zero), reconciles every unit and requires no pending or forbidden attempts before COMPLETE. Test deliberately changes rendered count and confirms refusal.
+
+20 affected CPU tests passed in 1.53 seconds. Original 11-test report and initial missing-fixture-field failure are retained. No real backend, restore, render, training or additional data has run. Only two implementation/test files changed since snapshot v1. The normalized run.ps1 note explains raw diff newline noise, with no further route change.
+
+The original webpage review was captured verbatim with no input drift, SHA d6259f521ae157e805d070ff91bde72e3038586cbf25a3ad25dae499acd9bc3d. Its four findings are local state-machine/code defects; local reproduction, not the model self-report, establishes them. The supplied official MuJoCo computation and Python documentation were opened for background; they do not establish the local installed version or RGB reproduction. No novelty or literature claim is made here.
+
+Request a narrow incremental static review of these four fixes only. Use CHANGES.diff + v2 module/tests and previous read context. Added exact detach and runtime/common context resolves the earlier peripheral-context limitation, without asking the webpage to run or exhaustively audit unrelated infrastructure. No new scientific plan or repeated literature search is needed.

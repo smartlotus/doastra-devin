@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "7101": {
+      "n": 100,
+      "failures": 66,
+      "final_position_met_but_yaw_failed": 10,
+      "final_position_not_met": 56,
+      "descriptive_stages": {
+        "approach_contact_no_progress": 18,
+        "rotation_completion": 30,
+        "endgame": 15,
+        "approach_no_contact": 3
+      }
+    },
+    "7102": {
+      "n": 100,
+      "failures": 67,
+      "final_position_met_but_yaw_failed": 9,
+      "final_position_not_met": 58,
+      "descriptive_stages": {
+        "approach_contact_no_progress": 15,
+        "approach_no_contact": 5,
+        "rotation_completion": 35,
+        "endgame": 12
+      }
+    }
+  },
+  "interpretation": "Terminal criteria and saved descriptive stages only; no contact-force or causal inference. Near-neighborhood visits can include reset and are not automatically learned approach."
+}

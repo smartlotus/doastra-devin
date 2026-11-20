@@ -1,0 +1,11 @@
+@echo off
+setlocal
+if "%~1"=="" (
+  echo Usage: Status_CubePlace_Memory.bat "absolute operation path"
+  pause
+  exit /b 2
+)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\cubeplace_observe.ps1" -Operation "%~1" -Once
+set "TaskExitCode=%ERRORLEVEL%"
+pause
+exit /b %TaskExitCode%

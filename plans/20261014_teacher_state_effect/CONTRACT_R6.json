@@ -1,0 +1,63 @@
+{
+  "schema": "teacher-state-effect-q1-contract-v1-r6",
+  "status": "FROZEN_Q1_TEACHER_ONLY",
+  "created_utc": "2026-10-14T00:00:00Z",
+  "supersedes": [
+    "runs/teacher_state_effect_20261014",
+    "runs/teacher_state_effect_20261014_r2",
+    "runs/teacher_state_effect_20261014_r3",
+    "runs/teacher_state_effect_20261014_r4",
+    "runs/teacher_state_effect_20261014_r5"
+  ],
+  "authorization_source": "same explicit user authorization: 授权Q1教师状态资格运行; new run identity after technical preflight defects",
+  "launch_authorized": true,
+  "student_arms_enabled": false,
+  "case": {
+    "reset_seed": 20300005,
+    "optimizer_seed": 6102,
+    "cut_step": 600,
+    "qualification_step": 636,
+    "teacher_end_step": 642
+  },
+  "phases": [
+    "reconstruct_prefix",
+    "teacher_positive_control"
+  ],
+  "max_teacher_controls": 6,
+  "max_student_controls": 0,
+  "new_training": 0,
+  "new_teacher_queries": 0,
+  "new_reset_ids": 0,
+  "budget": {
+    "cap_hours": 0.25,
+    "scope": "Q1 teacher-only qualification; bounded finite cap"
+  },
+  "tolerances": {
+    "block_xy": 1e-06,
+    "target_xy": 1e-06,
+    "ee_xy": 1e-06,
+    "joint_state": 1e-06,
+    "dxy": 1e-07,
+    "yaw_error_deg": 1e-05,
+    "signed_yaw_error_deg": 1e-05
+  },
+  "source_hashes": {
+    "research/teacher_state_effect/qualify.py": "7c0b5f1292707ca00b1027fafe0bd604f160b9e6932945d01aff09e003722c32",
+    "research/teacher_state_effect/branch.py": "939943b785b02b573db8f8b575d3050fdf5782c906465edbc0c75627e2a50dc9",
+    "research/teacher_state_effect/prepare.py": "9bb5131b44dfa973743fbd8244e95177a2e623ee026aa52014a19af40978bf57",
+    "scripts/run.ps1": "273659c5800edc2a82d824d8c9e84c5f3fafbb51d83817083821b49ab269756f",
+    "operations/teacher_state_effect/entry.ps1": "6f911ef5cb44deeef19df8410cd7d5976af498246f9d7f5272ec5088f4180565",
+    "plans/20261014_teacher_state_effect/QUALIFICATION_TEMPLATE.json": "10d7502830f0f83d8f4846672d5b36624fa064ac908c8b9fd0000a26b6dbe3a9",
+    "reports/teacher_state_effect_20261014/INPUT_PREPARATION.json": "3ccb4e67613755ca002a5277f8e03448feae008abdc4d40ddc1e081433c063df",
+    "plans/20261014_teacher_state_effect/SAVED_INPUTS.npz": "16fa497f092546393c271b52d765681bab261bb23fb25d290e8be51f60d69c97",
+    "reports/teacher_state_effect_20261014/NATIVE_COPY_API_ACCEPTANCE.json": "b7ce6d2e1c062685193d9336164224cda78b3b163b0150dff4102dba4d203e85"
+  },
+  "stop_rules": [
+    "source or input hash drift",
+    "prefix or camera/state identity mismatch",
+    "teacher replay mismatch",
+    "GPU/renderer identity failure",
+    "budget/ownership/STOP failure"
+  ],
+  "result_scope": "technical qualification; no student efficacy, transfer, independent confirmation, novelty or publication claim"
+}

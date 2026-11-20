@@ -1,0 +1,30 @@
+{
+  "schema": "doastra.colab.user_action_handoff_closeout.v1",
+  "observed_at_utc": "2026-10-21T23:59:14.317312+00:00",
+  "observed_at_beijing": "2026-10-22T07:59:14.317312+08:00",
+  "handoff_id": "COLAB-CLI-AUTH-LINK|human:01a15cf7-188b-7cb3-ab0d-fa9cb24085a1|owner:S01a15f13-f79c-7e02-9bcf-6468db3dc782",
+  "direct_human_request_id": "01a15cf7-188b-7cb3-ab0d-fa9cb24085a1",
+  "historical_processing_evidence": [
+    {
+      "thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "turn": "01a160dd-e479-7132-bef8-c48e03fc975c",
+      "message_id": "call_458fd71421f14a55980d2f899aa80ae6",
+      "result": "isolated CLI authorization window reported open and waiting for code"
+    },
+    {
+      "thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "turn": "01a15e06-a182-7741-9c51-b82fa5613d4c",
+      "message_id": "msg_04c9eb0d94fb4a5e",
+      "result": "actual CLI login and Drive mainline directory read reported valid; no further authorization needed"
+    }
+  ],
+  "latest_bounded_thread_reads": {
+    "mainline_recent_turns": 10,
+    "R0_recent_turns": 10,
+    "new_direct_human_auth_request_found": false
+  },
+  "R5_failure_layer": "WebSocket host dependency mismatch; no credential failure evidence",
+  "new_login_or_link_this_check": false,
+  "shared_credential_write": false,
+  "VM_calls": 0
+}

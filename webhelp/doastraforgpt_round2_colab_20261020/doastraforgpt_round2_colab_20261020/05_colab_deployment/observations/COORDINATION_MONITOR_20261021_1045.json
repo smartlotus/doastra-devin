@@ -1,0 +1,61 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "recorded_at_utc": "2026-10-21T10:46:05.133308+00:00",
+  "five_line_thread_sample_utc": "2026-10-21T10:39:30Z",
+  "all_five_threads": "Each individual wait_threads returned inProgress; chat status not worker proof",
+  "resource_sample_epoch": 1792579534.731153,
+  "balance_CU": 194.8468034875377,
+  "account_rate_CUh": 0.08,
+  "assignments": [
+    {
+      "endpoint": "m-s-kkb-euw4b0-1fi6reg8l7494",
+      "hardware": "STANDARD_CPU",
+      "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "alias": "b1-2-v3-cpu-03-20261021",
+      "stage": "ALLOCATED_DEPLOYMENT_NOT_YET_NEW_ROOT_CONFIRMED",
+      "allocation_epoch": 1792579515.5373154,
+      "hard_deadline_epoch": 1792582215.5373154,
+      "controller_pid": 47656,
+      "controller_create_epoch": 1792579495.6861863
+    }
+  ],
+  "lines": {
+    "mainline": {
+      "stage": "M2_IMPLEMENTATION_AND_FREEZE",
+      "qualified_old": 99,
+      "new32": "NOT_DISPATCHED_AS_OF_THREAD_SAMPLE"
+    },
+    "B1": {
+      "stage": "V3_LEASE3_ALLOCATED_DEPLOYMENT",
+      "confirmed_success": 35,
+      "registered": 133,
+      "NOT_RUN": 98,
+      "target": 120,
+      "next_root": 944035,
+      "formal_training": false
+    },
+    "B2": {
+      "stage": "CLOSED_IMPORTED_EXPERT_PARENT_DIAGNOSTIC",
+      "new_parent": 1,
+      "stable5": 0,
+      "old_cohort": 71,
+      "no_new_VM": true
+    },
+    "Can": {
+      "stage": "C3_PASS_RELEASED_C4_PREPARATION",
+      "full_C1_qualification": false
+    },
+    "Smol": {
+      "stage": "G1_IMPLEMENTATION_PRE_MODEL_PROCESSOR_GATE",
+      "batch_checks_passed": 2,
+      "batch_checks_required": 2,
+      "last_R2": "CONFIG_RELOAD_FAILED",
+      "new_GPU_allocated": false,
+      "new_optimizer_updates": 0
+    }
+  },
+  "restoration_evidence": "PUBLIC_PATH_RESTORATION_AND_B1_V3_20261021.json",
+  "automation_evidence": "AUTOMATION_PARALLEL_POLICY_READBACK_20261021.json",
+  "concurrency_policy": "PROVIDER_QUOTA_ONLY",
+  "user_action_required": false
+}

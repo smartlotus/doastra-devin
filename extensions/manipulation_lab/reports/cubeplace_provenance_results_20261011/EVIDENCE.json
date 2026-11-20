@@ -1,0 +1,52 @@
+{
+  "schema": "cubeplace-p04-results-evidence-v1",
+  "recorded_utc": "2026-10-11T00:32:09.896508+00:00",
+  "operation": "20261011_075536_provenance_53868873",
+  "protocol": "P04_ATTEMPT_PROVENANCE_V1",
+  "registered_verdict": "STUDENT_PRODUCED",
+  "evidence": [
+    {
+      "command": "PYTHONPATH=src .venv-train/Scripts/python.exe -m pytest <15 placement/ablation/provenance/horizon/operator/coordinator/monitor/resource modules> -p no:cacheprovider --basetemp .runtime/tmp/p04_result_tests -q",
+      "exit_code": 0,
+      "result": "79 passed, 12 warnings in 33.67s",
+      "path": "reports/cubeplace_provenance_results_20261011/TESTS.log",
+      "scope": "affected_tests",
+      "sha256": "0ab17f0f42d6265c34efabbb941b33371faeb5146e8a9dcde252485cc6bdd11f"
+    },
+    {
+      "command": "PYTHONPATH=src .venv-train/Scripts/python.exe -m pytest tests -p no:cacheprovider --basetemp .runtime/tmp/p04_full_tests -q",
+      "exit_code": 1,
+      "result": "10 failed, 519 passed, 83 subtests passed in 212.74s",
+      "path": "reports/cubeplace_provenance_results_20261011/TESTS_FULL.log",
+      "scope": "full_suite_with_documented_preexisting_failures",
+      "sha256": "46e7164837e5e920cb764705f77cc36d8f3cd0dfeb73dd1a8311b34da00a71f1"
+    },
+    {
+      "command": "attribution of the 10 whole-suite failures and of the earlier wrong-interpreter false alarm",
+      "exit_code": 0,
+      "path": "reports/cubeplace_provenance_results_20261011/FULL_SUITE_EXCLUSIONS.txt",
+      "scope": "failure_attribution",
+      "sha256": "a274f5c5b3975390159d49f90c58760a5725a1ca6d4cf64f332ed67b67cd22d8"
+    },
+    {
+      "command": "PYTHONPATH=src python scripts/verify_placement_provenance_run.py",
+      "exit_code": 0,
+      "result": "PASS: 20 episodes recomputed from bytes; 2 rejections [[z], [z]]; clip census disagreements 0; reconstruction error 2.2e-16 m",
+      "path": "reports/placement_provenance_verification_20261011/PROVENANCE_INDEPENDENT_VERIFICATION.json",
+      "scope": "byte_level_independent_recomputation",
+      "sha256": "669c1237025d100eb435383803c10da95d23939e150157ac525439828ca383a3"
+    },
+    {
+      "command": "PYTHONPATH=src python -m pytest tests/test_placement_provenance_verifier.py tests/test_placement_provenance.py -q",
+      "exit_code": 0,
+      "result": "18 passed (8 tamper-to-red verifier gates + 10 instrument/schema cases)",
+      "scope": "redness_controls"
+    },
+    {
+      "command": "frozen closure recompute for both P04 runs",
+      "exit_code": 0,
+      "result": "86/86 entries hash-match current bytes, 54 src entries unchanged, so the verifier script and tests did not move the executed identity",
+      "scope": "identity_unchanged"
+    }
+  ]
+}

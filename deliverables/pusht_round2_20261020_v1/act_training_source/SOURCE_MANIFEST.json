@@ -1,0 +1,104 @@
+{
+  "status": "SOURCE_AND_BACKBONE_STAGED_NO_GPU_NO_TRAINING",
+  "upstream_directory": "webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment",
+  "exact_upstream_sha256": {
+    "__init__.py": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808",
+    "bundle.py": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+    "checkpoint_store.py": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30",
+    "dataset_adapter.py": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+    "environment.py": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+    "environment_setup.py": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68",
+    "manifest.py": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+    "state.py": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+    "train_worker.py": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0",
+    "vendor_act.py": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+    "vendor_data.py": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+    "verify_bundle.py": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1"
+  },
+  "changes": [],
+  "unchanged": [
+    "ACT architecture/update/AdamW/loss/scalerFP32off/sampler/normalization/full-stateRNGrestore"
+  ],
+  "cloud_generation_retention": "ALL_COMPLETED_GENERATIONS",
+  "assets": [
+    {
+      "path": "model_assets/config.json",
+      "bytes": 1740,
+      "sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29"
+    },
+    {
+      "path": "model_assets/resnet18-f37072fd.pth",
+      "bytes": 46830571,
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+    },
+    {
+      "path": "portable_unit/__init__.py",
+      "bytes": 80,
+      "sha256": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808"
+    },
+    {
+      "path": "portable_unit/bundle.py",
+      "bytes": 3392,
+      "sha256": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac"
+    },
+    {
+      "path": "portable_unit/checkpoint_store.py",
+      "bytes": 4860,
+      "sha256": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30"
+    },
+    {
+      "path": "portable_unit/dataset_adapter.py",
+      "bytes": 8180,
+      "sha256": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3"
+    },
+    {
+      "path": "portable_unit/environment.py",
+      "bytes": 3374,
+      "sha256": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2"
+    },
+    {
+      "path": "portable_unit/environment_setup.py",
+      "bytes": 8969,
+      "sha256": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68"
+    },
+    {
+      "path": "portable_unit/manifest.py",
+      "bytes": 5055,
+      "sha256": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7"
+    },
+    {
+      "path": "portable_unit/state.py",
+      "bytes": 3392,
+      "sha256": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e"
+    },
+    {
+      "path": "portable_unit/train_worker.py",
+      "bytes": 13953,
+      "sha256": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0"
+    },
+    {
+      "path": "portable_unit/vendor_act.py",
+      "bytes": 8256,
+      "sha256": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d"
+    },
+    {
+      "path": "portable_unit/vendor_data.py",
+      "bytes": 1386,
+      "sha256": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633"
+    },
+    {
+      "path": "portable_unit/verify_bundle.py",
+      "bytes": 430,
+      "sha256": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1"
+    }
+  ],
+  "provenance": {
+    "config": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\outputs\\01-new-stage\\training\\act\\checkpoints_2026-08-27_23-14\\final_model\\config.json",
+    "backbone": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\cache\\torch\\hub\\checkpoints\\resnet18-f37072fd.pth",
+    "originals_modified": false
+  },
+  "formal_models": 0,
+  "formal_updates": 0,
+  "actual_GPU_qualification": "NOT_RUN",
+  "required_next": "Complete96same-sourcequalifieddataset,bindactualfiniteCU/runtimebudget,thenrealGPUrestorequalification"
+}

@@ -1,0 +1,43 @@
+{
+  "status": "NON_INTRUSIVE_PROGRESS_COLLECTION_CONTINUES_CAN_CPU_RELEASED",
+  "observed_at_utc": "2026-10-20T15:32:20.291166+00:00",
+  "mainline": {
+    "source": "observations/MAINLINE_REMOTE_STATE_MONITOR_20261020_2.json",
+    "source_sha256": "4f7bee666a476bf1cc91cc23b6f3beaa3f3bc6cf598d2d3512a62cb47bb9e316",
+    "status": "RUNNING",
+    "submitted": 43,
+    "registered": 128,
+    "outcomes": {
+      "QUALIFIED": 38,
+      "LABEL_FAIL": 3,
+      "RESOURCE_CENSORED": 2
+    },
+    "qualified_by_condition": {
+      "home": 21,
+      "target_x_p030": 17
+    },
+    "active_wall_s": 4472.267441586,
+    "previous_submitted": 36,
+    "progress_observed": true,
+    "local_old_transport_and_observer_pids": "39484and6648absentinWMI;notinterpretedasremoteexitbecauseactualremotedataprogressed36to43andVMremainsallocated",
+    "training_source_preparation": "SOURCE_AND_BACKBONE_STAGED_NO_GPU_NO_TRAINING",
+    "current_upstream_code_all12_hashes_match": true,
+    "evidence": "reports/pusht_round2_20261020_v1/TRAINING_SOURCE_PREPARATION.json"
+  },
+  "can": {
+    "cpu_release": "RELEASED_CONFIRMED_SERVER_INVENTORY",
+    "endpoint": "m-s-kkb-use1c2-oj3gl7d84rmc",
+    "evidence": "reports/branch3_can_r2_20261020/RELEASE_RECEIPT.json",
+    "new_scope": "reports/branch3_can_r2_20261020/C0_FILE_ENTRY_SOURCE_PREPARATION.json:preparednotlaunchable/noactualprocessstart",
+    "native_visual_qualified": false,
+    "owner_active_latestcommentary": "OriginalwebreviewrequiresC0first;C1/trainnotadmitted;fileentrypreparationcontinues"
+  },
+  "colab": {
+    "active_vm_count": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "remaining_endpoint": "m-s-kkb-euw4b1-4dykhbnde8j9",
+    "mainline_native_worker_identity_not_independently_polled_this_check": true
+  },
+  "action": "Read-onlyfiletransportandthreadsnapshots;noownersexperimentcontrol,norelaunch,messageornewVM"
+}

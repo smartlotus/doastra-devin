@@ -1,0 +1,135 @@
+{
+  "status": "PASS_INTERNAL_REVIEWABLE_PAPER_02",
+  "observed_at_utc": "2026-10-21T11:06:55.806612+00:00",
+  "checks": [
+    {
+      "check": "all_preserved_S1_L1_files_unchanged",
+      "pass": true
+    },
+    {
+      "check": "PAPER_01_inputs_unchanged",
+      "pass": true
+    },
+    {
+      "check": "copied_class_tables_figures_byte_identical",
+      "pass": true
+    },
+    {
+      "check": "five_documented_changes",
+      "pass": true
+    },
+    {
+      "check": "P02-01_single_original_anchor",
+      "pass": true
+    },
+    {
+      "check": "P02-02_single_original_anchor",
+      "pass": true
+    },
+    {
+      "check": "P02-03_single_original_anchor",
+      "pass": true
+    },
+    {
+      "check": "P02-04_single_original_anchor",
+      "pass": true
+    },
+    {
+      "check": "P02-05_single_original_anchor",
+      "pass": true
+    },
+    {
+      "check": "all_revision_changes_exactly_explained",
+      "pass": true
+    },
+    {
+      "check": "inverse_changes_recover_original_bytes",
+      "pass": true
+    },
+    {
+      "check": "bibliography_unchanged",
+      "pass": true
+    },
+    {
+      "check": "original_Holm_families_and_intervals_text_unchanged",
+      "pass": true
+    },
+    {
+      "check": "original_reconstruction_provenance_copied_exactly",
+      "pass": true
+    },
+    {
+      "check": "main_entrypoint_same_TeX_content",
+      "pass": true
+    },
+    {
+      "check": "English_manuscript_and_readme",
+      "pass": true
+    },
+    {
+      "check": "exact_current_PDF_bound_to_build_and_visual_review",
+      "pass": true
+    },
+    {
+      "check": "exact_current_source_bound_to_manifest_build_review",
+      "pass": true
+    },
+    {
+      "check": "compilation_succeeded_and_fonts_embedded",
+      "pass": true
+    },
+    {
+      "check": "no_overflow_missing_characters_or_undefined_references",
+      "pass": true
+    },
+    {
+      "check": "every_current_render_actually_inspected",
+      "pass": true
+    },
+    {
+      "check": "all_inspected_images_unchanged",
+      "pass": true
+    },
+    {
+      "check": "visual_review_bound_to_same_page_images",
+      "pass": true
+    },
+    {
+      "check": "11_page_PDF_and_all_page_text_present",
+      "pass": true
+    },
+    {
+      "check": "small_local_output_under_64_MiB",
+      "pass": true
+    }
+  ],
+  "check_count": 25,
+  "pages": 11,
+  "mapped_changes": 5,
+  "original_files_unchanged": 196,
+  "copied_assets_unchanged": 20,
+  "pdf_sha256": "3e5d430a9da515550a6d8f07925b2293cd32a8ad2c0dcd719ff060388bf101b9",
+  "manuscript_sha256": "c0a65c122aeece97e7f2fea2de8d12d9495022f6e710949f146100353d336ca8",
+  "build_receipt_sha256": "4c018e2d232fe125d960a73919f990419bfb8dcf4a88384a9d14cc421f1a1ba5",
+  "visual_acceptance_sha256": "10737fa0da13b2ccbe574554760a200423c0ed25406112edb6fa435d012472a9",
+  "output_bytes_before_final_receipt": 6726769,
+  "preserved_underfull_spacing_warnings": [
+    "Underfull \\hbox (badness 10000) in paragraph at lines 226--227",
+    "Underfull \\hbox (badness 1769) in paragraph at lines 98--99",
+    "Underfull \\hbox (badness 1796) in paragraph at lines 47--48",
+    "Underfull \\hbox (badness 1824) in paragraph at lines 378--379",
+    "Underfull \\hbox (badness 2173) in paragraph at lines 295--296",
+    "Underfull \\hbox (badness 2213) in paragraph at lines 378--379",
+    "Underfull \\hbox (badness 2253) in paragraph at lines 378--379",
+    "Underfull \\hbox (badness 3954) in paragraph at lines 367--368",
+    "Underfull \\hbox (badness 7522) in paragraph at lines 367--368",
+    "Underfull \\vbox (badness 2245) has occurred while \\output is active []"
+  ],
+  "scope": "Compiled, locally inspected internal clarification; no new science, independent peer review, online bibliography check, venue compliance or submission.",
+  "new_VM": 0,
+  "new_gpu": 0,
+  "new_physics": 0,
+  "new_training": 0,
+  "web": 0,
+  "backup": "Separate exact private remote receipt required; this file is not proof of upload."
+}

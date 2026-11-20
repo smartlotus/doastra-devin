@@ -1,0 +1,37 @@
+{
+  "name": "doastra-r2-b1-cubeplace-t4-20261020",
+  "display_name": "Doastra | B1 CubePlace | Base30 ACT Training | T4",
+  "owner_chat": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "endpoint": "gpu-t4-s-kkb-ass1a1-33vskq9dz5vln",
+  "observed_at_utc": "2026-10-20T14:35:57.765266+00:00",
+  "phase": "RELEASED_AFTER_BASE30_TRAINING_COMPLETE",
+  "mainline_cpu_session_untouched": "doastra-cli-env-20261020",
+  "preflight": "observations/CLI_T4_PREFLIGHT.json",
+  "new_vm_allocated": false,
+  "formal_training": false,
+  "transfer": {
+    "compressed_bytes": 16872296,
+    "original_bytes": 345047040,
+    "compressed_sha256": "49e1dca4c3169be83c75ae1ea897fe12c2b5e873502275d131feef5ceeb6fa25",
+    "elapsed_s": 31.82638591099976
+  },
+  "qualification": "observations/B1_GPU_ACCEPTANCE_20261020.json",
+  "actual_engineering_updates": 3,
+  "formal_updates": 0,
+  "next": "LocalB1evaluationhandoff;donottryoldendpoint",
+  "runtime_lifecycle": "RELEASED_CONFIRMED_BY_SERVER_ASSIGNMENT_INVENTORY",
+  "other_assignment_observed": {
+    "endpoint": "m-s-kkb-euw4b1-4dykhbnde8j9",
+    "hardware": "CPU",
+    "owner": "MainlinePushTcollectionchat01a1425a-d16e-7612-a366-4d9ce6d6d060",
+    "session": "pusht-mainline-collect-cpu-20261020",
+    "controlled": false
+  },
+  "current_run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+  "pid": 24076,
+  "create_time": 1792505397.97,
+  "observed_training_step": 10000,
+  "target_updates": 10000,
+  "active_worker": false,
+  "release_evidence": "observations/CLI_T4_RELEASE.json"
+}

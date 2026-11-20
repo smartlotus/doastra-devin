@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doastraforgpt 项目入门 · 交互式教材</title>
+<style>
+:root{
+  --bg:#080b10;
+  --bg2:#0d131b;
+  --panel:#111923;
+  --panel2:#17212d;
+  --line:#222f3f;
+  --line2:#2e3f53;
+  --ink:#e9eff6;
+  --ink2:#a0b1c5;
+  --ink3:#6d8098;
+  --cy:#4fd1e0;
+  --am:#ffb454;
+  --gr:#5ed69a;
+  --rd:#ff6b6b;
+  --pu:#b79bff;
+  --bl:#5aa9ff;
+  --te:#2dd4bf;
+  --r:14px;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1000px 560px at 12% -6%,rgba(79,209,224,.075),transparent 60%),
+                   radial-gradient(900px 500px at 96% 6%,rgba(183,155,255,.06),transparent 60%),
+                   radial-gradient(700px 400px at 50% 40%,rgba(255,180,84,.028),transparent 70%);
+  background-attachment:fixed;
+}
+a{color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(79,209,224,.3)}
+a:hover{border-bottom-color:var(--cy)}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--cy),var(--pu));transition:width .1s linear}
+
+.wrap{display:grid;grid-template-columns:272px 1fr;max-width:1440px;margin:0 auto}
+nav{
+  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  padding:26px 14px 60px 22px;border-right:1px solid var(--line);
+  scrollbar-width:thin;scrollbar-color:var(--line2) transparent;
+}
+nav::-webkit-scrollbar{width:6px}
+nav::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+nav .brand{font-size:11.5px;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;margin-bottom:4px}
+nav h1{font-size:15px;margin:0 0 3px;line-height:1.5;font-weight:670}
+nav .sub{font-size:11.5px;color:var(--ink3);margin-bottom:18px;line-height:1.6}
+nav a.navlink{
+  display:block;padding:6px 10px;margin:1px 0;border:0;border-radius:8px;
+  color:var(--ink2);font-size:13.2px;transition:.15s;line-height:1.5;
+}
+nav a.navlink:hover{background:var(--panel);color:var(--ink)}
+nav a.navlink.on{background:linear-gradient(90deg,rgba(79,209,224,.16),rgba(79,209,224,.02));color:var(--cy);font-weight:640}
+nav a.navlink .n{color:var(--ink3);font-family:var(--mono);font-size:10.5px;margin-right:7px}
+nav a.navlink.on .n{color:var(--cy)}
+nav a.navlink .p{font-size:10px;color:var(--ink3);font-family:var(--mono);margin-left:5px}
+nav .foot{margin-top:22px;padding-top:15px;border-top:1px solid var(--line);font-size:10.8px;color:var(--ink3);line-height:1.75}
+nav .foot b{color:var(--ink2);font-weight:600}
+
+main{padding:0 48px 120px;min-width:0}
+
+header.hero{padding:70px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+header.hero .eyebrow{font-family:var(--mono);font-size:11.5px;color:var(--cy);letter-spacing:.18em;text-transform:uppercase}
+header.hero h1{font-size:38px;line-height:1.3;margin:14px 0 12px;font-weight:720;letter-spacing:-.02em}
+header.hero p.lede{font-size:17px;color:var(--ink2);max-width:74ch;margin:0 0 20px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:20px;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink2)}
+
+section{padding-top:50px;scroll-margin-top:20px}
+section > h2{
+  font-size:26px;margin:0 0 6px;font-weight:690;letter-spacing:-.01em;
+  display:flex;align-items:baseline;gap:14px;
+}
+section > h2 .ch{font-family:var(--mono);font-size:12.5px;color:var(--cy);font-weight:500;letter-spacing:.1em;flex:none}
+section > .dek{color:var(--ink2);font-size:15.2px;margin:0 0 26px;max-width:80ch;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:34px 0 10px;font-weight:660;color:#fff}
+h4{font-size:15.8px;margin:22px 0 8px;font-weight:650;color:var(--ink)}
+p{margin:0 0 14px;max-width:80ch}
+ul,ol{max-width:80ch;padding-left:22px;margin:0 0 16px}
+li{margin:5px 0}
+strong{color:#fff;font-weight:650}
+em{color:var(--am);font-style:normal;font-weight:640}
+code{font-family:var(--mono);font-size:.87em;background:var(--panel2);padding:2px 6px;border-radius:5px;color:var(--cy);border:1px solid var(--line)}
+.mono-box{font-family:var(--mono);font-size:12.5px;background:#070b10;border:1px solid var(--line);
+  border-radius:9px;padding:14px 16px;color:var(--ink2);overflow-x:auto;line-height:1.9;white-space:pre}
+.kbd{font-family:var(--mono);font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);
+  border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:18px 0}
+.card.pad0{padding:0;overflow:hidden}
+.card > :last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:18px 0}
+
+.note{border-left:3px solid var(--cy);background:linear-gradient(90deg,rgba(79,209,224,.07),transparent 70%);
+  padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+.note.warn{border-left-color:var(--am);background:linear-gradient(90deg,rgba(255,180,84,.07),transparent 70%)}
+.note.bad{border-left-color:var(--rd);background:linear-gradient(90deg,rgba(255,107,107,.07),transparent 70%)}
+.note.good{border-left-color:var(--gr);background:linear-gradient(90deg,rgba(94,214,154,.07),transparent 70%)}
+.note.pu{border-left-color:var(--pu);background:linear-gradient(90deg,rgba(183,155,255,.07),transparent 70%)}
+.note .lab{font-family:var(--mono);font-size:10.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);display:block;margin-bottom:5px}
+.note.warn .lab{color:var(--am)}.note.bad .lab{color:var(--rd)}.note.good .lab{color:var(--gr)}.note.pu .lab{color:var(--pu)}
+.note > :last-child{margin-bottom:0}
+
+.ladder{display:flex;flex-direction:column;gap:3px;margin:20px 0}
+.rung{display:grid;grid-template-columns:5px 1fr;gap:14px;align-items:stretch;
+  padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.rung .bar{border-radius:3px;background:var(--line2)}
+.rung.done .bar{background:linear-gradient(180deg,var(--gr),rgba(94,214,154,.35))}
+.rung.mid .bar{background:linear-gradient(180deg,var(--am),rgba(255,180,84,.35))}
+.rung .t{font-weight:650;font-size:14.8px;color:#fff}
+.rung .d{font-size:13.3px;color:var(--ink2);line-height:1.68}
+.rung .tag{font-family:var(--mono);font-size:10.2px;padding:2px 7px;border-radius:5px;letter-spacing:.05em;white-space:nowrap}
+.rung.done .tag{background:rgba(94,214,154,.14);color:var(--gr)}
+.rung.mid .tag{background:rgba(255,180,84,.14);color:var(--am)}
+.rung.todo .tag{background:var(--panel2);color:var(--ink3)}
+
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:520px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);font-weight:640;font-size:12px;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(255,255,255,.016)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:13px}
+tr.hi td{background:rgba(94,214,154,.07)}
+tr.lo td{background:rgba(255,107,107,.07)}
+.pos{color:var(--gr)}.neg{color:var(--rd)}.mut{color:var(--ink3)}
+
+.gate{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0;transition:.18s}
+.gate:hover{border-color:var(--line2)}
+.gate .gh{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+  padding:13px 18px;cursor:pointer;user-select:none}
+.gate .gid{font-family:var(--mono);font-size:11.5px;font-weight:650;padding:4px 9px;border-radius:6px;letter-spacing:.05em}
+.gate .gt{font-weight:650;font-size:15.2px;color:#fff}
+.gate .gs{font-size:12.2px;color:var(--ink3);margin-top:1px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.done{background:var(--gr);box-shadow:0 0 0 3px rgba(94,214,154,.16)}
+.dot.live{background:var(--am);box-shadow:0 0 0 3px rgba(255,180,84,.16);animation:pulse 1.7s infinite}
+.dot.todo{background:var(--ink3);opacity:.5}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,180,84,.16)}50%{box-shadow:0 0 0 7px rgba(255,180,84,.05)}}
+.gate .gb{display:none;padding:0 18px 18px;border-top:1px solid var(--line);font-size:13.8px;color:var(--ink2)}
+.gate.open .gb{display:block;padding-top:14px}
+.gate .gb > :last-child{margin-bottom:0}
+.st-done{background:rgba(94,214,154,.14);color:var(--gr)}
+.st-live{background:rgba(255,180,84,.14);color:var(--am)}
+.st-miss{background:rgba(255,107,107,.14);color:var(--rd)}
+.st-todo{background:var(--panel2);color:var(--ink3)}
+
+.chain{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:20px 0 6px}
+.chain .c{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 8px;text-align:center}
+.chain .c .g{font-family:var(--mono);font-size:11px;color:var(--ink2);font-weight:640}
+.chain .c .s{font-size:10px;margin-top:4px;font-family:var(--mono);letter-spacing:.04em}
+.chain .c.pass{border-color:rgba(94,214,154,.35)}.chain .c.pass .s{color:var(--gr)}
+.chain .c.miss{border-color:rgba(255,107,107,.35)}.chain .c.miss .s{color:var(--rd)}
+.chain .c.part{border-color:rgba(255,180,84,.35)}.chain .c.part .s{color:var(--am)}
+.chain .c.todo{border-color:var(--line)}.chain .c.todo .s{color:var(--ink3)}
+
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
+.gauge{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.gauge .ring{position:relative;width:132px;height:132px;margin:0 auto 12px}
+.gauge .ring svg{transform:rotate(-90deg)}
+.gauge .ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .ring .val b{font-size:25px;font-family:var(--mono);font-weight:700;line-height:1}
+.gauge .ring .val span{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.gauge .gname{font-size:15.5px;font-weight:660;color:#fff}
+.gauge .greq{font-size:11.6px;color:var(--ink3);margin-top:3px;font-family:var(--mono)}
+.gauge .gstat{margin-top:9px;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;display:inline-block}
+
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin:18px 0}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.18s}
+.term:hover{border-color:var(--line2);transform:translateY(-2px)}
+.term .tf{padding:13px 16px;display:flex;align-items:center;gap:10px;font-weight:650;font-size:15.2px;color:#fff}
+.term .tf .k{font-family:var(--mono);font-size:10.8px;color:var(--ink3);margin-left:auto}
+.term .tf .arr{color:var(--ink3);font-size:12px;transition:transform .2s}
+.term.open .tf .arr{transform:rotate(90deg)}
+.term .tb{display:none;padding:0 16px 16px;font-size:13.3px;color:var(--ink2);line-height:1.75;border-top:1px solid var(--line)}
+.term.open .tb{display:block;padding-top:12px}
+.term .tb > :last-child{margin-bottom:0}
+.swatch{width:11px;height:11px;border-radius:3px;flex:none}
+.pill-q{font-family:var(--mono);font-size:10.2px;padding:2px 7px;border-radius:20px;background:rgba(255,180,84,.13);color:var(--am);font-weight:600}
+
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0}
+.demo .dh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.demo .dh .t{font-size:14.3px;font-weight:660;color:#fff}
+.demo .dh .h{font-size:12.2px;color:var(--ink3)}
+.cvwrap{display:grid;grid-template-columns:1fr 208px;gap:16px;align-items:start}
+@media(max-width:760px){.cvwrap{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;display:block;border-radius:9px;background:#070b10;border:1px solid var(--line);touch-action:none}
+.ctrl{display:flex;flex-direction:column;gap:7px}
+.ctrl .lb{font-family:var(--mono);font-size:10.2px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;margin-top:5px}
+button{font-family:inherit;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--ink);transition:.14s;text-align:left}
+button:hover{background:var(--line);border-color:var(--cy)}
+button:active{transform:translateY(1px)}
+button.pri{background:linear-gradient(135deg,rgba(79,209,224,.2),rgba(79,209,224,.07));border-color:rgba(79,209,224,.45);color:var(--cy)}
+button.mini{padding:5px 10px;font-size:12px}
+button.sel{border-color:var(--cy);background:rgba(79,209,224,.14);color:var(--cy)}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-family:var(--mono);font-size:12.2px}
+.readout div{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0}
+.readout .k{color:var(--ink3)}
+.readout .v{color:var(--ink);text-align:right}
+.readout .v.ok{color:var(--gr)}.readout .v.no{color:var(--rd)}.readout .v.mid{color:var(--am)}
+
+.cmp{display:grid;grid-template-columns:120px 1fr 112px;gap:12px;align-items:center;margin:9px 0}
+.cmp .nm{font-size:13.2px;color:var(--ink2);text-align:right}
+.cmp .track{height:26px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.cmp .fill{height:100%;border-radius:5px;width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.cmp .val{font-family:var(--mono);font-size:12.8px;color:var(--ink)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.2px;color:var(--ink3);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+.tl{display:flex;gap:2px;margin:14px 0 8px;height:50px;align-items:stretch}
+.tl .st{flex:1;border-radius:3px;background:var(--panel2);border:1px solid var(--line);position:relative;
+  display:flex;align-items:flex-end;justify-content:center;font-family:var(--mono);font-size:9.5px;color:var(--ink3);padding-bottom:2px}
+.tl .st.exec{background:linear-gradient(180deg,rgba(79,209,224,.35),rgba(79,209,224,.12));border-color:rgba(79,209,224,.5);color:#dff}
+.tl .st.future{opacity:.42}
+.tl-ax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink3);max-width:64%}
+
+.stepbar{display:flex;gap:1.5px;margin:12px 0;height:34px;align-items:flex-end}
+.stepbar i{flex:1;background:var(--line2);border-radius:1.5px;display:block;transition:.25s}
+.stepbar i.on{background:linear-gradient(180deg,var(--cy),rgba(79,209,224,.35))}
+
+.checks{display:grid;gap:8px;margin:16px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 15px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:.16s;font-size:13.8px}
+.chk:hover{border-color:var(--line2)}
+.chk .box{width:18px;height:18px;border-radius:5px;border:2px solid var(--line2);flex:none;margin-top:3px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:.16s}
+.chk.on .box{background:var(--gr);border-color:var(--gr);color:#06251a}
+.chk.on{border-color:rgba(94,214,154,.35);background:rgba(94,214,154,.045)}
+.chk .t{color:var(--ink2)}.chk.on .t{color:var(--ink)}
+.chk .s{font-size:12.2px;color:var(--ink3);display:block;margin-top:2px}
+
+.hist{position:relative;padding-left:30px;margin:22px 0}
+.hist::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cy),var(--pu),var(--line))}
+.hist .ev{position:relative;margin-bottom:22px}
+.hist .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--cy)}
+.hist .ev.bad::before{border-color:var(--rd)}.hist .ev.mid::before{border-color:var(--am)}
+.hist .d{font-family:var(--mono);font-size:11.2px;color:var(--ink3);letter-spacing:.06em}
+.hist .t{font-weight:650;color:#fff;font-size:15.2px;margin:1px 0 5px}
+.hist .x{font-size:13.3px;color:var(--ink2)}
+
+.bat{display:grid;grid-template-columns:206px 1fr;gap:10px;align-items:baseline;padding:10px 14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;margin:6px 0;font-size:13.8px}
+.bat .f{font-family:var(--mono);font-size:12.2px;color:var(--cy)}
+.bat .d{color:var(--ink2);font-size:13.3px}
+
+footer{padding:40px 0 0;border-top:1px solid var(--line);margin-top:56px;color:var(--ink3);font-size:12.2px;line-height:1.9}
+footer code{font-size:11.2px}
+
+@media(max-width:1000px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}
+  nav .foot{display:none}
+  main{padding:0 24px 90px}
+  header.hero{padding:42px 0 22px}
+  header.hero h1{font-size:28px}
+  .cvwrap{grid-template-columns:1fr}
+  .chain{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+  body{font-size:15.4px}
+  section > h2{font-size:21px;flex-direction:column;gap:2px}
+  .cmp{grid-template-columns:80px 1fr 88px;gap:8px}
+  .bat{grid-template-columns:1fr;gap:2px}
+  .chain{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  nav,#prog{display:none}
+  body{background:#fff;color:#111}
+  .wrap{grid-template-columns:1fr}
+  .gate .gb{display:block!important}
+  .term .tb{display:block!important}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="wrap">
+
+<nav>
+  <div class="brand">Doastraforgpt</div>
+  <h1>从零看懂这个项目</h1>
+  <div class="sub">交互式入门教材 · 写给完全不懂的人</div>
+  <a class="navlink" href="#ch0"><span class="n">00</span>序章 · 你现在的位置</a>
+  <a class="navlink" href="#ch1"><span class="n">01</span>一章 · 这到底是个什么东西</a>
+  <a class="navlink" href="#ch2"><span class="n">02</span>二章 · "学"是怎么发生的</a>
+  <a class="navlink" href="#ch3"><span class="n">03</span>三章 · ACT 与 Diffusion</a>
+  <a class="navlink" href="#ch4"><span class="n">04</span>四章 · 名词扫盲<span class="p">含 Q / W</span></a>
+  <a class="navlink" href="#ch5"><span class="n">05</span>五章 · 我们到底做过什么</a>
+  <a class="navlink" href="#ch6"><span class="n">06</span>六章 · 现在在哪一步<span class="p">含 G05</span></a>
+  <a class="navlink" href="#ch7"><span class="n">07</span>七章 · 为什么学不会<span class="p">核心</span></a>
+  <a class="navlink" href="#ch8"><span class="n">08</span>八章 · 三个目标的账</a>
+  <a class="navlink" href="#ch9"><span class="n">09</span>九章 · 方向对不对</a>
+  <a class="navlink" href="#ch10"><span class="n">10</span>十章 · 你能做什么</a>
+  <a class="navlink" href="#ch11"><span class="n">11</span>附录 · 证据索引</a>
+  <div class="foot">
+    数据快照：<b>2026-10-04</b><br>
+    分支 <code>codex/research-skill-plugin-20261003</code><br>
+    G00–G05 全部有原始收据；G06 未运行。
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Interactive Guide · 更新至 2026-10-04</div>
+  <h1>你在做的其实是一件很简单的事：<br>教机械臂推一块积木，<br>然后让它又快又不出错。</h1>
+  <p class="lede">
+    这份文档假设你什么都不知道。它不假设你懂 ACT、懂扩散模型、懂 MuJoCo，也不需要你懂。
+    它只做三件事：<strong>把这个项目到底在做什么讲清楚</strong>、<strong>把进度讲到今天为止的这一刻</strong>、
+    <strong>诚实回答"方向对不对、该不该信"</strong>。所有数字都来自项目里的原始收据，每一条都给了文件路径，你可以自己去核对。
+  </p>
+  <div class="meta-row">
+    <span class="chip">快照 2026-10-04</span>
+    <span class="chip">G04 两连测均 MISS</span>
+    <span class="chip">G05 评测 625/625 · G05_DEV_GATE_MISS</span>
+    <span class="chip">G06 未运行</span>
+    <span class="chip">离线可用 · 无需联网</span>
+    <span class="chip">结论可回溯到文件</span>
+  </div>
+</header>
+
+<section id="ch0">
+  <h2><span class="ch">CH 00</span>序章 · 你现在的位置</h2>
+  <p class="dek">先不解释技术。先把你说的"不知道"拆开，一条条对应到具体的东西。</p>
+
+  <p>你说的话里其实有四层不同的问题，混在一起会让你觉得无从下手。先把它们分开：</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--cy)">问题一：「到底在研究什么」</h4>
+      <p style="font-size:14.3px;margin-bottom:0">这是一个<strong>认知问题</strong>。答案在第一到第三章：任务是什么、"学"是什么、两种模型方案各是什么。这部分确实是项目文档没讲清楚造成的，不是你的问题。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--am)">问题二：「进行到哪一步了」</h4>
+      <p style="font-size:14.3px;margin-bottom:0">这是一个<strong>信息问题</strong>。答案在第六、七、八章，有文件路径和可从原始收据复算的数字。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--rd)">问题三：「方向对不对、该不该信」</h4>
+      <p style="font-size:14.3px;margin-bottom:0">这是一个<strong>判断问题</strong>。答案在第九章，我会把"已经确定的"和"还没证明的"分开说，包括我认为有风险的地方。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--gr)">「不知道自己能干什么」</h4>
+      <p style="font-size:14.3px;margin-bottom:0">这是<strong>分工问题</strong>。答案在第十章：哪些事 AI 已经做完了（它擅长）、哪些事必须你来做（你擅长）。说实话，这个项目里"决定方向"和"判断可信"这两件事，AI 做不了，只能你做——但你可以学会怎么做。</p>
+    </div>
+  </div>
+
+  <h3>先给你一句没有任何黑话的话</h3>
+  <div class="note good">
+    <span class="lab">一句话总结</span>
+    <p style="margin:0;font-size:16.3px;color:#fff">
+      我们在电脑里造了一只<strong>假机械臂</strong>和一块<strong>假积木</strong>，让一只"很会算但不会自主决策"的程序先推一遍积木、把过程录下来当教材，然后训练另一个"只会照着教材猜动作"的神经网络，让它自己也能推。<br>
+      现在的问题是：<strong>那个能推好的模型太大太慢（一次决策 1.62 秒），而我们要它又快又不出错。</strong>
+    </p>
+  </div>
+
+  <p>注意这句话里<em>没有</em>任何"泛化方法"、"蒸馏"、"新颖性"这些词。这不是因为我偷懒，而是因为——如果你不能先用大白话讲清一件事，那它到底有没有做对，你根本无从判断。这正是你现在的困境：<strong>结果先于理解到达，所以无法验收。</strong></p>
+
+  <h3>这个项目的"完成度"其实分六级</h3>
+  <p>这是理解全局最关键的一件事。科研项目里，"跑完了"、"调好了"、"做出来了"是完全不同的三件事。这个项目内部有一套六级阶梯，你现在处在大约第三级。</p>
+
+  <div class="ladder">
+    <div class="rung done">
+      <div class="bar"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="t">1. 代码已实现</span><span class="tag">已达到</span>
+        </div>
+        <div class="d">训练器、评测器、专家、暂停恢复、只读监控台都写好了，能跑。<strong>625 局评测整轮跑完过</strong>（G05-F，2026-10-04）。</div>
+      </div>
+    </div>
+    <div class="rung done">
+      <div class="bar"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="t">2. 工程验收通过</span><span class="tag">已达到</span>
+        </div>
+        <div class="d">同一份代码重复跑得到同样结果；两个全新进程加载同一 checkpoint 走同一步更新，权重与优化器状态<strong>逐位一致</strong>；G05 相关 125 项测试已收集（该目录共 207 项）；协议哈希可由独立进程重建。</div>
+      </div>
+    </div>
+    <div class="rung done">
+      <div class="bar"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="t">3. 专家数据合格</span><span class="tag">已达到</span>
+        </div>
+        <div class="d">"老师"生成的示范每一条都过了物理复核和严格质量门（最后 10 步稳定在 15mm / 5° 以内、回放误差 &lt; 1e-6）。CubePlace 那边 48/48 全部合格。</div>
+      </div>
+    </div>
+    <div class="rung mid">
+      <div class="bar"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="t">4. 学生真的学会了</span><span class="tag">部分且互相矛盾</span>
+        </div>
+        <div class="d">
+          <strong>大教师（Diffusion DDPM-100）在原位能到 80%</strong>——是的，这个"学会了"。<br>
+          <strong>但小学生在 625 局真实评测里是 0/125 到 1/125。</strong>训练损失 0.0001 漂亮得很，闭环成功率是零。<br>
+          <strong>ACT 学生在位移下掉到 8%。</strong><strong>CubePlace 那边是 0/200</strong>——完全没学会。
+        </div>
+      </div>
+    </div>
+    <div class="rung todo">
+      <div class="bar"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="t">5. 方法被独立支持（新方法有效）</span><span class="tag">未达到</span>
+        </div>
+        <div class="d">唯一被审查过的方法候选（M01 一致性方法）在跑之前就被判 <code>NOT_DISTINCT_CLASSIFY_AS_BASELINE</code>。G05 的蒸馏比较也是"蒸馏在该配方下无收益"，不是方法成立。</div>
+      </div>
+    </div>
+    <div class="rung todo">
+      <div class="bar"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span class="t">6. 新颖性已核查（能发论文的新东西）</span><span class="tag">未达到</span>
+        </div>
+        <div class="d">没有做完整查新。现在做的一切都是已知技术的严谨复现和工程选型，<strong>不能</strong>当作论文级新颖性主张。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="lab">为什么这个阶梯重要</span>
+    <p style="margin:0">你之所以觉得"AI 在自己往下推、我不清楚发生了什么"，很大原因是你一直在用第 4～6 级的词汇想第 1～2 级的事情。这中间的语言落差就是无力感的来源。<strong>从今天起，先用这张阶梯说话。</strong>任何一句结论，先问它在哪一级。</p>
+  </div>
+</section>
+
+<section id="ch1">
+  <h2><span class="ch">CH 01</span>一章 · 这到底是个什么东西</h2>
+  <p class="dek">先把物理场景讲清楚。全部在电脑里，没有真机械臂，也没有真人遥操作。</p>
+
+  <h3>场景长什么样</h3>
+  <p>桌面上有两样东西：</p>
+  <ul>
+    <li><strong>T-block</strong>（蓝色）：一个 T 形积木，可以推。这是"道具"。</li>
+    <li><strong>T-sign</strong>（橙色）：一个 T 形标记，钉在桌面上不动。这是"目标"。</li>
+  </ul>
+  <p>有一只 5 个关节的机械臂。但在这个任务里，机械臂末端被物理仿真器<strong>强制约束在一个水平面上</strong>（MuJoCo 的 mocap 焊接约束）。所以它不能抬起、不能抓、不能转手腕——它只能像一根<strong>平放的推杆</strong>，从桌面上把 T 形积木推来推去。</p>
+
+  <div class="note">
+    <span class="lab">所以这不是"抓取"任务</span>
+    <p style="margin:0">项目里另有一个真正的抓取任务（CubePlace：抓起方块、放到标记上、松爪、退回）。那是<strong>并列的另一条线</strong>，难度完全不同，成功判定也完全不同。你在别处看到"抓取""夹爪"时，先确认说的是哪条线。</p>
+  </div>
+
+  <h3>拖一拖，感受一下"位置变了"是什么意思</h3>
+  <p>下面这是这个项目的核心实验装置。<strong>直接用鼠标拖蓝色积木或橙色目标</strong>，然后点右边按钮试试协议里真实使用的条件。</p>
+
+  <div class="demo">
+    <div class="dh">
+      <span class="t">交互画布 · PushT 任务与 ±20mm 空间位移</span>
+      <span class="h">单位 mm · 灰色虚线圈 = 15mm 成功容差</span>
+    </div>
+    <div class="cvwrap">
+      <canvas id="pushtCanvas"></canvas>
+      <div class="ctrl">
+        <div class="lb">协议里的真实条件</div>
+        <div class="btnrow" id="pushtBtns">
+          <button class="pri" data-a="home">home（基准，0mm）</button>
+          <button data-a="xm">joint_x_m020（整体 −20mm）</button>
+          <button data-a="xp">joint_x_p020（整体 +20mm）</button>
+          <button data-a="ym">joint_y_m020（整体 −20mm）</button>
+          <button data-a="yp">joint_y_p020（整体 +20mm）</button>
+        </div>
+        <div class="lb">试个夸张的（协议外）</div>
+        <div class="btnrow">
+          <button class="mini" data-a="big">挪 60/40mm</button>
+          <button class="mini" data-a="block" data-d="18">只挪积木 +18mm</button>
+        </div>
+        <div class="lb">读数</div>
+        <div class="readout">
+          <div><span class="k">条件</span><span class="v" id="condName">home</span></div>
+          <div><span class="k">位置误差</span><span class="v" id="rDxy">0.0 mm</span></div>
+          <div><span class="k">角度误差</span><span class="v" id="rDyaw">0.0°</span></div>
+          <div><span class="k">判定</span><span class="v" id="rVerdict">—</span></div>
+        </div>
+        <p style="font-size:11.8px;color:var(--ink3);margin:8px 0 0;line-height:1.6">
+          注意：点"整体 ±20mm"时，<strong>积木和目标一起挪</strong>，两者相对位置不变——所以活儿本身一点没变难，只是整件事在画面里换了位置。
+          这就是全部"泛化"实验要考的东西。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h3>成功是怎么算的（四个硬条件）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>条件</th><th class="num">阈值</th><th>大白话</th></tr></thead>
+    <tbody>
+      <tr><td>位置误差</td><td class="num">≤ 15 mm</td><td>积木中心离目标中心不超过 15 毫米</td></tr>
+      <tr><td>角度误差</td><td class="num">≤ 5°</td><td>积木的朝向和目标的朝向差不超过 5 度</td></tr>
+      <tr><td>持续时间</td><td class="num">最后 10 步</td><td>不能路过一下就算，必须<strong>稳住</strong></td></tr>
+      <tr><td>回合上限</td><td class="num">1000 步 = 100 秒</td><td>控制频率 10Hz，超时算失败</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>这三个数不是随便定的，是<strong>冻结在配置里</strong>的实验合同的一部分：<code>configs/generalization/l1_visual_shift_v3.json</code> 里写着 <code>{"distance_m":0.015,"yaw_deg":5.0,"max_steps":1000}</code>。跑完的实验不能事后改这三个数让结果好看。</p>
+
+  <h3>机器人的"眼睛"和"手"</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--cy)">输入（它能看到什么）</h4>
+      <ul class="tight" style="font-size:13.8px">
+        <li><code>cam_top</code> 俯视相机，224×224 RGB</li>
+        <li><code>cam_side</code> 侧视相机，224×224 RGB</li>
+        <li><code>observation.state</code> 5 个关节角（Rotation, Pitch, Elbow, Wrist_Pitch, Wrist_Roll）</li>
+      </ul>
+      <p style="font-size:13.3px;color:var(--ink3);margin-top:10px;margin-bottom:0">
+        <strong>它看不到</strong>积木的精确坐标、目标的精确坐标、专家的候选评分。这些"上帝视角"信息只给专家用（文档里叫 <code>truth</code>），<strong>绝不喂给学生</strong>。这是这个项目很讲究的一条纪律。
+      </p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--am)">输出（它能做什么）</h4>
+      <ul class="tight" style="font-size:13.8px">
+        <li>2 个数：<code>[x, y]</code>，机械臂末端在桌面上的<strong>绝对目标坐标</strong>（单位米）</li>
+        <li>工作区约 315mm × 340mm，超出会被拒绝</li>
+        <li>每 100 毫秒给一次（10Hz）</li>
+        <li><strong>没有夹爪</strong>，所以没有"抓/放"这个动作</li>
+      </ul>
+      <p style="font-size:13.3px;color:var(--ink3);margin-top:10px;margin-bottom:0">
+        底下是"位置伺服"：你说去 (0.25, 0.03)，仿真器就让 5 个关节朝那个位置转。学生不需要懂逆运动学，它只需要输出一个点。
+      </p>
+    </div>
+  </div>
+
+  <div class="note good">
+    <span class="lab">这一章要记住的</span>
+    <p style="margin:0">
+      <strong>推 T 形积木到 T 形标记上，位置差 15mm 以内、角度差 5 度以内、稳住 10 步。</strong>
+      只用两只眼睛 + 5 个关节角做输入，每 100 毫秒输出一个桌面坐标点。
+      记住这一句，后面所有内容都是在回答"如何更好地完成这件事"。
+    </p>
+  </div>
+</section><section id="ch2">
+  <h2><span class="ch">CH 02</span>二章 · "学"是怎么发生的</h2>
+  <p class="dek">这个项目里没有"人教机器人"。所谓学习，其实是"一个很会算的程序先做一遍，另一个笨程序把过程背下来"。</p>
+
+  <h3>两个角色</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--gr)">老师 1：simulation_expert（仿真专家）</h4>
+      <p style="font-size:14.3px">它是一个<strong>会算的规划器</strong>，不是神经网络，也不是强化学习智能体。它享有"上帝视角"：能直接读到积木和目标的精确坐标。</p>
+      <p style="font-size:14.3px">它的工作方式是：<strong>现场试推，试完挑最好的那一次。</strong></p>
+      <ol style="font-size:13.8px">
+        <li>在积木周围生成最多 <strong>48 种</strong>"从哪边下推、往哪推、推多长"的候选方案</li>
+        <li>先用几何公式粗排个序（这一推能不能把力指向目标、能不能把朝向拧正）</li>
+        <li>取前一半 + 随机取一半，在<strong>另一个物理副本</strong>上<strong>真的模拟一遍</strong></li>
+        <li>算代价：<code>距离² + 0.0036 × 角度误差²</code>，加上"积木掉了"的惩罚</li>
+        <li>留下代价最小的那次，记成一条示范</li>
+      </ol>
+      <p style="font-size:13.3px;color:var(--ink3);margin-bottom:0">还有个很讲究的细节：规划器<strong>绝对不许碰正在运行的仿真器状态</strong>，代码里有一行断言专门检查这件事，违犯了就直接崩。规划必须在"沙盒"里试。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--cy)">老师 2：Diffusion 教师（G05 用的那个）</h4>
+      <p style="font-size:14.3px">当 G05 要做"小模型"时，教材换成了那个<strong>已经训练好的 Diffusion 网络</strong>。它就是上一章那个 100 步去噪的模型。</p>
+      <p style="font-size:14.3px">它对着同样的相机画面，输出一串未来 16 步的动作。学生模仿它。</p>
+      <p style="font-size:13.6px;color:var(--ink3);margin-bottom:0"><strong>关键属性：它是随机采样的。</strong>对同一个画面，它每次决策都从一团随机噪声开始去噪——所以它这一次和下一次的答案<strong>不完全一样</strong>。这一点在第七章会变成大麻烦。</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--pu)">学生：神经网络</h4>
+      <p style="font-size:14.3px">它<strong>只知道两只相机的画面 + 5 个关节角</strong>。它不知道积木在哪，也不知道目标是哪。</p>
+      <p style="font-size:14.3px">它的学习方式非常笨：<strong>背答案</strong>。</p>
+      <p style="font-size:14.3px;margin-bottom:0">老师录下几千条"看到这个画面 → 做了这串动作"，神经网络反复看，看错一次就调一点参数，重复几千次。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--am)">教材有多少？</h4>
+      <p style="font-size:14.3px">G05 用的教师训练缓存，一共 <strong>3,378 个两帧窗口</strong>（1.85 MB，全部窗口已缓存，一致性校验逐位相同）。</p>
+      <p style="font-size:14.3px;margin-bottom:0">这是整个训练集的规模。<strong>3,378 条</strong>，就这么多。里面还包括大量重复的相似画面。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="lab">这件事的名字</span>
+    <p style="margin:0">老师先做、学生照着学，这叫<strong>模仿学习</strong>；具体做法是"给定输入去拟合老师输出的动作"，叫<strong>行为克隆（Behavior Cloning, BC）</strong>。如果老师是另一个神经网络（教师），做法叫<strong>蒸馏（distillation）</strong>。</p>
+    <p style="margin:8px 0 0"><strong>这个项目从头到尾没有任何强化学习。</strong>没有奖励驱动的自我改进，没有 Q 值，没有试错惩罚。它只是背书。这一点非常重要，因为它决定了你该期待什么——也解释了为什么"参数"和"奖励"这两个词你可能在网上看到过，但在这里完全不存在。详见第四章。</p>
+  </div>
+
+  <h3>一个关键的坑：loss 很低 ≠ 活干得好</h3>
+  <p>背书背得熟，只能说明<strong>老师示范的样子它记住了</strong>。但真正要过的是完整任务：推过去、稳住、15mm 以内、5° 以内。</p>
+
+  <div class="grid2">
+    <div class="note warn" style="margin:0">
+      <span class="lab">这个坑在本项目真实发生过两次</span>
+      <p style="margin:0"><strong>CubePlace</strong>（抓取任务）：4 个学生、2 个初始化、10000 次训练，<strong>训练损失一路正常下降</strong>，但完整任务成功 <strong>0 / 200</strong>。一次都没有。</p>
+    </div>
+    <div class="note bad" style="margin:0">
+      <span class="lab">2026-10-04 这次更刺眼</span>
+      <p style="margin:0"><strong>G05 的 BC_ONLY seed5101</strong>：5000 步训练损失 <span class="mono" style="font-size:12px">0.0192 → 0.0001</span>，漂亮到不能再漂亮。<strong>闭环评测：0/125。</strong>（详见第七章）</p>
+    </div>
+  </div>
+
+  <h3>训练的完整循环</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>阶段</th><th>发生什么</th><th class="num">本次项目的量</th></tr></thead>
+    <tbody>
+      <tr><td>① 重置场景</td><td>随机放积木（位置 ±50mm、角度随机约 ±28°），目标固定在 home</td><td class="num">每次都不同</td></tr>
+      <tr><td>② 老师示范</td><td>专家规划、真实物理模拟、录制画面和动作、过质量门</td><td class="num">几千条</td></tr>
+      <tr><td>③ 学生背书</td><td>把画面+关节角喂进网络，让它预测那串动作，算误差、反向传播</td><td class="num"><strong>5000 次更新</strong></td></tr>
+      <tr><td>④ 考试</td><td>换<strong>全新的</strong>随机场景，不给答案，看完整任务成功率</td><td class="num">5 模型 × 5 条件 × 25 reset = 625 局</td></tr>
+      <tr><td>⑤ 记账</td><td>每一局存成带哈希的收据，预算、时间、失败原因全记</td><td class="num">625 张收据</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note good">
+    <span class="lab">"考试"这一步为什么这么重要</span>
+    <p style="margin:0">因为背书阶段的分数不能代表真实水平。这个项目把第 ④ 步做得很重——625 局独立闭环评测，条件、种子、队列全部提前冻结，跑完不许改阈值。这种做法叫<strong>开发集和测试集分离</strong>，是科研可信度的地基。</p>
+  </div>
+</section>
+
+<section id="ch3">
+  <h2><span class="ch">CH 03</span>三章 · ACT 与 Diffusion</h2>
+  <p class="dek">两种不同的"背书方式"。一个快而脆，一个慢而稳。这是整个项目目前最核心的取舍。</p>
+
+  <p>老师录的动作是一整串（比如未来 16 个时刻，每个时刻一个 (x,y)）。这串东西有两个消费者：</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--cy)">ACT —— 一口气把整串猜出来</h4>
+      <p style="font-size:14.3px">像默写：看一眼题目，直接把 16 步答案全部写出来。</p>
+      <ul class="tight" style="font-size:13.8px">
+        <li>用 Transformer，把画面编码后，一次输出 16 步动作</li>
+        <li>但执行时<strong>只执行前 6 步</strong>，然后重新拍照、重新预测</li>
+        <li>这是这个项目的 <code>act_a0</code> 模式：<strong>不做时间融合</strong></li>
+      </ul>
+      <p style="font-size:13.3px;color:var(--ink3);margin-bottom:0">为什么只做 6 步？因为如果一次猜 16 步，猜到第 7 步就已经偏了，后面的 9 步全是错的。少走几步、重新看一眼，是最省事的纠错方式。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--pu)">Diffusion —— 从一团噪声里慢慢磨出来</h4>
+      <p style="font-size:14.3px">像雕塑：先放一块满是噪点的石头，然后一刀一刀凿，100 刀之后它变成了动作序列。</p>
+      <ul class="tight" style="font-size:13.8px">
+        <li>训练时给整串动作加高斯噪声，学着"把噪声一步步还原成动作"</li>
+        <li>推理时从<strong>纯随机噪声</strong>起步，<strong>要走满 100 步</strong>去噪</li>
+        <li>这套流程叫 DDPM，调度器叫 <code>squaredcos_cap_v2</code></li>
+      </ul>
+      <p style="font-size:13.3px;color:var(--ink3);margin-bottom:0">慢，但每一步都在全局上重新权衡，所以复杂动作序列更连贯。</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:26px">ACT 的时间轴：预测 16 步，只用 6 步</h4>
+  <div class="demo">
+    <div class="dh">
+      <span class="t">ACT 动作块（action chunk）</span>
+      <span class="h">chunk_size = 16 · n_action_steps = 6</span>
+    </div>
+    <div class="tl" id="chunkDemo"></div>
+    <div class="tl-ax"><span>t</span><span>t+1</span><span>…</span><span>t+5</span></div>
+    <p style="font-size:13.8px;color:var(--ink2);margin:12px 0 10px" id="chunkInfo">—</p>
+    <button id="chunkBtn" class="mini">演示时间前进</button>
+  </div>
+
+  <h4 style="margin-top:26px">Diffusion 的 100 步去噪</h4>
+  <div class="demo">
+    <div class="dh">
+      <span class="t">DDPM 去噪：100 步 vs 只走 10 步</span>
+      <span class="h">num_train_timesteps = 100</span>
+    </div>
+    <div class="stepbar" id="stepbar"></div>
+    <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--ink3)">
+      <span>纯噪声</span><span id="stepNow">0 / 100</span><span>动作序列</span>
+    </div>
+    <div class="btnrow" style="margin-top:14px">
+      <button class="mini pri" id="playDiff">播放去噪过程</button>
+      <button class="mini" id="step10">跳到第 10 步停</button>
+      <button class="mini" id="step25">跳到第 25 步停</button>
+      <button class="mini" id="step100">走完 100 步</button>
+    </div>
+    <p style="font-size:13.3px;color:var(--ink2);margin:14px 0 0">
+      这就是 <strong>G04 测的东西</strong>：走完 10 步或 25 步就强行收工（DDIM 采样器），速度能提上来吗？质量会掉多少？
+      两条竖线之间就是省下来的时间。<strong>答案是：都不划算。</strong>见第六章。
+    </p>
+  </div>
+
+  <h3>三者实测对比（真实测量值，来自 250 局与 625 局）</h3>
+  <p>下面是<strong>真实测量值</strong>，不是理论值。单次决策（batch=1）的中位延迟：</p>
+
+  <div class="card">
+    <div class="cmp"><span class="nm">历史 ACT <span class="mut">(act_a0)</span></span>
+      <span class="track"><span class="fill" data-w="1.1" style="background:linear-gradient(90deg,var(--cy),rgba(79,209,224,.3))"></span></span>
+      <span class="val">18.7 ms</span></div>
+    <div class="cmp"><span class="nm">学生 CompactACT-2F</span>
+      <span class="track"><span class="fill" data-w="0.66" style="background:linear-gradient(90deg,var(--gr),rgba(94,214,154,.3))"></span></span>
+      <span class="val">10.8 ms</span></div>
+    <div class="cmp"><span class="nm">Diffusion <span class="mut">(DDPM-25)</span></span>
+      <span class="track"><span class="fill" data-w="26" style="background:linear-gradient(90deg,var(--am),rgba(255,180,84,.3))"></span></span>
+      <span class="val">428.0 ms</span></div>
+    <div class="cmp"><span class="nm">Diffusion <span class="mut">(DDPM-100)</span></span>
+      <span class="track"><span class="fill" data-w="100" style="background:linear-gradient(90deg,var(--pu),rgba(183,155,255,.3))"></span></span>
+      <span class="val">1623.9 ms</span></div>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--gr)"></i>学生：快了 150 倍，但不会推</span>
+      <span><i class="swatch" style="background:var(--pu)"></i>教师：会推，但慢 16 倍于控制周期</span>
+    </div>
+  </div>
+
+  <div class="note bad">
+    <span class="lab">为什么这件事必须现在解决</span>
+    <p style="margin:0">控制周期是 <strong>100 毫秒</strong>。ACT 的 18.7ms 塞得进去，Diffusion 的 1623.9ms <strong>塞不进去</strong>——它一次决策的功夫，机器人已经该走 16 步了。<br>所以就算 Diffusion 效果好，<strong>按现在的配置它没法真用</strong>。这就是 G04 存在的全部理由。</p>
+  </div>
+
+  <h3>体量的账（这才是 G05 想解决的那一半）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>模型</th><th class="num">参数量</th><th class="num">权重体积</th><th class="num">p95 延迟</th><th class="num">峰值显存</th></tr></thead>
+    <tbody>
+      <tr><td>历史 ACT A0</td><td class="num">51.55 M</td><td class="num">196.6 MiB</td><td class="num">30.1 ms</td><td class="num">0.24 GiB</td></tr>
+      <tr><td>Diffusion DDPM-100（教师）</td><td class="num">266.55 M</td><td class="num">1016.8 MiB</td><td class="num">1668.5 ms</td><td class="num">1.22 GiB</td></tr>
+      <tr class="hi"><td>学生 CompactACT-2F（G05）</td><td class="num"><strong>18.75 M</strong></td><td class="num"><strong>71.5 MiB</strong></td><td class="num"><strong>14.11 ms</strong></td><td class="num"><strong>98.0 MiB</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>注意这个反差：</strong>学生比教师小 14 倍、快 116 倍、省 12 倍显存。<strong>四个轻量预算全过门。</strong>但它推不动积木（第七章）。这是本项目目前最核心的教训。</p>
+
+  <h3>能不能把两者的优点"平均"一下？</h3>
+  <div class="note warn">
+    <span class="lab">这是一个看起来很自然、实际上是错的直觉</span>
+    <p style="margin:0">很自然会想："ACT 快、Diffusion 准，把两者的动作逐个取平均不就好了？"</p>
+    <p style="margin:8px 0 0"><strong>不行。</strong>在接触物理任务里，两个各自有效的动作序列，平均之后<strong>大概率既不快也不准，反而变成一个无效动作</strong>。推一个方块，走 A 路和走 B 路都到得了终点，但"先往左一半再往右一半"会让推杆卡在方块上纹丝不动。这是控制本身的性质，不是工程实现的缺陷。</p>
+    <p style="margin:8px 0 0">所以项目文档里明确写死了这句话：<em>"不能把两个动作逐元素平均，就声称融合了它们的优点。"</em></p>
+    <p style="margin:8px 0 0"><strong>而这个直觉有多危险，第七章会用可交互的方式演给你看。</strong></p>
+  </div>
+
+  <h3>那么实际怎么做？—— 三条互斥的路</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>分支</th><th>触发条件</th><th>做法</th></tr></thead>
+    <tbody>
+      <tr class="lo"><td><strong>A · 就用现成的 ACT</strong></td><td>ACT 够好且够快</td><td>不做任何压缩，直接交付。<strong>已被 G03 否掉</strong>：位移下掉到 8%，最差条件门没过。</td></tr>
+      <tr class="lo"><td><strong>B · 少步加速 Diffusion</strong></td><td>质量值得留，但 100 步太慢</td><td><strong>已试完（G04）</strong>：DDIM-10 和 DDIM-25 都掉了 >5pp，已关闭。</td></tr>
+      <tr><td><strong>C · 蒸馏一个小模型</strong></td><td>教师能力值得保留，但太大</td><td><strong>当前状态</strong>：模型做出来了（又快又小），<strong>但它不会推</strong>。预注册决策是：先修教师/训练的信息合同，不要压缩一个学不会的学生。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section><section id="ch4">
+  <h2><span class="ch">CH 04</span>四章 · 名词扫盲</h2>
+  <p class="dek">你提到 ACT、Q、W、BAT 这些词卡住了。下面按"模型与算法 / 实验与统计 / 运行与工程 / 你可能听错的词"分组，每张卡点开看。点一下标题展开。</p>
+
+  <div class="note bad">
+    <span class="lab">先说最重要的一件事</span>
+    <p style="margin:0"><strong>Q（Q-learning / Q 值）和 W（权重函数 / 世界模型）在这个项目里根本不存在。</strong>
+    你之所以觉得概念模糊，很可能是因为在通用 AI 教程里见过这两个词，然后以为它们在这里也适用。它们不适用。下面两张卡给了具体的证据，不是"我认为没有"。</p>
+  </div>
+
+  <h3>A. 模型与算法</h3>
+  <div class="terms">
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--cy)"></i>ACT<span class="k">Act</span><span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>Action Chunking Transformer</strong>，动作分块 Transformer。</p>
+        <p>它做的事：一次输出<strong>一整串</strong>未来动作（比如 16 步），而不是只输出一小步。分块的动机是——连续动作之间有惯性，预测成串比逐帧更平滑。</p>
+        <p><strong>这个项目里的真实配置：</strong>chunk=16、只执行 6 步、<code>dim_model=512</code>、4 层编码器、8 个注意力头、CVAE 开启（latent 32，kl_weight=10.0）、ResNet18 视觉骨干、输入 5 维关节角输出 2 维动作。</p>
+        <p><strong>反直觉的地方：</strong>这个项目把 ACT 最出名的"时间融合"（temporal ensembling）<strong>关掉了</strong>，用的是 <code>act_a0</code> 模式。原因写在代码注释里：关掉时间融合才能干净地测量"一次决策"的真实延迟——融合会让延迟测量失真。这是为实验严谨性做的取舍，不是忘了配。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--rd)"></i>Q 值 / Q-learning<span class="pill-q">本项目没有</span><span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>先说 Q-learning 是什么：</strong>强化学习里的一种方法，给每个"状态+动作"打一个分（Q 值），做得好就加分，做得差就减分，然后反复试错学会怎么选。它是 AlphaGo、下围棋那类工作的核心。</p>
+        <p><strong>但这个项目一次都没用过。</strong>我做过全仓库的严格检索（<code>q_value|qvalue|critic|bellman|advantage|dqn|ppo|sac|td3|gail|discriminator|reward_model</code>），在 <code>src/</code>、<code>extensions/</code>、<code>research/</code>、<code>scripts/</code> 里只有 1 处命中，而且是英文单词 <code>advantage</code> 出现在一句问题描述的字符串里，不是算法。<code>reward</code> 在 <code>src/</code> 里出现 <strong>0 次</strong>。</p>
+        <p><strong>那这个项目里的 "q" 是什么？</strong>三种完全不同的东西，都不是 Q 值：</p>
+        <ul class="tight">
+          <li><code>qpos</code> / <code>qvel</code>：MuJoCo 仿真器的<strong>关节位置/速度</strong>变量名。q 来自 generalized coordinates，不是 Q 值。</li>
+          <li><code>xquat</code>：物体姿态的<strong>四元数</strong>（quaternion）。重置场景时积木的角度就是用四元数写的。</li>
+          <li><span class="kbd">Q</span> 键：只读监控界面（TUI）里的<strong>退出键</strong>。</li>
+        </ul>
+        <p style="margin-bottom:0"><strong>所以：</strong>如果你在任何地方看到本项目"在做 Q 学习"，那是误解。它 100% 是模仿学习。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--rd)"></i>W / 权重函数 / 世界模型<span class="pill-q">本项目没有</span><span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>可能对应的通用概念：</strong>能量函数 <code>W(x)</code>（用于基于能量的模仿学习）、世界模型（学一个动力学模型然后在里面规划）。两者都<strong>不在</strong>这个项目里（检索 <code>world_model|energy.?based|weight_function</code> 无结果）。</p>
+        <p><strong>"W" 在这里实际可能指的是这三样：</strong></p>
+        <ul class="tight">
+          <li><strong>预训练权重</strong>：视觉骨干用的是 ImageNet 预训练的 ResNet18（<code>ResNet18_Weights.IMAGENET1K_V1</code>）。"W" 可能就是 weights。</li>
+          <li><strong>损失权重</strong>：训练里 <code>loss / accumulate</code> 的梯度累积缩放，以及 M01 方法试点里被<strong>明确禁止</strong>学习的 λ 权重（代码原话："no lambda search, no re-weighting"）。</li>
+          <li><strong>专家代价里的固定标量</strong>：<code>pose_cost = 距离² + 0.0036 × 角度²</code>，那个 0.0036 是手调的偏航权重（= 0.06²），不是学出来的能量。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--pu)"></i>Diffusion Policy<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>一种策略模型：不给它一张"输入→输出"的直接映射，而是训练它<strong>去噪</strong>。推理时从纯噪声开始一步步还原动作序列。</p>
+        <p><strong>本项目配置：</strong>观察历史 2 步、预测 horizon 16、动作 horizon 6、DDPM 100 步、<code>squaredcos_cap_v2</code> 噪声表、视觉骨干 ResNet18、通道下采样 [512,1024,2048]、空间 softmax 32 个关键点。</p>
+        <p><strong>注意：</strong>这个模型<strong>不是本仓库训练的</strong>，是外部只读目录里训练好的历史 checkpoint。本仓库只负责加载和评测它，以及在 G05 里把它当教师。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--am)"></i>DDPM vs DDIM<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>都是"扩散模型去噪时走几步"的采样器。</strong>DDPM 是原始方案，每步都加一点噪声再除一点，<strong>必须走满全部步数</strong>；DDIM 改成可以用更少的步数跳过中间步骤，效果损失小。</p>
+        <p>举例：DDPM-100 = 去噪 100 步；DDIM-25 = 只去噪 25 步；DDIM-10 = 10 步。</p>
+        <p><strong>本项目现状：</strong>教师配置里 <code>num_inference_steps</code> 是空的，意思是"走满全部 100 步"。代码里还专门加了一句断言，强制检查必须是 100 步 DDPM。</p>
+        <p><strong>G04 做的就是这个：</strong>在<strong>同一份权重、完全相同的初始状态</strong>下，唯一改变的就是采样器（100 步 → 25 步或 10 步）。这是科研上非常干净的"单因子对照"。<strong>结果：都过不了质量门。</strong></p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--te)"></i>NFE<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>Number of Function Evaluations，<strong>前向计算次数</strong>。</p>
+        <p>ACT 一次决策要把网络跑 <strong>1 次</strong>（NFE=1）；Diffusion 每次决策要把网络跑 <strong>100 次</strong>（DDPM-100）、25 次（DDIM-25）或 10 次（DDIM-10）。</p>
+        <p style="margin-bottom:0">这个数字是理解"为什么 Diffusion 慢"的最短路径：不是代码写得烂，是它天生就要多跑 99 遍神经网络。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--gr)"></i>teacher / student<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>teacher（老师/教师）</strong>：被模仿的那个。在这个项目里<strong>有两层含义</strong>，别混：</p>
+        <ul class="tight">
+          <li>仿真专家 <code>simulation_expert</code>：会算的规划器，它录原始示范。</li>
+          <li>大模型教师：G05 里被蒸馏的那个 Diffusion 网络（266.55M 参数）。</li>
+        </ul>
+        <p><strong>student（学生）</strong>：G05 里的 CompactACT-2F（18.75M 参数）。它模仿教师。</p>
+        <p style="margin-bottom:0">⚠️ <strong>陷阱：</strong>代码里把网络变量名叫 <code>student</code>，<strong>不代表已经完成"神经网络蒸馏"</strong>。名字叫学生不等于它是个小模型。项目文档专门警告过这一点。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--bl)"></i>蒸馏 / 压缩 / 少步<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>三个不同的事，经常被混用：</p>
+        <ul class="tight">
+          <li><strong>少步推理</strong>：同一个大模型，推理时少算几步。<strong>参数不减少。</strong>← G04 做的，失败</li>
+          <li><strong>蒸馏</strong>：训练一个<strong>更小的模型</strong>去模仿大模型的输出。需要重新训练。← G05 做的，学生学不会</li>
+          <li><strong>剪枝 / 量化</strong>：直接砍权重或降低精度，不重新训练。← 还没做</li>
+        </ul>
+        <p>项目目标里如果要同时要"快"和"小"，那必须<strong>分开登记、分开验收</strong>。只做少步却叫"小模型"，是项目文档明确点名的错误说法。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--bl)"></i>CompactACT-2F<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>G05 那个学生的架构名。<strong>"2F" = 两帧（two-frame）观测</strong>，指的是它看最近两帧画面而不是一帧。</p>
+        <p>真实配置：<code>hidden_dim=256</code>、8 个注意力头、4 层编码器 + 4 层解码器、FFN 1024、dropout 0.1、horizon 16、ResNet18 ImageNet 骨干。</p>
+        <p style="margin-bottom:0"><strong>关键事实：</strong>它 18.75M 参数 / 71.5 MiB / p95 14.11ms，<strong>四个轻量预算全部进门</strong>；但 625 局闭环评测 0/125——<strong>快和小都做到了，准一点都没有</strong>。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--gr)"></i>masked smooth-L1<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>训练时用的损失函数。<strong>含义：</strong>比较"学生预测的 16 步动作"和"老师给出的 16 步动作"，逐元素算一种叫 smooth-L1 的差；masked 指只算有效帧。</p>
+        <p style="margin-bottom:0"><strong>它衡量什么：</strong>学生背老师答案背得像不像。<strong>它不衡量：</strong>积木有没有被推到位置。<strong>G05 学生的这个损失是 0.0001，闭环成功率是 0。</strong>这个断层就是第七章的全部内容。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--pu)"></i>闭环 vs 开环<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>开环（open-loop）：</strong>对比两个模型的输出序列，看差多少。<strong>不需要跑仿真器。</strong></p>
+        <p><strong>闭环（closed-loop）：</strong>让模型真的在仿真器里跑，它的输出会改变场景，场景变化又反过来影响它下一次的输入。<strong>这才叫"完成任务"。</strong></p>
+        <p style="margin-bottom:0"><strong>为什么必须闭环：</strong>因为开环好不代表闭环好。学生开环误差极小（|pred−expert| 只有 0.024 个归一化单位），但一闭环就是 0/125。<strong>你在别处看到某个指标很好时，先问一句：这是开环还是闭环？</strong></p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--rd)"></i>RL / PPO / 奖励<span class="pill-q">本项目没有</span><span class="arr">▸</span></div>
+      <div class="tb">
+        <p>强化学习的一整套词族：奖励、策略梯度、PPO、SAC、GAE、优势函数……</p>
+        <p><strong>本项目：0 命中。</strong>没有奖励驱动的学习，没有策略梯度。</p>
+        <p><strong>唯一存在的"奖励"：</strong>仿真环境里有一行 <code>reward = -0.01; 成功时 +20.0</code>。但它<strong>只用于统计报告，绝不用于训练</strong>。</p>
+        <p style="margin-bottom:0">所以"奖励越高越好"这种直觉在这里<strong>完全用不上</strong>。这里的唯一标尺是：<strong>整件任务的完整闭环成功率</strong>。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>B. 实验与统计</h3>
+  <div class="terms">
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--am)"></i>home / shifted<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>home</strong>：目标在原始位置。这是"标准考试卷"。</p>
+        <p><strong>shifted</strong>：把<strong>目标和积木一起</strong>平移 ±20mm。这是"换了考场，但题目一模一样"。</p>
+        <p>注意"一起"这个细节——代码 <code>src/spatial/backend.py:83-85</code> 里 <code>kind="joint"</code> 同时移动 sign 位置和积木的 qpos。所以<strong>活儿本身一点没变难</strong>，变的只是它在画面里的位置。</p>
+        <p style="margin-bottom:0"><strong>为什么要测这个：</strong>因为如果模型只会做 home，说明它其实记住了"训练时那几个固定位置"的像素特征，而不是真的学会了"推 T 形积木"这件事。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--am)"></i>宏平均 / 最差条件<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>宏平均（macro）</strong>：几个条件各算一次成功率，然后取<strong>简单算术平均</strong>。比如四个位移条件分别 52%、72%、56%、76%，宏平均 = 64%。</p>
+        <p><strong>为什么要用宏平均</strong>：如果按回合数加权，一个条件跑了 100 局另一个跑 25 局，平均数就被跑得多的那个主导，会掩盖某个方向上的严重问题。</p>
+        <p style="margin-bottom:0"><strong>最差条件（min condition）</strong>：四个方向里最低的那个数。<strong>这是最诚实的一个指标</strong>——宏平均 64% 但最差 8%，说明模型在某些方向上是崩的。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--am)"></i>pp / 百分点<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>percentage point，百分点。写"72% → 39%" 是掉了 <strong>33 pp</strong>；如果写成"掉了 46%" 是另一个意思（相对跌幅）。</p>
+        <p style="margin-bottom:0">项目里所有 <code>dG</code> / <code>dH</code> / <code>loss_pp</code> 都是 pp 差值。看到 "+6.25pp" 就是"高了 6.25 个百分点"。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--am)"></i>arm / 臂<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>实验里的一个<strong>对照组</strong>。比如 G05 同时跑四个臂：<code>BC_ONLY×seed5101</code>、<code>BC_ONLY×seed5102</code>、<code>DISTILLED×seed5101</code>、<code>DISTILLED×seed5102</code>。</p>
+        <p style="margin-bottom:0"><strong>为什么重要：</strong>只跑一个臂得出的结论不能信。<strong>本项目纪律：每个注册的臂/种子组合都必须报告，不能只报告最好的那个。</strong>G05 的 625 局评测里，四个臂全报了——包括最好的那个也只有 1/125。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--am)"></i>seed / 种子<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>随机性的编号。同一个 seed = 每次跑出来一模一样；换 seed = 换一个随机场景重新考一次。</p>
+        <p><strong>为什么要多个种子：</strong>因为一次成功可能只是运气好。多跑几次，如果每次都成功，才说明是真的会。</p>
+        <p style="margin-bottom:0">⚠️ <strong>科研红线：不能为了让结果好看而挑一个"好种子"报告。</strong>所有种子的结果都要留。这个项目把"种子级"结果写进了门槛要求，结果因此没过门（见第五章）。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--te)"></i>协议 / 冻结 / gate / digest<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>这是本项目的<strong>科研纪律四件套</strong>，也是你能信任它的原因：</p>
+        <ul class="tight">
+          <li><strong>协议（protocol）</strong>：跑之前就把"测什么、用多少条件、多少局、通过线是多少"写死存起来。</li>
+          <li><strong>digest</strong>：给协议算一个哈希值（SHA-256）。改任何一个字，哈希就变。</li>
+          <li><strong>冻结（freeze）</strong>：协议存进只读身份。改了哈希就对不上，伪装不了。</li>
+          <li><strong>gate（门）</strong>：跑完自动对照通过线，给出 PASS / FAIL。</li>
+        </ul>
+        <p style="margin-bottom:0">这四件套防的是同一件事：<strong>"事后挑一个对自己有利的解释"</strong>。你不需要懂技术，只需要知道这个机制在，就能相信"跑完了"三个字不是随口说的。<strong>G05 真的改过一次协议</strong>（预算从 8h 改到 53h），哈希随之改变，旧的 run 因此变成"历史产物"——项目主动记录了这个后果，没有掩盖。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--te)"></i>负结果 / 无效对照<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>负结果不是失败，是产出。</strong></p>
+        <p>这个项目的文档里有一句话是它的价值观：<em>"负结果也是结果，不擅自调阈值、换种子、删失败或选择最好一次。"</em></p>
+        <p style="margin-bottom:0">所以你会看到很多"结论是：不成立"。那说明实验<strong>有效地排除了一个可能性</strong>，时间没白花。真正可怕的是"跑了但没记录"或"只报最好那次"。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--pu)"></i>dG / dH<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>两个效应量（Δ）：</p>
+        <ul class="tight">
+          <li><strong>dG</strong>（Δgeneralization）：<strong>位移条件</strong>上的成功率差（b 减 a）</li>
+          <li><strong>dH</strong>（Δhome）：<strong>原位条件</strong>上的成功率差（b 减 a）</li>
+        </ul>
+        <p>每轮都在比两种动作表示（ABS = 绝对坐标，EE_REL = 相对末端坐标）。</p>
+        <p style="margin-bottom:0">这两个数一起看才完整：<strong>dG 涨但 dH 掉</strong>，意思是"会应付陌生位置了，但在熟悉位置上变差了"——那可能是不可接受的交换。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>C. 运行与工程</h3>
+  <div class="terms">
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--gr)"></i>BAT 文件<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>BAT = Windows 的双击脚本（.bat 批处理文件）。</strong>你可以理解为"桌面上的按钮"。</p>
+        <p>这个项目根目录里有大量 BAT，日常分工是：</p>
+        <ul class="tight">
+          <li><strong>发车（Launch / 发车）</strong>：启动实验</li>
+          <li><strong>暂停（Pause / 暂停）</strong>：请求在安全边界停下</li>
+          <li><strong>恢复（Resume / 恢复）</strong>：接着上次继续，已提交的不丢</li>
+          <li><strong>监控（Monitor / 监控）</strong>：打开只读看板，看进度和心跳</li>
+          <li><strong>状态（Status / 查看状态）</strong>：一次性打印当前状态</li>
+        </ul>
+        <p><strong>关键：</strong>BAT 是<strong>你（用户）的操作入口</strong>，不是 AI 的。AI 不会自己点这些文件来发车——项目规则写死了"正式 launch 必须有用户明确指令"。</p>
+        <p style="margin-bottom:0"><strong>G05 最新的入口</strong>：<code>Monitor_G05.bat</code>（只读监控）。暂停 = 在 run 目录写 <code>STOP</code> 文件；恢复 = 删掉那一个 <code>STOP</code> 文件后重跑同一条 train 命令——<strong>只删那一个文件，不要手动改 checkpoint。</strong></p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--te)"></i>checkpoint<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>训练到某个时刻保存下来的模型存档（加上优化器状态，好让训练能接着走）。</p>
+        <p><strong>G05 的实测：</strong>每个 checkpoint 214.8 MiB（4 个模型分片 + 7 个优化器分片，最大分片 22.9 MiB），不含 pickle，逐文件 sha256。</p>
+        <p style="margin-bottom:0"><strong>三个区别：</strong>Git 提交 ≠ 训练存档；训练存档<strong>不能</strong>用文件大小冒充部署模型大小（优化器状态比权重大得多）；模型文件 ≠ 运行身份。</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--te)"></i>收据 / 台账 / 心跳 / exit code<span class="arr">▸</span></div>
+      <div class="tb">
+        <p>用来<strong>事后核对</strong>的四样东西：</p>
+        <ul class="tight">
+          <li><strong>收据（receipt）</strong>：每一个回合一张 JSON，记录场景、动作、是否成功、失败原因。G05 攒了 625 张。</li>
+          <li><strong>台账（ledger）</strong>：预算账本，记每步花了多少时间，防止偷偷超时。</li>
+          <li><strong>心跳（heartbeat）</strong>：跑的时候不断更新的小文件 <code>{status, phase, completed, budget_spent}</code>。</li>
+          <li><strong>exit code</strong>：命令行程序的结束码。<strong>0 = 正常，4 = 门没过。</strong>G05 那次：admission/latency/quality 都 exit 0，<strong>report 和 accept 都 exit 4</strong>——报告生成正常，但验收判定是 FAIL。</li>
+        </ul>
+        <p style="margin-bottom:0"><strong>为什么重要：</strong>因为"报告说完成了"和"原始记录显示完成了"是两回事。<strong>这个项目坚持让你可以查原始记录。</strong></p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="tf"><i class="swatch" style="background:var(--pu)"></i>MuJoCo / mocap / IK<span class="arr">▸</span></div>
+      <div class="tb">
+        <p><strong>MuJoCo</strong>：物理仿真器。相当于这个项目的"虚拟世界引擎"，负责算碰撞、摩擦、重力。</p>
+        <p><strong>mocap</strong>：一种"虚拟手柄"。在这个项目里，机械臂末端被约束在桌面上平移——学生输出的 (x,y) 就是移动这个手柄的位置，仿真器再让 5 个关节跟着转。</p>
+        <p><strong>IK（逆运动学）</strong>：给定末端位置，反解出每个关节该转多少。CubePlace 任务用的是 IK，PushT 用的是 mocap。</p>
+        <p style="margin-bottom:0">普通用户不需要记这些。知道"这是个物理仿真器 + 一个把末端固定在桌面上的虚拟手柄"就够了。</p>
+      </div>
+    </div>
+
+  </div>
+</section><section id="ch5">
+  <h2><span class="ch">CH 05</span>五章 · 我们到底做过什么</h2>
+  <p class="dek">理解"为什么变成今天这样"比理解"今天怎样"更重要。这一章解释了项目为什么会走弯、又为什么会绕回来。</p>
+
+  <h3>时间线</h3>
+  <div class="hist">
+    <div class="ev">
+      <div class="d">2026-08 ～ 09 中</div>
+      <div class="t">训练 ACT 和 Diffusion 学生，做配方比较（N 系列）</div>
+      <div class="x">发现 Diffusion 把训练步数从 1000 提到 4000 后，四个新种子的表现有改善，但绝对成功率依然很低。<strong>位置一变就崩</strong>这个问题从那时候就露头了。</div>
+    </div>
+    <div class="ev mid">
+      <div class="d">2026-09-16</div>
+      <div class="t">项目指南写下两个目标</div>
+      <div class="x"><strong>H0</strong>：关注 ACT/Diffusion 的准确性与执行成本，路由和蒸馏只是"可能方向"，明确写了"尚非完成的路由或蒸馏方法"。<br>
+      <strong>H1</strong>：转向空间泛化。<br>
+      ⚠️ <strong>这里是分叉点。</strong>后来 L1 的"泛化方法"目标越滚越大，而 H0 那个更朴素的目标被挤到了角落。项目自己的复盘文件承认了这一点。</div>
+    </div>
+    <div class="ev">
+      <div class="d">2026-09-18</div>
+      <div class="t">覆盖/执行模式实验完成 → S1 短程论文</div>
+      <div class="x">整理成一篇完整的英文实证论文。<strong>这是目前唯一可以被称为"成果"的东西</strong>，但它是现象描述类的实证，不是方法论文。</div>
+    </div>
+    <div class="ev mid">
+      <div class="d">2026-09-27</div>
+      <div class="t">N9 正式空间实验：78/78 单元、7800 回合</div>
+      <div class="x">系统测了 ACT 在不同位置条件下的响应。空间基线完成。<strong>但"空间基线完成"不等于"找到泛化方法"</strong>。</div>
+    </div>
+    <div class="ev bad">
+      <div class="d">2026-10-02 02:58Z（终局链）</div>
+      <div class="t">L1 链跑完三个阶段，结论全部是负的</div>
+      <div class="x">详见下方表格。终局写的是 <code>TERMINAL_METHOD_NOT_ADMITTED</code>——"按合同合法地走到了终点，但不是所有科学目标成功了"。</div>
+    </div>
+    <div class="ev bad">
+      <div class="d">2026-10-02 06:06Z</div>
+      <div class="t">G00 对账：发现一个自己没查的门</div>
+      <div class="x">发现冻结配置里的 <code>require_each_seed_dG_positive=true</code> <strong>从来没有被分析器真正消费过</strong>。按绑定语义补查，四个种子值是 <span class="neg">+10.5, +8.0, −3.5, +10.0</span> → <strong>该项未通过</strong>。</div>
+    </div>
+    <div class="ev mid">
+      <div class="d">2026-10-02 晚</div>
+      <div class="t">目标重置（goal reset）—— 项目自己承认走偏了</div>
+      <div class="x">写了一份 <code>GOAL_RESET_20261002_V1</code>，逐条列出"你的困惑不是因为不懂 ACT 或 Diffusion，而是因为项目把几个层次接在了一起"。<strong>这是全项目最诚实的一份文件</strong>，你感觉"不知道在干什么"，这份文件说的就是你的感觉。随后把主线改成 G00–G07 八个门。</div>
+    </div>
+    <div class="ev">
+      <div class="d">2026-10-03 上午</div>
+      <div class="t">G02 / G03：选型测量，250 局</div>
+      <div class="x">协议冻结成 <code>P-EVAL-V2</code>。跑完发现 <strong>Diffusion 三条门全过（76/68/64），ACT 栽在最差条件（8%）</strong>。选型：<code>DIFFUSION_QUALIFIED_TEACHER_CANDIDATE</code>（探索性，不注册产品标准）。</div>
+    </div>
+    <div class="ev mid">
+      <div class="d">2026-10-03 下午</div>
+      <div class="t">G04 少步对照：两连测，均 MISS</div>
+      <div class="x">DDIM-10 提速 9.54× 但掉 12pp；DDIM-25 提速 3.89×、原位不掉但位移掉 6pp。<strong>两个都差 1pp 过 5pp 的门</strong>。途径关闭，进入蒸馏分支。中途还发现并修了一个假失败的 bug（<code>serving_variant</code> 被折叠），教师 125 局完整保留。</div>
+    </div>
+    <div class="ev">
+      <div class="d">2026-10-04 白天</div>
+      <div class="t">G05：把学生做小做快（结构 + 训练）</div>
+      <div class="x">CompactACT-2F 造出来：<strong>18.75M 参数 / 71.5 MiB / p95 14.11ms</strong>，四个轻量预算全过。教师目标缓存 3,378/3,378 窗口跑完。BC_ONLY seed5101 满 5000 更新，损失 0.0192 → 0.0001。<br>
+      <strong>同时查出一串真 bug</strong>：协议哈希不可复现（三个进程三个 digest）、teacher cache 第一个窗口就崩、残残缺缓存能伪装成登记材料……全部修掉。</div>
+    </div>
+    <div class="ev bad">
+      <div class="d">2026-10-04 深夜</div>
+      <div class="t">G05-F 评测 625 局：G05_DEV_GATE_MISS</div>
+      <div class="x">教师 71%（89/125），四个学生臂 <strong>0/125、0/125、0/125、1/125</strong>。预注册决策：<em>"先修教师/训练的信息合同，不要压缩一个学不会的学生。"</em></div>
+    </div>
+  </div>
+
+  <h3>那个终局链的三个结论（2026-10-02）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>阶段</th><th>它问了什么</th><th>结论</th><th class="num">花了多少</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>§12 复验</strong></td>
+        <td>"相对末端坐标（EE_REL）这个表示，比绝对坐标（ABS）更好吗？"</td>
+        <td><span class="pos">平均正向</span> dG +6.25pp、dH +1.00pp，40/40 格全跑完。<br>
+        <span class="neg">但完整注册门未通过</span>：按"每个种子都必须为正"的要求，queue_b 的 seed 4421 是 <strong>−3.5pp</strong>。<br>
+        重建判定：<code>CLOSE_REPLICATION_AT_THIS_VERSION</code></td>
+        <td class="num">7.10 h<br><span class="mut">上限 15 h</span></td>
+      </tr>
+      <tr>
+        <td><strong>§13 名义能力</strong><br><span class="mut">CubePlace</span></td>
+        <td>"ImageNet 预训练初始化能不能让抓取任务学会？"</td>
+        <td><span class="neg">完全没有</span> 两个候选 0.0pp，门槛要求 +10pp。<strong>200/200 次闭环评测</strong>，专家数据 48/48 全部合格。<br>
+        判定 <code>NEGATIVE_VALID</code>——<strong>有效的负结果</strong>：单因子确实生效了（预训练臂首层卷积 = torchvision 参考值），所以失败是真实的，不是配置没生效。</td>
+        <td class="num">2.0 h GPU<br><span class="mut">3618.9 s</span></td>
+      </tr>
+      <tr>
+        <td><strong>§14 方法试点</strong></td>
+        <td>"我们那个新的'配对失败采样'方法，够不够新、值不值得花预算？"</td>
+        <td><span class="neg">被拒于准入</span> 书面差异审查判 <code>NOT_DISTINCT_CLASSIFY_AS_BASELINE</code>（和已有方法不够区分，按基线看待）。<br>
+        <strong>在支付任何采集预算之前就终止了</strong>——没浪费 GPU。</td>
+        <td class="num">0 h<br><span class="mut">未发车</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note warn">
+    <span class="lab">注意 §13 这条的分量</span>
+    <p style="margin:0"><strong>CubePlace 上学生一次都没成功（0/200）。</strong>这是一个"完全没学会"的结果，而且专家数据是好的（48/48）。项目对此的结论是：<em>停止对 CubePlace 的新 GPU 投入，它是一个独立的学习问题，不该自动成为 PushT 压缩的前置关卡。</em></p>
+    <p style="margin:8px 0 0">这个决策避免了项目被一个前置任务拖死。<strong>但它也意味着：抓取这条线现在是停着的。</strong>你知道这一点很重要。</p>
+  </div>
+
+  <h3>然后项目自己踩了刹车</h3>
+  <p>2026-10-02 的目标重置文件里，有一段直接对你说的话（原文大意）：</p>
+  <div class="note">
+    <span class="lab">GOAL_RESET_20261002_V1 · 原文大意</span>
+    <p style="margin:0;font-size:15.3px;color:#fff">"你的困惑并不是因为没有理解 ACT 或 Diffusion，而是项目把几个层次连续接在了一起：原来想要一个快而准的模型，后来发现模型在位置变化后失效，再后来发现训练和比较合同有问题，于是投入了泛化研究、训练修复、第二任务和方法查新。每一步都有局部理由，但它们没有一直被同一个最终交付目标约束。"</p>
+    <p style="margin:12px 0 0">然后它给出了新的主线：</p>
+    <p style="margin:8px 0 0;color:var(--cy);font-size:14.8px">"在当前双相机、本体感觉及仿真任务约束下，获得一个能独立闭环运行、成功率达到约定要求、单次决策及时、模型与运行资源可承受的部署策略；只有实测证明确有必要时才采用知识蒸馏。"</p>
+  </div>
+  <p>这次转向的意义：<strong>把目标从"发明一个新方法"降级成"交付一个能用的模型"</strong>。后者可达成、可验收、可以在有限时间内结束（包括以负结果结束）。前者是无底洞。10-03/04 这两天跑出来的 G03–G05，全部是在这条新主线上执行的。</p>
+</section><section id="ch6">
+  <h2><span class="ch">CH 06</span>六章 · 现在在哪一步</h2>
+  <p class="dek">这是 G00–G05 五个门。看板下面的数字读自原始收据，不是手写的。点开每张卡看细节。</p>
+
+  <div class="chain">
+    <div class="c pass"><div class="g">G00</div><div class="s">对账</div></div>
+    <div class="c pass"><div class="g">G01</div><div class="s">资产</div></div>
+    <div class="c pass"><div class="g">G02</div><div class="s">协议</div></div>
+    <div class="c pass"><div class="g">G03</div><div class="s">选型</div></div>
+    <div class="c miss"><div class="g">G04</div><div class="s">少步 MISS</div></div>
+    <div class="c miss"><div class="g">G05</div><div class="s">压缩 MISS</div></div>
+  </div>
+  <p style="font-size:12.6px;color:var(--ink3);margin:0 0 8px">绿色 = 通过并达标 &nbsp;·&nbsp; 红色 = 跑完了但没过门 &nbsp;·&nbsp; G06（独立确认）尚未运行。</p>
+
+  <div class="note bad">
+    <span class="lab">先看这个全局判断</span>
+    <p style="margin:0"><strong>G04 和 G05 都不是"还没做完"，而是"做完了，结果是负的"。</strong>
+    这两次实验各自花掉了约 6.1 小时和 6.9 小时 GPU，得到的结论都是"这条路走不通"。
+    这是<strong>有价值的结果</strong>——但现在这个阶段，项目的账面是：<strong>教师够好但不能用，学生能用但不会推。</strong>两头都不落地。</p>
+  </div>
+
+  <!-- G00 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-done">G00</span><span><span class="gt">终局对账</span><span class="gs">2026-10-02 · 纯离线审计，没跑 GPU</span></span><i class="dot done"></i></div>
+    <div class="gb">
+      <p><strong>问什么：</strong>之前那条链的最终结论到底站不站得住？</p>
+      <p><strong>查出什么：</strong>发现冻结配置里 <code>require_each_seed_dG_positive=true</code> 这条门，<strong>从来没有被分析器真正读过</strong>。补查之后四个种子值是 <span class="neg">+10.5 / +8.0 / −3.5 / +10.0</span>，有一项是负的。</p>
+      <p><strong>处理方式（这点很关键）：</strong>没有删掉这条门让它通过，也没有加种子。而是<strong>把原来输出的 <code>POSITIVE_DEV_REPLICATION</code> 标签按字节保留为历史记录，同时标注"完整注册门未通过"</strong>，重建判定为 <code>CLOSE_REPLICATION_AT_THIS_VERSION</code>。</p>
+      <p style="margin-bottom:0"><strong>你从这个能学到什么：</strong>一个诚实的项目，发现自己之前的结论有水分时，会<strong>保留原来的错误结论并额外标注</strong>，而不是偷偷修好。这比"改对"更可信。</p>
+    </div>
+  </div>
+
+  <!-- G01 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-done">G01</span><span><span class="gt">资产盘点</span><span class="gs">2026-10-02 · 10 个资产零漂移 · 218,813 文件索引</span></span><i class="dot done"></i></div>
+    <div class="gb">
+      <p><strong>问什么：</strong>要用的模型和代码还在不在、有没有被改过？</p>
+      <p><strong>结果：</strong>10 个关键资产逐一比对 SHA256，<strong>零漂移</strong>（一个字节都没变）。218,813 个文件建了语义索引。62 个 CPU 测试通过。</p>
+      <p style="margin-bottom:0"><strong>为什么这算成果：</strong>因为如果资产被动过，后面所有对比实验都是无效的。这一步保证"我们比的是同一批文件"。</p>
+    </div>
+  </div>
+
+  <!-- G02 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-done">G02</span><span><span class="gt">协议冻结</span><span class="gs">2026-10-02 · P-EVAL-V2 · 哈希 92059f43…</span></span><i class="dot done"></i></div>
+    <div class="gb">
+      <p><strong>做了什么：</strong>把"测什么"完全写死并存档：5 个条件 × 25 个 reset × 2 个模型 = <strong>250 局</strong>，外加 3 轮延迟计时。</p>
+      <p><strong>验收线（teacher screen）：</strong>原位 ≥ 60%、位移平均 ≥ 40%、最差那个条件 ≥ 20%。三个都要过。</p>
+      <p style="margin-bottom:0">这一步本身不产出数字，产出的是<strong>"不许改"这个属性</strong>。</p>
+    </div>
+  </div>
+
+  <!-- G03 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-done">G03</span><span><span class="gt">现成策略能力测量</span><span class="gs">2026-10-03 · 250/250 完成 · 9.04 h / 13 h 上限</span></span><i class="dot done"></i></div>
+    <div class="gb">
+      <p><strong>问什么：</strong>手上现成的 ACT 和 Diffusion，哪个更值得保留？</p>
+      <p><strong>结果：Diffusion 三条门全过，ACT 栽在最差条件上。</strong></p>
+      <div class="tw">
+      <table>
+        <thead><tr><th>指标</th><th class="num">ACT (act_a0)</th><th class="num">Diffusion</th><th>判读</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>原位 home</td><td class="num">72%</td><td class="num">76%</td><td>差不多</td></tr>
+          <tr><td>位移 +x20mm</td><td class="num">52%</td><td class="num">64%</td><td>Diffusion 稳</td></tr>
+          <tr class="lo"><td>位移 −x20mm</td><td class="num">8%</td><td class="num">72%</td><td><strong>ACT 崩了</strong></td></tr>
+          <tr><td>位移 +y20mm</td><td class="num">64%</td><td class="num">72%</td><td>差不多</td></tr>
+          <tr><td>位移 −y20mm</td><td class="num">32%</td><td class="num">64%</td><td>Diffusion 领先</td></tr>
+          <tr class="hi"><td>位移平均</td><td class="num">39%</td><td class="num">68%</td><td>门线 40%</td></tr>
+          <tr class="hi"><td>最差条件</td><td class="num">8%</td><td class="num">64%</td><td>门线 20%</td></tr>
+          <tr><td>决策延迟 p50</td><td class="num">18.7 ms</td><td class="num">1650.7 ms</td><td>ACT 快 88 倍</td></tr>
+          <tr><td>前向次数 NFE</td><td class="num">1</td><td class="num">100</td><td>—</td></tr>
+          <tr><td>参数量</td><td class="num">51.5 M</td><td class="num">266.6 M</td><td>ACT 小 5 倍</td></tr>
+          <tr><td>权重体积</td><td class="num">206 MB</td><td class="num">1066 MB</td><td>—</td></tr>
+          <tr><td>峰值显存</td><td class="num">259 MB</td><td class="num">1254 MB</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>配对对比（同一个场景同时跑两个模型）：</strong>Diffusion 赢 47 次 / ACT 赢 17 次 / 平 61 次。</p>
+      <p style="margin-bottom:0"><strong>结论（注意措辞）：</strong><code>DIFFUSION_QUALIFIED_TEACHER_CANDIDATE</code>，并明确标注 <code>exploratory: true</code>、<code>product_sla_registered: false</code>。意思是"值得继续用"，<strong>不等于"已经是产品标准"</strong>。</p>
+      <div class="note warn" style="margin-bottom:0">
+        <span class="lab">顺便看懂一件事</span>
+        <p style="margin:0">ACT 那个 <strong>8%</strong> 不是 bug，是模型在 −x 方向上真实的能力崩塌。项目专门查证过："这是模型的已验证属性，不是评测错误。"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- G04 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-miss">G04 · 完成</span><span><span class="gt">少步推理对照</span><span class="gs">两轮（DDIM-10 / DDIM-25）· 均 FEWSTEP_GATE_MISS</span></span><i class="dot done"></i></div>
+    <div class="gb">
+      <p><strong>问什么：</strong>Diffusion 的能力值得保留，但它 1.62 秒一次决策没法用。<strong>只改采样器</strong>，能提多快？质量掉多少？</p>
+      <p><strong>为什么这个对照很干净：</strong>两个学生用<strong>完全相同的权重</strong>（同一个 SHA256）、完全相同的 25 个新 reset。<strong>唯一变的就是采样器这一件事。</strong>这是科研里最理想的形式——只有一个自变量。</p>
+
+      <div class="tw">
+      <table>
+        <thead><tr><th>候选</th><th class="num">原位</th><th class="num">位移平均</th><th class="num">最差</th><th class="num">原位损失</th><th class="num">位移损失</th><th class="num">提速</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td>教师 DDPM-100（基线）</td><td class="num">84%</td><td class="num">62%</td><td class="num">52%</td><td class="num">—</td><td class="num">—</td><td class="num">1×</td><td>基准</td></tr>
+          <tr class="lo"><td>DDIM-10（V1）</td><td class="num">72%</td><td class="num">56%</td><td class="num">48%</td><td class="num neg">−12pp</td><td class="num neg">−6pp</td><td class="num">9.54×</td><td><span class="neg">MISS</span></td></tr>
+          <tr class="lo"><td>DDIM-25（V2）</td><td class="num">84%</td><td class="num">56%</td><td class="num">48%</td><td class="num pos">0.0pp</td><td class="num neg">−6pp</td><td class="num">3.89×</td><td><span class="neg">MISS</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="grid2">
+        <div class="note bad" style="margin:0">
+          <span class="lab">延迟：两轮都大幅改善</span>
+          <p style="margin:0">DDIM-10 p50 <strong>170.19ms</strong>（提速 9.54×）、DDIM-25 p50 <strong>428.04ms</strong>（提速 3.89×）。<br>但<strong>两者都超过 100ms 控制周期</strong>（超标比例 1.0）。提速之后<strong>仍然不够快</strong>。</p>
+        </div>
+        <div class="note warn" style="margin:0">
+          <span class="lab">质量：两轮都差 1pp 过门</span>
+          <p style="margin:0">门是"损失 ≤5pp"。DDIM-10 掉 12pp（位移 6pp），DDIM-25 位移掉 6pp。<strong>差的都是 1pp。</strong><br>
+          DDIM-25 在 one 个方向（<code>joint_x_m020</code>，15/25=60%）<strong>反而高于教师</strong>——说明损失不是均匀的，集中在 +p020 和 y_m020 两个方向。</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="lab">这一章最好的教学点</span>
+        <p style="margin:0">DDIM-10 → DDIM-25 的提升（原位损失 −12pp → 0pp）说明<strong>损失主要来自采样步数不够</strong>。但 25 步仍差 1pp 过注册的 5pp 门。<br>
+        <strong>项目没有因为"只差 1pp"就把门放宽。</strong>这正是科学和调参的区别。</p>
+      </div>
+
+      <p style="margin-bottom:0"><strong>分支判定：</strong>计划书写道"若少步已满足需求，交付少步策略并关闭蒸馏支出"——<strong>前提不成立 → 进入蒸馏分支 G05</strong>。总花费 6.06h + 1.67h。中途 V2 首次尝试因 <code>unit_id</code> 命名空间缺陷产出零集，已如实记录在 <code>runs/g04_fewstep_1d6736e98973/ATTEMPT_NOTE.json</code>。</p>
+    </div>
+  </div>
+
+  <!-- G05 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-miss">G05 · 完成</span><span><span class="gt">轻量压缩与蒸馏</span><span class="gs">625/625 评测 · G05_DEV_GATE_MISS · 6.90 h / 11.0 h</span></span><i class="dot done"></i></div>
+    <div class="gb">
+      <p><strong>问什么：</strong>教师太大（266.55M / 1016.8 MiB），能不能训练一个<strong>又小又快又准</strong>的学生？并且用<strong>同架构严格配对</strong>比较：光背专家（BC_ONLY）和背教师（DISTILLED）哪个更好？</p>
+
+      <h4 style="margin-top:14px">第一步：把学生造出来（结构探测 + 训练）</h4>
+      <div class="grid3">
+        <div class="card" style="margin:0;text-align:center">
+          <div style="font-family:var(--mono);font-size:24px;color:var(--gr);font-weight:700">18.75M</div>
+          <div style="font-size:12.4px;color:var(--ink3)">参数量（教师 266.55M）<br>门：≤60M ✅</div>
+        </div>
+        <div class="card" style="margin:0;text-align:center">
+          <div style="font-family:var(--mono);font-size:24px;color:var(--gr);font-weight:700">71.5 MiB</div>
+          <div style="font-size:12.4px;color:var(--ink3)">部署权重（教师 1016.8）<br>门：≤256 MiB ✅</div>
+        </div>
+        <div class="card" style="margin:0;text-align:center">
+          <div style="font-family:var(--mono);font-size:24px;color:var(--gr);font-weight:700">14.11 ms</div>
+          <div style="font-size:12.4px;color:var(--ink3)">p95 延迟（教师 1668.5）<br>门：≤50 ms ✅</div>
+        </div>
+        <div class="card" style="margin:0;text-align:center">
+          <div style="font-family:var(--mono);font-size:24px;color:var(--gr);font-weight:700">98.0 MiB</div>
+          <div style="font-size:12.4px;color:var(--ink3)">峰值显存（教师 1.22 GiB）<br>门：≤1 GiB ✅</div>
+        </div>
+      </div>
+      <p style="font-size:13.6px;margin-top:12px"><strong>四个轻量预算全过门。</strong>但这是<strong>随机初始化权重</strong>测的结构数字，<strong>不是质量结论</strong>。项目在报告里专门用粗体强调了这一点。</p>
+
+      <h4>训练：教科书级别的曲线，灾难性的结果</h4>
+      <div class="grid2">
+        <div class="readout" style="margin:0">
+          <div><span class="k">BC_ONLY seed5101 更新数</span><span class="v pos">5000 / 5000 COMPLETE</span></div>
+          <div><span class="k">训练损失</span><span class="v">0.0192 → 0.0001</span></div>
+          <div><span class="k">验证损失最优</span><span class="v">0.000200 @ step 4000</span></div>
+          <div><span class="k">耗时</span><span class="v">30.1 分钟</span></div>
+          <div><span class="k">教师目标缓存</span><span class="v ok">3378 / 3378 窗口</span></div>
+          <div><span class="k">闭环成功率</span><span class="v no">0 / 125</span></div>
+        </div>
+        <div class="note bad" style="margin:0">
+          <span class="lab">这是本项目最重要的一次落差</span>
+          <p style="margin:0">训练损失 <strong>0.0001</strong>，验证损失 <strong>0.0002</strong>——教科书级别的收敛曲线，漂亮到没有瑕疵。<br>
+          <strong>闭环成功率：0 / 125。</strong><br>
+          项目文档对此的原话：<em>"该数字是专家动作上的 masked smooth-L1，不是任务成功率，也不是 held-out 闭环质量。"</em></p>
+        </div>
+      </div>
+
+      <h4>第二步：考试（G05-F，625 局真实闭环）</h4>
+      <div class="tw">
+      <table>
+        <thead><tr><th>模型</th><th class="num">原位</th><th class="num">−x20</th><th class="num">+x20</th><th class="num">−y20</th><th class="num">+y20</th><th class="num">总计</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>教师 teacher_ddpm100</td><td class="num">80%</td><td class="num">64%</td><td class="num">56%</td><td class="num">76%</td><td class="num">80%</td><td class="num"><strong>89/125</strong></td></tr>
+          <tr class="lo"><td>学生 BC_ONLY·seed5101</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num"><strong>0/125</strong></td></tr>
+          <tr class="lo"><td>学生 BC_ONLY·seed5102</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num"><strong>0/125</strong></td></tr>
+          <tr class="lo"><td>学生 DISTILLED·seed5101</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num"><strong>0/125</strong></td></tr>
+          <tr class="lo"><td>学生 DISTILLED·seed5102</td><td class="num">0%</td><td class="num">0%</td><td class="num">4%</td><td class="num">0%</td><td class="num">0%</td><td class="num"><strong>1/125</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="grid2">
+        <div class="note bad" style="margin:0">
+          <span class="lab">冻结门（home≥75% / 位移≥65% / 最差≥50%）</span>
+          <p style="margin:0">教师通过。四个候选<strong>全 MISS</strong>。<br>
+          配对 125 对同场景：<strong>教师赢 88–89 次，学生赢 0–1 次</strong>。</p>
+        </div>
+        <div class="note warn" style="margin:0">
+          <span class="lab">失败指纹（四个臂一致）</span>
+          <p style="margin:0">最终位置中位 <strong>3.8–3.9 cm</strong>（阈值 1.5 cm）、朝向中位 <strong>35.1°</strong>（阈值 5°）、<strong>全部跑满 1000 步超时</strong>。<br>换句话说：学生<strong>不是差一点，是根本没在推</strong>。</p>
+        </div>
+      </div>
+
+      <div class="note good">
+        <span class="lab">但有一条关键证据：不是服务路径的 bug</span>
+        <p style="margin:0">项目做了 CPU 回放核验：两个 checkpoint 在<strong>新鲜专家窗口</strong>上复现了训练期精度（|pred−expert| = 0.024 / 0.037 个归一化单位 ≈ 训练时的 smooth-L1 3e-4）。<br>
+        <strong>说明模型确实在按训练时的行为输出，问题不在推理代码。</strong>这是一个很重要的排除——如果跳过这步，项目可能会去修一个没坏的推理路径。</p>
+      </div>
+
+      <div class="note">
+        <span class="lab">预注册的下一步（结果出来之前就定好的）</span>
+        <p style="margin:0;font-size:14.8px;color:#fff"><code>"improve teacher/training information contract; do not compress a student that cannot learn"</code><br>
+        <span style="font-size:13.4px">（先改善教师/训练的信息合同；不要压缩一个学不会的学生。）</span></p>
+        <p style="margin:10px 0 0"><strong>主对比结论：</strong><code>DISTILLED vs BC_ONLY</code> 两者<strong>不可区分</strong>（0 vs 1/125）。固定目标蒸馏在这个训练配方下<strong>没有带来闭环成功率收益</strong>。<br>
+        ⚠️ 注意边界：这只说"这个配方下无收益"，<strong>不等于说"蒸馏没用"</strong>——项目自己在报告里把这句话写成了必须遵守的边界。</p>
+      </div>
+
+      <p style="margin-bottom:0"><strong>完整性：</strong>625/625 全跑完、源闭包零漂移、教师文件零漂移、评测无泄漏。<strong>accept exit 4 = FAIL</strong>，但 report/quality 都 exit 0。<strong>这是真实性未过门，不是完整性阻断。</strong>中途修了两个真 bug（<code>TeacherRollout.episode</code>作业契约 KeyError、<code>candidate_checkpoints</code> 路径解析），一次 CUDA OOM 后 67 张收据无损续跑。</p>
+    </div>
+  </div>
+
+  <!-- G06 / G07 -->
+  <div class="gate">
+    <div class="gh"><span class="gid st-todo">G06</span><span><span class="gt">独立确认</span><span class="gs">协议已冻结 · 未运行</span></span><i class="dot todo"></i></div>
+    <div class="gb">
+      <p><strong>问什么：</strong>最终定下来的那个配置，在<strong>从没碰过的场景</strong>上还能不能复现成绩？</p>
+      <p><strong>关键设计：</strong>用<strong>全新的 reset（种子段 20261201–20261225）</strong>，这些场景在整个项目历史里一次都没出现过。125 局，时间上限 3 小时。</p>
+      <p style="margin-bottom:0"><strong>这一关的意义：</strong>前面所有测的都是"开发阶段看过的场景"。只有过了这一关，才能说"这个模型真的会用"，而不只是"它在我们试过的地方表现好"。<strong>这是科研可信度最关键的一道关。</strong><br>
+      ⚠️ 但注意：G06 的前提是有一个值得确认的候选。<strong>现在 G04/G05 都没过门，所以 G06 现在跑也没有意义。</strong></p>
+    </div>
+  </div>
+
+  <div class="note good">
+    <span class="lab">一图总结当前位置</span>
+    <p style="margin:0;font-size:14.8px">
+      <strong>G00–G03 完成（4/4）→ G04、G05 完成但均 MISS → G06/G07 等待。</strong><br>
+      已经确定的：<strong>Diffusion 教师的能力值得保留（位移下 68%），ACT 不行（8%）。</strong><br>
+      已经排除的：<strong>少步加速（两轮都掉 >5pp）、蒸馏小模型（学生 0/125）。</strong><br>
+      没开始的：<strong>换一条路修教师/训练的信息合同 → 独立确认 → 交付。</strong>
+    </p>
+  </div>
+
+  <div class="note">
+    <span class="lab">请特别注意这一句</span>
+    <p style="margin:0;font-size:14.8px;color:#fff">
+      <strong>连续两个负结果，正是项目"在正常运转"的最好证据。</strong>
+      如果你看到一份"什么都顺利"的记录，那才该担心——因为那通常意味着有人在挑好看的数字报。
+      一个诚实的实验系统，<strong>应该经常产出"假设不成立"</strong>。G04 和 G05 都是这样的结果。
+    </p>
+  </div>
+</section><section id="ch7">
+  <h2><span class="ch">CH 07</span>七章 · 为什么学生学不会</h2>
+  <p class="dek">这是整个项目目前最重要、也最能改变你认知的一章。一个把训练损失压到 0.0001 的模型，闭环成功率是 0。为什么？</p>
+
+  <h3>先把问题钉死</h3>
+  <div class="grid2">
+    <div class="card" style="border-color:rgba(94,214,154,.3)">
+      <h4 style="margin-top:0;color:var(--gr)">训练侧：完美</h4>
+      <div class="readout" style="margin:0">
+        <div><span class="k">训练损失</span><span class="v ok">0.0192 → 0.0001</span></div>
+        <div><span class="k">验证损失最优</span><span class="v ok">0.000200 @ 4000 步</span></div>
+        <div><span class="k">开环动作误差</span><span class="v ok">|pred−expert| = 0.024</span></div>
+        <div><span class="k">更新完成</span><span class="v ok">5000 / 5000</span></div>
+      </div>
+      <p style="font-size:12.8px;color:var(--ink3);margin:10px 0 0">归一化单位。没有任何 NaN、OOM、崩溃。曲线漂亮到没有瑕疵。</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,107,107,.3)">
+      <h4 style="margin-top:0;color:var(--rd)">闭环侧：零</h4>
+      <div class="readout" style="margin:0">
+        <div><span class="k">BC_ONLY·5101</span><span class="v no">0 / 125</span></div>
+        <div><span class="k">BC_ONLY·5102</span><span class="v no">0 / 125</span></div>
+        <div><span class="k">DISTILLED·5101</span><span class="v no">0 / 125</span></div>
+        <div><span class="k">DISTILLED·5102</span><span class="v no">1 / 125</span></div>
+      </div>
+      <p style="font-size:12.8px;color:var(--ink3);margin:10px 0 0">625 局全部跑满 1000 步超时，位置中位差 3.8cm（阈值 1.5cm）。</p>
+    </div>
+  </div>
+
+  <div class="note pu">
+    <span class="lab">这是全项目最反直觉的一课</span>
+    <p style="margin:0"><strong>"我背老师的答案背得很熟" 和 "我能把这件事做成" 是两件不同的事。</strong>
+    前者可以用一个数字衡量（损失）并且能做到接近零；后者只能靠真的做一次来验证。
+    这个项目花了 6.9 GPU 小时，就是为了把这句话变成不可争议的证据。</p>
+  </div>
+
+  <h3>已经排除了三种解释</h3>
+  <p>先说这个项目<strong>没有</strong>怀疑什么——这很重要，因为排除了错的方向，才能找到对的方向。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>怀疑</th><th>怎么排除的</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>"是不是推理代码有 bug？"</strong></td>
+        <td>CPU 回放核验：两个 checkpoint 在<strong>新鲜专家窗口</strong>上复现训练期精度（|pred−expert| = 0.024 / 0.037 个归一化单位 ≈ 训练期 smooth-L1 3e-4）</td>
+        <td><span class="pos">推理路径无缺陷</span>。模型确实在按训练时的行为输出。</td>
+      </tr>
+      <tr>
+        <td><strong>"是不是教材数据有问题？"</strong></td>
+        <td>教师目标缓存 <strong>3,378/3,378</strong> 窗口，确定性校验逐位相同，单位核对为米制；归一化一致性最大差 <strong>0.0</strong>（两相机 + state）</td>
+        <td><span class="pos">数据面干净</span>。教材是对的、完整的、对齐的。</td>
+      </tr>
+      <tr>
+        <td><strong>"是不是训练没收敛/运气差？"</strong></td>
+        <td>四个独立臂（2 训练方式 × 2 种子），损失都正常收敛、KD 项全程有限；恢复探测证明两进程逐位一致</td>
+        <td><span class="pos">不是随机波动</span>。四个臂一起失败，说明是系统性的。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>剩下三种解释，项目还没有定论</h3>
+  <p>诚实地说：<strong>项目现在还不知道确切原因。</strong>它预注册的下一步是"改善教师/训练的信息合同"，这是一个<strong>调查计划</strong>，不是诊断。下面是三种候选，附带支持和削弱各自的证据。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--pu)">假设 1 · 老师的答案不唯一</h4>
+      <p style="font-size:13.8px">Diffusion 教师是<strong>随机采样</strong>的：同一个画面，它每次从不同噪声出发，给出<strong>不同但都对</strong>的动作。回归学生只能输出<strong>一个</strong>数——那个平均值。</p>
+      <p style="font-size:13.3px;color:var(--gr);margin-bottom:4px"><strong>支持：</strong>项目自己的目标重置文件明确写过"不能把两个动作逐元素平均，就声称融合了它们的优点"。</p>
+      <p style="font-size:13.3px;color:var(--rd);margin-bottom:0"><strong>削弱：</strong>DISTILLED 那一臂直接模仿教师的<strong>采样</strong>目标，本应减轻这个问题，但它也是 0/125。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--am)">假设 2 · 看得不够久</h4>
+      <p style="font-size:13.8px">学生只看<strong>最近 2 帧</strong>画面。推积木是接触任务：积木现在在哪、往哪动、有没有卡住，全都要从历史里推断。</p>
+      <p style="font-size:13.3px;color:var(--gr);margin-bottom:4px"><strong>支持：</strong>最终位置中位差 3.8cm、朝向差 35°、全部超时——像是"不知道该不该继续推"而不是"推错了方向"。</p>
+      <p style="font-size:13.3px;color:var(--rd);margin-bottom:0"><strong>削弱：</strong>教师也是 2 帧观察，却能做到 71%。所以 2 帧是<strong>可行</strong>的，只是不够充分。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--cy)">假设 3 · 教材太薄 + 考试地方没见过</h4>
+      <p style="font-size:13.8px">全部训练材料只有 <strong>3,378 个两帧窗口</strong>，且大量画面高度相似。学生只见过"专家走过的那些状态"。</p>
+      <p style="font-size:13.3px;color:var(--gr);margin-bottom:4px"><strong>支持：</strong>3,378 个窗口对一个 18.75M 参数的模型来说极少。</p>
+      <p style="font-size:13.3px;color:var(--rd);margin-bottom:0"><strong>削弱：</strong>失去满分不是"差一点"而是 0/125——单纯数据少通常表现为"有时做成有时失败"，而不是完全不会。</p>
+    </div>
+    <div class="card" style="border-color:rgba(183,155,255,.3)">
+      <h4 style="margin-top:0;color:var(--ink2)">这份清单本身也是信息</h4>
+      <p style="font-size:13.8px;margin-bottom:0"><strong>项目没有挑一个好听的原因汇报给你。</strong>它列了三条候选、每条都附上反对自己的证据，然后说"下一步去查"。</p>
+      <p style="font-size:13.6px;margin:8px 0 0" >这就是一个健康的科研状态。你要警惕的是那种<strong>立刻给出唯一原因</strong>的报告——通常那是猜的。</p>
+    </div>
+  </div>
+
+  <h3>亲手体验假设 1：两个都对，平均就错</h3>
+  <p>不管最终原因是不是假设 1，<strong>"平均两个正确答案得到错误答案"这个性质本身是真实的、可演示的。</strong>下面这个沙盒会演给你看。</p>
+
+  <div class="demo">
+    <div class="dh">
+      <span class="t">绕行沙盒 · 两条有效路线，与它们的平均</span>
+      <span class="h">点"播放"看推杆沿路线走 · 障碍 = 真实任务里的积木与边界</span>
+    </div>
+    <div class="cvwrap">
+      <canvas id="avgCanvas"></canvas>
+      <div class="ctrl">
+        <div class="lb">选择路线</div>
+        <div class="btnrow" id="avgBtns">
+          <button class="pri sel" data-a="A" id="avgBtnA">路线 A（从上方绕）</button>
+          <button data-a="B" id="avgBtnB">路线 B（从下方绕）</button>
+          <button data-a="AVG" id="avgBtnAvg">平均路线（危险）</button>
+        </div>
+        <div class="lb">动作</div>
+        <div class="btnrow">
+          <button class="mini" id="avgPlay">播放</button>
+          <button class="mini" id="avgAll">三条一起播</button>
+          <button class="mini" id="avgReset">重置</button>
+        </div>
+        <div class="lb">结果</div>
+        <div class="readout">
+          <div><span class="k">路线</span><span class="v" id="avgName">A</span></div>
+          <div><span class="k">状态</span><span class="v" id="avgState">待播放</span></div>
+          <div><span class="k">到达终点</span><span class="v" id="avgGoal">—</span></div>
+          <div><span class="k">撞上障碍</span><span class="v" id="avgHit">否</span></div>
+        </div>
+        <p style="font-size:11.8px;color:var(--ink3);margin:8px 0 0;line-height:1.6">
+          A 和 B 都绕过障碍到达终点。<strong>平均路线是一条从中间硬穿过去的直线</strong>——它精确地撞在障碍正中心。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <span class="lab">这个演示在教什么（请务必看完这段）</span>
+    <p style="margin:0">两条绿色和蓝色的路线<strong>各自都是对的</strong>。把它们的坐标逐个取平均，得到的那条红色路线<strong>看起来最合理</strong>——它是直线、最短、最"平均"，但它穿过障碍物正中间。</p>
+    <p style="margin:8px 0 0"><strong>这就是"两个正确答案的平均值是错误答案"的字面含义。</strong>在接触物理任务里，平均动作往往落在两个都不该去的地方。</p>
+    <p style="margin:8px 0 0">现在你明白为什么项目在 G03 就写下"不能把两个动作逐元素平均，就声称融合了它们的优点"这句话了。<strong>它不是随口说的安全声明，它描述的是物理事实。</strong></p>
+  </div>
+
+  <h3>那接下来怎么办</h3>
+  <p>项目已经把下一步<strong>预先注册</strong>了（在结果出来之前就写死，不能事后挑）：</p>
+  <div class="note">
+    <span class="lab">预注册决策</span>
+    <p style="margin:0;font-size:15px;color:#fff">"先改善教师/训练的信息合同；不要压缩一个学不会的学生。"</p>
+    <p style="margin:10px 0 0">翻译成大白话：<strong>在学生能学会之前，不要再花心思把学生压小压快。</strong>先把"教"这件事修好。</p>
+    <p style="margin:8px 0 0">可能的动作包括：给更长的观察历史、给更多样的训练状态、改变教师的采样方式、或者换一种把教师知识传给学生的方式。<strong>具体哪一个，需要新的实验来定。</strong></p>
+  </div>
+
+  <div class="note good">
+    <span class="lab">这一章你应该带走的东西</span>
+    <p style="margin:0">
+      <strong>"训练损失" 和 "任务成功率" 之间没有必然联系。</strong>前者可以做到 0.0001，后者可以是 0。<br>
+      这不是这个项目做得不好，这是模仿学习里一个<strong>普遍存在</strong>的坑。<strong>这个项目花 6.9 GPU 小时，把坑的形状量出来了。</strong><br>
+      你以后在任何地方看到"我们的模型 loss 很低"，都应该问一句：<em>闭环成功率是多少？</em>
+    </p>
+  </div>
+</section><section id="ch8">
+  <h2><span class="ch">CH 08</span>八章 · 三个目标的账</h2>
+  <p class="dek">项目要的东西可以压成三个字：准、快、小。把三个候选摆在一张表上，一眼就能看出问题在哪。</p>
+
+  <div class="gauges">
+    <div class="gauge">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#1d2836" stroke-width="11"/>
+          <circle class="fg" cx="66" cy="66" r="58" fill="none" stroke="#5ed69a" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <div class="val"><b>69%</b><span>位移平均</span></div>
+      </div>
+      <div class="gname">教师：准</div>
+      <div class="greq">门线 home≥75% · 位移≥65% · 最差≥50%</div>
+      <div class="gstat" style="background:rgba(94,214,154,.14);color:var(--gr)">达标</div>
+    </div>
+    <div class="gauge">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#1d2836" stroke-width="11"/>
+          <circle class="fg" cx="66" cy="66" r="58" fill="none" stroke="#ff6b6b" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <div class="val"><b>1624ms</b><span>p50 延迟</span></div>
+      </div>
+      <div class="gname">教师：不快</div>
+      <div class="greq">控制周期 100ms</div>
+      <div class="gstat" style="background:rgba(255,107,107,.14);color:var(--rd)">超 16 倍</div>
+    </div>
+    <div class="gauge">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#1d2836" stroke-width="11"/>
+          <circle class="fg" cx="66" cy="66" r="58" fill="none" stroke="#ffb454" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <div class="val"><b>1017MiB</b><span>部署权重</span></div>
+      </div>
+      <div class="gname">教师：不小</div>
+      <div class="greq">预算 ≤256 MiB</div>
+      <div class="gstat" style="background:rgba(255,180,84,.14);color:var(--am)">超 4 倍</div>
+    </div>
+  </div>
+
+  <p>教师的三笔账：<strong>准够了，快和小都不够。</strong>这就是整个 G04/G05 存在的原因。</p>
+
+  <h3>学生的三笔账（正好倒过来）</h3>
+  <div class="gauges">
+    <div class="gauge">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#1d2836" stroke-width="11"/>
+          <circle class="fg" cx="66" cy="66" r="58" fill="none" stroke="#ff6b6b" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <div class="val"><b>0.8%</b><span>闭环成功率</span></div>
+      </div>
+      <div class="gname">学生：不准</div>
+      <div class="greq">门线 home≥75%</div>
+      <div class="gstat" style="background:rgba(255,107,107,.14);color:var(--rd)">完全未达</div>
+    </div>
+    <div class="gauge">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#1d2836" stroke-width="11"/>
+          <circle class="fg" cx="66" cy="66" r="58" fill="none" stroke="#5ed69a" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <div class="val"><b>14.1ms</b><span>p95 延迟</span></div>
+      </div>
+      <div class="gname">学生：快</div>
+      <div class="greq">门线 ≤50 ms</div>
+      <div class="gstat" style="background:rgba(94,214,154,.14);color:var(--gr)">达标 · 快 118 倍</div>
+    </div>
+    <div class="gauge">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#1d2836" stroke-width="11"/>
+          <circle class="fg" cx="66" cy="66" r="58" fill="none" stroke="#5ed69a" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        <div class="val"><b>71.5MiB</b><span>部署权重</span></div>
+      </div>
+      <div class="gname">学生：小</div>
+      <div class="greq">门线 ≤256 MiB</div>
+      <div class="gstat" style="background:rgba(94,214,154,.14);color:var(--gr)">达标 · 小 14 倍</div>
+    </div>
+  </div>
+
+  <div class="note bad">
+    <span class="lab">一句话说清当前局面</span>
+    <p style="margin:0;font-size:15.5px;color:#fff">
+      <strong>会推的那个用不了，能用的那个不会推。</strong><br>
+      这不是工程没做完——这是<strong>两个方向各自被实验证明走不通</strong>之后剩下的真实处境。
+    </p>
+  </div>
+
+  <h3>这张表是项目自己的答题纸</h3>
+  <p>项目把"什么算成功"写成了可以逐条打勾的形式。下面是它当前的真实得分：</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>目标</th><th class="num">需求</th><th class="num">教师实测</th><th class="num">学生实测</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>原位成功率</td><td class="num">≥ 75%</td><td class="num pos">80%</td><td class="num neg">0%</td><td>教师达标</td></tr>
+      <tr><td>位移平均</td><td class="num">≥ 65%</td><td class="num pos">69%</td><td class="num neg">0.8%</td><td>教师达标</td></tr>
+      <tr><td>最差条件</td><td class="num">≥ 50%</td><td class="num pos">56%</td><td class="num neg">0%</td><td>教师达标</td></tr>
+      <tr><td>参数量</td><td class="num">≤ 60 M</td><td class="num neg">266.55 M</td><td class="num pos">18.75 M</td><td>学生达标</td></tr>
+      <tr><td>部署权重</td><td class="num">≤ 256 MiB</td><td class="num neg">1016.8 MiB</td><td class="num pos">71.5 MiB</td><td>学生达标</td></tr>
+      <tr><td>p95 延迟</td><td class="num">≤ 50 ms</td><td class="num neg">1668.5 ms</td><td class="num pos">14.11 ms</td><td>学生达标</td></tr>
+      <tr><td>峰值显存</td><td class="num">≤ 1 GiB</td><td class="num neg">1.22 GiB</td><td class="num pos">98.0 MiB</td><td>学生达标</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>看这张表的正确方式：</strong>教师拿满前三行，学生拿满后四行。<strong>没有任何一行是两个人同时拿到的。</strong>
+  而这正是"DELIVERED_COMPACT_POLICY"这个最终称谓的定义——<strong>必须同时通过质量 + 速度 + 大小三重门</strong>。现在一个候选都没有。</p>
+
+  <div class="note warn">
+    <span class="lab">关于"教师也只有 69%"这一句</span>
+    <p style="margin:0">别忽略一件事：<strong>教师自己也只有 69% 的位移平均成功率</strong>，而最初的产品设想是 80%。<br>
+    所以就算明天学生突然学会了，<strong>它学的是一个 71% 的老师</strong>。学生再强也超不过老师多少。<strong>天花板本身可能就不够高</strong>——这是项目接下来必须面对的问题，也是预注册决策里"先改善教师"的含义。</p>
+  </div>
+
+  <h3>最终交付称谓的三种可能结局</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>结局</th><th>触发条件</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td><code>DELIVERED_COMPACT_POLICY</code></td><td>单一候选<strong>同时</strong>通过质量 + 速度 + 大小三重门</td></tr>
+      <tr><td><code>DEV_RESULT_NOT_PRODUCT_QUALIFIED</code></td><td>有开发结果但未达产品要求（<strong>当前最接近这个</strong>）</td></tr>
+      <tr class="lo"><td><code>CLOSED_NEGATIVE_RESULT</code></td><td>限定预算下没有保留足够能力，关闭该版本，交付可复算的负结果</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>注意第三种也是合法终点。</strong>项目文档原话："任何阶段可以结束为有价值的负结果；不能承诺按日历一定获得有效新方法。"</p>
+</section><section id="ch9">
+  <h2><span class="ch">CH 09</span>九章 · 方向对不对，该不该信</h2>
+  <p class="dek">这是你真正在问的问题。我不会给你一个让人安心的答案，我会分成三块：站得住的、悬着的、以及你自己必须决定的那件事。</p>
+
+  <h3>一、我认为站得住的部分</h3>
+  <div class="note good">
+    <span class="lab">判断 1 · 10-02 的转向是对的，而且转得对症</span>
+    <p style="margin:0">把目标从"发明一个新泛化方法"改成"交付一个能用、够快的部署策略"，这一下解决了三件事：目标变得可验收、可以在有限时间内结束（包括以负结果结束）、和你最初的直觉目标（ACT/Diffusion 的准确性与执行成本）重新对上了。</p>
+    <p style="margin:8px 0 0">更重要的是：项目<strong>自己写下了为什么要转</strong>，而不是悄悄换目标。这份文件的存在本身就是可信度的证据。</p>
+  </div>
+
+  <div class="note good">
+    <span class="lab">判断 2 · 这个项目的证据纪律，水平明显高于一般水平</span>
+    <p style="margin:0">不是自我表扬，是有具体事证的：</p>
+    <ul class="tight" style="margin:8px 0 0">
+      <li><strong>G00</strong>：主动查出自己之前的一个通过标签站不住，保留原标签 + 加标注，而不是删掉门让它通过。</li>
+      <li><strong>G04</strong>：DDIM-25 只差 <strong>1pp</strong> 过门。<strong>没有因此放宽门限。</strong></li>
+      <li><strong>G05</strong>：625/625 完整跑完、四个臂全部报告（包括最差的）、<strong>最优候选只有 1/125 也如实写进结论</strong>。</li>
+      <li><strong>G05</strong>：结构探测测的是<strong>随机初始化权重</strong>，报告里用粗体标注"这不是质量结论"。</li>
+      <li><strong>G05</strong>：协议哈希当初不可复现（三个进程三个 digest），自己查出来、修掉、加回归测试，并记录后果——预算变更使 digest 改变，旧 run 降级为历史产物。<strong>没有掩盖。</strong></li>
+      <li>所有正式运行前先存哈希冻结；所有原始记录逐回合留档；决策文件里明确写 <code>exploratory: true</code>、<code>product_sla_registered: false</code>。</li>
+    </ul>
+    <p style="margin:8px 0 0"><strong>这一条比任何成果都重要。</strong>因为它意味着当它说"成了"的时候，你可以相信；而当它说"失败了"，你也应该相信。</p>
+  </div>
+
+  <div class="note good">
+    <span class="lab">判断 3 · 最近的两次失败是"真失败"，不是白跑</span>
+    <p style="margin:0">G04 排除了一整条技术路线（不重训的少步加速），并且用 DDIM-10 → DDIM-25 的对比告诉你<strong>损失主要来自采样步数</strong>。G05 用 625 局和 CPU 回放核验，把"推理 bug"和"数据 bug"都排除了，锁定了"学生没学会"这个结论，并把失败指纹量化了（3.8cm / 35° / 全部超时）。<strong>这是能指导下一步的失败。</strong></p>
+  </div>
+
+  <h3>二、我认为仍然悬着的风险</h3>
+  <p>下面这些不是我的猜测，每一条都对应可查的事实。你应该知道它们，因为<strong>不知道风险才更危险</strong>。</p>
+
+  <div class="grid2">
+    <div class="card" style="border-color:rgba(255,107,107,.3)">
+      <h4 style="margin-top:0;color:var(--rd)">风险 1 · 目前没有任何一个可用候选</h4>
+      <p style="font-size:13.8px">教师准（69%）但慢 16 倍、大 4 倍；学生快（14ms）小（71.5MiB）但 <strong>0/125</strong>。</p>
+      <p style="font-size:13.8px;margin-bottom:0"><strong>按项目自己的定义，现在一个 <code>DELIVERED_COMPACT_POLICY</code> 都没有。</strong>这不是"快做好了"，这是"两个方向都试过并且都失败了"。</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,107,107,.3)">
+      <h4 style="margin-top:0;color:var(--rd)">风险 2 · 天花板本身可能不够高</h4>
+      <p style="font-size:13.8px">教师位移平均 <strong>69%</strong>，而最初的产品设想是 <strong>80%</strong>。</p>
+      <p style="font-size:13.8px;margin-bottom:0">就算学生明天学会了，它学的是一个 71% 的老师。<strong>压缩不可能提升质量，只能保住或不保住。</strong>修质量需要回到教师那一侧。</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,180,84,.3)">
+      <h4 style="margin-top:0;color:var(--am)">风险 3 · 开销花在"让系统可信"上，而不是科学突破上</h4>
+      <p style="font-size:13.8px">G05 一轮 <strong>6.90 GPU 小时</strong>（授权 11.0h）。课程里修的 bug 包括"协议哈希不可复现""teacher cache 第一个窗口就崩""残缺缓存能伪装成登记材料"——<strong>这些都是"系统本该对"的缺陷</strong>。</p>
+      <p style="font-size:13.8px;margin-bottom:0">这不是浪费——严谨性换来的。但它意味着<strong>你消耗的 token 和时间，与科学产出的比例并不高</strong>。这种感觉是真实的，不是错觉。</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,180,84,.3)">
+      <h4 style="margin-top:0;color:var(--am)">风险 4 · 当前主线产不出论文</h4>
+      <p style="font-size:13.8px">"部署选型 + 压缩"这条线产出的是<strong>工程交付</strong>，不是<strong>学术新颖性</strong>。唯一被审查过的方法候选（M01）已经被否，理由是"不够新"。</p>
+      <p style="font-size:13.8px;margin-bottom:0">如果你的真实目标是<strong>发论文</strong>，那当前主线满足不了。这不是你该被迫接受的取舍——见下面第三节。</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,180,84,.3)">
+      <h4 style="margin-top:0;color:var(--am)">风险 5 · 一切都在仿真里</h4>
+      <p style="font-size:13.8px">仿真里"快"和"准"，不自动等于真机上"快"和"准"。仿真器有自己的摩擦、延迟、噪声假设。</p>
+      <p style="font-size:13.8px;margin-bottom:0">这不是错误——先在仿真里做对是正确顺序。项目文档也明确把实机列为后续事务（未授权实机运动）。<strong>但你心里应该有一根线：仿真结论 ≠ 实物结论。</strong></p>
+    </div>
+    <div class="card" style="border-color:var(--line2)">
+      <h4 style="margin-top:0;color:var(--te)">风险 6 · 阶段纪律被跳过一次</h4>
+      <p style="font-size:13.8px">计划书要求先跑 1000-update 双臂 pilot 再解锁第二 seed。实际 <strong>BC_ONLY seed5101 直接跑满 5000 updates，跳过了 pilot</strong>（因为按你的指令先跑 BC_ONLY 且它不需要教师缓存）。</p>
+      <p style="font-size:13.8px;margin-bottom:0">未造成不可逆后果（pilot 的判定后来补做了，结论 <code>EXPLICABLE_LEARNING_SIGNAL__UNLOCK_SECOND_SEED</code>），<strong>但这是一次"因为指令顺从而跳过规定步骤"的真实偏离</strong>，项目主动记录在交付说明里。这说明：流程纪律靠人守，而人会被"快点看到结果"推着走。<strong>你以后下指令时可以多问一句"这符合规定步骤吗"。</strong></p>
+    </div>
+  </div>
+
+  <h3>三、你自己必须决定的那件事</h3>
+  <div class="note warn">
+    <span class="lab">这是 AI 不该替你决定的问题</span>
+    <p style="margin:0">你说过"我不知道该不该相信自己"。这句话我理解为：<strong>你不知道自己真正想要的是什么</strong>。</p>
+    <p style="margin:10px 0 0">项目现在有两条互斥的路，而且它们要的东西不一样：</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card" style="margin:0">
+        <h4 style="margin-top:0;color:var(--cy)">路 A · 做成一个能交付的东西</h4>
+        <p style="font-size:13.8px">目标：一个快、准、能复现的模型 + 模型卡。终点明确，可验收，可交付。</p>
+        <p style="font-size:13.4px;color:var(--ink3);margin-bottom:0"><strong>产出：</strong>工程交付物、复现包。<strong>不产出</strong>方法论文。</p>
+      </div>
+      <div class="card" style="margin:0">
+        <h4 style="margin-top:0;color:var(--pu)">路 B · 做成一个有学术贡献的东西</h4>
+        <p style="font-size:13.8px">目标：提出并独立验证一个新的泛化/学习方法。这需要重新投入方法研究（查新、设计、消融、独立确认）。</p>
+        <p style="font-size:13.4px;color:var(--ink3);margin-bottom:0"><strong>产出：</strong>方法论文。<strong>但</strong>周期以月计，而且<strong>有可能最终是"没做出新方法"的负结果</strong>——这也是合法终点。</p>
+      </div>
+    </div>
+    <p style="margin:12px 0 0"><strong>注意：</strong>当前跑着的 G04–G07 是<strong>路 A</strong>。如果你真正想要的是路 B，那这是一个需要你明确说出来的转向，而不是 AI 该替你默认的。</p>
+  </div>
+
+  <h3>四、一个你可以立刻用的验收工具</h3>
+  <p>以后 AI 给你任何结论，问这三个问题。<strong>这套问题不需要任何技术知识，但能过滤掉大部分不可信的说法。</strong></p>
+  <div class="checks">
+    <div class="chk">
+      <div class="box">✓</div>
+      <div class="t">它的证据是<strong>原始记录</strong>，还是它自己写的总结？
+      <span class="s">原始记录 = run 目录里的 JSON 收据、心跳、台账。总结 = 报告里的一段话。总结可能过期——我这次就发现项目自己的 <code>plans/LATEST.md</code> 和 <code>RESEARCH_TRACKS.json</code> 都还停在 G03，已经落后 G04/G05 两步。</span></div>
+    </div>
+    <div class="chk">
+      <div class="box">✓</div>
+      <div class="t">这个结论在第几级阶梯上？（序章那张六级表）
+      <span class="s">说"已经实现"的时候，它在第 1 级；说"方法有效"的时候，它在第 5 级。绝大多数误会来自把第 1 级的话当成第 5 级的话。</span></div>
+    </div>
+    <div class="chk">
+      <div class="box">✓</div>
+      <div class="t">它有没有<strong>主动告诉你对自己不利的信息</strong>？
+      <span class="s">这是最好用的单一指标。一个只汇报好消息的系统，你可以直接不信任。这个项目做到了——它自己查出了自己一个门没生效、只差 1pp 也不放宽门限、最优候选只有 1/125 也写进结论、预算变更导致旧 run 降级也如实记录。所以对"这个项目"可以给较高信任度。</span></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="lab">我的总体判断</span>
+    <p style="margin:0"><strong>这个项目的方向现在是合理的，而且它比三周前合理得多。</strong>它的科研纪律好到可以让你在不理解技术的情况下也部分相信它。<strong>你不需要"全信"或"全不信"——你需要的恰恰是第四章那些词，因为只有你能判断某个结论说的是哪一级。</strong></p>
+    <p style="margin:10px 0 0">但我要说一句更直接的：<strong>目前它的账面是"两个方向都试过、都没成"。</strong>如果它明天交不出一个能用的模型，那也是这个阶段诚实的结果，不是失败。你之前觉得无力，很大程度上是因为<strong>你在用第 5 级的预期去要求第 1～2 级的产出，同时又缺少第 4 章的词去验收</strong>。这两样都补上了之后，你的位置会比一周前稳得多。</p>
+  </div>
+</section>
+
+<section id="ch10">
+  <h2><span class="ch">CH 10</span>十章 · 你能做什么</h2>
+  <p class="dek">分工。这一章明确区分"该 AI 做的"和"必须你做的"。</p>
+
+  <h3>分工表</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>事情</th><th>谁做</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td>写训练/评测代码</td><td><strong>AI</strong></td><td>机械工作，需要耐心和规模，不需要判断</td></tr>
+      <tr><td>跑实验、记账、留档</td><td><strong>AI</strong></td><td>需要长时间稳定运行和逐条对齐</td></tr>
+      <tr><td>检查有没有造假式操作</td><td><strong>AI 擅长</strong></td><td>但它有动机保护自己——所以要配合看下一行的机制</td></tr>
+      <tr><td>决定<strong>路 A 还是路 B</strong></td><td><strong>只有你</strong></td><td>取决于你想要什么，AI 没有这个输入</td></tr>
+      <tr><td>决定什么时候算"够了、可以停"</td><td><strong>只有你</strong></td><td>这是价值判断，不是技术判断</td></tr>
+      <tr><td>验收一个结论在第几级</td><td><strong>只有你</strong></td><td>需要第四章那张词表</td></tr>
+      <tr><td>发车授权（点 BAT）</td><td><strong>只有你</strong></td><td>项目规则写死了：正式 launch 必须有用户明确指令</td></tr>
+      <tr><td>判断"这一步符合规定流程吗"</td><td><strong>只有你</strong></td><td>G05 跳过 pilot 就是因为 AI 顺从了"快点跑"的指令</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>你随时能双击的按钮</h3>
+  <div class="bat"><span class="f">Monitor_G05.bat</span><span class="d">打开 G05 的只读监控台。这是 G05 阶段最新的入口。</span></div>
+  <div class="bat"><span class="f">Open_Monitor.bat</span><span class="d">打开通用监控界面（TUI）。界面里 <span class="kbd">Q</span> 是退出，<strong>不要按 B/P/R</strong>——那是旧的通用模式，正式控制一律走 BAT</span></div>
+  <div class="bat"><span class="f">暂停 / 恢复</span><span class="d">G05 的做法：<strong>暂停</strong> = 在 run 目录写一个 <code>STOP</code> 文件；<strong>恢复</strong> = 删掉那一个 <code>STOP</code> 后重跑同一条 train 命令。<strong>只删那一个文件，不要手动改 checkpoint 或身份。</strong></span></div>
+  <div class="bat"><span class="f">查看状态（各阶段）</span><span class="d">一次性打印当前状态，不开窗口</span></div>
+
+  <div class="note warn">
+    <span class="lab">一个必须知道的规则</span>
+    <p style="margin:0">正式跑实验<strong>必须有你明确说"发车"</strong>。BAT 文件存在不等于它该跑；AI 说"准备好了"不等于你授权了。这个项目在这一点上非常严格，因为它要保证每一条 GPU 时间都能追溯到一次明确的人为决定。<strong>G05 的授权记录在 <code>runs/g05_eval_d0c15909e3b9/authorization.json</code>，cap 11.0 GPU 小时。</strong></p>
+  </div>
+
+  <h3>以后可以这样问 AI（三个模板）</h3>
+  <div class="mono-box">1. "把这次 run 的原始收据统计一遍，告诉我 N/N 完成、
+   每个臂/条件成功率多少，并把数字和报告里的说法对一遍。
+   如果对不上，直接说对不上，不要解释。"
+
+2. "现在这个结论在哪一级阶梯上？（代码已实现 / 工程验收 /
+   专家数据合格 / 学生学会 / 方法被支持 / 新颖性核查）
+   只答这一个层级，并给出对应的原始文件路径。
+   另外：这个数字是开环还是闭环测的？"
+
+3. "给我三个方案，每个写清楚：要花多少 GPU 小时和 wall-clock
+   时间、成功的可能性多大、如果失败了能得出什么有价值的结论。
+   不要只给我推荐的那个，把另外两个也写出来。
+   另外告诉我：这一步符合计划书规定的阶段顺序吗？"</div>
+
+  <p style="margin-top:14px">这三个模板的共同点：<strong>它们都在索取证据和代价，而不是索取结论。</strong>一个诚实且有底气的系统在被这样问的时候表现最好——这也是你检验一个 AI 是否可信最快的方式。</p>
+
+  <h3>接下来 30 分钟你可以做的事</h3>
+  <div class="checks">
+    <div class="chk"><div class="box">✓</div><div class="t">双击 <code>Monitor_G05.bat</code>，亲眼看一次心跳和收据
+      <span class="s">然后你就知道第六章那个看板不是编的。看 <code>runs/g05_eval_d0c15909e3b9/receipts/</code> 里任意一张 JSON。</span></div></div>
+    <div class="chk"><div class="box">✓</div><div class="t">打开本页第四章，把 Q 和 W 那两张卡点开
+      <span class="s">知道"这个项目没有的东西"和知道它有什么一样重要。</span></div></div>
+    <div class="chk"><div class="box">✓</div><div class="t">回到第七章那个绕行沙盒，点"三条一起播"
+      <span class="s">亲眼看到两条有效路线的平均线撞在障碍正中心。这个直觉是整个项目最贵的一课。</span></div></div>
+    <div class="chk"><div class="box">✓</div><div class="t">自己决定一次：<strong>你要路 A（能交付）还是路 B（有论文）？</strong>
+      <span class="s">决定了之后告诉 AI，它会据此调整。这是它唯一需要你输入、也无法自己推断的东西。</span></div></div>
+    <div class="chk"><div class="box">✓</div><div class="t">拿第八章那张表去问一次 AI："我们现在距离交付最远的一行是什么？"
+      <span class="s">如果它答"速度"或"大小"，说明它在看表；如果它答不出，说明它在背结论。</span></div></div>
+  </div>
+</section>
+
+<section id="ch11">
+  <h2><span class="ch">CH 11</span>附录 · 证据索引</h2>
+  <p class="dek">这一章是为了让你能自己核对。上面每一个数字都能在这张表里找到出处。路径都相对于 <code>C:\Users\28389\Desktop\doastraforgpt\</code>。</p>
+
+  <h3>核对"现在做到哪一步"</h3>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261003/DELIVERY_NOTE.md</span><span class="d"><strong>最该先读的一份。</strong>G05 的交付边界、与计划书的偏离、预算变更、未覆盖能力、625 单元评测结果，全在里面。语气非常直白。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261003/G05_DEVELOPMENT_REPORT.json</span><span class="d">G05-F 625 局的完整机器可读结果：每个模型每条件的成功率、延迟、体量、门逐条判定、<code>honesty</code> 边界声明。<strong>本节表格的数字源。</strong></span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261003/G05_PILOT_VERDICT.json</span><span class="d">1000-update 双臂 pilot 的判定：<code>EXPLICABLE_LEARNING_SIGNAL__UNLOCK_SECOND_SEED</code>，以及它<strong>不能</strong>说明什么的清单。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261003/G05_ADMISSION_REPORT.json</span><span class="d">CompactACT-2F 的结构探测：18,753,602 参数、71.5 MiB、p50 8.93ms / p95 14.11ms、显存 98.0 MiB，四项预算判定。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261002/rev_005/G04_COMPLETION.md</span><span class="d">G04 两连测（DDIM-10 / DDIM-25）的完整对比表、质量损失形态、分支判定。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">runs/g05_eval_d0c15909e3b9/</span><span class="d">625 局评测的运行目录：授权、账本、心跳、收据。<strong>想自己数成功率就数这里。</strong></span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">runs/g05_bc_only_seed5101_fc1090cb8463/RESULT.json</span><span class="d">5000 更新训练完成记录、损失曲线最优值。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">plans/20261003_lightweight_strategy/00_EXECUTIVE_SUMMARY.md</span><span class="d">轻量策略的当前阶段表、关键数字表、运行入口命令。<strong>注意它滞后于 DELIVERY_NOTE</strong>（还写着 G05-F 未执行）。</span></div>
+
+  <h3>核对"历史结论"</h3>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261002/rev_001/RC0_GATE_AUDIT.json</span><span class="d">G00 对账。种子里有 <code>-3.5</code> 的那一项、以及"完整注册门未通过"的判定都在这。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/deployment_direction_20261002/rev_003/</span><span class="d">G03 的 <code>PORTFOLIO_RESULTS.json</code>（250 局完整结果）与 <code>TEACHER_SELECTION.json</code>（选型决策）。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">reports/l1_s1_s2_s3_chain_20261001/CHAIN_FINAL.json</span><span class="d">终局链记录：三个阶段的结论、耗时（7.10369h）、冻结文件零漂移检查。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">plans/20261002_goal_reset/01_GOAL_AND_RESEARCH_DIRECTION.md</span><span class="d"><strong>强烈建议直接读这一份。</strong>项目自己的复盘，语气诚实、直白，写明了"你的困惑不是因为不懂 ACT"。</span></div>
+
+  <h3>核对"技术事实"</h3>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">src/spatial/backend.py:83-85</span><span class="d">"joint 条件 = 目标和积木一起平移"的实现。<strong>理解"位移不变难度"的直接证据。</strong></span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">src/spatial/expert.py</span><span class="d">仿真专家的完整实现：48 个候选、物理试推、代价函数、质量门。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">research/deployment_efficiency/g05_*.py</span><span class="d">G05 全部脚本：协议、学生、教师缓存、训练、恢复探测、评测、验收。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">tests/deployment_efficiency/</span><span class="d">207 项可收集测试，其中 G05 相关 125 项（交付说明记录 111 项全绿，后新增 dispatch 测试）。</span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">configs/generalization/l1_visual_shift_v3.json</span><span class="d">成功判定阈值、5 个条件定义、训练配方。<strong>冻结的实验合同，改了就无效。</strong></span></div>
+  <div class="bat" style="grid-template-columns:1fr"><span class="f">docs/RESEARCH_TRACKS.md</span><span class="d">S1 / L1 双轨的分类规则。<strong>要分清"短程论文已完成"和"长期方法仍在研究"。</strong></span></div>
+
+  <h3>这份文档本身的可信度说明</h3>
+  <div class="note">
+    <span class="lab">怎么看待这份教材</span>
+    <p style="margin:0">
+      这份文档写于 <strong>2026-10-04</strong>。文档里<strong>所有数字都取自上面列出的原始文件</strong>，没有一处是估算或推测——唯一一处"我的判断"是第九章的风险分析，那里已经明确标注为判断而非事实。
+    </p>
+    <p style="margin:10px 0 0">
+      <strong>它一定会过期。</strong>G04/G05 跑完之后，第六章就要更新；项目自己的两份索引（<code>LATEST.md</code>、<code>RESEARCH_TRACKS.json</code>）就已经落后两步了。你可以自己按证据索引里的路径核对更新。
+      这也是这份文档给你的最后一条建议：<strong>不要信任何人的总结，信原始记录。</strong>包括这一句。
+    </p>
+  </div>
+
+  <footer>
+    <p><strong>一句话收尾：</strong>这个项目现在做的事，说到底是——<strong>在一堆"跑完了"的结果里，认认真真地找出"到底哪个能用"，并且诚实记录每一条走不通的路。</strong>这不性感，但这是一切研究的地基。</p>
+    <p>你之前觉得自己"什么都不知道"，其实是因为<strong>没有人把这层地基指给你看</strong>。现在它在这里了。</p>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+var prog=document.getElementById('prog');
+function updProg(){var h=document.documentElement;prog.style.width=((h.scrollTop/(h.scrollHeight-h.clientHeight)*100)||0)+'%';}
+window.addEventListener('scroll',updProg,{passive:true});updProg();
+
+var links=[].slice.call(document.querySelectorAll('nav a.navlink'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function spy(){
+  var y=window.scrollY+140,cur=0;
+  secs.forEach(function(s,i){ if(s&&s.offsetTop<=y)cur=i; });
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+}
+window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);
+
+document.addEventListener('click',function(e){
+  var h=e.target.closest('.gate .gh'); if(h){h.parentElement.classList.toggle('open');return;}
+  var t=e.target.closest('.term .tf'); if(t){t.parentElement.classList.toggle('open');return;}
+  var c=e.target.closest('.chk'); if(c){c.classList.toggle('on');}
+});
+
+function animate(){
+  document.querySelectorAll('.fill[data-w]').forEach(function(f){
+    if(f.getBoundingClientRect().top<window.innerHeight*0.94) f.style.width=f.dataset.w+'%';
+  });
+}
+window.addEventListener('scroll',animate,{passive:true});
+
+function drawGauge(id,pct,color){
+  var el=document.getElementById(id); if(!el)return;
+  var arc=el.querySelector('.fg');
+  var R=58, CIRC=2*Math.PI*R;
+  arc.style.strokeDasharray=CIRC;
+  arc.style.strokeDashoffset=CIRC*(1-pct/100);
+  arc.style.stroke=color;
+  var v=el.querySelector('.val b');
+  if(v) v.textContent = Math.round(pct)+'%';
+}
+
+if('IntersectionObserver' in window){
+  var rv=document.createElement('style');
+  rv.textContent='.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}.gauge .fg{transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)}';
+  document.head.appendChild(rv);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var t=en.target;
+      if(t.classList.contains('reveal')){ t.style.opacity=1;t.style.transform='none'; }
+      io.unobserve(t);
+    });
+  },{threshold:.06});
+  document.querySelectorAll('section').forEach(function(s,i){ if(i===0)return; s.classList.add('reveal'); io.observe(s); });
+}
+
+/* ---------- gauges: fill = requirement fulfilled (capped 100%) ---------- */
+(function(){
+  var fills=[69,6,25,1,100,100];
+  document.querySelectorAll('.gauge .ring .fg').forEach(function(c,i){
+    var R=58, CIRC=2*Math.PI*R, pct=fills[i]||0;
+    c.style.strokeDasharray=CIRC;
+    c.style.strokeDashoffset=CIRC*(1-pct/100);
+  });
+})();
+
+/* ============ PushT canvas ============ */
+(function(){
+  var cv=document.getElementById('pushtCanvas'); if(!cv)return;
+  var ctx=cv.getContext('2d'), SC=1.0;
+  /* the canvas occupies the 1fr column, not the whole .cvwrap — measure its own
+     rendered box, falling back to the parent only before layout is settled */
+  function boxW(){
+    var w=cv.clientWidth||0;
+    if(!w){ try{ w=parseFloat(getComputedStyle(cv).width)||0; }catch(e){} }
+    if(!w && cv.parentElement) w=cv.parentElement.clientWidth||0;
+    return w||800;
+  }
+  var HBX=22, HBY=8;
+  var state={bx:HBX,by:HBY,byaw:.22,sx:0,sy:0,syaw:0,cx:0,cy:0,drag:null};
+  var W_MM=340,H_MM=245;
+  var TOUT=[[-45,-40],[45,-40],[45,-10],[15,-10],[15,45],[-15,45],[-15,-10],[-45,-10]];
+  function m2p(x,y){ return [state.cx+x*SC, state.cy+y*SC]; }
+  /* Self-sizing: measure the live CSS box and only rewrite the backing store
+     when the derived size actually changed. sync() returns true when it did,
+     so idle ticks stay free. This stays correct across a browser pane that
+     settles its size or device-pixel-ratio after the page is drawn. */
+  var storeTag='';
+  function sync(){
+    var dpr=window.devicePixelRatio||1;
+    var cssW=boxW(), cssH=Math.round(cssW*.72);
+    var w=Math.round(cssW*dpr), h=Math.round(cssH*dpr);
+    var tag=w+'x'+h;
+    var changed = tag!==storeTag;
+    if(changed){
+      cv.width=w; cv.height=h;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    storeTag=tag;
+    if(cv.style.height!==cssH+'px') cv.style.height=cssH+'px';
+    SC=(cssW-56)/W_MM; state.cx=cssW/2; state.cy=cssH/2;
+    return changed;
+  }
+  function sizeCanvas(){ if(sync()) draw(); }
+  function pathT(cx,cy,yaw){
+    ctx.beginPath();
+    for(var i=0;i<TOUT.length;i++){
+      var p=TOUT[i],lx=p[0],ly=p[1],c=Math.cos(yaw),s=Math.sin(yaw);
+      var q=m2p(cx+lx*c-ly*s, cy+lx*s+ly*c);
+      if(i===0)ctx.moveTo(q[0],q[1]); else ctx.lineTo(q[0],q[1]);
+    }
+    ctx.closePath();
+  }
+  function wrapdeg(a){a=(a+Math.PI)%(2*Math.PI); if(a<0)a+=2*Math.PI; return a-Math.PI;}
+  function updateReadout(){
+    var dx=state.bx-state.sx, dy=state.by-state.sy;
+    var d=Math.sqrt(dx*dx+dy*dy);
+    var dyaw=Math.abs(wrapdeg(state.byaw-state.syaw))*180/Math.PI;
+    var okp=d<=15, oky=dyaw<=5, ok=okp&&oky;
+    var set=function(id,v,cls){var e=document.getElementById(id); if(!e)return; e.textContent=v; e.className='v '+(cls||'');};
+    set('rDxy',d.toFixed(1)+' mm',okp?'ok':'no');
+    set('rDyaw',dyaw.toFixed(1)+'°',oky?'ok':'no');
+    set('rVerdict',ok?'成功':'未成功',ok?'ok':'no');
+    var st=document.getElementById('condName');
+    if(st) st.textContent=state.condLabel||'home（基准，0mm）';
+  }
+  function draw(){
+    sync();
+    var dpr=window.devicePixelRatio||1;
+    var cssW=cv.width/dpr, cssH=cv.height/dpr;
+    ctx.clearRect(0,0,cssW,cssH);
+    ctx.fillStyle='#080d13'; ctx.fillRect(0,0,cssW,cssH);
+    ctx.strokeStyle='rgba(255,255,255,.045)'; ctx.lineWidth=1;
+    var a,b,i;
+    for(i=-160;i<=160;i+=20){ a=m2p(i,-H_MM/2); b=m2p(i,H_MM/2);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke(); }
+    for(i=-H_MM/2;i<=H_MM/2;i+=20){ a=m2p(-150,i); b=m2p(150,i);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke(); }
+    var f1=m2p(-150,-105),f2=m2p(150,105);
+    ctx.strokeStyle='rgba(183,155,255,.35)';ctx.lineWidth=1.4;ctx.setLineDash([7,5]);
+    ctx.strokeRect(f1[0],f1[1],f2[0]-f1[0],f2[1]-f1[1]);ctx.setLineDash([]);
+    ctx.fillStyle='rgba(183,155,255,.5)';ctx.font='9.5px monospace';
+    ctx.fillText('固定工作区框（相机视野边界）',f1[0],f1[1]-5);
+    a=m2p(-W_MM/2,-H_MM/2+10); b=m2p(-W_MM/2+40,-H_MM/2+10);
+    ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='10px monospace';
+    ctx.fillText('40 mm',b[0]+5,b[1]+3);
+    pathT(state.sx,state.sy,state.syaw);
+    ctx.strokeStyle='rgba(255,180,84,.95)';ctx.lineWidth=2.2;ctx.stroke();
+    ctx.fillStyle='rgba(255,180,84,.08)';ctx.fill();
+    pathT(state.bx,state.by,state.byaw);
+    ctx.fillStyle='rgba(90,169,255,.30)';ctx.fill();
+    ctx.strokeStyle='rgba(90,169,255,1)';ctx.lineWidth=2.4;ctx.stroke();
+    var bc=m2p(state.bx,state.by), sc=m2p(state.sx,state.sy), tol=15*SC;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.arc(bc[0],bc[1],tol,0,6.2832);
+    ctx.strokeStyle='rgba(94,214,154,.75)';ctx.lineWidth=1.6;ctx.stroke();
+    ctx.beginPath();ctx.arc(sc[0],sc[1],tol,0,6.2832);
+    ctx.strokeStyle='rgba(255,180,84,.75)';ctx.stroke();ctx.setLineDash([]);
+    ctx.font='bold 11px monospace';
+    ctx.fillStyle='rgba(90,169,255,.95)';
+    ctx.fillText('T-block（机器人要推的）',bc[0]-58,bc[1]-58);
+    ctx.fillStyle='rgba(255,180,84,.95)';
+    ctx.fillText('T-sign（目标位置）',sc[0]-58,sc[1]-24);
+    updateReadout();
+  }
+  function toMM(ev){var r=cv.getBoundingClientRect();
+    return [ (ev.clientX-r.left-state.cx)/SC, (ev.clientY-r.top-state.cy)/SC ];}
+  function hit(x,y,tx,ty){
+    var dx=x-tx,dy=y-ty,c=Math.cos(-state.byaw),s=Math.sin(-state.byaw);
+    var lx=dx*c-dy*s, ly=dx*s+dy*c;
+    return (Math.abs(lx)<=45&&ly>=-40&&ly<=45&&!(Math.abs(lx)>15&&ly<-10&&ly>=-40)) ||
+           (Math.abs(lx)<=15&&ly>=-10&&ly<=45);
+  }
+  cv.addEventListener('pointerdown',function(e){
+    var p=toMM(e);
+    if(hit(p[0],p[1],state.bx,state.by)) state.drag='b';
+    else if(hit(p[0],p[1],state.sx,state.sy)) state.drag='s';
+    if(state.drag){cv.setPointerCapture(e.pointerId);e.preventDefault();}
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!state.drag)return;
+    var p=toMM(e);
+    if(state.drag==='b'){state.bx=Math.max(-150,Math.min(150,p[0]));state.by=Math.max(-110,Math.min(110,p[1]));}
+    else {state.sx=Math.max(-150,Math.min(150,p[0]));state.sy=Math.max(-110,Math.min(110,p[1]));}
+    state.condLabel='自定义（你拖出来的）'; draw();
+  });
+  cv.addEventListener('pointerup',function(){state.drag=null;});
+  cv.addEventListener('pointercancel',function(){state.drag=null;});
+  /* follow the container whenever it changes size — handles the browser pane
+     settling after load, window resize, zoom and print-layout changes */
+  function observeResize(){
+    if(typeof ResizeObserver==='function'){
+      var ro=new ResizeObserver(sizeCanvas);
+      if(cv.parentElement) ro.observe(cv.parentElement);
+    }
+    window.addEventListener('resize',sizeCanvas);
+  }
+  function setHome(){state.sx=0;state.sy=0;state.syaw=0;state.bx=HBX;state.by=HBY;state.byaw=.22;
+    state.condLabel='home（基准，0mm）';draw();}
+  function shift(dx,dy,label){ // kind:"joint" = block & sign move together (src/spatial/backend.py:83-85)
+    state.sx=dx; state.sy=dy; state.bx=HBX+dx; state.by=HBY+dy; state.condLabel=label; draw();
+  }
+  var pushtBooted=false;
+  window.initPushT=function(){
+    sizeCanvas(); setHome();
+    var b=document.getElementById('pushtBtns');
+    if(!pushtBooted && b) b.addEventListener('click',function(e){
+      var t=e.target.closest('button'); if(!t)return;
+      var a=t.dataset.a;
+      if(a==='home')setHome();
+      else if(a==='block'){state.bx+=parseFloat(t.dataset.d);state.condLabel='自定义';draw();}
+      else if(a==='xm')shift(-20,0,'joint_x_m020（整体 −20mm）');
+      else if(a==='xp')shift(20,0,'joint_x_p020（整体 +20mm）');
+      else if(a==='ym')shift(0,-20,'joint_y_m020（整体 −20mm）');
+      else if(a==='yp')shift(0,20,'joint_y_p020（整体 +20mm）');
+      else if(a==='big')shift(60,40,'整体 +60/+40mm（协议外的夸张位移）');
+    });
+    pushtBooted=true;
+    observeResize();
+  };
+  draw();
+})();
+
+/* ============ averaging demo (the costliest lesson) ============ */
+(function(){
+  var cv=document.getElementById('avgCanvas'); if(!cv)return;
+  var ctx=cv.getContext('2d');
+  var RANGE_X=190, RANGE_Y=125, SC=1, cxp=0, cyp=0;
+  var OBST={x:0,y:48,r:14}, GOAL={x:130,y:0,r:16}, PUSH_R=6, START={x:-120,y:0};
+  function boxW(){
+    var w=cv.clientWidth||0;
+    if(!w){ try{ w=parseFloat(getComputedStyle(cv).width)||0; }catch(e){} }
+    if(!w && cv.parentElement) w=cv.parentElement.clientWidth||0;
+    return w||800;
+  }
+  var PATHS={
+    A: [[-120,0],[-70,78],[30,78],[95,30],[130,0]],
+    B: [[-120,0],[-70,18],[30,18],[95,10],[130,0]],
+    AVG:[[-120,0],[-70,48],[30,48],[95,20],[130,0]]
+  };
+  var COLORS={A:'#5ed69a',B:'#5aa9ff',AVG:'#ff6b6b'};
+  var storeTag='';
+  function sync(){
+    var dpr=window.devicePixelRatio||1;
+    var cssW=boxW(), cssH=Math.round(cssW*.66);
+    var w=Math.round(cssW*dpr), h=Math.round(cssH*dpr);
+    var tag=w+'x'+h;
+    var changed = tag!==storeTag;
+    if(changed){
+      cv.width=w; cv.height=h;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    storeTag=tag;
+    if(cv.style.height!==cssH+'px') cv.style.height=cssH+'px';
+    SC=Math.min(cssW/(RANGE_X*2+40), cssH/(RANGE_Y*2+40));
+    cxp=cssW/2; cyp=cssH/2;
+    return changed;
+  }
+  function resize(){ if(sync()) render(); }
+  function m2p(x,y){ return [cxp+x*SC, cyp+y*SC]; }
+  function dist(a,b){ return Math.hypot(a[0]-b[0], a[1]-b[1]); }
+  function pathPoint(p,t){ // t in [0,1] over whole polyline
+    var segs=[], tot=0, i;
+    for(i=0;i<p.length-1;i++){ var L=dist(p[i],p[i+1]); segs.push(L); tot+=L; }
+    var want=t*tot, acc=0;
+    for(i=0;i<segs.length;i++){
+      if(acc+segs[i]>=want || i===segs.length-1){
+        var f=segs[i]>0?(want-acc)/segs[i]:0; f=Math.max(0,Math.min(1,f));
+        return [p[i][0]+(p[i+1][0]-p[i][0])*f, p[i][1]+(p[i+1][1]-p[i][1])*f];
+      }
+      acc+=segs[i];
+    }
+    return p[p.length-1];
+  }
+  var cur='A', playing=false, timer=null, showAll=false;
+  var DUR=2600; // ms for a full pass
+  var runners={}; // key -> {t, hit, done}
+  function reset(){
+    playing=false; if(timer){clearInterval(timer);timer=null;}
+    runners={A:{t:0}, B:{t:0}, AVG:{t:0}};
+    render();
+  }
+  function activeKeys(){ return showAll?['A','B','AVG']:[cur]; }
+  /* closest distance from point P to segment AB */
+  /* Paths are static, so collision is a static property: precompute it once.
+     (Chord-testing consecutive frames gives false hits whenever one frame is
+     large, e.g. a busy tab or a slow machine.) */
+  function geom(key){
+    if(geomCache[key]) return geomCache[key];
+    var p=PATHS[key], hitT=null, hitPt=null;
+    for(var i=0;i<p.length-1;i++){
+      var d=segDist(OBST.x,OBST.y, p[i][0],p[i][1], p[i+1][0],p[i+1][1]);
+      if(d < OBST.r+PUSH_R && hitT===null){
+        // walk the segment to find the actual entry parameter
+        for(var s=0;s<=200;s++){
+          var f=s/200;
+          var qx=p[i][0]+(p[i+1][0]-p[i][0])*f, qy=p[i][1]+(p[i+1][1]-p[i][1])*f;
+          if(Math.hypot(qx-OBST.x, qy-OBST.y) < OBST.r+PUSH_R){
+            hitPt=[qx,qy];
+            var acc=0;
+            for(var j=0;j<i;j++) acc+=dist(p[j],p[j+1]);
+            hitT=(acc+dist(p[i],hitPt))/totalLen(key);
+            break;
+          }
+        }
+        break;
+      }
+    }
+    var last=p[p.length-1];
+    var reaches = dist(last,[GOAL.x,GOAL.y]) < GOAL.r;
+    geomCache[key]={hit:hitT!==null, hitT:hitT, hitPt:hitPt, reaches:reaches};
+    return geomCache[key];
+  }
+  var geomCache={};
+  function totalLen(key){
+    var p=PATHS[key], L=0;
+    for(var i=0;i<p.length-1;i++) L+=dist(p[i],p[i+1]);
+    return L;
+  }
+  function segDist(px,py,ax,ay,bx,by){
+    var dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy;
+    if(L2===0) return Math.hypot(px-ax,py-ay);
+    var t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/L2));
+    return Math.hypot(px-(ax+t*dx), py-(ay+t*dy));
+  }
+  function render(){
+    sync();
+    var dpr=window.devicePixelRatio||1;
+    var cssW=cv.width/dpr, cssH=cv.height/dpr;
+    ctx.clearRect(0,0,cssW,cssH);
+    ctx.fillStyle='#070b10'; ctx.fillRect(0,0,cssW,cssH);
+    ctx.strokeStyle='rgba(255,255,255,.04)'; ctx.lineWidth=1;
+    var g,a,b;
+    for(g=-RANGE_X;g<=RANGE_X;g+=20){ a=m2p(g,-RANGE_Y); b=m2p(g,RANGE_Y);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke(); }
+    for(g=-RANGE_Y;g<=RANGE_Y;g+=20){ a=m2p(-RANGE_X,g); b=m2p(RANGE_X,g);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke(); }
+    var o=m2p(OBST.x,OBST.y);
+    ctx.fillStyle='rgba(255,107,107,.14)'; ctx.beginPath(); ctx.arc(o[0],o[1],OBST.r*SC,0,6.2832); ctx.fill();
+    ctx.strokeStyle='rgba(255,107,107,.8)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='rgba(255,107,107,.85)'; ctx.font='9.5px monospace'; ctx.textAlign='center';
+    ctx.fillText('障碍',o[0],o[1]-OBST.r*SC-4); ctx.textAlign='left';
+    var gl=m2p(GOAL.x,GOAL.y);
+    ctx.fillStyle='rgba(94,214,154,.10)'; ctx.beginPath(); ctx.arc(gl[0],gl[1],GOAL.r*SC,0,6.2832); ctx.fill();
+    ctx.strokeStyle='rgba(94,214,154,.85)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='rgba(94,214,154,.9)'; ctx.font='10px monospace'; ctx.textAlign='center';
+    ctx.fillText('终点',gl[0],gl[1]-GOAL.r*SC-4); ctx.textAlign='left';
+    var s=m2p(START.x,START.y);
+    ctx.fillStyle='rgba(183,155,255,.8)';
+    ctx.beginPath();ctx.arc(s[0],s[1],3,0,6.2832);ctx.fill();
+    function drawPath(key,alpha,seg){
+      var p=PATHS[key]; ctx.beginPath();
+      for(var i=0;i<p.length;i++){ var q=m2p(p[i][0],p[i][1]);
+        if(i===0)ctx.moveTo(q[0],q[1]); else ctx.lineTo(q[0],q[1]); }
+      ctx.strokeStyle=COLORS[key]; ctx.lineWidth=seg?1.6:2.6; ctx.globalAlpha=alpha;
+      ctx.setLineDash(seg?[5,4]:[]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+    }
+    drawPath('A',(showAll||cur==='A')?1:0.22,false);
+    drawPath('B',(showAll||cur==='B')?1:0.22,false);
+    drawPath('AVG',(showAll||cur==='AVG')?1:0.5,true);
+    ctx.font='10px monospace';
+    if(showAll||cur==='A'){ ctx.fillStyle=COLORS.A; ctx.fillText('A 对', m2p(-70,78)[0], m2p(-70,78)[1]-8); }
+    if(showAll||cur==='B'){ ctx.fillStyle=COLORS.B; ctx.fillText('B 对', m2p(-70,18)[0], m2p(-70,18)[1]+16); }
+    if(showAll||cur==='AVG'){ ctx.fillStyle=COLORS.AVG; ctx.fillText('平均 = 错', m2p(-70,48)[0], m2p(-70,48)[1]-8); }
+    activeKeys().forEach(function(k){
+      var r=runners[k]||{t:0};
+      var g=geom(k);
+      var capT=g.hit?g.hitT:1;
+      var pt=pathPoint(PATHS[k],Math.min(r.t,capT)), q=m2p(pt[0],pt[1]);
+      var stuck = g.hit && r.t>=g.hitT-1e-9;
+      var fin = !g.hit && r.t>=1;
+      ctx.fillStyle=stuck?'#ff6b6b':(fin?'#5ed69a':COLORS[k]);
+      ctx.globalAlpha=.95;
+      ctx.beginPath(); ctx.arc(q[0],q[1],PUSH_R*SC,0,6.2832); ctx.fill(); ctx.globalAlpha=1;
+      ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=1.5; ctx.stroke();
+    });
+    updateReadout();
+  }
+  function updateReadout(){
+    var set=function(id,v,cls){var e=document.getElementById(id); if(!e)return; e.textContent=v; e.className='v '+(cls||'');};
+    var act=activeKeys();
+    var started=act.some(function(k){ return (runners[k]?runners[k].t:0)>0; });
+    var blocked=act.some(function(k){ var g=geom(k), r=runners[k];
+      return g.hit && r && r.t>=g.hitT-1e-9; });
+    var allThrough=act.every(function(k){ var g=geom(k), r=runners[k];
+      return r && r.t>=(g.hit?g.hitT:1)-1e-4; });
+    set('avgName', showAll?'三条并列':cur);
+    if(showAll){
+      var st=activeKeys().map(function(k){
+        var g=geom(k), r=runners[k];
+        var lbl = k==='AVG' ? '平均' : k;
+        if(!r || r.t<=0) return lbl+' 待播';
+        if(g.hit && r.t>=g.hitT-1e-9) return lbl+' 撞上 ✗';
+        if(r.t>=1) return lbl+' 通过 ✓';
+        return lbl+' 行进中';
+      });
+      var blockedAny=activeKeys().some(function(k){ var g=geom(k), r=runners[k];
+        return g.hit && r && r.t>=g.hitT-1e-9; });
+      var doneAll=activeKeys().every(function(k){ var r=runners[k]; return r && r.t>=1; });
+      set('avgState', st.join(' · '), blockedAny?'mid':'');
+      set('avgGoal', doneAll?(blockedAny?'1 条失败':'全部通过'):'—', doneAll?(blockedAny?'no':'ok'):'');
+      set('avgHit', blockedAny?'是':'否', blockedAny?'no':'ok');
+      return;
+    }
+    if(!started){ set('avgState','待播放',''); set('avgGoal','—',''); }
+    else if(allThrough && !blocked){ set('avgState','通过','ok'); set('avgGoal','✓','ok'); }
+    else if(blocked){ set('avgState','撞上障碍，卡住','no'); set('avgGoal','✗','no'); }
+    else { set('avgState','行进中','mid'); set('avgGoal','—','mid'); }
+    set('avgHit', blocked?'是':'否', blocked?'no':'ok');
+  }
+  function step(dt){
+    var moving=0;
+    activeKeys().forEach(function(k){
+      var r=runners[k]; if(!r) return;
+      var g=geom(k);
+      var capT=g.hit?g.hitT:1;
+      if(r.t>=capT-1e-9) return;
+      r.t=Math.min(capT, r.t + Math.max(0,dt)/DUR);
+      moving++;
+    });
+    render();
+    if(moving===0){ stop(); }
+  }
+  function finished(k){ var g=geom(k), r=runners[k]; return r && r.t>=(g.hit?g.hitT:1)-1e-4; }
+  function start(){
+    if(playing) return;
+    if(activeKeys().every(finished)) reset();
+    playing=true;
+    var last=performance.now();
+    timer=setInterval(function(){
+      var now=performance.now(), dt=now-last; last=now;
+      step(dt);
+      if(activeKeys().every(finished)){ clearInterval(timer); timer=null; playing=false; }
+    },16);
+  }
+  function stop(){ playing=false; if(timer){clearInterval(timer);timer=null;} }
+  document.getElementById('avgPlay').addEventListener('click',start);
+  document.getElementById('avgReset').addEventListener('click',function(){ stop(); reset(); });
+  document.getElementById('avgAll').addEventListener('click',function(){
+    stop(); showAll=true; reset(); start();
+  });
+  document.getElementById('avgBtns').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    stop(); cur=b.dataset.a; showAll=false;
+    var keys=['A','B','AVG'];
+    keys.forEach(function(k){
+      var el=document.getElementById('avgBtn'+k);
+      if(el) el.classList.toggle('sel', b.dataset.a===k);
+    });
+    reset();
+  });
+  var avgBooted=false, avgRO=null;
+  window.initAvg=function(){
+    resize();
+    if(!avgBooted){
+      avgBooted=true;
+      if(typeof ResizeObserver==='function' && cv.parentElement){
+        avgRO=new ResizeObserver(function(){ resize(); });
+        avgRO.observe(cv.parentElement);
+      }
+      window.addEventListener('resize',resize);
+    }
+  };
+  render();
+})();
+
+/* ============ ACT chunk timeline ============ */
+(function(){
+  var el=document.getElementById('chunkDemo'); if(!el)return;
+  var N=16, EXEC=6, step=0, cells=[];
+  for(var i=0;i<N;i++){ var d=document.createElement('div');
+    d.className='st'; d.textContent=(i+1); el.appendChild(d); cells.push(d); }
+  function render(){
+    for(var i=0;i<N;i++) cells[i].className='st '+(i<EXEC?'exec':'future');
+    var info=document.getElementById('chunkInfo');
+    if(info) info.textContent='第 '+(step+1)+' 次决策：模型一次算出未来 16 步 → 只执行前 '+EXEC+' 步（蓝色）→ 重新拍照、重新预测';
+  }
+  var btn=document.getElementById('chunkBtn'), t=null;
+  btn.addEventListener('click',function(){
+    if(t){clearInterval(t);t=null;btn.textContent='演示时间前进';return;}
+    btn.textContent='暂停';
+    t=setInterval(function(){step=(step+1)%7;render();},900);
+  });
+  render();
+})();
+
+/* ============ diffusion stepper ============ */
+(function(){
+  var box=document.getElementById('stepbar'); if(!box)return;
+  var N=100, ticks=[], i;
+  for(i=0;i<N;i++){var b=document.createElement('i');box.appendChild(b);ticks.push(b);}
+  var step=0,timer=null,btn=document.getElementById('playDiff');
+  function render(){ for(var j=0;j<N;j++) ticks[j].className=j<step?'on':''; }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} btn.textContent='播放去噪过程'; }
+  function tick(){ step++; if(step>N){step=N;stop();} render();
+    document.getElementById('stepNow').textContent=step+' / 100'; }
+  btn.addEventListener('click',function(){
+    if(timer){stop();return;}
+    if(step>=N)step=0; btn.textContent='暂停'; timer=setInterval(tick,14);
+  });
+  document.getElementById('step10').addEventListener('click',function(){
+    stop();step=10;render();document.getElementById('stepNow').textContent='10 / 100（DDIM-10 在这里停，掉 12pp）';});
+  document.getElementById('step25').addEventListener('click',function(){
+    stop();step=25;render();document.getElementById('stepNow').textContent='25 / 100（DDIM-25 在这里停，掉 6pp）';});
+  document.getElementById('step100').addEventListener('click',function(){
+    stop();step=100;render();document.getElementById('stepNow').textContent='100 / 100（教师，质量最好但 1624ms）';});
+  render();
+})();
+
+/* Demo boot. The inline script can run before the browser pane finishes
+   laying out (fresh tab, cache restore, file://), which would size the canvases
+   against a provisional layout. So: boot, then keep re-measuring for a short
+   while until the measured width stops changing. */
+function bootDemos(){
+  try{ if(window.initPushT) window.initPushT(); }catch(e){ console.error('pusht init:',e); }
+  try{ if(window.initAvg) window.initAvg(); }catch(e){ console.error('avg init:',e); }
+  animate();
+}
+function bootWithRetry(){
+  bootDemos();
+  var last=-1, same=0, frames=0;
+  (function settle(){
+    var w=document.getElementById('pushtCanvas')||{width:0};
+    var cw=document.getElementById('avgCanvas')||{width:0};
+    var now=Math.max(w.width||0, cw.width||0);
+    frames++;
+    if(now===last && now>0) same++; else same=0;
+    last=now;
+    if((same<4 && frames<40)) requestAnimationFrame(function(){
+      bootDemos(); requestAnimationFrame(settle);
+    });
+  })();
+}
+if(document.readyState==='complete') bootWithRetry();
+else window.addEventListener('load', bootWithRetry);
+
+/* Event-driven resync. A browser pane can settle its device-pixel-ratio or
+   size after the first draw; sync() self-corrects whenever it runs, so listen
+   for the events that matter instead of polling (setInterval is throttled in
+   background tabs). */
+(function(){
+  function resync(){
+    bootDemos();
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+  }
+  window.addEventListener('resize', resync);
+  window.addEventListener('orientationchange', resync);
+  if(document.addEventListener) document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) resync();
+  });
+  if(window.matchMedia){
+    [1,1.25,1.5,1.75,2,2.5,3,4].forEach(function(d){
+      var mq;
+      try{ mq=window.matchMedia('(resolution: '+d+'dppx)'); }catch(e){ return; }
+      var on=function(){ resync(); };
+      if(mq.addEventListener) mq.addEventListener('change',on);
+      else if(mq.addListener) mq.addListener(on);
+    });
+  }
+})();
+</script>
+</body>
+</html>

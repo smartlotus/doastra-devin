@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "stateless_6101": {
+      "successes": 3,
+      "n": 5
+    },
+    "sequence_6101": {
+      "successes": 3,
+      "n": 5
+    },
+    "stateless_6102": {
+      "successes": 2,
+      "n": 5
+    },
+    "sequence_6102": {
+      "successes": 1,
+      "n": 5
+    }
+  },
+  "pairs": {
+    "6101": {
+      "sequence_only_successes": 0,
+      "stateless_only_successes": 0
+    },
+    "6102": {
+      "sequence_only_successes": 0,
+      "stateless_only_successes": 1
+    }
+  },
+  "loss_case": {
+    "sequence_and_old_hard_entire_block_xy_identical": true,
+    "sequence_and_old_hard_entire_yaw_identical": true,
+    "block_stationary_suffix_step": 166,
+    "sequence_active_steps": [
+      150,
+      168
+    ],
+    "old_hard_active_calls": 122,
+    "sequence_and_old_hard_actions_max_mm": 20.268798828125,
+    "sequence_and_old_hard_ee_max_mm": 19.804838284236737
+  },
+  "scope": "20 selected developmental outcomes;descriptive counts and supplied physical arrays;not independent confirmation or a full pixel/model rerun"
+}

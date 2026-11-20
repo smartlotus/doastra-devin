@@ -1,0 +1,244 @@
+{
+  "observed_at_utc": "2026-10-21T07:24:13Z",
+  "check_started_at_utc": "2026-10-21T07:21:24.514Z",
+  "status": "ACTUAL_OFFICIAL_ACCOUNT_FIVE_THREAD_SNAPSHOT",
+  "colab": {
+    "active_assignments": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "account_balance_cu": 194.96,
+    "account_rate_cu_per_hour": 0,
+    "raw_sessions": "[colab] No active sessions found on server.\n",
+    "raw_usage": "Current balance: 194.96 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+  },
+  "thread_snapshots": {
+    "01a1425a-d16e-7612-a366-4d9ce6d6d060": {
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15d4a-0460-7723-a88a-a3e2444e417d",
+        "threadId": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "f3823d03-86c8-4866-afc8-c87380b5747d:6",
+          "revision": 6,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d4a-0460-7723-a88a-a3e2444e417d",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792566494,
+            "completedAt": 1792566939,
+            "durationMs": 445058
+          },
+          "latestAssistantMessageId": "msg_04c9eb0d94fb4a5d016ad86697b89c8193bf562de73eaa18b1",
+          "latestAssistantMessage": {
+            "id": "msg_04c9eb0d94fb4a5d016ad86697b89c8193bf562de73eaa18b1",
+            "turnId": "01a15d4a-0460-7723-a88a-a3e2444e417d",
+            "phase": "final_answer",
+            "text": "M1 传输适配已完成，10 项轻量测试通过，代码已备份至 GitHub（28556c2）。 公共 Drive CLI 的真实登录、刷新和读写核验已通过，不需要重复打开授权网页。诊断尚未启动：仍按新调度等待 B1 新 VM 恢复资格和 M1 新资源票。 网页工作流已停用。后续只执行限定的 49 动作诊断，不自动采集或训练。操作说明"
+          },
+          "latestToolMarkerId": "exec-ef311a96-15d5-4b1a-8995-24155965a380",
+          "latestToolMarker": {
+            "id": "exec-ef311a96-15d5-4b1a-8995-24155965a380",
+            "turnId": "01a15d4a-0460-7723-a88a-a3e2444e417d",
+            "type": "mcpToolCall",
+            "name": "send_message_to_thread",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a11e67-45f2-75d1-ac54-8e365ce67942": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "d5e70565-8a8d-43c5-9fed-2d608631ae6e:10",
+          "revision": 10,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d3b-567a-7782-9558-7bc0c172b885",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792565532,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad8650a3234819e936f4bf799a08a82",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad8650a3234819e936f4bf799a08a82",
+            "turnId": "01a15d3b-567a-7782-9558-7bc0c172b885",
+            "phase": "commentary",
+            "text": "新 IO 层已改用公共API的精确文件ID、B1命名空间导入和短token，不再调用 drive.mount。本线尚未租新VM。另已收到“暂停网页科研工作流”的最新要求，本轮只做本地代码、分析和CLI接入。"
+          },
+          "latestToolMarkerId": "exec-f095d057-728e-4cbf-887c-b70f4f9d5373",
+          "latestToolMarker": {
+            "id": "exec-f095d057-728e-4cbf-887c-b70f4f9d5373",
+            "turnId": "01a15d3b-567a-7782-9558-7bc0c172b885",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee": {
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15d52-de7c-7c11-bdfe-0a4539d964eb",
+        "threadId": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "a99e3568-ef36-4040-b041-a9339bac5660:5",
+          "revision": 5,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d52-de7c-7c11-bdfe-0a4539d964eb",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792567074,
+            "completedAt": 1792567087,
+            "durationMs": 12913
+          },
+          "latestAssistantMessageId": "msg_0259d44b30433bbf016ad8672e162c8190a7e452c6db2645b1",
+          "latestAssistantMessage": {
+            "id": "msg_0259d44b30433bbf016ad8672e162c8190a7e452c6db2645b1",
+            "turnId": "01a15d52-de7c-7c11-bdfe-0a4539d964eb",
+            "phase": "final_answer",
+            "text": "未发现新父批次，B2-1继续等待B1实际交付；原71条、累计成本和锁状态无变化，无需用户操作。"
+          },
+          "latestToolMarkerId": "exec-7e18f259-322c-40bb-a3c4-710c10524994",
+          "latestToolMarker": {
+            "id": "exec-7e18f259-322c-40bb-a3c4-710c10524994",
+            "turnId": "01a15d52-de7c-7c11-bdfe-0a4539d964eb",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a15680-b37d-7193-9190-f5410765f9a7": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "6cb3d297-6afa-417d-a181-37c325e2cb8e:6",
+          "revision": 6,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d31-7be3-7711-bd24-57ef0d0a5521",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792564886,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_046f8d6a666d5db6016ad8653d4a9c8194a5aff75cd36754e6",
+          "latestAssistantMessage": {
+            "id": "msg_046f8d6a666d5db6016ad8653d4a9c8194a5aff75cd36754e6",
+            "turnId": "01a15d31-7be3-7711-bd24-57ef0d0a5521",
+            "phase": "commentary",
+            "text": "已落实网页暂停：我不会再连接、发送或观察网页版 ChatGPT；已有审议只保留为历史证据，当前 C1 派工继续在本地推进。 公共 API 薄适配的 8 项相关检查已通过，含凭据到期拒绝、禁止刷新令牌进入 VM、拒绝以挂载回执代替 provider 回读，以及同步失败后不启动下一条件。尚未申请新 VM。"
+          },
+          "latestToolMarkerId": "exec-18d85bf8-556a-493a-8fa2-fe1249ee8ca3",
+          "latestToolMarker": {
+            "id": "exec-18d85bf8-556a-493a-8fa2-fe1249ee8ca3",
+            "turnId": "01a15d31-7be3-7711-bd24-57ef0d0a5521",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a14c8a-1adb-77c2-b608-bcc0d219a0a9": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "54bebcc9-a81b-4570-b0e1-9af2838a1c86:5",
+          "revision": 5,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d4a-09d4-7c40-bafd-45130d79ecfb",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792566495,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0ed116e3dcf5b52e016ad86678d6f481a3adc7b44a42529711",
+          "latestAssistantMessage": {
+            "id": "msg_0ed116e3dcf5b52e016ad86678d6f481a3adc7b44a42529711",
+            "turnId": "01a15d4a-09d4-7c40-bafd-45130d79ecfb",
+            "phase": "commentary",
+            "text": "公共端已交付 T0 成功回执：真实登录、独立进程刷新、小对象 provider 读回，以及旧环境对象完整哈希读取均已通过。我正在按这份真实回执接入 S1；仍需等待 B1 首次新 VM 恢复及 S1 的 CPU 票，不会提前租机。"
+          },
+          "latestToolMarkerId": "exec-3ce882c9-44e0-470b-ad02-45ad6bf990f2",
+          "latestToolMarker": {
+            "id": "exec-3ce882c9-44e0-470b-ad02-45ad6bf990f2",
+            "turnId": "01a15d4a-09d4-7c40-bafd-45130d79ecfb",
+            "type": "mcpToolCall",
+            "name": "wait_threads",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  },
+  "current_dispatch": "plans/project_realignment_20261021/CURRENT_DISPATCH.md",
+  "T0": "T0_PASS actual 07:08:28Z",
+  "next": "B1-1 IO source built and bounds/hash checked; owner testing/final freeze not yet delivered; no grant/VM before it",
+  "coordinator_VM_allocations": 0,
+  "evidence": "COORDINATION_MONITOR_20261021_0721.json"
+}

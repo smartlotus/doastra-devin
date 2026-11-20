@@ -1,0 +1,46 @@
+{
+  "base_repo": "lerobot/pi0_base",
+  "base_revision": "6e245399ad403ccf02b8112b73cfdc2633068f38",
+  "weight_bytes": 14005618584,
+  "weight_sha256": "8229fd9a7c3c2aafc1e223567b61b5fe3e25eef873bb4233928dbee4bd836303",
+  "tokenizer_repo": "google/paligemma-3b-pt-224",
+  "tokenizer_revision": "35e4f46485b4d07967e7e9935bc3786aad50687c",
+  "tokenizer_gated": "manual",
+  "tokenizer_files": [
+    {
+      "rfilename": "added_tokens.json",
+      "blobId": "ff9246e420971b10c510b39a0de289132c2bf23f",
+      "size": 24
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "0c18fdd94629ea652e2ef36ed9a422474ad0a8e8",
+      "size": 607
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "419d3c8c8da378e1f551d4348a5c2ca7616153d6",
+      "size": 17549604,
+      "lfs": {
+        "sha256": "ef6773c135b77b834de1d13c75a4c98ab7a3684ffd602d1831e1f1bf5467c563",
+        "size": 17549604,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer.model",
+      "blobId": "22ad048d392b4f5191be7cec47d03eb3cdb360f4",
+      "size": 4264023,
+      "lfs": {
+        "sha256": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6",
+        "size": 4264023,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "960dcec0bccc6e594d865eceb63c8078e164cfb2",
+      "size": 39968
+    }
+  ]
+}

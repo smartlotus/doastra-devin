@@ -1,0 +1,66 @@
+{
+  "schema": "doastra.public.closeout.v1",
+  "observed_at_utc": "2026-10-21T13:09:31.124830+00:00",
+  "status": "INITIAL_PROVIDER_PASS_RENEWAL_CONTROLLER_READTIMEOUT_CLOSED",
+  "task_id": "B1-T1-KERNEL-FREE-QUAL-R1",
+  "final": {
+    "epoch": 1792588067.0963693,
+    "error": {
+      "phase": "CLOSED_QUALIFICATION_NO_REPLACEMENT",
+      "type": "ReadTimeout"
+    },
+    "model_updates": 0,
+    "no_replacement": true,
+    "release": {
+      "endpoint": "m-s-kkb-ase1a0-1vf18w9rxdq9d",
+      "notebook_uuid": "f7a3ef3b-b051-46f7-abe7-49e290fdb787",
+      "paid_lease_seconds": 87.98559212684631,
+      "released_confirmed_epoch": 1792588067.0845687,
+      "status": "RELEASED_CONFIRMED"
+    },
+    "scientific_roots_OPENED": 0
+  },
+  "refs": {
+    "CONTROLLER_FINAL.json": {
+      "path": "reports/branch1_t1_cloud_qualification_r1_20261021/run/CONTROLLER_FINAL.json",
+      "sha256": "80cadee475925132f511b7c164b2e850ad813e12435d3765d2b3299c427f7270"
+    },
+    "RELEASE_CONFIRMED.json": {
+      "path": "reports/branch1_t1_cloud_qualification_r1_20261021/run/RELEASE_CONFIRMED.json",
+      "sha256": "bb62c1242615d58d598f3cd7153c0876361c1329619fa12034e0aaba3a8b847c"
+    },
+    "ACTIVE_initial.json": {
+      "path": "reports/branch1_t1_cloud_qualification_r1_20261021/run/ACTIVE_initial.json",
+      "sha256": "2c6337baa3f9842f6ab5341369564bbc8959f67fd99f998f87a07b6279974a63"
+    },
+    "REQUEST_qualification_renewal.json": {
+      "path": "reports/branch1_t1_cloud_qualification_r1_20261021/run/REQUEST_qualification_renewal.json",
+      "sha256": "478a80315445074b767a0a9717e592a2ca770d7f41e3429f34eedec7a53c2b41"
+    },
+    "CONTROLLER_ERROR.json": {
+      "path": "reports/branch1_t1_cloud_qualification_r1_20261021/run/CONTROLLER_ERROR.json",
+      "sha256": "1c018bb658d4f0487a78ff5f2b5f75e9b7dad56399a0c0bfb0934aeb8b22c901"
+    }
+  },
+  "initial_provider_bytes": 197,
+  "renewal_request_exists": true,
+  "renewal_active_confirmed": false,
+  "precise_timeout_cause": "UNKNOWN; originalowner forensic review pending",
+  "two_event_qualification_pass": false,
+  "no_replacement": true,
+  "unknown_old_endpoint_not_touched": true,
+  "renewal_worker_activation_and_provider_probe": "PASS_ACTUAL_WORKER_RECEIPT",
+  "renewal_controller_confirmation": "NOT_COMPLETED_READ_TIMEOUT",
+  "renewal_active_receipt_sha256": "ebd8264a1dcd29c2a37ca5ac6d3866b189d9717aed9b3d7be3cc05e71e8c25fb",
+  "renewal_provider_probe": {
+    "bytes": 211,
+    "committed_at_utc": "2026-10-21T13:07:00.234110+00:00",
+    "file_id": "1BvSO2pS6AngbPyxPbqiVAx9B3TxBiotk",
+    "generation": "b1-t1q-f7a3ef3b-b1637b187f04a6674b97",
+    "line": "b1",
+    "parent_id": "1CnEC9iU0jTBs3N4kvNfa7PUC-SujCSTh",
+    "sha256": "32b299f37eba35f9d95a060e617859cf39b2a4b120c73c8dd48ce79145e0d028",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK"
+  },
+  "precise_timeout_phase": "Controller confirm active slot download; lowlevelcause UNKNOWN. No second-confirm receipt, no overall qualification PASS."
+}

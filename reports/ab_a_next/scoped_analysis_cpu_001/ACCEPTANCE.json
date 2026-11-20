@@ -1,0 +1,142 @@
+{
+  "status": "CPU_AUDIT_DURABLE_ARCHIVE_ACCEPTED",
+  "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+  "receipt": {
+    "schema": "cloud-direct-write-v1",
+    "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-a2-scoped-analysis-20261116-001",
+      "kernel_id": 145452413,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+      "source_sha256": "2afa7f1785fbc5356bedd2e835f6c95d85f6f081f6fc0d9856703a83ecab6b5a",
+      "automatic_replay": false,
+      "compact_names": [
+        "COMPUTE.json"
+      ],
+      "archive": {
+        "name": "doastra_ab_a_next_a2_scoped_analysis_20261116_001_062cf1be012039ed.tar.gz",
+        "bytes": 73130,
+        "sha256": "062cf1be012039ed93ee0dcaf2c51a61b21cd432caacc413021f679c5dc37bcc"
+      }
+    },
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "archive": {
+      "name": "doastra_ab_a_next_a2_scoped_analysis_20261116_001_062cf1be012039ed.tar.gz",
+      "bytes": 73130,
+      "sha256": "062cf1be012039ed93ee0dcaf2c51a61b21cd432caacc413021f679c5dc37bcc",
+      "files": [
+        {
+          "name": "INPUTS.json",
+          "bytes": 32279,
+          "sha256": "f0e095cb82aa22abc113f35c5fe3f18eb84b01798da092c5dea81545d1212c63"
+        },
+        {
+          "name": "SOURCES.xz",
+          "bytes": 18056,
+          "sha256": "b60566701fb22d6550805a52a6ab421aae6375fb9dcd61088b3232e73e2bdecb"
+        },
+        {
+          "name": "scoped_pilot_analysis.py",
+          "bytes": 16906,
+          "sha256": "67612828176ba3faf469fe16415b68b4186c09d7bae24e4fd5cc606417306561"
+        },
+        {
+          "name": "COMPUTE.json",
+          "bytes": 799,
+          "sha256": "c8304c3ec5b1405e3ecac6a60c8cacede4a1468c7ec51d5de422b5b75db3b068"
+        },
+        {
+          "name": "FINAL_ANALYSIS.json",
+          "bytes": 9003,
+          "sha256": "a27cef361566479902d4a8407bd11165daf2185495b148eece6d148109c32580"
+        },
+        {
+          "name": "COST_REPORT.json",
+          "bytes": 3289,
+          "sha256": "3d47fef279cafb3bde2449fb18c454f883a543b92510230684d83e5702887944"
+        },
+        {
+          "name": "ROOT_LEDGER.json",
+          "bytes": 16701,
+          "sha256": "7123b6f2a876afc2e7036b96c1db497d627b62b5f55ffe5deeb3ba2638dd619b"
+        },
+        {
+          "name": "SECONDARY_ENDPOINTS.json",
+          "bytes": 150885,
+          "sha256": "fe9f65f316eaf8c62ecebe68e610613381cfcc951853e2f6dea5bc0c66648489"
+        },
+        {
+          "name": "FEATURE_LABELS.xz",
+          "bytes": 13960,
+          "sha256": "dc3f35c762a6bdf6003dd07469836dc0481d3bf871aff69724cfa135f39fa637"
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 1076,
+          "sha256": "3167e238a3115f95e9f549f77a7ed8c687fe9f5bdc18dd98983a530fdf046ae0"
+        }
+      ]
+    },
+    "uploaded": {
+      "name": "doastra_ab_a_next_a2_scoped_analysis_20261116_001_062cf1be012039ed.tar.gz",
+      "bytes": 73130,
+      "sha256": "062cf1be012039ed93ee0dcaf2c51a61b21cd432caacc413021f679c5dc37bcc",
+      "file_id": "1EPicerPnqovR4LLZvi-ApdKTuJMd6uMr",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "intended_file_id": "1EPicerPnqovR4LLZvi-ApdKTuJMd6uMr",
+    "compact_results": [
+      {
+        "name": "COMPUTE.json",
+        "bytes": 799,
+        "sha256": "c8304c3ec5b1405e3ecac6a60c8cacede4a1468c7ec51d5de422b5b75db3b068"
+      }
+    ],
+    "status": "FULL_BYTE_SHA256_PASS",
+    "automatic_replay": false,
+    "provider_mutations": 1,
+    "scientific_calls": 0
+  },
+  "publisher": {
+    "github_run": 43929308948,
+    "head": "b1fa66ab03a224efe726b315072ed7c5be2021fa",
+    "branch": "codex/ab-a-next-transfer-a1_1794853743077930300"
+  },
+  "audit_compute": {
+    "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+    "source_sha256": "67612828176ba3faf469fe16415b68b4186c09d7bae24e4fd5cc606417306561",
+    "pins_sha256": "f0e095cb82aa22abc113f35c5fe3f18eb84b01798da092c5dea81545d1212c63",
+    "python": "3.13.18",
+    "active_seconds": 86.28981024900003,
+    "native_calls": 0,
+    "model_loads": 0,
+    "policy_queries": 0,
+    "optimizer_updates": 0,
+    "new_Y_labels": 0,
+    "automatic_replay": false,
+    "error": null,
+    "completed_sources": [
+      "ab_a_next_a2_scoped_pilot_20261116_s01",
+      "ab_a_next_a2_scoped_pilot_20261116_s02",
+      "ab_a_next_a2_scoped_pilot_20261116_s03",
+      "ab_a_next_a2_scoped_pilot_20261116_s04",
+      "ab_a_next_a2_scoped_pilot_20261116_s05",
+      "ab_a_next_a2_scoped_pilot_20261116_s06",
+      "ab_a_next_a2_scoped_pilot_20261116_s07",
+      "ab_a_next_a2_scoped_pilot_20261116_s08"
+    ],
+    "status": "CPU_COMPUTED_DURABLE_UPLOAD_PENDING",
+    "archive": {
+      "name": "doastra_ab_a_next_a2_scoped_analysis_20261116_001_062cf1be012039ed.tar.gz",
+      "bytes": 73130,
+      "sha256": "062cf1be012039ed93ee0dcaf2c51a61b21cd432caacc413021f679c5dc37bcc"
+    },
+    "durable_accepted": false
+  },
+  "scientific_acceptance": false,
+  "automatic_replay": false,
+  "local_archive_download": false,
+  "temporary_secret_removed": true
+}

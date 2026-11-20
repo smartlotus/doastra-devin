@@ -1,0 +1,120 @@
+{
+  "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pi0_modelscope_amd_20261028\\window5_closeout",
+  "receipt_hash_checks": [
+    {
+      "path": "CHECKPOINT_INDEX.json",
+      "bytes": 10227,
+      "sha256": "2f3feb44e1c9499a150f8688054f6f5b0083d507b3ac035d5883e313e150fe89"
+    },
+    {
+      "path": "FINAL_RESULT.md",
+      "bytes": 2053,
+      "sha256": "a548e642a283d356d0c0b58a52f176ae0299d59ba57775accfbb5e8e2d1bbfbc"
+    }
+  ],
+  "updates": 5000,
+  "checkpoint_statuses": {
+    "COMMITTED": 8
+  },
+  "final_checkpoint": {
+    "label": "step5000",
+    "step": 5000,
+    "role": "scheduled",
+    "scheduled": true,
+    "object": "step5000.pt",
+    "path": "/mnt/workspace/pi0_5000_pkg_20261031/science_run/checkpoints/step5000.pt",
+    "bytes": 2439062161,
+    "sha256": "b4419df08a245cb20d5023a52ac6220cfdad7e74839b4b14e378403412bf640f",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "status": "COMMITTED",
+    "receipt": "/mnt/workspace/pi0_5000_pkg_20261031/science_run/checkpoints/step5000.COMMITTED.json",
+    "committed_epoch": 1793754440.3007755
+  },
+  "evaluations": [
+    {
+      "step": 0,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    },
+    {
+      "step": 250,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    },
+    {
+      "step": 500,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    },
+    {
+      "step": 1000,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    },
+    {
+      "step": 2000,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    },
+    {
+      "step": 3000,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    },
+    {
+      "step": 4000,
+      "status": "NOT_RUN",
+      "successes": 0,
+      "denominator": 0
+    },
+    {
+      "step": 5000,
+      "status": "COMMITTED",
+      "successes": 0,
+      "denominator": 12
+    }
+  ],
+  "final_successes": 0,
+  "final_denominator": 12,
+  "reasons": {
+    "ENVELOPE_REFUSAL": 8,
+    "TIMEOUT": 4
+  },
+  "positional_threshold_ever_hit": [
+    "2036306005:target_x_p030"
+  ],
+  "positional_threshold_never_hit": [
+    "2036306000:home",
+    "2036306000:target_x_p030",
+    "2036306001:home",
+    "2036306001:target_x_p030",
+    "2036306002:home",
+    "2036306002:target_x_p030",
+    "2036306003:home",
+    "2036306003:target_x_p030",
+    "2036306004:home",
+    "2036306004:target_x_p030",
+    "2036306005:home"
+  ],
+  "final_yaw_threshold_hit": [
+    "2036306004:home"
+  ],
+  "controls": 7188,
+  "queries": 1206,
+  "raw_trace_local": false,
+  "instance_status_live": "UNVERIFIED",
+  "terminal_status": "SCIENCE_PHASES_DURABLE_PENDING_FINAL_HOST_CLOSEOUT",
+  "exit_codes": {
+    "run_returncode": 0,
+    "index_returncode": 0,
+    "preflight_returncode": 0,
+    "hardware_returncode": 0,
+    "launch_guard_returncode": 0
+  }
+}

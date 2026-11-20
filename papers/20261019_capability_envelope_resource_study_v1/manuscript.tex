@@ -1,0 +1,171 @@
+\begin{abstract}
+Compact visuomotor policies are often judged by deployment cost or performance at a nominal initial-state distribution. Neither measurement establishes a spatial capability envelope. We reanalyze saved evidence from a custom SO100 planar pushing simulator, keeping three distinct protocols separate: a historical exploratory scan with 1,520 registered and 1,516 valid episodes, a retained 100-state capability--resource comparison, and a 20-unit frozen-teacher development screen. The scan exhibits heterogeneous direction- and intervention-dependent performance changes, including severe degradation; it contains offsets of 10, 20 and 40\,mm, whereas the later teacher screen separately tests 30\,mm. In that screen the original DDPM100 teacher succeeds in 3/4 home episodes but only 3/16 shifted episodes, failing its preregistered development gate. Saved-trace diagnosis identifies six episodes that reach the positional tolerance without ever simultaneously meeting the yaw tolerance. Initial-image and state comparisons support the recorded target-only intervention while exposing limited side-view target separation. In the retained comparison, two native ACT instances achieve 34/100 and 33/100, versus 50/100 and 41/100 for frozen-teacher-encoder heads and 74/100 for DDIM25. Familywise-corrected FTE superiority over the tested native ACT instances is not established; non-rejection does not establish equivalence. Standalone FTE export and native ACT profiles provide measured parameter and allocator-memory records, with timing protocols explicitly separated. The result is a reproducible account of conditional capability, failed interventions and deployment costs, rather than a new generalization algorithm or an independently confirmed spatial-control advance.
+\end{abstract}
+
+\section{Introduction}
+Visual control combines perception, sequential prediction and physical interaction. A small inference graph can be attractive even when its task completion rate falls below that of the policy from which it inherits representations. Conversely, a high home-state score can hide pronounced sensitivity to the direction and kind of a spatial perturbation. Evaluating these properties separately makes deployment decisions easier to assess and prevents a low-latency recipe from being mistaken for a generalization result.
+
+Diffusion Policy models visually conditioned action sequences with iterative denoising and receding-horizon execution~\cite{diffusion}. Action Chunking with Transformers (ACT) also predicts sequences, using a different architecture and training objective~\cite{act}. Reusing a task-trained visual encoder with a small deterministic action head offers a third practical recipe. These choices differ in inherited information, training exposure, temporal interface and deployment graph. Their measured differences therefore need not identify a single architectural cause.
+
+This study asks three empirical questions. First, how does control performance vary with target, object and joint displacement under a fixed historical protocol? Second, what can complete saved trajectories reveal about the distinction between reaching a position and completing the full task? Third, what capability is retained at the measured parameter, allocator-memory and inference costs of specific compact policies? We answer them using existing artifacts, without new training, teacher queries, physics or rendering during this analysis.
+
+The contributions are: (i) an audited, factorized capability envelope with explicit valid denominators and protocol boundaries; (ii) a saved-trajectory decomposition of a complete but negative fixed-teacher screen; and (iii) a paired retained-pool comparison coupled to protocol-specific resource and training-cost records. These are empirical analysis contributions. We do not introduce a new policy, claim that all lightweight models fail, or treat a closed local search as evidence that future mechanisms are impossible.
+
+\section{Related Work and Positioning}
+Diffusion Policy supplies the action-generation and conditioning background for the original teacher~\cite{diffusion}. ACT supplies a native transformer baseline, rather than a generic name for every action-chunked controller~\cite{act}. Their published benchmark scores are not numerical baselines for the simulator studied here. Equivariant Diffusion Policy explicitly designs symmetry-respecting diffusion models and analyzes control representations~\cite{equidiff}. Subtracting a kinematic anchor from an action label is not by itself that architecture, nor a proof of equivariance.
+
+Studies of learning from offline human demonstrations emphasize dependence on data quality, algorithm choices and evaluation criteria~\cite{robomimic}. DAgger addresses the mismatch between an expert's data distribution and observations induced by a learner's own actions~\cite{dagger}. These works motivate distinguishing offline fit from closed-loop behavior. They do not identify the cause of a particular failure in our evidence. Our additional demonstrations are simulated teacher trajectories, and our bounded local interventions are not broad reproductions of those methods.
+
+The present manuscript changes the question from finding another local recipe to documenting what the available evidence supports. A failed development gate is retained as a result. Offline geometry decodability, training loss, engineering acceptance and full-task control remain separate objects of evaluation.
+
+\section{Task and Evidence Protocols}
+\subsection{Observation, action and success}
+The task uses an SO100 manipulator and a planar T-shaped block in a custom MuJoCo simulation. Policies receive top and side RGB images and five measured joint coordinates. Images are $224\times224$ pixels. Object and target pose fields are audit signals, not learner inputs. The custom success predicate is not the standard PushT overlap benchmark, so our success rates do not establish leaderboard performance.
+
+An action $\mathbf a_t\in\mathbb R^2$ specifies an absolute planar mocap target in metres. Each control interval is nominally 0.1\,s, with 50 native integration steps. Let $d_t$ denote block--goal planar distance and $e_t$ absolute wrapped yaw error. Success is the first index satisfying
+\begin{equation}\label{eq:success}
+S=\mathbb{1}\!\left[\exists t\leq1000:\ d_t\leq0.015\ \land\ e_t\leq5^{\circ}\right].
+\end{equation}
+Separate minima of $d_t$ and $e_t$ do not satisfy this conjunction. Initial-success exclusions or invalidity are handled by each original protocol and are never silently harmonized across studies.
+
+The original diffusion policy observes two time steps. It generates a raw 16-action horizon and, with two observation steps, returns indices $[1:7]$ to its six-action queue. Native ACT in the later follow-up uses its current-frame interface, predicts 16 targets and executes its first six without temporal ensembling. Historical ACT-A2 is a different pretrained instance with a different execution configuration. These distinctions matter when interpreting both capability and query latency.
+
+\subsection{Three main evidence strata}
+\begin{table}[htbp]\centering\small
+\caption{Evidence strata. A root is shared across conditions within a stratum; strata are not pooled.}\label{tab:strata}
+\begin{tabular}{p{.20\linewidth}p{.27\linewidth}p{.38\linewidth}}\toprule
+Stratum & Membership & Interpretation\\\midrule
+Historical scan & 20 roots; 38 conditions; two fixed policies; 1,520 registered / 1,516 valid & Exploratory target/object/joint envelope; 10,20,40\,mm regular offsets, plus a separately retained asymmetric probe\\
+Retained comparison & 100 shared home states per instance; 13 historical plus two native ACT instances & Paired fixed-endpoint recipe comparison; opened pool, not independent spatial confirmation\\
+D1a teacher screen & Four opened development roots $\times$ five conditions; 20/20 valid & Fixed DDPM100 home and target-only $\pm30$\,mm development qualification\\\bottomrule
+\end{tabular}
+\end{table}
+
+For the historical scan we reconstruct all job keys, job hashes, gate totals and individual result/NPZ identities. The four invalid episodes are the same initially successful root under object Y$-40$ and target Y$+40$ for both policies. Their exclusion is inherited from the historical protocol, not introduced to improve this analysis. The compact scan table is checked against the reconstructed valid denominators. Historical roots are 32000--32019; D1a roots are 20271003, 20271004, 20271006 and 20271007. The scan contains no $30$\,mm condition; no interpolated or pooled $30$\,mm curve is constructed.
+
+The retained comparison evaluates fixed policy instances on 100 matched home states. The FTE instances inherit task-trained visual weights and use 24 additional training demonstrations and four diagnostic validation demonstrations. They train deterministic heads at fixed 3,000-update endpoints. The native ACT follow-up uses the same additional episodes and two fixed 5,000-update endpoints, but its own temporal and loss interfaces. Equal additional data do not erase inherited teacher training, different readouts or different optimization exposure.
+
+\subsection{Statistics and audit boundaries}
+Historical scan proportions use the original valid denominator; Wilson intervals shown in the envelope figure are pointwise descriptive intervals. Shared roots and selected exploratory conditions preclude interpreting all plotted points as independent replications or simultaneous confidence coverage. The D1a gate is a prespecified development admission rule, not an estimate of a physical solvability bound.
+
+For the six native ACT contrasts we pair outcomes by the exact 100 reset keys, calculate candidate-minus-reference differences, and use 10,000 paired bootstrap resamples with fixed RNG seed 7301 for pointwise 95\% intervals. Exact two-sided McNemar probabilities use discordant pairs. Sorting six probabilities $p_{(i)}$, the Holm-adjusted value at rank $i$ is
+\begin{equation}
+\widetilde p_{(i)}=\max_{j\leq i}\min\{1,(6-j+1)p_{(j)}\}.
+\end{equation}
+The family includes four ACT--FTE and two ACT--DDIM25 contrasts. Pointwise intervals and family-adjusted tests answer different questions. A nonsignificant contrast is not an equivalence test. Two optimizer seeds do not estimate population-level training-seed generalization.
+
+\section{Factorized Capability Envelope}
+Figure~\ref{fig:envelope} reconstructs the historical exploratory envelope. Home success is 19/20 for historical ACT-A2 and 18/20 for the original diffusion policy. Moving only the target, only the object or both is not interchangeable. At object X$+40$\,mm, the instances succeed in 13/20 and 11/20 episodes; at joint X$+40$\,mm both achieve 1/20. At target X$+40$\,mm both achieve 0/20. This within-protocol contrast documents sensitivity to the intervention type without attributing it to a unique representation or control mechanism.
+
+The curves are also direction-dependent. At target X$+20$\,mm the historical ACT-A2 and diffusion counts are 4/20 and 15/20; at X$-20$\,mm they are 9/20 and 13/20. Such points describe the tested instances and initial-state sample. They do not establish a monotonic or symmetric envelope, nor a universal ACT--diffusion ordering. The full 76 model--condition rows retain the original denominator, offset, model, root list, position-threshold reach (including full-task successes) and pointwise interval. The extra target X$-51.7$\,mm probe is retained there but excluded from the regular-offset panel.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{images/capability_envelope.png}
+\caption{Historical exploratory scan, reassembled from saved jobs and traces. Error bars are pointwise Wilson intervals; shared home/root data appear across panels. Historical ACT-A2 is not the later native ACT7101/7102 comparison. There is no $30$\,mm scan point.}\label{fig:envelope}
+\end{figure}
+
+The old state-mask P2 is separate evidence: 799 of 800 registered units committed, with one preserved unknown. Source A's observed shifted counts are 10/160 for FULL and 15/160 for MASK, but its registered screen fails: the difference is $+3.125$ percentage points, optimizer-seed effects have opposite signs ($+8.75$ and $-2.5$), and the root-cluster interval is $[-1.875,8.75]$ points. Source B's MASK denominator is 159 observed plus one unknown. None of these records is completed, relabeled as an independent confirmation, or pooled with the scan or D1a.
+\input{tables/state_mask.tex}
+
+\section{Complete Negative Teacher Screen and Failure Decomposition}
+\subsection{Preregistered development result}
+The fixed original DDPM100 teacher is screened on the first four roots in the registered development order, crossed with home and four target-only shifts. There is one prescribed stochastic realization per root, no best-of sampling, and no replacement teacher or initial state. The gate requires home success at least 3/4, total shifted success at least 12/16, every shifted window at least 2/4, and all units valid.
+
+\begin{table}[htbp]\centering
+\caption{D1a teacher screen and saved-trace diagnosis. Reach means any saved position within 15\,mm; task success requires the simultaneous conjunction.}\label{tab:teacher}
+\begin{tabular}{lrrrr}\toprule
+Condition & Registered & Position reach & Task success & Reach without success\\\midrule
+Home &4&4&3&1\\
+Target X$-30$\,mm &4&2&0&2\\
+Target X$+30$\,mm &4&2&0&2\\
+Target Y$-30$\,mm &4&1&0&1\\
+Target Y$+30$\,mm &4&3&3&0\\\midrule
+All conditions &20&12&6&6\\\bottomrule
+\end{tabular}
+\end{table}
+
+All 20 units are valid and committed. Home passes its count requirement, but shifted success is only 3/16 (18.75\%); three directions are 0/4. The registered conclusion is \texttt{TEACHER\_OR\_TASK\_NOT\_QUALIFIED}. This complete negative screen closes the immediate student-training dependency. It is not an interrupted or missing-data result. It does not prove that the shifted physical task is unreachable, that another teacher would fail, or that a student could never exceed this teacher.
+
+The first three roots succeed at home and Y$+30$\,mm only; the fourth fails under all five conditions. This pattern suggests both root-specific difficulty and direction-related behavior, but four shared root clusters do not justify population-wide directional claims. Relative-action students are not trained in this screen, so their utility remains untested.
+
+\subsection{Position, yaw and contact are different observables}
+Six failures reach the positional tolerance without ever completing Eq.~\ref{eq:success}: root 20271003 at X$+30$/Y$-30$, 20271004 at X$-30$, 20271006 at X$-30$/X$+30$, and 20271007 at home. The observation directly establishes failure of temporal conjunction, not the causal adequacy of a proposed yaw controller. Final-only error or two separate minima cannot rescue those labels.
+
+We summarize the last $\lceil0.1N\rceil$ control intervals of every trajectory with joint distance/yaw traces, total variation, nonzero-slope sign reversals and individual tolerance crossings. No new oscillation-based success criterion is introduced. At root 20271004/X$-30$, that window accumulates 53.734\,mm distance variation and 101.568$^\circ$ yaw variation, while joint-success samples remain zero. Other failures are almost stationary far from the goal; root 20271007/X$+30$ varies by only 0.0217\,mm and 0.0295$^\circ$. A single terminal-oscillation explanation is therefore inadequate.
+
+Contact flags sample the named Fixed\_Jaw/block pair after a control transition; they are not continuous force measurements. Two successful units contain no recorded contact flag. This can reflect substep contacts or interaction involving other bodies and cannot establish contact-free physical success. For a recorded first contact at $c$, we compute descriptive projected progress
+\begin{equation}
+p_c=(\mathbf b_N-\mathbf b_c)^\top
+\frac{\mathbf g_c-\mathbf b_c}{\|\mathbf g_c-\mathbf b_c\|},
+\end{equation}
+and separately report radial distance reduction. A positive projection does not guarantee low final error because orthogonal displacement can grow. Cases without a contact sample retain a missing progress value. Nominal time is the saved control index times 0.1\,s; independent camera exposure and native substep timestamps are unavailable.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\linewidth]{images/joint_error_root_20271004.png}
+\caption{Saved distance and yaw traces for one fixed D1a root under all five conditions. Red lines mark the unchanged thresholds. Position and yaw improvements must occur together; the plots describe existing evidence, without rerunning the teacher.}\label{fig:joint}
+\end{figure}
+
+\subsection{Initial visual and coordinate evidence}
+Across same-root conditions, complete initial qpos, observed joints, block position/yaw and target yaw agree. Recorded target XY changes match the prescribed shift within $10^{-12}$\,m. Fixed source and asset identities support the configured camera/action semantics. They do not independently reconstruct camera calibration or every renderer state.
+
+All four saved initial-image contact sheets were inspected. Overhead images visibly distinguish the green object, yellow target and orange robot, with some object--target overlap. Side images reduce the tabletop target to a thin, partly occluded stripe; its full outline is not consistently separable. Pixel changes occur in both views for all shifted pairs. Their first six physical actions differ from home by RMS values of about 0.101--1.356\,mm. This rejects literal numerical invariance on those samples, but cannot prove semantically correct target use or separate perceptual limitations from teacher-data coverage.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{images/initial_camera_conditions.png}
+\caption{Existing initial RGB for root 20271003. Columns: home, X$-30$, X$+30$, Y$-30$, Y$+30$\,mm; rows: overhead and side. Target changes are visible overhead; side-view target separation is limited. This is a qualitative saved-image audit, not a segmentation or visual-causality test.}\label{fig:rgb}
+\end{figure}
+
+A q-only NumPy FK implementation previously matched same-q native kinematics to $2.253\times10^{-16}$\,m on 8,893 observations and 11 mathematical probes. The original saved-reference 0.01\,mm parity gate nevertheless remains failed (maximum 0.176/0.387\,mm on two historical sources). Those checks compare different references and cannot substitute for one another. Our current-query six-action subtract/add round-trip reaches maximum error $3.47\times10^{-18}$\,m, but algebraic reversibility does not establish synchronization or learning benefit. The raw teacher 16-action outputs were not saved, so full-horizon verification remains unavailable.
+
+\section{Retained Capability, Resource and Training Costs}
+\subsection{Paired native ACT--FTE comparison}
+\input{tables/behavior.tex}
+Table~\ref{tab:behavior} summarizes the five primary retained instances. FTE has higher point estimates than native ACT, but none of the four ACT--FTE contrasts passes the six-test Holm family. In particular ACT7101 minus FTE6101 is $-16$ points, pointwise interval $[-28,-3]$, adjusted $p=0.06789$; ACT7102 minus FTE6101 is $-17$, interval $[-29,-5]$, adjusted $p=0.05487$. ACT--FTE6102 intervals cross zero. These results establish neither familywise-corrected FTE superiority over the tested native ACT instances nor equivalence.
+
+ACT minus DDIM25 is $-40$ and $-41$ points, with adjusted probabilities $1.146\times10^{-7}$ and $4.935\times10^{-9}$. DDIM25 retains a capability advantage for this retained recipe comparison. Its iterative generative graph is not a lightweight deployment solution merely because its score is higher. The shared home pool, fixed endpoints and inherited information remain explicit limitations.
+\input{tables/paired.tex}
+
+\subsection{Loaded parameters, export artifacts and allocator memory}
+\input{tables/resources.tex}
+The deployed FTE graph contains 11,335,340 parameters versus 266,551,074 in the original teacher. Native ACT's loaded object contains 51,549,058, including training-CVAE components unused in inference. That count must not be relabeled as inference-active parameters or a maximally pruned ACT graph.
+
+The original dynamic FTE constructor loads the full teacher before removing the denoiser. A separate direct export constructs the encoder and action head without that U-Net. In its actual fresh-process comparison, allocated peaks decrease from 1,021.730 to 110.866\,MiB; reserved peaks are 1,042 and 134\,MiB. The required per-model FTE bundle occupies 43.270\,MiB, with shared encoder storage across two heads. Its 45,341,360 parameter bytes and serialized bundle size are different quantities. The package still requires Python, LeRobot and PyTorch. Eight saved training windows per seed have identical features and six-action outputs; this finite-input equivalence is not a new behavioral evaluation.
+
+Native ACT profiles measure four separate fresh servers, each using ten warmups and 100 synchronized measured queries after a first call. Their query medians are 14.492--15.117\,ms and peak allocated/reserved values 277.706/350\,MiB. The model-only export artifact and receipt total 206,394,735 bytes; configuration, initialization cache and runtime dependencies remain separately required. Construction, first query, warmed query and total OS startup are not interchangeable.
+
+The historical synchronized query medians are approximately 4.68--4.95\,ms for FTE and 411.24\,ms for DDIM25. Timings from the separate export study vary sharply with host load and do not establish a stable latency improvement. Native ACT was measured in a later window. We therefore report no precise new relative latency across ACT, FTE and DDIM25. Allocator peaks are not total GPU memory. Dividing a query cost by six does not measure the physical control loop.
+
+The historical H records and separate E export/load records identify an NVIDIA GeForce RTX 5060 Laptop GPU and PyTorch 2.10.0+cu128, with FP32 batch-one queries. The archived A profiles do not encode the GPU model or software versions; their exact hardware/software identity is therefore not established by those records. Host CPU, RAM, driver version and concurrent load are not consistently archived across these measurements. This metadata limitation further restricts cross-protocol comparison.
+
+\subsection{Data and cumulative training cost}
+\input{tables/training.tex}
+Native ACT has two fixed 5,000-update logical endpoints and 80,000 sampled-window presentations per endpoint. The cumulative ledger retains 10,142 attempted/reserved updates and 162,272 window reservations, including 141 recomputations and one historical unknown. Training activity is 2,805.390 and 2,672.156\,s, with preparation and evaluation recorded separately. FTE's two full-stage heads use 6,000 logical updates and 384,000 cached-context presentations in total, plus a separately identified earlier pilot. Their different objectives, sampling and contexts prevent a universal training-efficiency claim. Teacher pretraining data and compute remain unknown; inherited costs cannot be counted as zero.
+
+The completed D1a screen consumes 15,659 controls including its six-control qualification, 782,950 integration steps, 31,402 renders and 2,617 neural generations (261,700 denoising steps). Cumulative recorded stage activity is 4,576.999\,s, including an initial pre-inference loading defect and its preserved 21.375\,s. No scientific unit was replaced. The observer used native process-exit events and three snapshot reads rather than continual AI polling. These are activity ledgers, not all historical research time or a matched end-to-end benchmark.
+
+\section{Closed Local Interventions and Interpretation}
+The positive offline geometry probe shows incremental low-capacity decodability on the original four opened validation demonstrations; it is not policy control. Its window counts differ by trajectory, and one five-window validation trajectory is a counterexample to the aggregate gain. Subsequent shared-trunk geometry supervision at fixed $\lambda=0.1$ yields source-dependent counts of 9/20 to 10/20 and 8/20 to 5/20, with pointwise paired intervals $[-15,25]$ and $[-35,5]$ points. The recipe does not pass its retention/promotion rule.
+
+A real eight-frame GRU information package changes 10/20 to 9/20 and 7/20 to 6/20, again failing. A fixed 25\% same-DDPM data supplement yields 11/20 to 11/20 for one conditional source and 5/20 to 9/20 for the other; its overall rule fails despite the latter positive change. Rank-four spatial projection changes 9/20 to 6/20 in the first-source screen, so the second source is not run by design. These packages share repeatedly opened development roots and are not independent replications for a meta-analysis.
+
+Together, these records justify closing the exact serial recipe-search route. They do not prove that geometry, memory, data coverage or adaptation can never help, or retrospectively identify an encoder bottleneck. No further lambda, history length, seed, projection rank, data ratio or training-time search is performed in this analysis. This stopping decision preserves genuine positive and negative outcomes rather than selecting the most favorable source.
+
+\section{Limitations and Reproducibility}
+The strongest limits are task and protocol scope. There is no physical robot experiment, cross-task validation, population-level optimizer-seed study or successful $\pm30$\,mm teacher qualification. Historical scan models, later FTE/native ACT instances and the D1a teacher screen are distinct strata. Different support, execution settings and validity rules cannot be repaired by pooling their counts. Selected exploratory evidence does not become independent confirmation when renamed or split again.
+
+Saved camera images are sparse in several historical studies. Contact flags omit continuous forces and may miss contacts; native derived poses may have a different integration phase from saved joints. Pixel-world calibration, full raw teacher horizons and the exact historical reference-refresh mechanism remain unknown. The same-q FK check and current algebraic roundtrip are narrow qualifications, not deployment on calibrated hardware. The tested interventions do not identify a unique causal failure mechanism.
+
+We retained protocol-specific CSV tables, input hashes, source scripts and a separate numerical reproduction directory in a local audit package. As documented in the archived execution receipt, all five original anonymous numerical scripts were executed successfully on an isolated copy, preserving 1,300 historical and 200 native ACT outcomes, paired family definitions and four fresh ACT profiles. The new analysis reconstructs 1,520 scan job/result/trace identities and rechecks the 799 old P2 committed traces plus 20 D1a traces. This supports saved-evidence and numerical reproducibility, not independent retraining or simulator replication. The accompanying local reproducibility index links the five execution records and original intervention results, audits and endpoint identities. Public availability remains subject to anonymization, dependency and release-permission review; no public release is claimed.
+
+The manuscript is an anonymous research draft. Real authorship, funding, conflicts, release permissions and venue compliance require factual author input; no submission or publication is claimed. The new artifact preserves the earlier completed stage manuscripts rather than overwriting their identities or adding new simulated results to them.
+
+\section{Conclusion}
+The available evidence supports a bounded account of spatial sensitivity and deployment tradeoffs. The historical exploratory envelope depends strongly on intervention type and direction. A complete later teacher screen fails its shifted development gate, and six recorded trajectories separate position reach from synchronized pose completion. Compact FTE and native ACT instances occupy different measured capability/resource regimes, while familywise-corrected FTE superiority over the tested native ACT instances and equivalence remain unestablished. These results motivate diagnosing existing evidence and reporting capability limits before funding another local recipe. They do not establish a new generalization method.
+
+\begin{thebibliography}{9}
+\bibitem{diffusion} C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. C. M. Burchfiel, and S. Song, ``Diffusion Policy: Visuomotor Policy Learning via Action Diffusion,'' \emph{Robotics: Science and Systems}, 2023. doi:10.15607/RSS.2023.XIX.026.
+\bibitem{act} T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, ``Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware,'' \emph{Robotics: Science and Systems}, 2023. doi:10.15607/RSS.2023.XIX.016.
+\bibitem{equidiff} D. Wang et al., ``Equivariant Diffusion Policy,'' \emph{Proceedings of the 8th Conference on Robot Learning}, PMLR 270, pp. 48--69, 2025 (conference 2024; arXiv:2407.01812v3).
+\bibitem{robomimic} A. Mandlekar et al., ``What Matters in Learning from Offline Human Demonstrations for Robot Manipulation,'' \emph{Proceedings of the 5th Conference on Robot Learning}, PMLR 164, pp.1678--1690, 2022.
+\bibitem{dagger} S. Ross, G. Gordon, and D. Bagnell, ``A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning,'' \emph{AISTATS}, PMLR 15, pp.627--635, 2011.
+\end{thebibliography}

@@ -1,0 +1,145 @@
+{
+  "status": "PASS_TEXT_EVIDENCE_SCAN_LIMITED_NOT_CERTIFIED",
+  "generated_local": "2026-10-15",
+  "roots": [
+    "runs",
+    "reports",
+    "plans"
+  ],
+  "command": "rg -o 8-digit tokens over text-like evidence; binary/media/checkpoint extensions excluded",
+  "distinct_8_digit_tokens": 803,
+  "focus_range": "20270000-20399999",
+  "observed_focus_ranges": [
+    [
+      20270101,
+      20270131
+    ],
+    [
+      20270201,
+      20270201
+    ],
+    [
+      20271001,
+      20271115
+    ],
+    [
+      20271501,
+      20271522
+    ],
+    [
+      20272001,
+      20272001
+    ],
+    [
+      20273001,
+      20273001
+    ],
+    [
+      20273501,
+      20273501
+    ],
+    [
+      20274001,
+      20274026
+    ],
+    [
+      20275001,
+      20275001
+    ],
+    [
+      20276001,
+      20276001
+    ],
+    [
+      20278001,
+      20278025
+    ],
+    [
+      20280001,
+      20280001
+    ],
+    [
+      20285001,
+      20285050
+    ],
+    [
+      20287001,
+      20287027
+    ],
+    [
+      20289001,
+      20289057
+    ],
+    [
+      20289900,
+      20289901
+    ],
+    [
+      20291001,
+      20291001
+    ],
+    [
+      20292001,
+      20292024
+    ],
+    [
+      20292100,
+      20292100
+    ],
+    [
+      20300001,
+      20300024
+    ],
+    [
+      20300100,
+      20300100
+    ],
+    [
+      20301001,
+      20301001
+    ],
+    [
+      20301200,
+      20301200
+    ],
+    [
+      20309284,
+      20309284
+    ],
+    [
+      20310001,
+      20310027
+    ],
+    [
+      20320001,
+      20320029
+    ],
+    [
+      20330001,
+      20330016
+    ],
+    [
+      20364351,
+      20364351
+    ],
+    [
+      20390912,
+      20390912
+    ]
+  ],
+  "candidate_gap_probe": {
+    "range": [
+      20340001,
+      20340020
+    ],
+    "all_tokens_absent": true,
+    "is_reserved": false
+  },
+  "limits": [
+    "An absent text token is not proof that the simulator has reserved or never used that reset.",
+    "The scan cannot establish hidden runtime state, binary metadata, external records, or semantic identity of every number.",
+    "Candidate windows must be bound to a new contract and verified against authoritative manifests before launch.",
+    "No reset, simulation, forward, training, teacher query or evaluation was performed."
+  ],
+  "next_gate": "Use an authoritative reset registry/manifest audit to bind a disjoint pool; keep sample size and cost UNKNOWN until then."
+}

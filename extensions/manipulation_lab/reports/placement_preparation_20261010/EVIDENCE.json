@@ -1,0 +1,30 @@
+[
+  {
+    "scope": "affected_tests",
+    "path": "reports/placement_preparation_20261010/TESTS.log",
+    "sha256": "0fac7050ef3640a4cea0c0d99d12986199ac38904e840006b666c0e7219044fd",
+    "exit_code": 0,
+    "command": "pytest four test_placement modules, four test_horizon modules and nine affected legacy modules --basetemp .runtime/placement_verified_tests -q -p no:cacheprovider"
+  },
+  {
+    "scope": "real_inference_pause_resume",
+    "path": "reports/placement_preparation_20261010/REAL_INFERENCE.json",
+    "sha256": "b057411b21c6b624c5513e84285aa0c82801894f9274416553d4f1e4f207dcd4",
+    "exit_code": 0,
+    "command": "scripts/placement_inference_probe.py --name placement_20261010_cpu --cpu-recorded-rgb --reuse-existing-short-probes; preceding actual short probes retained"
+  },
+  {
+    "scope": "windows_lifecycle",
+    "path": "reports/placement_preparation_20261010/WINDOWS_LIFECYCLE.json",
+    "sha256": "ab69905e5363e78591fc3073c2c046f4943b296faca35bb05f10c15db797833d",
+    "exit_code": 0,
+    "command": "scripts/placement_lifecycle_probe.py --name placement_lifecycle_20261010_r2"
+  },
+  {
+    "scope": "buttons_preview",
+    "path": "reports/placement_preparation_20261010/BUTTONS.json",
+    "sha256": "a6cae9efbda52568f5f4508ef73b756334ba2b672d235aca0452ab7a8d5f17d7",
+    "exit_code": 0,
+    "command": "PowerShell parser of placement.ps1/run.ps1 and six BAT action/execute/exit-code checks"
+  }
+]

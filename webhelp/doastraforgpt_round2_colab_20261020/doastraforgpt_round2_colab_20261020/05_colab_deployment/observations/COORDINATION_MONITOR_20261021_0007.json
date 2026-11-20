@@ -1,0 +1,284 @@
+{
+  "status": "NEW_CAN_CPU_IDENTIFIED_MAINLINE_RECOVERY_AND_NEW_OWNER_AUTHORIZED_SCOPE",
+  "observed_at_utc": "2026-10-21T00:08:45+00:00",
+  "check_started_at_utc": "2026-10-21T00:07:07.387Z",
+  "inventory_sample_utc": "2026-10-21T00:06:19Z",
+  "inventory_reused_from": "Immediately preceding human server/balance query, no duplicate server query",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "0d668e81-07f5-48b3-81b6-12193f900c63:3",
+          "revision": 3,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541052,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0a8f79d445690b4a016ad8018650e88199acd6ef845c740eaa",
+          "latestAssistantMessage": {
+            "id": "msg_0a8f79d445690b4a016ad8018650e88199acd6ef845c740eaa",
+            "turnId": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "phase": "commentary",
+            "text": "已收到方案 A 授权。我会保留旧版128次分母和 UNKNOWN，先完成原始归档审计与跨 VM 来源兼容性验证，通过后再执行新登记的32个 root。范围限1台 CPU、总计不超过4小时、账户额度下降不超过1 CU，本阶段不启动 GPU 或正式训练。"
+          },
+          "latestToolMarkerId": "exec-d81525f6-7ccb-4471-9ebc-71956dcb4f5f",
+          "latestToolMarker": {
+            "id": "exec-d81525f6-7ccb-4471-9ebc-71956dcb4f5f",
+            "turnId": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15baa-1e75-7a52-ad1b-b17afdeceea3",
+        "threadId": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "05376d69-6d8f-4854-a54d-ff8096ca2db4:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15baa-1e75-7a52-ad1b-b17afdeceea3",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792539238,
+            "completedAt": 1792539837,
+            "durationMs": 599294
+          },
+          "latestAssistantMessageId": "msg_05e367bebf85575c016ad7fcbb11488198af4f55024d8e465d",
+          "latestAssistantMessage": {
+            "id": "msg_05e367bebf85575c016ad7fcbb11488198af4f55024d8e465d",
+            "turnId": "01a15baa-1e75-7a52-ad1b-b17afdeceea3",
+            "phase": "final_answer",
+            "text": "已重新连接原“支线01”网页，并完成终态复核。 原生资格通过：实际完成4次控制。 正式评测未完成：1个案例运行240步后超时，另外9个未运行。 阻塞原因：恢复进程未满足1,600 MiB内存下限，当前版本按合同关闭。 下一步先做内存准入时序诊断，再制定独立续接合同。代码、审计和交接已完成私有备份。 完整报告"
+          },
+          "latestToolMarkerId": "exec-cb093770-75cf-4a1d-abe4-3c3522ab933d",
+          "latestToolMarker": {
+            "id": "exec-cb093770-75cf-4a1d-abe4-3c3522ab933d",
+            "turnId": "01a15baa-1e75-7a52-ad1b-b17afdeceea3",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": false,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "daa615d2-ea59-45fb-936a-27607a695e8e:1",
+          "revision": 1,
+          "changed": false,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a159f3-4cdb-7643-978b-03f4f09fa114",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792510479,
+            "completedAt": 1792510518,
+            "durationMs": 38924
+          },
+          "latestAssistantMessageId": "msg_0115aa0597853035016ad78a30ca64819aaae2849d386d7c50",
+          "latestAssistantMessage": null,
+          "latestToolMarkerId": "exec-1e5d94bb-c680-40bc-acc2-c74dae8a50ac",
+          "latestToolMarker": null
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "8dbfbeff-292f-452b-9362-9bb1fecc6bd8:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792539251,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad802092dd0819dbc5ecd47ddeb9a2e",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad802092dd0819dbc5ecd47ddeb9a2e",
+            "turnId": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "phase": "commentary",
+            "text": "已读取并接续 doastra-research、doastra-colab 和网页协作规范。环境安装和依赖检查已通过；清单生成失败的原因已查明：缓存中同时保留了 packaging 两个版本，没有发现禁用依赖。当前 CPU 租期约剩 4 分钟，我会优先完成授权入口和证据保存。"
+          },
+          "latestToolMarkerId": "exec-25813313-fcc6-4225-9463-264de14bfdfb",
+          "latestToolMarker": {
+            "id": "exec-25813313-fcc6-4225-9463-264de14bfdfb",
+            "turnId": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "type": "fileChange",
+            "name": "fileChange",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": false,
+      "wake": {
+        "reason": "inactiveStatus",
+        "threadId": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5b3b7d49-8ea1-4a79-8aaa-6306439a3250:1",
+          "revision": 1,
+          "changed": false,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "notLoaded"
+            }
+          },
+          "latestTurn": {
+            "id": "01a151ec-30d0-7672-989b-ec1397f21bc6",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792375795,
+            "completedAt": 1792376651,
+            "durationMs": 855699
+          },
+          "latestAssistantMessageId": "msg_0047e8b1a93ae2a1016ad57f46d8c081988f2f53fa658b0857",
+          "latestAssistantMessage": null,
+          "latestToolMarkerId": "exec-82e13659-3139-43c8-b3ff-ee5bac592f4c",
+          "latestToolMarker": null
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "endpoint": "m-s-kkb-usc1c0-19oqkn5ndgkdz",
+    "owner_thread": "01a15680-b37d-7193-9190-f5410765f9a7",
+    "session": "doastra-can-c1-prepare-cpu-20261021",
+    "binding": "reports/branch3_can_r2_20261020/c1_prepare_v1/CPU_BINDING.json",
+    "account_balance_cu": 196.95,
+    "global_rate_cu_per_hour": 0.08,
+    "rate_scope": "Account aggregate snapshot, not a frozen future per-task estimate"
+  },
+  "can": {
+    "source": "reports/branch3_can_r2_20261020/CURRENT_STAGE.json",
+    "scope": "C1 environment/input source preparation only; no native/model training",
+    "owner_active": true,
+    "owner_latest": "Dependencies installed; fixing duplicate packaging versions in cache manifest; original owner handles short remaining lease, consent and persistence",
+    "worker_identity_from_owner_index": {
+      "pid": 3213,
+      "proc_start_ticks": 66861
+    },
+    "identity_live_query_by_this_monitor": false,
+    "native_calls": 0,
+    "qualified_visual_episodes": 0,
+    "Drive_consent": "Owner index says pending; no duplicated approval request here"
+  },
+  "mainline": {
+    "old_version": "CLOSED_INCOMPLETE_DATA_OR_RUNTIME_NOT_ESTABLISHED",
+    "source": "reports/pusht_round2_20261020_v1/DURABLE_ATTEMPT_RECONCILIATION_20261021.json",
+    "closeout_acceptance": "reports/pusht_round2_20261020_v1/CLOSEOUT_ACCEPTANCE_20261021.json",
+    "durable_committed": 112,
+    "registered": 128,
+    "opened_uncommitted_unknown": 1,
+    "no_durable_open_or_commit": 15,
+    "producer_claimed_qualified": 99,
+    "claimed_by_condition": {
+      "home": 52,
+      "target_x_p030": 47
+    },
+    "independent_raw_admission": "NOT_RUN_NOT_ADMITTED",
+    "original_vm_loss_cause": "UNKNOWN",
+    "formal_updates": 0,
+    "old_hourly_automation": "Original owner closeout receipt records DELETED_AFTER_CLOSEOUT; do not recreate from obsolete monitor instructions",
+    "new_owner_task": "Latest commentary: human authorized Plan A; first raw archive audit and cross-VM source compatibility, then separately registered32roots only if admitted;1CPU/4hours/<=1CU/noGPU/noformaltraining",
+    "new_scope_execution_status": "Original owner active; this monitor did not allocate or execute"
+  },
+  "b1": {
+    "source": "reports/branch1_colab_final10000_eval_v1/FINAL_RESULT.json",
+    "status": "CLOSED_TECHNICAL_UNKNOWN",
+    "completed": 1,
+    "not_run": 9,
+    "owner_idle_after_review_and_backup": true,
+    "next_owner_comment": "Memory admission timing diagnostic then distinct continuation contract; no automatic replay from this monitor"
+  },
+  "b2": "Idle waiting legal B1 parent batch",
+  "smolvla": "Manual-only unchanged",
+  "actions": {
+    "messages": 0,
+    "server_queries": 0,
+    "vm_allocations": 0,
+    "worker_controls": 0,
+    "new_observers": 0,
+    "scientific_source_changes": 0
+  },
+  "next": "Let active owners manage their contracts, consent and bounded closeout; accept actual qualified inputs when delivered; do not recreate obsolete mainline heartbeat or replay old closed roots.",
+  "evidence_sha256": {
+    "reports/branch3_can_r2_20261020/c1_prepare_v1/CPU_BINDING.json": "6ab3870bf20aeea531c94fe7650b65360811ad317bcccfa435b37b2b59043730",
+    "reports/pusht_round2_20261020_v1/DURABLE_ATTEMPT_RECONCILIATION_20261021.json": "4ccb6551565e74658ee531347e932b27acf27f1e94191a25a146e7990ac39c2d",
+    "reports/pusht_round2_20261020_v1/CLOSEOUT_ACCEPTANCE_20261021.json": "86af3e08707babb261151d7b494b0750f6bdb63c17a524bf8219f96303fa406f",
+    "reports/branch1_colab_final10000_eval_v1/FINAL_RESULT.json": "210ef3434effb5decf281eff446d955a4f4ee17f4ae6e814d127e91d9586875a"
+  }
+}

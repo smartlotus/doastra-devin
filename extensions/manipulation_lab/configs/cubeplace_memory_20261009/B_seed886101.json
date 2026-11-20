@@ -1,0 +1,20 @@
+{
+  "updates": 10000,
+  "batch_size": 4,
+  "learning_rate": 0.0001,
+  "chunk_size": 16,
+  "action_steps": 4,
+  "dim_model": 128,
+  "encoder_layers": 2,
+  "checkpoint_every": 250,
+  "device": "cuda",
+  "purpose": "research",
+  "resource_scope": "shared_project",
+  "sampling_mode": "uniform",
+  "task_reference": "goal_position_v1",
+  "control_memory": "executed_target_v1",
+  "seed": 886101,
+  "sampler_seed": 886102,
+  "max_seconds": 2400,
+  "pretrained_backbone_weights": null
+}

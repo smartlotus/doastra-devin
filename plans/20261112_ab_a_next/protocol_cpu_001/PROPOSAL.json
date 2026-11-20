@@ -1,0 +1,76 @@
+{
+  "schema": "ab-a-next-cpu-protocol-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_protocol_20261112_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-protocol-20261112-001",
+  "purpose": "Exercise six-step protocol on all30real historical saved plan pairs; retain2unavailable slots. Static compatibility only, no new native outcome.",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 420,
+  "audit_active_wall_seconds_cap": 180,
+  "finalization_wall_seconds_cap": 60,
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "inputs": {
+    "pins_sha256": "bd1042b1298bc7d4638656ce65b93d646b557b867b5185f3a5f58c81f4fd1ef6",
+    "archive_count": 1,
+    "member_count": 171
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "research/ab_a_next/sequence_protocol.py",
+      "bytes": 9280,
+      "sha256": "5159f4ef43cae8e7cff3fcaaf72f662c3006ecc7626de49b8e304f0f9114e431"
+    },
+    {
+      "path": "research/ab_a_next/protocol_archive_check.py",
+      "bytes": 8585,
+      "sha256": "253131a0ec23e51f698d1cf4b0dbba562c1d8d2cde5a4c8c6a4148bc3ea05dda"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 91821,
+    "sha256": "e8f5bace7dc2ec6f5fee0a4b6697c03276d6aa44412440bdf5b787cbbe3a8397"
+  },
+  "compact_result_names": [
+    "PROTOCOL_CHECK.json"
+  ],
+  "transfer_worker": "research/ab_a_next/a2_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 393216,
+  "new_task_outcomes_created": false,
+  "code_qualified": false,
+  "automatic_replay": false
+}

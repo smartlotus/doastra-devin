@@ -1,0 +1,38 @@
+{
+  "schema": "doastra.public.HF_access_check.v1",
+  "observed_at_utc": "2026-10-21T15:11:29.638975+00:00",
+  "scope": "CurrentWindows and existingUbuntuWSL CLI defaults only; officialHF HEAD, no login/account change/no credentials printed/no weightdownload",
+  "pi0_base": {
+    "repo": "lerobot/pi0_base",
+    "revision": "6e245399ad403ccf02b8112b73cfdc2633068f38",
+    "filename": "model.safetensors",
+    "HTTP_HEAD": 200,
+    "content_length": 14005618584,
+    "owner_provided_SHA256": "8229fd9a7c3c2aafc1e223567b61b5fe3e25eef873bb4233928dbee4bd836303",
+    "full_content_SHA_verification": false
+  },
+  "paligemma_tokenizer": {
+    "repo": "google/paligemma-3b-pt-224",
+    "revision": "35e4f46485b4d07967e7e9935bc3786aad50687c",
+    "filename_tested": "tokenizer.json",
+    "Windows_HTTP_HEAD": 401,
+    "WSL_HTTP_HEAD": 401,
+    "error_code": "GatedRepo",
+    "usable_default_HF_credentials_present": false,
+    "exact_revision_standard_cache_tokenizer_files_found": 0,
+    "Drive_other_objects_presence": "UNKNOWN_NO_EXACT_PI0_OR_TOKENIZER_BINDING_IN_PUBLIC_MANIFESTS",
+    "gap": "Existing account legitimate gatedHFaccess or same-revision lawfully stored exactDrive objectreferences required; do not change account/bypass/license or inventIDs"
+  },
+  "existing_shared_environment": {
+    "transformers": "4.57.6",
+    "torch": "2.10.0+cu128",
+    "lerobot": "0.4.4",
+    "safetensors": "0.6.2",
+    "PI0_siglip_patch_qualification": "NOT_VERIFIED_AS_PART_OF_SHARED_ENV"
+  },
+  "new_PI0_isolated_patch": {
+    "owner_report": "OfficialLeRobotv0.4.4 extra fixedtransformers source commit dcddb970176382c0fcf4521b0c0e6fc15894dfe0",
+    "validation_owner": "PI0 originalowner, not publicclaim of installedenvqualification",
+    "shared_env_modified": false
+  }
+}

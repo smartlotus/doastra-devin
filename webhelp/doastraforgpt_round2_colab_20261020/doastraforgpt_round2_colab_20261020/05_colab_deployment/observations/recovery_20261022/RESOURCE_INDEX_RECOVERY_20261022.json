@@ -1,0 +1,58 @@
+{
+  "schema": "doastra.colab.resource_index_recovery.v1",
+  "status": "RECOVERED_AND_READBACK_VERIFIED",
+  "observed_at_utc": "2026-10-21T22:41:20.791057+00:00",
+  "baseline_commit": "e30b3587139b0f1ac3b9e4c57df2d7fede18ac3a",
+  "baseline_sha256": "d55d18e1f03dd2c40c308d3b8017c0c434a7ad209b8eb0c4e1ff194a8385a816",
+  "corrupt_files": [
+    {
+      "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/CLOUD_PUSH_20261021_RESOURCE_INDEX.json",
+      "bytes": 188622,
+      "sha256": "272e6d5d9c8dcd13a69c33df45d54fbdc375502b83cba1e34b14b220ed36da9c",
+      "preserved_copy": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/recovery_20261022/RESOURCE_INDEX_CORRUPT.bin",
+      "preserved_copy_sha256": "272e6d5d9c8dcd13a69c33df45d54fbdc375502b83cba1e34b14b220ed36da9c"
+    },
+    {
+      "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_MIN_PATH_DIAG_R4_CPU_20261022_001.json",
+      "bytes": 6826,
+      "sha256": "990b1c4b3f0bed9d2e95c2745a41d11a0b2bd659d37317122af5c624f5ca5bc2",
+      "preserved_copy": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/recovery_20261022/CAN_R4_TICKET_CORRUPT.bin",
+      "preserved_copy_sha256": "990b1c4b3f0bed9d2e95c2745a41d11a0b2bd659d37317122af5c624f5ca5bc2"
+    }
+  ],
+  "can_r3_hash_correction": {
+    "ticket": "CAN_MIN_PATH_DIAG_R3_CPU_20261022_001",
+    "sha256": "8e5a963e59d9681a0801cd116f5a2632988aca0393a1b1589b4feac7070aa383",
+    "not_the_r4_ticket": true
+  },
+  "new_tickets": [
+    {
+      "ticket": "CAN_MIN_PATH_DIAG_R4_CPU_20261022_002",
+      "sha256": "daa6aaa40c5665e3ed3fb830ba82a276c330fefd132f3e7f9fd15fa81488358a",
+      "candidate_sha256": "a95771f6e2c7df91a43c0a13ff8d3215efd032fc7060742b5efd3bec7e67ab87"
+    },
+    {
+      "ticket": "B1_MIN_TRAIN_OBSERVE_V3_T4_20261022_001",
+      "sha256": "3ff06df5bb9adc8a146a802c21bef8d4181539ca03dc2d735a43fd577959c6de",
+      "contract_sha256": "04c175b402a84add7bbd6b882830a9c2d53294d6db65169f86cba7f4b443a550"
+    }
+  ],
+  "inventory_sample": {
+    "epoch": 1792602439.1246474,
+    "assignments": 0,
+    "evidence": "reports/act_time_20261021/local_attempt001/RECOVERY_WINDOWS_FINAL_INVENTORY_001.json"
+  },
+  "account_usage_sample": {
+    "epoch": 1792600849.7494009,
+    "balance_CU": 193.11586575928817,
+    "account_total_rate_CUh": 0.0,
+    "freshness": "stale; later WSL sessions/usage read failed"
+  },
+  "five_line_sample_completed_at_utc": "2026-10-21T17:03:49+00:00",
+  "remaining_unknowns": [
+    "current inventory after 01:07:19 sample",
+    "current account balance and rate",
+    "original R4 ticket hash/content and corruption cause",
+    "ACT remote worker/query outcome"
+  ]
+}

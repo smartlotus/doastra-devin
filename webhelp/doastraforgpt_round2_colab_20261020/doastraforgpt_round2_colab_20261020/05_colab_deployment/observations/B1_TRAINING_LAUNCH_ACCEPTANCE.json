@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_T4_BASE30_TRAINING_PROCESS_AND_PROGRESS_VERIFIED",
+  "observed_at_utc": "2026-10-20T14:15:42.119423+00:00",
+  "dispatch": {
+    "status": "TRAINING_PROCESS_DISPATCHED_NOT_YET_ACCEPTED",
+    "pid": 24076,
+    "create_time": 1792505397.97,
+    "run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+    "contract_id": "fd806a8c3721d5150a71d45ad638cb7a6ad4a6b311d3e077815f58a737833a60",
+    "log": "/content/doastra_round2/standalone_training/b1_linux_base30_seed886101_20261020_v1/WORKER.log",
+    "worker": "/content/doastra_round2/standalone_training/b1_linux_base30_seed886101_20261020_v1/train_base30.py",
+    "contract": "/content/doastra_round2/standalone_training/b1_linux_base30_seed886101_20261020_v1/CONTRACT.json"
+  },
+  "training_status": {
+    "event": "TRAINING",
+    "step": 2750,
+    "target": 10000,
+    "seed": 886101,
+    "dose": 30,
+    "run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+    "utc": 1792505654.4998927,
+    "elapsed_s": 255.54896715199993,
+    "attempt": "ebe956c896a14a4b88a5c03c22fe8366",
+    "formal_paired_campaign": false,
+    "metrics": {
+      "loss": 0.102430559694767,
+      "gradient_norm": 9.591081619262695,
+      "elapsed_s": 0.06041203000040696,
+      "sampled_windows": 4
+    },
+    "sampled_windows": 11000
+  },
+  "gpu_observed": "Tesla T4, 551 MiB, 0 %",
+  "process_alive_exact_pid_creationtime_and_cmdline": true,
+  "checkpoint250_and2500_seen_in_rawlog": false,
+  "log_tail": "rmal_paired_campaign\": false, \"checkpoint\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_002500_6a87b239f5504afcaeaa4d4607e15f3f.COMMITTED.json\"}\n{\"event\": \"TRAINING\", \"step\": 2525, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505640.9438815, \"elapsed_s\": 241.99295546299982, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.08867053687572479, \"gradient_norm\": 6.673686504364014, \"elapsed_s\": 0.05370154399952298, \"sampled_windows\": 4}, \"sampled_windows\": 10100}\n{\"event\": \"TRAINING\", \"step\": 2550, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505642.6676419, \"elapsed_s\": 243.71671603699997, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.1560060679912567, \"gradient_norm\": 7.239620208740234, \"elapsed_s\": 0.057289321000098425, \"sampled_windows\": 4}, \"sampled_windows\": 10200}\n{\"event\": \"TRAINING\", \"step\": 2575, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505644.3791368, \"elapsed_s\": 245.42821092800023, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.09643159806728363, \"gradient_norm\": 9.984138488769531, \"elapsed_s\": 0.0527878460006832, \"sampled_windows\": 4}, \"sampled_windows\": 10300}\n{\"event\": \"TRAINING\", \"step\": 2600, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505645.9177978, \"elapsed_s\": 246.9668721830003, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.10318118333816528, \"gradient_norm\": 8.67033863067627, \"elapsed_s\": 0.05100808400038659, \"sampled_windows\": 4}, \"sampled_windows\": 10400}\n{\"event\": \"TRAINING\", \"step\": 2625, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505647.3877087, \"elapsed_s\": 248.43678252100017, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.13856159150600433, \"gradient_norm\": 11.550027847290039, \"elapsed_s\": 0.05319935199986503, \"sampled_windows\": 4}, \"sampled_windows\": 10500}\n{\"event\": \"TRAINING\", \"step\": 2650, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505648.8143127, \"elapsed_s\": 249.86338668400003, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.08164174109697342, \"gradient_norm\": 9.599020004272461, \"elapsed_s\": 0.05520510600035777, \"sampled_windows\": 4}, \"sampled_windows\": 10600}\n{\"event\": \"TRAINING\", \"step\": 2675, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505650.2095072, \"elapsed_s\": 251.25858133600013, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.13301454484462738, \"gradient_norm\": 7.221173286437988, \"elapsed_s\": 0.04829918799987354, \"sampled_windows\": 4}, \"sampled_windows\": 10700}\n{\"event\": \"TRAINING\", \"step\": 2700, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505651.6502783, \"elapsed_s\": 252.69935232700027, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.09399230778217316, \"gradient_norm\": 6.888195037841797, \"elapsed_s\": 0.050091378000615805, \"sampled_windows\": 4}, \"sampled_windows\": 10800}\n{\"event\": \"TRAINING\", \"step\": 2725, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505653.1014864, \"elapsed_s\": 254.15056039899991, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.0886450931429863, \"gradient_norm\": 6.92386531829834, \"elapsed_s\": 0.05169166399991809, \"sampled_windows\": 4}, \"sampled_windows\": 10900}\n{\"event\": \"TRAINING\", \"step\": 2750, \"target\": 10000, \"seed\": 886101, \"dose\": 30, \"run\": \"/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1\", \"utc\": 1792505654.4998927, \"elapsed_s\": 255.54896715199993, \"attempt\": \"ebe956c896a14a4b88a5c03c22fe8366\", \"formal_paired_campaign\": false, \"metrics\": {\"loss\": 0.102430559694767, \"gradient_norm\": 9.591081619262695, \"elapsed_s\": 0.06041203000040696, \"sampled_windows\": 4}, \"sampled_windows\": 11000}\n",
+  "independent_after_launcher_exit": true,
+  "scientific_scope": "Standalonebase30fixed10000;notcompleted30/120sixmodelcomparison",
+  "transport": "Two launchpreambleConnectionLostbeforetargetcode; dispatchabsent, exactlocalfailedclientsclosed, freshJupyterclientidentitysamekernel then successful; noVMrestart",
+  "student_learning": "NOT_EVALUATED"
+}

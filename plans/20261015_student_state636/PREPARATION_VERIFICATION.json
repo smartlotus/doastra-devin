@@ -1,0 +1,25 @@
+{
+  "status": "PASS_CPU_AND_STATIC_PREPARATION_ONLY",
+  "native_qualification_executed": false,
+  "new_model_forwards": 0,
+  "new_teacher_queries": 0,
+  "new_training": 0,
+  "new_reset_ids": 0,
+  "focused_tests": {
+    "student636": 9,
+    "reused_native_copy": 3
+  },
+  "static_validate_pass": true,
+  "read_only_status_pass": true,
+  "powershell_parse_pass": true,
+  "actual_launch_entry_refused_without_authority": true,
+  "source_snapshot_sha256": "67bcec302bcf18c1e9a0c9c89dcbc48159016dc6f560de391065ce777fe7ffcf",
+  "contract_digest": "5fd96917d6d4805df1806a92b20cd083be86c389686b7937b816ce9783479120",
+  "readonly_native_resource_files": 37,
+  "not_covered": [
+    "real MuJoCo/NVIDIA replay",
+    "current worker independent lifetime",
+    "real native STOP/resume",
+    "teacher reachability"
+  ]
+}

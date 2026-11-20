@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "valid_episodes": 800,
+  "completed_stages": 22,
+  "physical_initial_state_pairing_verified": true,
+  "scientific_outputs_changed": false,
+  "experiment_launched": false,
+  "figure4_original_error": "continuation MAE was mislabeled as original FTE and paired with the wrong success percentage",
+  "corrected_figure4": {
+    "labels": {
+      "teacher_only_continuation": 3.4794,
+      "student_state_correction": 1.1858
+    },
+    "matched_successes": [
+      10,
+      10
+    ],
+    "denominator": 20,
+    "original_reference_successes": 12
+  },
+  "source_checksums": {
+    "runs\\p1_closeout_20261008\\PIPELINE_STATE.json": "7c5b9f6c4bfe4b20a51aa8618b21b9fa69765459b33d82bbd478bdddda1af7f4",
+    "runs\\p1_closeout_20261008\\ANALYSIS.json": "f15184176e2c496c019a2e4350f058000d884f4c6b84871ae879ecda77c0c9d2",
+    "plans\\20261008_p1_closeout\\CONTRACT.json": "3f96dd3d250ffb283500f2ba8a2a5eb592c71a738c53e5d7fe3ee1790bd95d80",
+    "runs\\p1_closeout_20261008\\training\\imagenet_frozen_6101\\RESULT.json": "68c35e60f8fe79e4da8e51ba4dff0e6c0e951b01090a8a91293015d949f585f9",
+    "runs\\p1_closeout_20261008\\training\\imagenet_frozen_6102\\RESULT.json": "01ba4ef8a92d1a580b2c21e6e37acba68cfc721c6c56f75afe4d433b88552fb6",
+    "runs\\p1_closeout_20261008\\training\\imagenet_finetuned_6101\\RESULT.json": "201ac0bfdddfca055cdcc01f1625ba2fae9273046909950b848de70b544bfca3",
+    "runs\\p1_closeout_20261008\\training\\imagenet_finetuned_6102\\RESULT.json": "fa37e94a57faad409f227c73e90af2f0b9dc1ab8a29bfd730140d7b6f4adc9ba",
+    "runs\\p1_closeout_20261008\\diagnostic\\hold\\RESULT.json": "72788ab37077d152001b4f06f88474d4fc76f1ae3cb3de086ec4b19378485e69",
+    "runs\\p1_closeout_20261008\\evaluation\\fte_6101\\RESULT.json": "11f42d146a9f8c036ac014a43ba14e486aaa452550659319f39aa3aec732ab9c",
+    "runs\\p1_closeout_20261008\\evaluation\\fte_6102\\RESULT.json": "5c1b810bbac7696582f5444772120fe755af87ff7a363b83e09ce8c7f42aa287",
+    "runs\\p1_closeout_20261008\\evaluation\\imagenet_frozen_6101\\RESULT.json": "a80b257423e09cac468074190cbb6397ac85a6a7332b85fa56ff3cc6c3825cab",
+    "runs\\p1_closeout_20261008\\evaluation\\imagenet_frozen_6102\\RESULT.json": "91a2026e76859455943fe2dda46f0d1d238634407d60fa57f77578fc94ae9f82",
+    "runs\\p1_closeout_20261008\\evaluation\\imagenet_finetuned_6101\\RESULT.json": "aa81f8326771508888d68873d061026ad0203fc74511d8879bb83213728fefeb",
+    "runs\\p1_closeout_20261008\\evaluation\\imagenet_finetuned_6102\\RESULT.json": "1d87087b54f667f2dcb148c0dfea2db2212c8fc4c3d2f68ade646e74f64eeaa7",
+    "runs\\p1_closeout_20261008\\evaluation\\teacher\\RESULT.json": "75379e2a0db6c92acb9225574df5dfcffc6c752f8dfc669aa8d2aaf54e74e77c",
+    "runs\\p1_closeout_20261008\\evaluation\\hold\\RESULT.json": "c3d61101ef057d9cf60660758529f1a4b797c4f65f4fa4e7bcf3837245aee23a",
+    "runs\\p1_closeout_20261008\\cost\\fte_6101\\RESULT.json": "dbe0c6d1aae81f8cca5733447058d2d236e8455f3549b61cddd60a92abc9e821",
+    "runs\\p1_closeout_20261008\\cost\\fte_6102\\RESULT.json": "873fd8602d61ed9bf7fc733d6ce10fb826577fc0cfcbafecc4453c092ed4d7a6",
+    "runs\\p1_closeout_20261008\\cost\\imagenet_frozen_6101\\RESULT.json": "08a60a8fcbac12ec3089d1e752be7bb12c5df844d13d525b31a402e16965fa98",
+    "runs\\p1_closeout_20261008\\cost\\imagenet_frozen_6102\\RESULT.json": "54a8ffcef2d5c9cb920ff37a8e57f97ba46604c5871447e4e77a508b4f181724",
+    "runs\\p1_closeout_20261008\\cost\\imagenet_finetuned_6101\\RESULT.json": "44a0da359e68573358b9071fbe36519a9ecc5a845e7777b60b47e205d34020bd",
+    "runs\\p1_closeout_20261008\\cost\\imagenet_finetuned_6102\\RESULT.json": "9c62df2986bed2bcbf7b747d97adb22f12445042aeb6cf20c8ec2d0f719339b1",
+    "runs\\p1_closeout_20261008\\cost\\teacher\\RESULT.json": "5d82e418f7ba5bf3399d88710ab764d7b6c9239b999633d3b01219f39395ada2",
+    "runs\\p1_closeout_20261008\\cost\\hold\\RESULT.json": "c4a0b632dbf17ecd2e707010d460e5526791d1bb3fcc4fd5ff8bad1121deeeea",
+    "runs\\p1_closeout_20261008\\paper_build\\RESULT.json": "59fcde06d7e1187d8d3d44a3483b2967899e2d84d47d2e2f9a219d6e97eae885",
+    "runs\\fte_correction_20261008\\teacher_only_continuation\\RESULT_CORRECTION.json": "80850ef36c42ac1f2b6a85f102eb2bfec210196568e85260e4644e16b136fcf6",
+    "runs\\fte_correction_20261008\\student_state_correction\\RESULT_CORRECTION.json": "e7fd9cdf240ffa43080e953bf5252a932b56c556eb5d472b5354a292725b4ed6",
+    "runs\\fte_correction_20261008_dev\\DEV_CLOSED_LOOP.json": "be52029e76b69ccd9d1a39d49686cb81ab3d91fe030f7afc6574c06727b32fb8"
+  },
+  "author_metadata_complete": false,
+  "submission_ready": false
+}

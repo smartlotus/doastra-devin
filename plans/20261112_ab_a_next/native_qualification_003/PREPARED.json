@@ -1,0 +1,399 @@
+{
+  "status": "PREPARED_NOT_RESOURCE_BOUND_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_native_20261114_003",
+  "ref": "lotus30/doastra-ab-a-next-a2-native-20261114-003",
+  "binding": "88ece4e3441d362e90d3d13f25827ec094e9d0cdbee8945ada5adc3a572c1de4",
+  "supersedes": "Terminal002inputfailure only;24NOT_RUN/0scientificbudget. No completed scientific work replayed. Originalcost retained.",
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 234178,
+    "sha256": "63a271b344916f9c68d251cd866a9d1f937ff871286bb1a7122ec45b90162ee4"
+  },
+  "spec": {
+    "name": "SPEC.json",
+    "bytes": 46738,
+    "sha256": "7e32563e669553a3504359f5955efd94227c0dbb4de9cd99f3573ca426936803"
+  },
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 1560,
+  "dataset_sources": [
+    "lotus30/doastra-ab-a-g05-teacher-input-20261107-001/2",
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1",
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+    "lotus30/doastra-ab-a-fte-heads-20261110-001/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-fte-parity-20261110-001/1",
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "limits": {
+    "controls": 288,
+    "physics_steps": 14400,
+    "resets": 0,
+    "renders": 328,
+    "restores": 40,
+    "active_queries": 24,
+    "shadow_queries": 0,
+    "optimizer_updates": 0,
+    "capture_controls": 0,
+    "branch_controls": 288,
+    "initial_controls": 0
+  },
+  "active_seconds_cap": 1500,
+  "finalization_seconds_cap": 60,
+  "resource_bound": false,
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_pace/__init__.py",
+      "bytes": 37,
+      "sha256": "47b5eb5b95dbb6eae6fc32ffc4628249999a297a4b180996f86714ba8c8e473d"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_pace/calibration.py",
+      "bytes": 2675,
+      "sha256": "930fa22b1621bef85ac22a5f1f628503eabebda59e6d72504190134298dcca33"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_pace/core.py",
+      "bytes": 4067,
+      "sha256": "2681dc9221ae41852cbfb1bde20bea869e111e32d72e2bab3996777593b0e56e"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_shared/__init__.py",
+      "bytes": 55,
+      "sha256": "9af75491f3d8c9c4abbc649415c469c10b66be03ef8115b3d1370505b734de8e"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_shared/native_policy.py",
+      "bytes": 11265,
+      "sha256": "f095670119ded7cfa622d23c239d69492f92f3d54baea8e2b78f226995addb9a"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_shared/native_state.py",
+      "bytes": 5862,
+      "sha256": "5a58830010b41de6f5e3964855e73cb4e7e22d9535a6a1de64f5832cababd93d"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/_shared/serving.py",
+      "bytes": 3744,
+      "sha256": "05425bc96ce33e645d97c2427152e98b6a6b9396688b3934c26eb37ee47817a1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/a02_cloud_native.py",
+      "bytes": 19169,
+      "sha256": "200d4b36b2a0d326c057f64f1597e142a5ba607756bf66868afb224ff3f202fd"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/a02_cloud_runtime.py",
+      "bytes": 10362,
+      "sha256": "3785985bcf57893b13b77613f046d737efa2dcadaf3b1965b167b1f01b7f9f36"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/a02_interface_cloud.py",
+      "bytes": 14188,
+      "sha256": "cff1ab8ea8ada84c52b1d2c191662a7e7433b7d0b86ef279a4454c9cabdf5e25"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/a03_baseline_cloud.py",
+      "bytes": 7590,
+      "sha256": "a1d14eb621208529abfb077598234cab1abeef5319fa38384105a98589e77285"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/a03_mechanism_cloud.py",
+      "bytes": 10244,
+      "sha256": "fa90299de691200275bc9a0ddfd50ff791f2b2fd93917ad2fd1e44ff15f017d2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/a04_cloud.py",
+      "bytes": 13781,
+      "sha256": "45b15e2fa9077577cc8b6705342d89031e6e398e6c88c64266d89e52a8a2335d"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/__init__.py",
+      "bytes": 533,
+      "sha256": "0abc7a577277d5deaec5da0bc32e313fa3e9934142c0ddd1f870e39e67f91601"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/a03_baseline_qualification.py",
+      "bytes": 22988,
+      "sha256": "bdddb17f4860bc29914f2d6a65a2597e8591274a85cd9b98919c56f7fe2b6c9f"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/a03_mechanism_matrix.py",
+      "bytes": 27772,
+      "sha256": "5333858f0577e4e8cd815eab5791d239d74013359c5ebec7bd989c3eeb7e1874"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/a04_gate_training.py",
+      "bytes": 9683,
+      "sha256": "c3e71bf2312cd332cc9355ab1b7617390bd1faab23160523fbe20baffccfd230"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/a04_native_pairs.py",
+      "bytes": 18803,
+      "sha256": "6f409618db184c55c423bc4b3fc6db8f3b788ea1b6df008175a175a6e3c49a51"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/a04_pair_data.py",
+      "bytes": 8347,
+      "sha256": "a5dd7da69c3819e1f391d7860e4f9a048782864ff0e3b98901e0ce5bff92dc9c"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/bank.py",
+      "bytes": 1965,
+      "sha256": "8ca2d34313cfd4273e9cec77904423e793e3caaf7e9afe7d93adc0c6345825b2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/execution_arms.py",
+      "bytes": 10889,
+      "sha256": "165a3c0eeb5f3119df0b151eaff3edecdf9f53d19eb4ea919c2e482372a76cd4"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/gate.py",
+      "bytes": 806,
+      "sha256": "8e0540eb0b753b3a684c3d2ce3ee220d4505bad7034046a206cd382455067f58"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/interface.py",
+      "bytes": 4273,
+      "sha256": "a2c13d82e8ee2a2567e31ec2dd0b31eaa8873002f3f7ec44e1fa12c9d5f0e6df"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/ledger.py",
+      "bytes": 1436,
+      "sha256": "de6402ad193d17544d531f171b287bf41c63f984e39149bbfd98ad4341b4767d"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/native_interface.py",
+      "bytes": 24179,
+      "sha256": "eee3f1ce321b617e9337bdecea76cbf08c053f7f28fa73e812fd6f316a50c252"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/pace_pusht.py",
+      "bytes": 3365,
+      "sha256": "83d9fef8fb55ca17f4d8e2414405475182f15cdd366fba0bf4b41194f9358b95"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/proposals.py",
+      "bytes": 4205,
+      "sha256": "255c80c843d5c7149a6946bd7ebe930fc083a59bbab3ae08235695b29f9d5c74"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/ab_a/random_delay.py",
+      "bytes": 3833,
+      "sha256": "7bcfc1d1631f0a4887f21b4ee40056dadb3d576907ab85306ab71d2176b35d77"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/061ed52fe7fc7b2ed338372b02ceaa3df0032f8cd1b747fe853c4b84ee60c824.npy",
+      "bytes": 1648,
+      "sha256": "7cb77756a0f9764f53b8336e0329d53b4c477806f8867481b42fec71163b7056"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/1208249d007021f1c744fbbb03f3f36dfff7cab6a607b0a82c36b36e9462b19e.npy",
+      "bytes": 6736,
+      "sha256": "944916f8f5130a56d47eb48dea774933be4e1a8f6d4abdad1e13b867caabdb8b"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/138e8d1cf0f6b1690d63d4f08d25d73f9e37f38c93fcfa222c5f53f9497ffdb8.npy",
+      "bytes": 4144,
+      "sha256": "420a58c81dd575251bf509b85ef65e43e0dbf5c7220e911ce32c84722541cee5"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/14857642517b1220a1c1d95674323034ea86ce8ec1c66dc418a98e38edb2db2a.npy",
+      "bytes": 4528,
+      "sha256": "cff68cf3b471aa44a98dffc9d9a47219dd8de862e0b40c9c708f158ac0182e50"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/1a1ef922585ae228564098009eda8b7382da4ce89f9446d6e5aa10ac56850c66.npy",
+      "bytes": 1640,
+      "sha256": "c785e4702bcf057dc580ef9c89473854e264170af88b75cdab569c545e873494"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/24f54cfd17bc2d5127355a720afff0cb5ccebf891071b32151b0615a3e4d1427.npy",
+      "bytes": 792,
+      "sha256": "c461e66c457a842899c2751a18fb7c521dabf719b49258bde6c80d6f0ea9eb32"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2.npy",
+      "bytes": 1760,
+      "sha256": "38b111067a571261f8afa3d42c161489331be95c58207e1937853c9e1036be17"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/46b63f137de96979c01c7bff1077ebcbe4833b7464a5d01fed7d83451409b616.npy",
+      "bytes": 520,
+      "sha256": "8e56f87d9093bc861eea3942f5414997c21fe5fbdf0f50ba493972ace8c6e47e"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/46d2415d5b5bca22bf0befc84079d28cd500ea3dd746cdd4236f78ec7fa9a22e.npy",
+      "bytes": 808,
+      "sha256": "e0d4474e6ddc9e87667cb460e99fddfeeac2755451e2f7657ac90961652cde9c"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/47430c32b5a2bdc46e2135c888bbbdbef468573e524c3b8fe1e377bedbe74871.npy",
+      "bytes": 696,
+      "sha256": "8d5ab452a564fc84cb698dcbada1d06f14cc356163da420a89fbb4358f8663f9"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81.npy",
+      "bytes": 1416,
+      "sha256": "5c7ce963fe806e24c1bf79f21e919cd18d96da5d4a43e21167570d7485474485"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b.npy",
+      "bytes": 216,
+      "sha256": "c6f896334c875898096af5690615e86c098a29541d06db69aa25f59b79413305"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/5844b826f15cb8b71034420c2daae8c575e9357939c0a9476acb718dd72ece06.npy",
+      "bytes": 1464,
+      "sha256": "656c54ecb499ac0f5f83d6c19d9e59b5c8959cfe821db65d2ee927b5ec09ba4a"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/6ac0153afdf3968c0e6feb53b5eb1ee35077a14ce7734e9ac6d1fb21eda5a5c1.npy",
+      "bytes": 1616,
+      "sha256": "798f4b315b0fe3b32754505926bb511c38cef6404929dcba1994b5724ae4e45f"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/6d8064f92b9fa20771159250a45fa92f035dda5e69b6524d2c2e45d49cbe942c.npy",
+      "bytes": 4984,
+      "sha256": "02555869593c98f0b6b62a9b3c46ca1a7a46fccf6d48ebae0664a2e06f409aac"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/86192324dc02a16024590e11c89d0956fcd753545c1897848aff402de3d796f5.npy",
+      "bytes": 848,
+      "sha256": "ad6d42bfbfa1e5f2a01ed2f13cdfbba07b34a16338afb1e12e9990d5c9d292f3"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/9c8f52de6db4793a364f24532058b56005291d94e6d4f34065e51d0e8d8a978f.npy",
+      "bytes": 928,
+      "sha256": "c61b62541c48c4bdf2b2a9b35efbf8b4d84bd6d2ac1833cf08e27623ee05b6e4"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/a13879549195d4d94446970a2d0c1881b8c52aab3ff5bb1b9ef179a579d2a5e4.npy",
+      "bytes": 752,
+      "sha256": "cabec4c87ff9ad4292a7937dd04eb3637e45886d4de092c48f13fd08239cd940"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/ba8c94789a635b5fc560dd0617243942e080078722eb0e78549b9e751bb7ddf0.npy",
+      "bytes": 1320,
+      "sha256": "7037123ff568d019b6b027e04be14c075c529a91e75122607d0152f4f6ae5e70"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad.npy",
+      "bytes": 416,
+      "sha256": "93165dd6b328944d19d80ca0af1fba9c0e0ebbf4786996d6be9e13962e5f84c2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/e05d950e0528afd82b364001b593a24970646a620820548920f4eff7655b565a.npy",
+      "bytes": 1936,
+      "sha256": "1785556f55df9bba42f4d8baba70c7ea7207bf2eb9ff34d559f6a0b1a4f76ac3"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/e42dddc91b07ced8f18ba685edb7f24542068120e75f6b4bccd4d07022cbf8b3.npy",
+      "bytes": 1864,
+      "sha256": "440c06a487d79695b802686b187a1af565f9985972ba12f3d8f597aac8dff326"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/e7e0a03f3df4f6b5aa629ff62194961976c198e027410ebbe41c816be10db0ae.npy",
+      "bytes": 7024,
+      "sha256": "e6eb31b3af67b299518e33e558d5bfe7cb795a7186ed3015d19e8d9d99384c22"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/calibration_inputs/e9c1079c9c656074f4166806b9476e7f7bed2e214639f33f05b79358cf01beb9.npy",
+      "bytes": 1176,
+      "sha256": "78c02839a7d46e6b5f8e88a3ccb0f54909276a7b55f89ccbae078865d75890a3"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/historical_source_bridge.py",
+      "bytes": 4534,
+      "sha256": "48869088fb558723a5ffa48695dafd6b7b456be492bcd00a5987d746002ae62a"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_branch_adapter.py",
+      "bytes": 15860,
+      "sha256": "4ab638a929cb9aae88cafc7708d7ce202b1a07c50e52bf9f2de38e6b69ee0934"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_checkpoint.py",
+      "bytes": 10683,
+      "sha256": "24f3b49bb0c01b55352a1ee69cd64a394f2d87fbe7ca43dc06de0d69a1922abf"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_qualification.py",
+      "bytes": 11990,
+      "sha256": "f85ddef448a470564001bb74e5dc225ada73566ad2010ad6b5f77fc99cfcfe18"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_qualification_cloud.py",
+      "bytes": 12437,
+      "sha256": "736c703ac5502234b39887540b8eeaf8df51a7bb3c0ed88ac598855e872c966e"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_qualification_worker.py",
+      "bytes": 7166,
+      "sha256": "a9c81923f670868db5d2b230de47137f97e839bb2c20ff63108bfa4d2c7aea22"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/qualification_process.py",
+      "bytes": 9054,
+      "sha256": "69256043b9e0b44225341251e5f0c4df5976d369ef3885281cd3d0f98c35f3b2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/sequence_protocol.py",
+      "bytes": 9280,
+      "sha256": "5159f4ef43cae8e7cff3fcaaf72f662c3006ecc7626de49b8e304f0f9114e431"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_input_staging.py",
+      "bytes": 6369,
+      "sha256": "5abdc811c1d7f8eeab06db4558ab9e9d542f2f616a191134b8b2f31a6932cb8f"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_003/source/native_manifest_resolver.py",
+      "bytes": 5272,
+      "sha256": "8723b78a353072d2c45b5cb26863878c95cabc376087a2ddd932e4bef53ae96c"
+    }
+  ],
+  "original_source_freeze": {
+    "sha256": "97737c2f740482a4a276b00c54616da47219ff11c656bec77dcfc789ea7d290b",
+    "binding": "ad535940bd6c10a25af87bf4291f2705395d31038bac66d5f48ce779fc6bc637"
+  },
+  "source_admission_sha256": "59ca584a6fcf4dbaf3cc26ec7121ee2938a768012140ddfac8bf1ee2baace224",
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "pending_before_launch": [
+    "Verify new003operator identity andoriginalscience/budgetequivalence",
+    "ActualfreshGPUquota andexistingDrive destination admission"
+  ],
+  "qualification_only": true,
+  "native_qualified": false,
+  "new_method_claim": false,
+  "automatic_replay": false,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "input_staging_qualification": {
+    "run_id": "ab_a_next_a2_input_staging_20261114_001",
+    "kernel_id": 144898823,
+    "version": 1,
+    "derivative_sha256": "5abdc811c1d7f8eeab06db4558ab9e9d542f2f616a191134b8b2f31a6932cb8f",
+    "durable_archive": {
+      "name": "doastra_ab_a_next_a2_input_staging_20261114_001_8843fdbda7cec2a1.tar.gz",
+      "bytes": 34760,
+      "sha256": "8843fdbda7cec2a12974135639c15005274dc953dae4d9647ea2b45fe235e3e4",
+      "file_id": "1u7QRbrulJlHRI_TGOF3zrlNtPjDgbkxN",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    }
+  }
+}

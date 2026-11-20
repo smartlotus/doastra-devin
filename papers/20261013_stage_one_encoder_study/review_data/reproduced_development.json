@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "development_local_pilot.json": {
+      "base": {
+        "recovery": {
+          "successes": 0,
+          "n": 4
+        },
+        "retention": {
+          "successes": 2,
+          "n": 2
+        }
+      },
+      "ungated": {
+        "recovery": {
+          "successes": 4,
+          "n": 4
+        },
+        "retention": {
+          "successes": 1,
+          "n": 2
+        }
+      },
+      "gated": {
+        "recovery": {
+          "successes": 2,
+          "n": 4
+        },
+        "retention": {
+          "successes": 2,
+          "n": 2
+        }
+      }
+    },
+    "development_factor_pilot.json": {
+      "harddemo": {
+        "recovery": {
+          "successes": 4,
+          "n": 4
+        },
+        "retention": {
+          "successes": 2,
+          "n": 2
+        }
+      },
+      "softself": {
+        "recovery": {
+          "successes": 1,
+          "n": 4
+        },
+        "retention": {
+          "successes": 2,
+          "n": 2
+        }
+      },
+      "hardself": {
+        "recovery": {
+          "successes": 4,
+          "n": 4
+        },
+        "retention": {
+          "successes": 2,
+          "n": 2
+        }
+      }
+    }
+  },
+  "scope": "36 actual known-state continuations;historical soft/demo reused explicitly,not six extra repeats;not independent confirmation or population rates"
+}

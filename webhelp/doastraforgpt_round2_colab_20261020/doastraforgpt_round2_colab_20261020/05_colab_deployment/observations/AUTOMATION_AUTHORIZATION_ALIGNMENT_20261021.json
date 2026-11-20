@@ -1,0 +1,25 @@
+{
+  "status": "EXISTING_HEARTBEAT_AUTHORIZATION_TEXT_ALIGNED_AND_READBACK_VERIFIED",
+  "automation_id": "colab",
+  "observed_at_utc": "2026-10-21 01:26:13 UTC",
+  "prompt_sha256": "333ed7bcf7d8c7ee0ec8d61a7dbfcefbc005eb974082bb5316ba0395356b891c",
+  "unchanged_fields": [
+    "id",
+    "kind",
+    "name",
+    "status",
+    "rrule",
+    "target_thread_id"
+  ],
+  "amendments": [
+    "SmolVLA direct cloud launch supersedes prior cloud manual-only restriction; no unrelated local auto-start",
+    "Do not recreate old mainline heartbeat deleted by its owner",
+    "Record direct human message authority for all five related owners",
+    "Use current inventory and owner bindings rather than stale endpoint examples"
+  ],
+  "cloud_controls": 0,
+  "new_automations": 0,
+  "new_start_messages": 0,
+  "reason": "User directly requested SmolVLA original owner configure Colab and train; existing monitor must not apply obsolete stop scope",
+  "actual_server_or_chat_check_this_turn": false
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "doastra.public.runtime.binding.v1",
+  "observed_at_utc": "2026-10-21T11:06:55.825744+00:00",
+  "status": "M2_SINGLE_CPU_ALLOCATION_AND_CONTROLLER_VERIFIED_DEPLOYMENT",
+  "resource_sample_epoch": 1792580783.3675737,
+  "balance_CU": 194.8468034875377,
+  "account_rate_CUh": 0.08,
+  "assignments": [
+    {
+      "endpoint": "m-s-kkb-ass1c1-ag3730ih4hab",
+      "hardware": "STANDARD_CPU",
+      "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "alias": "pusht-mainline-m2-collect-cpu-20261021",
+      "stage": "DEPLOYMENT_LIVE_T1_AND_ROOT_NOT_YET_CONFIRMED",
+      "allocation_epoch": 1792580632.5427234,
+      "hard_deadline_epoch": 1792595032.5427234,
+      "controller_pid": 47216,
+      "controller_created_utc": "2026-10-21T11:04:39.5415330Z"
+    }
+  ],
+  "controller_actual_CIM_identity": "PID47216/python.exe/create2026-10-21T11:04:39Z matches owner",
+  "controller_bootstrap_log": "M2_BOOTSTRAP_START; no traceback observed in tail",
+  "allocation_evidence": {
+    "path": "reports/pusht_m2_collect_20261021/ALLOCATION.json",
+    "sha256": "13f4863c4ade00cc161f338cb787b836ad7239e1839c4c4615f228866b7ef8ba"
+  },
+  "controller_evidence": {
+    "path": "reports/pusht_m2_collect_20261021/CONTROLLER_DISPATCH.json",
+    "sha256": "e28c8e33551c85b4cb214f448a583fe7767f4abc6e4c18a98746c53cdab222e3"
+  },
+  "contract_id": "6e5228f4004a41b61f1b4a76f76f1435193396a8f751d2a0dcdf656652dc7b32",
+  "live_T1_provider_A_gate": "NOT_YET_CONFIRMED",
+  "scientific_root_opened": "NOT_YET_CONFIRMED",
+  "formal_training": false,
+  "local_Windows_WSL_network_dependency": true,
+  "not_a_new_five_line_poll": true
+}

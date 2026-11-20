@@ -1,0 +1,3 @@
+# Numerical records
+
+Run `python reproduce_counts.py` with Python and NumPy. The script reconstructs the new event-level claims, primary paired intervals and record counts. It does not reopen NPZ files; the separate author-side scripts and raw-source manifests document those audits. F4 rows remain in the source event table but are explicitly excluded from this manuscript. Original trajectories stop under the original task criterion, which limits stricter-threshold sensitivity. These are 4,200 valid records in distinct strata, not 4,200 independent roots. Stage 1 of RSS 2027 does not accept supplementary material; this package is for author verification and possible later sharing.

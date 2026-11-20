@@ -1,0 +1,38 @@
+{
+  "schema": "readout-formal-pilot-contract-draft-v1",
+  "status": "DRAFT_NOT_LAUNCHABLE",
+  "execution_enabled": false,
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; formal launch still requires executable-entry verification",
+  "question": "Under one fixed GN computation graph, does task-trained versus fixed-random backbone utility interact with GAP versus spatial readout package on complete-task control?",
+  "cells": [
+    {"origin": "task", "readout": "GAP"},
+    {"origin": "task", "readout": "spatial"},
+    {"origin": "random42001", "readout": "GAP"},
+    {"origin": "random42001", "readout": "spatial"}
+  ],
+  "paired_head_seeds": [6101, 6102],
+  "readout_seed": 106101,
+  "train_split": {"trajectories": 24, "windows": 945},
+  "validation_split": {"trajectories": 4, "windows": 223, "selection": "diagnostic only; never optimize or select on final confirmation"},
+  "development_pool": {"initial_states_per_model": 20, "models": 8, "rollouts_total": 160, "is_confirmation": false},
+  "training": {"updates_per_cell_and_head": 3000, "total_optimizer_updates": 24000, "batch_size": 64, "dtype": "float32", "backbone": "frozen", "readout_and_head": "new initialization per paired seed"},
+  "behavior": {"mode": "h6", "executed_actions": 6, "max_steps": 1000, "success_dxy_m": 0.015, "success_yaw_deg": 5.0, "valid_episode_required": true},
+  "budgets": {
+    "cache_validation_checkpoint_s": 1200,
+    "optimization_s": 4800,
+    "development_rollouts_validation_reporting_s": 4800,
+    "package_activity_s": 10800,
+    "persistent_output_bytes": 8589934592,
+    "reused_cache_bytes": 567898731,
+    "free_disk_guard_bytes": 1073741824
+  },
+  "checkpoint": {"training_every_updates": 500, "training_every_seconds": 600, "rollout_granularity": "one completed episode", "atomic_commit": true, "required_state": ["model", "optimizer", "scheduler_or_scaler_if_present", "cpu_rng", "cuda_rng", "sampler_cursor", "contract_hash", "input_hashes"], "cpu_one_step_fixture": "reports/readout_checkpoint_fixture_20261017/RESULT.json", "nonempty_optimizer_state_verified": true},
+  "exhaustion": {"status": "INCOMPLETE", "retain_artifacts": true, "do_not_label_scientific_failure": true, "do_not_expand_budget_in_place": true},
+  "required_before_launch": [
+    "formal training and rollout entry points exist and are bound to this contract",
+    "source/input manifest and checkpoint identity verification pass",
+    "capacity/MAC package interaction is reported explicitly",
+    "candidate and development selection rule are frozen before any disjoint confirmation pool opens"
+  ],
+  "direction_four": {"status": "CONDITIONAL_UNEXECUTED", "minimum_preparation": "relation-head versus capacity-matched MLP after credible development signal and mechanism rationale", "generative_head_trigger": "same-observation action branching evidence"}
+}

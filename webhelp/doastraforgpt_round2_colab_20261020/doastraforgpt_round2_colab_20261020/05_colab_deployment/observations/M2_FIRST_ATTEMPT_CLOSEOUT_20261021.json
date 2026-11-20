@@ -1,0 +1,57 @@
+{
+  "schema": "doastra.public.closeout.observation.v1",
+  "observed_at_utc": "2026-10-21T11:18:04.763716+00:00",
+  "task_id": "M2_COLLECT",
+  "status": "CONSUMED_RELEASED_PRE_T1_BUDGET_READ_ERROR_ZERO_NEW_ROOTS",
+  "endpoint": "m-s-kkb-ass1c1-ag3730ih4hab",
+  "allocation_epoch": 1792580632.5427234,
+  "release_confirmed_epoch": 1792581125.503112,
+  "actual_lease_seconds": 492.9603886604309,
+  "baseline_CU_preserved": 194.8468034875377,
+  "precise_own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "outcomes": {
+    "QUALIFIED": 99,
+    "LABEL_FAIL": 8,
+    "RESOURCE_CENSORED": 5,
+    "UNKNOWN": 1,
+    "NOT_RUN": 47
+  },
+  "opened_new": 0,
+  "committed_new": 0,
+  "new32_NOT_RUN": 32,
+  "formal_updates": 0,
+  "failure": "ValueError on budget-json CLI nonzero; root cause of transient command failure UNKNOWN",
+  "cap_reached": "NOT_ESTABLISHED",
+  "live_T1_qualification": "NOT_REACHED",
+  "A_gate": "NOT_REACHED",
+  "official_resource_sample": {
+    "observed_epoch": 1792581433.9758515,
+    "balance_CU": 194.84158770278182,
+    "account_rate_CUh": 0,
+    "assignments": []
+  },
+  "refs": {
+    "ALLOCATION.json": {
+      "path": "reports/pusht_m2_collect_20261021/ALLOCATION.json",
+      "sha256": "13f4863c4ade00cc161f338cb787b836ad7239e1839c4c4615f228866b7ef8ba"
+    },
+    "CONTROLLER_EXIT.json": {
+      "path": "reports/pusht_m2_collect_20261021/CONTROLLER_EXIT.json",
+      "sha256": "4b1bd2868d2fd862a201e03e8ab2d7f33e591ce5a069258eb04187c98f25311d"
+    },
+    "RESULT.json": {
+      "path": "reports/pusht_m2_collect_20261021/RESULT.json",
+      "sha256": "a538a9d8e001600f55cd08d099b2b1fbc4ce60ad45ff56f3c13a92dab8aaa12c"
+    },
+    "OWNER_EXIT.json": {
+      "path": "reports/pusht_m2_collect_20261021/OWNER_EXIT.json",
+      "sha256": "edd4a615d51a9edd0bcd18d11ea887b53ab1855c58f45cf1c6d8a556d2f2a613"
+    },
+    "BUDGET_READ_FAILURE_REPRO.json": {
+      "path": "reports/pusht_m2_collect_20261021/BUDGET_READ_FAILURE_REPRO.json",
+      "sha256": "5d900e2a38161e09af3241c0d9424f35330af6618d6e0bf657293caf0af97cef"
+    }
+  },
+  "no_reuse_original_ticket": true,
+  "new_R1_resource_scope": "R0 exact one additional attempt after source/tests/fullpayload ready; no empty allocation"
+}

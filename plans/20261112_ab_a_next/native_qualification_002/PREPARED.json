@@ -1,0 +1,117 @@
+{
+  "status": "PREPARED_NOT_RESOURCE_BOUND_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_native_20261113_002",
+  "ref": "lotus30/doastra-ab-a-next-a2-native-20261113-002",
+  "binding": "849b2e026ab6b01f7a33467e8f97eae6e2968841e0253cebaf19aa339ddc7ec6",
+  "supersedes": "native_qualification_001 unsubmitted draft97c62e7a;current comparison also pins query nonce/input/feature and terminal policy/ambient RNG identities. No provider effect or native work replay.",
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 229082,
+    "sha256": "e5f585fe427076468ddd4a6c5ad679008a09a38e68d09bdee3517983f10e816c"
+  },
+  "spec": {
+    "name": "SPEC.json",
+    "bytes": 45455,
+    "sha256": "77eb90747f53340c3f45a676295c5160ae9002ec60b9a7da4b8ed04dba8c338f"
+  },
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 1560,
+  "dataset_sources": [
+    "lotus30/doastra-ab-a-g05-teacher-input-20261107-001/2",
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1",
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+    "lotus30/doastra-ab-a-fte-heads-20261110-001/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-fte-parity-20261110-001/1",
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "limits": {
+    "controls": 288,
+    "physics_steps": 14400,
+    "resets": 0,
+    "renders": 328,
+    "restores": 40,
+    "active_queries": 24,
+    "shadow_queries": 0,
+    "optimizer_updates": 0,
+    "capture_controls": 0,
+    "branch_controls": 288,
+    "initial_controls": 0
+  },
+  "active_seconds_cap": 1500,
+  "finalization_seconds_cap": 60,
+  "resource_bound": false,
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/sequence_protocol.py",
+      "bytes": 9280,
+      "sha256": "5159f4ef43cae8e7cff3fcaaf72f662c3006ecc7626de49b8e304f0f9114e431"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/native_checkpoint.py",
+      "bytes": 10683,
+      "sha256": "24f3b49bb0c01b55352a1ee69cd64a394f2d87fbe7ca43dc06de0d69a1922abf"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/native_branch_adapter.py",
+      "bytes": 15860,
+      "sha256": "4ab638a929cb9aae88cafc7708d7ce202b1a07c50e52bf9f2de38e6b69ee0934"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/historical_source_bridge.py",
+      "bytes": 4534,
+      "sha256": "48869088fb558723a5ffa48695dafd6b7b456be492bcd00a5987d746002ae62a"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/native_qualification.py",
+      "bytes": 11990,
+      "sha256": "f85ddef448a470564001bb74e5dc225ada73566ad2010ad6b5f77fc99cfcfe18"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/qualification_process.py",
+      "bytes": 9054,
+      "sha256": "69256043b9e0b44225341251e5f0c4df5976d369ef3885281cd3d0f98c35f3b2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/native_qualification_worker.py",
+      "bytes": 7166,
+      "sha256": "a9c81923f670868db5d2b230de47137f97e839bb2c20ff63108bfa4d2c7aea22"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/native_qualification_cloud.py",
+      "bytes": 12400,
+      "sha256": "bfde47d86e75824f2f3bfdc1c3c1a00089d4c5b59012f3ee7993ac7ab1497257"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/native_qualification_002/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    }
+  ],
+  "original_source_freeze": {
+    "sha256": "97737c2f740482a4a276b00c54616da47219ff11c656bec77dcfc789ea7d290b",
+    "binding": "ad535940bd6c10a25af87bf4291f2705395d31038bac66d5f48ce779fc6bc637"
+  },
+  "source_admission_sha256": "59ca584a6fcf4dbaf3cc26ec7121ee2938a768012140ddfac8bf1ee2baace224",
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "pending_before_launch": [
+    "Accept actual KaggleCPU OS-process rehearsal",
+    "Review exact combined source and complete native dispatch/archive validator",
+    "Verify actual freeGPU quota and destination,then resource-bind this finite qualification"
+  ],
+  "qualification_only": true,
+  "native_qualified": false,
+  "new_method_claim": false,
+  "automatic_replay": false,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112"
+}

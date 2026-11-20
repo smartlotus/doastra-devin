@@ -1,0 +1,70 @@
+{
+  "schema": "privileged-reference-synchronized-visual-capture-v1",
+  "status": "DRAFT_NOT_FROZEN_NOT_AUTHORIZED",
+  "launch_authorized": false,
+  "automatic_downstream": false,
+  "purpose": "Create student-observable synchronized RGB/joint/action receipts for the two closed development recovery witnesses, without treating them as independent confirmation.",
+  "source_run": "runs/privileged_native_cut_feasibility_20261015",
+  "source_contract_digest": "3ccbff420b7a6e7332abbf2e2ad503121f183ae74dea6cab09e22fce007d24f5",
+  "replay_mode": "FIXED_SAVED_LIVE_ACTION_SEQUENCE_ONLY",
+  "search_enabled": false,
+  "new_states": 0,
+  "student_training_updates": 0,
+  "teacher_queries": 0,
+  "cases": [
+    {
+      "case_key": "6101|recovery|2161015004",
+      "cut_step": 360,
+      "saved_controls": 130,
+      "saved_case_arrays_sha256": "fcadde38014c83f04154a8e4428fb323b479c3b1b88983a78dce6136e1513e95",
+      "saved_case_receipt_sha256": "27c1c8c9c5be90c5671cad414a9f975a88ab2bc1951361870c41f31329cb6f4b"
+    },
+    {
+      "case_key": "6102|recovery|2161015008",
+      "cut_step": 300,
+      "saved_controls": 36,
+      "saved_case_arrays_sha256": "ee9ab80f5e82335cbd3e68586f513b37ea0046fa062505908454b5ad186ef122",
+      "saved_case_receipt_sha256": "354bdb72810a541dd3aa9e3231f4bb5888497c7510a6d3cf19debca3c58fb9f2"
+    }
+  ],
+  "student_input_contract": {
+    "cam_top": "uint8 (n+1,224,224,3)",
+    "cam_side": "uint8 (n+1,224,224,3)",
+    "joint_state": "float32 (n+1,5)",
+    "action_xy": "float32 (n,2)",
+    "integration": "finite (n+1,130)",
+    "camera_hashes": "SHA-256 per frame for both cameras",
+    "h6_label": "six executed actions aligned to the same trajectory and normalization"
+  },
+  "qualification_stop_conditions": [
+    "missing camera frame or camera hash",
+    "camera/joint/action timestamp mismatch",
+    "native initial state, model state or RNG mismatch",
+    "action differs from the frozen saved sequence",
+    "planned or trial-only action appears as an executed H6 label",
+    "nonfinite data, wrong dtype/shape or action outside the registered box",
+    "unknown interrupted work or resource cap exhaustion"
+  ],
+  "proposed_planning_ceilings_not_authority": {
+    "qualification_controls": 12,
+    "replay_controls_expected": 166,
+    "replay_controls_contingency": 166,
+    "total_live_control_attempts": 344,
+    "camera_frames_per_view": 336,
+    "native_restores": 4,
+    "backend_initializations": 4,
+    "worker_seconds": 1200,
+    "trial_controls": 0,
+    "new_resets": 0,
+    "rationale": "Planning ceiling is based on the closed run's 166 live controls and 451.172 seconds, with a bounded replay contingency. It is a proposal only; actual camera throughput and safe cap must be measured before any freeze."
+  },
+  "required_outputs": [
+    "per-step cam_top/cam_side arrays and hashes",
+    "float32 joint/action arrays and native integration",
+    "fixed-sequence replay receipt",
+    "qualification audit with every stop reason",
+    "source-generation and camera/GPU/wall-clock ledger",
+    "no automatic training or dataset admission"
+  ],
+  "authorization_boundary": "Only offline contract/schema preparation is currently authorized. Native replay, camera capture, GPU rendering, new data, training and evaluation require a new explicit human launch instruction and a frozen contract."
+}

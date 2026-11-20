@@ -1,0 +1,139 @@
+"""Strict manifests and non-overwriting archive staging. Standard library only."""
+import hashlib
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath, PureWindowsPath
+import shutil
+import tarfile
+import uuid
+
+SCHEMA = "doastra.round2.portable.v1"
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def digest(value):
+    return hashlib.sha256(canonical(value).encode("utf8")).hexdigest()
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda: f.read(1024**2), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def relative(value):
+    if not isinstance(value, str) or not value or "\\" in value or ":" in value:
+        raise ValueError("Non-portable path: " + str(value))
+    p = PurePosixPath(value)
+    if p.is_absolute() or PureWindowsPath(value).drive or ".." in p.parts or p.as_posix() != value:
+        raise ValueError("Unsafe relative path: " + value)
+    return p
+
+
+def inside(root, value):
+    root = Path(root).resolve()
+    p = root.joinpath(*relative(value).parts)
+    p.resolve().relative_to(root)
+    current = p
+    while current != root:
+        if current.is_symlink():
+            raise ValueError("Symlink path")
+        current = current.parent
+    return p
+
+
+def atomic(path, value, replace=False):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name("." + path.name + "." + uuid.uuid4().hex + ".tmp")
+    try:
+        with temp.open("x", encoding="utf8") as f:
+            f.write(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        if replace:
+            os.replace(temp, path)
+        else:
+            with path.open("xb") as out, temp.open("rb") as src:
+                shutil.copyfileobj(src, out)
+                out.flush()
+                os.fsync(out.fileno())
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def verify(root, manifest=None):
+    root = Path(root).resolve()
+    m = read(root / "manifest.json") if manifest is None else manifest
+    if m.get("schema") != SCHEMA:
+        raise ValueError("Unknown manifest schema")
+    if m.get("contract_id") != digest({k: v for k, v in m.items() if k != "contract_id"}):
+        raise ValueError("Contract digest differs")
+    assets = m.get("assets")
+    if not isinstance(assets, list) or not assets:
+        raise ValueError("Nonempty content-addressed assets required")
+    paths = set()
+    for a in assets:
+        rel = a["relative_path"]
+        relative(rel)
+        if rel == "manifest.json" or rel in paths:
+            raise ValueError("Duplicate/self-referential asset")
+        paths.add(rel)
+        p = inside(root, rel)
+        if not p.is_file() or p.stat().st_size != a["size_bytes"] or sha(p) != a["sha256"]:
+            raise ValueError("Missing or changed asset: " + rel)
+    return m
+
+
+def stage(archive, expected_sha, destination, max_bytes=40 * 1024**3, max_members=100000):
+    archive, destination = Path(archive), Path(destination)
+    if len(expected_sha) != 64 or any(c not in "0123456789abcdef" for c in expected_sha):
+        raise ValueError("Invalid archive SHA256")
+    if sha(archive) != expected_sha:
+        raise ValueError("Archive SHA256 mismatch")
+    if destination.exists():
+        raise FileExistsError("Use a new explicit staging directory")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive, "r:*") as tf:
+        seen, members, total = set(), [], 0
+        for item in tf:
+            relative(item.name)
+            if item.name in seen or not (item.isfile() or item.isdir()) or item.size < 0:
+                raise ValueError("Duplicate, link or special archive member: " + item.name)
+            seen.add(item.name)
+            members.append(item)
+            total += item.size
+            if len(members) > max_members or total > max_bytes:
+                raise ValueError("Archive capacity bound exceeded")
+        if shutil.disk_usage(destination.parent).free < total + 1024**3:
+            raise ValueError("Insufficient staging disk reserve")
+        temp = destination.with_name("." + destination.name + "." + uuid.uuid4().hex)
+        temp.mkdir()
+        for item in members:
+            p = inside(temp, item.name)
+            if item.isdir():
+                p.mkdir(parents=True, exist_ok=True)
+            else:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                with tf.extractfile(item) as src, p.open("xb") as out:
+                    shutil.copyfileobj(src, out)
+        verify(temp)
+        temp.rename(destination)
+    return destination
+
+
+def positive(value, name):
+    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise ValueError("Positive finite observed value required: " + name)
+    return value
+

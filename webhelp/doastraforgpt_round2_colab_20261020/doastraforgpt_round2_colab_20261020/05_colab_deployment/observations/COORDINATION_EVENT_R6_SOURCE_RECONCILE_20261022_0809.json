@@ -1,0 +1,14 @@
+{
+  "schema": "doastra.colab.admission_event.v1",
+  "observed_at_utc": "2026-10-22T00:09:36.875191+00:00",
+  "observed_at_beijing": "2026-10-22T08:09:36.875191+08:00",
+  "task": "PUSHT-MIN-TRAIN-R6",
+  "old_contract_id": "71f7d3f0e0f1495ac2755cd66bc0da5c4ca4f6e882e1bb4133fe4ab9da797615",
+  "old_contract_status": "LOCAL_SUPERSEDED_PREALLOCATION_SOURCE_DRIFT_NO_TICKET",
+  "source_mismatch_path": "scripts/colab_maintenance_20261021/execution/b1_windows_v1/transport.py",
+  "contract_sha256": "59da133708bbdc3180f2f34836ef0db3229dd6f58daae7653ea7836802f18634",
+  "current_sha256": "8de18dbbb64b97af8bd6ae8b6f60464505de68a08180aef7689cc312ce67c6ef",
+  "owner_plan": "snapshot exact old transport bytes into mainline-owned host_transport_r6.py; freeze new CID and ready packet; rerun affected six local cases",
+  "new_ticket_created": false,
+  "assignment_calls": 0
+}

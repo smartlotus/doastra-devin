@@ -1,0 +1,366 @@
+{
+  "schema": "l1-visual-shift-executable-v3",
+  "status": "EXECUTABLE_BOUND_NO_LAUNCH",
+  "execution_enabled": false,
+  "research_track": "L1",
+  "protocol": "l1-visual-shift-pilot-v3",
+  "design_source": "webhelp/r6/NEXT_CANDIDATE_CHARTER_AFTER_P0.md",
+  "plan": "plans/20260928_visual_shift/LOCAL_RESEARCH_PLAN.md",
+  "purpose": "Two-arm matched comparison of one training-only whole-image translation on the fixed 24-demonstration pool. Control and treatment share data, train-only statistics, sample stream, initial parameters and the 5000-update recipe; the treatment adds only the fixed 8-pixel replicated-pad crop with p=0.5 and a private checkpointed RNG. Evaluation never augments.",
+  "data": {
+    "training_demo_count": 24,
+    "training_ids_source": "runs/n9_spatial_response_5703c375964a/TRAINING_SUPPORT_AUDIT.json",
+    "bundle": "runs/l1_visual_shift_v3_prepare_20260929/bundle24.json",
+    "bundle_sha256": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+    "training_ids": [
+      "02246c74338b6203bc7931891fe66bba902e8ae6a1478813b30d393c64be6570",
+      "0443aa5ae323cd9e1a4475545a7d3d6bf14186c2550c5c17a5f6042e7993a752",
+      "08206d0e630c4b992e4d41a3baca8838814e08e5ae4db0e832ec65f8b11202c0",
+      "132e06033bcae7d4bbe68f02b06936403874d0ab15090bd1cf1e4bea67013f46",
+      "2b8a3ab6faa6eae1f28328519127c2318da0fd94b095e2d4d57ff2daf05e0f78",
+      "2e8f51a79876d2a0a7caa95fd978a4903b6b9b9472ec3a0f78ef3622472cb01e",
+      "3a11c2a59ad99a665d1327515b31e8445a40a74a364bb42c26fb88e9c98d581c",
+      "3df22a62f47b68e70f4011ec4ed6282d708bf727be999e63c3c29efcbdcec993",
+      "44f2e0b411830005742cb72b1be60df7f4fb038a5bbd4954668d2b697958e81b",
+      "563162a44d7fcf514e22c99dbc25d12fa05bb2dc078c56153c2f53727a6b0c8f",
+      "67a6a4a99b5dd198088efec7f0b8255593d93cc490305f086503153c6e310bfe",
+      "7753e4e4d1a274d0a075c021b9c90b50e79ca706af407014f80d4a996c2be5ec",
+      "7abfdc6855a11ff08a66878a1083446d83be57436eba4bca45340e98786c8507",
+      "7b81e534d4bcc06080df67ea5297fa4efa55c853a4fe157b7f5a267af85ed505",
+      "846f6964947f3d46c90652b21b33b0d8180ddd26b9b74e0ccc4dc59ccc9e5a2b",
+      "9a125ffd55e25ae281749f89ffcb4e8dac8afb79eff8c812e5bd4e331710069b",
+      "9e82d23d9027160430db148e584f0b1f845d103c2ab3c736b41aeefb862510b1",
+      "a63c5c00c330dbb93c32df74ecfb586bd10a2cf878560deaad5135fa5fdfe7b4",
+      "b47e44e78e30627fda8881589d197948f6b0236d202b75399994f11f152db796",
+      "b7a2aee0bc16ba001cd1aef2f3413ea7814b02be39e68f6a2d20d64362fa9ec6",
+      "cc641c6e19ed5d827cc8fed1c04b687702f46240e18b2dd3e5dee95a8a0dbc4d",
+      "d251acc1f74285a25b4119ecc44598fd1cd0f480669d36e3282ab438feb61ba7",
+      "d84fe4f0d12a83bb4b161e33385a099f431b346abb77b39f47548d8a48c54afa",
+      "f3a1ee33790391809157d992d250ea88c697fbbca6b87890bc46fac1a69f2672"
+    ],
+    "new_expert_attempts": 0,
+    "historical_data_pools": 1,
+    "new_independently_generated_cohorts": 0,
+    "validation_ids": [
+      "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8",
+      "57b6269b9a0e0905da07f6581e5382007ec8b84345c16a4d2ae4f767ee38ae89",
+      "97b5ceb682d9990600261dfb3e55e1e9d75c769e3f54754dc9866e146bbfe35c",
+      "b4e2a9b1672e8b67712402002dfc1ab545945c4123acb31c816c11ba119417ec",
+      "c1e12d6f5aea23c259992e72b3c8b6e274fc16e948b3723b11194033fe3cc227"
+    ],
+    "validation_role": "the registered home/target validation episodes of the same bundle, used only by the inherited trainer's validation_l1 diagnostic with no checkpoint or recipe choice",
+    "selection_rule": "configs/student.json n=20 and group-selection fields are NOT used for membership",
+    "statistics": "train-only state/action normalization from the 24 training ids; image statistics are the registered ImageNet per-channel constants and are never refitted on augmented images",
+    "statistics_scope": "exactly the 24 declared training IDs",
+    "statistics_scope_sha256": "da5618fc4522308c4d43ce5e412c4dfc79589dc144979299c38edc6455ecd509",
+    "prior_bundle": "runs/student_campaign_20260910_095428_89133ce2/prepare/bundle.json",
+    "prior_bundle_sha256": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667"
+  },
+  "training": {
+    "updates": 5000,
+    "microbatch": 4,
+    "accumulate": 4,
+    "optimizer": "Adam",
+    "lr": 0.0001,
+    "weight_decay": 1e-06,
+    "clip": 10,
+    "warmup": 500,
+    "schedule_denominator": 5000,
+    "checkpoint_every": 1000,
+    "selection": "final_step_005000",
+    "precision": "float32",
+    "act_mode": "act_a0",
+    "n_action_steps": 6,
+    "temporal_ensemble": null,
+    "chunk_size": 16,
+    "initialization": "imagenet_backbone_random_policy",
+    "backbone": "resnet18",
+    "pretrained_backbone_weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "hours_per_job": 8,
+    "shared_within_seed_pair": [
+      "bundle and all 24 training ids",
+      "train-only normalization statistics",
+      "image normalization constants",
+      "sample-index stream (seed + 10000)",
+      "initial parameter hash (identical optimizer seed across arms)",
+      "optimizer, schedule, clipping, accumulation and float32",
+      "inherited non-spatial preprocessing and processors"
+    ],
+    "treatment_only_difference": "the fixed visual-shift operator applied between the /255 CHW batch conversion and image normalization",
+    "validation_cells": [
+      "home"
+    ],
+    "contract_version": "student-contract-v3",
+    "checkpoint_selection": {
+      "rule": "final_step_005000",
+      "validation_best": "forbidden",
+      "reason": "the v1 checkpoint rule is retained so the correction is an execution repair, not a new scientific question",
+      "forbidden": [
+        "per-model selection by closed-loop outcome",
+        "validation-best on the unit-inconsistent v1 metric",
+        "adopting the v2 rule as a bug fix"
+      ]
+    }
+  },
+  "optimizer_seeds": [
+    4407,
+    4408,
+    4409
+  ],
+  "evaluation_windows": [
+    {
+      "seed_pair": 1,
+      "seed_base": 150600,
+      "count": 100
+    },
+    {
+      "seed_pair": 2,
+      "seed_base": 150700,
+      "count": 100
+    },
+    {
+      "seed_pair": 3,
+      "seed_base": 150800,
+      "count": 100
+    }
+  ],
+  "model": {
+    "policy": "act",
+    "template_config": "lerobot ACT template config loaded by spatial.student_train.make_student from the read-only source tree (previously recorded as the ACT pre-trained model directory config.json)",
+    "image_inputs": {
+      "cam_top": [
+        3,
+        224,
+        224
+      ],
+      "cam_side": [
+        3,
+        224,
+        224
+      ]
+    },
+    "state_input": [
+      5
+    ],
+    "action_output": [
+      2
+    ],
+    "preprocessor_steps": [
+      "RenameObservationsProcessorStep(rename_map={})",
+      "AddBatchDimensionProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep(MEAN_STD)"
+    ],
+    "postprocessor_steps": [
+      "UnnormalizerProcessorStep(action)",
+      "DeviceProcessorStep(cpu)"
+    ],
+    "normalization": {
+      "VISUAL": "MEAN_STD",
+      "STATE": "MEAN_STD",
+      "ACTION": "MEAN_STD"
+    },
+    "image_stats": "registered ImageNet per-channel mean/std constants, shared by both arms and never refitted on augmented images",
+    "stochastic_processor_steps_present": false,
+    "transform_path_note": "The complete path is cached uint8 HWC npy -> transpose CHW and /255 in CachedDataset.batch -> training-only visual shift (treatment only) -> NormalizerProcessorStep MEAN_STD -> ACT backbone FrozenBatchNorm ResNet18. No resize, crop or random transform exists in the processor chain, the backbone or policy.forward."
+  },
+  "arms": [
+    "C",
+    "T"
+  ],
+  "augmentation": {
+    "arm": "T",
+    "training_only": true,
+    "probability_per_sample": 0.5,
+    "shared_enable_across_cameras": true,
+    "pad_pixels": 8,
+    "padding": "replicate",
+    "offset_range_inclusive": [
+      -8,
+      8
+    ],
+    "offsets_per_camera_when_enabled": 289,
+    "camera_offsets": "independent",
+    "history_offsets": "shared_per_camera",
+    "crop_origin": "[pad+dy, pad+dx]",
+    "output_hw": [
+      224,
+      224
+    ],
+    "output_dtype": "float32",
+    "input_domain": "[0,1]_float32_CHW",
+    "placement": "after_255_chw_conversion_before_the_single_preprocessor_pass_applied_in_training",
+    "rng": "numpy.random.Generator(PCG64) seeded from a protocol-bound digest",
+    "rng_seed_derivation": "int(sha256(json([\"l1-visual-shift-augmentation\", protocol_digest, arm, optimizer_seed]))[:16], 16)",
+    "rng_private": true,
+    "rng_checkpointed": true,
+    "draw_order": "one Bernoulli per sampled example; offsets are drawn only when enabled",
+    "central_region_retained": [
+      208,
+      208
+    ],
+    "not_invertible_border_loss": true,
+    "perturbs_robot_and_background": true,
+    "no_interpolation_resize_reflection_rotation": true,
+    "interpolation": "none",
+    "resize": "none",
+    "reflection_rotation": "none",
+    "evaluation_augmentation": "always_disabled",
+    "test_time_crop_averaging": "none",
+    "action_targets": "unchanged_absolute_mocap_xy"
+  },
+  "evaluation": {
+    "conditions": [
+      "home",
+      "joint_x_m020",
+      "joint_x_p020",
+      "joint_y_m020",
+      "joint_y_p020"
+    ],
+    "count_per_cell": 100,
+    "models": 6,
+    "cells": 30,
+    "episodes": 3000,
+    "max_steps": 1000,
+    "success_predicate": {
+      "distance_m": 0.015,
+      "yaw_deg": 5.0
+    },
+    "minimum_valid_per_cell": 80,
+    "augmentation_disabled": true,
+    "eligibility": "geometric initial success computed before any policy action and shared across arms within a seed pair",
+    "shared_reset_ids_within_pair": true,
+    "windows_disjoint_across_pairs": true,
+    "inference_seed_rule": "1000000 + reset_seed"
+  },
+  "screen": {
+    "mean_shifted_gain_min": 0.05,
+    "positive_pairs_min": 2,
+    "mean_home_gain_min": 0.0,
+    "all_complete_required": true,
+    "screen_type": "frozen spending screens, not significance tests or population home-noninferiority tests"
+  },
+  "analysis": {
+    "primary_estimand": "dG[k] = mean over the four shifted conditions of (rate_T - rate_C) per seed pair",
+    "protection_endpoint": "dH[k] = home_rate_T - home_rate_C per seed pair",
+    "macro_not_pooled": true,
+    "intervals": "descriptive two-sided t over the three paired effects, df=2, reported as approximate conditional summaries alongside every raw difference",
+    "forbidden": [
+      "confirmatory per-direction p-values",
+      "independent-data population claims",
+      "bootstrap promises over thousands of rollout rows",
+      "subtracting home as if it removed task difficulty"
+    ]
+  },
+  "budget": {
+    "proposed_active_hours_cap": 24,
+    "total_active_hours_cap": 24,
+    "contingency_multiplier": 1.25,
+    "evaluation_rate_before_calibration_multiplier": 2,
+    "authorization": false,
+    "forecast_formula": "1.25 * (3*T_C + 3*T_T + T_eval_C + T_eval_T + T_overhead) <= 24 hours",
+    "measured_inputs_required": true,
+    "expert_generation_hours": 0,
+    "per_job_retry_allowance": 1,
+    "retry_rule": "at most one technical retry per unchanged logical job, first technically valid completion, never the better outcome",
+    "ledger": "one campaign ledger over train_*/elapsed.json plus eval_*/elapsed.json; a timing prefix is inside its own job",
+    "enforced_per_entity": false
+  },
+  "timing": {
+    "measured_training_seconds": null,
+    "measured_evaluation_seconds": null,
+    "checkpoint_overhead_seconds": 12,
+    "prefix_updates": 100,
+    "prefix_counts_inside_its_5000_steps": true,
+    "prefix_schedule_denominator": 5000,
+    "prefix_never_shortens_total_updates": true,
+    "prefix_scientific_use": "none; a 100-update prefix produces no efficacy evidence",
+    "retrospective_anchors": {
+      "student_campaign_5000_update_jobs_seconds": [
+        1335.922,
+        1291.109,
+        1394.859,
+        1251.781,
+        1346.203,
+        2092.625,
+        1770.188,
+        1364.359,
+        1305.297
+      ],
+      "n7_act_eval_seconds_per_150_episodes": [
+        922.406,
+        970.766
+      ],
+      "derived_seconds_per_episode": 6.310573,
+      "n9_act_cell_seconds_per_100_episodes_mean": 824.9,
+      "caveat": "the N7 anchors are home-condition 150-episode cells and the N9 cells use a different checkpoint lineage; the 2x conservative evaluation scenario stays in force until the pilot measures its own jobs"
+    },
+    "prefix_authorization_required": true
+  },
+  "seed_audit": {
+    "status": "REQUIRED_BEFORE_LAUNCH",
+    "windows": [
+      [
+        150600,
+        150699
+      ],
+      [
+        150700,
+        150799
+      ],
+      [
+        150800,
+        150899
+      ]
+    ]
+  },
+  "claims": {
+    "independent_cohorts": 0,
+    "n9_is_development_evidence": true,
+    "blind_geometry_discovery": false,
+    "reopens": [
+      "none"
+    ],
+    "does_not_reopen": [
+      "P0",
+      "the six-coordinate candidate",
+      "N9",
+      "S1"
+    ]
+  },
+  "limits": [
+    "One historical data pool; three seed pairs are not three acquisition cohorts.",
+    "The intervention perturbs the pictured robot and background, so generic regularization and border effects remain alternative explanations for any gain.",
+    "A pilot answer is conditional on this dataset, recipe, transform and task; it is not a mechanisms paper or a deployment claim.",
+    "v1 evaluation windows 150000-150299 and their outcomes are already observed, so they are development evidence and v3 does not claim blindness to them",
+    "one historical data pool; three fresh seed pairs are not three acquisition cohorts",
+    "the stage 01 audit could not recover the source behind historical trainer hash 0d303a99..., so v3 makes no claim about earlier campaigns"
+  ],
+  "parent_protocol": "l1-visual-shift-pilot-v1",
+  "parent_outcome": "v1 step_005000 models retired for the efficacy claim by reports/l1_contract_audit_20260928T1947Z; weights and gates preserved",
+  "provenance": {
+    "motivated_by": "reports/l1_contract_audit_20260928T1947Z/CONTRACT_AUDIT.md",
+    "dispositions": "P-RETIRE for all six v1 models on the efficacy claim",
+    "scientific_change": "none; preprocessing repair, statistics scope, fresh identities and control repairs only",
+    "checkpoint_rule_change": "not adopted"
+  },
+  "declared_changes_vs_parent": {
+    "schema": "l1-visual-shift-executable-v3 (new executable contract)",
+    "protocol": "l1-visual-shift-pilot-v3 (new identity; v1 stays frozen)",
+    "status": "EXECUTABLE_BOUND_NO_LAUNCH",
+    "research_track": "L1 long-term track, corrected run after the stage 01 audit",
+    "parent_protocol": "names v1 as the parent so retirement is traceable",
+    "parent_outcome": "v1 is retired for the efficacy claim, preserved as engineering evidence",
+    "data": "bundle now points at the 24-ID scoped statistics file",
+    "training": "adds validation_cells, contract_version and an explicit checkpoint_selection block",
+    "augmentation": "adds the corrected placement statement; the operator itself is unchanged",
+    "optimizer_seeds": "fresh seeds 4407/4408/4409 because 4401-4403 are consumed and observed",
+    "evaluation_windows": "fresh 150600-150899 because 150000-150299 were observed in v1",
+    "budget": "adds the global ledger fields; the 24 h cap itself is unchanged",
+    "provenance": "cites the audit that motivated the change",
+    "claims": "unchanged content, restated under the new identity",
+    "limits": "states the seen-data disclosure for v1 windows and outcomes",
+    "seed_audit": "fresh windows require their own reservation check"
+  },
+  "derived_at": null
+}

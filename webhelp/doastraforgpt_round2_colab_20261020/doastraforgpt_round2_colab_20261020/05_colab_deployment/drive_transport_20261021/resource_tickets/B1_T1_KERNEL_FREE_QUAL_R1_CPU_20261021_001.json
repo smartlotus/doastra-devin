@@ -1,0 +1,84 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "B1_T1_KERNEL_FREE_QUAL_R1_CPU_20261021_001",
+  "task_id": "B1-T1-KERNEL-FREE-QUAL-R1",
+  "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "issued_at_utc": "2026-10-21T13:03:33Z",
+  "allocation_request_before_epoch": 1792588413,
+  "hardware": "CPU",
+  "machine_shape": "STANDARD",
+  "max_allocations": 1,
+  "max_lease_seconds": 900,
+  "closeout_reserve_seconds": 300,
+  "new_scope_shared_CU_cap": 0.15,
+  "new_scope_account_baseline": 193.99578898055378,
+  "no_replacement": true,
+  "replacements": 0,
+  "contract_path": "reports/branch1_t1_cloud_qualification_r1_20261021/CONTRACT.json",
+  "contract_sha256": "e5803309ee8f3ad54d262190110c57bec3b18cf6abe8e2e34aa023d33c4aa8aa",
+  "bootstrap": {
+    "bytes": 71680,
+    "sha256": "ad13c3e08cefa59bc96c33768c716f772db3c31ba3f098398b064c7fc75d11d4",
+    "members": 9
+  },
+  "workload": {
+    "events": [
+      "initial",
+      "qualification_renewal"
+    ],
+    "provider_probes_per_event": 1,
+    "scientific_roots_OPENED": 0,
+    "native_calls": 0,
+    "models": 0,
+    "training_forward": 0,
+    "optimizer_updates": 0
+  },
+  "qualification_only_not_collection_authority": true,
+  "joint_B1_B2_CU_cap": 7,
+  "global_baseline_CU": 195,
+  "global_CU_cap": 20,
+  "stop_new_global_drawdown_CU": 19,
+  "no_purchase": true,
+  "old_costs_and_attempts_preserved": true,
+  "prior_continuation_lease_seconds": 2681.996334,
+  "old_CONT100_not_reopened": true,
+  "concurrency_policy": "PROVIDER_QUOTA_ONLY",
+  "actual_inventory": {
+    "sample_epoch": 1792587752.7987447,
+    "balance_CU": 193.99578898055378,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD"
+      }
+    ]
+  },
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "budget_reservation": {
+    "current_account_rate_CUh": 0.08,
+    "additional_standard_CPU_proxy_CUh": 0.08,
+    "finite_900s_account_reserve_CU": 0.04,
+    "conservative_whole_account_drop_once": 1.0042110194462168,
+    "stage_cap_CU": 0.15,
+    "allow": true,
+    "owner_must_recheck_raw_before_assign": true
+  },
+  "provider_quota": "No available read-only hardware quota endpoint; one actual SDK assign decides admission, refusal closes scope without replacement",
+  "T0_receipt": {
+    "path": "drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+    "sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5"
+  },
+  "pre_assign": {
+    "exact_guard_alive": true,
+    "durable_uuid_and_intent_before_assign": true,
+    "private_full_SDK_response_before_alias": true,
+    "private_storage": "Actual private protection required before credential/SDK response write; on DrvFS use verified user+SYSTEM ACL, not chmod argument alone",
+    "unknown_existing_endpoint_no_claim_or_stop": true
+  },
+  "day_final_release_beijing": "2026-10-21T23:50:00+08:00",
+  "cloud_self_release": "NOT_VERIFIED_LOCAL_WINDOWS_WSL_NETWORK_REQUIRED"
+}

@@ -1,0 +1,9 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Model-side identity and exposure recorded by each stratum. Byte counts are full training-state checkpoints, not inference-active parameter counts; the retained rows are not re-measured here. The four ACT full states are 618,933,201 to 618,933,969 bytes.}\label{tab:identity}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}rr}\toprule
+Family & Recorded endpoint & Full-state bytes & Evaluation units\\ \midrule
+Retained comparison & fixed September 2026 recipes (3,000-update heads; 5,000-update ACT) & not re-measured & 15 instances $\times$ 100 home states \\
+ACT 384-contract & 4 checkpoints, training-episode dose 24/96, step 5000 & 618.9 MB each & 48 roots $\times$ 2 conditions \\
+SmolVLA pair & base \texttt{c83c3163} $+$ 250 updates & 1,198,949,927 & 12 fixed initial states \\
+$\pi_0$ & 5,000 optimizer updates, final step5000.pt & 2,439,062,161 & 12 final episodes \\
+\bottomrule\end{tabular}\end{table}

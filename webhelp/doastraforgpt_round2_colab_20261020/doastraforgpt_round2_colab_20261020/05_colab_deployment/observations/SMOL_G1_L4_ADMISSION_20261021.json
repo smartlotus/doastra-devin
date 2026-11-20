@@ -1,0 +1,45 @@
+{
+  "status": "SMOL_G1_EXACT_L4_TICKET_AND_ACTUAL_CONSUMER_PASS_NOT_ALLOCATED",
+  "observed_at_utc": "2026-10-21T11:37:56.027208+00:00",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/SMOL_G1_L4_001.json",
+  "ticket_sha256": "b7ddff6a121652b6c2a9d27206fd40d61748cbf0989f8d4ad46537a45caecd8d",
+  "contract_digest": "df52bfb8cf37174aa3a99e0df5e9aa830f78de20616d759a30aee35f3c877c41",
+  "local_admission_sha256": "7346a88731669a442d1fdde179b2ff254f035a3ace690f30baf44f008ab2017c",
+  "verified_source_files": 31,
+  "input_bindings_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "deadline_fix_accepted": {
+    "revision": "G1_ABSOLUTE_DEADLINE_R1",
+    "observed_utc": "2026-10-21T11:32:36.821125+00:00",
+    "public_review": "Observed180+90waitovershootnearharddeadline; newG1only",
+    "old_changed_files": [
+      "reports/smolvla_g1_20261021/control.py",
+      "reports/smolvla_g1_20261021/prepare.py"
+    ],
+    "added_files": [
+      "deadline_budget.py",
+      "test_deadline.py"
+    ],
+    "model_data_contract_optimizer_workload_changed": false,
+    "production_wrapper_fake_clock_counterexample": {
+      "start_before_hard_s": 121,
+      "actual_max_observe_wait_s": 1,
+      "stop_wait_s": 90,
+      "absence_wait_s": 30,
+      "total_wait_s": 121,
+      "timeout_outcome": "RELEASE_UNKNOWN_no_extension"
+    },
+    "additional_tests": 3,
+    "exit_code": 0,
+    "runtime_s": 0.037,
+    "actual_VM_calls": 0,
+    "old10_checks_reused": true
+  },
+  "actual_production_gate": "verify_public_admission PASS with nested real T0/schema/source/index",
+  "capacity_reference": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/SMOL_G1_PROVIDER_CAPACITY_20261021.json",
+    "sha256": "ee09ce45f9b27d71e000bb184ba68ccad8ca291efeb1ede41de178010a20028c"
+  },
+  "new_GPU_by_public": 0,
+  "native_processor_reload_updates_restore": "NOT_RUN_REQUIRED_ON_REAL_G1",
+  "real_L4_quota": "Await actual one authorized provider assignment response; do not infer from balance or CPU count"
+}

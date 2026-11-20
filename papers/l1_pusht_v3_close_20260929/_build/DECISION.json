@@ -1,0 +1,477 @@
+{
+  "schema": "l1-visual-shift-v3-final-analysis-v1",
+  "protocol": "l1-visual-shift-pilot-v3",
+  "protocol_digest": "80de56e3de9b7afb4ecbdf94dc5f34bc21018fa6da9eacdcff2ccd817e793752",
+  "run": "runs\\l1_visual_shift_80de56e3de9b",
+  "generated": "2026-09-29T13:22:09.644095+00:00",
+  "verdict": "NOT_WORTH_REPLICATION_AT_THIS_BUDGET",
+  "screen_results": {
+    "all_models_and_cells_complete": true,
+    "min_valid_per_primary_or_home_cell": true,
+    "mean_dG": false,
+    "positive_seed_pairs": true,
+    "mean_dH": true,
+    "active_time_within_cap": true
+  },
+  "screens_raw": {
+    "all_models_and_cells_complete": {
+      "value": true,
+      "pass": true
+    },
+    "min_valid_per_primary_or_home_cell": {
+      "value": 99,
+      "pass": true
+    },
+    "mean_dG": {
+      "value": 0.023552188552188557,
+      "pass": false
+    },
+    "positive_seed_pairs": {
+      "value": 3,
+      "pass": true
+    },
+    "mean_dH": {
+      "value": 0.0973063973063973,
+      "pass": true
+    },
+    "active_time_within_cap": {
+      "value": true,
+      "pass": true
+    }
+  },
+  "frozen_thresholds": {
+    "mean_dG_min": 0.05,
+    "positive_seed_pairs_min": 2,
+    "mean_dH_min": 0.0,
+    "min_valid_per_cell": 80,
+    "cap_hours": 24.0,
+    "provenance": "imported from research/generalization/visual_shift_analysis.py; unchanged here"
+  },
+  "seed_pairs": [
+    4407,
+    4408,
+    4409
+  ],
+  "per_seed_dG": {
+    "4407": 0.04292929292929292,
+    "4408": 0.022727272727272728,
+    "4409": 0.005000000000000011
+  },
+  "per_seed_dH": {
+    "4407": 0.1111111111111111,
+    "4408": 0.08080808080808083,
+    "4409": 0.09999999999999998
+  },
+  "macro": {
+    "mean_dG": 0.023552188552188557,
+    "mean_dH": 0.0973063973063973,
+    "per_seed_dG": {
+      "4407": 0.04292929292929292,
+      "4408": 0.022727272727272728,
+      "4409": 0.005000000000000011
+    },
+    "per_seed_dH": {
+      "4407": 0.1111111111111111,
+      "4408": 0.08080808080808083,
+      "4409": 0.09999999999999998
+    }
+  },
+  "interval_G": {
+    "mean": 0.023552188552188557,
+    "sd": 0.01897809737875941,
+    "half_width": 0.04714420739761932,
+    "df": 2,
+    "note": "descriptive, conditional on independent seed pairs and an approximate normal effect"
+  },
+  "interval_H": {
+    "mean": 0.0973063973063973,
+    "sd": 0.015330036953309359,
+    "half_width": 0.038081922919674084,
+    "df": 2,
+    "note": "descriptive, conditional on independent seed pairs and an approximate normal effect"
+  },
+  "absolute_rates": {
+    "4407/joint_x_m020": {
+      "C": 0.30303030303030304,
+      "T": 0.24242424242424243
+    },
+    "4407/joint_x_p020": {
+      "C": 0.1717171717171717,
+      "T": 0.2222222222222222
+    },
+    "4407/joint_y_m020": {
+      "C": 0.13131313131313133,
+      "T": 0.2222222222222222
+    },
+    "4407/joint_y_p020": {
+      "C": 0.21212121212121213,
+      "T": 0.30303030303030304
+    },
+    "4407/home": {
+      "C": 0.2828282828282828,
+      "T": 0.3939393939393939
+    },
+    "4408/joint_x_m020": {
+      "C": 0.25252525252525254,
+      "T": 0.26262626262626265
+    },
+    "4408/joint_x_p020": {
+      "C": 0.12121212121212122,
+      "T": 0.1717171717171717
+    },
+    "4408/joint_y_m020": {
+      "C": 0.18181818181818182,
+      "T": 0.16161616161616163
+    },
+    "4408/joint_y_p020": {
+      "C": 0.23232323232323232,
+      "T": 0.2828282828282828
+    },
+    "4408/home": {
+      "C": 0.35353535353535354,
+      "T": 0.43434343434343436
+    },
+    "4409/joint_x_m020": {
+      "C": 0.33,
+      "T": 0.27
+    },
+    "4409/joint_x_p020": {
+      "C": 0.24,
+      "T": 0.3
+    },
+    "4409/joint_y_m020": {
+      "C": 0.15,
+      "T": 0.19
+    },
+    "4409/joint_y_p020": {
+      "C": 0.29,
+      "T": 0.27
+    },
+    "4409/home": {
+      "C": 0.32,
+      "T": 0.42
+    }
+  },
+  "cell_counts": {
+    "4407/joint_x_m020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 30,
+        "rate": 0.30303030303030304
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 24,
+        "rate": 0.24242424242424243
+      }
+    },
+    "4407/joint_x_p020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 17,
+        "rate": 0.1717171717171717
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 22,
+        "rate": 0.2222222222222222
+      }
+    },
+    "4407/joint_y_m020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 13,
+        "rate": 0.13131313131313133
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 22,
+        "rate": 0.2222222222222222
+      }
+    },
+    "4407/joint_y_p020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 21,
+        "rate": 0.21212121212121213
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 30,
+        "rate": 0.30303030303030304
+      }
+    },
+    "4407/home": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 28,
+        "rate": 0.2828282828282828
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 39,
+        "rate": 0.3939393939393939
+      }
+    },
+    "4408/joint_x_m020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 25,
+        "rate": 0.25252525252525254
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 26,
+        "rate": 0.26262626262626265
+      }
+    },
+    "4408/joint_x_p020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 12,
+        "rate": 0.12121212121212122
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 17,
+        "rate": 0.1717171717171717
+      }
+    },
+    "4408/joint_y_m020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 18,
+        "rate": 0.18181818181818182
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 16,
+        "rate": 0.16161616161616163
+      }
+    },
+    "4408/joint_y_p020": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 23,
+        "rate": 0.23232323232323232
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 28,
+        "rate": 0.2828282828282828
+      }
+    },
+    "4408/home": {
+      "C": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 35,
+        "rate": 0.35353535353535354
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 99,
+        "successes": 43,
+        "rate": 0.43434343434343436
+      }
+    },
+    "4409/joint_x_m020": {
+      "C": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 33,
+        "rate": 0.33
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 27,
+        "rate": 0.27
+      }
+    },
+    "4409/joint_x_p020": {
+      "C": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 24,
+        "rate": 0.24
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 30,
+        "rate": 0.3
+      }
+    },
+    "4409/joint_y_m020": {
+      "C": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 15,
+        "rate": 0.15
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 19,
+        "rate": 0.19
+      }
+    },
+    "4409/joint_y_p020": {
+      "C": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 29,
+        "rate": 0.29
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 27,
+        "rate": 0.27
+      }
+    },
+    "4409/home": {
+      "C": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 32,
+        "rate": 0.32
+      },
+      "T": {
+        "attempted": 100,
+        "valid": 100,
+        "successes": 42,
+        "rate": 0.42
+      }
+    }
+  },
+  "completeness": {
+    "models_complete": 6,
+    "models_expected": 6,
+    "cells_pass": 30,
+    "cells_expected": 30
+  },
+  "episodes_reverified": 3000,
+  "cost": {
+    "total_hours": 7.36382,
+    "cap_hours": 24.0,
+    "within_cap": true,
+    "admissible": true,
+    "components": {
+      "training": {
+        "seconds": 9492.718999999983,
+        "hours": 2.636866
+      },
+      "evaluation": {
+        "seconds": 17017.03199999995,
+        "hours": 4.726953
+      }
+    },
+    "components_status": {
+      "training": "MEASURED",
+      "evaluation": "MEASURED"
+    },
+    "prefix_accounting": [
+      "train_c_seed4407",
+      "train_c_seed4408",
+      "train_c_seed4409",
+      "train_t_seed4407",
+      "train_t_seed4408",
+      "train_t_seed4409"
+    ],
+    "retry_attempt_records": [
+      "train_c_seed4407/failure_8d298046728141ffa306cf432cfb7034.json",
+      "train_c_seed4408/failure_5fe251e210794fb68fc4434b93003f67.json",
+      "train_c_seed4409/failure_57b4342ef7fa44f48ee6939dac6cc216.json",
+      "train_t_seed4407/failure_40debd2f8ce54fa493148b97d46b710e.json",
+      "train_t_seed4408/failure_1091c329995d45b3b8df6176eaac042c.json",
+      "train_t_seed4409/failure_2babe77284844b0fa899902672967a0e.json"
+    ],
+    "unknown_policy": "an absent or zero cost component is UNKNOWN and fails admissibility; it is never treated as free"
+  },
+  "pooled_for_contrast_only": {
+    "conditions_pooled": [
+      "joint_x_m020",
+      "joint_x_p020",
+      "joint_y_m020",
+      "joint_y_p020"
+    ],
+    "C": {
+      "attempted": 1200,
+      "eligible": 1192,
+      "successes": 260,
+      "pooled_rate": 0.2181208053691275
+    },
+    "T": {
+      "attempted": 1200,
+      "eligible": 1192,
+      "successes": 288,
+      "pooled_rate": 0.24161073825503357
+    },
+    "pooled_endpoint_minus_control": 0.023489932885906062,
+    "whole_matrix_including_home": {
+      "conditions_pooled": [
+        "home",
+        "joint_x_m020",
+        "joint_x_p020",
+        "joint_y_m020",
+        "joint_y_p020"
+      ],
+      "C": {
+        "attempted": 1500,
+        "eligible": 1490,
+        "successes": 355,
+        "pooled_rate": 0.23825503355704697
+      },
+      "T": {
+        "attempted": 1500,
+        "eligible": 1490,
+        "successes": 412,
+        "pooled_rate": 0.276510067114094
+      },
+      "pooled_minus_control": 0.038255033557047013
+    },
+    "warning": "pooled over rollout rows; NOT the decision quantity. Three optimizer seed pairs are the only learning replications available here. The whole-matrix figure includes the home cells and is not comparable with the macro endpoint"
+  },
+  "integrity_discrepancies": [],
+  "structural_refusal": [
+    "execution completeness and integrity acceptance are reported separately"
+  ],
+  "execution_completeness": {
+    "models_complete": 6,
+    "models_expected": 6,
+    "cells_pass": 30,
+    "cells_expected": 30
+  },
+  "integrity_acceptance": "PASS",
+  "limits": [
+    "One historical data pool; no independent-data effectiveness claim.",
+    "The reported t intervals are descriptive and approximate; with three pairs they are not a powered test, and a bootstrap over rollout rows cannot replace learning replications.",
+    "A zero true home effect can fail the observed nonnegative-mean screen by sampling variation; this is an accepted finite-investment policy."
+  ],
+  "scope": [
+    "C is the control and T is training-time visual-shift augmentation",
+    "rates are macro-averaged over the four shifted conditions within a seed pair, then over three seed pairs; never pooled across rollouts for a decision",
+    "the retired v1 run bba838ac665e and the failed earlier identity 554a84961a4d are excluded from every number here",
+    "home gain is descriptive and cannot substitute for the registered shifted endpoint"
+  ]
+}

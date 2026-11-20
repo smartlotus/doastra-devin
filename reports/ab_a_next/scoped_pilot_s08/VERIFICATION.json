@@ -1,0 +1,106 @@
+{
+  "status": "SCOPED_SCIENTIFIC_SHARD_AND_DURABILITY_PASS",
+  "observed_utc": "2026-11-16T18:26:07.336442+00:00",
+  "shard": 8,
+  "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+  "compute": {
+    "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s08",
+    "kernel_id": 145437894,
+    "version": 1,
+    "provider_status": "COMPLETE",
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+    "source_sha256": "44c2ee000c3d7945628c73b6112ca999505c2246fab63d904da197638764823c",
+    "automatic_replay": false
+  },
+  "publisher": {
+    "github_run": 43928581008,
+    "head": "cf82d9aac49cc77114fd355120f2ef37912f32c4",
+    "branch": "codex/ab-a-next-transfer-a1_1794853493346669200"
+  },
+  "durable": {
+    "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s08_e5ca2d611f3b90fb.tar.gz",
+    "bytes": 13922934,
+    "sha256": "e5ca2d611f3b90fb0c01c57536c07dc7b48ab4f2e4a34c1f222d30ca62798e5c",
+    "file_id": "15cO4V8oW2q-5Dw6I6FfiovBqnaNlD2At",
+    "provider_readback": "FULL_BYTE_SHA256_PASS"
+  },
+  "independent_drive_metadata_match": true,
+  "temporary_secret_removed": true,
+  "host_compact_bytes": 26542,
+  "budget": {
+    "binding": "eacc8c325910c44f308f4b34e67b9b4d28d3f08c256050bd0094ced3fc584b92",
+    "counts": {
+      "active_queries": 987,
+      "branch_controls": 5262,
+      "capture_controls": 638,
+      "controls": 5900,
+      "optimizer_updates": 0,
+      "physics_steps": 295000,
+      "renders": 5914,
+      "resets": 8,
+      "restores": 6,
+      "shadow_queries": 0
+    },
+    "pending": null,
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08"
+  },
+  "scientific_plan_binding": "1d9cf2ef725fa0fea45fa4cc4e1c1d1f99f3f0ac943f08a86a66949fd4d48c54",
+  "native_journal_audit": {
+    "automatic_replay": false,
+    "branch_outcomes": [
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6102,
+        "root_id": "a2s-candidate-008",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6102,
+        "root_id": "a2s-candidate-008",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6102,
+        "root_id": "a2s-candidate-008",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6101,
+        "root_id": "a2s-candidate-008",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6101,
+        "root_id": "a2s-candidate-008",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6101,
+        "root_id": "a2s-candidate-008",
+        "status": "TIMEOUT"
+      }
+    ],
+    "counts": {
+      "active_queries": 987,
+      "branch_controls": 5262,
+      "capture_controls": 638,
+      "controls": 5900,
+      "optimizer_updates": 0,
+      "physics_steps": 295000,
+      "renders": 5914,
+      "resets": 8,
+      "restores": 6,
+      "shadow_queries": 0
+    },
+    "physical_roots": 4,
+    "status": "NATIVE_FULL_TASK_JOURNALS_RECOMPUTED"
+  },
+  "automatic_replay": false,
+  "full_artifacts_downloaded_to_host": false,
+  "completed_scientific_work_must_not_replay": true
+}

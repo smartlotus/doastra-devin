@@ -1,0 +1,33 @@
+{
+  "observed_at_utc": "2026-10-22T02:52:03.829174+00:00",
+  "last_actual_five_line_resource_check_utc": "2026-10-22T02:52:03.829174+00:00",
+  "last_successful_check_utc": "2026-10-22T02:52:03.829174+00:00",
+  "latest_snapshot": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/COORDINATION_MONITOR_20261022_1051.json",
+  "last_resource_sample_epoch": 1792637486.125337,
+  "colab": {
+    "active_assignments_at_last_successful_sample": 2,
+    "cpu": 0,
+    "gpu": 2,
+    "balance_CU": 190.05022233003962,
+    "account_total_rate_CUh": 6.37,
+    "sample_epoch": 1792637486.125337,
+    "assignments_at_last_successful_sample": [
+      {
+        "endpoint": "gpu-a100-s-usc1f0-g480gjzkjuor",
+        "accelerator": "A100"
+      },
+      {
+        "endpoint": "gpu-t4-s-kkb-use1c1-3c4lwwslqjiih",
+        "accelerator": "T4"
+      }
+    ],
+    "inventory_now": "UNKNOWN_AFTER_SAMPLE"
+  },
+  "next": "B1 compute4 confirmed; original owner independent provider readback and exact release. pi0 original owner observes existing A100; no replay.",
+  "previous_snapshot": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/COORDINATION_MONITOR_20261022_0910.json",
+  "latest_event_update_utc": "2026-10-22T02:55:18.150424+00:00",
+  "latest_event_snapshot": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/COORDINATION_HEARTBEAT_20261022_1055.json",
+  "last_actual_five_line_thread_check_utc": "2026-10-22T02:52:03.829174+00:00",
+  "latest_snapshot_note": "MX8 and Smol4 updates fully reconciled; total engineering17. Can exact drift audited. All known endpoints released. ACTV4 readback branch not reached.",
+  "report_interval_minutes": 10
+}

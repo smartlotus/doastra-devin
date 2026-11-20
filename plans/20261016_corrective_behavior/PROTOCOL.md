@@ -1,0 +1,31 @@
+# C011: frozen-model behavior on the original B corrective cohort
+
+Execution disabled pending one targeted webpage counterevidence review and actual code/input/resource freezing. C006–C010 stay closed. This package is evaluation only: no training, new demonstration, root/home state, teacher/search or feature extraction. New trajectory files are evaluation evidence, not a new training dataset.
+
+Question: do the four already frozen B endpoints show different real task completion on the six original teacher-qualified B training cuts, and how does this relate to their saved corrective-window fit? Loss proxies cannot answer whether an endpoint completes the corrective behavior.
+
+Use all six previously opened source6102 roots2306101612..2306101617 at the original native72 cut, no selection based on new results. Exact packet, two real RGB/joint frames, source query72, native/model/RNG/integration and original resource binding must match the C007 entry identity. These are exposed training roots selected by the original cohort procedure; they are not an independent or random test sample. Historical C005 technical failure and C006 UNKNOWN remain intact.
+
+Four frozen endpoints, no parameter changes:
+
+1. Parent6102, AdamW3600: source checkpoint b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4.
+2. C00996corrective6102, AdamW3800, supplementary506101: checkpoint37d160425e608ee3f020c4daf4b9decbe8dbe5d45d79d6aa2b4dc445d0a8094a.
+3. C01048corrective+48ordinary6102, AdamW3800: checkpoint76564b86cd5aa629363e357b69ecf81298fa69d1f52ced388daa053475b7c4d4.
+4. C01048corrective+48parent-replay6102, AdamW3800: checkpointf227eaf56d3f8f6e474072735447c7d9c7a9376e3ceb392363f05f8f4252d8f5.
+
+Exactly24native continuations. Model order as above; roots ascending for models1/3 and descending for2/4. Fresh physical world for every case, no reset: restore the serialized72entry and genuine getter before H6. Encoder/head is fixed and may be reused within the model. First simultaneous15mm/5degree success or absolute1000; no hold extension or task change. Store full query/input/action/integration/strict-restore evidence and durable H6boundaries. Existing native870 results are reused as contextual retention observations, not rerun.
+
+Primary report: all24per-root continuous terminal distance(mm),yaw(deg),g=max(d/15,yaw/5), then first joint success and absolute step, plus model completion counts/6. Report paired candidate-only/control-only roots, net completion differences and all per-root continuous deltas for these three prespecified comparisons: C00996corrective−parent; C010dose-control−C00996corrective; C010parent-replay−C010dose-control. Only the final contrast is a matched-dose replay-content comparison. Parent versus continued heads changes both training and composition; C009 versus C010 changes dose and sampling layout. Do not invent a pure causal correction effect for those comparisons.
+
+Registered finite reading:
+
+- All four binary completion vectors identical: NO_COMPLETION_SEPARATION_CLOSE_CURRENT_BEHAVIOR_GAIN_CLAIM. Continuous differences still reported, but no additional task completion evidenced by this comparison.
+- Otherwise describe every prespecified pair, without selecting the best endpoint: net positive completion count is a local paired advantage; equal counts with both rescues and losses are redistribution; net negative is a local loss. If no continued endpoint has a positive net completion count versus the parent, close the current incremental corrective-completion gain claim. Positive differences are only frozen-B-cohort local evidence, not “the student has learned”, population retention, independent generalization or a valid/new method.
+- Do not use a small-sample p-value or post hoc continuous threshold to promote a model. Variable first-hit stopping times prevent fixed-time state-effect claims. A failed endpoint is valid only after its full original horizon; a technical missing outcome is never policy failure.
+- Any input/hash drift, strict restore/action mismatch, unknown work or cap exhaustion closes technically, preserves all finished outcomes and costs, and does not trigger replacement roots/endpoints/retries. Full24comparison is required before the planned scientific interpretation; partial results remain partial.
+
+Proxy comparison: reuse the four stored C010 correction-prediction units, their1005known training windows/root groups and saved per-root masked SmoothL1. Align the six B roots by exact ID and report the per-root fit alongside actual completion/terminal state. No new head forward or proxy evaluation is required. The fit was measured on training data and remains exploratory; it neither changes behavior gates nor establishes a skill. Compare the existing same-native870 retention outcomes as context, with their original dates/costs/identities retained.
+
+Finite caps:24cases×928controls≤22272controls/1113600substeps;24×ceil(928/6)≤3720H6calls. Fresh24physical worlds+4encoder worlds plus one aggregate ordinary durable resume allowance:≤30backends,≤5encoder loads,≤25strict restores,≤22297rendered pairs. Zero resets/optimizer attempts/teacher actions/search/new feature windows. Activity≤3600seconds including loading, verification and final saved-unit audit. Logical run≤2GiB, atomic safe-write reserve256MiB and residual disk floor512MiB. C007 measured about3717.765evaluation seconds for44801home actions, so a3600second cap provides a bounded allowance for22272possible actions plus24fresh worlds, loading and audit; actual cost remains UNKNOWN. Disk preflight reserves2.75GiB, not a claim of actual compression. Safe resource pause/resume retains all counters; unknown work cannot replay.
+
+No video or render duplication beyond original observations. No new sampling stream, head, fit metric, root or home experiment. Use scripts/run.ps1 and existing exact-run controls/independent observer/TUI. Evaluate frozen behavior, archive a full English report and compact Chinese result, and return the local interpretation to Astra. A result about these trained states does not by itself advance independent confirmation or novelty. Stop this version if it supplies no completion distinction; do not make another proxy or parameter matrix to replace behavior evidence.

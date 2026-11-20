@@ -1,0 +1,112 @@
+{
+  "schema": "recipe-stability-v1",
+  "phase": "P6_RECIPE_STABILITY_AT_3X_BUDGET",
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\recipe_stability_20261011",
+  "question": "does tripling the update budget change the F4 arm verdict, or was F4 measuring an under-trained recipe",
+  "train": {
+    "updates": 9000,
+    "batch": 64,
+    "head_lr": 0.0003,
+    "beta": 0.02,
+    "decay": 0.01,
+    "execution_lambda": 1.0,
+    "checkpoint_every": 100
+  },
+  "fte_bridge": {
+    "head": {
+      "hidden": 256
+    },
+    "train_updates": 3000,
+    "horizon": 6
+  },
+  "arms": [
+    "uniform_dense",
+    "execution_aligned"
+  ],
+  "seeds": [
+    6101,
+    6102
+  ],
+  "dense_cache": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\f4_learning_20261010\\dense_cache",
+  "action_stats": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\ACTION_STATS.json",
+  "feature_dim": 266,
+  "evaluation": {
+    "states": 20,
+    "modes": [
+      "h6"
+    ],
+    "resets": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\f4_learning_20261010\\evaluation\\RESETS_MATERIALIZED.json",
+    "inference_seed_rule": "1000000 + reset_seed, as F4 used"
+  },
+  "caps": {
+    "train_hours": 1.0,
+    "evaluation_hours": 1.0
+  },
+  "episodes": 80,
+  "f4_baseline_at_3000_updates": {
+    "uniform_dense_6101": {
+      "successes": 9,
+      "states": 20
+    },
+    "uniform_dense_6102": {
+      "successes": 0,
+      "states": 20
+    },
+    "execution_aligned_6101": {
+      "successes": 1,
+      "states": 20
+    },
+    "execution_aligned_6102": {
+      "successes": 0,
+      "states": 20
+    }
+  },
+  "unchanged_vs_f4": [
+    "batch",
+    "head_lr",
+    "beta",
+    "decay",
+    "execution_lambda",
+    "conditioning features",
+    "dense cache contents",
+    "evaluation states",
+    "success rule",
+    "serving code",
+    "checkpoint selection = fixed endpoint"
+  ],
+  "changed_vs_f4": [
+    "train updates 3000 -> 9000"
+  ],
+  "hashes": {
+    "f4_contract_digest": "032c347fc30ac37a9061940c5697fb79299c444ef4c9bc764130056e003677df",
+    "f4_contract_file_sha256": "35357e8bc3950bbf50dcc4c269408d98e607f00367b5dcdb3d49b920e9257bb8",
+    "f4_machine_as_run": {
+      "research/f4_learning/config.py": "a8707f43d94ff8b532a84d58a81343fbc73954fac2fb40ae8e11a2a7e12e2884",
+      "research/f4_learning/train.py": "dcd23f5029811b48bd1f767daf04472642c340f98901ae6194590a3f48251b9f",
+      "research/f4_learning/loss.py": "0a0cae9af80dbda6118edac8b97704253ddcbec26f81baf4011cb06b75441842",
+      "research/f4_learning/dense_cache.py": "e32b0c26d3f12e8ec264e508a4991585c1144b7c3641bdef6972a53f9a6d3391",
+      "research/f4_learning/evaluate.py": "de9e5754344d6c3b4ffc43b33cf9603f2e675da04ee503f0a8b1f3e262f706ba"
+    },
+    "f4_machine_on_disk": {
+      "research/f4_learning/config.py": "a8707f43d94ff8b532a84d58a81343fbc73954fac2fb40ae8e11a2a7e12e2884",
+      "research/f4_learning/train.py": "dcd23f5029811b48bd1f767daf04472642c340f98901ae6194590a3f48251b9f",
+      "research/f4_learning/loss.py": "0a0cae9af80dbda6118edac8b97704253ddcbec26f81baf4011cb06b75441842",
+      "research/f4_learning/dense_cache.py": "e32b0c26d3f12e8ec264e508a4991585c1144b7c3641bdef6972a53f9a6d3391",
+      "research/f4_learning/evaluate.py": "de9e5754344d6c3b4ffc43b33cf9603f2e675da04ee503f0a8b1f3e262f706ba"
+    },
+    "dense_cache_manifest_sha256": "71008a68c505e659ec4838606cdd33b76103a468dd9d85ab2f96f52677cb54d2",
+    "f4_resets_sha256": "79a94542b2f21dfc31832182859f76e47580117dd51b390b61e0c398d8440080",
+    "f4_evaluation_result_sha256": "305c328d6ae60433d676272b1628108738ccecf0f9b676114c10a50c9287a684",
+    "f4_train_updates": 3000
+  },
+  "reading_rule": {
+    "recipe_was_the_confound": "candidate beats control at both seeds here while it did not at 3000 updates -> F4 falsified this budget, not execution-aligned supervision",
+    "negative_robust_to_budget": "candidate does not beat control at at least one seed here -> the execution-aligned learning line closes on evidence that survived a 3x budget",
+    "control_still_at_floor": "the control arm is still 0 at a seed here -> this stage cannot resolve the question; report it and stop, do not keep raising budget"
+  },
+  "independent_confirmation": false,
+  "new_states_materialized": 0,
+  "teacher_action_queries": 0,
+  "scientific_scope": "development-pool replication of an arm contrast at a larger budget; not an independent confirmation and not a method claim",
+  "digest": "e3e173251ebbb4b65cd5d88c5bc77d7a307bc0182f1fef30646e82af90801039"
+}

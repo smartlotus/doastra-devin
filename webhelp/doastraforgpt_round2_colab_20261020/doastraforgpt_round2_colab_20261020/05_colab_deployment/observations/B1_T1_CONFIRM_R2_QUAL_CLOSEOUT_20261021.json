@@ -1,0 +1,69 @@
+{
+  "schema": "doastra.public.closeout.v1",
+  "observed_at_utc": "2026-10-21T13:58:44.964797+00:00",
+  "task_id": "B1-T1-CONFIRM-R2-QUAL",
+  "status": "PASS_ACTUAL_TWO_EVENT_T1_ONLY_RELEASED_NOT_COLLECTION_TRAINING",
+  "endpoint": "m-s-kkb-use1c1-22eya3masb63d",
+  "engineering_acceptance": {
+    "endpoint": "m-s-kkb-use1c1-22eya3masb63d",
+    "epoch": 1792590944.601969,
+    "independent_provider_probe_readbacks": 2,
+    "model_updates": 0,
+    "native_calls": 0,
+    "scientific_roots_OPENED": 0,
+    "status": "PASS_ACTUAL_T1_ONLY_NOT_COLLECTION_OR_TRAINING",
+    "two_events": true
+  },
+  "actual_remote_child_exit": {
+    "child": {
+      "boot_id": "2635a5cc-4417-4482-bc0f-f2aae0ede02e",
+      "pid": 5927,
+      "start_ticks": 148159
+    },
+    "endpoint": "m-s-kkb-use1c1-22eya3masb63d",
+    "exit_code": 0,
+    "finished_epoch": 1792590938.7949843,
+    "interrupted": false,
+    "stdout_closed": true
+  },
+  "controller_final": {
+    "epoch": 1792590947.7844503,
+    "error": null,
+    "model_updates": 0,
+    "no_replacement": true,
+    "release": {
+      "endpoint": "m-s-kkb-use1c1-22eya3masb63d",
+      "notebook_uuid": "0149c87f-9ae7-48be-8e32-50eb20cfb37f",
+      "paid_lease_seconds": 56.470274686813354,
+      "released_confirmed_epoch": 1792590947.778102,
+      "status": "RELEASED_CONFIRMED"
+    },
+    "scientific_roots_OPENED": 0
+  },
+  "actual_active_slot_read_attempts": [
+    1,
+    1
+  ],
+  "actual_cloud_retry_branch_exercised": false,
+  "bounded_retry_validation": "Existing8localproductioninjectioncases only; do not call repeatedGET cloudbranch verified in this run",
+  "source_refs_sha256": {
+    "ASSIGNMENT.json": "1a470572f1cecb6a234c6dfbcba132a8c8e71821c2c2d1cc9935c9e63a7b9140",
+    "QUALIFICATION_ACCEPTANCE.json": "b8fe50668f8ce4535505d653f5d7518c4e64e5bb5e7abbdd9f8e725007e1586e",
+    "QUALIFICATION_RESULT.json": "a83f4d6c3758ee01454f22c1afa0fd74541af2bb0a5b24db95a334cf8f667124",
+    "REMOTE_CHILD_EXIT.json": "19222bf9ee959bc8065433c023fbc6d4645cb1c2eeba742686de6bf5f07dd259",
+    "CONFIRM_initial.json": "ca6f5319cadc1305583d2b4933042c7766f23853a700ab8002b9624ba8303545",
+    "CONFIRM_qualification_renewal.json": "0376ae005ae4cedbdbe3abc27c90d44c96742fa2b4c54f391e6d77c3851bbc4b",
+    "INDEPENDENT_PROVIDER_PROBE_0.json": "85932721f7fa4886a072f268fa570475dbdf91680297209f8dd7678567412054",
+    "INDEPENDENT_PROVIDER_PROBE_1.json": "6228dd1e3f8677c008733e4462ea321a0531584a29e01903a002d9bc0f305989",
+    "CONTROLLER_FINAL.json": "35f133b402d35a924ea21979216bb60a5752544ceac23e795d34e7ded0131c4b",
+    "RELEASE_CONFIRMED.json": "1164469348fd9ebc6a106ab36f7853da7319fdf897293d93beb60dc2b210cb52"
+  },
+  "new_qualified_data": 0,
+  "optimizer_updates": 0,
+  "formal_models": 0,
+  "scientific_roots_OPENED": 0,
+  "native_calls": 0,
+  "old_R1_FAILURE_preserved": true,
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "no_automatic_collection_or_training_authority": true
+}

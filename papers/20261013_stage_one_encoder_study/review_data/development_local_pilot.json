@@ -1,0 +1,263 @@
+{
+  "status": "PASS",
+  "episodes": 18,
+  "reading": {
+    "reading": "local_edit_not_established",
+    "both_recoveries_both_seeds": false,
+    "paired_base_failure_each_recovery": true,
+    "no_old_skill_loss": true,
+    "gate_retention_benefit_observed": true,
+    "pairs": [
+      {
+        "seed": 6101,
+        "state_id": "candidate_6101|20300014|cut600",
+        "base": false,
+        "ungated": true,
+        "gated": false
+      },
+      {
+        "seed": 6101,
+        "state_id": "candidate_6102|20300005|cut600",
+        "base": false,
+        "ungated": true,
+        "gated": false
+      },
+      {
+        "seed": 6101,
+        "state_id": "retention_coupled",
+        "base": true,
+        "ungated": true,
+        "gated": true
+      },
+      {
+        "seed": 6102,
+        "state_id": "candidate_6101|20300014|cut600",
+        "base": false,
+        "ungated": true,
+        "gated": true
+      },
+      {
+        "seed": 6102,
+        "state_id": "candidate_6102|20300005|cut600",
+        "base": false,
+        "ungated": true,
+        "gated": true
+      },
+      {
+        "seed": 6102,
+        "state_id": "retention_coupled",
+        "base": true,
+        "ungated": false,
+        "gated": true
+      }
+    ],
+    "independent_confirmation": false,
+    "novelty_established": false
+  },
+  "behavior": [
+    {
+      "model": "base_6101",
+      "state_id": "candidate_6101|20300014|cut600",
+      "success": false,
+      "continuation_actions": 400,
+      "final_dxy_mm": 29.812347236442726,
+      "final_yaw_deg": 7.437202821580299,
+      "block_path_mm": 0.020307241083397366,
+      "gate_active_fraction": 0.0,
+      "mean_gate_weight": 0.0
+    },
+    {
+      "model": "base_6101",
+      "state_id": "candidate_6102|20300005|cut600",
+      "success": false,
+      "continuation_actions": 400,
+      "final_dxy_mm": 19.492885158437126,
+      "final_yaw_deg": 10.559058446015557,
+      "block_path_mm": 0.0,
+      "gate_active_fraction": 0.0,
+      "mean_gate_weight": 0.0
+    },
+    {
+      "model": "base_6101",
+      "state_id": "retention_coupled",
+      "success": true,
+      "continuation_actions": 90,
+      "final_dxy_mm": 14.998846235571756,
+      "final_yaw_deg": 2.3082109900304966,
+      "block_path_mm": 42.31077979094826,
+      "gate_active_fraction": 0.0,
+      "mean_gate_weight": 0.0
+    },
+    {
+      "model": "ungated_6101",
+      "state_id": "candidate_6101|20300014|cut600",
+      "success": true,
+      "continuation_actions": 59,
+      "final_dxy_mm": 1.3356493798115379,
+      "final_yaw_deg": 4.300940943782627,
+      "block_path_mm": 33.64464460335019,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 1.0
+    },
+    {
+      "model": "ungated_6101",
+      "state_id": "candidate_6102|20300005|cut600",
+      "success": true,
+      "continuation_actions": 45,
+      "final_dxy_mm": 11.435631974671109,
+      "final_yaw_deg": 4.661999173876646,
+      "block_path_mm": 11.557374182305267,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 1.0
+    },
+    {
+      "model": "ungated_6101",
+      "state_id": "retention_coupled",
+      "success": true,
+      "continuation_actions": 43,
+      "final_dxy_mm": 12.369356757655504,
+      "final_yaw_deg": 3.5129377459725837,
+      "block_path_mm": 50.00413789738619,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 1.0
+    },
+    {
+      "model": "gated_6101",
+      "state_id": "candidate_6101|20300014|cut600",
+      "success": false,
+      "continuation_actions": 400,
+      "final_dxy_mm": 15.6841155571395,
+      "final_yaw_deg": 1.7955331548348212,
+      "block_path_mm": 27.002570514644475,
+      "gate_active_fraction": 0.5522388059701493,
+      "mean_gate_weight": 0.28228086441142536
+    },
+    {
+      "model": "gated_6101",
+      "state_id": "candidate_6102|20300005|cut600",
+      "success": false,
+      "continuation_actions": 400,
+      "final_dxy_mm": 18.708484526619035,
+      "final_yaw_deg": 11.203700867570236,
+      "block_path_mm": 0.9176328722327458,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 0.6033380533104331
+    },
+    {
+      "model": "gated_6101",
+      "state_id": "retention_coupled",
+      "success": true,
+      "continuation_actions": 54,
+      "final_dxy_mm": 14.408535379563482,
+      "final_yaw_deg": 1.733459862543562,
+      "block_path_mm": 44.27829236404288,
+      "gate_active_fraction": 0.1111111111111111,
+      "mean_gate_weight": 0.016120213299625128
+    },
+    {
+      "model": "base_6102",
+      "state_id": "candidate_6101|20300014|cut600",
+      "success": false,
+      "continuation_actions": 400,
+      "final_dxy_mm": 26.705639712505672,
+      "final_yaw_deg": 10.435850016351553,
+      "block_path_mm": 4.233205576558629,
+      "gate_active_fraction": 0.0,
+      "mean_gate_weight": 0.0
+    },
+    {
+      "model": "base_6102",
+      "state_id": "candidate_6102|20300005|cut600",
+      "success": false,
+      "continuation_actions": 400,
+      "final_dxy_mm": 19.492885158437126,
+      "final_yaw_deg": 10.559058446015557,
+      "block_path_mm": 0.0,
+      "gate_active_fraction": 0.0,
+      "mean_gate_weight": 0.0
+    },
+    {
+      "model": "base_6102",
+      "state_id": "retention_coupled",
+      "success": true,
+      "continuation_actions": 54,
+      "final_dxy_mm": 11.302863363798117,
+      "final_yaw_deg": 4.479753107748385,
+      "block_path_mm": 46.328317542039144,
+      "gate_active_fraction": 0.0,
+      "mean_gate_weight": 0.0
+    },
+    {
+      "model": "ungated_6102",
+      "state_id": "candidate_6101|20300014|cut600",
+      "success": true,
+      "continuation_actions": 58,
+      "final_dxy_mm": 2.998747154700008,
+      "final_yaw_deg": 4.763939422798747,
+      "block_path_mm": 35.07989685341275,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 1.0
+    },
+    {
+      "model": "ungated_6102",
+      "state_id": "candidate_6102|20300005|cut600",
+      "success": true,
+      "continuation_actions": 45,
+      "final_dxy_mm": 10.405189686557549,
+      "final_yaw_deg": 3.682076081170617,
+      "block_path_mm": 12.318614972445227,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 1.0
+    },
+    {
+      "model": "ungated_6102",
+      "state_id": "retention_coupled",
+      "success": false,
+      "continuation_actions": 130,
+      "final_dxy_mm": 33.05117616823105,
+      "final_yaw_deg": 14.54443213305986,
+      "block_path_mm": 25.83609679903683,
+      "gate_active_fraction": 1.0,
+      "mean_gate_weight": 1.0
+    },
+    {
+      "model": "gated_6102",
+      "state_id": "candidate_6101|20300014|cut600",
+      "success": true,
+      "continuation_actions": 118,
+      "final_dxy_mm": 14.611451522461596,
+      "final_yaw_deg": 0.45758331775050154,
+      "block_path_mm": 23.709783275848086,
+      "gate_active_fraction": 0.85,
+      "mean_gate_weight": 0.4687810339788399
+    },
+    {
+      "model": "gated_6102",
+      "state_id": "candidate_6102|20300005|cut600",
+      "success": true,
+      "continuation_actions": 139,
+      "final_dxy_mm": 11.885947312674167,
+      "final_yaw_deg": 4.9634097587031265,
+      "block_path_mm": 10.047077640758896,
+      "gate_active_fraction": 0.7916666666666666,
+      "mean_gate_weight": 0.44540208069441456
+    },
+    {
+      "model": "gated_6102",
+      "state_id": "retention_coupled",
+      "success": true,
+      "continuation_actions": 54,
+      "final_dxy_mm": 12.09508850223137,
+      "final_yaw_deg": 4.862373126106754,
+      "block_path_mm": 45.44754398925925,
+      "gate_active_fraction": 0.1111111111111111,
+      "mean_gate_weight": 0.004646864045558225
+    }
+  ],
+  "actual_calls": 554,
+  "committed_calls": 554,
+  "optimizer_updates": 0,
+  "teacher_action_queries": 0,
+  "contract_digest": "37907504524f09967db3c8413a912d6f894f3c3701e98977deb7faae8db8d3d8",
+  "scope": "source/action/gate/physical saved-evidence audit;known training-related cuts,not independent confirmation;later RGB receipts are not all raw pixels"
+}

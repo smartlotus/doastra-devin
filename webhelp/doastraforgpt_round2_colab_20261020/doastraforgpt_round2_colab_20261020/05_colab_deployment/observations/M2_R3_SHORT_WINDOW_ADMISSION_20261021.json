@@ -1,0 +1,38 @@
+{
+  "status": "M2_R3_SHORT_WINDOW_TICKET_AND_ACTUAL_CONSUMER_PASS",
+  "observed_at_utc": "2026-10-21T12:00:22.643483+00:00",
+  "contract_id": "1da3f159f23de9cc4d9c93102c8677f35f37a612f5cf14b48e45204f9ad1db03",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/M2_R3_SHORT_WINDOW_CPU_20261021_001.json",
+  "ticket_sha256": "ac48767d2f6cf07274c019e919d42dad6f1dfefcb17bacbde8bd99031e57f3fb",
+  "source_files_verified": 24,
+  "actual_production_observer_and_policy": {
+    "sample": {
+      "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+      "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+      "balance": 194.32782545320867,
+      "account_total_rate_cu_hour": 1.54,
+      "sample_epoch": 1792584022.4601245
+    },
+    "decision": {
+      "continue_work": true,
+      "allow_root": true,
+      "reason": "WITHIN_FROZEN_BOUNDS",
+      "balance": "194.32782545320867",
+      "account_rate": "1.54",
+      "peak_drawdown": "0.51897803432903",
+      "remaining_shared_cu": "1.48102196567097",
+      "own_exact_fee": "UNKNOWN_SHARED_ACCOUNT",
+      "sample_epoch": 1792584022.4601245,
+      "precision_source": "get_consumption_user_info.paid_compute_units_balance"
+    },
+    "checked_epoch": 1792584022.6404853
+  },
+  "R3_proof": {
+    "path": "reports/pusht_m2_collect_v3_20261021/R3_VERIFICATION.json",
+    "sha256": "e619685efc7197ce2c87972e9de743dc0bbd992e95ec0d7a29cede1b0e3bf52f"
+  },
+  "old0root_and492seconds_verified": true,
+  "new_VM_by_public": 0,
+  "bootstrap_expiry": 1792586514.0,
+  "live_T1_A_gate": "NOT_YET_RUN_REQUIRED_BEFORE_ROOT"
+}

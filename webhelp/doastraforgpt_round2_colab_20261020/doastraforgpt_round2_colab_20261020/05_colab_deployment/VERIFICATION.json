@@ -1,0 +1,103 @@
+{
+  "observed_at_utc": "2026-10-20T15:25:40.826701+00:00",
+  "status": "B1_ACTUAL_FIXED_TRAINING_AND_LOCAL_INFERENCE_IMPORT_PASS_T4_RELEASE_CONFIRMED",
+  "verification": [
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_portable.py",
+      "passed": 21,
+      "elapsed_seconds": 13.0,
+      "scope": "archive boundaries, integrity/readback/retention, exact original ACT update/optimizer/RNG AST, native sampler matching, normalization/padding/mmap, full CPU optimizer state, independent-process synthetic CPU restore, source delivery integrity, environment wheel RECORD/license/source identity and hashed Linux lock generation"
+    }
+  ],
+  "original_frozen_sources_hash_match": true,
+  "cloud_install": "USER_RETURNED_CUDA_ACT_IMPORT_AND_DRIVE_COMMIT_PASS",
+  "actual_ACT_GPU_update": "B1_ACTUAL_3_ENGINEERING_UPDATES",
+  "real_data_GPU_resume": "B1_PASS_TWO_FRESH_PROCESSES_FULL_STATE_AND_METRICS",
+  "formal_training": "NOT_RUN",
+  "student_learning": "NOT_EVALUATED",
+  "source_snapshot_sha256": {
+    "bundle.py": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+    "checkpoint_store.py": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30",
+    "dataset_adapter.py": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+    "environment.py": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+    "environment_setup.py": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68",
+    "manifest.py": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+    "state.py": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+    "train_worker.py": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0",
+    "vendor_act.py": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+    "vendor_data.py": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+    "verify_bundle.py": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1",
+    "__init__.py": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808"
+  },
+  "latest_verification": [
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_wheel_metadata_regression.py tests/test_environment_recovery.py tests/test_b1_notebook.py --basetemp verification/notebook_recovery_tests_20261020",
+      "passed": 12,
+      "elapsed_s": 22.9,
+      "scope": "Both corrected wheel freezers, V2 recovery orchestration and error/traceback ZIP, actual345MB data archive Notebook stage/prepare/reuse/tamper rejection and disabled/closed-run guards; no GPU calls"
+    },
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_portable.py tests/test_cubeplace_adapter.py --basetemp verification/source_worker_tests_20261020",
+      "passed": 39,
+      "elapsed_s": 51.07,
+      "scope": "Current portable delivery+environment source integrity and B1 adapter/control/complete-state tests. Independent worker subprocess tests use synthetic CPU models, not actual ACT"
+    }
+  ],
+  "latest_detail": "b1_r2_preparation_v1/DEPLOYMENT_CONTINUATION_VERIFICATION.json",
+  "cloud_install_evidence": "observations/ENVIRONMENT_ACCEPTANCE_20261020.json",
+  "actual_gpu_evidence": "observations/B1_GPU_ACCEPTANCE_20261020.json",
+  "mainline_real_data_GPU_resume": "NOT_RUN",
+  "cli_verification": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_cli_adapter.py",
+    "passed": 3,
+    "elapsed_s": 0.04,
+    "scope": "Other-session/control restrictions and current-invocation remote error fail despite upstream exit0",
+    "actual_commands": "ExistingT4attach,read-onlypreflight,name/ownerreadback,losslessupload+SHAstage,ACTqualify-start,ACTqualify-resume,read-onlymonitor,export+hash-verifieddownload"
+  },
+  "standalone_training_updates": 10000,
+  "standalone_training": "COMPLETE_FIXED_FINAL_BASE30_STANDALONE",
+  "formal_paired120_campaign": "NOT_RUN",
+  "closed_loop_evaluation": "NOT_RUN",
+  "trained_model_import": {
+    "status": "ACTUAL_LOCAL_CPU_ACT_IMPORT_AND_INFERENCE_COMPATIBILITY_PASS",
+    "step": 10000,
+    "model_tensors_identical": true,
+    "max_absolute_prediction_error": 1.1920928955078125e-06,
+    "rtol": 1.3e-06,
+    "atol": 1e-05,
+    "shape": [
+      2,
+      16,
+      4
+    ],
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "numpy": "2.2.6"
+    },
+    "device": "cpu",
+    "optimizer_updates": 0,
+    "physics": 0,
+    "renders": 0,
+    "closed_loop_evaluation": false,
+    "student_learning": "NOT_EVALUATED"
+  },
+  "training_raw_validation": "observations/B1_TRAINING_RAW_VERIFICATION.json",
+  "runtime_release": "RELEASED_CONFIRMED_BY_SERVER_ASSIGNMENT_INVENTORY",
+  "latest_targeted_tests": [
+    {
+      "command": "tests/test_inference_import.py",
+      "passed": 3,
+      "elapsed_s": 3.38,
+      "scope": "Newdirectory/binding/refusefailedresult/safetensorsOrderedDicttensorregression"
+    },
+    {
+      "command": "tests/test_cli_adapter.py",
+      "passed": 5,
+      "elapsed_s": 0.05,
+      "scope": "Sessioncontrol/newremoteerror/releaseexactownedcompletedVM/refuseliveowner"
+    }
+  ],
+  "can_verification": "can_r2_preparation_v1/VERIFICATION.json",
+  "can_export_verification": "can_r2_preparation_v1/EXPORT_VERIFICATION.json",
+  "new_storage_policy": "observations/ALL_GENERATION_STORAGE_VERIFICATION.json"
+}

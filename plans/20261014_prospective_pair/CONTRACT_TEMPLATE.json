@@ -1,0 +1,59 @@
+{
+  "schema": "prospective-same-state-action-effect-diagnostic-v1",
+  "status": "DRAFT_NOT_FROZEN_OR_LAUNCHED",
+  "track": "L1",
+  "task": "PushT",
+  "question": "Can frozen visual input rank two candidate action chunks on unseen reset states at a common pre-action state?",
+  "native_qualification": "reports/prospective_pair_20261014/NATIVE_ACCEPTANCE.json",
+  "candidate_slots": "plans/20261014_prospective_pair/CANDIDATE_SLOTS.json",
+  "reset_namespace": {
+    "first": 20330001,
+    "last": 20330016,
+    "count": 16,
+    "must_recheck_disjointness_before_freeze": true
+  },
+  "strata": {
+    "near_rotation": {
+      "slots": 8,
+      "cut": "first positive replan boundary <=150 with dxy <= 0.030 m and yaw_error_deg > 5"
+    },
+    "early_motion": {
+      "slots": 8,
+      "cut": "first positive replan boundary <=150, not near_rotation, with prior-six-control block_xy_path > 0.0005 m or wrapped_yaw_path > 0.5 deg"
+    }
+  },
+  "actor_seeds": [6101, 6102],
+  "actions": ["base", "frozen_local_residual"],
+  "teacher_queries": 0,
+  "optimizer_updates": 0,
+  "actor_updates": 0,
+  "encoder_updates": 0,
+  "branch_horizon_controls": 6,
+  "early_success_stop": true,
+  "terminal_padding": false,
+  "outcome_contract": {
+    "primary": {
+      "name": "bounded_observed_episode_progress",
+      "definition": "terminal progress change over the actually observed branch of at most six controls, with early success stop and no padding",
+      "available_in_legacy_archive": true
+    },
+    "optional_full_episode_continuation": {
+      "status": "DISABLED_NOT_FROZEN",
+      "purpose": "measure whether the bounded branch effect remains predictive after each branch continues under the frozen base policy until the original terminal predicate",
+      "required_state_protocol": "restore the same complete cut state independently for each candidate, execute its bounded branch, then continue that branch with the frozen base policy; preserve the full terminal trajectory and success outcome",
+      "available_in_legacy_archive": false,
+      "requires_separate_contract_and_explicit_launch": true
+    },
+    "oracle_h6_to_full_episode_gate": "UNAVAILABLE_FROM_LEGACY_ARCHIVE",
+    "do_not_infer_full_episode_success_from_short_branch": true
+  },
+  "unreachable_slot_policy": "retain_and_stop_without_replacement",
+  "uninformative_slot_policy": "retain_and_count; no replacement",
+  "minimum_informative_slots": 8,
+  "minimum_informative_slots_is_power_guarantee": false,
+  "primary_label": "terminal progress change over observed bounded episode",
+  "contact_flag_scope": "step-end Fixed_Jaw auxiliary observation only",
+  "fresh_collection_cost": "UNKNOWN_UNTIL_SCOPED_NATIVE_CALIBRATION",
+  "launch_authorization": "REQUIRED_EXPLICIT_USER_INSTRUCTION",
+  "scope": "preparation and review only; no unseen-reset collection"
+}

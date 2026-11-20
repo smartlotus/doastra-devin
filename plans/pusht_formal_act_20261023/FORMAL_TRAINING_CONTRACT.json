@@ -1,0 +1,364 @@
+{
+  "schema": "doastra.pusht.formal-training.v1",
+  "contract_id": "2ab47341b5ac7093a0021b9406552dcb28fb5d1377fd86ee39f64da6b758d7b3",
+  "status": "PREPARED_AWAITING_GPU_TICKET_AND_ACT_QUALIFICATION",
+  "created_utc": "2026-10-23T15:32:48.019060+00:00",
+  "owner": {
+    "line": "mainline_pusht",
+    "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+    "single_writer": true,
+    "支线_control": false
+  },
+  "authority": {
+    "round": "ROUND2-PUSHT-20261020",
+    "current_authoritative_recipe": "plans/pusht_formal_act_20261022/OUTPUT_CONTRACT.json",
+    "historical_six_model_text": "PRESERVED_NOT_EXECUTED",
+    "note": "Current R0 recipe contains four models; earlier six-model wording remains historical."
+  },
+  "data_binding": {
+    "status": "ACTUAL96_DATASET_DELIVERED_AFTER_FRESH_CPU_INDEPENDENT_READBACK",
+    "registered": 192,
+    "selected": 96,
+    "base": 24,
+    "training_subset": "first-48-per-condition registration order; 96 selected with nested base24",
+    "files": {
+      "manifest": {
+        "path": "deliverables/pusht_dataset192_20261022/manifest.json",
+        "sha256": "b20b551eadb3f385c5a3a00e83deec553a913a8ce64a2cd8b4f1fb2fb0ed4304",
+        "bytes": 206879
+      },
+      "admission": {
+        "path": "deliverables/pusht_dataset192_20261022/ADMISSION_RECEIPT.json",
+        "sha256": "1c3b93312ec207516abd77bcd64483deb9438f47d83993a39effc756f1611551",
+        "bytes": 772
+      },
+      "provider_ref": {
+        "path": "deliverables/pusht_dataset192_20261022/DATASET_PROVIDER_REF.json",
+        "sha256": "33faa255a715232433f3773679e53bc0cd726a185fd11cd47c7774aa0b83b82b",
+        "bytes": 21981
+      },
+      "output_contract": {
+        "path": "plans/pusht_formal_act_20261022/OUTPUT_CONTRACT.json",
+        "sha256": "7be8aef5f9710c7f42e4ba0f87f3ee10618b0b11256216ef7c53c771a8cde7d8",
+        "bytes": 6892
+      },
+      "data_handoff_contract": {
+        "path": "reports/pusht_dataset192_20261022/DATA_HANDOFF_CONTRACT.json",
+        "sha256": "5edbbbb3e56ab4a6a67e6d14593dc253f7329ae257679bd913819dc14a217205",
+        "bytes": 4390
+      }
+    },
+    "normalization_sha256": "0745c569c973e2bff5335c6a67f13658190d1ca90e5c008e6f65b59fc0183fad",
+    "selection_sha256": "ddae3afdd37a0d8955289635ad3a2dd8b06af414d3a74b9c46d4db76492d0529",
+    "provider_artifact": {
+      "format": "tar",
+      "bytes": 2723082240,
+      "sha256": "b14f6875a5e195cdf6546db0f694883d021f6fa6bf1f65ec55a8d96c2ed6d5cd"
+    },
+    "provider_transport_schema": "doastra.ordered-tar-shards.v1",
+    "provider_readback_tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "formal_training_started": false,
+    "provider_delivery_verified_in_admission_receipt": false,
+    "independent_readback_receipt": "reports/pusht_dataset192_cloud_readback_20261023/run001/FINAL_ACCEPTANCE.json"
+  },
+  "source_binding": {
+    "root": "deliverables/pusht_round2_20261020_v1/act_training_source",
+    "source_manifest_sha256": "701cc06d4c24ac92ca78a87664b8d3c5fa751ee00dd34c16647bd02078708654",
+    "source_manifest_declared_status": "SOURCE_AND_BACKBONE_STAGED_NO_GPU_NO_TRAINING",
+    "assets": {
+      "model_assets/config.json": {
+        "bytes": 1740,
+        "sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+        "declared_sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+        "matches_declared": true
+      },
+      "model_assets/resnet18-f37072fd.pth": {
+        "bytes": 46830571,
+        "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "declared_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "matches_declared": true
+      },
+      "portable_unit/__init__.py": {
+        "bytes": 80,
+        "sha256": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808",
+        "declared_sha256": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808",
+        "matches_declared": true
+      },
+      "portable_unit/bundle.py": {
+        "bytes": 3392,
+        "sha256": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+        "declared_sha256": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+        "matches_declared": true
+      },
+      "portable_unit/checkpoint_store.py": {
+        "bytes": 4860,
+        "sha256": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30",
+        "declared_sha256": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30",
+        "matches_declared": true
+      },
+      "portable_unit/dataset_adapter.py": {
+        "bytes": 8180,
+        "sha256": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+        "declared_sha256": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+        "matches_declared": true
+      },
+      "portable_unit/environment.py": {
+        "bytes": 3374,
+        "sha256": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+        "declared_sha256": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+        "matches_declared": true
+      },
+      "portable_unit/environment_setup.py": {
+        "bytes": 8969,
+        "sha256": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68",
+        "declared_sha256": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68",
+        "matches_declared": true
+      },
+      "portable_unit/manifest.py": {
+        "bytes": 5055,
+        "sha256": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+        "declared_sha256": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+        "matches_declared": true
+      },
+      "portable_unit/state.py": {
+        "bytes": 3392,
+        "sha256": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+        "declared_sha256": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+        "matches_declared": true
+      },
+      "portable_unit/train_worker.py": {
+        "bytes": 13953,
+        "sha256": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0",
+        "declared_sha256": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0",
+        "matches_declared": true
+      },
+      "portable_unit/vendor_act.py": {
+        "bytes": 8256,
+        "sha256": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+        "declared_sha256": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+        "matches_declared": true
+      },
+      "portable_unit/vendor_data.py": {
+        "bytes": 1386,
+        "sha256": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+        "declared_sha256": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+        "matches_declared": true
+      },
+      "portable_unit/verify_bundle.py": {
+        "bytes": 430,
+        "sha256": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1",
+        "declared_sha256": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1",
+        "matches_declared": true
+      }
+    },
+    "missing_assets": [],
+    "config_sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+    "backbone_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "originals_modified": false,
+    "package_manifest": {
+      "path": "deliverables/pusht_round2_20261020_v1/act_training_source/manifest.json",
+      "sha256": "57739f5bfc73e740f2e6930f11e7e038f35e74f2b4d4ea2fd06ef9e954fe47d1",
+      "bytes": 3497,
+      "contract_id": "e26254b2f94ccf89df75f955a925829f6d9974af3fa0e3066f62fb4918f25b09"
+    }
+  },
+  "environment_binding": {
+    "status": "HISTORICAL_RESTORED_ENVIRONMENT_REFERENCE_REQUIRES_FRESH_GPU_READBACK",
+    "provider_file": {
+      "file_id": "1Wrf7P29z4Qub-NUI02LKOFGdpx0NhGSD",
+      "bytes": 34088960,
+      "sha256": "6cf319965ab52bbeb48c49dd918c0f3e9496070478405921738956ec85057378",
+      "tier": "FRESH_VM_PROVIDER_BYTE_SHA256_RESTORE"
+    },
+    "manifest_sha256": "198c2e4592432598ceb3180917f39a653bd496988eebdf3abc1d1171103e3bc6",
+    "consumer_must_verify": [
+      "provider bytes and SHA",
+      "environment manifest SHA",
+      "Python/runtime identity",
+      "ACT source and backbone identity"
+    ]
+  },
+  "training_scope": {
+    "models": [
+      {
+        "id": "24_7101",
+        "dose": 24,
+        "seed": 7101
+      },
+      {
+        "id": "96_7101",
+        "dose": 96,
+        "seed": 7101
+      },
+      {
+        "id": "24_7102",
+        "dose": 24,
+        "seed": 7102
+      },
+      {
+        "id": "96_7102",
+        "dose": 96,
+        "seed": 7102
+      }
+    ],
+    "model_ids": [
+      "24_7101",
+      "96_7101",
+      "24_7102",
+      "96_7102"
+    ],
+    "model_count": 4,
+    "updates_per_model": 5000,
+    "planned_optimizer_updates": 20000,
+    "micro_batch": 4,
+    "accumulation": 4,
+    "effective_batch": 16,
+    "precision": "fp32",
+    "AMP": false,
+    "checkpoint_step": 5000,
+    "checkpoint_schema": "doastra.round2.checkpoint.v1",
+    "checkpoint_keys": [
+      "step",
+      "model",
+      "optimizer",
+      "scheduler",
+      "sampler",
+      "rng",
+      "identity",
+      "elapsed",
+      "platform",
+      "sampled_windows",
+      "scaler",
+      "precision"
+    ],
+    "checkpoint_selection": "fixed step 5000; no best-checkpoint selection"
+  },
+  "qualification_gate": {
+    "required_before_formal_training": true,
+    "type": "ACT_TWO_PROCESS_COMPLETE_STATE_PROVIDER_PERSISTENCE_AND_RECOVERY",
+    "requirements": [
+      "same frozen source/config/backbone and admitted data identity",
+      "two independent processes with real optimizer-boundary step-zero capsule",
+      "provider persistence of complete model/optimizer/scheduler/sampler/RNG state",
+      "fresh-process restore and continuation with exact identity and step accounting",
+      "provider readback and exact release receipt"
+    ],
+    "formal_updates_before_gate": 0,
+    "native_environment_qualification": "NOT_RUN_FOR_THIS_FORMAL_SCOPE"
+  },
+  "evaluation_scope": {
+    "evaluation_root_count": 48,
+    "conditions": [
+      "home",
+      "shift"
+    ],
+    "models_per_root": 4,
+    "paired_episodes": 384,
+    "root_ids": [
+      2036103200,
+      2036103201,
+      2036103202,
+      2036103203,
+      2036103204,
+      2036103205,
+      2036103206,
+      2036103207,
+      2036103208,
+      2036103209,
+      2036103210,
+      2036103211,
+      2036103212,
+      2036103213,
+      2036103214,
+      2036103215,
+      2036103216,
+      2036103217,
+      2036103218,
+      2036103219,
+      2036103220,
+      2036103221,
+      2036103222,
+      2036103223,
+      2036103224,
+      2036103225,
+      2036103226,
+      2036103227,
+      2036103228,
+      2036103229,
+      2036103230,
+      2036103231,
+      2036103232,
+      2036103233,
+      2036103234,
+      2036103235,
+      2036103236,
+      2036103237,
+      2036103238,
+      2036103239,
+      2036103240,
+      2036103241,
+      2036103242,
+      2036103243,
+      2036103244,
+      2036103245,
+      2036103246,
+      2036103247
+    ],
+    "clustering": "root-clustered; not independent episode samples",
+    "evaluation_before_final_models": false
+  },
+  "resource_contract": {
+    "hardware": "T4",
+    "runtime_profile": "DEFAULT",
+    "max_assignments": 1,
+    "replacement_assignments": 0,
+    "gpu_owner": "mainline_pusht",
+    "render_owner": "mainline_pusht",
+    "finite_budget_required": true,
+    "provider_ticket_status": "NOT_ISSUED",
+    "endpoint": null,
+    "lease_deadline": null,
+    "no_automatic_replacement": true
+  },
+  "drive_layout": {
+    "root": "Drive:/doastra_round2/formal_act_20261023",
+    "contract": "Drive:/doastra_round2/formal_act_20261023/contract/FORMAL_TRAINING_CONTRACT.json",
+    "models": {
+      "24_7101": "Drive:/doastra_round2/formal_act_20261023/models/24_7101",
+      "96_7101": "Drive:/doastra_round2/formal_act_20261023/models/96_7101",
+      "24_7102": "Drive:/doastra_round2/formal_act_20261023/models/24_7102",
+      "96_7102": "Drive:/doastra_round2/formal_act_20261023/models/96_7102"
+    },
+    "checkpoints": {
+      "24_7101": "Drive:/doastra_round2/formal_act_20261023/models/24_7101/checkpoints",
+      "96_7101": "Drive:/doastra_round2/formal_act_20261023/models/96_7101/checkpoints",
+      "24_7102": "Drive:/doastra_round2/formal_act_20261023/models/24_7102/checkpoints",
+      "96_7102": "Drive:/doastra_round2/formal_act_20261023/models/96_7102/checkpoints"
+    },
+    "receipts": "Drive:/doastra_round2/formal_act_20261023/receipts",
+    "evaluation": "Drive:/doastra_round2/formal_act_20261023/evaluation",
+    "retention": "retain all completed checkpoint generations and receipts"
+  },
+  "outputs": {
+    "formal_models_delivered": 0,
+    "formal_optimizer_updates": 0,
+    "evaluation_episodes_completed": 0,
+    "model_manifests": {
+      "24_7101": "deliverables/pusht_formal_act_20261023/24_7101/MODEL_MANIFEST.json",
+      "96_7101": "deliverables/pusht_formal_act_20261023/96_7101/MODEL_MANIFEST.json",
+      "24_7102": "deliverables/pusht_formal_act_20261023/24_7102/MODEL_MANIFEST.json",
+      "96_7102": "deliverables/pusht_formal_act_20261023/96_7102/MODEL_MANIFEST.json"
+    },
+    "status": "UNBOUND_UNTIL_REAL_PROVIDER_RECEIPTS"
+  },
+  "preserved_history": {
+    "closed_data_runs": [
+      "DATA192 run001",
+      "DATA192 run002",
+      "DATA192 run003"
+    ],
+    "old_unknown_and_not_run_denominators": true,
+    "no_replay_or_threshold_change": true,
+    "engineering_pass_is_not_method_success": true
+  }
+}

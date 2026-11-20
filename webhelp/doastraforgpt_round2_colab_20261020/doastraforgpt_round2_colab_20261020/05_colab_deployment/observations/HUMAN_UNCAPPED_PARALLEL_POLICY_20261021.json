@@ -1,0 +1,37 @@
+{
+  "schema": "doastra.public.human_resource_policy.v1",
+  "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+  "human_messages": [
+    {
+      "id": "01a15ede-c5a0-7551-ac81-dd5beeb4baa3",
+      "turn_id": "01a15ede-c534-7272-bc7e-786ec91b19f9",
+      "text": "不用设定任何限制，包括时间限额，还有 Colab 的额度限额现在规划一下，把整个流程全部跑完。先把所有对话、所有主线和支线的最小化训练都训完，然后你先进行规划，分配一下任务，现在赶紧就开始推进\n"
+    },
+    {
+      "id": "01a15edf-8748-7bd3-bcbb-ec34f313eb46",
+      "turn_id": "01a15ede-c534-7272-bc7e-786ec91b19f9",
+      "text": "同时，我觉得你现在这个情况，也没必要一定要每一条线相互等待吧。应该可以全部同步推进的吧，全部同步推进会更好一点\n"
+    }
+  ],
+  "direct_human_message_read": true,
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_time_cap": "NO_USER_CAP",
+  "user_daily_deadline": "NOT_APPLICABLE",
+  "user_per_line_budget_cap": "NO_USER_CAP",
+  "Smol_first_dependency": "NOT_APPLICABLE",
+  "all_ready_main_and_branch_minimal_loops": "PARALLEL_WHEN_ACTUAL_PROVIDER_RESOURCES_ALLOW",
+  "preserve_history": true,
+  "no_reopen_closed_attempts": true,
+  "remaining_actual_constraints": [
+    "Actual account balance/provider hardware quota/platform runtime restrictions",
+    "Credential expiry and save/release ability",
+    "Same run writer/endpoint owner, durableUUID/fullSDKprivate capture",
+    "Fixed minimal workload and lawful real inputs/model/environment identity",
+    "Finish/fault then save and release; no empty runtime"
+  ],
+  "purchase_or_plan_change_authorized": false,
+  "unknown_CPU_stop_authorized": false,
+  "new_unrun_owner_contract_required": true,
+  "no_new_scheduler_or_monitor": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "ab-a-next-native-qualification-proposal-v1",
+  "status": "DRAFT_NOT_RESOURCE_BOUND",
+  "execution_enabled": false,
+  "observed_utc": "2026-11-13T07:43:42.672257+00:00",
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "purpose": "New protocol engineering qualification on existing exposed historical cuts only; no method efficacy, training or new-root outcome estimate",
+  "selected_by": "First frozen root and first cut in original A04 order for each fixed head; no outcome selector",
+  "historical_cut_inputs": [
+    {
+      "root_id": "a04-train-01",
+      "head": 6101,
+      "cut_id": "a04-train-01-t007",
+      "control": 7,
+      "source_id": "fte6101"
+    },
+    {
+      "root_id": "a04-train-02",
+      "head": 6102,
+      "cut_id": "a04-train-02-t007",
+      "control": 7,
+      "source_id": "fte6102"
+    }
+  ],
+  "source_binding": "ad535940bd6c10a25af87bf4291f2705395d31038bac66d5f48ce779fc6bc637",
+  "source_archive": {
+    "name": "doastra_ab_a_a04_pair_20261111_002_b7655b48225894ad.tar.gz",
+    "bytes": 225560270,
+    "sha256": "b7655b48225894ad0447d84571207cca5a6cd53c4e6702058344225c5d43081a"
+  },
+  "admission": "Explicit original-source reader validates the old binding and byte hashes; new checkpoint/output use a distinct new run binding. Never rewrite source hashes or pretend an old cut belongs to the new run.",
+  "arms": [
+    "COMPLETE_OLD_TAIL",
+    "COMPLETE_NEW_PREFIX",
+    "NEW_FIRST_ACTION_ONLY",
+    "NOOP_OR_PREVIOUS_ACTION"
+  ],
+  "hold": "Engineering-only provisional API/envelope qualification, not formal hold-arm admission until native evidence passes",
+  "execution_modes": [
+    "Continuous12-control reference",
+    "Pause after3committed controls and resume in fresh worker",
+    "Pause immediately after first continuation query at cut+6 before executing its lane0, then resume in fresh worker"
+  ],
+  "per_branch_max_controls": 12,
+  "max_native_controls": 288,
+  "max_continuation_policy_queries": 24,
+  "max_native_restores": 40,
+  "cost_caps_are": "Conservative finite operation ceilings for2cuts x4arms x3modes; do not infer measured runtime or future scientific affordability",
+  "proposed_active_seconds_cap": 1500,
+  "proposed_provider_lease_seconds": 1560,
+  "resource_bound": false,
+  "measured_new_protocol_throughput": null,
+  "required_comparisons": [
+    "Both heads exact original source cut restore and adjacent observation identity",
+    "Every full fresh prefix has6 aligned selected lanes unless original native termination/refusal occurs",
+    "Common cut+6 query clock and no within-block queries",
+    "Continuous vs resumed action/observation/integration/physical terminal sequence after excluding explicit restore costs",
+    "Post-query checkpoint resumes without repeating the already charged query",
+    "Cumulative budgets never roll back, uncertain reserved operations refuse",
+    "Illegal selected actions refuse before physics, no clipping or fallback"
+  ],
+  "constraints": [
+    "GPU launch deferred per user until actual quota recovery",
+    "No paid capacity or empty GPU VM",
+    "No new root selection and no new Y labels for method development",
+    "Full process archive cloud-to-Drive with complete byte readback",
+    "Native resume implementation and fresh-process tests still required before this proposal is launchable"
+  ],
+  "native_qualified": false,
+  "automatic_replay": false
+}

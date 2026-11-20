@@ -1,0 +1,30 @@
+{
+  "schema": "doastra.public.sdk_resource_interfaces.v1",
+  "observed_at_utc": "2026-10-21T14:42:03.645152+00:00",
+  "SDK_source": ".runtime/colab_cli_20261020/venv/lib/python3.12/site-packages/colab_cli/client.py",
+  "SDK_sha256": "af6cb28c96ac9dc3d1d1a0a7587ad87acc8e0eed36b63de301ce4b9f026755b1",
+  "Assignment_fields": [
+    "endpoint",
+    "runtime_proxy_info"
+  ],
+  "RuntimeProxyInfo_fields": [
+    "token",
+    "token_expires_in_seconds",
+    "url"
+  ],
+  "runtime_proxy_TTL_semantics": "Proxy credential expiry only; not VM lease expiry",
+  "VM_lease_expiry": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "underlying_uninspected_API_fields": "UNKNOWN",
+  "environment_reference": {
+    "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+    "drive_path": "MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_461a04f0.tar",
+    "bytes": 4531578880,
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f"
+  },
+  "environment_binding_source": "reports/smolvla_strict_load_r1_20261021/cloud_run_r2/INPUT_BINDINGS.json",
+  "environment_binding_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "reference_tier": "Pinned reference and historical freshVMfullSHA restore, not a new provider contentread in this call",
+  "new_VM_full_get_SHA_required": true,
+  "policy_ABI": "drive_common_20261021/RESOURCE_POLICY_ABI_20261021.md",
+  "no_assignment_or_credential_values_read": true
+}

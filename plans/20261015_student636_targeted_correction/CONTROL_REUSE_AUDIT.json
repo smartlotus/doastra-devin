@@ -1,0 +1,54 @@
+{
+  "status": "PASS_HISTORICAL_CONTROL_REUSE_BINDINGS",
+  "scope": "Actual saved optimizer counts, unchanged training dependencies and200-step NumPy sampling replay. No retraining, model construction, new feature encoding, policy forward, simulation or teacher query.",
+  "rows": [
+    {
+      "seed": 6101,
+      "source_checkpoint_sha256": "5ea7e570a7cacfecf7d1b676b70f502d9d17bc05758938f5423de619e04ec3be",
+      "source_optimizer_steps": 3600,
+      "control_checkpoint_sha256": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11",
+      "control_optimizer_steps": 3800,
+      "control_result_sha256": "fdb2b8e1f726bfcc2d9ee25dd535f25d8b33cac9b61e01ca280f87ba99b5ab9a",
+      "initial_pointer_sha256": "4c243ad2019996202a4051250a167c65d71d766db211cfbebeb44817cfd25c65",
+      "control_pointer_sha256": "18dc7d65b186bd657decb30cf2e6ad2d778c6d2d2ba27a9f280a814a1eac8840",
+      "all_five_sampler_streams_reproduced": true,
+      "draw_sequence_sha256": "5abc175d5051dac4e2ddb31ec9800d21e2d856f8121cde8ec69ecd515134abc5"
+    },
+    {
+      "seed": 6102,
+      "source_checkpoint_sha256": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4",
+      "source_optimizer_steps": 3600,
+      "control_checkpoint_sha256": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f",
+      "control_optimizer_steps": 3800,
+      "control_result_sha256": "f97860707ec65b91b49ab4c4a12279af74da25035a9e88c8e47a2010828857b5",
+      "initial_pointer_sha256": "f22ac660f0ca3d2773ab48ea64c7866f091cf50f8b859ccfe3fdff908e2aa982",
+      "control_pointer_sha256": "b66c1ce0921a88c677b77d8330313427b2c79d114a75d1cbbf1204aaef5247ff",
+      "all_five_sampler_streams_reproduced": true,
+      "draw_sequence_sha256": "a24be8c7fd9f1508a5906c01b1999ce61a569b324dc76f67a254848aa72ebd7d"
+    }
+  ],
+  "dependencies": {
+    "research/recovery_learning/training.py": "2c324f86b87025d630d13dc34c1fda40ad354d598c5295130acd24502f5ab7ee",
+    "research/coupled_learning/training.py": "973e0d81d1ff8e405967669a8270e567c6727f6db7c80b6c3d59b7f2e8bc5bf8",
+    "research/late_supervision/training.py": "534c25ae687e558591b6b9d692dc3859c01a4f8d58d8249fcfc139774758f3ff",
+    "research/baseline_stability/training.py": "e7231e436218b03909be82487bb8b628aacb768cbec6e8df230e349c53477256",
+    "research/angular_supervision/training.py": "57e0c87f83ccc74b4ad58ade4cb82df748a80c121405ad4e1a029fda56469d25",
+    "research/masked_terminal_v2/training.py": "f89021cb13ec185633655fde85c8f8568c688b6c144c8259042e8cce77d011b0",
+    "research/f4_learning/dense_cache.py": "e32b0c26d3f12e8ec264e508a4991585c1144b7c3641bdef6972a53f9a6d3391",
+    "research/skill_recovery/teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec"
+  },
+  "dense_groups": 5506,
+  "training": {
+    "updates": 200,
+    "batch": 64,
+    "total_contexts": 384,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "beta": 0.02
+  },
+  "reusable_control_endpoints": true,
+  "condition": "New candidate preserves the full historical base draw sequence, input caches, loss and optimizer continuation; only eight dense slots become point-supervision. New evaluation on actual636 states is still required.",
+  "new_training": 0,
+  "new_student_forward": 0,
+  "new_teacher_query": 0
+}

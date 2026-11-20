@@ -1,0 +1,36 @@
+{
+  "status": "REGISTERED_SCIENCE_PRESERVED_PROPOSAL_ONLY",
+  "registered_sources_sha256": {
+    "plans/20261018_smolvla_small_adaptation_pilot/CONTRACT.json": "77b847900486e0d52bc8ee2dfba92a7cef0b0a21438bfc4a3be257350a3c5d55",
+    "plans/20261018_smolvla_small_adaptation_pilot/EPISODE_SPLITS.json": "6823cdb51533b5b0c5c9bfb79ad9676f932a9f3f9684e15bc87b954d8aaba8e9",
+    "plans/20261018_smolvla_small_adaptation_pilot/TRAIN_ONLY_STATS.json": "1f7876f1eeb3e7680e4919a9a44503c96defccd3b28201a7e3300297d12bf60b",
+    "plans/20261018_smolvla_small_adaptation_pilot/VALIDATION_ANCHORS.json": "944927727933f33e049a9fdc2a2806e970c6a77650a294c1adee02210b96248e",
+    "plans/20261018_smolvla_small_adaptation_pilot/DEVELOPMENT_INITIAL_STATES.json": "0c58ca399eaa61f5cf708a0dacc4feb2634e55e1884671e9a84132cbd194934a",
+    "plans/20261021_smolvla_colab_pilot/CONTRACT.json": "0d4eb51ae40aa89558962737eeb4629aa3c4f371afcbde5e373d2b5f9c138b05",
+    "reports/smolvla_windows_min_train_20261022/TERMINAL_AUDIT.json": "21b1dce845e3fe741f844d28209912c26d271d5f272fe3092811cf570975413b"
+  },
+  "verbatim_fields": {
+    "question": true,
+    "non_estimand": true,
+    "recipe": true,
+    "training_budget": true,
+    "evaluation": true
+  },
+  "split_disjoint": true,
+  "train_stats_exact_training_episode_set": true,
+  "validation_episodes_excluded_from_training": true,
+  "validation_count": 63,
+  "stage_counts": {
+    "first250_optimizer": 250,
+    "first250_validation": 126,
+    "first250_formal_episodes": 24,
+    "total_optimizer": 1000,
+    "total_validation": 252,
+    "total_formal_episodes": 36
+  },
+  "new_model_or_optimizer_calls": 0,
+  "new_native_calls": 0,
+  "new_VM": 0,
+  "proposal_sha256": "2a7da702fec6799985376629d0dedfac832e134ba76fb36c204597d56f1e79b9",
+  "validation_episode_set_exact": true
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "n13-in-situ-relabel-v1",
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r2",
+  "sources": {
+    "research/in_situ_relabel/config.py": "95ed09afbb5ffe16906daff09a1ecca1cc8ad53cc1c6715c062fafcf9a36e6c1",
+    "research/in_situ_relabel/control.py": "eb4d99bb3cf19f4e2901212cc75a47ec1ce241f7ba1109186d18714a06b3eca5",
+    "research/in_situ_relabel/evaluate.py": "d5a3efc9f713c1cde3019d4f323371458203c4e026a573a3cbcf25cb7a6d5ce5",
+    "research/in_situ_relabel/__init__.py": "6d071d21518072ee4094971ee0398dd1b5a1ab596be70a53790d22f3d06faa23",
+    "operations/in_situ_relabel/entry.ps1": "0f1207b25e4a092f92b61f227492613f77dd2a45fa3347999bb0dea44eda6d3b",
+    "operations/in_situ_relabel/monitor.ps1": "37aace1d76d68c76c06023c39b8408a311af7f542eb71f294d0fdc00ff3308b8"
+  },
+  "inputs": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\teacher_reachability_20261011\\RESULT.json": "008c337dd079a6496787dd0a3a06cefd1401fa319b8ef26ed6c5805929a924e1",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261011_teacher_reachability\\CONTRACT.json": "fd179355247d21b405c2d712861727de66c7760824df321119236b1936f58f33",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261011_matched_execution_loss\\CONTRACT.json": "e58c3e87680451900e512671267061c3ae666cbe08b8d62d306181126495bb39",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\matched_execution_loss_20261011\\training\\candidate_6101\\RESULT.json": "6b7992209cd5458be4bc30fa3b4871c25eb8b840c458c178619b35d86e906e81"
+  },
+  "selection": [
+    {
+      "reset_seed": 20287006,
+      "phase_group": "approach"
+    },
+    {
+      "reset_seed": 20287008,
+      "phase_group": "approach"
+    },
+    {
+      "reset_seed": 20287013,
+      "phase_group": "rotation_completion"
+    },
+    {
+      "reset_seed": 20287015,
+      "phase_group": "rotation_completion"
+    },
+    {
+      "reset_seed": 20287004,
+      "phase_group": "endgame"
+    },
+    {
+      "reset_seed": 20287007,
+      "phase_group": "endgame"
+    }
+  ],
+  "student_model": "candidate_6101",
+  "student_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\matched_execution_loss_20261011\\training\\candidate_6101",
+  "student_endpoint_sha256": "c847936073b318727acf196faf1cf5ede4f8afbe9389fbabbed4f7615eb083ff",
+  "student_endpoint_note": "N11 candidate 6101 fixed endpoint; no retraining",
+  "teacher": "unchanged DDPM100 raw[1:7] serving",
+  "mode": "h6",
+  "max_steps": 1000,
+  "episodes": 6,
+  "queries_per_episode": 6,
+  "query_cap": 36,
+  "phase_caps": {
+    "approach": 12,
+    "rotation_completion": 12,
+    "endgame": 12
+  },
+  "cap_hours": 0.5,
+  "camera_health": {
+    "min_std_uint8": 1.0,
+    "max_zero_fraction": 0.99
+  },
+  "teacher_action_queries": 36,
+  "training_updates": 0,
+  "new_states": 0,
+  "reading_rules": {
+    "qualified_labels": "all six episodes valid and at least one valid label in each targeted phase; prepare a separate training contract",
+    "coverage_mixed": "technical validity passes but a targeted phase has no valid label; collect no more data automatically",
+    "technical_failure": "camera, identity, provenance, pause or budget failure is not a behavior result"
+  },
+  "scope": "in-situ labels on six reused student-failure reset seeds; diagnostic only, not a learning or novelty claim",
+  "automatic_downstream": false,
+  "digest": "8a689c2c43e17f9aea1275d296954b8b7609d53a8a087071c23650b570b3f9a3"
+}

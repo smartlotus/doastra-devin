@@ -1,0 +1,160 @@
+{
+  "schema": "doastra.colab.coordination_monitor.v1",
+  "observed_at_utc": "2026-10-22T01:22:32.938649+00:00",
+  "beijing_time": "2026-10-22T09:22:32.938649+08:00",
+  "five_line_check": {
+    "method": "Each exact thread individually queried with wait_threads(timeoutMs=0)",
+    "observed_at_utc": "2026-10-22T01:10:11+00:00",
+    "age_seconds_at_report": 741,
+    "lines": {
+      "mainline": {
+        "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+        "title": "主线",
+        "thread_status": "active/inProgress"
+      },
+      "b1": {
+        "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+        "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+        "thread_status": "active/inProgress"
+      },
+      "b2": {
+        "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+        "title": "🧩 B2 父批次｜接收与诊断",
+        "thread_status": "idle/completed; goal blocked"
+      },
+      "can": {
+        "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+        "title": "🧩 Can 原生先决包｜恢复检查与控制校准",
+        "thread_status": "active/inProgress"
+      },
+      "smol": {
+        "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "title": "🧩 SmolVLA CLI｜连接 Drive 并继续部署",
+        "thread_status": "active/inProgress"
+      }
+    }
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "successful_optimizer_updates": 1,
+    "optimizer_update_scope": "PUSHT fresh-VM engineering restoration only",
+    "formal_models": 0,
+    "effective_science_diagnostics": 0,
+    "student_learning": "NOT_EVALUATED"
+  },
+  "resources": {
+    "official_sample_epoch": 1792631999.9716246,
+    "official_sample_beijing": "2026-10-22T09:19:59.971625+08:00",
+    "sample_age_seconds": 152,
+    "assignment_count": 0,
+    "CPU": 0,
+    "GPU": 0,
+    "assignments": [],
+    "balance_CU": 192.40364863629543,
+    "account_total_rate_CUh": 0.0,
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "current_after_sample": "UNKNOWN",
+    "evidence_path": "reports/colab_maintenance_20261021/runtime/WINDOWS_OFFICIAL_SAMPLE_1792632004371746200.json",
+    "evidence_sha256": "c7a28f5d6b5405db1312d23aaeb2c1a78198224963f7e44dfc25f18ceeba04ab"
+  },
+  "lines": {
+    "mainline": {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "title": "主线",
+      "thread_status": "active/inProgress",
+      "stage": "Fresh VM restore independently reconciled PASS; released; full provider SHA readback passed.",
+      "counts": {
+        "model_loads": 1,
+        "optimizer_updates": 1,
+        "training_forward": 4,
+        "new_data": 0,
+        "formal_models": 0,
+        "formal_evaluation": 0,
+        "student_learning": "NOT_EVALUATED"
+      },
+      "next": "R0 requests data preparation/review before new collection."
+    },
+    "b1": {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "thread_status": "active/inProgress",
+      "stage": "Attempt003 closed on repeated account-info GET SSL; no assignment request/VM.",
+      "counts": {
+        "historical_successes": 35,
+        "denominator": 133,
+        "historical_NOT_RUN": 98,
+        "new_POSTs": 0,
+        "new_updates": 0
+      },
+      "next": "No attempt004; L/E diagnose production SSL session and retain original error chain."
+    },
+    "b2": {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "thread_status": "idle/completed; goal blocked",
+      "stage": "34 expert diagnostics preserved; student trajectory absent.",
+      "counts": {
+        "expert_roots": 34,
+        "student_trajectories": 0
+      },
+      "next": "Await actual student artifact; no repeat expert work."
+    },
+    "can": {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "title": "🧩 Can 原生先决包｜恢复检查与控制校准",
+      "thread_status": "active/inProgress",
+      "stage": "R4 CPU attempt released after first private-directory RPC RuntimeError before compute.",
+      "counts": {
+        "compute_dispatch": 0,
+        "native": 0,
+        "physics": 0,
+        "render": 0,
+        "optimizer_updates": 0
+      },
+      "next": "E/R0 shared INIT repair and error preservation; no replay."
+    },
+    "smol": {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "title": "🧩 SmolVLA CLI｜连接 Drive 并继续部署",
+      "thread_status": "active/inProgress",
+      "stage": "R0 approved one initial-publication CPU acceptance, but E still owes affected protocol cases and exact binding/source/output contract; no ticket/VM.",
+      "counts": {
+        "new_assignments": 0,
+        "model_loads": 0,
+        "optimizer_updates": 0
+      },
+      "next": "Public ticket only after E evidence is frozen and validated."
+    }
+  },
+  "additional_models": {
+    "ACT-TIME": {
+      "ticket": "ACT_WINDOWS_CASE002_T4_20261022_001",
+      "status": "Consumed/released before compute; no serving receipt; 0 optimizer; cause UNKNOWN."
+    },
+    "MX-01": {
+      "attempt001": "POST TooManyAssignmentsError mapped to HTTP412 by frozen SDK; 4 same-UUID GETs no endpoint; ALLOCATION_UNKNOWN_NO_REPLAY.",
+      "attempt002": {
+        "ticket": "MX_WINDOWS_R4_T4_20261022_002",
+        "sha256": "939cd6eb0c3eadc84c283f072c0398d91d63edb2ce47c6329f0a90b25dbaa491",
+        "status": "HELD_UNCONSUMED_R0_SHARED_INIT_HOLD",
+        "new_assign_requests": 0,
+        "run_exists": false
+      }
+    },
+    "π0": {
+      "thread_id": "01a15efa-5115-7262-9b5e-9f2796bd831e",
+      "status": "Five fixed-revision tokenizer files verified/delivered (21,854,226 bytes); 0 VM/model load."
+    }
+  },
+  "shared_init": {
+    "status": "IMPLEMENTED_LOCAL_PRODUCTION_PROTOCOL_PASS_REAL_CPU_PENDING",
+    "source_sha256": "43bd9fc0dd788e6f5cbe48980d9e610041575361f4e17a7cef0af85b9ef4b802",
+    "verification_sha256": "fa6945431e44dc2123a3cf5b0dd17bcca74261b522dec17298f44184ee5afa6d",
+    "actual_cloud_requests": 0,
+    "VM": 0,
+    "model_calls": 0,
+    "affected_cases_remaining": "E two affected protocol counterexamples and exact binding/source/output contract; public exact admission; Smol real CPU result and release"
+  },
+  "engineering_only": "Mainline one-update cross-VM restore and full provider readback passed. Shared kernel-entry v3 is local protocol evidence only; no shared-init cloud acceptance.",
+  "user_action": "本轮无需额外用户操作。"
+}

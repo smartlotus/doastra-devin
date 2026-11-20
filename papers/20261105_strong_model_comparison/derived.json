@@ -1,0 +1,767 @@
+{
+  "act": {
+    "n": 382,
+    "k": 151,
+    "home_n": 190,
+    "home_k": 76,
+    "shift_n": 192,
+    "shift_k": 75,
+    "models": {
+      "24_7101": {
+        "n": 94,
+        "k": 26
+      },
+      "24_7102": {
+        "n": 96,
+        "k": 30
+      },
+      "96_7101": {
+        "n": 96,
+        "k": 48
+      },
+      "96_7102": {
+        "n": 96,
+        "k": 47
+      }
+    },
+    "released_units": 249940,
+    "queries_per_full_episode": 167,
+    "final": true,
+    "last_accepted": 62,
+    "registered_n": 384,
+    "partition": {
+      "accepted": 382,
+      "known_unexecuted": 0,
+      "unknown_no_replay": 2
+    },
+    "failure": 231,
+    "unknown_no_replay": [
+      "2036103200/home/24_7101",
+      "2036103204/home/24_7101"
+    ],
+    "exact_recorded_costs": {
+      "controls": 249940,
+      "physics_steps": 12497000,
+      "neural_queries": 41799
+    },
+    "native_spend_since_029": {
+      "controls": 217772,
+      "physics_steps": 10888600,
+      "neural_queries": 36420
+    },
+    "qualification_queries": 188,
+    "confirmatory_statistics_allowed": false,
+    "registered_confirmation": "UNAVAILABLE_REQUIRES_ALL_384_VALID_OUTCOMES",
+    "missing_historical_trajectory_ids": [
+      "2036103200/home/24_7102",
+      "2036103200/home/96_7101",
+      "2036103200/home/96_7102",
+      "2036103200/target_x_p030/24_7101",
+      "2036103200/target_x_p030/24_7102",
+      "2036103200/target_x_p030/96_7101",
+      "2036103200/target_x_p030/96_7102"
+    ]
+  },
+  "act_legacy48": {
+    "k": 19,
+    "n": 48
+  },
+  "smol": {
+    "base_n": 12,
+    "base_k": 1,
+    "cand_n": 12,
+    "cand_k": 1,
+    "run_root": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud",
+    "updates": 250,
+    "validation_forwards": 126,
+    "controls": 22044,
+    "queries": 3682,
+    "episodes": 24,
+    "spent_evaluation_s": 7429.1,
+    "spent_training_s": 509.2,
+    "base_final_median_mm": 89.5,
+    "cand_final_median_mm": 169.8,
+    "paired_median_delta_mm": 101.1,
+    "base_only": 1,
+    "cand_only": 1,
+    "base_min_mm": 12.4,
+    "cand_min_mm": 10.5,
+    "base_success_seeds": [
+      18103011
+    ],
+    "cand_success_seeds": [
+      18103003
+    ],
+    "cand_success_controls": [
+      20
+    ],
+    "val_loss_before": 2.491,
+    "val_loss_after": 0.592,
+    "val_rows": 63
+  },
+  "pi0": {
+    "n": 12,
+    "k": 0,
+    "home_n": 6,
+    "shift_n": 6,
+    "refusal": 8,
+    "timeout": 4,
+    "never_pos": 11,
+    "min_dxy_mm": 8.648,
+    "controls": 7188,
+    "queries": 1206,
+    "updates": 5000
+  },
+  "old": {
+    "act_7101": {
+      "k": 34,
+      "n": 100,
+      "percent": "34"
+    },
+    "act_7102": {
+      "k": 33,
+      "n": 100,
+      "percent": "33"
+    },
+    "ddim25": {
+      "k": 74,
+      "n": 100,
+      "percent": "74"
+    },
+    "fte_6101": {
+      "k": 50,
+      "n": 100,
+      "percent": "50"
+    },
+    "fte_6102": {
+      "k": 41,
+      "n": 100,
+      "percent": "41"
+    },
+    "hold": {
+      "k": 0,
+      "n": 100,
+      "percent": "0"
+    },
+    "imagenet_finetuned_6101": {
+      "k": 16,
+      "n": 100,
+      "percent": "16"
+    },
+    "imagenet_finetuned_6102": {
+      "k": 15,
+      "n": 100,
+      "percent": "15"
+    },
+    "imagenet_frozen_6101": {
+      "k": 19,
+      "n": 100,
+      "percent": "19"
+    },
+    "imagenet_frozen_6102": {
+      "k": 10,
+      "n": 100,
+      "percent": "10"
+    },
+    "r3m_6101": {
+      "k": 3,
+      "n": 100,
+      "percent": "3"
+    },
+    "r3m_6102": {
+      "k": 5,
+      "n": 100,
+      "percent": "5"
+    },
+    "teacher": {
+      "k": 71,
+      "n": 100,
+      "percent": "71"
+    },
+    "untrained_6101": {
+      "k": 4,
+      "n": 100,
+      "percent": "4"
+    },
+    "untrained_6102": {
+      "k": 10,
+      "n": 100,
+      "percent": "10"
+    }
+  },
+  "act_trace": {
+    "n": 375,
+    "position": 234,
+    "position_only": 83
+  },
+  "smol_totals": {
+    "base": {
+      "proposals": 11024,
+      "legal": 11024,
+      "ood": 8947,
+      "mean_final": 0.09812550587444256
+    },
+    "cand": {
+      "proposals": 11020,
+      "legal": 11020,
+      "ood": 53,
+      "mean_final": 0.16916846967407614
+    }
+  },
+  "smol_promotion": {
+    "promote": false,
+    "net_success_gain": 0,
+    "paired_valid": 12,
+    "distance_improved_10mm": 2,
+    "block_moved_10mm": 12,
+    "legal_rate": 1.0
+  },
+  "identity": {
+    "act_bytes": [
+      618933201,
+      618933265,
+      618933905,
+      618933969
+    ],
+    "smol_bytes": 1198949927,
+    "pi0_bytes": 2439062161
+  },
+  "provenance": {
+    "ACT output contract": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pusht_formal_act_20261022\\OUTPUT_CONTRACT.json",
+      "sha256": "7be8aef5f9710c7f42e4ba0f87f3ee10618b0b11256216ef7c53c771a8cde7d8"
+    },
+    "ACT training pool": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\deliverables\\pusht_dataset192_20261022\\manifest.json",
+      "sha256": "b20b551eadb3f385c5a3a00e83deec553a913a8ce64a2cd8b4f1fb2fb0ed4304"
+    },
+    "ACT 48-unit rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\RAW48_ANALYSIS.json",
+      "sha256": "be149f7e6e59829db15f855444ce023cb538165e6bb0638a67b81e83f2e688ed"
+    },
+    "ACT historical counter 2036103200/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\d4927fa89a0bf7c381f17d7e2844057b0bc28cdc831bf7c7cd794685012e4b13\\COMMIT.json",
+      "sha256": "ff326eead117d2bc02b3b0204b6cace5689786414d2b2422cbb4dde7016b80c2"
+    },
+    "ACT historical counter 2036103200/home/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\cf367a97d14304bdae420b1a569ccf464b76d9ef849da42002258567da295ee0\\COMMIT.json",
+      "sha256": "2b11cd6066af50b15ba127f3d283dcafb258883c50c6aa450e1e8c5d8f1da245"
+    },
+    "ACT historical counter 2036103200/home/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\5b8808e93945e9bf6c743f589042addc830dfca5814ccf7e2f6f6f1bc05f8d86\\COMMIT.json",
+      "sha256": "6178f9336c799bd511251b07a0ed5e59a59e2ce50481b052226e7da7a6fa3235"
+    },
+    "ACT historical counter 2036103200/target_x_p030/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\9cfb7ec679d0d22a85bfbd67240c4ee23e8e6d4c174c566516d7c23a8e01c3e5\\COMMIT.json",
+      "sha256": "f13860e76f7b44a7dad97d5364b5fa18a2aab4dc481e5ff4d9bfc1e695e94889"
+    },
+    "ACT historical counter 2036103200/target_x_p030/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\eb0f4e79da758e41e0b1ddbeba2e3836380549a23d8586592706b22724ed24d7\\COMMIT.json",
+      "sha256": "d71b4a494aec36c13895d39e799d5bef841cb8f291c49aa9bba8816a47d818bb"
+    },
+    "ACT historical counter 2036103200/target_x_p030/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\f97c559f08641a6e73d674921cfaf5cb7b9394c324625cb34172b483ff1d6afc\\COMMIT.json",
+      "sha256": "4b1309ef1ff3d69cdc2269d7023a0faebdd414a0bb3f037850dc36a86aa1c16c"
+    },
+    "ACT historical counter 2036103200/target_x_p030/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_formal_eval_20261024\\suffix001\\run\\RETURNED\\work\\evaluation\\episodes\\5ca56906d21cd67b20d99ac49ff45653b10e24659946280f56ee432110b707d4\\COMMIT.json",
+      "sha256": "2eaf5ec1124c2dae78c178b93aca97e4f3d7002fbd8ac98d4ae4e9aaeee95d16"
+    },
+    "ACT historical counter 2036103201/home/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback001\\1\\ORIGINAL.bin",
+      "sha256": "6c68093ef3b31e5354f05fd98b948ec6daf60863c70361a7310108498f18ff21"
+    },
+    "ACT historical counter 2036103201/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\44\\ORIGINAL.bin",
+      "sha256": "5693c90dadbb1dd52c81c3a77414433fa2dc0a94a0a02065e85ac33aceb3d1c0"
+    },
+    "ACT historical counter 2036103201/home/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\42\\ORIGINAL.bin",
+      "sha256": "cc98997ce4e8e9f8905df06fb55ffbf32bc5a91c4e4d3d9e26b1e2b7e9c37014"
+    },
+    "ACT historical counter 2036103201/home/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\40\\ORIGINAL.bin",
+      "sha256": "04569a564f1f82fcffae5b0aad233d14f05d5aca17b14e3279981e84378df8fc"
+    },
+    "ACT historical counter 2036103201/target_x_p030/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\38\\ORIGINAL.bin",
+      "sha256": "445562bea1c4b115365d4b937de18d6d40878eb978b7ea3ed3aee41784042ed7"
+    },
+    "ACT historical counter 2036103201/target_x_p030/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\36\\ORIGINAL.bin",
+      "sha256": "101a64696a861dc50ba1ace5fb9a15c05a1b007faef9fefd29ea750b26c2c919"
+    },
+    "ACT historical counter 2036103201/target_x_p030/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\34\\ORIGINAL.bin",
+      "sha256": "0a4359e88912cc7c0efd190437e77a74f134ea5f46789865611ee007b4764f47"
+    },
+    "ACT historical counter 2036103201/target_x_p030/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\32\\ORIGINAL.bin",
+      "sha256": "132adb4f1fd12fb2acc511126a92dd2d2410f889e77666e7d6a5a9ac036da46d"
+    },
+    "ACT historical counter 2036103202/home/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\30\\ORIGINAL.bin",
+      "sha256": "bef87d659167c299c81a3772afeec27d4cc16729a0d1e6c868d66fd7facda5d4"
+    },
+    "ACT historical counter 2036103202/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\28\\ORIGINAL.bin",
+      "sha256": "d92b13ccb167fbf96d923be756daa66af50acaf424c469fe946af8b5912dbb4b"
+    },
+    "ACT historical counter 2036103202/home/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\26\\ORIGINAL.bin",
+      "sha256": "f6717c39e8ac938cfecd61a94d7adf9324700402a1c9cd2e574aec28676863f0"
+    },
+    "ACT historical counter 2036103202/home/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\24\\ORIGINAL.bin",
+      "sha256": "19f44be95dea6cd959c7e4216ac4d3f16d5c00cc9e7038c6e90f4d752a4744a7"
+    },
+    "ACT historical counter 2036103202/target_x_p030/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\22\\ORIGINAL.bin",
+      "sha256": "2eb4897d209a020d2aeefba23a625849cd22e3c61ba34153cc6a41f457476a14"
+    },
+    "ACT historical counter 2036103202/target_x_p030/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\20\\ORIGINAL.bin",
+      "sha256": "863a048d15de04acbc910b6f3fcd921821e81d42243fb39078bd69bd7ae21e11"
+    },
+    "ACT historical counter 2036103202/target_x_p030/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\18\\ORIGINAL.bin",
+      "sha256": "c8d82d7c6ea7116d0f95dbfc941cdeb2ab776d043c1de0d566730a57858ebb5e"
+    },
+    "ACT historical counter 2036103202/target_x_p030/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\16\\ORIGINAL.bin",
+      "sha256": "8e09a233e89123f32951498c801959ce7c935a67090b37c1f93e79e08c8802f1"
+    },
+    "ACT historical counter 2036103203/home/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\14\\ORIGINAL.bin",
+      "sha256": "733907b376187579364333d4634efc3258a23d327747eb2d8521667de2f49953"
+    },
+    "ACT historical counter 2036103203/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\12\\ORIGINAL.bin",
+      "sha256": "4c8e46450415db38981c12cb3f41e268ec8d1985c6de9f8da791f22720c8e05a"
+    },
+    "ACT historical counter 2036103203/home/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\10\\ORIGINAL.bin",
+      "sha256": "34cfe45e545589d643b4f19190f8b38da7032b8f1aedd0244c940edbdac8a7be"
+    },
+    "ACT historical counter 2036103203/home/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\8\\ORIGINAL.bin",
+      "sha256": "3bab4b587d3079a3e5bec5d802a8914fda3a93fb3e40b210adc023f42b268cb9"
+    },
+    "ACT historical counter 2036103203/target_x_p030/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\6\\ORIGINAL.bin",
+      "sha256": "4bbddd246a4eed16ae823f610cffae6aaa862e3b28416b8f2aa1681e4a97ed99"
+    },
+    "ACT historical counter 2036103203/target_x_p030/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\4\\ORIGINAL.bin",
+      "sha256": "66644265c4a7889f25d243093f4e617b4538c6f9058382e9f2dadf20cf6bac77"
+    },
+    "ACT historical counter 2036103203/target_x_p030/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\2\\ORIGINAL.bin",
+      "sha256": "d8802fb07ff82c666787afe0d62bde364dbbd2e2647ef1de1c96900ddf558bf4"
+    },
+    "ACT historical counter 2036103203/target_x_p030/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_continuation_20261027\\provider_readback003\\0\\ORIGINAL.bin",
+      "sha256": "044a7ed24e639c2eae18bea7a49fca21f6e3555e484160c96909d0d39f3eb588"
+    },
+    "ACT historical counter 2036103204/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior0_result.bin",
+      "sha256": "db8775537d1f25e19a60f56c769d51f57b5abe50d084b3e36abc2df97a273520"
+    },
+    "ACT historical counter 2036103204/home/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior1_result.bin",
+      "sha256": "624e04d017de013ac2ac2f24859ee81afbeec29c5e3ce2738a6e78fc1ff496ac"
+    },
+    "ACT historical counter 2036103204/home/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior2_result.bin",
+      "sha256": "bdf737f3f1c373f17cdc0315a657f713466dfaaee1a42a6888c0412035e43794"
+    },
+    "ACT historical counter 2036103204/target_x_p030/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior3_result.bin",
+      "sha256": "d54c7f19bec89d5dc2b6d3dc4ae4530f2acc9ef86d38f76889434fad5170e684"
+    },
+    "ACT historical counter 2036103204/target_x_p030/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior4_result.bin",
+      "sha256": "51928ccaf534cb3e3352c78d7a24e44317c6922b926f7c7c14de9795c8a2ea11"
+    },
+    "ACT historical counter 2036103204/target_x_p030/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior5_result.bin",
+      "sha256": "9a4165301bc48404caaad622521a811c8a14d03400029c2922900a1869f40ec2"
+    },
+    "ACT historical counter 2036103204/target_x_p030/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior6_result.bin",
+      "sha256": "8640e63135b2599136e0322c2be2c184078cdaee4edbb9b495989f7ecf8473b1"
+    },
+    "ACT historical counter 2036103205/home/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior7_result.bin",
+      "sha256": "d135131af590c6d2a33f42e03372726227ca922c1bc6123b1beb3bedf3b79188"
+    },
+    "ACT historical counter 2036103205/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior8_result.bin",
+      "sha256": "0a8b0d17ac92cd06b6c78c21713bbb738d48f2bad6050cde5650dde29fd0d70f"
+    },
+    "ACT historical counter 2036103205/home/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior9_result.bin",
+      "sha256": "9a4858fb653a7de3a99d8b81dedfc98d231c974f6dda7fb4c6ba6d076a921e47"
+    },
+    "ACT historical counter 2036103205/home/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior10_result.bin",
+      "sha256": "b9ab328e53004f1d7a1aa83c17c4122d822a98cdd21015446b9a27db6a11b361"
+    },
+    "ACT historical counter 2036103205/target_x_p030/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior11_result.bin",
+      "sha256": "9a426221d4cea7e1b20d8b348371fd532b81b8701bd786cf96d91bc42977130e"
+    },
+    "ACT historical counter 2036103205/target_x_p030/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior12_result.bin",
+      "sha256": "a70d8f031f8ff77cfc7158b28c5ca87f16f29027c8455e4f784660fa0140836d"
+    },
+    "ACT historical counter 2036103205/target_x_p030/24_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior13_result.bin",
+      "sha256": "f1eef40a8e68679dc07c0234ca361aaa50e90111bad6fc7843c06137591dc707"
+    },
+    "ACT historical counter 2036103205/target_x_p030/96_7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\prior14_result.bin",
+      "sha256": "f70ddf1e00571577cce97e119356abc8664956d4c05cf82d5c22743292ec9379"
+    },
+    "ACT historical counter 2036103206/home/24_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\0_result.bin",
+      "sha256": "a4948dbcc6b22acf05dfe3d2a9a35a728fc6e1f657e15aa30f8a6f48df4c0493"
+    },
+    "ACT historical counter 2036103206/home/96_7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\act\\recovery025\\frontier_candidate002\\objects\\1_result.bin",
+      "sha256": "011d9d0d33df55fc8524430ccf71a1f7ef34992c1a325fed98e3ce8d6e9e8f62"
+    },
+    "ACT final results": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\final_results\\ACT_RESULTS.csv",
+      "sha256": "b1cb9d27b11b540b881ae7ac8043380acb0de6b9d672512fd7cd837159b65bbf"
+    },
+    "ACT final summary": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\final_results\\ACT_SUMMARY.json",
+      "sha256": "2549af3954e7bcdaf575ddc6b2775a1f6066208bed360235ffa225136fb575ba"
+    },
+    "ACT final report": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\final_results\\ACT_RESULT_REPORT.md",
+      "sha256": "088aaa59ffaffb095a9c3fdae4f49b1567d9c8c17a42d696c286552f5b2b5e32"
+    },
+    "ACT 043--054 cloud byte audit": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\cloud_first\\evidence043_054\\ACT_MISSING_LOCAL_CLOUD_AUDIT.json",
+      "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+    },
+    "ACT 043--054 cloud audit binding": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\cloud_first\\evidence043_054\\BINDING.json",
+      "sha256": "21d93ab07892f2829ee714351721da7568652830ddc2fdb7440f746a239ed6c0"
+    },
+    "ACT 029 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation003\\SCIENCE029.json",
+      "sha256": "677f5d6613a73a6c21c9c15c0186c6fbc032979a99da7c82c5cd632dd484b89f"
+    },
+    "ACT 030 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation004\\SCIENCE030.json",
+      "sha256": "8914290268a98dbfa0a58a3287afc9bfe080446f595b44c235eb5993615b7b1a"
+    },
+    "ACT 031 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation005\\SCIENCE031.json",
+      "sha256": "6fc52955e15d9066bf6e9399ba80805811c2910befc1c85b8764d5408963dea3"
+    },
+    "ACT 032 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation005\\SCIENCE032.json",
+      "sha256": "80f2d78bfc8e926973bd230a989c1cd91c34273a428d4ce87ac00056189c9828"
+    },
+    "ACT 033 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation006\\SCIENCE033.json",
+      "sha256": "ebf13ad7b4b8c156249977b81274423f1bd4b999bf89aca30333835bfa2820ae"
+    },
+    "ACT 034 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation007\\SCIENCE034.json",
+      "sha256": "9ee3dec3472f435ddf082e4d520050a472c90c4ad4f50cbde3432bf3ded3c1e4"
+    },
+    "ACT 035 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation008\\SCIENCE035.json",
+      "sha256": "b43e53cfc5adec5f7ac072a1a0d1257cfe63b174293701aa24ae7106e09afa2e"
+    },
+    "ACT 036 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation009\\SCIENCE036.json",
+      "sha256": "ccb6e790e6eefad34fe52bf06647bb84b0a1febb06d4a109f9ca7d776854f42b"
+    },
+    "ACT 037 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation010\\SCIENCE037.json",
+      "sha256": "1c6566b056ae02266d2de8b1f6c8e3c419f4bf14c353b3fb0d8a7f350891de61"
+    },
+    "ACT 038 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation011\\SCIENCE038.json",
+      "sha256": "5dd1edcedaa99debb0cba98b607cf6020918a346697605d00036656d33c6cd20"
+    },
+    "ACT 039 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation012\\SCIENCE039.json",
+      "sha256": "d82b023daeae04eb4c26ff0ec9c141edb93a14bd05de47e54333f417da83f366"
+    },
+    "ACT 040 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation013\\SCIENCE040.json",
+      "sha256": "0c2a8d62c063d2ae234ef549b137dffbedb9048f1533c5ce848542277b2c4d23"
+    },
+    "ACT 041 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation014\\SCIENCE041.json",
+      "sha256": "fb9c7b268e683aba9039aa03c5f373e9e8df4c234acb5e36d45441c131b27b07"
+    },
+    "ACT 042 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation015\\SCIENCE042.json",
+      "sha256": "c26941ad84d8cbe99e8f9031db6194e688e7154fe0b047382bb6754aeef63afb"
+    },
+    "ACT 043 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation016\\SCIENCE043.json",
+      "sha256": "aaa402fc35b3b8975b1467c9ca8759a4b186a1eec0ea4ac4befcf770742e6fb5"
+    },
+    "ACT 044 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation017\\SCIENCE044.json",
+      "sha256": "3aafbd4bff08b56a4206d36083ef5f9591cc473ad51cb75d81f285c1aa367472"
+    },
+    "ACT 045 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation018\\SCIENCE045.json",
+      "sha256": "6fcc01cf57e6d898e5922b49a0ea06cbaec60bcf860dc12ad60824dab1424476"
+    },
+    "ACT 046 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation019\\SCIENCE046.json",
+      "sha256": "a300d13ac311dcb1e986c4fe32860bb2535c3df74425be9b1db3ef17681cc046"
+    },
+    "ACT 047 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation020\\SCIENCE047.json",
+      "sha256": "4061949e5724c6e2410237ba067feca2f9a039692ddd9fbfd30dc360795d4e1f"
+    },
+    "ACT 048 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation021\\SCIENCE048.json",
+      "sha256": "8124ee983db8b70501441db56690cd5c029d1c3752c75cdab8afc81a5c3d6d59"
+    },
+    "ACT 049 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation022\\SCIENCE049.json",
+      "sha256": "441257a6c9cbf5f30ae6a4650535fb380cc92e1a61de5ae9762de80b28ad1209"
+    },
+    "ACT 050 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation023\\SCIENCE050.json",
+      "sha256": "379b8eb3a2b67983eadafb50c6c69a728720ee64f21e61624544eb011b40f3b9"
+    },
+    "ACT 051 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation024\\SCIENCE051.json",
+      "sha256": "836269e94d7a157cce01e4e5c4ce0a42193d07c36df15058931cfdbc477a7e20"
+    },
+    "ACT 052 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation025\\SCIENCE052.json",
+      "sha256": "4d3a532b0692370f6ad2425c99a66b8b6e06137bbfcc453a90157ba534fcf827"
+    },
+    "ACT 053 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation026\\SCIENCE053.json",
+      "sha256": "927c4725556e11c7313aa9efd6c83cca643905f2c68ba14233e4b2febbc167a7"
+    },
+    "ACT 054 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation027\\SCIENCE054.json",
+      "sha256": "7041a03cd6b9930c9c4ab5d1fec04e006fbfed190057c5a167e2888a70367d99"
+    },
+    "ACT 055 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation028\\SCIENCE055.json",
+      "sha256": "698d4570c60e44fd5416b185613a28d33a9dd41de47801ccffe10e5a9a868a9f"
+    },
+    "ACT 056 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation029\\SCIENCE056.json",
+      "sha256": "31a14f9dbfaedbbac17b889747c22dc203d6c902a696a716aa6e2c9d7ea25de0"
+    },
+    "ACT 057 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation030\\SCIENCE057.json",
+      "sha256": "bf1432526348363b4942ea55d63442c34055637b09a94d748ddc21e61f2ac723"
+    },
+    "ACT 058 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation031\\SCIENCE058.json",
+      "sha256": "a74137adbae41aaec2e5862dd9e49e5375323fd015e182859cfff7de6de9f657"
+    },
+    "ACT 059 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation032\\SCIENCE059.json",
+      "sha256": "70add8452ec4e2244d54ed94ac70bb6dbd262ebf243fb0a5df4fe0dd143ee840"
+    },
+    "ACT 060 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation033\\SCIENCE060.json",
+      "sha256": "5476b2217e0763590edd18c211bf154c1335c301e2880d7e6dec21c240d1003e"
+    },
+    "ACT 061 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation034\\SCIENCE061.json",
+      "sha256": "d0714cadb7d3686a09a92c6700574c9d540d299fbd1eb5af327aca84fa23ea77"
+    },
+    "ACT 062 trace rehash": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation035\\SCIENCE062.json",
+      "sha256": "6247b0edac74cf28cbd7a760b71e8fc0718a4ebd18af8ea422c3596cf11973d2"
+    },
+    "ACT 030 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation003\\ACCEPTANCE030.json",
+      "sha256": "55b673114462233aa1c0d70ad2d524c6ab77623d67bcef79631fe718bc929318"
+    },
+    "ACT 031 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation004\\ACCEPTANCE031.json",
+      "sha256": "4ff230b807000b0e3c9e9f7b1a21eec80fd4b201e53f421f029e4a49c15b9ec7"
+    },
+    "ACT 032 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation005\\ACCEPTANCE032.json",
+      "sha256": "fc7a16e98ff09706ad9e9e0a316e10609613d176d9da5e74c4ed68bf9025063f"
+    },
+    "ACT 033 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation006\\ACCEPTANCE033.json",
+      "sha256": "6dcdbe6325c6ef9159cbcbafa3f2a3e407951f6cb4c793885842516c97edb2fe"
+    },
+    "ACT 034 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation007\\ACCEPTANCE034.json",
+      "sha256": "d3b062ea759dc07fcfef91b2b7c3e15d355309048a938c8b4e4df7e268020641"
+    },
+    "ACT 035 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation008\\ACCEPTANCE035.json",
+      "sha256": "b383c55eb43a66a78cfd63cf5bbdfb364c021bdc16c084750c7056fe5a59a4d3"
+    },
+    "ACT 036 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation009\\ACCEPTANCE036.json",
+      "sha256": "1ea144349bbc777ab08e508be1d2e81ff950e305ace07d06582723f50e5af265"
+    },
+    "ACT 037 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation010\\ACCEPTANCE037.json",
+      "sha256": "53dcb6819c0b019480c67659817b75a647ad16588d4bb1ceaeb0fee21534226c"
+    },
+    "ACT 038 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation011\\ACCEPTANCE038.json",
+      "sha256": "ed1431e2402295613846403d95eaddd5d4cd1b1e4ceba9daf216118d53783a02"
+    },
+    "ACT 039 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation012\\ACCEPTANCE039.json",
+      "sha256": "d9e67e363b9b14f0b2c411ba50eab94984091971f0809b21097b56b32f5743b6"
+    },
+    "ACT 040 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation013\\ACCEPTANCE040.json",
+      "sha256": "d0ffd5ac85373e53c20be779a3634c65b36f547abbc6433a6f03d1052fe9ac37"
+    },
+    "ACT 041 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation014\\ACCEPTANCE041.json",
+      "sha256": "34ce2a02d4865f7b6c7f0ff8a3c0dbf166b1eb7d265b3e9880572b3c92fc1572"
+    },
+    "ACT 042 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation015\\ACCEPTANCE042.json",
+      "sha256": "f3a175fb5f7e6f5d7a1f3262a820c8fd191a21917570ba6dc6c8333fbc48d89a"
+    },
+    "ACT 043 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation016\\ACCEPTANCE043.json",
+      "sha256": "847cca3f68fd74279f630550a4b3e8ab0eefe06b23f503c49a1cedf126e568de"
+    },
+    "ACT 044 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation017\\ACCEPTANCE044.json",
+      "sha256": "8788f7ee987bdafe8dd8c4ecec81358439b688d2c5535b6ac76c202f8e04509d"
+    },
+    "ACT 045 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation018\\ACCEPTANCE045.json",
+      "sha256": "862e3256d84dea3b515488dea898e48d6946cf7e3a90ed70054682cfec44ba2e"
+    },
+    "ACT 046 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation019\\ACCEPTANCE046.json",
+      "sha256": "ae87e5d07d25bcb816b24b06bfaa81a0f5af6b9c787311c048479ea25dff433f"
+    },
+    "ACT 047 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation020\\ACCEPTANCE047.json",
+      "sha256": "9d825541e397907779461a1afc330c7ad562fd038af49514b08ff8cd1351e91b"
+    },
+    "ACT 048 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation021\\ACCEPTANCE048.json",
+      "sha256": "7e87579956ebc3e36828a72f14dcf7a8b5d543c9afb9b555bb3af640dc9ea246"
+    },
+    "ACT 049 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation022\\ACCEPTANCE049.json",
+      "sha256": "3ef2dc7ce37886c8b17aa924d02e5c186f28d26d542a109672f400406d07f41e"
+    },
+    "ACT 050 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation023\\ACCEPTANCE050.json",
+      "sha256": "4610056a1e750b4bf4d4280029c3cc5c6b99b233dbdcbe42f3f8de8fdc82c3ff"
+    },
+    "ACT 051 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation024\\ACCEPTANCE051.json",
+      "sha256": "f070b10471b723b7151f42a3d2bc412316a2e73bb448a3308530a30412e7c1e8"
+    },
+    "ACT 052 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation025\\ACCEPTANCE052.json",
+      "sha256": "925d9e5e527001782fa53b4bc98b2ea202ecd161e9494d9275416ef8763b22b4"
+    },
+    "ACT 053 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation026\\ACCEPTANCE053.json",
+      "sha256": "d733c3e866086bfe3f0d50eeb387358992790e2e4b0b2c2054db636909f3c980"
+    },
+    "ACT 054 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation027\\ACCEPTANCE054.json",
+      "sha256": "c84e702d3ae5d1905b1763e20877877862671d404d8bfbcde371ca158c86b6dd"
+    },
+    "ACT 055 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation028\\ACCEPTANCE055.json",
+      "sha256": "33b61193c160f382ab926f84d57e90747f0d5e704f9d5b244ab248fb58ccf18e"
+    },
+    "ACT 056 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation029\\ACCEPTANCE056.json",
+      "sha256": "6bffb94916a75de69fde43c9f80b669056a8658f4811a3abc15942a62e92ef7b"
+    },
+    "ACT 057 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation030\\ACCEPTANCE057.json",
+      "sha256": "2d825304ff208eff345513dd5f07a3a3990bdcd523ac5bfd619511a15c5b00ad"
+    },
+    "ACT 058 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation031\\ACCEPTANCE058.json",
+      "sha256": "726cb77dbaa289617108a526b99e7376630d6946dec11fbb84ad0aa6ecadbbe3"
+    },
+    "ACT 059 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation032\\ACCEPTANCE059.json",
+      "sha256": "5b478b2ed76e75c330c2758e2431eec6a6f3600a60f7625dc2a43de02f40a2a1"
+    },
+    "ACT 060 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation033\\ACCEPTANCE060.json",
+      "sha256": "3969318091db0de03a3d3f148e6db9299b6ccbc6e5456d2c577a72d46566d3c3"
+    },
+    "ACT 061 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation034\\ACCEPTANCE061.json",
+      "sha256": "7bb24d4c5358ef3981a1291da56d3577b10b9aa52f28552f3b9edb5346c1a633"
+    },
+    "ACT 062 batch": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\act\\continuation035\\ACCEPTANCE062.json",
+      "sha256": "0ee1e2da3da1687f5775d1fbebe4007a2c2a73caba69a75482de0289ad4674a5"
+    },
+    "SmolVLA terminal acceptance": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261031\\smolvla\\recovery054_native\\ACCEPTANCE054.json",
+      "sha256": "32abb6a2e5fb62800b73f5994b689bc1dd2ef9092cbeac12642012a0a3c51099"
+    },
+    "SmolVLA paired analysis": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\smol\\final_analysis003\\final_pilot_result001\\ANALYSIS.json",
+      "sha256": "ba276e922e7246de8f15858cb759847da6367e5ced257f8269ddb927c2288fca"
+    },
+    "SmolVLA promotion": {
+      "path": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud\\PROMOTION_250.json",
+      "sha256": "b7386c71125fc19124d187dcba2e7cd4dc1c2963733b2cce149b5611cdec13b2"
+    },
+    "SmolVLA budget snapshot": {
+      "path": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud\\BUDGET.json",
+      "sha256": "5cd1d4493111e003ecb1e321b574af92ebf53e11b30e0b3839ccdf87a9e0a703"
+    },
+    "SmolVLA validation step 0": {
+      "path": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud\\VALIDATION_0.json",
+      "sha256": "7a3ab6ecdaeeaaa72dcd07a3d82d1ed0032965a90eaadd9a526c6d6edaff3e62"
+    },
+    "SmolVLA validation step 250": {
+      "path": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud\\VALIDATION_250.json",
+      "sha256": "becbe7ea8b67a19813beaa7031228c44c8dfefe6bc3db034aeea86e98b7e1033"
+    },
+    "SmolVLA base evaluations": {
+      "path": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud\\evaluation\\0",
+      "sha256": "81116a78e9085096307dd546be3c033e95097ffa3190b68a1e0aff0eb803579d"
+    },
+    "SmolVLA candidate evaluations": {
+      "path": "E:\\doastraforgpt_three_lines_20261101\\outputs\\smol054_native_latest001\\smol_t4_fp32_d02c13ea5bef4e00a80c84b412076098\\runs\\cloud\\evaluation\\250",
+      "sha256": "6046b4e5579b38df49e41c6bd0a8c4b27c6fbdc72dca2811ee16f8fc6b4db06a"
+    },
+    "pi0 final behavior": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\pi0\\FINAL_BEHAVIOR.csv",
+      "sha256": "5fa3abe905d7eaca3bf0bec1d8c1d0f06bb5e249fde8a48856f6460de0f49b70"
+    },
+    "pi0 recomputation": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\three_lines_completion_20261104\\pi0\\LOCAL_RECOMPUTATION.json",
+      "sha256": "2ccd0ffef32e94d5e8ab8ea705daf3d8833612ea9c325cc9c0c6ca6b3724e46b"
+    },
+    "Retained 100-state comparison": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\20261019_l1_envelope_paper_closeout_v1\\BEHAVIOR_COMPARISON.csv",
+      "sha256": "081ef55ab88c51bd5f099a09bdfc889c5b8aba2b764fb1db73c45df2c02a23fc"
+    }
+  }
+}

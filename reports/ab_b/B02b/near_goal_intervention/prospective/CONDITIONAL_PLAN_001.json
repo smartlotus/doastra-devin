@@ -1,0 +1,177 @@
+{
+  "status": "CONDITIONAL_FEASIBILITY_FROZEN_BEFORE_OUTCOMES",
+  "frozen_utc": "2026-11-20T03:37:25.532520+00:00",
+  "authority": "User selected the separate conditional pilot on 2026-11-20",
+  "former_v1": {
+    "bytes": 10161,
+    "sha256": "28b33e912dd479e8a2ec111d8240e749704d98ba9fdbe11a026b6ed359007920"
+  },
+  "former_v1_physical_admission": false,
+  "physical_scope": "CONDITIONAL_VETO_ONLY",
+  "unknown_original_g03_g04": 50,
+  "prospective_outcomes_at_freeze": 0,
+  "preserved_act_unknown": [
+    "2036103200/home/24_7101",
+    "2036103204/home/24_7101"
+  ],
+  "timing": {
+    "configuration": "two",
+    "render_threads": 2,
+    "observed_cpu_count": 2,
+    "projected_root_seconds": 3914.586617767665,
+    "active_seconds": 4080,
+    "lease_seconds": 4320,
+    "setup_including_native_seconds": 331.6918653670001,
+    "closeout_seconds": 240,
+    "startup_time_headroom_seconds": 120,
+    "eight_root_lease_seconds": 34560,
+    "max_rate_cu_hour": 4.0,
+    "minimum_colab_balance_cu": 41.4
+  },
+  "roots": [
+    {
+      "id": "feasibility-001",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111800,
+      "physical_reset_sha256": "e822c530bab1d3e5fc1339c4c9f35a0db0e5e48d2d21d2bb643f5e8f0398c0d6",
+      "native_vector_sha256": "dd9ba720085458d36f9587e97feda079643b02ec3fcc62128a87c30930531b00"
+    },
+    {
+      "id": "feasibility-002",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111801,
+      "physical_reset_sha256": "61021a0716b470629f9fd6f6356a1ae238d9d15bb84eccf62fdb0c64d4cf90c2",
+      "native_vector_sha256": "41ddbd8327049554051dff4eb080aa0cce4d1420caa67d31be0535bf1acdd5c0"
+    },
+    {
+      "id": "feasibility-003",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111802,
+      "physical_reset_sha256": "764114d04951296b00bdfda15adcd381340544f43b877ee3fcf478ebdb837ef0",
+      "native_vector_sha256": "067a00124c3cc475d7ef348779ca7cd308b4f444ef1b05ffd4d06ea06e56a278"
+    },
+    {
+      "id": "feasibility-004",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111803,
+      "physical_reset_sha256": "a988015db11e57cc845160bbf63f3d07a7f19834a09ba370e6b35fe6c885df4e",
+      "native_vector_sha256": "f0412242c0a563dcf1f27d192446deaee163711ae7ff058fbf2dc6a5a5aafbb7"
+    },
+    {
+      "id": "feasibility-005",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111804,
+      "physical_reset_sha256": "5cdd19d35d7a13a7f603dcbbe191083c8f5bcf5df408061ac1e49ea61743c523",
+      "native_vector_sha256": "80cfc78c0cbe4923bad99b4c725ee18da4ff29c8348f9c690a30f8529f82b72b"
+    },
+    {
+      "id": "feasibility-006",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111805,
+      "physical_reset_sha256": "d654efa304934f0087f0e94922afe2ea7a9684c487802779c3afe584d9690181",
+      "native_vector_sha256": "19db12d697fac396d828e4864515b300e6525d305ddc69dfbd0cc5793e5fd276"
+    },
+    {
+      "id": "feasibility-007",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111806,
+      "physical_reset_sha256": "44a0868ae86d7ed2ba5cb9a563b68302a7408ed6f4cda869d2183f110df99a43",
+      "native_vector_sha256": "dcc4f1a4740a8c63504478a706a4e86f6c24d6ef6dadfcd49dafade83841d248"
+    },
+    {
+      "id": "feasibility-008",
+      "role": "REGISTERED_PROSPECTIVE_SEED",
+      "cohort": "feasibility",
+      "reset_seed": 2068111807,
+      "physical_reset_sha256": "21d0939d076ac608dd61f2c26041ff0b8b2eee0ed829fb9fcce164004edc3cd1",
+      "native_vector_sha256": "6bc91fe43a4051f33d54eceac1bf4ec1c5276b3d9052836e77be0da91624e700"
+    }
+  ],
+  "endpoints": [
+    {
+      "arm": "RECOVERY",
+      "seed": 954111001,
+      "checkpoint": {
+        "path": "RECOVERY_954111001_CURRENT.pt",
+        "bytes": 1746402,
+        "sha256": "9192c6713254a54e6177f9e557f8f9aa61f64e1d34c79702a915a8ac417c6f4a"
+      },
+      "final_predictions": {
+        "bytes": 133890,
+        "sha256": "926511f740f9a35865335ee4a374e4a004d00272b2fc8986e2553664f53e56d0"
+      }
+    },
+    {
+      "arm": "RECOVERY",
+      "seed": 954111002,
+      "checkpoint": {
+        "path": "RECOVERY_954111002_CURRENT.pt",
+        "bytes": 1746402,
+        "sha256": "63dd3c86f24fc94ddb11b1a6100cd3b927cc4f825f0d72a79059512f7310b9ea"
+      },
+      "final_predictions": {
+        "bytes": 133928,
+        "sha256": "cb6e4da30bd49e73bf05c91237b15a90bc773202dcf572cfa364705c98b404b1"
+      }
+    }
+  ],
+  "paired_cells": 64,
+  "denominator": 8,
+  "per_root_caps": {
+    "resets": 8,
+    "controls": 8000,
+    "physics_steps": 400000,
+    "fte_queries": 1342,
+    "native_policy_queries": 1342,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "optimizer_updates": 0
+  },
+  "total_caps": {
+    "resets": 64,
+    "controls": 64000,
+    "physics_steps": 3200000,
+    "fte_queries": 10736,
+    "native_policy_queries": 10736,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "optimizer_updates": 0
+  },
+  "primary": "fixed_sibling minus original within physical root and model seed",
+  "fourth_arm": "fixed_reflected",
+  "automatic_replay": false,
+  "input_proofs": {
+    "profile": {
+      "bytes": 5500,
+      "sha256": "f11ed8c3d4dabf9a6a311e052be4250995b004def0c6e60b86e5f1b33179f6de"
+    },
+    "conditional": {
+      "bytes": 1641,
+      "sha256": "713128e05aed150fb6ebef66ee6906de4f7405dc936dad56aeb13d49f5fd0247"
+    },
+    "roots": {
+      "bytes": 61099,
+      "sha256": "ecb96ca32d2773dc96b61baf109e7f7ee3fc2734f85cb14f80a84cff676888f4"
+    },
+    "reflected": {
+      "bytes": 8340,
+      "sha256": "4fb942d75cc40f33f27895f356e19c180afcba9fee69d9eacac94b5781c2ff33"
+    },
+    "causal": {
+      "bytes": 30952,
+      "sha256": "7a34c029f5fb9bd579f03a24a819ad3daa1ed5fba28fef80b3c71bf0ec36ad4a"
+    }
+  },
+  "account_at_freeze": {
+    "balance_cu": 198.86109662190646,
+    "assignments": 0,
+    "epoch": 1795145849.6651955
+  }
+}

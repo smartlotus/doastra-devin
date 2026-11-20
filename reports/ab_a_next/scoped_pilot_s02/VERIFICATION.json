@@ -1,0 +1,178 @@
+{
+  "status": "SCOPED_SCIENTIFIC_SHARD_AND_DURABILITY_PASS",
+  "observed_utc": "2026-11-16T09:56:32.356434+00:00",
+  "shard": 2,
+  "run_id": "ab_a_next_a2_scoped_pilot_20261116_s02",
+  "compute": {
+    "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s02",
+    "kernel_id": 145370195,
+    "version": 1,
+    "provider_status": "COMPLETE",
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s02",
+    "source_sha256": "4de360099325e38f6827a72494cb059776b4128f5844d185207773034583cd01",
+    "automatic_replay": false
+  },
+  "publisher": {
+    "github_run": 43844147364,
+    "head": "2e73a03ffb833be5a148216791443306166bf399",
+    "branch": "codex/ab-a-next-transfer-a1_1794822917122627200"
+  },
+  "durable": {
+    "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s02_4975a5067b566d8a.tar.gz",
+    "bytes": 37675362,
+    "sha256": "4975a5067b566d8a0462ea5f35d5c65980aa8d27bdabc5907131134f878d35f1",
+    "file_id": "16JH_miE-Glc8Hhhdx43zip34K90oHHOb",
+    "provider_readback": "FULL_BYTE_SHA256_PASS"
+  },
+  "independent_drive_metadata_match": true,
+  "temporary_secret_removed": true,
+  "host_compact_bytes": 55592,
+  "budget": {
+    "binding": "eb4c8669b82ca98b5b7ba0a031195145ffd8f73fbe621518b2b21b6827351a7f",
+    "counts": {
+      "active_queries": 1639,
+      "branch_controls": 8984,
+      "capture_controls": 851,
+      "controls": 9835,
+      "optimizer_updates": 0,
+      "physics_steps": 491750,
+      "renders": 9861,
+      "resets": 8,
+      "restores": 18,
+      "shadow_queries": 0
+    },
+    "pending": null,
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s02"
+  },
+  "scientific_plan_binding": "1d9cf2ef725fa0fea45fa4cc4e1c1d1f99f3f0ac943f08a86a66949fd4d48c54",
+  "native_journal_audit": {
+    "automatic_replay": false,
+    "branch_outcomes": [
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6101,
+        "root_id": "a2s-candidate-029",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6101,
+        "root_id": "a2s-candidate-029",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6101,
+        "root_id": "a2s-candidate-029",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6102,
+        "root_id": "a2s-candidate-029",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6102,
+        "root_id": "a2s-candidate-029",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6102,
+        "root_id": "a2s-candidate-029",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6101,
+        "root_id": "a2s-candidate-012",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6101,
+        "root_id": "a2s-candidate-012",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6101,
+        "root_id": "a2s-candidate-012",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6102,
+        "root_id": "a2s-candidate-012",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6102,
+        "root_id": "a2s-candidate-012",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6102,
+        "root_id": "a2s-candidate-012",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6101,
+        "root_id": "a2s-candidate-018",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6101,
+        "root_id": "a2s-candidate-018",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6101,
+        "root_id": "a2s-candidate-018",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6102,
+        "root_id": "a2s-candidate-018",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6102,
+        "root_id": "a2s-candidate-018",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6102,
+        "root_id": "a2s-candidate-018",
+        "status": "SUCCESS"
+      }
+    ],
+    "counts": {
+      "active_queries": 1639,
+      "branch_controls": 8984,
+      "capture_controls": 851,
+      "controls": 9835,
+      "optimizer_updates": 0,
+      "physics_steps": 491750,
+      "renders": 9861,
+      "resets": 8,
+      "restores": 18,
+      "shadow_queries": 0
+    },
+    "physical_roots": 4,
+    "status": "NATIVE_FULL_TASK_JOURNALS_RECOMPUTED"
+  },
+  "automatic_replay": false,
+  "full_artifacts_downloaded_to_host": false,
+  "completed_scientific_work_must_not_replay": true
+}

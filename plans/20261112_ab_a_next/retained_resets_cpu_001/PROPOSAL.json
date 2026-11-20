@@ -1,0 +1,76 @@
+{
+  "schema": "ab-a-next-retained-reset-cpu-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_retained_resets_20261113_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-retained-resets-20261113-001",
+  "purpose": "Rehash all100 existing P1 reset arrays on Kaggle CPU and compare the exact frozen A native-vector encoder and original B01 exclusion set;no simulator,model,new roots or outcomes",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 120,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [],
+  "inputs": {
+    "pins_sha256": "d7ecb65c4a10a17dc0539acacb461e342de394cfdbeb57d82254c4dc21693be8",
+    "archive_count": 0,
+    "member_count": 100,
+    "existing_legacy_input_bytes": 223134
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/retained_resets_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/retained_resets_cpu_001/source/retained_reset_cpu.py",
+      "bytes": 4292,
+      "sha256": "3ab21001627d71403518769951e1fe1fc268e0938100557baa7318a94b4aca56"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/retained_resets_cpu_001/source/original_A_encoder.py",
+      "bytes": 27772,
+      "sha256": "5333858f0577e4e8cd815eab5791d239d74013359c5ebec7bd989c3eeb7e1874"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 113942,
+    "sha256": "d9b71de12bf9ba17070bbb4834e8e4815add60bfd97358f537fe031fb8a01aa5"
+  },
+  "compact_result_names": [
+    "RETAINED_RESETS.json"
+  ],
+  "transfer_worker": "research/ab_a_next/retained_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 262144,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

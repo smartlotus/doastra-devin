@@ -1,0 +1,162 @@
+{
+  "status": "ACT062_ACCEPTED_TRACE_REHASH_PASS",
+  "acceptance": {
+    "bytes": 63490,
+    "sha256": "0ee1e2da3da1687f5775d1fbebe4007a2c2a73caba69a75482de0289ad4674a5"
+  },
+  "new_results": [
+    {
+      "id": "2036103246/target_x_p030/24_7102",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 6.848304620600312,
+      "yaw_at_min_dxy_deg": 172.77131738808916,
+      "final_dxy_mm": 50.158558766880155,
+      "final_yaw_deg": 135.76080866144275,
+      "position_ever": true,
+      "orientation_ever": false,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103246/target_x_p030/96_7102",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 8.891203713961938,
+      "yaw_at_min_dxy_deg": 19.977415594522935,
+      "final_dxy_mm": 155.00876206769516,
+      "final_yaw_deg": 14.893410515203339,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103247/home/24_7101",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 8.422008300283279,
+      "yaw_at_min_dxy_deg": 20.411446676383267,
+      "final_dxy_mm": 17.87579375388404,
+      "final_yaw_deg": 3.9285557854166364,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103247/home/96_7101",
+      "success": true,
+      "outcome": "SUCCESS",
+      "controls": 37,
+      "queries": 7,
+      "min_dxy_mm": 13.215909529390354,
+      "yaw_at_min_dxy_deg": 21.620880199364876,
+      "final_dxy_mm": 14.95362458685721,
+      "final_yaw_deg": 0.8348608134576417,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": 37
+    },
+    {
+      "id": "2036103247/home/24_7102",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 21.210881016129644,
+      "yaw_at_min_dxy_deg": 14.684962934828345,
+      "final_dxy_mm": 134.59147870720267,
+      "final_yaw_deg": 16.949192111846404,
+      "position_ever": false,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103247/home/96_7102",
+      "success": true,
+      "outcome": "SUCCESS",
+      "controls": 70,
+      "queries": 12,
+      "min_dxy_mm": 9.196022716708812,
+      "yaw_at_min_dxy_deg": 10.229193064554828,
+      "final_dxy_mm": 14.461108808878723,
+      "final_yaw_deg": 1.5110964289720243,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": 70
+    },
+    {
+      "id": "2036103247/target_x_p030/24_7101",
+      "success": true,
+      "outcome": "SUCCESS",
+      "controls": 44,
+      "queries": 8,
+      "min_dxy_mm": 7.279262740797542,
+      "yaw_at_min_dxy_deg": 4.137142813727687,
+      "final_dxy_mm": 7.279262740797542,
+      "final_yaw_deg": 4.137142813727687,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": 44
+    },
+    {
+      "id": "2036103247/target_x_p030/96_7101",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 7.13164846347519,
+      "yaw_at_min_dxy_deg": 39.70008031170839,
+      "final_dxy_mm": 27.81146421602141,
+      "final_yaw_deg": 72.6092628967892,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103247/target_x_p030/24_7102",
+      "success": false,
+      "outcome": "FAILURE",
+      "controls": 1000,
+      "queries": 167,
+      "min_dxy_mm": 11.377104369123124,
+      "yaw_at_min_dxy_deg": 9.913068325508446,
+      "final_dxy_mm": 56.18624911762943,
+      "final_yaw_deg": 12.08801648323509,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": null
+    },
+    {
+      "id": "2036103247/target_x_p030/96_7102",
+      "success": true,
+      "outcome": "SUCCESS",
+      "controls": 41,
+      "queries": 7,
+      "min_dxy_mm": 14.992286089261874,
+      "yaw_at_min_dxy_deg": 0.20533858022802753,
+      "final_dxy_mm": 14.992286089261874,
+      "final_yaw_deg": 0.20533858022802753,
+      "position_ever": true,
+      "orientation_ever": true,
+      "first_joint_hit": 41
+    }
+  ],
+  "new_success": 4,
+  "partition": {
+    "accepted": 382,
+    "unknown_no_replay": 2,
+    "known_unexecuted": 0
+  },
+  "costs_new": {
+    "controls": 6192,
+    "physics_steps": 309600,
+    "neural_queries": 1036
+  },
+  "provider_mutations": 0,
+  "scientific_calls": 0
+}

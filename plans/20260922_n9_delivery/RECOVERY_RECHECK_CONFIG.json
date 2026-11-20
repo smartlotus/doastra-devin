@@ -1,0 +1,350 @@
+{
+ "schema": "n9-spatial-response-v1",
+ "status": "PENDING_PREFLIGHT",
+ "protocol": "n9-spatial-response-v1",
+ "identity": "n9-intracell-recovery-development-only",
+ "created": "2026-09-21",
+ "question": "For each existing policy checkpoint, how does closed-loop task success change when the target and object are translated away from the nominal task geometry, with the robot and camera fixed?",
+ "derived_from": "configs/n9_spatial_response.json",
+ "design_status_rejected": "DESIGN_ONLY_NOT_LAUNCHABLE",
+ "policy": "diffusion+act",
+ "condition_catalog_source": "spatial.core.conditions",
+ "conditions": [
+  {
+   "id": "home",
+   "kind": "home",
+   "delta": [
+    0.0,
+    0.0
+   ],
+   "role": "anchor",
+   "axis": null,
+   "radius_mm": 0
+  },
+  {
+   "id": "joint_x_m020",
+   "kind": "joint",
+   "delta": [
+    -0.02,
+    0.0
+   ],
+   "role": "primary_response",
+   "axis": "x",
+   "radius_mm": 20
+  },
+  {
+   "id": "joint_x_m010",
+   "kind": "joint",
+   "delta": [
+    -0.01,
+    0.0
+   ],
+   "role": "primary_response",
+   "axis": "x",
+   "radius_mm": 10
+  },
+  {
+   "id": "joint_x_p010",
+   "kind": "joint",
+   "delta": [
+    0.01,
+    0.0
+   ],
+   "role": "primary_response",
+   "axis": "x",
+   "radius_mm": 10
+  },
+  {
+   "id": "joint_x_p020",
+   "kind": "joint",
+   "delta": [
+    0.02,
+    0.0
+   ],
+   "role": "primary_response",
+   "axis": "x",
+   "radius_mm": 20
+  },
+  {
+   "id": "joint_y_m020",
+   "kind": "joint",
+   "delta": [
+    0.0,
+    -0.02
+   ],
+   "role": "primary_response",
+   "axis": "y",
+   "radius_mm": 20
+  },
+  {
+   "id": "joint_y_m010",
+   "kind": "joint",
+   "delta": [
+    0.0,
+    -0.01
+   ],
+   "role": "primary_response",
+   "axis": "y",
+   "radius_mm": 10
+  },
+  {
+   "id": "joint_y_p010",
+   "kind": "joint",
+   "delta": [
+    0.0,
+    0.01
+   ],
+   "role": "primary_response",
+   "axis": "y",
+   "radius_mm": 10
+  },
+  {
+   "id": "joint_y_p020",
+   "kind": "joint",
+   "delta": [
+    0.0,
+    0.02
+   ],
+   "role": "primary_response",
+   "axis": "y",
+   "radius_mm": 20
+  },
+  {
+   "id": "target_x_m020",
+   "kind": "target",
+   "delta": [
+    -0.02,
+    0.0
+   ],
+   "role": "secondary_geometry",
+   "axis": "x",
+   "radius_mm": 20
+  },
+  {
+   "id": "target_x_p020",
+   "kind": "target",
+   "delta": [
+    0.02,
+    0.0
+   ],
+   "role": "secondary_geometry",
+   "axis": "x",
+   "radius_mm": 20
+  },
+  {
+   "id": "target_y_m020",
+   "kind": "target",
+   "delta": [
+    0.0,
+    -0.02
+   ],
+   "role": "secondary_geometry",
+   "axis": "y",
+   "radius_mm": 20
+  },
+  {
+   "id": "target_y_p020",
+   "kind": "target",
+   "delta": [
+    0.0,
+    0.02
+   ],
+   "role": "secondary_geometry",
+   "axis": "y",
+   "radius_mm": 20
+  }
+ ],
+ "models": [
+  {
+   "id": "act_d24_3101",
+   "policy": "act",
+   "mode": "act_a0",
+   "optimizer_seed": 3101,
+   "updates": 1000,
+   "checkpoint": "runs/n5_dose_response/train_d24_3101/checkpoints/step_001000",
+   "batch": 1,
+   "provenance_run": "runs/n5_dose_response",
+   "provenance_node": "train_d24_3101"
+  },
+  {
+   "id": "act_d24_3102",
+   "policy": "act",
+   "mode": "act_a0",
+   "optimizer_seed": 3102,
+   "updates": 1000,
+   "checkpoint": "runs/n5_dose_response/train_d24_3102/checkpoints/step_001000",
+   "batch": 1,
+   "provenance_run": "runs/n5_dose_response",
+   "provenance_node": "train_d24_3102"
+  },
+  {
+   "id": "diffusion_d24_4301",
+   "policy": "diffusion",
+   "mode": "diffusion",
+   "optimizer_seed": 4301,
+   "updates": 4000,
+   "schedule_updates": 4000,
+   "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4301_r4000/checkpoints/step_004000",
+   "provenance_run": "runs/n8b_replicate_4000u_b10",
+   "provenance_node": "train_b_d24_4301_r4000"
+  },
+  {
+   "id": "diffusion_d24_4302",
+   "policy": "diffusion",
+   "mode": "diffusion",
+   "optimizer_seed": 4302,
+   "updates": 4000,
+   "schedule_updates": 4000,
+   "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4302_r4000/checkpoints/step_004000",
+   "provenance_run": "runs/n8b_replicate_4000u_b10",
+   "provenance_node": "train_b_d24_4302_r4000"
+  },
+  {
+   "id": "diffusion_d24_4303",
+   "policy": "diffusion",
+   "mode": "diffusion",
+   "optimizer_seed": 4303,
+   "updates": 4000,
+   "schedule_updates": 4000,
+   "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4303_r4000/checkpoints/step_004000",
+   "provenance_run": "runs/n8b_replicate_4000u_b10",
+   "provenance_node": "train_b_d24_4303_r4000"
+  },
+  {
+   "id": "diffusion_d24_4304",
+   "policy": "diffusion",
+   "mode": "diffusion",
+   "optimizer_seed": 4304,
+   "updates": 4000,
+   "schedule_updates": 4000,
+   "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4304_r4000/checkpoints/step_004000",
+   "provenance_run": "runs/n8b_replicate_4000u_b10",
+   "provenance_node": "train_b_d24_4304_r4000"
+  }
+ ],
+ "data_arm": "d24",
+ "bundle": "runs/student_campaign_20260910_095428_89133ce2/prepare/bundle.json",
+ "frozen_manifest": "runs/n6_coverage_diffusion/manifest.json",
+ "evaluation": {
+  "seed_base": 91000,
+  "count_per_cell": 100,
+  "repeats": 1,
+  "max_steps": 1000,
+  "success_predicate": {
+   "distance_m": 0.015,
+   "yaw_deg": 5.0
+  },
+  "inference_seed_rule": "1000000 + reset seed, one shared stream per batch at the minimum batch seed",
+  "batch_groups_of": 10,
+  "num_models": 6,
+  "num_conditions": 13,
+  "num_cells": 78,
+  "num_episodes": 7800,
+  "execution_order": "home anchors for all six models first, then every remaining condition in the order listed in conditions, all six models per condition",
+  "early_stopping": "none: no cell is skipped or truncated because of its success rate"
+ },
+ "rehearsal": {
+  "seed_base": 90940,
+  "count_per_cell": 20,
+  "models": [
+   "act_d24_3101",
+   "diffusion_d24_4301"
+  ],
+  "conditions": [
+   "home",
+   "joint_x_p020"
+  ],
+  "episodes": 80,
+  "hours_cap": 2,
+  "root": ".runtime/n9_intracell_recovery",
+  "note": "Prepared only. Requires explicit authorization. Preserve previous 80-episode recovery run. Request STOP during the first Diffusion batch, before its ten records commit."
+ },
+ "budget": {
+  "total_active_hours_cap": 72,
+  "cell_active_hours_cap": 2,
+  "gpu_workers": 1,
+  "serial_workloads": "no simultaneous independent render or training workload",
+  "seconds_per_episode_anchors": {
+   "diffusion_measured_weighted_mean": 33.58039,
+   "act_measured_weighted_mean": 6.31057,
+   "diffusion_conservative": 38.1,
+   "act_conservative": 7.0,
+   "source": "completed node elapsed.json records quoted in SPATIAL_EXPERIMENT_PLAN.md section 9; they are home-condition timings and shifted workloads may differ"
+  },
+  "estimated_active_hours": 53.062644,
+  "pessimistic_anchor_hours": 60.088889,
+  "disk_estimate": "computed by --preflight from disk_anchors; see that block for the inputs",
+  "on_cap_exceeded": "stop safely at the cap and report a partial matrix; never reduce seeds or conditions and never expand the cap after launch"
+ },
+ "gates": {
+  "n8_closure_accepted": "reports/post_n8_closure_v2_20260921",
+  "checkpoint_identity_audit": "PENDING: --preflight verifies every checkpoint receipt and hashes its model, preprocessor and postprocessor files",
+  "demonstration_support_audit": "PENDING: TRAINING_SUPPORT_AUDIT.md derived from the frozen bundle members and recorded geometry",
+  "seed_audit": "PENDING: SEED_AUDIT.json from the project-wide config, manifest and expert-provenance walk",
+  "geometry_audit": "PENDING: GEOMETRY_AUDIT.json from the reset-level contract tests",
+  "freeze": "PENDING: frozen_protocol.json written by --freeze, and it must exist before --launch",
+  "rehearsal": "DECLARATION ONLY: the receipts named under acceptance_evidence.rehearsal, authorised by the operator on 2026-09-22. The freeze validates those receipts; this text is not the evidence and is never copied into a gate verdict.",
+  "launch_authorized": false
+ },
+ "acceptance_evidence": {
+  "note": "Paths to the artifacts that establish the N8 closure and the development rehearsal. A gate above is a declaration; the objects named here are the evidence, and --freeze refuses unless they parse, agree with this configuration and still hash to what the freeze recorded.",
+  "n8": {
+   "package": "reports/post_n8_closure_v2_20260921",
+   "acceptance": "reports/post_n8_closure_v2_20260921/ACCEPTANCE.json",
+   "integrity_receipt": "reports/post_n8_closure_v2_20260921/INTEGRITY_RECEIPT.json",
+   "requires": "full record-integrity coverage with no blockers, primary numbers reconciled with no differences, and the checkpoint this matrix evaluates named by the receipt"
+  },
+  "rehearsal": {
+   "receipt_dir": "reports/n9_rehearsal_20260922/receipts",
+   "manifest": "reports/n9_rehearsal_20260922/receipts/SHA256.txt",
+   "run_dir": ".runtime/n9_rehearsal",
+   "authorized_by": "operator instruction 2026-09-22, the 40-episode development rehearsal only",
+   "requires": "four PASS cell gates over the two registered models, the two registered conditions and the development reset window, each gate re-derived from its own identity receipt rather than from any recorded string"
+  },
+  "checkpoint_provenance": {
+   "runs/n5_dose_response": "the two ACT checkpoints; provenance is the N5 run terminal record, which the N8 closure package does not cover",
+   "runs/n8b_replicate_4000u_b10": "the four Diffusion checkpoints, named by the N8 integrity receipt's checkpoint audit"
+  }
+ },
+ "outputs": {
+  "run_root": "runs/n9_spatial_response",
+  "report_root": "reports/n9_spatial_response",
+  "artifacts": [
+   "frozen_protocol.json",
+   "SEED_AUDIT.json",
+   "GEOMETRY_AUDIT.json",
+   "REHEARSAL_ACCEPTANCE.md",
+   "CELL_COMPLETENESS.csv",
+   "RESPONSE_CURVES.csv",
+   "PAIRED_CONTRASTS.csv",
+   "TRAINING_SUPPORT_AUDIT.md",
+   "METHODS.md",
+   "CLAIMS_AND_LIMITATIONS.md",
+   "FINAL_REPORT.md",
+   "TEST_EVIDENCE.md",
+   "INDEX.md"
+  ]
+ },
+ "analysis": {
+  "primary": "per-checkpoint joint-displacement response profile and the matched absolute difference versus the fresh home anchor",
+  "directional_summary": "equal-weight mean of the four signed axis directions at 10 mm and at 20 mm; condition rows are never pooled as independent observations",
+  "paired_denominator": "the intersection of jointly valid reset keys per home/shift contrast, with exclusions reported on both sides",
+  "cross_seed": "every checkpoint shown individually plus the family-specific descriptive mean and range; ACT seed 3101 is never paired with Diffusion seed 4301 as a matched training replicate",
+  "confirmatory_p_value_family": null,
+  "operational_success_threshold": null,
+  "claim_scope": "finite-grid conditional response; not a certified generalization boundary, not an architecture benchmark, not deployment reliability"
+ },
+ "disk_anchors": {
+  "act_eval_node": "runs/n7_act_paired/eval_g_d24_3101_final",
+  "diffusion_eval_node": "runs/n8b_replicate_4000u_b10/eval_i_d24_4301_r4000",
+  "reserve_factor": 1.2,
+  "method": "mean measured per-episode trace plus record bytes from one completed ACT node and one completed Diffusion node, times 7800, times the reserve factor"
+ },
+ "development_only": true,
+ "purpose": "Bounded STOP/resume recovery check on an incomplete development run. It is the same six checkpoints, thirteen conditions and 100-reset formal window as the design of record; only the development rehearsal block is widened so that one cell holds two Diffusion batches and a pause can therefore leave a cell unfinished.",
+ "not_for": "--freeze, the formal matrix, or any evidence read as a result. A cell paused here yields twenty resets, which cannot say anything about spatial response."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "SCOPED_A2_ANALYSIS_AND_DURABILITY_PASS",
+  "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+  "observed_utc": "2026-11-16T18:30:02.435605+00:00",
+  "compute": {
+    "ref": "lotus30/doastra-ab-a-a2-scoped-analysis-20261116-001",
+    "kernel_id": 145452413,
+    "version": 1,
+    "provider_status": "COMPLETE",
+    "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+    "source_sha256": "2afa7f1785fbc5356bedd2e835f6c95d85f6f081f6fc0d9856703a83ecab6b5a",
+    "automatic_replay": false
+  },
+  "publisher": {
+    "github_run": 43929308948,
+    "head": "b1fa66ab03a224efe726b315072ed7c5be2021fa",
+    "branch": "codex/ab-a-next-transfer-a1_1794853743077930300"
+  },
+  "host_compact_bytes": 15176,
+  "durable": {
+    "name": "doastra_ab_a_next_a2_scoped_analysis_20261116_001_062cf1be012039ed.tar.gz",
+    "bytes": 73130,
+    "sha256": "062cf1be012039ed93ee0dcaf2c51a61b21cd432caacc413021f679c5dc37bcc",
+    "file_id": "1EPicerPnqovR4LLZvi-ApdKTuJMd6uMr",
+    "provider_readback": "FULL_BYTE_SHA256_PASS"
+  },
+  "independent_drive_metadata_match": true,
+  "temporary_secret_removed": true,
+  "automatic_replay": false,
+  "predictor_admission": "CURRENT_FULL_PREFIX_LEARNING_VERSION_CLOSED"
+}

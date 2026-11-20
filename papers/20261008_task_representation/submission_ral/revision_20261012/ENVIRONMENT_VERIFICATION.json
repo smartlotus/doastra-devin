@@ -1,0 +1,9 @@
+{
+  "status": "CURRENT_RUNTIME_VERIFIED",
+  "torch": "2.10.0+cu128",
+  "built_cuda": "12.8",
+  "cudnn_allow_tf32": true,
+  "tensor_precision_scope": "scientific receipts declare float32 tensors;not a promise that all internal math disablesTF32",
+  "gpu_driver_snapshot": "NVIDIA GeForce RTX 5060 Laptop GPU, 617.42",
+  "scope": "current read-only experiment interpreter;original receipts verify their torch/hardware;historical driver version was not preserved and is not retroactively inferred"
+}

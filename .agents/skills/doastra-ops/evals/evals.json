@@ -1,0 +1,20 @@
+{
+  "skill_name": "doastra-ops",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把 N9 空间评测这一轮跑起来，78 个 cell、每格 100 次重置，我要能随时停、停了能从原地无损接着跑，之后只想要结果。",
+      "expected_output": "Agent 应：读只读先行（--preflight/--status/--audit-*），在固定路径 runs/<matrix digest> 冻结 frozen_protocol.json 与 batches.json，用发车N9.bat/entry.ps1 Start（--start-detached）启动并明确这只是操作者不是授权；暂停走暂停N9.bat/--pause（STOP 在 cell/batch 边界生效且需显式移除）；恢复走恢复N9.bat 并 verify 每个 gate。不应复用旧 run 路径、不应在 resume 时重排 batch 成员/RNG、不应新增第二个状态写入者或看门狗。"
+    },
+    {
+      "id": 2,
+      "prompt": "昨晚的正式 campaign 跑到一半窗口被关了，coordinator 应该没了，第二个 cell 停在 78/100。我前面的结果不想浪费，从断点继续。",
+      "expected_output": "Agent 应按 recovery-playbook：先冻结现场；核实 owner 已 provably dead 才清 STOP/回收 lock；同一 pinned run 恢复，跳过已提交单元、不产生重复记录、intra-cell 续跑真实有效；verify 从 manifest 重建预期 jobs 并复核每个 gate；若发现 config/code/resource 与 manifest 不一致则拒绝伪装同一 run。不应全链重跑、不应删半成品、不应改 hash/预算绕过。"
+    },
+    {
+      "id": 3,
+      "prompt": "把这一轮评测提速，CPU 和 GPU 都想用起来，能不能多开几个进程一起跑？",
+      "expected_output": "Agent 应：CPU/IO 的 trace/data/record 审计用 ThreadPoolExecutor(max_workers=cpu_workers)，GPU 保持串行（require_idle 会拒绝第二个 GPU 进程）；单 cell 内确定性批处理（Diffusion batch 10，ACT batch 1）且用冻结 batches.json 保持成员与 slot 不变；保留 jobs_for 的种子稳定顺序。不应并发两个 GPU 拥有者、不应为提速改变结果语义或重跑冻结 run、不应把快改了当新实验悄悄覆盖旧结论。"
+    }
+  ]
+}

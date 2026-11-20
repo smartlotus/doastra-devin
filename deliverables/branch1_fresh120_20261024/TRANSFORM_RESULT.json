@@ -1,0 +1,32 @@
+{
+  "export": {
+    "status": "FRESH120_EXPORTED_NOT_TRAINED",
+    "dataset_contract_id": "8074604ef944a0a8df586a41b199818d272830782254b213aeab84f61162d795",
+    "qualified": 120,
+    "base": 30
+  },
+  "bundle": {
+    "status": "FRESH120_INPUT_PACKET_READER_PASS_NOT_GPU_OR_BUDGET_QUALIFIED",
+    "actual_reader": {
+      "status": "PASS_ACTUAL_FIXED_WORKER_INPUT_READER",
+      "outer_contract_id": "89796c7ec0c9cc9fb867ce88ffe69536cbbb6d96a040729f1ca753dd572ac34b",
+      "data_contract_id": "8074604ef944a0a8df586a41b199818d272830782254b213aeab84f61162d795",
+      "model_updates": 0,
+      "CUDA_qualification": false,
+      "budget_frozen": false
+    },
+    "archive_sha256": "ad2eac2dcb2e8717163805e0f4aaaff204475663f774833e68a37ddd0125ba21",
+    "archive_bytes": 474852433,
+    "packet_bytes": 1142960838,
+    "input_root": "/content/b1_data120_1e1e6ed1ec554435947db92ba566dfb1/work/export/portable",
+    "archive": "/content/b1_data120_1e1e6ed1ec554435947db92ba566dfb1/work/export/portable.tar.gz",
+    "model_updates": 0,
+    "qualification_not_run": true,
+    "budget_frozen": false,
+    "source_profile": "FRESH_SAME_CLOUD120_MAX133"
+  },
+  "native_calls": 0,
+  "model_calls": 0,
+  "optimizer_updates": 0,
+  "provider_saved": false
+}

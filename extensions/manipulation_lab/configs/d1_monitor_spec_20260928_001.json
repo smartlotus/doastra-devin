@@ -1,0 +1,60 @@
+{
+ "schema_version": "sampling-experiment-spec-v2",
+ "frozen": true,
+ "experiment_id": "d1-deepline-20260928",
+ "name": "D1 deep-band confirmation (rule v3, 2 pools x 6)",
+ "arms": [
+  {
+   "name": "d1_pool1_881001",
+   "run_path": "runs/training/d1_pool1_seed881001_20260928_001"
+  },
+  {
+   "name": "d1_pool1_881011",
+   "run_path": "runs/training/d1_pool1_seed881011_20260928_001"
+  },
+  {
+   "name": "d1_pool1_881021",
+   "run_path": "runs/training/d1_pool1_seed881021_20260928_001"
+  },
+  {
+   "name": "d1_pool1_881031",
+   "run_path": "runs/training/d1_pool1_seed881031_20260928_001"
+  },
+  {
+   "name": "d1_pool1_881041",
+   "run_path": "runs/training/d1_pool1_seed881041_20260928_001"
+  },
+  {
+   "name": "d1_pool1_881051",
+   "run_path": "runs/training/d1_pool1_seed881051_20260928_001"
+  },
+  {
+   "name": "d1_pool2_882001",
+   "run_path": "runs/training/d1_pool2_seed882001_20260928_001"
+  },
+  {
+   "name": "d1_pool2_882011",
+   "run_path": "runs/training/d1_pool2_seed882011_20260928_001"
+  },
+  {
+   "name": "d1_pool2_882021",
+   "run_path": "runs/training/d1_pool2_seed882021_20260928_001"
+  },
+  {
+   "name": "d1_pool2_882031",
+   "run_path": "runs/training/d1_pool2_seed882031_20260928_001"
+  },
+  {
+   "name": "d1_pool2_882041",
+   "run_path": "runs/training/d1_pool2_seed882041_20260928_001"
+  },
+  {
+   "name": "d1_pool2_882051",
+   "run_path": "runs/training/d1_pool2_seed882051_20260928_001"
+  }
+ ],
+ "common_train_spec": {
+  "updates": 10000,
+  "max_seconds": 2700
+ }
+}

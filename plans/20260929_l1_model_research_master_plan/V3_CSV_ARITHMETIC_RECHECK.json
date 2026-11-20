@@ -1,0 +1,99 @@
+{
+  "provenance": "Independently recomputed from counts transcribed from FULL_CONDITION_TABLE.csv; not a fresh verification of binary traces.",
+  "C_home": 0.3187878787878788,
+  "T_home": 0.41609427609427607,
+  "C_shift_macro": 0.21800505050505048,
+  "T_shift_macro": 0.24155723905723905,
+  "dG_per_seed": [
+    0.04292929292929292,
+    0.022727272727272728,
+    0.005000000000000011
+  ],
+  "dH_per_seed": [
+    0.1111111111111111,
+    0.08080808080808083,
+    0.09999999999999998
+  ],
+  "pooled_shift_C": 0.2181208053691275,
+  "pooled_shift_T": 0.24161073825503357,
+  "new_pilot_reference_train_h": 1.7579109259259258,
+  "new_pilot_reference_eval_h": 1.575651111111111,
+  "schema": "l1-v3-transcribed-cell-arithmetic-recheck-v1",
+  "date": "2026-09-29",
+  "workspace_source": "reports/l1_visual_shift/identity_80de56e3de9b/final_analysis_r2/FULL_CONDITION_TABLE.csv",
+  "optimizer_seeds": [
+    4407,
+    4408,
+    4409
+  ],
+  "conditions": [
+    "home",
+    "joint_x_m020",
+    "joint_x_p020",
+    "joint_y_m020",
+    "joint_y_p020"
+  ],
+  "eligible_per_condition_by_seed": [
+    99,
+    99,
+    100
+  ],
+  "success_counts_C": [
+    [
+      28,
+      30,
+      17,
+      13,
+      21
+    ],
+    [
+      35,
+      25,
+      12,
+      18,
+      23
+    ],
+    [
+      32,
+      33,
+      24,
+      15,
+      29
+    ]
+  ],
+  "success_counts_T": [
+    [
+      39,
+      24,
+      22,
+      22,
+      30
+    ],
+    [
+      43,
+      26,
+      17,
+      16,
+      28
+    ],
+    [
+      42,
+      27,
+      30,
+      19,
+      27
+    ]
+  ],
+  "macro_dG": 0.023552188552188557,
+  "macro_dH": 0.0973063973063973,
+  "cost_source": "reports/l1_visual_shift/identity_80de56e3de9b/final_analysis_r2/INTEGRITY_AND_COST.md",
+  "reference_cost_seconds": {
+    "six_model_training": 9492.719,
+    "3000_attempt_eval": 17017.032
+  },
+  "warnings": [
+    "Not a new binary-trace integrity verification or simulator replay.",
+    "Reference extrapolation is not measured timing of the proposed new adapter.",
+    "Three optimizer seeds share one historical demonstration pool."
+  ]
+}

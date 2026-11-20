@@ -1,0 +1,13 @@
+# ACT V2 source and evidence
+
+This is a new revision of the completed stage study, with an actual nativeACT follow-up, not a second independent method paper. The historical repairedV1 is preserved separately. The human-selected optimized17October10-page PDF remains the selected provenance base; its exact editable TeX was unavailable. V1 transparently reconstructed editable text from the trusted15October source, and V2 builds on that verified reconstruction. No older PDF is relabeled the selected optimized source.
+
+`main.tex` includes `manuscript.tex`; compile with the supplied ieeeconf.cls, figurePDFs and tableTeX files. The current11-page full evidence revision is not a validated6/8-page conference submission. Font size/margins were not shrunk to hide the added ACT material.
+
+ACT seeds7101/7102 each have an actual fixed5000logical-update endpoint, no best-checkpoint or seed selection. Both hashes were sealed before the four fresh-server profiles and200retained physical episodes. The cumulative trace preserves the original OOM,141recomputed updates and one originalUNKNOWN attempted update; final logical exposure remains80000sampled windows per seed. No failure cost or invalid denominator was erased.
+
+The anonymous numericalZIP supplies the original1300outcomes and four unchanged historical scripts plus200ACT outcomes, four fresh-process serving records and a fifthACT numerical script. All five were run successfully. This recomputes supplied numbers; it does not independently retrain models, reconstruct all historical camera pixels, rerun the simulator or confirm generalization. Large modelweights and rawNPZs remain local and are not contained in this sourceZIP. NativeACT inference includes its unremoved trainingCVAE parameters; the weights/normalizer artifact is not a self-contained portable runtime.
+
+Results:ACT34/100 and33/100, FTE50/100 and41/100, DDIM25=74/100. FourACT--FTE contrasts do not pass the new six-testHolm threshold; twoACT--DDIM25 deficits do. Pointwise intervals and adjusted tests are reported separately. NativeACT warm query medians14.49--15.12ms and peakallocated/reserved277.7/350MiB belong to a separate fresh-process protocol, not a new precise cross-protocol speedup claim. Historical measured standaloneFTE costs remain in the main text.
+
+The final release receipt must bind the delivered source/PDF/ZIP hashes and final visual check. The manuscript uses anonymous author metadata. Real authorship, funding, conflicts, licenses, venue choice/fees, AI-assistance responsibility and actual submission remain human factual decisions. No submission, public release or payment has occurred.

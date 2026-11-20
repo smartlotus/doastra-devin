@@ -1,0 +1,19 @@
+{
+  "status": "PROPOSAL_NOT_AUTHORIZED",
+  "maximum_total_allocations": 3,
+  "additional_allocations": 1,
+  "hardware": "L4",
+  "max_concurrent_owned_gpu_allocations": 1,
+  "original_deadline_epoch": 1792565351.987501,
+  "account_baseline": 196.8710848489003,
+  "max_cumulative_account_decrease_cu": 20,
+  "previous_endpoint": "gpu-l4-s-kkb-ass1a1-7f3tz3e1cl0s",
+  "previous_release_confirmed_epoch": 1792554171.7772439,
+  "clock_or_cost_reset": false,
+  "purchase_more_units": false,
+  "science_unchanged": true,
+  "actual_technical_fix_evidence": "reports/smolvla_colab_pilot_20261021/BOOTSTRAP_QUALIFICATION.json",
+  "input_transfer": "Restore existing committed source/input tar from Drive; do not repeat local1GB upload",
+  "next_actual_gates": "Cloud Python3.13, pinned bootstrap+environment/import,3 real engineering optimizer calls/two-process restore/native interface, then formal Base/250/conditional1000",
+  "if_not_approved": "No new allocation; retain code, original failed records, source input persistence and unachieved scientific objective"
+}

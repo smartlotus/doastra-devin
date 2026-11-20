@@ -1,0 +1,191 @@
+{
+  "id": "smolvla_small_adaptation_pilot_20261018_v1",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "execution_authorized": false,
+  "authority": "C-stage user request authorizes preparation only; explicit later instruction needed for implementation/launch",
+  "scientific_owner": "web conversation6ad41503-8eac-83ea-9ede-8fde61501394; local source/evidence/execution checks",
+  "web_decision": "webhelp/chatgpt_review/c_smolvla_c_stage_20261018_v2/response.md",
+  "question": "Does a correctly pretrained SmolVLA acquire observable PushT task behavior after bounded adaptation on this legacy dataset?",
+  "non_estimand": "No matched random-init training arm; cannot attribute gains causally to pretraining or compare architecture families using old99-row ACT/DP numbers.",
+  "run_output": "runs/smolvla_small_adaptation_pilot_20261018_v1 (must not exist before authorized launch)",
+  "initialization": {
+    "source": "lerobot/smolvla_base",
+    "revision": "c83c3163b8ca9b7e67c509fffd9121e66cb96205",
+    "loader": "core.load_pretrained",
+    "resume_smoke_checkpoint": false,
+    "config_revision": "reports/smolvla_c_stage_20261018/CONFIG_QUALIFICATION.json",
+    "cameras": {
+      "observation.images.cam_top": [
+        3,
+        224,
+        224
+      ],
+      "observation.images.cam_side": [
+        3,
+        224,
+        224
+      ]
+    },
+    "state": 5,
+    "action": 2,
+    "network_padded_dimensions": 32
+  },
+  "data": {
+    "split_file": "EPISODE_SPLITS.json",
+    "normalization": "TRAIN_ONLY_STATS.json",
+    "task": "push the T-shaped block to the target position",
+    "language_before_tokenizer": true,
+    "label_shift": 0,
+    "source_and_lag_status": "UNKNOWN",
+    "sampler": "Single seeded train-only shuffled epoch permutation with saved generator state, epoch and exact cursor; never sample validation/test into optimizer updates",
+    "sampler_seed": 18102030
+  },
+  "recipe": {
+    "seed": 18102030,
+    "optimizer": "Adam",
+    "batch_size": 1,
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "gradient_clip_norm": 10,
+    "warmup": 0,
+    "lr_schedule": "max(0.05,0.5*(1+cos(pi*logical_update/1000))) fixed1000-step horizon even if stopped250",
+    "precision": "Keep currently verified mixed parameter dtypes and explicit CUDA bf16 autocast/noGradScaler. No silent FP32 conversion or precision search.",
+    "frozen": "entire VLM",
+    "trainable": "action expert, state/action/time projection layers",
+    "loss": "true first2 action dimensions, action_is_pad mask, normalize by real timestep count; reject all-pad samples",
+    "chunk_size": 16,
+    "n_action_steps": 6,
+    "n_obs_steps": 1,
+    "flow_inference_steps": 10
+  },
+  "training_budget": {
+    "first_stage_updates": 250,
+    "total_optimizer_update_cap": 1000,
+    "conditional_increment_cap": 750,
+    "matched_random_training_updates": 0,
+    "hyperparameter_sweeps": 0,
+    "nonfinite_update_skips_allowed": 0,
+    "failure_recompute": "No automatic replay after UNKNOWN. Any new lineage must count all attempts/costs within original finite research budget."
+  },
+  "checkpointing": {
+    "required": [
+      0,
+      250,
+      500,
+      1000
+    ],
+    "zero": "Save explicit initial model+fixed configuration+train-only processors+empty optimizer/RNG/sampler metadata, bound to existing Base revision; not merely the old2-update smoke.",
+    "250_and_1000": "Full model/Adam/scheduler/allRNG/exactsampler cursor/source+contract ids and counters",
+    "500": "Named weights+config/processors plus training evidence; full recovery record at cleanpause",
+    "pause": "STOP at bounded optimizer step or rollout-control boundary; cleanpause saves full state and prohibits auto downstream until explicitresume",
+    "resume_qualification_required": "Independent pilot entry; existing smoke entry caps10 and is not sufficient. Prove exact sampler/optimizer/scheduler/RNG restoration before any live continuation; no250+1000-from-zero disguise."
+  },
+  "evaluation": {
+    "endpoint_updates": [
+      0,
+      250,
+      1000
+    ],
+    "development_roots": [
+      18103000,
+      18103001,
+      18103002,
+      18103003,
+      18103004,
+      18103005,
+      18103006,
+      18103007,
+      18103008,
+      18103009,
+      18103010,
+      18103011
+    ],
+    "episodes_per_endpoint": 12,
+    "max_controls_per_episode": 1000,
+    "registered_episode_cap": 36,
+    "environment_control_cap": 36000,
+    "neural_chunk_query_cap": 6012,
+    "flow_step_cap": 60120,
+    "training_forward_cap": 1000,
+    "validation_forward_cap": 252,
+    "all_neural_policy_forward_cap": 7264,
+    "same_processor_stats_all_endpoints": true,
+    "seed_per_root": "torch seed18102032+rootid, reset per endpoint/root; save RNG and chunk receipts",
+    "success": "first native joint position error<=15mm AND absolute yaw error<=5deg; no broadened metric",
+    "primary": [
+      "success_count/actualvalidn plus12registered",
+      "final target position error meters",
+      "finalyawerror degrees",
+      "normalized paired distance gain candidatevsBase"
+    ],
+    "diagnostics": [
+      "block net displacement frominitial",
+      "legal proposals/allproposals",
+      "empiricalOODfraction",
+      "allrawnormalized/physical/proposed/servedactions withchunkid",
+      "initialfullstate andnative percontroltime/state",
+      "rawcamera audit set andper-observation SHA/mean/std/nonblack",
+      "allfailure/invalid/abortrows remain inmanifest"
+    ],
+    "camera_storage": "Lossless initial/first3/each100th/final rawRGB pair perroot+hashedframe receipts for all inputs. Not a claim of all-frame pixel reconstruction.",
+    "invalid_action": "Stop this episode beforeenv.step, record failure+admission denominator; neverclip/resample/substitute seed; stop wholepilot on nonfinite model/physics.",
+    "simulation_only_action_bounds": {
+      "low": [
+        -1.0,
+        -1.0
+      ],
+      "high": [
+        1.0,
+        1.0
+      ],
+      "basis": "env_gym_ee.PushT.action_space Box and direct absoluteXY setter. New independent simulation envelope only; not robot reachability/safety certification.",
+      "empirical_bounds_role": "OODreport only; oldsmoke retains its narrower bound and failedthirdproposal unchanged."
+    },
+    "real_robot_motion_authorized": false,
+    "physical_workspace_safety": "UNKNOWN"
+  },
+  "promotion_at_250": {
+    "mandatory": [
+      "allidentity/numerical/freeze/loss/savegatespass",
+      "candidatelegalproposalrate>=0.95",
+      "Baseandcandidate evaluated onallregisteredroots unless fixedsafety stop"
+    ],
+    "behavioral_OR": [
+      "candidate successes-Base successes>=2 onsharedvalidroots",
+      ">=8/12registeredroots finaltargetdistance improves>=0.010m AND >=4/12 roots blocknetdisplacement>=0.010m; requireall12validfor this denominator-boundbranch"
+    ],
+    "if_no_signal": "Close fixedpilot at250, no750updates. Offline loss alone cannot promote; provide behavior/timing diagnosis.",
+    "permission": "Even if gatepasses, transition stays within later explicit human launch authority; currently no stage authorized."
+  },
+  "final_1000": "If no success/consistent progress, close exactrecipe; positive signal remains development-only, not paper-ready performance or pretraining causality.",
+  "resource_caps": {
+    "gpu_render_serial": true,
+    "first250_training_wall_seconds": 1800,
+    "cumulative_training_wall_seconds": 7200,
+    "evaluation_wall_seconds": 3600,
+    "total_worker_wall_seconds": 12000,
+    "output_bytes": 12884901888,
+    "min_free_floor_bytes": 4294967296,
+    "estimated_GPU_headroom_min_MiB": 6000,
+    "initial_host_available_min_bytes": 3221225472,
+    "admission": "At actual futurelaunch verify availabledisk>=outputreservation+freefloor, nootherGPUrenderowner; do not delete oldevidence. Currentfree~13.55GiB is below16GiB reservation and is not launchadmission.",
+    "estimate_status": "Hard spendinglimits, not a measured1000-update runtimeprediction. Tightenedfromweb10htrain/6heval/24GiB to keep supplementarybaselinecost bounded."
+  },
+  "not_implemented_or_executed": [
+    "Independent1000-step worker andexactsamplerresume qualification",
+    "newBase/checkpointinitialization",
+    "neuraltraining/validation",
+    "MuJoCo reset/rollout"
+  ],
+  "prelaunch_required": [
+    "Later human executioninstruction",
+    "independentpilotentry satisfying contract",
+    "fresh resourceavailability",
+    "preserve all priorfailed/UNKNOWNruns"
+  ]
+}

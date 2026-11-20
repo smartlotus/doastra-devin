@@ -1,0 +1,135 @@
+param([string]$Command = "status", [Parameter(ValueFromRemainingArguments=$true)][string[]]$Rest)
+$ErrorActionPreference = "Stop"
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $ProjectRoot
+$paths = @{
+  HF_HOME=".runtime/cache/hf"; HF_HUB_CACHE=".runtime/cache/hf/hub"
+  HF_DATASETS_CACHE=".runtime/cache/datasets"; TORCH_HOME=".runtime/cache/torch"
+  TORCH_EXTENSIONS_DIR=".runtime/torch_extensions"; MPLCONFIGDIR=".runtime/matplotlib"
+  XDG_CACHE_HOME=".runtime/cache"; TEMP=".runtime/tmp"; TMP=".runtime/tmp"; TMPDIR=".runtime/tmp"
+  CUDA_CACHE_PATH=".runtime/cuda"; NUMBA_CACHE_DIR=".runtime/numba"
+}
+foreach ($key in $paths.Keys) {
+  $value = Join-Path $ProjectRoot $paths[$key]
+  $check=$value
+  while ($check -and $check.Length -ge $ProjectRoot.Length) {
+    if (Test-Path -LiteralPath $check) {
+      $item=Get-Item -LiteralPath $check -Force
+      if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+        throw "Refusing runtime directory through reparse point: $check"
+      }
+    }
+    if ($check -eq $ProjectRoot) { break }
+    $check=Split-Path -Parent $check
+  }
+  New-Item -ItemType Directory -Force -Path $value | Out-Null
+  [Environment]::SetEnvironmentVariable($key,$value,"Process")
+}
+$env:PYTHONDONTWRITEBYTECODE="1"
+$env:PYTHONNOUSERSITE="1"
+$env:PYTHONUTF8="1"
+$env:CUBLAS_WORKSPACE_CONFIG=":4096:8"
+$env:HF_HUB_OFFLINE="1"
+$env:HF_DATASETS_OFFLINE="1"
+$env:PYTHONPATH=Join-Path $ProjectRoot "src"
+$PythonExe="C:\Users\28389\Desktop\lerobot\so101-workspace\envs\so101\python.exe"
+if (-not (Test-Path -LiteralPath $PythonExe)) { throw "Missing read-only runtime: $PythonExe" }
+if ($Command -eq "research-n33") {
+  if ($Rest.Count -lt 1 -or $Rest[0] -notin @('Prepare','Launch','Pause','Resume','Monitor','Status','Rehearsal','Audit','Tests')) { throw 'Unsupported N33 operator action' }
+  if ($Rest.Count -gt 2 -or ($Rest.Count -eq 2 -and $Rest[1] -ne '-Once')) { throw 'No arbitrary research arguments admitted' }
+  & (Join-Path $ProjectRoot 'operations/recovery_learning/entry.ps1') -Action $Rest[0] -Once:($Rest.Count -eq 2)
+} elseif ($Command -eq "student636-points") {
+  if ($Rest.Count -lt 1 -or $Rest[0] -notin @('prepare','validate','admit','launch','pause','resume','status','monitor')) { throw 'Unsupported student636 point-learning action' }
+  & $PythonExe -u -B -m research.student636_points_run @Rest
+} elseif ($Command -eq "student636-teacher") {
+  if ($Rest.Count -lt 1 -or $Rest[0] -notin @('prepare','validate','admit','launch','pause','resume','status','monitor')) { throw 'Unsupported student636-teacher action' }
+  & $PythonExe -u -B -m research.student636_teacher @Rest
+} elseif ($Command -eq "student-state636") {
+  if ($Rest.Count -lt 1 -or $Rest[0] -notin @('prepare','validate','admit','launch','pause','resume','status','monitor')) { throw 'Unsupported student-state636 action' }
+  & $PythonExe -u -B -m research.student_state636 @Rest
+} elseif ($Command -eq "fte-module") {
+  $Module=$Rest[0]
+  $Allowed=@('research.skill_recovery.fte_chain','research.skill_recovery.deployment_fit','research.skill_recovery.teacher_feature_bridge','research.skill_recovery.rollout','research.skill_recovery.relabel','research.skill_recovery.truth_state_diagnostic','research.skill_recovery.cycle_control','research.fte_followup.cycle','research.fte_followup.correction','research.fte_followup.replication','research.fte_followup.d_cycle')
+  $Allowed += 'research.fte_followup.e2'
+  $Allowed += 'research.fte_followup.completion_probe'
+  $Allowed += 'research.fte_followup.recovery_validation'
+  $Allowed += 'research.p1_closeout.pipeline'
+  $Allowed += 'research.p1_closeout.monitor'
+  $Allowed += 'research.p1_closeout.rehearsal'
+  $Allowed += 'research.synchronized_visual_capture.control'
+  $Allowed += 'research.partial_recovery_fit'
+  $Allowed += 'research.partial_recovery_eval'
+  $Allowed += 'research.action_segment_probe'
+  $Allowed += 'research.multiroot_correction'
+  $Allowed += 'research.restore_observation'
+  if ($Module -notin $Allowed) { throw "Unsupported FTE module: $Module" }
+  & $PythonExe -u -B -m $Module @($Rest | Select-Object -Skip 1)
+} elseif ($Command -eq "teacher-state-effect") {
+  if ($Rest.Count -lt 1 -or $Rest[0] -notin @('launch','status')) { throw 'Unsupported teacher-state-effect action' }
+  if ($Rest[0] -eq 'launch' -and ($Rest -notcontains '--confirm' -or $Rest[$Rest.IndexOf('--confirm') + 1] -ne 'Q1_TEACHER_STATE_20261014')) { throw 'Q1 confirmation token required' }
+  & $PythonExe -u -B -m research.teacher_state_effect.qualify @Rest
+} elseif ($Command -eq "teacher-state-effect-q2") {
+  if ($Rest.Count -lt 1 -or $Rest[0] -notin @('launch','status')) { throw 'Unsupported teacher-state-effect-q2 action' }
+  if ($Rest[0] -eq 'launch' -and ($Rest -notcontains '--confirm' -or $Rest[$Rest.IndexOf('--confirm') + 1] -ne 'Q2_TEACHER_STATE_20261014')) { throw 'Q2 confirmation token required' }
+  & $PythonExe -u -B -m research.teacher_state_effect.q2 @Rest
+} elseif ($Command -eq "fte-continuation") {
+  & $PythonExe -u -B (Join-Path $PSScriptRoot 'fte_continue.py') @Rest
+} elseif ($Command -eq "fte-rehearsal") {
+  & $PythonExe -u -B (Join-Path $PSScriptRoot 'fte_gpu_rehearsal.py') @Rest
+} elseif ($Command -eq "fte-tests") {
+  $env:PYTHONPATH="$ProjectRoot;$(Join-Path $ProjectRoot 'src')"
+  & $PythonExe -B -m pytest tests/skill_recovery -q -p no:cacheprovider --basetemp .runtime/fte_pytest_20261008 @Rest
+} elseif ($Command -eq "fte-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot 'rbc_monitor.py') @Rest
+} elseif ($Command -eq "n3") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n3_pipeline.py") @Rest
+} elseif ($Command -eq "n3-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n3_monitor.py") @Rest
+} elseif ($Command -eq "n4") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n4_pipeline.py") @Rest
+} elseif ($Command -eq "n4-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n4_monitor.py") @Rest
+} elseif ($Command -eq "n5") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n5_pipeline.py") @Rest
+} elseif ($Command -eq "n5-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n5_monitor.py") @Rest
+} elseif ($Command -eq "n6") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6_pipeline.py") @Rest
+} elseif ($Command -eq "n6-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6_monitor.py") @Rest
+} elseif ($Command -eq "n6b") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6b_diffusion_eval.py") @Rest
+} elseif ($Command -eq "n6c") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6c_batched_eval.py") @Rest
+} elseif ($Command -eq "n6c-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6c_monitor.py") @Rest
+} elseif ($Command -eq "n6d") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6c_batched_eval.py") --config (Join-Path $PSScriptRoot "..\configs\n6d_highpower.json") --run (Join-Path $PSScriptRoot "..\runs\n6d_highpower_b10") @Rest
+} elseif ($Command -eq "n6d-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6c_monitor.py") --run (Join-Path $PSScriptRoot "..\runs\n6d_highpower_b10") @Rest
+} elseif ($Command -eq "n6e") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6b_diffusion_eval.py") --config (Join-Path $PSScriptRoot "..\configs\n6e_highpower.json") --run (Join-Path $PSScriptRoot "..\runs\n6e_highpower_b11") @Rest
+} elseif ($Command -eq "n6e-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6c_monitor.py") --run (Join-Path $PSScriptRoot "..\runs\n6e_highpower_b11") @Rest
+} elseif ($Command -eq "n6f") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6f_train_eval.py") --config (Join-Path $PSScriptRoot "..\configs\n6f_d4000.json") --run (Join-Path $PSScriptRoot "..\runs\n6f_d4000_b10") @Rest
+} elseif ($Command -eq "n6f-monitor") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "n6c_monitor.py") --run (Join-Path $PSScriptRoot "..\runs\n6f_d4000_b10") @Rest
+} elseif ($Command -eq "test") {
+  & $PythonExe -B -m unittest discover -s tests -v @Rest
+} elseif ($Command -eq "g05-cache") {
+  # G05-C teacher-target cache. Launched through this script so the runtime
+  # contract (12 cache roots inside the project, offline loading, -B, cwd) is the
+  # one the rest of the project already uses.
+  & $PythonExe -B (Join-Path $PSScriptRoot "..\research\deployment_efficiency\g05_teacher_cache.py") @Rest
+} elseif ($Command -eq "g05-train") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "..\research\deployment_efficiency\g05_train.py") @Rest
+} elseif ($Command -eq "g05-accept") {
+  & $PythonExe -B (Join-Path $PSScriptRoot "..\research\deployment_efficiency\g05_accept.py") @Rest
+} else {
+  & $PythonExe -B -m spatial $Command @Rest
+}
+exit $LASTEXITCODE
+
+
+

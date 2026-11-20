@@ -1,0 +1,48 @@
+{
+  "schema": "ab-a-act-source-cpu-proposal-v1",
+  "run_id": "ab_a_next_a2_act_source_20261114_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-act-source-20261114-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "session_timeout_seconds": 300,
+  "kernel_sources": [],
+  "dataset_sources": [
+    "lotus30/doastra-act-cli-relay-probe-20261031-input001/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/act_source_cpu.py",
+    "bytes": 3914,
+    "sha256": "68cf0dddbce0ff444bbb04f87b0c18dd43bfcadbf663a7b8250a2dc271942031"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/act_source_cpu.py",
+      "bytes": 3914,
+      "sha256": "68cf0dddbce0ff444bbb04f87b0c18dd43bfcadbf663a7b8250a2dc271942031"
+    }
+  ],
+  "inputs": {
+    "pins_sha256": "58a1bab942e1c7078a67a7a91280d4b2511272086909e7fee2d12adfbd810183"
+  },
+  "compact_result_names": [
+    "ACT_SOURCE_AUDIT.json"
+  ],
+  "notebook": {
+    "bytes": 10127,
+    "sha256": "6020da865667cb0f4b7763fbe768b6f7494556bbaf23006c5cb74b19343da25d"
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "new_native_calls_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "new_task_outcomes_created": false,
+  "automatic_replay": false
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "doastra.public.admission.event.v1",
+  "observed_at_utc": "2026-10-21T13:07:34.448234+00:00",
+  "owner": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "status": "CONSUMED_ACTUAL_CPU_T1_QUAL_IN_PROGRESS",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/B1_T1_KERNEL_FREE_QUAL_R1_CPU_20261021_001.json",
+  "ticket_sha256": "a8c505910ce74a7cfd1124aa5c04a1937b8e4e27eb1c2d6c30d4141ce3aaa58e",
+  "actual_assignment": {
+    "alias": "b1-t1-kernel-free-qual-r1-cpu-20261021",
+    "allocation_start_epoch": 1792587979.0989769,
+    "endpoint": "m-s-kkb-ase1a0-1vf18w9rxdq9d",
+    "hard_deadline_epoch": 1792588879.0989769,
+    "max_lease_seconds": 900,
+    "notebook_uuid": "f7a3ef3b-b051-46f7-abe7-49e290fdb787",
+    "status": "ACTUAL_SDK_ASSIGNMENT_CAPTURED"
+  },
+  "evidence_refs": {
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/ALLOCATION_INTENT.json": "b95e590931845665bf131905549c7875a19e936716e5ceadce06f78ea5fc4a45",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/ASSIGNMENT.json": "dfc822c124ae3048b5d9c77acd6e9e501a155f468530ce5af138c9c708f19688",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/ALIAS_COMMITTED.json": "88a90829bbba7673238b7dfd8717d8ee55e51064c21a72baa85401cf4aaea59d",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/BUDGET_BASELINE.json": "57895b3e23db919d8515f501f41cfb9d343ce611b4130a5a09bcd4b392e347a2",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/REMOTE_DISPATCH_INTENT.json": "3403bcf0148a84a3a1cff8d5e363c771540dc4ce3d9ae57e79947e603f39c20e",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/REMOTE_DISPATCH.json": "f81ecb309f79e28861aeacf5813a5a5b3108a970c02193ff6116de004ff20ac1",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/REQUEST_initial.json": "a84c9468e84cab2f5e16a6cd34690e7a4e9d9b0aca2797e5dfc21a3f70cfe0d2",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/REQUEST_qualification_renewal.json": "478a80315445074b767a0a9717e592a2ca770d7f41e3429f34eedec7a53c2b41",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/CONTROLLER_ERROR.json": "1c018bb658d4f0487a78ff5f2b5f75e9b7dad56399a0c0bfb0934aeb8b22c901",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/run/SDK_RESPONSE_PRIVACY.json": "3f8beb0df259147eaff986591a68eda40d3bdf8906b3e7a7cb8a385c39eab2f2",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/DEPLOYMENT_ACL_RECHECK.json": "b1ff5993e3cd09172ec63bf2037f697384a9e2de85f39bf93084a2d8384fdbd8"
+  },
+  "cloud_T1_pass": false,
+  "scientific_roots": 0,
+  "training_updates": 0,
+  "old_unknown_endpoint_untouched": true
+}

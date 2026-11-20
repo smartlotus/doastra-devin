@@ -1,0 +1,347 @@
+{
+  "id": "smolvla_adaptation_successor_20261022_proposal",
+  "status": "PREPARED_FOR_SCIENTIFIC_SCOPE_REVIEW_NOT_LAUNCHED",
+  "execution_authorized": false,
+  "authority": "R0 requests a reviewable independent scientific successor before specifying actual execution scope; prior engineering run is closed",
+  "question": "Does a correctly pretrained SmolVLA acquire observable PushT task behavior after bounded adaptation on this legacy dataset?",
+  "non_estimand": "No matched random-init training arm; cannot attribute gains causally to pretraining or compare architecture families using old99-row ACT/DP numbers.",
+  "registered_sources_sha256": {
+    "plans/20261018_smolvla_small_adaptation_pilot/CONTRACT.json": "77b847900486e0d52bc8ee2dfba92a7cef0b0a21438bfc4a3be257350a3c5d55",
+    "plans/20261018_smolvla_small_adaptation_pilot/EPISODE_SPLITS.json": "6823cdb51533b5b0c5c9bfb79ad9676f932a9f3f9684e15bc87b954d8aaba8e9",
+    "plans/20261018_smolvla_small_adaptation_pilot/TRAIN_ONLY_STATS.json": "1f7876f1eeb3e7680e4919a9a44503c96defccd3b28201a7e3300297d12bf60b",
+    "plans/20261018_smolvla_small_adaptation_pilot/VALIDATION_ANCHORS.json": "944927727933f33e049a9fdc2a2806e970c6a77650a294c1adee02210b96248e",
+    "plans/20261018_smolvla_small_adaptation_pilot/DEVELOPMENT_INITIAL_STATES.json": "0c58ca399eaa61f5cf708a0dacc4feb2634e55e1884671e9a84132cbd194934a",
+    "plans/20261021_smolvla_colab_pilot/CONTRACT.json": "0d4eb51ae40aa89558962737eeb4629aa3c4f371afcbde5e373d2b5f9c138b05",
+    "reports/smolvla_windows_min_train_20261022/TERMINAL_AUDIT.json": "21b1dce845e3fe741f844d28209912c26d271d5f272fe3092811cf570975413b"
+  },
+  "initialization": {
+    "source": "lerobot/smolvla_base",
+    "revision": "c83c3163b8ca9b7e67c509fffd9121e66cb96205",
+    "loader": "core.load_pretrained",
+    "resume_smoke_checkpoint": false,
+    "config_revision": "reports/smolvla_c_stage_20261018/CONFIG_QUALIFICATION.json",
+    "cameras": {
+      "observation.images.cam_top": [
+        3,
+        224,
+        224
+      ],
+      "observation.images.cam_side": [
+        3,
+        224,
+        224
+      ]
+    },
+    "state": 5,
+    "action": 2,
+    "network_padded_dimensions": 32,
+    "loader_implementation": "Actual-qualified load_pretrained_checked strict bridge plus portable verify_existing processor; retain core.load_pretrained semantic contract",
+    "engineering_checkpoint_resume": false
+  },
+  "data": {
+    "split_file": "plans/20261018_smolvla_small_adaptation_pilot/EPISODE_SPLITS.json",
+    "normalization": "plans/20261018_smolvla_small_adaptation_pilot/TRAIN_ONLY_STATS.json",
+    "task": "push the T-shaped block to the target position",
+    "language_before_tokenizer": true,
+    "label_shift": 0,
+    "source_and_lag_status": "UNKNOWN",
+    "sampler": "Single seeded train-only shuffled epoch permutation with saved generator state, epoch and exact cursor; never sample validation/test into optimizer updates",
+    "sampler_seed": 18102030,
+    "episode_counts": {
+      "train": 166,
+      "validation": 21,
+      "sealed_test": 21
+    },
+    "frame_counts": {
+      "train": 19840,
+      "validation": 2985,
+      "sealed_test": 3098
+    },
+    "sealed_test_use": "No optimizer/selection; no claim of historically untouched confirmation",
+    "validation_file": "plans/20261018_smolvla_small_adaptation_pilot/VALIDATION_ANCHORS.json",
+    "validation_checkpoints": [
+      0,
+      250,
+      500,
+      1000
+    ],
+    "validation_forwards_per_checkpoint": 63
+  },
+  "recipe": {
+    "seed": 18102030,
+    "optimizer": "Adam",
+    "batch_size": 1,
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "gradient_clip_norm": 10,
+    "warmup": 0,
+    "lr_schedule": "max(0.05,0.5*(1+cos(pi*logical_update/1000))) fixed1000-step horizon even if stopped250",
+    "precision": "Keep currently verified mixed parameter dtypes and explicit CUDA bf16 autocast/noGradScaler. No silent FP32 conversion or precision search.",
+    "frozen": "entire VLM",
+    "trainable": "action expert, state/action/time projection layers",
+    "loss": "true first2 action dimensions, action_is_pad mask, normalize by real timestep count; reject all-pad samples",
+    "chunk_size": 16,
+    "n_action_steps": 6,
+    "n_obs_steps": 1,
+    "flow_inference_steps": 10
+  },
+  "training_budget": {
+    "first_stage_updates": 250,
+    "total_optimizer_update_cap": 1000,
+    "conditional_increment_cap": 750,
+    "matched_random_training_updates": 0,
+    "hyperparameter_sweeps": 0,
+    "nonfinite_update_skips_allowed": 0,
+    "failure_recompute": "No automatic replay after UNKNOWN. Any new lineage must count all attempts/costs within original finite research budget."
+  },
+  "evaluation": {
+    "endpoint_updates": [
+      0,
+      250,
+      1000
+    ],
+    "development_roots": [
+      18103000,
+      18103001,
+      18103002,
+      18103003,
+      18103004,
+      18103005,
+      18103006,
+      18103007,
+      18103008,
+      18103009,
+      18103010,
+      18103011
+    ],
+    "episodes_per_endpoint": 12,
+    "max_controls_per_episode": 1000,
+    "registered_episode_cap": 36,
+    "environment_control_cap": 36000,
+    "neural_chunk_query_cap": 6012,
+    "flow_step_cap": 60120,
+    "training_forward_cap": 1000,
+    "validation_forward_cap": 252,
+    "all_neural_policy_forward_cap": 7264,
+    "same_processor_stats_all_endpoints": true,
+    "seed_per_root": "torch seed18102032+rootid, reset per endpoint/root; save RNG and chunk receipts",
+    "success": "first native joint position error<=15mm AND absolute yaw error<=5deg; no broadened metric",
+    "primary": [
+      "success_count/actualvalidn plus12registered",
+      "final target position error meters",
+      "finalyawerror degrees",
+      "normalized paired distance gain candidatevsBase"
+    ],
+    "diagnostics": [
+      "block net displacement frominitial",
+      "legal proposals/allproposals",
+      "empiricalOODfraction",
+      "allrawnormalized/physical/proposed/servedactions withchunkid",
+      "initialfullstate andnative percontroltime/state",
+      "rawcamera audit set andper-observation SHA/mean/std/nonblack",
+      "allfailure/invalid/abortrows remain inmanifest"
+    ],
+    "camera_storage": "Lossless initial/first3/each100th/final rawRGB pair perroot+hashedframe receipts for all inputs. Not a claim of all-frame pixel reconstruction.",
+    "invalid_action": "Stop this episode beforeenv.step, record failure+admission denominator; neverclip/resample/substitute seed; stop wholepilot on nonfinite model/physics.",
+    "simulation_only_action_bounds": {
+      "low": [
+        -1.0,
+        -1.0
+      ],
+      "high": [
+        1.0,
+        1.0
+      ],
+      "basis": "env_gym_ee.PushT.action_space Box and direct absoluteXY setter. New independent simulation envelope only; not robot reachability/safety certification.",
+      "empirical_bounds_role": "OODreport only; oldsmoke retains its narrower bound and failedthirdproposal unchanged."
+    },
+    "real_robot_motion_authorized": false,
+    "physical_workspace_safety": "UNKNOWN"
+  },
+  "promotion_at_250": {
+    "mandatory": [
+      "allidentity/numerical/freeze/loss/savegatespass",
+      "candidatelegalproposalrate>=0.95",
+      "Baseandcandidate evaluated onallregisteredroots unless fixedsafety stop"
+    ],
+    "behavioral_OR": [
+      "candidate successes-Base successes>=2 onsharedvalidroots",
+      ">=8/12registeredroots finaltargetdistance improves>=0.010m AND >=4/12 roots blocknetdisplacement>=0.010m; requireall12validfor this denominator-boundbranch"
+    ],
+    "if_no_signal": "Close fixedpilot at250, no750updates. Offline loss alone cannot promote; provide behavior/timing diagnosis.",
+    "permission": "Conditional proposal only: cumulative1000 requires the original behavioral gate AND the explicitly reviewed successor execution scope; gate failure closes at250."
+  },
+  "stages": [
+    {
+      "id": "BACKEND",
+      "optimizer_updates": 0,
+      "required_before": "All development policy rollouts",
+      "backend": "Same pinned PushT env/XML/assets, MuJoCo+EGL on L4; no alternate simulator",
+      "status": "NOT_QUALIFIED_ON_L4",
+      "excluded_seed": 18102999,
+      "max_resets": 1,
+      "max_policy_controls": 3,
+      "max_chunk_queries": 3,
+      "max_flow_steps": 30,
+      "checks": [
+        "Both224HWC RGB cameras and CHW policy input",
+        "actuator-to-joint qpos mapping",
+        "qualified train-only processors and token identity",
+        "finite normalized and physicalXY; no clipping; simulationBox[-1,1]",
+        "mocapXY exact write, fixedZ, actual0.1s control order",
+        "full before/after native state and actual camera evidence"
+      ],
+      "reference": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2c/research/smolvla_cloud/native_qualify.py",
+      "failure": "Retain attempted unit; no formal roots or optimizer launch; no blind reset replay"
+    },
+    {
+      "id": "BASE_0",
+      "trigger": "Backend qualified and fresh pinnedBase/initial complete state saved",
+      "optimizer_updates": 0,
+      "validation_forwards": 63,
+      "registered_episodes": 12,
+      "controls_cap": 12000,
+      "chunk_queries_cap": 2004,
+      "roots": [
+        18103000,
+        18103001,
+        18103002,
+        18103003,
+        18103004,
+        18103005,
+        18103006,
+        18103007,
+        18103008,
+        18103009,
+        18103010,
+        18103011
+      ],
+      "checkpoint": "Independent Base initial full recovery; never engineering step3",
+      "failure": "Retain all root rows and stop on original hard failures; incomplete primary baseline cannot promote"
+    },
+    {
+      "id": "ADAPT_250",
+      "trigger": "Complete usable Base evaluation under original safety rules and authorized successor scope",
+      "optimizer_updates": 250,
+      "validation_forwards": 63,
+      "registered_episodes": 12,
+      "controls_cap": 12000,
+      "chunk_queries_cap": 2004,
+      "training_seed": 18102030,
+      "checkpoint": "Milestone250 full model-delta/Adam/scheduler/RNG/sampler/config/stats/ledger",
+      "failure": "Original no-signal gate closes at250; no automatic extra750"
+    },
+    {
+      "id": "ADAPT_1000_CONDITIONAL",
+      "trigger": "Original promotion_at_250 mandatory gates and behavioralOR both satisfied",
+      "additional_optimizer_updates": 750,
+      "cumulative_optimizer_updates": 1000,
+      "validation_forwards": 126,
+      "validation_at": [
+        500,
+        1000
+      ],
+      "closed_loop_at": [
+        1000
+      ],
+      "registered_episodes": 12,
+      "controls_cap": 12000,
+      "chunk_queries_cap": 2004,
+      "failure": "Close exact recipe; no newseed/hyperparameter rescue"
+    }
+  ],
+  "qualification_reuse": {
+    "actual_main_updates": 3,
+    "actual_replay_updates": 1,
+    "new_qualification_optimizer_updates": 0,
+    "actual_receipt": "reports/smolvla_windows_min_train_20261022/TERMINAL_AUDIT.json",
+    "strict_keys": 500,
+    "qualified_cast_keys": 199,
+    "fresh_process_exact_state": true,
+    "not_qualified": [
+      "crossVM numerical resume",
+      "native EGL backend",
+      "policy effectiveness",
+      "unattended proxy route changes"
+    ]
+  },
+  "persistence": {
+    "recovery_interval_updates": 50,
+    "retain_all_completed_generations_on_Drive": true,
+    "required_named_steps": [
+      0,
+      250,
+      500,
+      1000
+    ],
+    "full_recovery_at_every_interval_and_clean_stop": true,
+    "max_unconfirmed_generations": 1,
+    "max_cloud_lag_seconds": 300,
+    "verification": "Provider full-byte SHA for every capsule; immutable manifest; COMMITTED only after all referenced objects verified",
+    "zero": "PinnedBase identity + raw trainable state + config/processors/stats + optimizer/scheduler/RNG/sampler/counters",
+    "local_download": "Small evidence only; frozen Base reconstruction plus trainable state; no repeated fullVLM copies",
+    "crossVM": "Not automatically qualified by sameVM smoke. Any resumed task must bind original committed state/counters/IDs; no replay after UNKNOWN.",
+    "pause": "Original optimizer/validation-block/episode boundaries; no mid-episode reset or reseeding",
+    "release": "Owned exact endpoint; confirm server absence; preserve failed/unconfirmed storage and control outcomes"
+  },
+  "resources": {
+    "hardware": "L4 native BF16",
+    "user_time_cap": "NO_USER_CAP",
+    "user_CU_cap": "NO_USER_CAP",
+    "actual_constraints": [
+      "provider balance/quota",
+      "fresh actual credential horizon covers next bounded unit plus save/release",
+      "one owner per endpoint",
+      "32GiB output reservation and8GiB VM free floor from cloud plan",
+      "existing MIN5GiB hostRAM before model construction; original6GiB freeVRAM admission"
+    ],
+    "observed_MIN": {
+      "allocation_to_release_seconds": 1502.1234180927277,
+      "neural_updates": 4,
+      "peak_host_bytes": 3927584768,
+      "peak_GPU_allocated_bytes": 2144154624,
+      "persisted_bytes": 2066339228
+    },
+    "runtime_prediction": "UNKNOWN: no registered native endpoint throughput measurement;3different engineeringbatches are not a250/1000 runtime benchmark",
+    "compute_caps": {
+      "optimizer_updates": 1000,
+      "validation_forwards": 252,
+      "formal_episodes": 36,
+      "formal_controls": 36000,
+      "formal_queries": 6012,
+      "formal_flow_steps": 60120,
+      "formal_policy_forwards": 7264,
+      "additional_backend_resets": 1,
+      "additional_backend_controls": 3,
+      "additional_backend_queries": 3,
+      "additional_backend_flow_steps": 30
+    },
+    "storage_estimate": "With observed~619MB complete trained capsule:21initial/50-step generations plus namedmilestones and traces fit original32GiB reservation; actual capacity checked before run. No cloud retention deletion inherited from old local two-slot policy.",
+    "allocation_plan": "Exact staged allocation/continuation scope remains for R0 review. No idleVM while preparing; no automatic replacement allocation or long unattended feature."
+  },
+  "implementation_gaps": [
+    "Bind full pilot initialization and native qualification to the already qualified strict bridge and portableprocessor; old Pilot.__init__/native_qualify directly use older loader/factory.",
+    "Consume the actual3+1 receipt explicitly; old Pilot.execute expects a different3-call qualification schema. Do not fabricate a compatible old receipt or rerun engineering steps.",
+    "Replace old Drive-mount/stale-cost/wall-cap host adapters with already verified providerAPI/lifecycle semantics in a new version; old runs unchanged.",
+    "Preserve per50-generation cloud persistence and complete budget/sampler checkpointing; existing original formalworker has not actually executed in cloud.",
+    "Verify real MuJoCo/EGL camera/action/control backend on excludedseed before any formalroot; localWindows/CPUconnection/MLsmoke do not establish it.",
+    "Record actual current-route observation recovery protocol; do not claim old pinned-proxy controller survived route changes automatically."
+  ],
+  "reporting_definition_for_review": {
+    "normalized_paired_distance_gain": "(Base final distance - candidate final distance) / Base final distance when Base final distance >0; otherwise UNDEFINED, no epsilon/substitution. Reporting-only clarification, never a promotion criterion.",
+    "scope": "Review explicit formula because original registered phrase did not specify a denominator; do not silently implement."
+  },
+  "not_authorized_by_this_file": [
+    "native qualification execution",
+    "new optimizer updates",
+    "formal rollouts",
+    "40ktraining",
+    "hyperparameter sweeps",
+    "physicalrobot motion"
+  ]
+}

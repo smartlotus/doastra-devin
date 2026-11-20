@@ -1,0 +1,17 @@
+{
+  "name": "CubePlace cohort A / ACT / paired evaluation",
+  "purpose": "research",
+  "collection_config": "configs/collect_research_template.json",
+  "training_config": "configs/act_research_template.json",
+  "dataset": "datasets/cube_place_cohort_a",
+  "training_run": "runs/training/cube_place_act_a",
+  "evaluation": {
+    "seeds": [840000, 840001, 840002, 840003, 840004, 840005, 840006, 840007, 840008, 840009, 840010, 840011, 840012, 840013, 840014, 840015, 840016, 840017, 840018, 840019],
+    "baseline_run": "runs/evaluation/cube_place_baseline_a",
+    "run": "runs/evaluation/cube_place_home_a",
+    "spatial_run": "runs/evaluation/cube_place_spatial_a",
+    "max_seconds": 600,
+    "spatial_max_seconds": 1800
+  },
+  "comparison": "reports/cube_place_cohort_a/paired.json"
+}

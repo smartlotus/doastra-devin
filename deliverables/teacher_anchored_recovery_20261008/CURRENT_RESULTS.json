@@ -1,0 +1,33 @@
+{
+  "schema": "teacher-anchored-delivery-v1",
+  "main_FTE_development": {
+    "seed6101": 11,
+    "seed6102": 11,
+    "denominator": 20
+  },
+  "D_development": {
+    "original_FTE": 12,
+    "teacher_only_continuation": 10,
+    "correction": 10,
+    "denominator": 20
+  },
+  "E2_training_states": {
+    "FTE": 1,
+    "DDIM25": 1,
+    "short_recovery": 2,
+    "denominator": 4
+  },
+  "historical_DDIM25_scope": "G04 home84%, shifted56%; paired DDPM100 home84%, shifted62%; registered5pp gate MISS",
+  "preview_dependency": "verified external local teacher weights and existing pinned runtime; weights not bundled",
+  "claims_not_established": [
+    "independent confirmation",
+    "method novelty",
+    "real-robot deployment",
+    "teacher quality equivalence"
+  ],
+  "reports": [
+    "reports/fte_launch_audit_20261008/CYCLE_REPORT_20261008.md",
+    "reports/fte_plan_d_20261008/RESULT_REPORT.md",
+    "reports/fte_plan_e2_20261008/RESULT_REPORT.md"
+  ]
+}

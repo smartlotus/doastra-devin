@@ -1,0 +1,51 @@
+{
+  "status": "PASS_ACTUAL_ALL_PAGE_VISUAL_REVIEW",
+  "observed_at_utc": "2026-10-21T11:06:38.798052+00:00",
+  "pdf_sha256": "3e5d430a9da515550a6d8f07925b2293cd32a8ad2c0dcd719ff060388bf101b9",
+  "manuscript_sha256": "c0a65c122aeece97e7f2fea2de8d12d9495022f6e710949f146100353d336ca8",
+  "pages_seen": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "render_scale": 1.4,
+  "method": "Each of the eleven current page PNGs was opened and inspected individually with view_image, in four batches. No contact-sheet-only or prior-PDF acceptance was used.",
+  "image_sha256_by_page": {
+    "1": "7728506417bd4ebccfa4d83d9ecb4160bbf3ef362603e920714df6a5e1a78044",
+    "2": "2b4136be32ff20e1381889ad2adefedd82556aaf710a889051838ac9b62a9d15",
+    "3": "1830c9fc2453a9b1345b47c8aacb6e8ff3eb6a592c876b18c37e8f1b989cae2f",
+    "4": "2f5b3bd9f66e9e3f1ece59175d5ef5e23bdb488374961fbd26178022c76c8db2",
+    "5": "fbee5ce0b4b5084ac268725dd6dcf6caa75acde587f396006bf3d599942cbe92",
+    "6": "15c063e3d347e3f9b43e64b0d8864321f0ab86270821716327815d8db56ba6fd",
+    "7": "24f96efef51c496507763b1664cb6fd4da008b94e5c69a8c9aa02b613cc16895",
+    "8": "6f681d00e92a26ed12e0f7d7a09ac7a16c0a453f938aeddeed5a27f722331b89",
+    "9": "f13997cddf30f70d528b0ec7b79d2f0016f7d96062459c3fd5fb087576830755",
+    "10": "f98e89a6ab5d714fe768ae75877509898b4f9d78c6981ecf51fbcae2e6592a97",
+    "11": "ae270ebd3bd77f72ff8a0b914faebc0435e06ebaccad2b1cb6d974e97017e617"
+  },
+  "page_notes": {
+    "1": "Title and anonymous internal label readable; full abstract and both columns fit; fixed-seed clarification visible.",
+    "2": "Related-work paragraphs, task definitions and two equations fit within columns; no clipped symbols.",
+    "3": "Architecture figure, caption and model/weight-control descriptions readable; original geometry preserved.",
+    "4": "Native ACT recipe and statistical protocol readable; 100-key denominator and hardware-identity qualifications visible.",
+    "5": "Tables I and II fit within column widths; capability and export text remain separated and readable.",
+    "6": "Capability figure and Tables III-IV readable; dense resource table has distinct rows and no collisions.",
+    "7": "Cost plot and Tables V-VII readable; all paired effects and Holm values retained with ACT interpretation.",
+    "8": "Tables VIII-X fit and remain legible; serving, recovery costs and behavioral descriptions have no overlap.",
+    "9": "Full-width ACT figure and correction figure readable; captions separated from text; discussion starts cleanly.",
+    "10": "Conclusion and added companion/provenance disclosures readable; no cut text at the page bottom.",
+    "11": "Reproducibility continuation, AI disclosure and all references readable; no clipped URLs or overlapping columns."
+  },
+  "no_clipping_overlap_or_unreadable_tables": true,
+  "underfull_spacing_warnings_reviewed": true,
+  "spacing_note": "A few inherited justified paragraphs have wider spacing; no unreadable text or clipped material was observed. These nonblocking TeX warnings remain in BUILD_RECEIPT.",
+  "limits": "Local visual acceptance only; no venue policy, new bibliographic verification, external peer review or submission."
+}

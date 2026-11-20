@@ -1,0 +1,83 @@
+{
+  "status": "CPU_EXPORT_PREPARED_NOT_SUBMITTED",
+  "private": true,
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "wall_seconds": 1200,
+  "automatic_replay": false,
+  "model": {
+    "id": "dose30_seed886102",
+    "dose": 30,
+    "seed": 886102
+  },
+  "optimizer_updates": 0,
+  "native_calls": 0,
+  "expected_model_constructions": 1,
+  "expected_forward_calls": 1,
+  "expected_forward_anchors": 2,
+  "notebook_sha256": "ad2456ee7b8774b829a53ab9b88283399859506b2c2fc3046ba6c394f4671f28",
+  "worker_sha256": "8bdefb94ed843decaf3d3a9f6ccc5a52d023a3d1b3d4b7b33617011c91d1c2f2",
+  "original_bootstrap_sha256": "c4086cd103d2d7daf62ca4c09b682f3d44db29219c73ae99f37bdb0c08726225",
+  "source_hashes": {
+    "cubeplace_contract.json": "9c6af02a698c03bd48e63de7932090704499c98b85cc45cfa32f036266aba096",
+    "cubeplace_unit/__init__.py": "c9e5c0d4af1fdc729c52eae47651c355680c76abc4a52685d8504a969939b31d",
+    "cubeplace_unit/adapter.py": "825c427086d4ae3739604dbacd574c9c2fa84ad31fb7166d5dc4f2981f420b9e",
+    "cubeplace_unit/control_memory.py": "82e5709e8f6731009f7a9a40f470fabf555c962ea1d46966c5c743176689804c",
+    "cubeplace_unit/export.py": "97497f5e89cabf075b5aa52083585899055c5a4880a5c6b4343811a817418913",
+    "cubeplace_unit/inference_export.py": "b6e0c7a7b228ad2d11b09ec42aa87ed4cdb6cad2e4d5b644d72a0181db8a2435",
+    "cubeplace_unit/model_backend.py": "a2d1ae0a3a8e456fb5fa1d74d56789dc0757b0d55af28c34aeda9e985922a3c4",
+    "cubeplace_unit/operational_budget.py": "fbcc2cd17c8b01ff93cc5950a85b00044e80358b7b39fe1392f5175bcd0a7aed",
+    "cubeplace_unit/prepare.py": "4bd70083ae02ad3ae6daa5c13a08b3355bc00c7e1a0d9b7d1cacc81eae36c879",
+    "cubeplace_unit/vendor_data.py": "4219776fe1a08dccd8a142fad20dd36e93eb9884007d0e17e236c2f86a5fcb4d",
+    "cubeplace_unit/vendor_model.py": "5340626fae51db9e4a87b8e528289b5280e8eae0db99ce58844fab321fb2daf6",
+    "cubeplace_unit/worker.py": "64db2285f11a114c547e5c0fabbe286eaabea88bbce73735e3fdeeaad2f68f4f",
+    "portable_unit/__init__.py": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808",
+    "portable_unit/bundle.py": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+    "portable_unit/checkpoint_store.py": "7eb143be60fb80ed8cfc28360867c3b81839e478e00edd1d62d618d302be8d30",
+    "portable_unit/dataset_adapter.py": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+    "portable_unit/environment.py": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+    "portable_unit/environment_setup.py": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68",
+    "portable_unit/manifest.py": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+    "portable_unit/state.py": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+    "portable_unit/train_worker.py": "e597dda4489500d8b6aedeb00da2e002d69ad57c8e4de862978386e8e93d57f0",
+    "portable_unit/vendor_act.py": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+    "portable_unit/vendor_data.py": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+    "portable_unit/verify_bundle.py": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1"
+  },
+  "host_full_archive_verified": {
+    "index": 10,
+    "unit_id": "dose30_seed886102/step10000",
+    "archive": ".runtime/b1_remaining_kaggle_20261025/formal_batch001/unit010/download/files/RESULTS.tar",
+    "sha256": "6e5a2bcfc2a9adc2b6966132243e415ad56377a840de625df1954e5099d17e09",
+    "bytes": 147978240,
+    "parent_id": "1CnEC9iU0jTBs3N4kvNfa7PUC-SujCSTh",
+    "archive_manifest": ".runtime/b1_remaining_kaggle_20261025/formal_batch001/unit010/download/files/ARCHIVE.json",
+    "archive_manifest_sha256": "65c935a4e72b8a7efbeae89605248b432bf51f5890df76d424927667502a06af",
+    "source_acceptance_sha256": "55ed1969072b5479caefb97f4dea01cba1707a5a232a1677cbdae2a458acb816",
+    "original_provider": {
+      "kernel_id": 140907359,
+      "version": 1,
+      "ref": "lotus30/doastra-b1-dose30-seed886102-step10000-batch001",
+      "notebook_sha256": "4c83641169d811d8a728fbaaeb5bfd2324aedb78990fad8f6069f0dfcc1b6a5e"
+    },
+    "release_sha256": "b8aadf97bd4929ed3ef623661443cb6b67c0d8e3c71bffa73edb0e8914ebc8f5",
+    "runtime_revision_sha256": "e545dbd8bcc4da6292c9cb7319340c69d82bcdd3b124086d412e1d612a5869e1"
+  },
+  "final_input": {
+    "state_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\b1_remaining_kaggle_20261025\\formal_batch001\\unit010\\export\\state.pt",
+    "state_bytes": 147485937,
+    "state_sha256": "77fc5539adf8db8e0e6f883e25672e16f1e9d752b8e0af874e9959e6fb628da2",
+    "receipt_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\b1_remaining_kaggle_20261025\\formal_batch001\\unit010\\export\\B1_PREDECESSOR_ACCEPTANCE.json",
+    "receipt_sha256": "55ed1969072b5479caefb97f4dea01cba1707a5a232a1677cbdae2a458acb816"
+  },
+  "existing_datasets": [
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/act-exact-runtime-cpu001-input/1",
+    "lotus30/doastra-b1-exposure-qual-20261025/1"
+  ],
+  "final_state_dataset": "ROOT_MUST_PUBLISH_PRIVATE_EXACT_INPUT_AND_BIND_ACTUAL_VERSION",
+  "provider_identity": null,
+  "credential_required": false,
+  "local_model_calls": 0
+}

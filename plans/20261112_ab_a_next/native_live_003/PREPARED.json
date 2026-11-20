@@ -1,0 +1,42 @@
+{
+  "run_id": "ab_a_next_native_live_20261115_003",
+  "ref": "lotus30/doastra-ab-a-next-live-stop-20261115-001",
+  "kernel_id": 145145744,
+  "draft_version": 12,
+  "editor_version": 13,
+  "binding": "d7ee0dbaf7fa5592362433d2e3170f0112c5dc245751879e28a2f041be01aa49",
+  "notebook_sha256": "e6c32515f472672acf028645a96b99bc1445e9c337b4b743e169e1647dace978",
+  "secret_name": "DOASTRA_GDRIVE_OAUTH_JSON02FORALINE",
+  "dataset_sources": [
+    "lotus30/doastra-ab-a-g05-teacher-input-20261107-001/2",
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1",
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+    "lotus30/doastra-ab-a-fte-heads-20261110-001/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-fte-parity-20261110-001/1",
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "session_timeout_seconds": 900,
+  "active_seconds": 600,
+  "finalization_seconds": 120,
+  "startup_reserve_seconds": 180,
+  "limits": {
+    "controls": 12,
+    "physics_steps": 600,
+    "resets": 0,
+    "renders": 14,
+    "restores": 2,
+    "active_queries": 1,
+    "shadow_queries": 0,
+    "optimizer_updates": 0,
+    "capture_controls": 0,
+    "branch_controls": 12,
+    "initial_controls": 0
+  },
+  "enable_gpu": true,
+  "enable_internet": true,
+  "is_private": true,
+  "automatic_replay": false
+}

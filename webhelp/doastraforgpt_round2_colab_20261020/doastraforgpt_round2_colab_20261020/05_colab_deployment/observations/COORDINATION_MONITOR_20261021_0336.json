@@ -1,0 +1,197 @@
+{
+  "status": "SCHEDULED_PROGRESS_REPORT_FRESH_INVENTORY_SMOL_ENV_BOOTSTRAP_REPAIR",
+  "observed_at_utc": "2026-10-21T03:45:19+00:00",
+  "check_started_at_utc": "2026-10-21T03:36:19.622Z",
+  "inventory_sample_utc": "2026-10-21T03:37:30Z",
+  "threads": [
+    {
+      "key": "mainline",
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "title": "主线",
+      "status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "latest_turn": "inProgress",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "账户只读查询显示当前全账户费率为 **1.54 CU/小时**。按 15 分钟计算，原先尚未获批的 0.1 CU 提案不足以覆盖共享账户消耗，因此新提案改为 **1 台 CPU、最多 15 分钟、全账户下降最多 0.5 CU、0 GPU**。这没有增加旧运行预算，也尚未执行；代码已交网页作最后一次限定审查。\n"
+        },
+        {
+          "phase": "commentary",
+          "text": "代码、手动入口和核验凭据已备份到私有 GitHub，远端 SHA 为 `7cf96bcedab5`。目前只保留原网页的一个完成事件；这 8 份待审文件保持冻结，等待结论期间不开云端机器，也不再扩展准备范围。\n"
+        },
+        {
+          "phase": "commentary",
+          "text": "最终审议认可主要准备逻辑，并提出一个释放确认反例：列表若仍包含会话名、但省略 endpoint，代码可能误报“已释放”。我会按最小范围修正，让结果含糊时保持 `RELEASE_UNKNOWN`。完成这项检查后，准备工作就收束到等待你决定是否授权这次有限诊断。\n"
+        }
+      ]
+    },
+    {
+      "key": "b1",
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "title": "支线01",
+      "status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "latest_turn": "inProgress",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "收到，继续完成代码准备。会把内存不足后的恢复做成明确入口：保留这次3次拒绝和39.28秒消耗，在启动前检查资源稳定性，再按有界恢复合同执行。同时补齐120条数据封包、Colab训练和固定模型评测的接线。\n"
+        },
+        {
+          "phase": "commentary",
+          "text": "代码准备中已补上更强的启动隔离：监督器通过 Windows WMI 启动，实际父进程核实为 `WmiPrvSE.exe`；同一组5项生命周期预演再次通过。另已验证，资源稳定检查可以在不创建子进程、不开根的情况下有界结束，并保留先前39.28秒消耗。这仍是工程资格，不能代替原生采集验收。\n"
+        },
+        {
+          "phase": "commentary",
+          "text": "原规划端已同意“只准备、不发车”的资源恢复方案。恢复包已冻结：沿用原22个未打开根和1800秒总帽，扣除已耗39.28秒；只设一个最多300秒的资源等待窗口，首个子进程前需连续10秒有至少2.5 GiB可用内存。已验证用户暂停/恢复不会重置这个等待窗口。\n"
+        }
+      ]
+    },
+    {
+      "key": "b2",
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "title": "支线02",
+      "status": {
+        "type": "idle"
+      },
+      "latest_turn": "completed",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "检查本次父批次交付。\n\n"
+        },
+        {
+          "phase": "final_answer",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "key": "can",
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "title": "支线03",
+      "status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "latest_turn": "inProgress",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "发车流程会采用独立接续：新 CPU 的授权终端成功退出后，本地控制器自动验证 Drive 写回并提交唯一后台任务，不再要求你回复“已完成”才能衔接。观察、STOP 和释放都绑定该任务；关闭只读监控不会停止远端计算。\n"
+        },
+        {
+          "phase": "final_answer",
+          "text": "原生先决包已完成源码修正、14 项 CPU 检查和独立打包校验。是否授权用 1 台 Colab CPU，最多 60 分钟、新增不超过 0.25 CU，执行新 VM 恢复、6 个状态的图像检查及 14 个控制校准（最多 350 物理步），逐项保存后释放？不用 GPU、不训练、不自动换机。上一环境合同明确限定 0 原生调用，不能沿用它发车，因此需要这一次新资源确认。\n- 授权这个原生先决包\n- 仅保留当前本地准备"
+        },
+        {
+          "phase": "commentary",
+          "text": "已收到原生先决包授权：1 台 CPU、最多 60 分钟、0.25 CU，不自动换机。我会冻结当前候选并启动；授权终端完成后将自动检查 Drive 并接续后台执行。这次将取得真实编译、渲染和控制记录，但结果仍不能直接算作完整 C1 通过。\n"
+        }
+      ]
+    },
+    {
+      "key": "smolvla",
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "title": "smolva支线",
+      "status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "latest_turn": "inProgress",
+      "messages": [
+        {
+          "phase": "commentary",
+          "text": "已上传约 940 MB，56/61 个分片，接近完成。守护进程工作正常，账户余额相对原基线下降约 0.59 CU，仍在原截止时间和累计 20 CU 上限内。\n"
+        },
+        {
+          "phase": "commentary",
+          "text": "61 个分片已全部上传并通过合并校验，云端独立监督进程已启动。接下来是环境恢复和真实资格测试；是否进入正式训练，以云端资格回执为准。\n"
+        },
+        {
+          "phase": "commentary",
+          "text": "部署在创建 Python 环境时失败了，模型和训练尚未启动。已定位到入口误用了默认 `ensurepip`，项目现有云端脚本已有绕过它的引导方式。我会保留这次失败记录，在当前已授权的同一台 L4 上做独立修订继续，不增加实例或预算。\n"
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 0,
+    "gpu": 1,
+    "accelerator": "L4",
+    "endpoint": "gpu-l4-s-kkb-ass1a1-7f3tz3e1cl0s",
+    "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+    "owner_title": "smolva支线",
+    "account_balance_cu": 195.9,
+    "account_rate_cu_per_hour": 1.54,
+    "rate_scope": "Actual account aggregate, not independently attributed machine cost",
+    "source": "Actual Colab_Round2.ps1 sessions and usage"
+  },
+  "smolvla": {
+    "raw_observation": "reports/smolvla_colab_pilot_20261021/attempt002/OBSERVATION.json",
+    "raw_sample_epoch": 1792553885.993712,
+    "raw_remote_phase": "create_venv",
+    "raw_final_status": "FAILED",
+    "raw_budget_status": "PREPARED",
+    "raw_step": 0,
+    "cloud_admission": "NOT_PRESENT",
+    "owner_report": "61parts uploaded and merged hash verified; independent cloud supervisor started; default ensurepip causes venv creation failure; fixing via independent revision on same authorized L4 with unchanged lease/cost",
+    "formal_training_started": false,
+    "verification_scope": "Failure/progress from recent owner messages plus timestamped raw public receipt, not new kernel commands",
+    "drive_current_mount_confirmed_by_upload_progress": true
+  },
+  "mainline": {
+    "title": "主线",
+    "owner_active": true,
+    "scope": "Finite15min/<=0.5CU account-decrease1CPU diagnostic proposal; final release-ambiguity correction underway; no new allocation",
+    "old112audited_and_compatibility_failure_preserved": true,
+    "extra_resource_authorization": "Still to be decided in original chat after concrete correction"
+  },
+  "b1": {
+    "title": "支线01",
+    "scope": "Resource recovery package prepared/frozen; original unattempted22roots/1800s cap less39.28s consumed,one<=300s wait window,>=2.5GiBRAM stable10s beforefirstchild",
+    "new_scientific_data_confirmed": 0,
+    "qualified_sources_with_base30": 101,
+    "required": 120,
+    "local_engineering": "Owner reports WMI parent and5lifecycle cases; not native qualification",
+    "latest_stage": "Prepare only, no new launch claimed",
+    "old_independent_base30_training": "10000updates complete historical standalone scope, not current six-model comparison"
+  },
+  "b2": {
+    "title": "支线02",
+    "owner_status": "idle",
+    "completed_expert_parent_diagnostic": 71,
+    "source": "reports/branch2_parent_r2/receive_run_20261021/FINAL_DELIVERY_VERIFICATION.json",
+    "full120_admitted": false,
+    "next": "Await actual legal new delivery, no duplicate diagnostic run"
+  },
+  "can": {
+    "title": "支线03",
+    "owner_active": true,
+    "new_human_authorization": "1CPU/<=60min/<=0.25CU/no replacement for native prerequisite package",
+    "scope": "FreshVM environment restore,6statesimagechecks,14controlcalibrations<=350physicssteps; not fullC1/studenttraining",
+    "current_vm_in_inventory": false,
+    "next": "Original owner freezes and launches authorized package with independent Drive-to-worker continuation"
+  },
+  "actions": {
+    "messages": 0,
+    "new_observers": 0,
+    "worker_controls": 0,
+    "vm_allocations_by_monitor": 0,
+    "remote_kernel_commands": 0,
+    "source_changes": 0
+  },
+  "new_verified_progress": [
+    "SmolVLA source61parts uploaded/merged; concrete environment bootstrap defect identified and sameVM repair underway",
+    "Can original owner received finite CPU native-prerequisite authorization",
+    "B1 prepared resource-stability/recovery package; no scientific data or budget resets"
+  ],
+  "user_action": "No new question from coordinator; mainline concrete resource decision handled in original chat after final correction; follow any original-owner Drive prompt",
+  "next": "Original owners continue current scopes; monitor actual public status/receipts and report next scheduled snapshot without duplicate sends."
+}

@@ -1,0 +1,24 @@
+{
+  "status": "BLOCKED_ON_UPSTREAM_INPUTS_MONITORING_REMAINS_ACTIVE",
+  "observed_at_utc": "2026-10-20T15:37:55.920081+00:00",
+  "consecutive_no_progress_goal_turns": 3,
+  "audit_scope": "Previousgoalcontinuationandcurrentcontinuationbothrevalidatedsameupstreamprerequisiteabsence;nospecificcurrentworkerhandlewaspolledthereforeclassifiednoprogress,notverifiedwait",
+  "blocker": "Fullmulti-linetrainingdeploymentcannotadvancewithoutnewqualifiedPushT24/96dataandCanrealRGB/proprio/actionqualificationplusfrozenrecipefromexistinglineowners",
+  "completed_scope": "Sharedtools/B1standalone10000andimport/release/Canlegalarrayinterfaceandportableexport/monitorheartbeat",
+  "preserved_goal": "OriginalfullColabtrainingunitdeploymentremainsincomplete",
+  "evidence": [
+    "reports/pusht_round2_20261020_v1/CURRENT_STATUS.json",
+    "can_r2_preparation_v1/DATA_CONTRACT.json",
+    "DEPLOYMENT_STATUS.json"
+  ],
+  "latest_direct_service_check": "observations/COORDINATION_MONITOR_20261020_2.json",
+  "active_coordination_heartbeat": "colab",
+  "heartbeat_status_verified": "ACTIVE",
+  "intervention": "None;respect15minservicecheckspacing,keepupstreamjobsandtheircontrollersuntouched",
+  "resume_condition": "Actualsource/data/nativequalificationorrecipeevidencearrives;existingheartbeatcaninspectandconsumeatitsnextboundedcheck",
+  "user_action_required_now": false,
+  "goals_blocked_threshold_satisfied": true,
+  "completion_claim": false,
+  "upstream_tasks_stopped": false,
+  "blocking_audit": "Threeconsecutivegoalturnsrevalidatedsameabsentqualifiedinputs;noindependentauthorizeddeploymentstagecancompletewithoutsource-ownerdata/nativequalification/recipe. No retry, new VM, or unrelated infrastructure expansion."
+}

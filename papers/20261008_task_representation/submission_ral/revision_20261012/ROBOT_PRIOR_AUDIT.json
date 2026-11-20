@@ -1,0 +1,2026 @@
+{
+  "status": "PASS",
+  "contract_digest": "e3f7368525f8c4c94ea85f4132c3c52fea3a1615305f10ed335212c0b31df6ad",
+  "episodes": 200,
+  "summary": {
+    "r3m_6101": {
+      "n": 100,
+      "successes": 3,
+      "wilson_95": [
+        0.010254524024038925,
+        0.0845193642905276
+      ]
+    },
+    "r3m_6102": {
+      "n": 100,
+      "successes": 5,
+      "wilson_95": [
+        0.02154367915436796,
+        0.11175046923191913
+      ]
+    }
+  },
+  "contrasts": {
+    "r3m_6101_vs_fte_6101": {
+      "pairs": 100,
+      "wins": 0,
+      "losses": 47,
+      "difference_pp": -47.0,
+      "mcnemar_p": 1.4210854715202004e-14,
+      "paired_bootstrap_95_pp": [
+        -56.99999999999999,
+        -37.0
+      ],
+      "bootstrap_seed": 7301,
+      "holm_four_followup_p": 5.684341886080802e-14
+    },
+    "r3m_6101_vs_imagenet_frozen_6101": {
+      "pairs": 100,
+      "wins": 2,
+      "losses": 18,
+      "difference_pp": -16.0,
+      "mcnemar_p": 0.0004024505615234375,
+      "paired_bootstrap_95_pp": [
+        -24.0,
+        -8.0
+      ],
+      "bootstrap_seed": 7301,
+      "holm_four_followup_p": 0.000804901123046875
+    },
+    "r3m_6102_vs_fte_6102": {
+      "pairs": 100,
+      "wins": 2,
+      "losses": 38,
+      "difference_pp": -36.0,
+      "mcnemar_p": 1.4933903003111482e-09,
+      "paired_bootstrap_95_pp": [
+        -46.0,
+        -26.0
+      ],
+      "bootstrap_seed": 7301,
+      "holm_four_followup_p": 4.4801709009334445e-09
+    },
+    "r3m_6102_vs_imagenet_frozen_6102": {
+      "pairs": 100,
+      "wins": 5,
+      "losses": 10,
+      "difference_pp": -5.0,
+      "mcnemar_p": 0.3017578125,
+      "paired_bootstrap_95_pp": [
+        -13.0,
+        3.0
+      ],
+      "bootstrap_seed": 7301,
+      "holm_four_followup_p": 0.3017578125
+    }
+  },
+  "costs": {
+    "r3m_6101": {
+      "status": "COMPLETE",
+      "warm_raw_ms": [
+        11.642299999948591,
+        12.263899996469263,
+        10.952500000712462,
+        8.86270000046352,
+        4.025499998533633,
+        4.6824000019114465,
+        4.8563999953330494,
+        4.725899998447858,
+        3.7567999970633537,
+        4.674700001487508,
+        5.360399998608045,
+        9.562399995047599,
+        8.33549999515526,
+        8.13880000350764,
+        5.282099999021739,
+        4.697099997429177,
+        4.202900003292598,
+        4.562000001897104,
+        5.019500000344124,
+        4.6868999997968785,
+        4.85149999440182,
+        5.41749999683816,
+        4.143600002862513,
+        5.065499994088896,
+        4.605100002663676,
+        7.903999998234212,
+        4.791100000147708,
+        5.25270000071032,
+        4.7191999983624555,
+        3.7082999988342635,
+        4.231200000504032,
+        4.4679999991785735,
+        4.353900003479794,
+        4.016099999716971,
+        4.111200003535487,
+        4.153599998971913,
+        3.9925999953993596,
+        3.4871000025304966,
+        4.273200000170618,
+        4.689000001235399,
+        4.531999999016989,
+        4.2863000053330325,
+        4.373600000690203,
+        4.218900001433212,
+        4.284399998141453,
+        5.227599998761434,
+        4.9522000044817105,
+        4.737400005978998,
+        5.39559999742778,
+        4.849199998716358,
+        4.598999999871012,
+        4.22150000667898,
+        5.2896999986842275,
+        4.90699999500066,
+        4.402699996717274,
+        4.504399999859743,
+        4.728200001409277,
+        4.814699997950811,
+        4.917700003716163,
+        4.853899998124689,
+        5.418799999461044,
+        4.140899996855296,
+        4.993599999579601,
+        5.238700003246777,
+        4.4426000022212975,
+        4.203799995593727,
+        4.612400000041816,
+        4.7736000051372685,
+        4.403200000524521,
+        4.670700000133365,
+        5.118700006278232,
+        5.058599999756552,
+        4.033500001241919,
+        4.99110000237124,
+        4.6494999987771735,
+        4.573400001390837,
+        4.98150000203168,
+        5.157299994607456,
+        4.648800000722986,
+        5.584600003203377,
+        5.1705000005313195,
+        6.857000000309199,
+        5.335100002412219,
+        6.0182000015629455,
+        5.965100004686974,
+        6.088699999963865,
+        5.469600000651553,
+        4.890199998044409,
+        4.540800000540912,
+        4.612299999280367,
+        4.998100004740991,
+        5.0277999980608,
+        4.456100003153551,
+        5.0355999992461875,
+        4.8203999976976775,
+        4.709900000307243,
+        4.721799996332265,
+        4.568500000459608,
+        4.709900000307243,
+        5.728999996790662
+      ],
+      "warm_ms_p50": 4.732800003694138,
+      "warm_ms_p95": 8.361859995420671,
+      "model_load_ms": 323.42969999444904,
+      "cold_first_call_ms": 14.765500003704801,
+      "parameters_total": 11773516,
+      "cuda_peak_allocated_bytes": 143405056,
+      "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch": "2.10.0+cu128",
+      "protocol": {
+        "warmup": 10,
+        "repeats": 100,
+        "precision": "float32",
+        "scope": "raw two-frame two-camera observations -> physical six-action CPU array; synchronized"
+      },
+      "whole_robot_frequency_claim": false,
+      "contract_digest": "e3f7368525f8c4c94ea85f4132c3c52fea3a1615305f10ed335212c0b31df6ad",
+      "attempted_calls": 111
+    },
+    "r3m_6102": {
+      "status": "COMPLETE",
+      "warm_raw_ms": [
+        12.511799999629147,
+        11.447000004409347,
+        7.858899996790569,
+        7.496300000639167,
+        7.283799997821916,
+        7.33580000087386,
+        6.997800002864096,
+        4.659900005208328,
+        3.8254000028246082,
+        3.5755999997491017,
+        7.080299998051487,
+        4.4244999953662045,
+        4.336900005000643,
+        5.037599999923259,
+        3.8896000041859224,
+        9.409499994944781,
+        19.83400000608526,
+        10.644499998306856,
+        10.41080000140937,
+        10.648100003891159,
+        10.579799993138295,
+        10.216700000455603,
+        10.265400000207592,
+        10.248799997498281,
+        10.637799998221453,
+        5.4935000007390045,
+        4.914899996947497,
+        5.611399996269029,
+        5.081600000266917,
+        5.561300000408664,
+        5.351499996322673,
+        5.721100002119783,
+        7.861300000513438,
+        6.777000002330169,
+        5.471100004797336,
+        5.644299999403302,
+        5.714999999327119,
+        7.438799999363255,
+        7.112899998901412,
+        5.276299998513423,
+        6.420400000934023,
+        6.458700001530815,
+        3.6663999999291264,
+        16.4130000048317,
+        7.76400000177091,
+        6.870700002764352,
+        8.842000002914574,
+        5.686600001354236,
+        6.578000000445172,
+        6.55430000188062,
+        6.662200001301244,
+        6.580100001883693,
+        6.5413000047556125,
+        7.081600000674371,
+        7.165099996200297,
+        6.260699999984354,
+        5.302499994286336,
+        5.463599998620339,
+        7.244899999932386,
+        6.893300000228919,
+        6.854700004623737,
+        6.968100002268329,
+        6.5157999997609295,
+        6.03899999987334,
+        5.994799998006783,
+        6.232100000488572,
+        7.07499999407446,
+        6.795000001147855,
+        5.046499994932674,
+        5.1270999974804,
+        4.4459999990067445,
+        4.366599998320453,
+        5.655200002365746,
+        6.357700003718492,
+        6.812100000388455,
+        7.1922999995877035,
+        6.9815999959246255,
+        6.627299997489899,
+        6.806299999880139,
+        7.1036000008462,
+        7.1523000005981885,
+        7.68439999956172,
+        7.3731999946176074,
+        6.9965000002412125,
+        6.095400000049267,
+        7.271200003742706,
+        5.877399999008048,
+        6.762099998013582,
+        7.535899996582884,
+        7.364400000369642,
+        6.991399997787084,
+        6.7406999951344915,
+        5.83349999942584,
+        7.115599997632671,
+        5.9738999989349395,
+        6.647900001553353,
+        6.518799993500579,
+        6.507199999759905,
+        12.786599996616133,
+        5.7263999988208525
+      ],
+      "warm_ms_p50": 6.751399996574037,
+      "warm_ms_p95": 10.688045003917066,
+      "model_load_ms": 301.3933999973233,
+      "cold_first_call_ms": 16.74990000174148,
+      "parameters_total": 11773516,
+      "cuda_peak_allocated_bytes": 143405056,
+      "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch": "2.10.0+cu128",
+      "protocol": {
+        "warmup": 10,
+        "repeats": 100,
+        "precision": "float32",
+        "scope": "raw two-frame two-camera observations -> physical six-action CPU array; synchronized"
+      },
+      "whole_robot_frequency_claim": false,
+      "contract_digest": "e3f7368525f8c4c94ea85f4132c3c52fea3a1615305f10ed335212c0b31df6ad",
+      "attempted_calls": 111
+    }
+  },
+  "training": {
+    "6101": {
+      "updates": 3000,
+      "endpoint_sha256": "203619279c9bef0f0a4b01d6aa0c8f84d7ac16ddf93edc7faf7f82cae6d99cb5",
+      "frozen_backbone_unchanged": true,
+      "result": {
+        "status": "COMPLETE",
+        "arm": "imagenet_frozen",
+        "seed": 6101,
+        "updates": 3000,
+        "training_windows": 945,
+        "validation_windows": 223,
+        "validation_coord_mae_mm": 4.420475482940674,
+        "endpoint_checkpoint_sha256": "203619279c9bef0f0a4b01d6aa0c8f84d7ac16ddf93edc7faf7f82cae6d99cb5",
+        "selection": "fixed endpoint; validation not used for checkpoint selection",
+        "bn": "eval statistics; affine trainable only in finetuned arm",
+        "wall_seconds": 100.32178340000246,
+        "parameters_total": 11773516,
+        "parameters_trainable": 597004,
+        "contract_digest": "e3f7368525f8c4c94ea85f4132c3c52fea3a1615305f10ed335212c0b31df6ad"
+      }
+    },
+    "6102": {
+      "updates": 3000,
+      "endpoint_sha256": "4d9349987efcf4476c30e70c6686ed5a28f13dcb6575964f224bce61377a91e6",
+      "frozen_backbone_unchanged": true,
+      "result": {
+        "status": "COMPLETE",
+        "arm": "imagenet_frozen",
+        "seed": 6102,
+        "updates": 3000,
+        "training_windows": 945,
+        "validation_windows": 223,
+        "validation_coord_mae_mm": 4.878971099853516,
+        "endpoint_checkpoint_sha256": "4d9349987efcf4476c30e70c6686ed5a28f13dcb6575964f224bce61377a91e6",
+        "selection": "fixed endpoint; validation not used for checkpoint selection",
+        "bn": "eval statistics; affine trainable only in finetuned arm",
+        "wall_seconds": 99.98859549999906,
+        "parameters_total": 11773516,
+        "parameters_trainable": 597004,
+        "contract_digest": "e3f7368525f8c4c94ea85f4132c3c52fea3a1615305f10ed335212c0b31df6ad"
+      }
+    }
+  },
+  "rows": {
+    "r3m_6101": [
+      {
+        "reset_seed": 20271069,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271008,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271067,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271087,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271031,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271046,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271037,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271091,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271028,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271035,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271100,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271101,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271042,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271030,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271074,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271095,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271097,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271070,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271039,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271075,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271017,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271078,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271090,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271081,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271060,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271114,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271019,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271050,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271044,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271065,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271071,
+        "success": true,
+        "steps": 54
+      },
+      {
+        "reset_seed": 20271009,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271033,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271034,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271077,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271007,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271094,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271051,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271036,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271022,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271024,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271093,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271047,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271045,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271006,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271109,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271088,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271061,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271084,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271086,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271108,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271029,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271063,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271068,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271115,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271026,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271102,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271027,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271011,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271103,
+        "success": true,
+        "steps": 148
+      },
+      {
+        "reset_seed": 20271096,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271105,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271021,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271020,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271112,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271092,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271012,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271053,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271079,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271111,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271062,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271056,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271104,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271018,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271099,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271040,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271038,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271058,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271010,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271098,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271072,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271080,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271076,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271048,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271066,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271089,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271052,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271003,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271015,
+        "success": true,
+        "steps": 47
+      },
+      {
+        "reset_seed": 20271055,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271107,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271085,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271083,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271004,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271013,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271073,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271023,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271016,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271049,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271043,
+        "success": false,
+        "steps": 1000
+      }
+    ],
+    "r3m_6102": [
+      {
+        "reset_seed": 20271069,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271037,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271052,
+        "success": true,
+        "steps": 67
+      },
+      {
+        "reset_seed": 20271092,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271060,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271066,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271085,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271049,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271024,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271029,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271056,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271111,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271079,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271108,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271030,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271096,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271090,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271065,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271013,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271003,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271031,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271099,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271105,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271114,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271021,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271051,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271101,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271034,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271007,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271062,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271010,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271027,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271036,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271074,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271063,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271094,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271073,
+        "success": true,
+        "steps": 104
+      },
+      {
+        "reset_seed": 20271086,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271017,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271023,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271081,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "reset_seed": 20271050,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271020,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271055,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271088,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271098,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271112,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271022,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271077,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271019,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271068,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271045,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271076,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271018,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271072,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271047,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271109,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271061,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271016,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271083,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271015,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271042,
+        "success": true,
+        "steps": 91
+      },
+      {
+        "reset_seed": 20271100,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271089,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271078,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271104,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271043,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271046,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271084,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271035,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271102,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271075,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271012,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271071,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271087,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271093,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271028,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271009,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271107,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271067,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271115,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271026,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271053,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271091,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271095,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271103,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "reset_seed": 20271058,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271070,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271008,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271097,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271039,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271038,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271006,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271044,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271011,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271004,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271080,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271048,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271040,
+        "success": false,
+        "steps": 1000
+      },
+      {
+        "reset_seed": 20271033,
+        "success": false,
+        "steps": 1000
+      }
+    ]
+  },
+  "source_sha256": {
+    "reports/paper_robot_prior_20261012/PREPROCESSING_REFERENCE_CUDA.json": "3287d1ca5e92197a1a6c29348d6de137b476c01a23bc52d659b9844a6f800350",
+    "reports/paper_robot_prior_20261012/PREPROCESSING_REFERENCE_CPU.json": "1eedcde311dfb52710cd71da65fea8b06942da0cbe9fa8bd941d5643607bda19",
+    "runs/paper_robot_prior_20261012/PIPELINE_STATE.json": "7b84fd26c11ae7bb80877a6e0feabda752227315edc4853690d240d51af42eca",
+    "runs/paper_robot_prior_20261012/RESULT.json": "a0d25914d8405487f7f195f725a9ff24f98b34f759f940a330968f655fcab007",
+    "runs/paper_robot_prior_20261012/training/6101/RESULT.json": "0c9031ec488563fe6f3b9302df467bb0545e9719e56f6c6072da53aec2e9d329",
+    "runs/paper_robot_prior_20261012/training/6101/CHECKPOINT.json": "28420eafa3660e1a9e7a896354d6737b7af9ab6d9b21c7417c12da569efdfdf7",
+    "runs/paper_robot_prior_20261012/training/6101/checkpoints/step_003000_1791809773447593700.pt": "203619279c9bef0f0a4b01d6aa0c8f84d7ac16ddf93edc7faf7f82cae6d99cb5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/01a668c13af2fc051ed156bdaddc5700a551e01e0ba2e28c3e5157bbbee08d45.json": "adfbc42c65f5936d5c575dea4681392e6982a802443a6c6d88e4c061ce194539",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/01a668c13af2fc051ed156bdaddc5700a551e01e0ba2e28c3e5157bbbee08d45.npz": "397221ab3d92ebeea58cb1daf3a06db2d903db727e42569e9d84d4c4e104df67",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271069.npz": "e0cc3c6ef82749ab7b3b985cac3d896c2c53022f82321fb75890bf1f734645e5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/027942c5a24e4025eb258b0df90d9bbade6f543dde372e817b7c4cc891b15d5f.json": "28d81622be17985e527e2ad4e9ab8d842da049bd721a2f59d2412cbb0901bb7c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/027942c5a24e4025eb258b0df90d9bbade6f543dde372e817b7c4cc891b15d5f.npz": "ae6ae55b6e1c0d748f81f6b0ba4d034aa1babc24acc9691859c29c5336a7ab8d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271008.npz": "5bfde9b018f5fe6bc0bc13e25ea650d8f167eb08b9a1a2939377daf463f81ed5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/04347959d04ecdca9a33acae9c3d1d48e446e796ba46477268cfd3e8e9591874.json": "a554c0d7a8702639c9bce848d3e0103c7f40295660519fefbbeeae3ea10d7eae",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/04347959d04ecdca9a33acae9c3d1d48e446e796ba46477268cfd3e8e9591874.npz": "6937ea0986a47a1916c961d3a15f05a2921abf8a4716a19429696b2ebb3ba01d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271067.npz": "fe89457cb26193f92c518cb1ec199a8714520c466115c5443571112d95f3ae6d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/04ae79b9730b1ace673ac21ab7a56550aba8c0de7c850ddb1f80cb98bd41d1b0.json": "c7bb38db458026449bc40e278ff5d69673e14fdba5c49d89959947baf82d8911",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/04ae79b9730b1ace673ac21ab7a56550aba8c0de7c850ddb1f80cb98bd41d1b0.npz": "fedddd541753061d4533a835c6d3b1a8b61dd3c0a3e0cdcbc72e2ffcf6265208",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271087.npz": "c9ccee4f9003d90e6aacb3238fb723133a2c3b712b56b0b49db0d9a31c068ec1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/08ac4915d83c53782cc52750c79227d85fa11e1f8b1bdef0b900d068f25e5b8b.json": "ea8b1175240c90821ee1e13d774966cf14cc145288db4efc7da5f626ba716da0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/08ac4915d83c53782cc52750c79227d85fa11e1f8b1bdef0b900d068f25e5b8b.npz": "4f543ce12411245957152d84f38b72cfb8cb2c72dc3593b3e99a9033094b8aea",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271031.npz": "da2bdf1789c43b5a208b203121e58607e709b117070209cb9a3a31bc9bbab58c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/0b3d0cb895e3212b1362beb69d2bffe0d095999f009a390cc08e4e5405c46ad3.json": "85a51defdbc90ee5daa24f86d6722c9d11fcb77b7b5a8e550d7682296ba8c3d1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/0b3d0cb895e3212b1362beb69d2bffe0d095999f009a390cc08e4e5405c46ad3.npz": "8d0bd86e36fec5a096e7dfd1be25e3682a9c730899a6cdbce586f927a7ebcd4b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271046.npz": "a4f842b770e75de9634e4047ec50c3d153bd21a1db2bccca6931c8f479ab14ac",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/16b834034041cd86393a8c5c3083abe9c128b4dc4def411a9b8d3cb48210b3ae.json": "e2e67c6267ae21f62dd0315a07d4bb996526f050fea410a5f55e4baf471d85f0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/16b834034041cd86393a8c5c3083abe9c128b4dc4def411a9b8d3cb48210b3ae.npz": "8570ca60f9c5dd7b34a3af7852bcb0abfb612d75788dbdce31cb4d3840a3a4ca",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271037.npz": "ae39489967667b9eaa3243a280b26e6aaed41880ce152d8c5aa1ae22051ca404",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/17de02c2dd136d783e1c8e2e80d03a50cd6afb610c40c4e4d214d982e7bfb26c.json": "0579945b2fe76dd4534a2ef2bdd7fc28a91ddf81d651f30a86cf8d42ddda336c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/17de02c2dd136d783e1c8e2e80d03a50cd6afb610c40c4e4d214d982e7bfb26c.npz": "008c4f52c19bcedf7a9717f38cbb926faa4826b31119dd3308898bf1641ae28c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271091.npz": "a74cdcf965b60d22ee49560e52d32309eaf8fc9a2161b4d9128596ef1e9ae68c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/19c4471b474d2f84922c6c81e0940c7f5c04c21884d362ef9dcc8d3b3703bd2f.json": "b0c381a0dda86c68512b5be4f81d47bf8fe029de6e85369c08cea35cf0d952a5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/19c4471b474d2f84922c6c81e0940c7f5c04c21884d362ef9dcc8d3b3703bd2f.npz": "1494ea69ca4e804af4ad17911fd9acb81185906cce92835d0dbbeb51997ad436",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271028.npz": "811a3eb1ac1a4c5f86edc2c2d4225d648ece301b6842f692e63803174fa287f8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/19ffcb596ced19f7f8a9a0678a1c701728cedf79353fcd31f4dec2e7be1bf969.json": "4e98490039d387bcae28141e6d0552d89107eebf232e6c69717c5fb0eccc8960",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/19ffcb596ced19f7f8a9a0678a1c701728cedf79353fcd31f4dec2e7be1bf969.npz": "92e6a1b9e77901648fe742b4f4bc6164ac4757ffe3a3cbaeba41dce7e7984c8b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271035.npz": "2bd69459693d066eee1d9e3d67e7842c03c18a6bdb0ce017737176ad3a7b5349",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/1f0ced5428ea2163974ec7cd0f1ecb363cdee4a00f31e882ba26e497f4cf51a7.json": "edc7beb49e0633dfadc4b59e2e7f796d35790b331a974b66ba93fb924c987a05",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/1f0ced5428ea2163974ec7cd0f1ecb363cdee4a00f31e882ba26e497f4cf51a7.npz": "f3e7e5c0e97cfcfc64128a85ccbcfc1d6d4e0077a6beca1285b8edebf07e6273",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271100.npz": "dc87c7450daaa6e81c813f7b2b87672ac941b3fb8b51b7d153d766fb149c3c5f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/22ed59f860a8f951e94dff57297ff7c973d33109232b222804bdfcef13e65ab3.json": "5b68ef4d8cda8ba41bd74af33a55fb88993f5c0c02fcdffa47fa33eac32494da",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/22ed59f860a8f951e94dff57297ff7c973d33109232b222804bdfcef13e65ab3.npz": "dd527bd8030491312689401ec116ec3efb7de57bbfdaaea50017551d37b18100",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271101.npz": "4004029f5b0140bb336a32efbe30c1409fb02c9faa90c790610e6ef961804063",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/22fd973c70419bfd5446316c0c8152aec4acc38ec4b34fc909ea71e492917054.json": "faba227f213c452a35ee9d741f1c451e0d7bcee3acbbe5eb9008d27bc2413511",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/22fd973c70419bfd5446316c0c8152aec4acc38ec4b34fc909ea71e492917054.npz": "87df77b29ca239e90961f71a17d92bac1cf934becb1e760e210d6d0d9ce9736d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271042.npz": "12333082cc1179dacf09c4b3957fda576c4c8579c3c7d2f99afd9e897f6898f2",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/25d27ee92f9e23c6228b0c2a7ba1072403baccd8ac70c0604d0f7377becfbf86.json": "aae9bd970b16c6851cfcec53a54e3852ca8f33e9001f98aee0e8452ce8245ef4",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/25d27ee92f9e23c6228b0c2a7ba1072403baccd8ac70c0604d0f7377becfbf86.npz": "a350ff8ac063b7887e2ef1642523b7a1faea4d28bc4290b187121f2a43778422",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271030.npz": "332173264e47f4436f66b8eb250b3e77c404125e57d894778df6fb1bd9984b44",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/25e86154878ad301f0c033041c10a73f2227f2b22f3ea7b10cfa345072f64904.json": "a161a750950b85a5aebcb0a15a3565499988b123cfe36e5c5ccd0bfc26601a45",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/25e86154878ad301f0c033041c10a73f2227f2b22f3ea7b10cfa345072f64904.npz": "29fdbff12c650bff8b5a521580614f35b2d3563bddf059dd34a9939b1fd17bdd",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271074.npz": "e7235dc943e3119362c86d496e4f75299037ed47665ba9aa3877ff0c79cd2f11",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/27dd638a1e979245e389538eb46eeb0617315e4d4841c56041ed6b673188067b.json": "a4d85d97c1155ee2d4c14810d90c40c2ac69ce32b2d83f21c8fff80cab357e4a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/27dd638a1e979245e389538eb46eeb0617315e4d4841c56041ed6b673188067b.npz": "5a207a9c6dfcddaf72ad3e3d811f3f82c56c6b67e211445f52baf1c1f54ccf07",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271095.npz": "e1af131d40670f8f7cbf7ea1239908a7eb54801d242b95c2a0e546f7739a3dfe",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/2870d83844d4f75f8a29da6c023efb68442f9111b12d952e9a775921c90e56c9.json": "6c65d545b004839c7389f3db90c615640f5f9971cad41370c0d9235d5a0d4b70",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/2870d83844d4f75f8a29da6c023efb68442f9111b12d952e9a775921c90e56c9.npz": "f6a7c8482c26e09a42250748729bea2f4c9f4255372c0cc9d56659d441de494f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271097.npz": "5e38d24ed6419687bc077de028490d42fda9872087cb64c3fab29e0ca05a8b6d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/28a372d32bf5d74d59ac2a3bb60df336e37fe107b0cd39a390cdb055c65ba80e.json": "cfc573097fa6a11ccd46d58d0c70462782f5f72ae21f0faf2817b5cae0ae6532",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/28a372d32bf5d74d59ac2a3bb60df336e37fe107b0cd39a390cdb055c65ba80e.npz": "795e822c97edf208486857b6cb8d8132902db4821d3d3199919dad4cb1e3d30d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271070.npz": "b442a5bd006be7851979dc87b22aedd0ab59fbd8b79d22c516e99d069f68c606",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/2f2213d5a2be72db51f87dd8191cb613484ddd4c03b394cb1488745e20c9c080.json": "6a898a239dbe336f2991557d59d7406338231030bc4e9938353b03b09fde0297",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/2f2213d5a2be72db51f87dd8191cb613484ddd4c03b394cb1488745e20c9c080.npz": "f430b316baeb03f269d6fb840164144fd063c784b4011d984e230f033c0114a0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271039.npz": "ba2cbb07f5cb60d5b8d4ba35e3ac6752b448f576752ae90c01d25af46570a73a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/2fe342ea54ed85864404db5a9c2e63fd3b127ef7cd3af13fb2f0143b70d7aee1.json": "cae9fcfd7ae91009a1c8670d6ec31fe6ca6dd31561f926c7f029e8bd2f7c15c3",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/2fe342ea54ed85864404db5a9c2e63fd3b127ef7cd3af13fb2f0143b70d7aee1.npz": "4b79a22914f35d79924558dfe61423dc16d07842314a897f9be81619b0073790",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271075.npz": "5760c11a20c5a360b36b4146f82fa75176689b661baab01f9e18c9dad7e261d9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/300e19965c5f7e779f333045cad18350fb2f1f0d70206258ae368bec414d1d32.json": "007e66ec054c4fd8b793b1437719951c16cf36c39d8233cf5c51473b6944a327",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/300e19965c5f7e779f333045cad18350fb2f1f0d70206258ae368bec414d1d32.npz": "92d86fdc5f8e4404f68c90cc0579b0458ad6ba80014ff1e95bf6e883cf9e39d7",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271017.npz": "dd747189aacd2310958a2fbf8464353411a400b6ce6df6961669e79697cada12",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/32eda4168ecc3b94f8e8f95abe854bebc4eed84ffcd6b9e28e1045466c2f31d9.json": "be78adff00d22d024c90db59283d050205fd94a978cbaa4dc10462f19314c44c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/32eda4168ecc3b94f8e8f95abe854bebc4eed84ffcd6b9e28e1045466c2f31d9.npz": "a56cd2442b5155ce7cd0906ef1b77aa366a32b82b53ca78b436f53acb0ebb5e2",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271078.npz": "8a388bc4618a874116b7964bf1a62378bbab425855285d39926dd268a7315922",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/33a112880fadb93173fa8fa515d47a70b56dc25005270c3da6d787dedd6fb18f.json": "9f2fc7f3453e925454954df09207055fa7fa2f4673d7fd55ed377755024a0eb8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/33a112880fadb93173fa8fa515d47a70b56dc25005270c3da6d787dedd6fb18f.npz": "69f8b754fd7f570e9404802624d78f0676779beb231987feab151b7b79a8f235",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271090.npz": "4149298c458ce67cc8dcaa69dfe4e2748010fd1480fa7ab62b2114ef218e6cb9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/34e12bc230cf336b96b1cffa27c9f9ae5a12b2be24f0e9eb776c08c6562b77d7.json": "ab8a049bf54b2ec8f471f32fb0efd8a3b72aa71520e5049ab2a09954741313d8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/34e12bc230cf336b96b1cffa27c9f9ae5a12b2be24f0e9eb776c08c6562b77d7.npz": "5e0467fb51756c3ad6457849ddb624029de792a652249013e0e6088e140c7525",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271081.npz": "30446f3dd8aca97720d649665ab8867a8624260c61384be83e298de0a1ece30f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3857ce72e1ce0d44954818f337f506bd082509b18e98b14c8b4eab34b419780a.json": "43f093261090e9d816e2c7a3b7c02a1e23a26e5eb0271b0f829d4d5f9900399d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3857ce72e1ce0d44954818f337f506bd082509b18e98b14c8b4eab34b419780a.npz": "4310322658f009b6d9b73eaca7747726e05a766e8a9a49307a7d417064c3df43",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271060.npz": "5ba2c0f590fab90e42f21bd724a8f8d03166fc7dc40022659b39485da8ac905b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3d39abda3d3d3701e7ecf583c2e730c8e4bf0ea75a281248fa3ef29c83141fde.json": "6b402d6f922688266dd57c4f58ef4eceb85bd9deb8797377e059bd19fd75b48a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3d39abda3d3d3701e7ecf583c2e730c8e4bf0ea75a281248fa3ef29c83141fde.npz": "538f0c725fc7511f77374eda7a653085ce9d35088a31a454f73dd635658f8e9d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271114.npz": "1f642a987d3570299a73ed292c4a148ebe4a0b5ba05d9275442c85126510dcc3",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3df6529474930cd91a789ee6cb7e3911e97a3ea4a157d0177706862b4b67f294.json": "5c686c10fd5449aba427227269dc9803c5b004ccc0ec7cf5d0643e7c3eaa290f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3df6529474930cd91a789ee6cb7e3911e97a3ea4a157d0177706862b4b67f294.npz": "bba5b08e19923cb13c958cf2821c6050d2052b6a1f9dfe075e9c7ea0f9d0be76",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271019.npz": "979be88489b0b349dd83f013efe09206a5fb044c48b89363a2c79192670b8bf5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3e1ce6ac957170cb9943929350c965029fa1f9fa534bc844a227c927cb8f1ce2.json": "a26bafd6644b527611a315b3f6b41776281f744bfd20d838e284bd1f960590b1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3e1ce6ac957170cb9943929350c965029fa1f9fa534bc844a227c927cb8f1ce2.npz": "17e2f326df99e104b3b4bf8eef354a1a902c41ec12e37b58d31a48470682a83b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271050.npz": "3aa7069005bad77d2b21cc0540f879a9ef5dbdbd562e64d7e2646773b93cd8b3",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3e1e0804628bfba94c78fca8c76dda9fa607b371aeec64fcbaba5c194d6baa12.json": "8bbf8937153c93dd42d92f794bea163fcbb34c77de426cdf4aa6a7f46b70097f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/3e1e0804628bfba94c78fca8c76dda9fa607b371aeec64fcbaba5c194d6baa12.npz": "dfd0cb608d5244f2c3f1852701d46587b34af6c9fa70fdd2e0e6dd21ef14d62b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271044.npz": "e0820ab4398e9634df40401d73009bf0d50f1365a34f2cf8af933ffae2667fb7",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/407e2554bd12f8984ab6fa3e148bdf009e9cc215ecfe6a861f41612c44b3996b.json": "635773d91ff25e5beae29f4779ecab09d9e3be966eb82c607e5b172dede7c3cf",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/407e2554bd12f8984ab6fa3e148bdf009e9cc215ecfe6a861f41612c44b3996b.npz": "bf3808f31e1cab8cf95c9850b0b40f0343138c57df10d75a93e58eb778a2e51d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271065.npz": "dd5de6882f14ba569a2853b33f653a2d1ff7bf08f32ba72b59f29926a316a697",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/47dd17e7382312b837aa83a5e222483aeb967af208f7beb091ff514756ed1f9d.json": "6913e97cd1b103c5506c59b3b4861de6f46b1f00fe696af740f8576a8117cc22",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/47dd17e7382312b837aa83a5e222483aeb967af208f7beb091ff514756ed1f9d.npz": "dc3036ddbcee2a5e89d117e4bec91ad55c3b07558d354f10eacabd35799e8a59",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271071.npz": "e030a1b2cb7a1b95f6aa06222d66820d4a85055260a4f67388c9837c7c405c9e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4a28115b2a06b5e093b7cf7268bf78fe3af54d2f93094a6103a2c01ad2e855dc.json": "27bf860bd5ad332751c1591bb803d8683b056ed9ff812adfbf209a8edb6272cf",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4a28115b2a06b5e093b7cf7268bf78fe3af54d2f93094a6103a2c01ad2e855dc.npz": "b1749350564e8267530a31765fdd4be025b5f48a2bdc49b8d44c110113c0a246",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271009.npz": "fedbf4d272198fedc1bca955433218da17a898da20f0b264e95b4e85d709ec7e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4c388d5cf32427aeb80970906e4d8c6fa66d4a88ff7587cbff2d2fbcf042889c.json": "f12d265b2c66da55e34f260f6fdf936618b4ad6888214b1e91c2ebd5c946476d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4c388d5cf32427aeb80970906e4d8c6fa66d4a88ff7587cbff2d2fbcf042889c.npz": "ef64920679ebbef0725da54c6fd34f47f6913ff7622488fccddc761f08af4592",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271033.npz": "89a4e23eabf54c2ecc8f95fe772c274638a26c3c920b6eb50259dc79030ab040",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4cace8d649ee813db7d7a0e1a1b2ac60a4c9cf4037a839e212ca33debef82e8c.json": "2ba294f24ee1eac4c0f6da71e731495788d33981c040b522acf112d13ab71d51",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4cace8d649ee813db7d7a0e1a1b2ac60a4c9cf4037a839e212ca33debef82e8c.npz": "95513dc57c934d33f65a7fd140126b40ea28f4acb2f87022c6741cfca10e3ed4",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271034.npz": "993b67acf877a98aa0230291a9553edebb9d018302c1e7698152a83064c9ae29",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4cb94202fb91ac3d06d24c4b0688e13c31319e1a7e0d285405ae4e75666b6550.json": "e117e9d7651be19c22b39fa48f58135f572b41c7cb37fcb596e37484bbccaa95",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/4cb94202fb91ac3d06d24c4b0688e13c31319e1a7e0d285405ae4e75666b6550.npz": "b847bc092a24efc3b31e850844975ba4ebcca8e0665ef6bc2acd98352ba02fd1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271077.npz": "ef2c5aefaba31d19fdcba1fe72e475a2a3ad74f2b4ee3639a70ccc265c1dbc08",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5435f59f04b5d5294f5b66df6e1f6a1ac6fabe4dfacb03e3ff1ec0b991355d07.json": "77f5d13f866fe0db1e28701afd5898b4802acec9df54d44eb935c59662a61f2e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5435f59f04b5d5294f5b66df6e1f6a1ac6fabe4dfacb03e3ff1ec0b991355d07.npz": "8368dd30497554a5b430187529df45c08f523d3b8738c0527b0cfafdae3e2810",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271007.npz": "3f8d96990cc52bac0fd2adb84d6d833b7aa8ebb586c0e1f5318783fa4af68ebe",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5578bdab457f857ce63cfc8ccac99edb98eba232148601c4ca3d385360cbc105.json": "a7c750ad7402b7d4a58509a0688c8c5a5a4d8e43e5ccefb68faa3381223e2999",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5578bdab457f857ce63cfc8ccac99edb98eba232148601c4ca3d385360cbc105.npz": "457f68ae6f5cdf26c1c74c6da1e0e7121c65743132ea960e991dbf808ecc1cb0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271094.npz": "897add566cafac7c2fee780689c248705441dcda49871095c88bf99c49404fd8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/595506ce810413daa8bc0e83fd7f616f0a76e093ee5556f865f6a105859b92d4.json": "7b6511f90b6b80b2b9858655c52cb07d920a55a53ebd435a27c869531e56891e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/595506ce810413daa8bc0e83fd7f616f0a76e093ee5556f865f6a105859b92d4.npz": "0b70d6c497d27097577e7b9b7bb9ccd8c7de264bf5e05bf09c121899277240ed",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271051.npz": "b2b0cbcb46095ca5e15d27ece5b750d26a8726cd52f5155dc5b9269a8c838687",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5bd65c847883793a940d7585e2b35b17d12de68dbecc67ccf7520c9c57f94aa3.json": "a8327ccb26dd12a05d51919eb734b4cf765fe98f9642dae95711c1ca32b05ce9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5bd65c847883793a940d7585e2b35b17d12de68dbecc67ccf7520c9c57f94aa3.npz": "f1f9820c1a6cb41827f3b196d7fca5620a05d83ffa2b3982ee9d0fabe1d95b92",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271036.npz": "61ee1279026f2df31c21ac372797ba752f337102a171e924c2c524bf9a5efd07",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5cd442fd372447b088559b79beb0806d5f4ab2db3cd9c9352b0d7d06ebe4a2c4.json": "9a77b1aa6c5a9061ac692cf96abea5b333c28fbc8dd020c5abba727d3640d747",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5cd442fd372447b088559b79beb0806d5f4ab2db3cd9c9352b0d7d06ebe4a2c4.npz": "ee1873b94c564ce1d4ca1f993e98d99f0a1e2a9057d81b015d657ec73d0dd57f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271022.npz": "35113731031b4a7c7a14d97706ca2857f22aa013365baab64cfe122eba7511b9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5df5290dbb67186490e6594acb51669496257a9ff7ecde03b7e24b18ff93a3a0.json": "b6c0822728fc0ec0aca69739930fc0a818fce59e831b59c2f85761b2d68b0fb0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/5df5290dbb67186490e6594acb51669496257a9ff7ecde03b7e24b18ff93a3a0.npz": "6d880d502aa4be159b0d771f2beeb059962e0672f8e663bcaef1c3cb588c5127",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271024.npz": "4fc63991b41751d5b3cbb491ae8f2dc0a3890e0672a65f5fa8421a8c1e223e1a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/60363e491a6d3801215e44933d09fb1dd310c60562aaa6dabf1a6dedd37e7993.json": "f07da0335190bdc037879d6171358c5d557bfa06e91387318e8adc9398c0f58f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/60363e491a6d3801215e44933d09fb1dd310c60562aaa6dabf1a6dedd37e7993.npz": "14bc0796a386a8206b1c9d90f409ae8323865469096dd78eaa051ef870fa6672",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271093.npz": "c8b13dd887e8267c83543409641c301dcc06cf1e4ab37c78e27dc5913e09e872",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6367c19106c548760744ab12d1f59623b4966d05830ce6ecdd144c3f76c72a5b.json": "7e6cfedc95c41ebd850d8fa8cf056d8adc616a8dc2ef8052a0aac6bab6b2a215",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6367c19106c548760744ab12d1f59623b4966d05830ce6ecdd144c3f76c72a5b.npz": "6c53f8f4fdcb48c29be963fb9f9285fc1f98e85363262968d61bbbaeee916143",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271047.npz": "bdf7d6ad091f768970c3f881759b2087f1f2eec9784c81325d04e615b22b3f75",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/64f885b2c474d37c3b469bb1a6cf17ea7b7f0cfcf0562c1440b9e2cc6c22462c.json": "6759276956d43d4f265481c3620f45b475e22dddb9c26141165dfbe03bc86226",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/64f885b2c474d37c3b469bb1a6cf17ea7b7f0cfcf0562c1440b9e2cc6c22462c.npz": "6b3c6ce421accf8904e8c03070f6ac526b40962be981e66d6ad435d88c9e16d3",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271045.npz": "49b16cf8f9a11c695ff12573edf4b0dfa5973e0be9bc4cfb69cd960c7c687da2",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/66c89f9b66bd20073a88960e8e0e6b490acb8f3198e1569d529e69838774aad2.json": "a60eaccce2d5e2807e85c9ccec14aa581e903a44d7e692252295bca0cb908131",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/66c89f9b66bd20073a88960e8e0e6b490acb8f3198e1569d529e69838774aad2.npz": "13d5111811ae2b32ae8185cf8cca601d9f359f3cae63faa1b2329ad75d54952b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271006.npz": "304d66acc3ef82fabb705c86c3699aa16f14b914cd5f599f742099ab0408ba51",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/679238c556bd6c66aaed25e318d0fd9fb63a2b3cbaf97045e4273b4ef31dcef1.json": "c6832566f1b0eec35a78fcfeb106c9abd4d1a555255f1097b394c361f77d1ba5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/679238c556bd6c66aaed25e318d0fd9fb63a2b3cbaf97045e4273b4ef31dcef1.npz": "3b4cb4adde9a758f8d410fdaa3f36e81599a27fe314bbdd1c817bb88c0d80d16",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271109.npz": "f958dec19e1703dc2708b43cec9456a2d93dddfdd3b8556d203642e2236ab8e1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6875a6abc26842ae2231f21b18152b75f4636cbe8c7ce194e01eb307c3cdb9fb.json": "9246fae257593ad318e6de22909c6ee2dd5b24d62b96c7dd78f96656401fdddb",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6875a6abc26842ae2231f21b18152b75f4636cbe8c7ce194e01eb307c3cdb9fb.npz": "326274a99cfbee6adf2413352702c37358a213623f626a5e5f30e23510869c5b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271088.npz": "15768691aaa4b69b739e05eb847a9af2cde90823324e2d04be129e9076813e36",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/68beac393328e614ed1adbda583f8d38a4020219bbf121b6e52fa16ac2f68c27.json": "fc53fe29a12e372b27c275cb1b9592123520393b54c39de3ba31d438594bbc48",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/68beac393328e614ed1adbda583f8d38a4020219bbf121b6e52fa16ac2f68c27.npz": "7f5b86972d2b80a36643e7e30da8ae6730f420e0069e7c017405bb9c7a5a738e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271061.npz": "e3f60b407aa68c672b1640d70ef4117124c3ada231a7771990aa0f359cdfcae6",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6ca5c5806d41472f762ae3b94e164470c2558c4f19a23f8395b1a7b57a3b2f24.json": "05522e9cc36b3f110340603ef8ff5132e159d889b4afd1addc5944e20d0e9a3b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6ca5c5806d41472f762ae3b94e164470c2558c4f19a23f8395b1a7b57a3b2f24.npz": "976b7af7f4d4c26a51b2e15b488fd47957386aba93fc8422c50d324f479e3880",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271084.npz": "a782c463147ae536975e6c07e59f618fbde8b59d87ad6d558b2db28443561645",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6d4721337c6dc2245b571e0482fde18fde83f91d9c0e5d5cc68c592b5e61b71a.json": "a7adeaa2464ddf2c3c17ab3d3434e6bc697dfec9543036f8804966beddae6222",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/6d4721337c6dc2245b571e0482fde18fde83f91d9c0e5d5cc68c592b5e61b71a.npz": "697269440329895d8a1f9562d533c53bdb8bf22f92bb47662f43fa84dbbdc2c9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271086.npz": "621a80c066a8005b5411d8c605fb5fdfba2dd544a31d5c9f111800ce945218d9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/72c21f46db6ad0a954c6f51352b6592f9e91d7ec245817ca8b90717358f7fe3f.json": "8955d54dc10ef4b46979a8cceb29d30ea289f92cd25b3a7add2aa94ab2e4ba29",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/72c21f46db6ad0a954c6f51352b6592f9e91d7ec245817ca8b90717358f7fe3f.npz": "28aa61279f506972661ee354cf05e83084216445a21f603a0d836f3337d0fca6",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271108.npz": "249d5dd3c6b3d1986ca590db21ffc511f503d5019f637dae5e40496d06258a3b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/738031e340d19b61f799637ef346c9c179a363ab5f8457e6f2a4543bf20341b0.json": "9060b5f6d4e6914e914cef1028fa6ab3552ca65b6df2ab05c3c1fe8ac7d81ff3",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/738031e340d19b61f799637ef346c9c179a363ab5f8457e6f2a4543bf20341b0.npz": "5974cad22cbb8de4467854b84af37850da6cf9db342ae4cb628f38e07418aa06",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271029.npz": "7993042fcd858f943a667858576f8b40d3aff1337eebd36a723d2d5272bb7422",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/74771e62b5dab8374ef4ca4ec89b4e5c8b20ae947e42434550f0f2311ed832c1.json": "5c2d8b2a5053dd925c8faab624352213d83cfe064cbfd4bb9ed42ace690379a1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/74771e62b5dab8374ef4ca4ec89b4e5c8b20ae947e42434550f0f2311ed832c1.npz": "11808dc9b2ef8a7b89633c529639d179b0e79c959151a8401437ad94754269c0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271063.npz": "4cd910cba3da73557188aae83bea20814c7abf071708c60406a167e205742908",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/79529e4826fcc96f223f875009898c002363209698d37cfdf66a83ba495fedc7.json": "ff104e2218a162e35aeeec1cf0468de73efbc1974336871ede2365bfcb05d777",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/79529e4826fcc96f223f875009898c002363209698d37cfdf66a83ba495fedc7.npz": "f5f05d961340d41445ebaea4e49022fa8f6763e575fa26e7f0d421ba94f041de",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271068.npz": "9d562b0e9abe74497fe1221c2b1622231912957732962332b22b84184ec1cc6c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/7b2d2b68563b1497e17bc1754db894f4f51e08cdfbfe334d74eaa81bc543a7a4.json": "e5f5e0d6cf17979afbf76816c97e6a27d9e4eb867d55d5d375e6a242c0217f02",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/7b2d2b68563b1497e17bc1754db894f4f51e08cdfbfe334d74eaa81bc543a7a4.npz": "c02e45dcc327b0e673df00a2c0c1276f2425dfc977306ea1ad18fd86f30b97d1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271115.npz": "aaf8da476e007b7d0c6c319a57fe28dca10ae9aa1a4cc25d889846976eaceb01",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/7c6a27cd14ed4b630b95927d96f1e8e8cdf2a88d5adacee046a4e1e7c368910b.json": "0060a86d11357522e083d7ece1ba6eb43f77b4597d1fef3921014007bd60d699",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/7c6a27cd14ed4b630b95927d96f1e8e8cdf2a88d5adacee046a4e1e7c368910b.npz": "8c4748d7ca1e6ea853ed590bfb3d7c080e67a83075a7933e72b9be47d73fc602",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271026.npz": "6782ce3ed03165773ea57d6f64aa032b9a4cf94a806c3b166aac431b5560743c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/811f448afd80c4d2d6bc4d19c7d3fc16561d51850fcf006fd971ea49c32114ec.json": "a6754453942ccb29f9c2a1d82101fc73d358bed2cb364bb6add0e52a2be5ca0b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/811f448afd80c4d2d6bc4d19c7d3fc16561d51850fcf006fd971ea49c32114ec.npz": "fc8631b0f9679343db572584da50f909fd9e8e3061672073548a2875a0e0ad33",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271102.npz": "643894125df444b4e64d515acb79ff4f7aa2abe56734e904890b61369e3e48f0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/85e8d030c0d90da6adee8140715109e6650afe8b730a8343d328144d6b3f03ca.json": "62d249472b4b629f2c572c869c3d786df771ef3cb679f379394c5d02854bf164",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/85e8d030c0d90da6adee8140715109e6650afe8b730a8343d328144d6b3f03ca.npz": "d6d1d78b199f6a935955f7375bc54913643d3afffcb94d55ebe28b0ab2c13e99",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271027.npz": "5c60d8295f909ee53a8fe69f9548c6a53ac13aef8cda89145b213ae88561f279",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/85e96537b6f21167a055b06cfc7711d29911c1b7ce268612292c0008ec848e75.json": "8c71513a21cc6688f9097f470c3549e54c3bb62b47cf0c99d45d20929b0af720",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/85e96537b6f21167a055b06cfc7711d29911c1b7ce268612292c0008ec848e75.npz": "4f8bbb48fa962a4eb812cca5adca8af8646380d0d23246d025b4118918ae2da8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271011.npz": "85cad0993661eda3d3e8a6c35e4ca40d5b036a813e92276c7e1ed02c376f7742",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/8c3c540c2a4c7dccc3d9cdddee85d1ecb949083c62dec4d15d852dca7b49fc74.json": "2b2552d3c83773d84fea0bae0d7d91f6db78793695ccb9e6217d4fb909680aee",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/8c3c540c2a4c7dccc3d9cdddee85d1ecb949083c62dec4d15d852dca7b49fc74.npz": "2f4485e3c0aa232d8385b73124ca942d134d5e6f0e9905f6a30962894b095005",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271103.npz": "d262eee89d95bcfb02ba371b458ad575d18cef279aa65df2dda5b6675f5ba86f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/8ea1e356a39757e0041dfac6368622d2700405f2d4f0ad328b5e7fb08842a4b1.json": "8fcb5f64ebfb770a14339c092b59a2ce5acc2447ae31d99abeb30b8e4993d9cd",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/8ea1e356a39757e0041dfac6368622d2700405f2d4f0ad328b5e7fb08842a4b1.npz": "e5cf1387557a64b6912ffb078779d799976d96e827ecdeb7f8bcfb0b92d9ab04",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271096.npz": "d4bf69c36be7f51afd7733ce11ed21fe08d5337847c5c6e6bbd67c030d765166",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/8f09286e7b279138e63b9c20fc13d88ab85d8d71a10716c87cc492ceeb7b7c53.json": "efbe2312c61c194e995ec4ff0858bddaaf8284e8632beb9f7de0ce5efe451f73",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/8f09286e7b279138e63b9c20fc13d88ab85d8d71a10716c87cc492ceeb7b7c53.npz": "aa3c691d97151048c5ce928df77e8a13ac5cc38a19c7a96380390da367083a20",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271105.npz": "0c5cafcd262efa7efd28c16e60fe8a717ac20c8a82324457224e905537842586",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/92fda721d7d795265e9aad524ae8432a417b1feb90328c8d73d692ccb0f2ef08.json": "abe4d97ef8568b4254bd1a5f49ae8cc727fadfc251f372d16793ec73c67218de",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/92fda721d7d795265e9aad524ae8432a417b1feb90328c8d73d692ccb0f2ef08.npz": "0cb8c43ec545abf20543fcafadcb9d3a07ff95fb152355910495b5d054c5f253",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271021.npz": "bc12c4fdc75ba0a77c70bd17f50852e2e8b5f4bdbc188fb16a1c1a9fc06b9a51",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/94187856a4e6a40701b7e6461b824294c044b97b0e6530cceecabc1e85de6494.json": "292432e5c295a142a26c6aa23213bfeb1a7a7b47da4f549f0efb91700950e486",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/94187856a4e6a40701b7e6461b824294c044b97b0e6530cceecabc1e85de6494.npz": "a1b2025fd0e8d9e8c141ee6d76c672f180d5ac870bbcfbe77b650a50482c0012",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271020.npz": "97f459fc14ed52d1113f36b396248bc8a0e2cda8ff1d5c09217a265ba7c17c4c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9576ef6265f0c9c4dfe55e72792a596ba6a97d26ac25d1736fe19839be232750.json": "5ca43dfe934d64cd1e57bfc1709b80a890135d97be8b1bf70910da9dbd9824aa",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9576ef6265f0c9c4dfe55e72792a596ba6a97d26ac25d1736fe19839be232750.npz": "0d7d462e0120cfc6f2b2f0c0419e7783c0fe50f84fc5f7db88c2155d681f8e45",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271112.npz": "ba17a1ee58b934c53ebf7ce4a3e8aeaaa535e8a72555d304623f2272e96d5e2f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/97c8583b9c26da5ecb1049d952838f28853677d24054bc8a738830996248fea3.json": "9570951bfaa24e3cea04cc9ac35b42e9e25f21d095afd22500198e5a645574c1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/97c8583b9c26da5ecb1049d952838f28853677d24054bc8a738830996248fea3.npz": "1c5c92adc7bb538c01cee00a02948289fb3f2f356ecc3cdb140d6887a1033d2a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271092.npz": "e1865dbf3725c479c7ad2aa5d73de4d165e2862ac351f257983df769edddcd77",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9bc740e171b814acae7e54703beaff94f75e6c9b8705d1ee9c1b63456a46045b.json": "fb513ae5f178575f43c9c011968aa702247bbf55b5ce4e534ab8c96dd1ad89cc",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9bc740e171b814acae7e54703beaff94f75e6c9b8705d1ee9c1b63456a46045b.npz": "eab7a90cfcccb5e28d5e91c2995d6077c339df2ff2c3c1f741694b068e7e09d6",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271012.npz": "a1e20644bd43b15f50aee60f28584345395207a6bfa7e6e0344234e515d55471",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9c159c6da3f99d3a220f73253b5ed05d291c9832092deb725d832d2fdecb1c6d.json": "c701ad0bfe23dfd69e267d135bb39edd48294402e9b58579885b759ddb7cb057",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9c159c6da3f99d3a220f73253b5ed05d291c9832092deb725d832d2fdecb1c6d.npz": "94aaeb8f95b4cbea74eee53025cb09a24b4dc8b6d3d59c0560e513c328cc59a8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271053.npz": "e380bde59453152c24819343d8463faed4321ba39e216b7ebea2360042eda4fa",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9d621c3c8099b21a8dc96159d84d652142ba0b6f7711d2a2584bf7e77bb0bc2d.json": "59d301f2f0158a18dbab6a61110e236891b5a19745f7ecc9c1bb590d65d5b36c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9d621c3c8099b21a8dc96159d84d652142ba0b6f7711d2a2584bf7e77bb0bc2d.npz": "a26469fb9aaaef098490451af64dae4d7bf98e040e906953837411c4be5dfaa7",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271079.npz": "977e3e630db837838511d089ddc51cc74a815a0a7cbd9deafa7cea3533b76df0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9f060abb035028d3584858292446c34d88d014df32bf46feeead3d6cc62bd183.json": "906bc0c291b39e450a2a22ba9dfa11055c53a202b574d5caded7d598f821a044",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/9f060abb035028d3584858292446c34d88d014df32bf46feeead3d6cc62bd183.npz": "0d6f3460c1396dfbd1e7ea9821d6c91ba4d368ca3b00ed78a2e3447a36f8ed92",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271111.npz": "5259421178e761a2b24daeb97e9f0709cd5db88f67a45eed966c63565ecedeaf",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/a61841fea4e606f2385ab7a2cf90bd90ca8d0a5b7e88ee543d6fd65f3d9e845a.json": "736948c5bff5cc8e86c088092108aff91de47c2ca0619f8f137bb391c16a4142",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/a61841fea4e606f2385ab7a2cf90bd90ca8d0a5b7e88ee543d6fd65f3d9e845a.npz": "05f8d26b31f05e7083335ee719a6bc5d9241b9a1fbb617188140e2816a2ba786",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271062.npz": "94bbddac592d6cf4110924160a44a3398d483eb5114c7d14276ac2fca78b843d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/aa270db92a80397590901bf77fb730246f45faf51b93f32729686cc457a65615.json": "e8cd364b055b822e6ad872c6e02c946bc076bd9c87b2d76dbd029cd3d411f5d5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/aa270db92a80397590901bf77fb730246f45faf51b93f32729686cc457a65615.npz": "ad1850e068243e96d670a488a4d1ce80d5b81a635ad3a91592a11b4e447c3e7f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271056.npz": "6969e0ae1f9542570df6e3038b00fb2f5b9d7978d0d6cfc38df0b1c7ee0ece96",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/adc0fe5e09c42807a727630a8cdecd1c98f5e28159941cf239a5fc5cd04b6a7f.json": "0bb7d53b6513de3fe5ebcd6f58689b2c683edd6bbaa5bb3e0be213deff95f389",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/adc0fe5e09c42807a727630a8cdecd1c98f5e28159941cf239a5fc5cd04b6a7f.npz": "67d11f765b7d9d0b1c1a49a9e13358f3a7af41dcc1e7dd13d8f1985e91514f3f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271104.npz": "9ae20ddbc1ea60873bbd150fbef55108c7404df3acc6b3b78ffefa8152726bad",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b140b72fb58a45c3d1f4d6be266ec9d310f2e9486adbddbbe0e06428a068914b.json": "59503bcde4d8821ca6e7e7218c39fe36ff917420456ddc5d0d67b09f39e6ef23",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b140b72fb58a45c3d1f4d6be266ec9d310f2e9486adbddbbe0e06428a068914b.npz": "db4306ce8d8029b1fdf477a4c93aaf7f40d99407297ff13616c45117757390e6",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271018.npz": "7581698820b4591222fd48c2ad2db379ffcecc7696aa9d83084bf4847fbe4d2e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b23687e7c10c7ff0fc8d2d382934da8577787560c063803aca3b9bf3d40bf746.json": "ca4bc8ba0ffa8d3496b1fa733c94c89c1a2fa5547f912f78be064a0e145510a5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b23687e7c10c7ff0fc8d2d382934da8577787560c063803aca3b9bf3d40bf746.npz": "9defef2b7f0b6e7807af8e809c640aad8d1692dd4e9853dd8fbf20e31ffe49df",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271099.npz": "e6a67875b0bb535951ceab9da56a07f107155f540e01166a061a20d9e806dd34",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b671b5b562a44636a6cdc8b09b74c30d4fefa8ccef79059ee9683bad9f7b2122.json": "f04163f56d4203ef476f6df275188872613418c01a330e375561b4842f370637",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b671b5b562a44636a6cdc8b09b74c30d4fefa8ccef79059ee9683bad9f7b2122.npz": "4d2a36182a80fb463f93b55177b7e55ea457071b053d16b99b2d738cb2e83fd1",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271040.npz": "6d286c2faceea9bf59f95bad1f80fdd5a2657e571fa6c4cc1ff244a716371a48",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b70be2179892b9a817a1b128d23b5ce91d1185d31810daad0b27688e20ed2615.json": "da13119393a23e12351702bfb556d854bc4525dc65084d52cd24bfbba3d1d991",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b70be2179892b9a817a1b128d23b5ce91d1185d31810daad0b27688e20ed2615.npz": "ec3496e39d24854a91298f0e43c498ac4799eef0848feefa0da49ea7f412a55a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271038.npz": "d817bb5e357277d77e61a57148e9d0cb984955c455687ecf09e6f05d240d7caa",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b8894e9120eba657df224ba6123dddad1a68a0e29124af1815c063dcc13e83fd.json": "736cf17a7e5276f37acbdf1f18305e9ba44ed1ceb562ea511e9c713935498e0a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b8894e9120eba657df224ba6123dddad1a68a0e29124af1815c063dcc13e83fd.npz": "2b1b6dade87444f084400c4c85815ff9be84bfe7363b0da55c9a6ca774be8576",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271058.npz": "a0260e59444d7253694c0eeeaa0456b7696a193183d3c0607349fe652f1712db",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b9ecf5dac57f8afec7db45c8293ca5a64837d0548c902360ab8d377152c03691.json": "925f98c662ceaa4dfe9a5c391b114dbb3f2842c070ad82ee2f63e0ac54705f23",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/b9ecf5dac57f8afec7db45c8293ca5a64837d0548c902360ab8d377152c03691.npz": "bc132ff254d9c1fa2822d267c56811eec3d7184273e2e0adc06b0097058da923",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271010.npz": "cac5d713512f3101c51923a73e9aa5ca3502179115ea16341b56d91a6fe02726",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/bbdf1e964df37386af7f67577b5dd8248a985c2330c64830059009b22d9cb339.json": "d2e15e18bdb320207ad7a91b66d96acf43a35c34bc5c74a98bd828e809541780",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/bbdf1e964df37386af7f67577b5dd8248a985c2330c64830059009b22d9cb339.npz": "065495a826debc436dcce385a449bd85a6d1c275438cb06d76a1f556bb89d9b9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271098.npz": "cd440e4fb4562d9ec05be7728a7189e90c2f403bdfbcb67224cb113349e8d69b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/be93f0d505034f9d3e802f517e01923b40856e7b8bdf9d6242e7777d12fd958b.json": "99395d2f4da5d26d83d73873aa61a5f71681ab92f26fabe880c97e4359285732",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/be93f0d505034f9d3e802f517e01923b40856e7b8bdf9d6242e7777d12fd958b.npz": "b23f5361857ef56e56c45522fdb413af91ac0c4a119622078bceedf0bc73216e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271072.npz": "e4d19c55c9918330f9b86fb1710559620a50969417cebd7903db3aa8b0fd2061",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/d6d0c24fddd41a426b2ba93dec3dd2da87da0f4a696c97c673f81135b860587d.json": "4554d5b4c0902f33499300d6ea6ec906ae5ee6707a10bd9f4f9515a94a6f6aa6",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/d6d0c24fddd41a426b2ba93dec3dd2da87da0f4a696c97c673f81135b860587d.npz": "5ca091ff67047fbb2a7fb0befbc36c8407ccd9f7ee939ccf03a058a62a1bdf82",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271080.npz": "f291ffda12b464e80ed01d20be3e970224f2941f0f179ecbc52b136ab9e908bb",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/dac303181ef5992b024ebb8e82f9de4bc65df81c6232fa1779c2ed592f247878.json": "c8a9e9901f680f632c328514be8db6f87b8a0634a23271f74eb055c98653a05a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/dac303181ef5992b024ebb8e82f9de4bc65df81c6232fa1779c2ed592f247878.npz": "ac9cb4c40d47ef98c8f8756254576b011f0dc4f2dee08a728e878d18672d18bc",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271076.npz": "bd4447c2ecebc1908815412e919412513f5f0ac07b3b6d97a71a18931dde8025",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/dc875971efee1075c0c20e57269486008c9b15128a803792c638202b60993161.json": "40c081e1979d74eac7da412e1a538467f4028068007935e74722d814945327c5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/dc875971efee1075c0c20e57269486008c9b15128a803792c638202b60993161.npz": "19638b01b0d616dfcad350f14b9a7480ddc699e71530c06ded9a55589f7b1015",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271048.npz": "3e36af8cb658d4490579270654578304a1988f527e3f2c5dca9121c7aedc5b2f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/dffbf967c4f0023481eec1d861e0fcbdbadd5ea7dc023e203b406d2fc6c3a1bc.json": "97a43a52ccce149550694394703d6c4ca326d74644398a45eff83b6016d903e2",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/dffbf967c4f0023481eec1d861e0fcbdbadd5ea7dc023e203b406d2fc6c3a1bc.npz": "199e552559a3f339fe0c8431c814c24648050d8309e0578c25fd18ca7d4ccc1f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271066.npz": "06153312a60e6746496cc2e7962523573a0c3bce20a2084da5d76e2b6cadb3ee",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/e6d9dd8be7f8b2c724b448604dc1fccce9e1d7dc4a1b7de6e03a81d2750a8645.json": "12b6f62e42cc4cafaca74b97a910419de231ef2995321162204854ca789182b0",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/e6d9dd8be7f8b2c724b448604dc1fccce9e1d7dc4a1b7de6e03a81d2750a8645.npz": "8bbe3328bc54af0c0b7fd1fc3f08df58dad2f8b44fcb2474bf3e95985b233e8d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271089.npz": "e9c6e9c66ef8bc8d00fd6b03ad7294c8245f3191415c3ddc6f90a5c8cedfc45f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/e7b30e8013799fc67e4c9c4da44b96a5faae2da4d5476e39eaf3500553ac549b.json": "d95dc7170c92eb953cb195184d15dc7a4453ae43228b3b2e4080013366ca246a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/e7b30e8013799fc67e4c9c4da44b96a5faae2da4d5476e39eaf3500553ac549b.npz": "a1d5c8e0c2fd9cabddcb5c9e2f2fe296b06727228e9fec6152c17f19c166ed5f",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271052.npz": "349c24450c3a77c4c5fc00e6ed1fe86d7af68dea55074ce23ea15656aed5b6e4",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/e7f79960bb99884bc2e81c428b8db7893cba81028b7ed2cb2ca096b3c5e737a2.json": "9deb1b035812604cdcce1e118c0bfdb90487d72f8bdb602606bbdba59dad8674",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/e7f79960bb99884bc2e81c428b8db7893cba81028b7ed2cb2ca096b3c5e737a2.npz": "52cce6ba09177120295002b20b2fb02b5efceea82bbdac27b7585974af2e6c40",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271003.npz": "37905e4a6b59f21c29ab45fd56b0cd5025513bc8b861502fdffe2038119ed6c5",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/ed09df2fa13d26cca7a14d7319772dc35389749399766b6ea53f74c27e700115.json": "6b6458ea43fec34d4d5b1f539d095fa5b6dc78f2c3d7eeab509ede0645e6a04d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/ed09df2fa13d26cca7a14d7319772dc35389749399766b6ea53f74c27e700115.npz": "c5d28b2da7b9bf0fddb3622a751077e6beb5d26660327ff5830a704d6692cfca",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271015.npz": "542f6ea57eb322f9fdc24d7395f3669bf7d50d0b52a1a442315f7c5cc8366ba8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/edb3beb4a973a28da7f35d57e4eaf98693fade9d4832865b1f7eee30d230167b.json": "e5d5a718c39f529fc6fd9b991f71a161d0d29e494313a8bc4f79971421200308",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/edb3beb4a973a28da7f35d57e4eaf98693fade9d4832865b1f7eee30d230167b.npz": "938162b5d86c3350f5d343a6fd9e283b87bd78d1fdd95094de997f112c9c36c8",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271055.npz": "5c42e3e886a3d1195142956941dc8d223cb89ae4945cc1e37ed458c56852ab40",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f0f5db62b903a273cac16233459643a33f5b087b59a1d9aabf6aca61724ef020.json": "87d0021ae5df28f3bb0b45809982662083e127bb9b91d1ac5e13cc7b1e4a626a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f0f5db62b903a273cac16233459643a33f5b087b59a1d9aabf6aca61724ef020.npz": "bb7e3ac4019732af693d8896a4c116b2449e347e6c7e13883d2012007c77770a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271107.npz": "5df18fca377f66a412d47bf6dd067a5b8e135018110c78a9fc19df4b8d43c724",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f30548d2f8bd83902cb56efa5d960ed15b1d5126f6c01c350d6414fc2de8e268.json": "486564d508408757a6618fa04dc5ec9b9fddf56354ccc6cf3271581e67dbad6e",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f30548d2f8bd83902cb56efa5d960ed15b1d5126f6c01c350d6414fc2de8e268.npz": "6d292524cc727dce0bdd36eec03722275bf0f2d12f3c9a296f88e1eb0a16ff02",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271085.npz": "30fb1e320b1ef8da162c3898642f58adaecc874d7bd5614550277f5ba6cd8751",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f5b3889ac335d74f0a877d9b75b066979e7cb8f0a06fc916b5f0eeaedcecc6bd.json": "fdf38827e9243b45cfe81c346d182da0d812a07d0b8086edf54fa17f1725d7a2",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f5b3889ac335d74f0a877d9b75b066979e7cb8f0a06fc916b5f0eeaedcecc6bd.npz": "eac4897147f7cc20c404640931ad3284b6e7d98694215bf185d9cc3b64551995",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271083.npz": "9a217c56bb6b79fc63e70d9131cdf5760f434c436539e03e8db1ba39e9dd0cdd",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f5ffa231be77f8df4c5dba40160b88a97f8c8f243d430921c98c1d0fc2478613.json": "fac99c829e1f179532de10db4e258cb75065081a7a9e1471883e3d8a262ea567",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f5ffa231be77f8df4c5dba40160b88a97f8c8f243d430921c98c1d0fc2478613.npz": "3f4cfba72e7e764bc6c583d7a4528a477e8625d476ff5131fcdcaefef8341bee",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271004.npz": "406fb6f43718ebec31722d8fdc05a406849a9fb4b3248ba7fe83e3b3af535bf3",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f73ae165e624cd543c82422e81210c001e25bd17a6f5119d64b097d748f71303.json": "c912cbfaadc45f3d0730b2a12834f0477736f50c6eb57f6e6566803a1669249a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f73ae165e624cd543c82422e81210c001e25bd17a6f5119d64b097d748f71303.npz": "1b6c02cc827530b75044d479545f8b7ea327a42e2ac8dba61de95da5c83540fc",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271013.npz": "94d0bd6b765c816fcefebb36b556b2c6fcc90cc2a8d42186ffd0ca76bdf68a70",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f93decea0d57c4f747d0e44c046f0995bce36029f0a29e79849ae526731a7ae0.json": "4d0bbef894717646f7d13699afd0f47a9ec150e3e3358fc78a75924af383aa73",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f93decea0d57c4f747d0e44c046f0995bce36029f0a29e79849ae526731a7ae0.npz": "dfb9fa9930ddb293dc1a6476834a6950b7c240160256531a59442447c266bc20",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271073.npz": "083b9ac26a7fa8333502a9141a12cd1c92e2cc13d889dc83e8443b62805d9295",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f95016a7a873372052dc89d8d4cbb3c6c3138abe7728b369ac3e59c945c5991c.json": "bf9c55dbd588c372dc378c937e9060d30d2667fde91784a07b8a04f0de57dde4",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/f95016a7a873372052dc89d8d4cbb3c6c3138abe7728b369ac3e59c945c5991c.npz": "6c1d5db0888d1b872e97186b7cfbd4a5062350fe61999c16d7e0141e2ed2f285",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271023.npz": "2e73b044a2314429eebe39f5bcca75f1bb43ec9aeb14f73d996ae381643aaf9d",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/fbea840e479ac9b93ebd3e899897543071f63c2b31531d58ea96bc8f8a493a03.json": "9bd4780f816a8960b98ace1b9e970034ccb9b73113a5e90f741da278db2d9fa9",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/fbea840e479ac9b93ebd3e899897543071f63c2b31531d58ea96bc8f8a493a03.npz": "7945ec9ee7c51620ee68b30f19db38572dc9e487576b756299c97872e1e580be",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271016.npz": "1d57520892c0f521c5d9df85dbf673c3642613719be902dfa2c271a579c21dea",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/fd61fba686695e0dc94d11e4d880fd66984b28ddd936d46e6141aeb69a12eb38.json": "9c5615d39b5da3c678a8950f994f5b204452cccc6828cb34174d5675fb4e4d3c",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/fd61fba686695e0dc94d11e4d880fd66984b28ddd936d46e6141aeb69a12eb38.npz": "6beea933e70c2e9ed3ccdbd0962a8228fdc3b668b0792e976411f3963533117b",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271049.npz": "f91c133cbc516e76f7af6e9b934b0044c56d0474ed3de26a4ae4c9379a79258a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/fe656f3e014283647d158829275c4e8a76cfb1659bf562e0ce28d8af2331e0a9.json": "39d10a086cc9a28276af04bd7177a7589e71054795c9773d0eda3abff832a77a",
+    "runs/paper_robot_prior_20261012/evaluation/6101/units/evaluation/fe656f3e014283647d158829275c4e8a76cfb1659bf562e0ce28d8af2331e0a9.npz": "28ce04a5b3cf318abf580d4387daab7a2f9ca85876e6a6cf5ac5d3e2c102c347",
+    "runs/paper_robot_prior_20261012/evaluation/6101/initial_states/20271043.npz": "62907b2f00ae7bbe0b1b7fa1136f4d3a45fcddaeb135c29bc2c530333aa75b86",
+    "runs/paper_robot_prior_20261012/evaluation/6101/RESULT.json": "7407f825d7ecb2d021dd8ef31e76c91336e1ca0dba7a810955fdbff4815985e7",
+    "runs/paper_robot_prior_20261012/evaluation/6101/CALLS.json": "1a7d72456d67ed83b2b1692e6455fa26082f0ceb7ec3d51f2dec25334119d6f3",
+    "runs/paper_robot_prior_20261012/cost/6101/RESULT.json": "5f570bfa5fec080c0e211e70d93646f49e1fffb3bb2f8637364b68ea68257227",
+    "runs/paper_robot_prior_20261012/cost/6101/CALLS.json": "01f27769ade87c2187bfd3d0ec7d984b8c87c33d8d69fad3d6024c9756640f9e",
+    "runs/paper_robot_prior_20261012/training/6102/RESULT.json": "61281d88e71d10626a41ec3e69c36a9b58984e88befee2eef33737d0fe1dde8e",
+    "runs/paper_robot_prior_20261012/training/6102/CHECKPOINT.json": "d6b19c2681398ced50d2d7d997bd519a1518ad3bba238cbefe30420f6c50471b",
+    "runs/paper_robot_prior_20261012/training/6102/checkpoints/step_003000_1791810933292288900.pt": "4d9349987efcf4476c30e70c6686ed5a28f13dcb6575964f224bce61377a91e6",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/02556c9c9edfd39bbea18d6c419f23c909263dead34d35b5724a0e2db360c857.json": "54bbd39577c89540141c20cf853f8d0ea3beee11ccb035064685792fd970cacc",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/02556c9c9edfd39bbea18d6c419f23c909263dead34d35b5724a0e2db360c857.npz": "edfce2fe49d020c9247f375e7573ef7451100da7554e355bcea7c04c803adf63",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271069.npz": "e0cc3c6ef82749ab7b3b985cac3d896c2c53022f82321fb75890bf1f734645e5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/082ffe329684ec4b6cd0217ed6b2eb4455e3a3e3e2a264ec406d3f22f78f22af.json": "7c30771b2baea1c71500d1cb2e5b451cc79037b80cab6b81df17f1bc9ca1c556",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/082ffe329684ec4b6cd0217ed6b2eb4455e3a3e3e2a264ec406d3f22f78f22af.npz": "1a874c6e694dc7040d3edc45f3f4f545f36f82925bf08166fceb19d12918c6aa",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271037.npz": "ae39489967667b9eaa3243a280b26e6aaed41880ce152d8c5aa1ae22051ca404",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/09cee22d47dd7a8ea1385d755d90326fdc8246f9be8d68ff8b9fa152881b9642.json": "ff78e85bc4619ba29ad40db20d2c7aa348300f4db910eafc2a92f1831b6541c9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/09cee22d47dd7a8ea1385d755d90326fdc8246f9be8d68ff8b9fa152881b9642.npz": "f4d83dc2b7865961e23b959301c21a2002f288178050f89d96b528ade2080bad",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271052.npz": "349c24450c3a77c4c5fc00e6ed1fe86d7af68dea55074ce23ea15656aed5b6e4",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/0bd04d0f9d6573f39693d07331f6ba208a0de91fc063159253023a71a16492ab.json": "2ae68bfd6c9b409ca7c60e0cbb6359bc8d4bd6877f771c9a1ed401493c6e9937",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/0bd04d0f9d6573f39693d07331f6ba208a0de91fc063159253023a71a16492ab.npz": "5e663ce173208784d347fd2623905d315645096acd131c6b72f23575076a219d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271092.npz": "e1865dbf3725c479c7ad2aa5d73de4d165e2862ac351f257983df769edddcd77",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/0ef0870448cbea0d40c564625df56fee5fe256e9ddea5f69e0c73f9578c0cfe4.json": "ed0f7f49219699653adffa19e5b4db98bc47301326ed558a1f2fbb3ca94c388a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/0ef0870448cbea0d40c564625df56fee5fe256e9ddea5f69e0c73f9578c0cfe4.npz": "509cec91bcd4006b955caa5746d155a7b125d2ec0bcb5cde904799b9668c174b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271060.npz": "5ba2c0f590fab90e42f21bd724a8f8d03166fc7dc40022659b39485da8ac905b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/0f79e60b5357f3dc3afb479cfec419c29912e0ee8e9e8496bd2fce3a44ddeb91.json": "e453afa8d3e9a3580fe9a9cd47ece4b1d97fc4da484e6cb803aa32f71b8982b2",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/0f79e60b5357f3dc3afb479cfec419c29912e0ee8e9e8496bd2fce3a44ddeb91.npz": "804370d8ad16fc31eb118944b18ba6ca0aaf0f44560d3b4e3269686dd4c54428",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271066.npz": "06153312a60e6746496cc2e7962523573a0c3bce20a2084da5d76e2b6cadb3ee",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/149fc95bd94502e10314ce5afa403fc9c4f5e9a270a3c34fea49ca7759380195.json": "84ab47027696025fa8697c98265c39dd48ab19978379a78df542fc24982d223f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/149fc95bd94502e10314ce5afa403fc9c4f5e9a270a3c34fea49ca7759380195.npz": "5508ce91969b79292161edf8684ff4fe98ced13d0f3fef9413597480d6dc60dd",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271085.npz": "30fb1e320b1ef8da162c3898642f58adaecc874d7bd5614550277f5ba6cd8751",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/162566e238141eabbc43aecc23bac6eb664dee9cd65375b98e6de1ce799da73d.json": "b41e4a02b18c0972762ef55c96800fad3f02bf9f3c154ed83bf8926cbf4dee45",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/162566e238141eabbc43aecc23bac6eb664dee9cd65375b98e6de1ce799da73d.npz": "85b0ade90d8d3dd3cc65a00f714699ee0e6d0885d2d87725f8dc79ef90f7f102",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271049.npz": "f91c133cbc516e76f7af6e9b934b0044c56d0474ed3de26a4ae4c9379a79258a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/17e55c2e01b2948b1f43d09b758ca45f375c6279f335b5e8a88b95b3daea3ca7.json": "a79568e2d3e921caffa2f8ff289ff247e4ae0e5c32dd07304c8a80f26286d039",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/17e55c2e01b2948b1f43d09b758ca45f375c6279f335b5e8a88b95b3daea3ca7.npz": "87e1c622353a5811f0cc6eb30272e05d013d938721481d782a6199bc689da0d3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271024.npz": "4fc63991b41751d5b3cbb491ae8f2dc0a3890e0672a65f5fa8421a8c1e223e1a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/19678e802d48ef9a2846828747e19ce13a229b850f872c64a691ada49b319d22.json": "1b6f2fb95bf2a2b68c22de6082c9f1ff0b32ae7113ef03722c2aae7a7499858d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/19678e802d48ef9a2846828747e19ce13a229b850f872c64a691ada49b319d22.npz": "3d10348a2ef04af1c64a89a3b93636a4bbde116300ea6bebeea2ef66d964cb7b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271029.npz": "7993042fcd858f943a667858576f8b40d3aff1337eebd36a723d2d5272bb7422",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/1be42557b187b0f98b90c419b4dd93b5120f692a7d574db63ffeec9bf24d9c92.json": "809424847ec39db318e7378f3ac14f945c7d5e05a0e749eb56c372a8e0201f9d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/1be42557b187b0f98b90c419b4dd93b5120f692a7d574db63ffeec9bf24d9c92.npz": "884c425dad812aa39cc18cabab181c36bb53bad8f53c28edfe2cc95d31f4bb71",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271056.npz": "6969e0ae1f9542570df6e3038b00fb2f5b9d7978d0d6cfc38df0b1c7ee0ece96",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/1ed2f9316bbcab8a700907074a837ea7b26016ddf203674b7a6705f339082b74.json": "30e95f2b2cff208bf22e3901f4d19eef2e843bb064bfca8327d31464f88c9453",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/1ed2f9316bbcab8a700907074a837ea7b26016ddf203674b7a6705f339082b74.npz": "8d7509920f1feab2e57ab3da54b10ebd6cfb7179e4848fff3656af8aa18f3c5d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271111.npz": "5259421178e761a2b24daeb97e9f0709cd5db88f67a45eed966c63565ecedeaf",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/1fa968ec5e2eec10340085dca45bed18b441a3b56fb385a5c226f21a69af7f5a.json": "9331ee1613072955a05bfec19b84293cd84f8ad92f642c11848a2cc90421013e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/1fa968ec5e2eec10340085dca45bed18b441a3b56fb385a5c226f21a69af7f5a.npz": "84ef177a776fed59fc2575c90dd5afa25ebc5a7f9d66d8c7c988bbcf0042a993",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271079.npz": "977e3e630db837838511d089ddc51cc74a815a0a7cbd9deafa7cea3533b76df0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2019e71ebd57bc214303389de28c62d562051c8e81c9063f1cf566d67bcb2b70.json": "87c3f4a3516cd9c3e97f685315639d0a3575eb36af65bfe30c902c7b11f9e1cc",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2019e71ebd57bc214303389de28c62d562051c8e81c9063f1cf566d67bcb2b70.npz": "38c3c53e9ec5ff34054064e343ddfe0bceab81e28c9d92c82f68b9259ebbe550",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271108.npz": "249d5dd3c6b3d1986ca590db21ffc511f503d5019f637dae5e40496d06258a3b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/21bed96839f129089a7c68b3fbc600f8ba4eb89631442e710b5c82601410873a.json": "5858e0ae632b584188490c07bcbf8ccd274e3d0eb48d9c7d1cb305e7021f2682",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/21bed96839f129089a7c68b3fbc600f8ba4eb89631442e710b5c82601410873a.npz": "451706c061990f3617ab841d4b7576b317f8ccfe9d7e436b258ab544826487f2",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271030.npz": "332173264e47f4436f66b8eb250b3e77c404125e57d894778df6fb1bd9984b44",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/239f7141ddb4e4ece9351dcc9a8a0ba56a9305a001a8f7e7f87638eab7df90c3.json": "ef74ec8d6f4a81c78fa283a20147b377ff90cb31c91787729acd4ca57c5b392a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/239f7141ddb4e4ece9351dcc9a8a0ba56a9305a001a8f7e7f87638eab7df90c3.npz": "9db9c93cea9d3703fd4fa4467f0155f8edf8ffbaf6781146c03896ac11669225",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271096.npz": "d4bf69c36be7f51afd7733ce11ed21fe08d5337847c5c6e6bbd67c030d765166",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/24eca177ec503ec8e236112f59df5f6bf047396c0dc834ac5c45b8d3881d878a.json": "f1519d3ad95dd219a6127dc8385f1260a32139f9679b8246f946f4156a39c17d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/24eca177ec503ec8e236112f59df5f6bf047396c0dc834ac5c45b8d3881d878a.npz": "f044cae9c5f284431d3f0aeb5bf5e0d48527b564385364956a4bba0b9d58b34b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271090.npz": "4149298c458ce67cc8dcaa69dfe4e2748010fd1480fa7ab62b2114ef218e6cb9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/25c8ede952509a9456ca3b813b127dde4bd219ab0f08c8571d27d1b4eef15f9a.json": "131bad0bbed184bf548ded85fdc0191bd1cb57115b6941e6ea4af0541cbf7913",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/25c8ede952509a9456ca3b813b127dde4bd219ab0f08c8571d27d1b4eef15f9a.npz": "3c49ffa4bea1427c82be25b4d3c3dc841dc61066ee633f6baead2da12b245196",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271065.npz": "dd5de6882f14ba569a2853b33f653a2d1ff7bf08f32ba72b59f29926a316a697",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/28016d66e2d78a280c79f1e0f14ee9f22c50f9d79de87cc09ab7e1d12f16f00f.json": "d717979791d5fd1d4ef36530e53816e603e8edc3864e321da51b8b232e10f117",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/28016d66e2d78a280c79f1e0f14ee9f22c50f9d79de87cc09ab7e1d12f16f00f.npz": "12731c849ed9a0ed201ea30bdf8cdd4c517d324df1ea073afb3c9b0e25666243",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271013.npz": "94d0bd6b765c816fcefebb36b556b2c6fcc90cc2a8d42186ffd0ca76bdf68a70",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2addeb3dda4831631f4cd08272350d3b370e1d235e9b4a5982444d47b72ec873.json": "0a1e35f22bbd345c7b3f47d4842cbf8f8ea491a441c720301920115dfe204519",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2addeb3dda4831631f4cd08272350d3b370e1d235e9b4a5982444d47b72ec873.npz": "5c1d1786f809e48e1614d004359aea1be6f812c85384fca51890759299505aaa",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271003.npz": "37905e4a6b59f21c29ab45fd56b0cd5025513bc8b861502fdffe2038119ed6c5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2dde5a3a9b97248294e47a13e512fa1f5df3146e05c1cdd0d7b62dc92b4e6b1e.json": "7d4d812f5751d21c802b1f1667dafee696e6506ca039436904b85faf341c0634",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2dde5a3a9b97248294e47a13e512fa1f5df3146e05c1cdd0d7b62dc92b4e6b1e.npz": "98caaae7ceaf040a3187deb329cc0c6ad014b49d2072859cae34610b5a9c70c7",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271031.npz": "da2bdf1789c43b5a208b203121e58607e709b117070209cb9a3a31bc9bbab58c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2e9ba1d19e6ff4f4fd16f166c681b026a65850bda81f087560939d1a5c593b69.json": "1acc0e43246bbf05db92b001b8433416fd721db599ffee2088995d12a95f8b21",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/2e9ba1d19e6ff4f4fd16f166c681b026a65850bda81f087560939d1a5c593b69.npz": "7931d2a80cecebc94fc322bb4e34ee422b9c472808f2d302f6966ae1062542c7",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271099.npz": "e6a67875b0bb535951ceab9da56a07f107155f540e01166a061a20d9e806dd34",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/3595be1f380f03e3655253e818f7cee8d0cd91bc040d3ed01b4e3aeaea842777.json": "8271f978302ca968c86c5ef2ee909ed1ff43526d40dc3eacc8e184dbce0f78b9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/3595be1f380f03e3655253e818f7cee8d0cd91bc040d3ed01b4e3aeaea842777.npz": "c124fa829740ece3ba434e2ec3947df50400c81c18ebaaa8de3cf5e1f77239f6",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271105.npz": "0c5cafcd262efa7efd28c16e60fe8a717ac20c8a82324457224e905537842586",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/39bdfb71b3c598aa51f33063971be5665c1b556919d955ee02ff0838d2eb2edf.json": "943f60ca6f1c43756a61d79ffa028e8b2e0b5d39a431367836d707152b25762f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/39bdfb71b3c598aa51f33063971be5665c1b556919d955ee02ff0838d2eb2edf.npz": "781e8ea6a55ed4c688cbd0c345e294e35c8fcefe2024942daf2fd95649e1a6bf",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271114.npz": "1f642a987d3570299a73ed292c4a148ebe4a0b5ba05d9275442c85126510dcc3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/3b57bdcf17bf0a3d961e3b5d83184a2e0dd3749b0785e295d06462768baafb06.json": "becf723c155e4ea0e02dbbe01c1ad8187344a1c8437007ee19e676aa5828172b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/3b57bdcf17bf0a3d961e3b5d83184a2e0dd3749b0785e295d06462768baafb06.npz": "b07f8ac2c130fa66ceba6f6b430db874ab442eaf89cc1ebfeb6c3569f03e7de9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271021.npz": "bc12c4fdc75ba0a77c70bd17f50852e2e8b5f4bdbc188fb16a1c1a9fc06b9a51",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/3eac69fcfceb3f1f65f2dd06aef84ed52791c3b996905c993b587adb2946459a.json": "e1034e63a02b8dc7f7cb084d1d60c5b26ca71049158e73b388dee5041e50753c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/3eac69fcfceb3f1f65f2dd06aef84ed52791c3b996905c993b587adb2946459a.npz": "fb5ae7e9285470d54fe91ac80d1ca4352661aa546494a7e8368a2d74f822c230",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271051.npz": "b2b0cbcb46095ca5e15d27ece5b750d26a8726cd52f5155dc5b9269a8c838687",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/4087f9cc69402c196e54e9090e57bdbdd3b2eee1b01024700b39c6a55eccff6d.json": "349a87dc1ece88716a11d9507f4822bbd66024a16e9cd5306c9caa036d52629f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/4087f9cc69402c196e54e9090e57bdbdd3b2eee1b01024700b39c6a55eccff6d.npz": "ce8e7abe8d3018f489aedf28634a642a989ae8694b4698d379d094fb1f5cca76",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271101.npz": "4004029f5b0140bb336a32efbe30c1409fb02c9faa90c790610e6ef961804063",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/4325f4606f71bdc134ab754194e2bdd200c81279d1f06b024593868f881471c1.json": "c08ad362ff40d8402c45d08c0915117e08a1758950c371561a090f1747a9fd89",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/4325f4606f71bdc134ab754194e2bdd200c81279d1f06b024593868f881471c1.npz": "92d2e29fd482cb625b346aa16b703cfbcefe51f9d4e8d0c7e5d64d4b642cbe04",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271034.npz": "993b67acf877a98aa0230291a9553edebb9d018302c1e7698152a83064c9ae29",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/474cfbeeddb5f4ccca333c79e4091f0c04cc29d64bdae33b8b7adfe3498b675d.json": "1d67a55e85b0f295b964273c5a0486eb5cc05c6befb22505126767b870e4ae93",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/474cfbeeddb5f4ccca333c79e4091f0c04cc29d64bdae33b8b7adfe3498b675d.npz": "e861b98001e57d14bb7a60b94f892daa3ee4ba65e7801fd806237261e63280c4",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271007.npz": "3f8d96990cc52bac0fd2adb84d6d833b7aa8ebb586c0e1f5318783fa4af68ebe",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/4a53cbe54966f0ed37ba7cb1a06410cce7463aa994a65a64889e217e8b28346a.json": "63ab8a7242602ed1ff999ecda814fd0996c52bad839f28a01106ee9e23d966e8",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/4a53cbe54966f0ed37ba7cb1a06410cce7463aa994a65a64889e217e8b28346a.npz": "1600b9c8bf6da2d86dd305fa083fa5d72ba32ec2a306fb5ece9f6506ea5808e5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271062.npz": "94bbddac592d6cf4110924160a44a3398d483eb5114c7d14276ac2fca78b843d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/52a07c6315ce108f5007342ddea9364b4c9551fa8e0786ca1cf99d9950d1ff0f.json": "907ea1559a43077c88a015dc3b00060f781db11b335b9490c25f932eb5e14f89",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/52a07c6315ce108f5007342ddea9364b4c9551fa8e0786ca1cf99d9950d1ff0f.npz": "0274001143c4c91d9c18af470ebb7b1d3c33b9cc4e8fa1775c37513600950c97",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271010.npz": "cac5d713512f3101c51923a73e9aa5ca3502179115ea16341b56d91a6fe02726",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/5f1426a5c05b2c93d6d430d04c5076c487c40dad9a9785941adc331c0c11f7fd.json": "3a4c3a6f17505b6630687bf3ef3caf9d8c5a330372865abdeb615ff3cf788cb3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/5f1426a5c05b2c93d6d430d04c5076c487c40dad9a9785941adc331c0c11f7fd.npz": "c96506198d944896e01cd0848fed38ec30b4ce1231f9ddbda60dc3833d43fd7c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271027.npz": "5c60d8295f909ee53a8fe69f9548c6a53ac13aef8cda89145b213ae88561f279",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/61f6447c4b343e2f0e1706f8c59b1449de4762c884a83c6cdb457ad992405231.json": "7940bef98b22f3518eda3ab29e56261b521659c7145d165f61c6c4bd0eec1789",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/61f6447c4b343e2f0e1706f8c59b1449de4762c884a83c6cdb457ad992405231.npz": "0e6078af7b4a7bb5fb10142b9c7e328fe291326f367447ee8042d24b175fe3ad",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271036.npz": "61ee1279026f2df31c21ac372797ba752f337102a171e924c2c524bf9a5efd07",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/62a11d26004083c7ea00b34d50f42b54a711b3eae8cd2fabe17acf94e75822ca.json": "2ba3d04e95bd6c33a6f4e17fcbc9008f59cff6ce0d439dd3bd7994db86ce4376",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/62a11d26004083c7ea00b34d50f42b54a711b3eae8cd2fabe17acf94e75822ca.npz": "e65245f77e5efe9facc75887b5d1ad2fe6be0b28fde82e5d4719217209187e23",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271074.npz": "e7235dc943e3119362c86d496e4f75299037ed47665ba9aa3877ff0c79cd2f11",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/63edd7dad92c97b916a4067c617a613191015e9e8425dacd0771b0145c2336e8.json": "c4c776acdd333e8d97f55a178003056380a5de1417c1c648c140a8fd68d26edc",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/63edd7dad92c97b916a4067c617a613191015e9e8425dacd0771b0145c2336e8.npz": "f2e19d700908c22b53d6d119ed155555dc020f1ef44b7623c2888975dec078b7",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271063.npz": "4cd910cba3da73557188aae83bea20814c7abf071708c60406a167e205742908",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/65eae88291a6dc800d5f807b5da2d24174804c33e8270eb400e87270efd9d5c8.json": "4ea2b2e37b4b4560ed0e9019f8eced6bfdfbe2e05da5a137ed91decdf74b5ef5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/65eae88291a6dc800d5f807b5da2d24174804c33e8270eb400e87270efd9d5c8.npz": "542ed8ca403df3845aa3541a99d6a5423c4c19429721c5822aab7dd00fec7f8e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271094.npz": "897add566cafac7c2fee780689c248705441dcda49871095c88bf99c49404fd8",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/703133ff6f64b3716e7836bb5dc22bb458236d07f6119eb69ef2a40294e13401.json": "2035cc367500f3a01f7b0ec4055a16d20e15eb57c4511de56e401c1eeea0e5d5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/703133ff6f64b3716e7836bb5dc22bb458236d07f6119eb69ef2a40294e13401.npz": "e1d83e30a247d39bbea4cb4e15178996dd8b5feaaba2b0feb5e6f9900b0e59f4",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271073.npz": "083b9ac26a7fa8333502a9141a12cd1c92e2cc13d889dc83e8443b62805d9295",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7326a0dd52b8dd0a953c30fe48e7ef0ec27ebadbbf29c23fb9ee478bf0eba5ba.json": "b0c9b7d8a103f4df47807fcc4113039dfd24b21bf53e5b67afb3dc5babc8494e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7326a0dd52b8dd0a953c30fe48e7ef0ec27ebadbbf29c23fb9ee478bf0eba5ba.npz": "2fdf9623ce77bf7ca5ff5780459cde610a5176ed01eb9a69193c6c9c6d1b4582",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271086.npz": "621a80c066a8005b5411d8c605fb5fdfba2dd544a31d5c9f111800ce945218d9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/75818007c573a57e5a8df0d09050ff103a773b11285c3cf2faf55e413be13313.json": "6e4c87bee679c0755a301c66c2b3198befe94f877fe527d3872c8a8629172c49",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/75818007c573a57e5a8df0d09050ff103a773b11285c3cf2faf55e413be13313.npz": "25ba295bbae91907f0aac2cd6a618863703ba4807745129e66ad4e687fd9ec9f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271017.npz": "dd747189aacd2310958a2fbf8464353411a400b6ce6df6961669e79697cada12",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7586602912bb71d8b1be5ce4731746b0a542c9b66b2d03433060ee5728db952d.json": "89e734a8408899a8820a731ccbfa9d96e9e70d2374752f859d8cb006175d89d1",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7586602912bb71d8b1be5ce4731746b0a542c9b66b2d03433060ee5728db952d.npz": "e2a16bf8977d8203dd44505aadaab221d2abb631d27c4808b2a17da36e42e93a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271023.npz": "2e73b044a2314429eebe39f5bcca75f1bb43ec9aeb14f73d996ae381643aaf9d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/75950d8961ebcc2795c3d36726a07b2e1156a6217ad91bc7523febe9cc353a0a.json": "5e08ddd385024afc0c6bc6470963be6b8cc31833d1bc17205731a2b3004f1f8b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/75950d8961ebcc2795c3d36726a07b2e1156a6217ad91bc7523febe9cc353a0a.npz": "4ba32e638f4a00ebee71bc7233246934af69455305347142ff5e116b4b5dd6fe",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271081.npz": "30446f3dd8aca97720d649665ab8867a8624260c61384be83e298de0a1ece30f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/76d18805aad1f455094de4b4ac39df2c965b32240222f1360aa1ebc966ef5e98.json": "60522928ad42414f352baa70a732a9909ed2a0cecf429b899214465550761f26",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/76d18805aad1f455094de4b4ac39df2c965b32240222f1360aa1ebc966ef5e98.npz": "e6f1b2e1c2258bfccade6f403a209f80e3b841450b4dadc0737a45be3ab723bf",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271050.npz": "3aa7069005bad77d2b21cc0540f879a9ef5dbdbd562e64d7e2646773b93cd8b3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7c457f744840823eef812940f5cb92705fced13ab582106c57faf626ed7befa2.json": "03414ae2d32eabd02c3c3db4ac592fe6c75aa99062e3e088bce39705fc54382b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7c457f744840823eef812940f5cb92705fced13ab582106c57faf626ed7befa2.npz": "1d2b2cc88c1eae4135c17b28b317906a9d313bc0c15e93d27f13ce8b0b597c4f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271020.npz": "97f459fc14ed52d1113f36b396248bc8a0e2cda8ff1d5c09217a265ba7c17c4c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7d2a45434c5322e67ee20e8360fa708550b2cab427c8cd43854e1209d13b5636.json": "91b4b962269803fed1f7fbfec01b657f6fc033b72db7bfe0329ff4237eb82d07",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7d2a45434c5322e67ee20e8360fa708550b2cab427c8cd43854e1209d13b5636.npz": "9ac024ce98bbfb11d3f7c5ac2a3bf3c73394a26d149e8bc29e2205668aaf7fa6",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271055.npz": "5c42e3e886a3d1195142956941dc8d223cb89ae4945cc1e37ed458c56852ab40",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7d7a06ae1c667336d04909b1e5ad3fd270a32629381ce7355436ae85e6a2b404.json": "d426fd5789c933e5af8c7b5a66aed89dea668567d742c7475692ebe53bd9be10",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7d7a06ae1c667336d04909b1e5ad3fd270a32629381ce7355436ae85e6a2b404.npz": "cc3a9c0b209737528b4263bae1c4b751c9839c4d307de69249c1ad0c8f0489a4",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271088.npz": "15768691aaa4b69b739e05eb847a9af2cde90823324e2d04be129e9076813e36",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7e5f43b2e122dae9af7d71628783cd688483acc88d9cf70358ff4a02185debba.json": "130e89620bb61e8bda3f6145a45bbb1395ca51091a2f47314966f060f0dd4d33",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7e5f43b2e122dae9af7d71628783cd688483acc88d9cf70358ff4a02185debba.npz": "aa87341d1ee7c43b9ec2945d304fd4dabd603cfd4f69bb15e4339a3ddffdd976",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271098.npz": "cd440e4fb4562d9ec05be7728a7189e90c2f403bdfbcb67224cb113349e8d69b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7fbc7fc5d2e853e039a4c5fcb19cb850e271f4acadc05b6ac8f0ebbb6306144a.json": "1178fc3fd51700e0fb1725e1b718f6c9d911e6158fbc0f4655d3317fa4966950",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/7fbc7fc5d2e853e039a4c5fcb19cb850e271f4acadc05b6ac8f0ebbb6306144a.npz": "ce9c3f9c11b1477345091b1b66e0a3b4afd94d348c6ceb45e4e2de1762b5912f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271112.npz": "ba17a1ee58b934c53ebf7ce4a3e8aeaaa535e8a72555d304623f2272e96d5e2f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/853a6cd4c1b1e1a65838c75787268df2c039d2972ce28f4ab82e4b9c8fb8bc18.json": "4d1d3f5e439171b7c6ea1c9d02de00b2dc738a51431c9716939aae2a8f29246e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/853a6cd4c1b1e1a65838c75787268df2c039d2972ce28f4ab82e4b9c8fb8bc18.npz": "61353b7d184fa7136a9f64d3fc64e0aa9b550daa340aea5bdbd638318ce5903d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271022.npz": "35113731031b4a7c7a14d97706ca2857f22aa013365baab64cfe122eba7511b9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/86516f6b0ef3e934594e4877fefcf77fdc28c4685531fc78bdc0cca0ae8b99bf.json": "b1202d1da09c3152e9d3633b100b2ac38b42e41d52c5406af2f51e696627d3ea",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/86516f6b0ef3e934594e4877fefcf77fdc28c4685531fc78bdc0cca0ae8b99bf.npz": "12a6b08aa4fdbf9439eeb8e2724219b2deea57c0fb4067d0a876b692e68948e3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271077.npz": "ef2c5aefaba31d19fdcba1fe72e475a2a3ad74f2b4ee3639a70ccc265c1dbc08",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8c62d6c485ba072bb4f2e7e5952cc95923ecbafe54e236ea111d9034328c6aae.json": "0fbd6375d5d5c9da15093af8bdc0be1381204e74b6733d78b7a12a4fd9a14173",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8c62d6c485ba072bb4f2e7e5952cc95923ecbafe54e236ea111d9034328c6aae.npz": "b3bf4d78eef6d0bb811c627b02b514c41ce8f14a838d64b14ba0468641829884",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271019.npz": "979be88489b0b349dd83f013efe09206a5fb044c48b89363a2c79192670b8bf5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8d817380cf8ddb0939fb8865d3223078d6d67d91ca3280a38ae05e6007e006db.json": "df9871cc32b2c915026222e8b6889b1e8d163bd7d47b9a4aa2bfcc57dd47ad39",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8d817380cf8ddb0939fb8865d3223078d6d67d91ca3280a38ae05e6007e006db.npz": "0914ae43e9bfbdb774348fb14621dfedfef320ba1227a9d3f69a28d33a49e8f5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271068.npz": "9d562b0e9abe74497fe1221c2b1622231912957732962332b22b84184ec1cc6c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8e3b126535ab7a6425bbb2e3c25144ad4d2f64ada52a8c8dfb7ef3099ca6db12.json": "488e158b70ccbaeed2cb930fe1ace028202909631db62b20b7591ae661fbd1ac",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8e3b126535ab7a6425bbb2e3c25144ad4d2f64ada52a8c8dfb7ef3099ca6db12.npz": "516d5b5feceac08de76431c9b35f77f32ef84b3d83efa6c6bf5a631dc394f763",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271045.npz": "49b16cf8f9a11c695ff12573edf4b0dfa5973e0be9bc4cfb69cd960c7c687da2",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8f8571424cd82f7f18f997729944d96b0f78188d60caa783beaaeb46c1c3fb7a.json": "8435617924c13512080017837cf84f41309837d70547deae84e1247561c829f0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/8f8571424cd82f7f18f997729944d96b0f78188d60caa783beaaeb46c1c3fb7a.npz": "68c3d82382d2210c75423157c7bb4c314aad439d23f3bb03fe844bd08c49b302",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271076.npz": "bd4447c2ecebc1908815412e919412513f5f0ac07b3b6d97a71a18931dde8025",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/91be9772d1372766974330386bf0debd47f9735c4811e5072e64dee9cfe17a38.json": "cb3e7266f09329ab3d6fe253e23be77db8d817232f360412cc8b64e4d65ad327",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/91be9772d1372766974330386bf0debd47f9735c4811e5072e64dee9cfe17a38.npz": "970ec644e604a16764711e7ce4568a7b06296cfc068c81636654b04c58e94ca5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271018.npz": "7581698820b4591222fd48c2ad2db379ffcecc7696aa9d83084bf4847fbe4d2e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/92f5897b20a23cc65ce5b760bf3866e86e71aff938a4cc5101657cf575dc252b.json": "86f93e9840c1b14d5e88005cecae8999bb821d70c8b04f547a426047c2b3f1fd",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/92f5897b20a23cc65ce5b760bf3866e86e71aff938a4cc5101657cf575dc252b.npz": "ce526fdc477360f4287c24f7a8893a7f69471b454223ce3829f8cd6dadae44c3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271072.npz": "e4d19c55c9918330f9b86fb1710559620a50969417cebd7903db3aa8b0fd2061",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/9327df8e38864491504ecc92a0c95f31bda290ffd52ec0ce3936015423d40801.json": "7115d754c17cfb7fef6d7842c9279b6515a051a2424ca9b328530563066903df",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/9327df8e38864491504ecc92a0c95f31bda290ffd52ec0ce3936015423d40801.npz": "c89cb9030e824acce51227f64d445db61b0bbcb1cbe27319e75f38f87e73a7c0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271047.npz": "bdf7d6ad091f768970c3f881759b2087f1f2eec9784c81325d04e615b22b3f75",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/945ad3d6849ba6c933df41b38b56bb18460329322489baf7955dd95cb08088a9.json": "12196cdde9190bc90f4cf9a4feb26d73884474d0ee6d41897356b30f8bef2314",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/945ad3d6849ba6c933df41b38b56bb18460329322489baf7955dd95cb08088a9.npz": "f52a97ecd395f4b857669e1c5630d0f9cf1caa97b0334a2a0ec7d4c3100c37b0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271109.npz": "f958dec19e1703dc2708b43cec9456a2d93dddfdd3b8556d203642e2236ab8e1",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/969b48607f6cf529723234c48470f346dcb7a06d9337d7336297340086495e7d.json": "02a07218f273c9792b66f8a90fe82e481069daf140d6a5019000498198eba502",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/969b48607f6cf529723234c48470f346dcb7a06d9337d7336297340086495e7d.npz": "81fdfc774e36fc30cacc291be70020980119d185d53c680f2a4ef9fe515c5c31",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271061.npz": "e3f60b407aa68c672b1640d70ef4117124c3ada231a7771990aa0f359cdfcae6",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/981d21aedf39325002eaec0188356ed22279ef09ceb0646592eff83633d7336c.json": "f688c00e18d39eb1eb292b78974600b630ebd988579433b2a3f97ccf6763ef5f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/981d21aedf39325002eaec0188356ed22279ef09ceb0646592eff83633d7336c.npz": "48f471a689189e81c1bba4001ad8dde4c624bc93e4d5353cb8cf737dda59428f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271016.npz": "1d57520892c0f521c5d9df85dbf673c3642613719be902dfa2c271a579c21dea",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/99a3c77360334d0a38bb20a12748cd88bc9a7ce3ec651b924929e70e3e48d9b9.json": "1dc607552d5640fd45edd8f537f01de48c02733e642d738fff8f493a3e17ce2f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/99a3c77360334d0a38bb20a12748cd88bc9a7ce3ec651b924929e70e3e48d9b9.npz": "953f5a1d1658740dc01e7e5ce469ba619859e29d305ab73fbbd7bae9f237f742",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271083.npz": "9a217c56bb6b79fc63e70d9131cdf5760f434c436539e03e8db1ba39e9dd0cdd",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/9cd591a7ec2f374951582cc75564b9fe353c350bd2faf3e0928b8ca824a40ca9.json": "103e60eccaaec41600a6caaa4fcf52c5ab608a7fd0b8db5b1083c1f8ee359107",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/9cd591a7ec2f374951582cc75564b9fe353c350bd2faf3e0928b8ca824a40ca9.npz": "29721d1c49c56ddbf872693fecab583e7f0633e8fb91f6d53aabce5fdfaf66ca",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271015.npz": "542f6ea57eb322f9fdc24d7395f3669bf7d50d0b52a1a442315f7c5cc8366ba8",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a3d17e2cd55782a1c3d32dcf5e854b120bcbd66be05bffd8eb872ebc5791d3d4.json": "45f2ee6e15eae53a4eb39da96f05576b471bc52cd2b3da8f1f8c260c709b1cc3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a3d17e2cd55782a1c3d32dcf5e854b120bcbd66be05bffd8eb872ebc5791d3d4.npz": "97aec3a858d3a532419dd0829ab9cdd7e5433398865cd18f50cbf47c5848b778",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271042.npz": "12333082cc1179dacf09c4b3957fda576c4c8579c3c7d2f99afd9e897f6898f2",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a3eccb3f54baaaed675226f0b9c5cbc385357b6a26fde66aea5301000ecf919a.json": "098c88e9e1e868262684b17de3b516537a9fa8cbcd80010dd774e824f008a060",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a3eccb3f54baaaed675226f0b9c5cbc385357b6a26fde66aea5301000ecf919a.npz": "ce21c7b4d09321152f88b659da492fc2ff775a80a02e2e0b231245ef3a992f05",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271100.npz": "dc87c7450daaa6e81c813f7b2b87672ac941b3fb8b51b7d153d766fb149c3c5f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a4a2c0a521450c8669844e842ed5521d78018e22534b0130a26ffe1e59ee727e.json": "0e83cb924011171cc82ec8e5a324585cc0095e03247e5727a758587717a65ba5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a4a2c0a521450c8669844e842ed5521d78018e22534b0130a26ffe1e59ee727e.npz": "8592fa88ec7a589d7d3ad86228ef0c1aab773e42eb3a995c05300f5be5543209",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271089.npz": "e9c6e9c66ef8bc8d00fd6b03ad7294c8245f3191415c3ddc6f90a5c8cedfc45f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a74c1ede12bb7f2a07900d7bd046bf6a917cf58bf7d1c066ad10acd0fe24603c.json": "e15b8a9e912bc9137d50a007b9597d55433a949beebffd371aa2f96dfa4fd022",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a74c1ede12bb7f2a07900d7bd046bf6a917cf58bf7d1c066ad10acd0fe24603c.npz": "55743564fe09edc3ca494143bcd4ae904da8179b83ee0f40d5c7c2b4aa567c2d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271078.npz": "8a388bc4618a874116b7964bf1a62378bbab425855285d39926dd268a7315922",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a79a5f5d3bc96461d2e75ff704538ec55327a588bf75552e08e3d99c6ea521d3.json": "dbd70f856b34990d53aaa5730ebd71a08952ae3c0dfff3eba85c18499177c598",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a79a5f5d3bc96461d2e75ff704538ec55327a588bf75552e08e3d99c6ea521d3.npz": "127088fa5995013f764acba894b111622885d36991668e96e649172953ddbbf0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271104.npz": "9ae20ddbc1ea60873bbd150fbef55108c7404df3acc6b3b78ffefa8152726bad",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a79beef21a2e9a8716f4d300956a2909644672e590c089bb378291c677c68578.json": "11d1d93de845eea04f1c25bb5839683f1fd8f42c4cef9d94c06b44179aa98ced",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a79beef21a2e9a8716f4d300956a2909644672e590c089bb378291c677c68578.npz": "4e3adfd3e2d974c3cbd8197e16165d8ac25ea94ccf180217e99ee5eba7c67b7f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271043.npz": "62907b2f00ae7bbe0b1b7fa1136f4d3a45fcddaeb135c29bc2c530333aa75b86",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a9dedbce2bcb40c3f30acf3a9977122c9d371c990c62c83d7287155879fe7665.json": "25c820e09f49319fd8a9a3f867cb59e0a49bfd704b9d3174272d2f367793a09e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/a9dedbce2bcb40c3f30acf3a9977122c9d371c990c62c83d7287155879fe7665.npz": "739d07b22bc61d59ee332a91e6336e32ff489f2c8bb7488fc970e4c516835a3c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271046.npz": "a4f842b770e75de9634e4047ec50c3d153bd21a1db2bccca6931c8f479ab14ac",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/af7806b8ea7473bcf5f1ffffa8294fd4d890911c788e46e8b3c1034aaeafb913.json": "ef1390172e22fd7ccf74d810c08d49196ec7a2e40601ad0a19f67c8487292224",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/af7806b8ea7473bcf5f1ffffa8294fd4d890911c788e46e8b3c1034aaeafb913.npz": "7d292275d465ad5822e4cf04a940d7241aa75fb088c8dd85925741bb89d43c7f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271084.npz": "a782c463147ae536975e6c07e59f618fbde8b59d87ad6d558b2db28443561645",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b01566855cf118b8e3a503f05d75cb98a3d400d38bd390d2c60d66c724f000a0.json": "207e4db49bcb47f62ff175dbce8800b195e3224b00dda2424f7c7ce860b3b5a1",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b01566855cf118b8e3a503f05d75cb98a3d400d38bd390d2c60d66c724f000a0.npz": "73a5612becd054546c0f3a4872e338f7f7aa1aef86a7c4fefe0d15971442aac8",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271035.npz": "2bd69459693d066eee1d9e3d67e7842c03c18a6bdb0ce017737176ad3a7b5349",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b05471ef8f1e3e638f779e9045949af87992799f718427268ff70624aba9f1a6.json": "1572c3e3d3772234f8471d3f159d85922e382735022d25c6e76eb4762e950d45",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b05471ef8f1e3e638f779e9045949af87992799f718427268ff70624aba9f1a6.npz": "4d8663d33e3fb5fd6e616a3ad90c51405ef3882f61be5a217f78ad432b2c23cb",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271102.npz": "643894125df444b4e64d515acb79ff4f7aa2abe56734e904890b61369e3e48f0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b06bfbcf1d8aa3faf20c86775bf1568251c73f9c2404c38d1cffa809629fa86d.json": "0396679ee74a46390ac47a39de262abb4b0f1fd37d19b570cc67bea4ff445468",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b06bfbcf1d8aa3faf20c86775bf1568251c73f9c2404c38d1cffa809629fa86d.npz": "80b938c562e0380c68355c3a77ad25d83ac564bbf4d12f213f529d2df8773185",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271075.npz": "5760c11a20c5a360b36b4146f82fa75176689b661baab01f9e18c9dad7e261d9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b3d48d6fc91d3166c25aa9299089806d823a82c58d1cf57dce170906e8d34226.json": "1b2b2d9e21fddfd8d4abbab9c16a8061507d6bd2a196b8951a82da06af0ef469",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/b3d48d6fc91d3166c25aa9299089806d823a82c58d1cf57dce170906e8d34226.npz": "7e2aeaa610819b3eabba1bdaaa243c19a90c37d27b7ce409379f617be9b7f52b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271012.npz": "a1e20644bd43b15f50aee60f28584345395207a6bfa7e6e0344234e515d55471",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/c24c47c200e509164469d1da8793388e82fbfc40c3c725e5ecd72bc709e1992e.json": "a19d49ad00d06c27bc4cef03755cfb1e398da1707b6f3c707a8b5b6301c101c7",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/c24c47c200e509164469d1da8793388e82fbfc40c3c725e5ecd72bc709e1992e.npz": "386d18c0211fc5f66c005c7c39cc71e12a017576fb313bf8643c26578116d2ab",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271071.npz": "e030a1b2cb7a1b95f6aa06222d66820d4a85055260a4f67388c9837c7c405c9e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/c3fd738511460f64868e9edba74dda0349ddbe7aa3309176563c4f399cfdcc7d.json": "adcefab4867894a8d178a17e80888265735d823afa0435a36edfe3c20e4a57fa",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/c3fd738511460f64868e9edba74dda0349ddbe7aa3309176563c4f399cfdcc7d.npz": "d68f36ae6560ad24cce3c5a2656d0141f55c7064915ac43deda9c04b57b24923",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271087.npz": "c9ccee4f9003d90e6aacb3238fb723133a2c3b712b56b0b49db0d9a31c068ec1",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/c4af08ac372a8ece70615e3419ba8bec5c926c4526711799b0535a9cdfdd7265.json": "263f77095bef4ea282e5dfab3b7dcf63086d6bd70286052bc73a0d67cc669046",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/c4af08ac372a8ece70615e3419ba8bec5c926c4526711799b0535a9cdfdd7265.npz": "02005df5c887e54751e02d97b54257c48e02a9829220a5ab8bdfd2b8f4d24132",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271093.npz": "c8b13dd887e8267c83543409641c301dcc06cf1e4ab37c78e27dc5913e09e872",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/cd7e5fe62273cd6fcbdc604e44034e4fbeb5d86fda13dbe2866735a8702824e6.json": "5abc2910f58941f9880790810434dfd94377cd3a49be6e9f2a87e8c30d78176b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/cd7e5fe62273cd6fcbdc604e44034e4fbeb5d86fda13dbe2866735a8702824e6.npz": "e3c6a2934ca6880f7fb96d30ce315962223e215d9b35a0e8175201e67fffc286",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271028.npz": "811a3eb1ac1a4c5f86edc2c2d4225d648ece301b6842f692e63803174fa287f8",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d025ddf2b7720b62bfefcf3b180665a2ee0decd53802529e62835a7b65ced82d.json": "24c756309be28e35eda10a28d5b6def132f638b995c718cba1802de0e930054e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d025ddf2b7720b62bfefcf3b180665a2ee0decd53802529e62835a7b65ced82d.npz": "3373d0364f8ed6206c50bf63d773c76cda804bb70ed6f5124508f78fb761918c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271009.npz": "fedbf4d272198fedc1bca955433218da17a898da20f0b264e95b4e85d709ec7e",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d091287e8a9efa2314d7161e78d5accf023d4c17b00ceea5c590dbb3dfd18e78.json": "8daa4e8d70e6f5323bc3205ba5108982c93b006d6782236c884179b544a3369d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d091287e8a9efa2314d7161e78d5accf023d4c17b00ceea5c590dbb3dfd18e78.npz": "d3a70b892e7672b8d70ca8ef0216c98624d3a9849f5c5666a46003f4ed5f3c19",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271107.npz": "5df18fca377f66a412d47bf6dd067a5b8e135018110c78a9fc19df4b8d43c724",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d1f9f475f751e30d5a0ac6a8292b069871eec19b77b9ee1618d33ada31a86019.json": "ce9f1d597a1c836edef4f024d9ad674eb1f91540f61e837086e0b7d300ce548d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d1f9f475f751e30d5a0ac6a8292b069871eec19b77b9ee1618d33ada31a86019.npz": "9241f1152161e9b24f2c3b6f2477eb4ef102bb61e13845b93886043c11a64b68",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271067.npz": "fe89457cb26193f92c518cb1ec199a8714520c466115c5443571112d95f3ae6d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d44555e5dd39992b7a8486c48d40029fa43b0d43e2dc217e78a5ae6fe3070921.json": "7cfe4df232a5a379446c02059a278cae023b0e81022a69507250056138503584",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d44555e5dd39992b7a8486c48d40029fa43b0d43e2dc217e78a5ae6fe3070921.npz": "26af8e62f8b075cf1143a26971772cc91d3c70dad3142f423c07abd60ad5b894",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271115.npz": "aaf8da476e007b7d0c6c319a57fe28dca10ae9aa1a4cc25d889846976eaceb01",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d85717fe6e4094f425725c02e0554c94e32438b8f3f6ca0dc8c2494f21371165.json": "77703a839925684314a4a796fabda594655ebdfc58fefecc7487bfc85214ea99",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d85717fe6e4094f425725c02e0554c94e32438b8f3f6ca0dc8c2494f21371165.npz": "3dbcf35c9bb5396bbe0d49a65f6ab1bd7d3729134a81f5db3ab8b6cd3397bd98",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271026.npz": "6782ce3ed03165773ea57d6f64aa032b9a4cf94a806c3b166aac431b5560743c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d85b45fd57ec1c8c09a5efa441b485b02ad3fa58b8a5826acd7feb1e0a12ef50.json": "c20cde9a619d836cfbaf538f2ed0c8e1fe14aba6cd865a500cbf07b08cd91e94",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/d85b45fd57ec1c8c09a5efa441b485b02ad3fa58b8a5826acd7feb1e0a12ef50.npz": "4a18815720688a9a882220825181a8e725f27c29f37bb45e4a0c2777aee41ebb",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271053.npz": "e380bde59453152c24819343d8463faed4321ba39e216b7ebea2360042eda4fa",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/daa597bc8913a52df1deceebb9a2b379dbbd8d7d5f077699396f06140d5c3ce0.json": "ac276cd012b336970fb15b6edafb0a496f95f1a938789a70831e5f3141a4e41b",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/daa597bc8913a52df1deceebb9a2b379dbbd8d7d5f077699396f06140d5c3ce0.npz": "cf97be6cdbd160f65e32966cf4769c8376e33313cf0e7f903ff482677fa9ad79",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271091.npz": "a74cdcf965b60d22ee49560e52d32309eaf8fc9a2161b4d9128596ef1e9ae68c",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/db76d6e619887e1935e786aa8a08117f92c5a3e162774bd122785be4603521b7.json": "540b8761543f477c17ce41627814fd5ff256b534ee626d0d8f39afb755ec61d3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/db76d6e619887e1935e786aa8a08117f92c5a3e162774bd122785be4603521b7.npz": "36df6a5feb0ed9c9bc0596d621ecb1e455920d6c0211ea04d85eede4d82a8d47",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271095.npz": "e1af131d40670f8f7cbf7ea1239908a7eb54801d242b95c2a0e546f7739a3dfe",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e13ad94e930c7b46188aa4554b31b68137dc2c860f414405c86c5c4a359b3bbd.json": "ebbc29680ec6dd6afb0c6a5a507e5ab6a8f39303fe883cb2493b13dc127a5ff7",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e13ad94e930c7b46188aa4554b31b68137dc2c860f414405c86c5c4a359b3bbd.npz": "037aa7a0b2dba3840108b2d14166635be7d38f5fad94af36cad9648379145732",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271103.npz": "d262eee89d95bcfb02ba371b458ad575d18cef279aa65df2dda5b6675f5ba86f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e23454e6cbd5ec8a2f9c3117a7c11e7f1faf268163487ec0e9fc7613dd7d9470.json": "139f0307843cfb6ab600ff06d81331ae32c5015994198a0e999105bcc310e1b3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e23454e6cbd5ec8a2f9c3117a7c11e7f1faf268163487ec0e9fc7613dd7d9470.npz": "26cec1d8f77c73cce73bd1dc152de139838840360974f186c915d40398916329",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271058.npz": "a0260e59444d7253694c0eeeaa0456b7696a193183d3c0607349fe652f1712db",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e2d72b36db344e5138b80d06b55a3ec02c3b87b0a47ae911335454cf55f53d71.json": "12f2f39225b6eae0fb9830fdeed1e87270e276c1fe392e244e610c367c40dfca",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e2d72b36db344e5138b80d06b55a3ec02c3b87b0a47ae911335454cf55f53d71.npz": "850f46627066a28f1f75310e7a2371d54ce0f621cbda2e055484e10d65d212aa",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271070.npz": "b442a5bd006be7851979dc87b22aedd0ab59fbd8b79d22c516e99d069f68c606",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e54488674c0d3ea860c497c43c941c2ed7b45b0ad719c7a8801a71d4119d99b7.json": "88d14558d71ebc6f662899a9d56858da72ab1c649386e9c4d1f2406ab2aaf2b9",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e54488674c0d3ea860c497c43c941c2ed7b45b0ad719c7a8801a71d4119d99b7.npz": "14f87fde8f575f47ff3e4b9b73996965298feb919743860fa208fc6ebcabaea0",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271008.npz": "5bfde9b018f5fe6bc0bc13e25ea650d8f167eb08b9a1a2939377daf463f81ed5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e6edecce25fc67064936f7b456b1ea43cec5d1d4d919e79320a845f6ca895205.json": "681f42c69ed91cf9127f4445a45a2d6e969e0f1f8aecb1218743d6463543ad14",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/e6edecce25fc67064936f7b456b1ea43cec5d1d4d919e79320a845f6ca895205.npz": "92e33b7e3ee802d446a6d86b78e42b0c1c6fd62a56ddd8a4c44d1b882441c2bf",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271097.npz": "5e38d24ed6419687bc077de028490d42fda9872087cb64c3fab29e0ca05a8b6d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/eacf880cbca9d98979192399caff74590b80233d02bce6d9205c30232d483d6e.json": "29a78540bcee1e64d5a8ea3d399b98aa4f1c972ea3aadb810c08745d87afe9a4",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/eacf880cbca9d98979192399caff74590b80233d02bce6d9205c30232d483d6e.npz": "6e76976d9a925927f7f9306369c3666065721064a3b09f144558b48842957e95",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271039.npz": "ba2cbb07f5cb60d5b8d4ba35e3ac6752b448f576752ae90c01d25af46570a73a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/ee278f2241728720effaedf08e00fe09f69d38f935288a73aa43ebb98119a273.json": "af4bbec9f4b9c2ff861989efdb3410637b7d0b471f5796ff3f8c3f7db94c7a5f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/ee278f2241728720effaedf08e00fe09f69d38f935288a73aa43ebb98119a273.npz": "a54ec56866b831e8ca6f68cdec1bcc220e279d379421cd845dc6930886ede231",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271038.npz": "d817bb5e357277d77e61a57148e9d0cb984955c455687ecf09e6f05d240d7caa",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f199d19271dfeffbf6e71aff942c44cfb94d1c57da8a7b8cbc08656d6a3b1119.json": "45ba7a1ba6efc94a8dbf74d285a441971b14fd8f6630e625e569018d6f1607a4",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f199d19271dfeffbf6e71aff942c44cfb94d1c57da8a7b8cbc08656d6a3b1119.npz": "df70c06913c8e3a026f4b4a76baf1e8615b9155b73e50018051715af96f8f131",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271006.npz": "304d66acc3ef82fabb705c86c3699aa16f14b914cd5f599f742099ab0408ba51",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f19b96e985e5cc0dae3d3b2f2b638e20b9b0cb055a566920d7696f060f9bd1cd.json": "058cadd65d49d3f7f7ba10ae8d1a498ad8d334e3c3b2e8235c8570df13cc0d13",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f19b96e985e5cc0dae3d3b2f2b638e20b9b0cb055a566920d7696f060f9bd1cd.npz": "8aca090881bf49c00ef645d9bd6b7d374bad175c75cccacdb4a42636e3de3757",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271044.npz": "e0820ab4398e9634df40401d73009bf0d50f1365a34f2cf8af933ffae2667fb7",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f3b76292ce1367e35f50a83eb7412eb2b1e459544bd96740c14653efc75044a4.json": "5782371c5f4a9cef4752cbb7cca8258280778dff3d4353cd25f88b49639d9a08",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f3b76292ce1367e35f50a83eb7412eb2b1e459544bd96740c14653efc75044a4.npz": "c1ce41e4085a2d2d4e3d210db3a157303c0e0f5a4be0a2361edacfcdb7b40ccf",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271011.npz": "85cad0993661eda3d3e8a6c35e4ca40d5b036a813e92276c7e1ed02c376f7742",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f45baba9d8c5052edb0ff8b1426c078ee48cfedaf4a61a44689b53ec7896cf9e.json": "9abb660d0e2a1ff2d886fb43d7404594e3214d2bb1988b1ccb42ecb5ddd8487d",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f45baba9d8c5052edb0ff8b1426c078ee48cfedaf4a61a44689b53ec7896cf9e.npz": "cf6bc82f0377c26282d12542f477d914f423b2775cdaf4c9cab427bffa595af3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271004.npz": "406fb6f43718ebec31722d8fdc05a406849a9fb4b3248ba7fe83e3b3af535bf3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f6dbe3d8938791df2566917ddb4e998d19fba6beee41b247f9424909bd7c171f.json": "ec97fae1d3718c485a678d98073ffa7cb1c3b296a9888baac8d9fedf90894bd5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f6dbe3d8938791df2566917ddb4e998d19fba6beee41b247f9424909bd7c171f.npz": "bc27ed1ed96d380bb8c6cd097a7b10970764ade64f6ec2864cd91c23b4b26645",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271080.npz": "f291ffda12b464e80ed01d20be3e970224f2941f0f179ecbc52b136ab9e908bb",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f9d40356fba94c25778aaee4c96b85a1b708f3f09c9424c85b5139ddbc3dc40a.json": "f7092362662b51de066ad01108db09a6500447a9823026512dfcacb18dff9240",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/f9d40356fba94c25778aaee4c96b85a1b708f3f09c9424c85b5139ddbc3dc40a.npz": "ff0376a0525f587fe4364077eb464f361737aa9819a329d403382a0a0f3467d3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271048.npz": "3e36af8cb658d4490579270654578304a1988f527e3f2c5dca9121c7aedc5b2f",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/fbc5e0074bd0f7ac12a1e0453912297ed5306b031092281fa58834452251203f.json": "17febd0283756b39a1902277182090b7eeae098f6aa168ead3dc746830bfcc92",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/fbc5e0074bd0f7ac12a1e0453912297ed5306b031092281fa58834452251203f.npz": "24e4888c1ca42ab770101f6667ba817f9a42904d643f178bc3e6bf4472a501c8",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271040.npz": "6d286c2faceea9bf59f95bad1f80fdd5a2657e571fa6c4cc1ff244a716371a48",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/fee2aba357ff17849fe49a4967e582c6efa3b973a001a97371f55a4df8cc3a2b.json": "9e651e96d0f5e02e01dad651bfef56ef328e13d57fff421a91bf215d50274d7a",
+    "runs/paper_robot_prior_20261012/evaluation/6102/units/evaluation/fee2aba357ff17849fe49a4967e582c6efa3b973a001a97371f55a4df8cc3a2b.npz": "0a620f59ccbbcccdfe92a9a8cad2d7dde7d13f22cc40876d03a0976d69c6e2e3",
+    "runs/paper_robot_prior_20261012/evaluation/6102/initial_states/20271033.npz": "89a4e23eabf54c2ecc8f95fe772c274638a26c3c920b6eb50259dc79030ab040",
+    "runs/paper_robot_prior_20261012/evaluation/6102/RESULT.json": "1ab961909c166132eb76cea9c39128458050059189866954f70640f2395570a5",
+    "runs/paper_robot_prior_20261012/evaluation/6102/CALLS.json": "0307c588a154db51e8c4f6665b2b027694cccf5baa2f78f7a998277533c0369b",
+    "runs/paper_robot_prior_20261012/cost/6102/RESULT.json": "b858a40aa6e767db6b23ef1a7d9802ad83633c4279a22cd434a7119c75f86304",
+    "runs/paper_robot_prior_20261012/cost/6102/CALLS.json": "01f27769ade87c2187bfd3d0ec7d984b8c87c33d8d69fad3d6024c9756640f9e"
+  },
+  "scope": "later retained-pool frozen robot-prior recipe comparison, no new independent confirmation",
+  "camera_limit": "All window hashes/health retained; not every R3M serving pixel array archived.",
+  "teacher_queries": 0,
+  "training_updates": 6000,
+  "native_bank_in_science": false,
+  "serving_counts": {
+    "6101": {
+      "episode_generations": 16241,
+      "evaluation_attempted": 16241,
+      "cost_attempted": 111,
+      "recomputed_attempts": 0
+    },
+    "6102": {
+      "episode_generations": 15938,
+      "evaluation_attempted": 15938,
+      "cost_attempted": 111,
+      "recomputed_attempts": 0
+    }
+  },
+  "preprocessing_reference": {
+    "status": "PASS",
+    "contexts": 8,
+    "reference": "official divide255,ImageNet normalization,ResNet18 GAP at224; manually derived from genuine raw windows",
+    "max_same_cuda_feature_error": 0.0,
+    "joint_normalization_exact": true,
+    "cudnn_allow_tf32": true,
+    "tensor_dtype": "float32",
+    "torch": "2.10.0+cu128",
+    "scope": "same-backend first8 cached context spot check; CPU discrepancy retained separately"
+  },
+  "completed_archived_sources": [
+    "research/p1_closeout/pipeline.py"
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "summary": {
+    "fte_6101": {
+      "successes": 50,
+      "n": 100,
+      "wilson95": [
+        0.4038315303659956,
+        0.5961684696340044
+      ]
+    },
+    "fte_6102": {
+      "successes": 41,
+      "n": 100,
+      "wilson95": [
+        0.3186731302113651,
+        0.5079856994658921
+      ]
+    },
+    "imagenet_frozen_6101": {
+      "successes": 19,
+      "n": 100,
+      "wilson95": [
+        0.12514751509768735,
+        0.27778845379064376
+      ]
+    },
+    "imagenet_frozen_6102": {
+      "successes": 10,
+      "n": 100,
+      "wilson95": [
+        0.0552291370606751,
+        0.17436566150491345
+      ]
+    },
+    "imagenet_finetuned_6101": {
+      "successes": 16,
+      "n": 100,
+      "wilson95": [
+        0.10095288488804782,
+        0.24420269389270244
+      ]
+    },
+    "imagenet_finetuned_6102": {
+      "successes": 15,
+      "n": 100,
+      "wilson95": [
+        0.0930598528365663,
+        0.23283559590832364
+      ]
+    },
+    "teacher": {
+      "successes": 71,
+      "n": 100,
+      "wilson95": [
+        0.6146110882442888,
+        0.7898516425087772
+      ]
+    },
+    "hold": {
+      "successes": 0,
+      "n": 100,
+      "wilson95": [
+        3.469446951953614e-18,
+        0.03699349820698568
+      ]
+    },
+    "ddim25": {
+      "successes": 74,
+      "n": 100,
+      "wilson95": [
+        0.6462901055081282,
+        0.8159530153525186
+      ]
+    },
+    "r3m_6101": {
+      "successes": 3,
+      "n": 100,
+      "wilson95": [
+        0.010254524024038925,
+        0.0845193642905276
+      ]
+    },
+    "r3m_6102": {
+      "successes": 5,
+      "n": 100,
+      "wilson95": [
+        0.02154367915436796,
+        0.11175046923191913
+      ]
+    }
+  },
+  "contrasts": {
+    "fte_6101_minus_teacher": {
+      "difference_pp": -21.0,
+      "wins": 10,
+      "losses": 31,
+      "pointwise_paired_bootstrap_95_pp": [
+        -33.0,
+        -9.0
+      ],
+      "exact_mcnemar_p": 0.0014504910141113214
+    },
+    "fte_6101_minus_imagenet_frozen_6101": {
+      "difference_pp": 31.0,
+      "wins": 38,
+      "losses": 7,
+      "pointwise_paired_bootstrap_95_pp": [
+        19.0,
+        42.0
+      ],
+      "exact_mcnemar_p": 3.1213096463034162e-06,
+      "holm_family": "original_four_bc",
+      "holm_p": 6.2426192926068325e-06
+    },
+    "fte_6101_minus_imagenet_finetuned_6101": {
+      "difference_pp": 34.0,
+      "wins": 38,
+      "losses": 4,
+      "pointwise_paired_bootstrap_95_pp": [
+        23.0,
+        45.0
+      ],
+      "exact_mcnemar_p": 5.65314621780999e-08,
+      "holm_family": "original_four_bc",
+      "holm_p": 2.261258487123996e-07
+    },
+    "fte_6102_minus_teacher": {
+      "difference_pp": -30.0,
+      "wins": 6,
+      "losses": 36,
+      "pointwise_paired_bootstrap_95_pp": [
+        -41.0,
+        -19.0
+      ],
+      "exact_mcnemar_p": 2.8288777684792876e-06
+    },
+    "fte_6102_minus_imagenet_frozen_6102": {
+      "difference_pp": 31.0,
+      "wins": 35,
+      "losses": 4,
+      "pointwise_paired_bootstrap_95_pp": [
+        20.975000000000023,
+        42.0
+      ],
+      "exact_mcnemar_p": 3.353161446284503e-07,
+      "holm_family": "original_four_bc",
+      "holm_p": 1.0059484338853508e-06
+    },
+    "fte_6102_minus_imagenet_finetuned_6102": {
+      "difference_pp": 26.0,
+      "wins": 32,
+      "losses": 6,
+      "pointwise_paired_bootstrap_95_pp": [
+        15.0,
+        37.0
+      ],
+      "exact_mcnemar_p": 2.4342560209333897e-05,
+      "holm_family": "original_four_bc",
+      "holm_p": 2.4342560209333897e-05
+    },
+    "ddim25_minus_teacher": {
+      "difference_pp": 3.0,
+      "wins": 18,
+      "losses": 15,
+      "pointwise_paired_bootstrap_95_pp": [
+        -8.0,
+        14.000000000000002
+      ],
+      "exact_mcnemar_p": 0.7283324808813632,
+      "holm_family": "later_three_sampler",
+      "holm_p": 0.7283324808813632
+    },
+    "ddim25_minus_fte_6101": {
+      "difference_pp": 24.0,
+      "wins": 29,
+      "losses": 5,
+      "pointwise_paired_bootstrap_95_pp": [
+        14.000000000000002,
+        34.0
+      ],
+      "exact_mcnemar_p": 3.8558151572942734e-05,
+      "holm_family": "later_three_sampler",
+      "holm_p": 7.711630314588547e-05
+    },
+    "ddim25_minus_fte_6102": {
+      "difference_pp": 33.0,
+      "wins": 36,
+      "losses": 3,
+      "pointwise_paired_bootstrap_95_pp": [
+        23.0,
+        43.0
+      ],
+      "exact_mcnemar_p": 3.608874976634979e-08,
+      "holm_family": "later_three_sampler",
+      "holm_p": 1.0826624929904938e-07
+    },
+    "r3m_6101_minus_fte_6101": {
+      "difference_pp": -47.0,
+      "wins": 0,
+      "losses": 47,
+      "pointwise_paired_bootstrap_95_pp": [
+        -56.99999999999999,
+        -37.0
+      ],
+      "exact_mcnemar_p": 1.4210854715202004e-14,
+      "holm_family": "later_four_robot_prior",
+      "holm_p": 5.684341886080802e-14
+    },
+    "r3m_6101_minus_imagenet_frozen_6101": {
+      "difference_pp": -16.0,
+      "wins": 2,
+      "losses": 18,
+      "pointwise_paired_bootstrap_95_pp": [
+        -24.0,
+        -8.0
+      ],
+      "exact_mcnemar_p": 0.0004024505615234375,
+      "holm_family": "later_four_robot_prior",
+      "holm_p": 0.000804901123046875
+    },
+    "r3m_6102_minus_fte_6102": {
+      "difference_pp": -36.0,
+      "wins": 2,
+      "losses": 38,
+      "pointwise_paired_bootstrap_95_pp": [
+        -46.0,
+        -26.0
+      ],
+      "exact_mcnemar_p": 1.4933903003111482e-09,
+      "holm_family": "later_four_robot_prior",
+      "holm_p": 4.4801709009334445e-09
+    },
+    "r3m_6102_minus_imagenet_frozen_6102": {
+      "difference_pp": -5.0,
+      "wins": 5,
+      "losses": 10,
+      "pointwise_paired_bootstrap_95_pp": [
+        -13.0,
+        3.0
+      ],
+      "exact_mcnemar_p": 0.3017578125,
+      "holm_family": "later_four_robot_prior",
+      "holm_p": 0.3017578125
+    }
+  },
+  "costs": {
+    "fte_6101": {
+      "p50_ms": 4.94674999936251,
+      "p95_ms": 10.822089997964213,
+      "parameters": 11335340
+    },
+    "fte_6102": {
+      "p50_ms": 4.675700000007055,
+      "p95_ms": 5.133394999938901,
+      "parameters": 11335340
+    },
+    "imagenet_frozen_6101": {
+      "p50_ms": 3.2248000006802613,
+      "p95_ms": 5.7011950013475134,
+      "parameters": 11773516
+    },
+    "imagenet_frozen_6102": {
+      "p50_ms": 3.1724500004202127,
+      "p95_ms": 5.924630001391051,
+      "parameters": 11773516
+    },
+    "imagenet_finetuned_6101": {
+      "p50_ms": 3.1731499984744005,
+      "p95_ms": 5.65902999987884,
+      "parameters": 11773516
+    },
+    "imagenet_finetuned_6102": {
+      "p50_ms": 3.632000001744018,
+      "p95_ms": 7.122260001960967,
+      "parameters": 11773516
+    },
+    "teacher": {
+      "p50_ms": 1845.205449999412,
+      "p95_ms": 1854.903894999552,
+      "parameters": 266551074
+    },
+    "hold": {
+      "p50_ms": 0.012200001947348937,
+      "p95_ms": 0.018689999706111845,
+      "parameters": 0
+    },
+    "ddim25": {
+      "p50_ms": 411.24309999577235,
+      "p95_ms": 416.7774650017236,
+      "parameters": 266551074
+    },
+    "r3m_6101": {
+      "p50_ms": 4.732800003694138,
+      "p95_ms": 8.361859995420671,
+      "parameters": 11773516
+    },
+    "r3m_6102": {
+      "p50_ms": 6.751399996574037,
+      "p95_ms": 10.688045003917066,
+      "parameters": 11773516
+    }
+  },
+  "scope": "paired reset inference conditional on fixed endpoints; later retained-pool studies are not independent confirmation"
+}

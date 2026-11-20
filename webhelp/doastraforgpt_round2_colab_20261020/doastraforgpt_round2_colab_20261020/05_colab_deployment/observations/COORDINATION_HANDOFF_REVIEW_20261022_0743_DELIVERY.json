@@ -1,0 +1,139 @@
+{
+  "schema": "doastra.handoff_review.v1",
+  "observed_at_epoch": 1792626191.1817508,
+  "observed_at_beijing": "2026-10-22T07:43:11.181751+08:00",
+  "mode": "READ_ONLY_ADVICE_NO_NETWORK_NO_STATE_WRITES",
+  "actions": [
+    {
+      "handoff_id": "PUBLIC-WIN-ALLOC-TX-01|4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0|d457d32684ff7a87a3dc331a096a9a36725a204d16c59a6b378f071639ae4c54",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "64ec213473f3b73031445202616a6714e4c40337d547857afee72fe89eca4100",
+      "delivery_key": null,
+      "receiver": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "sender": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "S-WIN-DRIVE-ABI-012|ac084728ca4abb255dcdbb3c88fd2f23a2c4dd84d9281efc3b6601a40068c12b|d457d32684ff7a87a3dc331a096a9a36725a204d16c59a6b378f071639ae4c54",
+      "action": "DELIVER_AND_CONTINUE",
+      "reason": "Verified artifact arrived; no chat ACK needed",
+      "action_key": "20b100325b218758a8b41ec0ae66cd1a445ab1cffa046c9be8e5b108d095afe4",
+      "delivery_key": "20b100325b218758a8b41ec0ae66cd1a445ab1cffa046c9be8e5b108d095afe4",
+      "receiver": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "sender": "01a15f13-f79c-7e02-9bcf-6468db3dc782",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "E-WIN-B1-TO-B1|d457d32684ff7a87a3dc331a096a9a36725a204d16c59a6b378f071639ae4c54|5e0951d7ec8ae6ea34cd7c302181d2871781d0eb51ec209102c1c5ddc429d9a2",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "01a2257d28f404ad170a3838fd9d360505be101c589186685ac7bdd177faecd2",
+      "delivery_key": null,
+      "receiver": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "sender": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "ACT-WIN-CASE002-HOST|1be4168aac120ecbfec51c9f98ac0dd985495c201dd1d44b75e2c9e0cacf9439|72cbcee5e250a64e330393e4f7fea09fb08aed6a7821762b9ff9c977e3bece5e",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "2242b3e618c5c9f6a01279094a572644989a75f75fec933fd498552c35094989",
+      "delivery_key": null,
+      "receiver": "01a15f00-677a-7382-b9ae-2cfbdee04592",
+      "sender": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    },
+    {
+      "handoff_id": "MX-WIN-R4-HOST|6013c5d8091ab4ec985cc16134f29c84ae745c07dbe9b3e074aaf2fd7f145d5d|d24992a270cd2676cab9a64d3037553a923b05891435791ab7ff49f26d145319",
+      "action": "NO_ACTION",
+      "reason": "Already handled this evidence/state",
+      "action_key": "83eb4d04733d9c3624a85fea699b0344569c450ba4056f8a9fec5eea2284c49b",
+      "delivery_key": null,
+      "receiver": "01a15f00-70bc-78e2-a595-8e064a81be57",
+      "sender": "01a15f14-0504-7290-aa55-b08f1e783882",
+      "automatic_reassignment": false,
+      "external_actions_performed": false
+    }
+  ],
+  "access_file_checks": {
+    "r5": {
+      "path": ".runtime/pusht_min_train_20261021/private/bootstrap_access.json",
+      "bytes": 450,
+      "sha256": "b7b48c0b1d84b635c6f06bb7deb46321c96f4a07323cfefdabea179931fc22f6",
+      "expiry_epoch": 1792628835.672339,
+      "valid_at_check": true,
+      "token_values_logged": false
+    },
+    "b1": {
+      "path": ".runtime/drive_transport_20261021/private/short/access-b1.json",
+      "bytes": 445,
+      "sha256": "1639f80145dc443b8d26301afba76c849b8dc37ca356630a1522d7d5a2d5cf63",
+      "expiry_epoch": 1792628835.0,
+      "valid_at_check": true,
+      "token_values_logged": false
+    },
+    "mx": {
+      "path": ".runtime/drive_transport_20261021/private/short/access-mx01.json",
+      "bytes": 445,
+      "sha256": "1639f80145dc443b8d26301afba76c849b8dc37ca356630a1522d7d5a2d5cf63",
+      "expiry_epoch": 1792628835.0,
+      "valid_at_check": true,
+      "token_values_logged": false
+    }
+  },
+  "r5_owner_event": {
+    "observed_at_epoch": 1792626191.1817508,
+    "observed_at_beijing": "2026-10-22T07:43:11.181751+08:00",
+    "scope": "PUSHT R5 same-endpoint existing-kernel reconciliation",
+    "endpoint": "gpu-t4-s-kkb-ass1c0-1tnp6wtjut9wm",
+    "ticket": "PUSHT_MIN_TRAIN_R5_T4_20261022_001",
+    "evidence": {
+      "attach": {
+        "path": "reports/pusht_min_train_20261021/attempt003/EXISTING_KERNEL_ATTACH_RESULT_002.json",
+        "sha256": "55ffeceb1c5c2cc8d00086d0413c96ebf9a22d3c21ebc59324047d93542399c9"
+      },
+      "kernels": {
+        "path": "reports/pusht_min_train_20261021/attempt003/EXISTING_KERNELS_RECONCILIATION.json",
+        "sha256": "79a557f69ad16f91ee346989ee168dbfc3932dc924084d014e95885f6a256bba"
+      },
+      "transport": {
+        "path": "reports/pusht_min_train_20261021/attempt003/TRANSPORT_RECOVERY_002.json",
+        "sha256": "0fb71763a80b2d60c4e9a69af14ec7dfcf6c933aa04cf9ca40db2170229b75d9"
+      }
+    },
+    "result": {
+      "attach_status": "EXISTING_KERNEL_ATTACH_FAILED",
+      "error_type": "WebSocketConnectionClosedException",
+      "remote_job_root_HTTP": 404,
+      "kernels": [
+        {
+          "id": "3d3bf2d1-a0b6-44f0-b82d-833f681ed497",
+          "execution_state": "starting",
+          "connections": 0
+        },
+        {
+          "id": "08144c1f-91b1-4e48-9d98-5caf3fb41be6",
+          "execution_state": "starting",
+          "connections": 0
+        },
+        {
+          "id": "60c08bd6-fb97-4c3a-9a6e-d5a05d82eeba",
+          "execution_state": "starting",
+          "connections": 0
+        }
+      ],
+      "new_assign_calls": 0,
+      "new_kernel_POST_calls": 0,
+      "model_loads": 0,
+      "optimizer_updates": 0
+    },
+    "interpretation": "endpoint not proven dead/released; no successful kernel attach or code execution receipt; original owner retains control; no replacement"
+  },
+  "external_reminders_sent": 0,
+  "automatic_reassignment": false
+}

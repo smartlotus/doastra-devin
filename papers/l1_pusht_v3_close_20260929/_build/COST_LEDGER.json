@@ -1,0 +1,114 @@
+{
+  "schema": "l1-v3-cost-accounting-v1",
+  "ledger": {
+    "schema": "l1-visual-shift-cost-ledger-v1",
+    "computed_utc": "2026-09-29T13:22:09.623926+00:00",
+    "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\l1_visual_shift_80de56e3de9b",
+    "entities_counted": 36,
+    "training_seconds": 9492.718999999983,
+    "evaluation_seconds": 17017.03199999995,
+    "total_seconds": 26509.75099999993,
+    "total_hours": 7.363819722222203,
+    "prefix_jobs_counted_inside_their_own_training_job": [
+      "train_c_seed4407",
+      "train_c_seed4408",
+      "train_c_seed4409",
+      "train_t_seed4407",
+      "train_t_seed4408",
+      "train_t_seed4409"
+    ],
+    "technical_retry_attempt_records": [
+      "train_c_seed4407/failure_8d298046728141ffa306cf432cfb7034.json",
+      "train_c_seed4408/failure_5fe251e210794fb68fc4434b93003f67.json",
+      "train_c_seed4409/failure_57b4342ef7fa44f48ee6939dac6cc216.json",
+      "train_t_seed4407/failure_40debd2f8ce54fa493148b97d46b710e.json",
+      "train_t_seed4408/failure_1091c329995d45b3b8df6176eaac042c.json",
+      "train_t_seed4409/failure_2babe77284844b0fa899902672967a0e.json"
+    ],
+    "per_entity": {
+      "eval_c_seed4407_home": 625.297,
+      "eval_c_seed4407_joint_x_m020": 501.265,
+      "eval_c_seed4407_joint_x_p020": 549.61,
+      "eval_c_seed4407_joint_y_m020": 639.532,
+      "eval_c_seed4407_joint_y_p020": 534.5,
+      "eval_c_seed4408_home": 568.907,
+      "eval_c_seed4408_joint_x_m020": 586.094,
+      "eval_c_seed4408_joint_x_p020": 683.812,
+      "eval_c_seed4408_joint_y_m020": 594.047,
+      "eval_c_seed4408_joint_y_p020": 609.156,
+      "eval_c_seed4409_home": 547.578,
+      "eval_c_seed4409_joint_x_m020": 542.547,
+      "eval_c_seed4409_joint_x_p020": 590.734,
+      "eval_c_seed4409_joint_y_m020": 687.343,
+      "eval_c_seed4409_joint_y_p020": 562.719,
+      "eval_t_seed4407_home": 432.204,
+      "eval_t_seed4407_joint_x_m020": 532.657,
+      "eval_t_seed4407_joint_x_p020": 516.859,
+      "eval_t_seed4407_joint_y_m020": 532.656,
+      "eval_t_seed4407_joint_y_p020": 617.687,
+      "eval_t_seed4408_home": 464.344,
+      "eval_t_seed4408_joint_x_m020": 571.641,
+      "eval_t_seed4408_joint_x_p020": 629.828,
+      "eval_t_seed4408_joint_y_m020": 650.546,
+      "eval_t_seed4408_joint_y_p020": 526.406,
+      "eval_t_seed4409_home": 474.313,
+      "eval_t_seed4409_joint_x_m020": 583.75,
+      "eval_t_seed4409_joint_x_p020": 534.86,
+      "eval_t_seed4409_joint_y_m020": 580.968,
+      "eval_t_seed4409_joint_y_p020": 545.172,
+      "train_c_seed4407": 1405.844,
+      "train_c_seed4408": 1453.484,
+      "train_c_seed4409": 1793.5,
+      "train_t_seed4407": 1504.907,
+      "train_t_seed4408": 1677.172,
+      "train_t_seed4409": 1657.812
+    },
+    "counting_rules": [
+      "one entry per logical job directory",
+      "prefix inside its own job",
+      "resume elapsed is already cumulative in elapsed.json",
+      "failed attempts recorded, never deleted"
+    ]
+  },
+  "components": {
+    "training": {
+      "seconds": 9492.718999999983,
+      "hours": 2.636866
+    },
+    "evaluation": {
+      "seconds": 17017.03199999995,
+      "hours": 4.726953
+    }
+  },
+  "total_hours": 7.36382,
+  "cap_hours": 24.0,
+  "within_cap": true,
+  "prefix_accounting": [
+    "train_c_seed4407",
+    "train_c_seed4408",
+    "train_c_seed4409",
+    "train_t_seed4407",
+    "train_t_seed4408",
+    "train_t_seed4409"
+  ],
+  "retry_attempt_records": [
+    "train_c_seed4407/failure_8d298046728141ffa306cf432cfb7034.json",
+    "train_c_seed4408/failure_5fe251e210794fb68fc4434b93003f67.json",
+    "train_c_seed4409/failure_57b4342ef7fa44f48ee6939dac6cc216.json",
+    "train_t_seed4407/failure_40debd2f8ce54fa493148b97d46b710e.json",
+    "train_t_seed4408/failure_1091c329995d45b3b8df6176eaac042c.json",
+    "train_t_seed4409/failure_2babe77284844b0fa899902672967a0e.json"
+  ],
+  "counting_rules": [
+    "one entry per logical job directory",
+    "prefix inside its own job",
+    "resume elapsed is already cumulative in elapsed.json",
+    "failed attempts recorded, never deleted"
+  ],
+  "components_status": {
+    "training": "MEASURED",
+    "evaluation": "MEASURED"
+  },
+  "admissible": true,
+  "unknown_policy": "an absent or zero cost component is UNKNOWN and fails admissibility; it is never treated as free"
+}

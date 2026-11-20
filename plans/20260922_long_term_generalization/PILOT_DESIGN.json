@@ -1,0 +1,198 @@
+{
+  "schema": "generalization-design-v1",
+  "status": "DESIGN_ONLY_NOT_LAUNCHABLE",
+  "research_track": "L1",
+  "execution_enabled": false,
+  "name": "Independent-cohort data-allocation pilot",
+  "cohorts": [
+    "cohort_01",
+    "cohort_02",
+    "cohort_03"
+  ],
+  "optimizer_seeds": [
+    8101,
+    8102
+  ],
+  "selection_seed": 20260922,
+  "allocations": [
+    "home_only",
+    "balanced"
+  ],
+  "candidate_pool": {
+    "home": 24,
+    "target_x_m020": 4,
+    "target_x_p020": 4,
+    "target_y_m020": 4,
+    "target_y_p020": 4
+  },
+  "demos_per_model": 20,
+  "updates": 5000,
+  "resets_per_condition": 100,
+  "evaluation_conditions": [
+    {
+      "id": "home",
+      "kind": "home",
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "role": "home"
+    },
+    {
+      "id": "target_x_m030",
+      "kind": "target",
+      "delta": [
+        -0.03,
+        0.0
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_x_m020",
+      "kind": "target",
+      "delta": [
+        -0.02,
+        0.0
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_x_m010",
+      "kind": "target",
+      "delta": [
+        -0.01,
+        0.0
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_x_p010",
+      "kind": "target",
+      "delta": [
+        0.01,
+        0.0
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_x_p020",
+      "kind": "target",
+      "delta": [
+        0.02,
+        0.0
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_x_p030",
+      "kind": "target",
+      "delta": [
+        0.03,
+        0.0
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_y_m030",
+      "kind": "target",
+      "delta": [
+        0.0,
+        -0.03
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_y_m020",
+      "kind": "target",
+      "delta": [
+        0.0,
+        -0.02
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_y_m010",
+      "kind": "target",
+      "delta": [
+        0.0,
+        -0.01
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_y_p010",
+      "kind": "target",
+      "delta": [
+        0.0,
+        0.01
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_y_p020",
+      "kind": "target",
+      "delta": [
+        0.0,
+        0.02
+      ],
+      "role": "shifted"
+    },
+    {
+      "id": "target_y_p030",
+      "kind": "target",
+      "delta": [
+        0.0,
+        0.03
+      ],
+      "role": "shifted"
+    }
+  ],
+  "seed_windows": {
+    "collection": [
+      120000,
+      120599
+    ],
+    "development": [
+      124000,
+      124099
+    ],
+    "confirmation": [
+      128000,
+      128199
+    ]
+  },
+  "seed_status": "PROPOSED_NOT_GLOBALLY_RESERVED",
+  "normalization_source": {
+    "split": "train",
+    "identity": "runs/student_campaign_20260910_095428_89133ce2/prepare/bundle.json",
+    "sha256": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+    "interpretation": "Shared existing training calibration; not pure location isolation for preprocessing."
+  },
+  "analysis": {
+    "primary_contrast": {
+      "baseline": "home_only",
+      "candidate": "balanced"
+    },
+    "primary_conditions": [
+      "target_x_m030",
+      "target_x_p030",
+      "target_y_m030",
+      "target_y_p030"
+    ],
+    "unit": "independent demonstration cohort after equal optimizer and condition averaging",
+    "confirmation_status": "NOT_A_CONFIRMATORY_DESIGN"
+  },
+  "acquisition": {
+    "attempt_budget": 20,
+    "home_fraction": 0.2,
+    "max_per_cell": 10,
+    "min_anchor_success": 5,
+    "status": "OFFLINE_CANDIDATE_RULE_NOT_PART_OF_THIS_PILOT_TREATMENT"
+  },
+  "proposed_limits": {
+    "single_gpu_worker": true,
+    "total_active_hours_cap": 48,
+    "approved": false,
+    "requires": "full seed, source, throughput, quality and resource audit before any execution"
+  }
+}

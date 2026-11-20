@@ -1,0 +1,37 @@
+{
+  "seal": ".runtime/ab_b_local_20261110/near_goal_prospective_root_seal_001/NATIVE_RESET_RECORDS.json",
+  "seal_sha256": "755e825826a9c1cf30159d529b1281469dfabb3264960dba3568c131807db57a",
+  "qpos_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "shared_joint_vector": [
+    0.0557265,
+    -2.35253,
+    2.69625,
+    1.17601,
+    -0.0548588
+  ],
+  "historical": [
+    {
+      "source": "runs/g03_peval_v2_92059f43fbd0/OBSERVATION_SET.npz",
+      "sha256": "98feede8a8ed1cb931361f426191c01a86eb4a2e394b31816bc8c7610fad6c36",
+      "rows": 25,
+      "pairs": 4200,
+      "matches": 4200,
+      "excluded": 0
+    },
+    {
+      "source": "runs/g04_fewstep_9efc1be07c05/OBSERVATION_SET.npz",
+      "sha256": "90a9d3485df601480eb47a14c2c8cc837d481a81bcf619d356fa06c9c361311c",
+      "rows": 25,
+      "pairs": 4200,
+      "matches": 4200,
+      "excluded": 0
+    }
+  ],
+  "interpretation": "Agreement on the five observed joints excludes zero pairs. Object and target poses remain unresolved."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "B2_1_SINGLE_SOURCE_SHARED_CPU_20261021_002",
+  "task_id": "B2-1",
+  "status": "ADMITTED_INDEPENDENT_SINGLE_SOURCE_DIAGNOSTIC",
+  "owner_thread": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+  "VM_control_owner": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "endpoint": "m-s-kkb-usw4b2-23cxorwv5670l",
+  "issued_at_utc": "2026-10-21T08:20:58.072888+00:00",
+  "source_contract_sha256": "adc0abef84a0b4f44a2b3bda78dd935dc31c8bf44f1d83045f3c83686c1daac6",
+  "parent_campaign": "B1-1_FIRST_ROOT_ONLY_NOT_FULL120",
+  "parent_run": "b1_1_api_native_20261021_v2",
+  "b2_contract": {
+    "path": "reports/branch2_firstroot_b2_1_20261021/PARENT_CONTRACT.json",
+    "sha256": "3a2a6015a5ac5ef0bbfb0e1d5cf9641939958470f0be66b48fa81a5b8d4bb317"
+  },
+  "b2_source_freeze": {
+    "path": "reports/branch2_firstroot_b2_1_20261021/FREEZE.json",
+    "sha256": "78f9ecefb1042c88835ce4f991cc4593d79d2f4a253710e11ca6e2c68c6d7592"
+  },
+  "maximum_new_VM_allocations": 0,
+  "only_root": 944000,
+  "max_new_parents": 1,
+  "cpu_seconds_cap": 60,
+  "preparation_cpu_reservation_seconds": 5,
+  "max_batch_wall_seconds": 180,
+  "output_cap_bytes": 8388608,
+  "stage_shared_CU_cap": 0.1,
+  "joint_B1_B2_CU_cap": 7,
+  "execution_deadline_epoch": 1792571540.283183,
+  "maximum_start_epoch": 1792571360.283183,
+  "save_reserve_seconds": 240,
+  "original_stop_new_epoch": 1792571946.3087728,
+  "original_hard_deadline_epoch": 1792572546.3087728,
+  "new_ledger": "reports/branch2_firstroot_b2_1_20261021/processed",
+  "prior_ledger": "reports/branch2_parent_r2/processed",
+  "prior_ledger_unchanged": true,
+  "old_committed_parents": 71,
+  "prior_cpu_seconds": 121.765625,
+  "no_native": true,
+  "no_training": true,
+  "no_model": true,
+  "no_purchase": true,
+  "storage_route_qualified": true,
+  "SEALED_reference": {
+    "path": "reports/branch1_b1_1_api_20261021/received/SEALED_DELIVERY.json",
+    "sha256": "1977abe5b3615fcc42c99a9912918e224589d1b4a1bc155581cea5d6f5c737e9"
+  },
+  "native_exit_reference": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/B1_API_FIRST_VM_20261021/WORKER_EXIT.json",
+    "sha256": "b1392d8536dc2ea5e9aec2e608536ed4cce6f95a09cfe5079bcf2e31d0233aa6"
+  },
+  "source_admission_reference": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/B1_API_FIRST_VM_20261021/SOURCE_ADMISSION.json",
+    "sha256": "f95e18e0029ff295cb7e774fd434cde260c9e52e79c6a4f5d4b3631536f875af"
+  },
+  "superseded_unconsumed_ticket": "B2_1_SHARED_CPU_API_20261021_001",
+  "scope": "One new independent source-bound diagnosis, not oldR2 or full120R3. B2 independently verifies actual source/exit/provider and finite binding before prepare; originals and campaign unchanged.",
+  "release": "Only original B1 VM controller; persist result/readback/import then release within original harder lease; no extension"
+}

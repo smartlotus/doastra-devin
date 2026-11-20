@@ -1,0 +1,22 @@
+{
+  "status": "M2_R1_BUDGET_R2_EXACT_TICKET_AND_PRODUCTION_PREFLIGHT_PASS",
+  "observed_at_utc": "2026-10-21T11:47:12.562909+00:00",
+  "contract_id": "4fd28dd5db4037d56268ea00198a1abea9ef53c294287581f2abce414813fa16",
+  "source_files_verified": 24,
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/M2_R1_BUDGET_R2_CPU_20261021_001.json",
+  "ticket_sha256": "90d038961a5c24ecfd143a26e2b0488c6e5e23bfc6e8a584ba2b974705721cac",
+  "consumer_exact_byte_equal": true,
+  "new_VM_allocations_by_public": 0,
+  "exact_R0_authority": "BudgetR2 stage2 from original194.8468034875377 inside5/20; unchanged13907/minhard23:03:52/latest19:50",
+  "actual_budget_sample": {
+    "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.72151403826794,
+    "account_total_rate_cu_hour": 1.62,
+    "sample_epoch": 1792583143.0072598
+  },
+  "actual_budget_policy_result": "Allow root at actual sample; originalowner freshrechecks beforeassign",
+  "bootstrap_private_min_seconds": 900,
+  "bootstrap_expiry": 1792586514.0,
+  "live_T1_A_gate": "Not run; required on actual new VM"
+}

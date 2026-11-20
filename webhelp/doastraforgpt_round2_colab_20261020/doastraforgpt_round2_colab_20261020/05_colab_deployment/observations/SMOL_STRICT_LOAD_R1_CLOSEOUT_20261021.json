@@ -1,0 +1,73 @@
+{
+  "schema": "doastra.public.closeout.v1",
+  "observed_at_utc": "2026-10-21T13:54:26.389791+00:00",
+  "task_id": "SMOL-STRICT-LOAD-R1",
+  "status": "FAILED_OLD_PROCESSOR_TOKENIZER_ABSOLUTE_PATH_BEFORE_MODEL_LOAD_NEURAL_ZERO_RELEASED",
+  "endpoint": "gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy",
+  "allocation_start_epoch": 1792589595.5471864,
+  "actual_lease_seconds": 928.0013475418091,
+  "original_hard_deadline_epoch": 1792592886.5471864,
+  "release": {
+    "status": "RELEASED_CONFIRMED",
+    "requested_epoch": 1792590515.7753315,
+    "confirmed_epoch": 1792590523.709113,
+    "observed_epoch": 1792590523.709113,
+    "reason": "REMOTE_FINAL_CLOSED",
+    "endpoint": "gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy",
+    "original_deadline": 1792592886.5471864,
+    "over_deadline_seconds": 0,
+    "attempts": [
+      {
+        "kind": "stop",
+        "response": "{\"status\": \"RELEASED_CONFIRMED\", \"endpoint\": \"gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy\"}\n"
+      }
+    ],
+    "no_lease_extension": true
+  },
+  "final": {
+    "status": "FAILED",
+    "task_id": "G1",
+    "error_type": "RuntimeError",
+    "closeout_status": "COMPLETE",
+    "final_published_epoch": 1792590370.4728692
+  },
+  "worker_outcome": {
+    "status": "FAILED",
+    "task_id": "G1",
+    "error_type": "RuntimeError",
+    "worker_closed_epoch": 1792590120.818471
+  },
+  "main_worker_exit": {
+    "status": "FAILED",
+    "error_type": "ValueError",
+    "pid": 2856,
+    "epoch": 1792590118.2020845
+  },
+  "failure_source": "Originalowner actual main.log: oldprocessor tokenizer_name points to /content/smolvla_g1_20261021/... VLMsnapshot, native load_processors HFValidationError before constructing model/strictbridge/forward/optimizer",
+  "models_constructed": 0,
+  "strict_base_loads": 0,
+  "training_forward": 0,
+  "optimizer_updates": 0,
+  "formal_models": 0,
+  "new_qualified_data": 0,
+  "provider_closeout": {
+    "complete": true,
+    "objects": 55,
+    "errors": [],
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK"
+  },
+  "old_PROCESSOR_GATE": "Reused old qualification, not newcurrent nativeprocessor reload success",
+  "no_replacement": true,
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "preassignment_wait_shared_drop_retained": 0.013346007510762092,
+  "new_scope_effective_cap_CU": 1.486653992489238,
+  "refs_sha256": {
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\RELEASE.json": "249a5499f548ff20d888d0ebacd97f19c18506fcf7f40e9ef3f9265d38224934",
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\GUARD_EXIT.json": "f89f240c36db762bd05feee4ed9a20da978fdba30b03692220dcbebbb0c00649",
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\ALLOCATION.json": "e254570f4fb038a438a2354b84c542dbbda9489f0617f80828859bf7c6b97be5",
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\returned\\FINAL.json": "81d45a2443a010bd7e874cd1b896a5e7fbc0c8cf7399da6861c69a6ec25b47cb",
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\returned\\CLOSEOUT_STATUS.json": "9f14682b75b23df78178a59e35a6769f74657e947b84f94a5b56163ef5c64e19",
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\returned\\main_WORKER_EXIT.json": "2258381a1d9c0f2aa4bbc6705c6aca56f46c09d6767e7380c095d57b7fcea77b",
+    "reports\\smolvla_strict_load_r1_20261021\\cloud_run_r2\\returned\\LOG_MANIFEST.json": "c115630f319e398b2c06dd0ca9a919fc4d527d23e68d37c0a94ce2a606bb4c28"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "OFFLINE_SOURCE_VERIFIED_AWAITING_SELF_OWNED_CLIENT_AND_REAL_CONSENT",
+  "at_utc": "2026-10-21T06:13:14.528733+00:00",
+  "offline_tests_passed": 12,
+  "offline_test_runtime_seconds": 1.473,
+  "real_windows_WSL_entry_help_exit": 0,
+  "real_missing_login_status_exit": 1,
+  "real_missing_login_reason": "FIRST_LOGIN_REQUIRED",
+  "existing_dependencies": [
+    "google-auth",
+    "google-auth-oauthlib",
+    "requests"
+  ],
+  "new_dependencies_installed": 0,
+  "own_cloud_allocations": 0,
+  "live_google_login": false,
+  "live_refresh": false,
+  "provider_upload_readback": false,
+  "fresh_VM_restore": false,
+  "full_training_restore": false,
+  "console_owner": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+  "client_path": ".runtime/drive_transport_20261021/private/client_secret.json",
+  "client_setup_status": "Consoleownerreportsprojectcreated_voltaic-tooling-512306-g1; noClient/APIpermissionverified",
+  "source_sha256": {
+    "Drive_Transport.ps1": "8716cc7627e74740eb21a0014067124e94cb508f412ac59e77d79de52656fdad",
+    "drive_transport.py": "5f99ce87baa29ff51849e09df01ef719d8c01eef9f8754d207b26a496e4f5e0d",
+    "README.md": "d6ce05d736ccf833fde5639bca189cd32757d1b0642eb2ea7a35e25b3bbf519e",
+    "test_transport.py": "b1ec12a29e172dc4cf2e097f3f34c4691898d7e943d38fa71331c7d6563185e9"
+  }
+}

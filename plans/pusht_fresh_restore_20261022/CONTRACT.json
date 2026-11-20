@@ -1,0 +1,140 @@
+{
+  "schema": "pusht.fresh-vm-restoration.v1",
+  "status": "FROZEN_WAIT_PUBLIC_ACTUAL_GPU_ADMISSION",
+  "task_id": "PUSHT-MIN-FRESH-RESTORE",
+  "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "request_day_cutoff": "NOT_APPLICABLE",
+  "requested_hardware": "T4",
+  "allocation_requests_per_attempt": 1,
+  "replacement_allocations": 0,
+  "not_a_global_VM_concurrency_limit": true,
+  "provider_VM_lease": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "proxy_and_Drive_expiry_are_not_VM_lease": true,
+  "authority": {
+    "standing": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+    "policy_human_messages": [
+      "01a15ede-c5a0-7551-ac81-dd5beeb4baa3",
+      "01a15edf-8748-7bd3-bcbb-ec34f313eb46"
+    ],
+    "policy_source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+    "sequence": "plans/project_review_merged_20261021/MINIMAL_TRAINING_LOOP.md fresh-VM stage after same-VM PASS",
+    "not_new_individual_human_approval": true
+  },
+  "parent_runtime_contract_id": "5f0ef49c69f89417de075ff8d7ba91b50b51fb73ce5a3dbd871f556ae88bdb3a",
+  "parent_boot_id": "39555280-1c49-474c-baa4-dba8429db9ed",
+  "parent_endpoint": "gpu-t4-s-ass1c3-28uo5vugqx6xc",
+  "parent_recovery": {
+    "archive": {
+      "file_id": "1ZCCVqJdYIORzOiHpBXmukwjhw32mJUOH",
+      "parent_id": "1Ss9vx_ny_PLJc7ZaIiZV7fQJS0HwMaTr",
+      "line": "mainline",
+      "generation": "MIN-ACT-59b4fe73b5d4-FINAL",
+      "bytes": 619161600,
+      "sha256": "5ccedc08a4b81c4a3bd95544937fd89ff6ac43f1e0a1701e87d79db2eb4aaa33",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-22T00:19:09.060640+00:00"
+    },
+    "checkpoint_member": "run/local_step2.pt",
+    "checkpoint_bytes": 618932625,
+    "checkpoint_identity": "fe1570bbb8c20a6750c8b9282e616746f32034bb5937999a1671d6f2cc914faa",
+    "reference_result_member": "run/A_RESULT.json",
+    "reference_result_bytes": 2496,
+    "reference_result_sha256": "e74d7771cd8a52820373ba400607969a0c61b1f9df314f016a512b1d6b5eddac"
+  },
+  "parent_acceptance_path": "reports/pusht_min_train_20261021/attempt004/FINAL_ACCEPTANCE_RECONCILED_002.json",
+  "parent_acceptance_sha256": "079b062e944c8e2896e26dc750815d4e588a7b39d49eab8b864f0709aeb439b3",
+  "bundle": {
+    "file_id": "1YFS-bVgzQpl1qScDfn1kkOfahEaUh_QX",
+    "parent_id": "1Ss9vx_ny_PLJc7ZaIiZV7fQJS0HwMaTr",
+    "line": "mainline",
+    "generation": "PUSHT-MIN-INPUTS-59b4fe73b5d4e29d",
+    "bytes": 81336320,
+    "sha256": "c87a392cb09959ef2d3e3847beab140ac7a1db0567f3fef7dd593d48603764bf",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "committed_at_utc": "2026-10-21T15:09:35.333199+00:00",
+    "case_id": "59b4fe73b5d4e29d717004200d0690c3819bf01fbed8198cc32d6ea297e13714"
+  },
+  "environment": {
+    "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+    "bytes": 4531578880,
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f"
+  },
+  "namespace": {
+    "schema": "doastra.drive.namespace.v1",
+    "line": "mainline",
+    "parent_id": "1Ss9vx_ny_PLJc7ZaIiZV7fQJS0HwMaTr",
+    "app_property_key": "doastra_line",
+    "app_property_value": "mainline"
+  },
+  "transport_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py",
+  "workload": {
+    "new_model_loads": 1,
+    "new_optimizer_updates": 1,
+    "training_forward": 4,
+    "micro_batch": 4,
+    "accumulation": 4,
+    "restore_step": 2,
+    "replay_step": 3,
+    "save_step": 3,
+    "parent_reference_optimizer_updates_historical_only": 3,
+    "formal_updates": 0,
+    "native_evaluation": 0,
+    "new_demonstrations": 0
+  },
+  "storage_budget": {
+    "min_free_bytes": 8589934592,
+    "max_output_bytes": 2147483648,
+    "retain_all_completed_checkpoint_generations": true
+  },
+  "source_sha256": {
+    "research/pusht_fresh_restore_20261022/cloud.py": "752bcfaed8fac89e6e08663277f50319374466a5b3e8439298a804f37b4ea774",
+    "research/pusht_fresh_restore_20261022/controller.py": "98c52e03737a506fc670d35372d075f0ca0bc2415ca7a3305c66f22f07762b73",
+    "research/pusht_fresh_restore_20261022/driver.py": "303015b0c13244a12d44c1d2fabe21d2c88eb0c8c4c35aed41601e1a4486bb63",
+    "research/pusht_fresh_restore_20261022/sdk.py": "b9f81555ce2877e4bf8b979afb3535f001bda256c445e6616a2520442f295b6d",
+    "research/pusht_fresh_restore_20261022/status.py": "d8767d6d4dfad2a3cfda3c11e2d448b92b510ee0e751939155f61daed7fb5bca",
+    "research/pusht_fresh_restore_20261022/verify.py": "48a42f776c8117a55e56aca435f66e001b790b82f8e8e353257967e0d2f908b2",
+    "research/pusht_fresh_restore_20261022/__init__.py": "ad90e20e23492caecddb6efa92ddcd16ce38d1ee6c3819cd869da4279db9d8db",
+    "scripts/colab_cli_20261020/Launch_PushT_Fresh_Restore.ps1": "00b9fab2e5c6540f7ae719521ebd3768f5736608335c7d0d858933b7fc910d37",
+    "scripts/colab_cli_20261020/Launch_PushT_Fresh_Restore.bat": "63c4fb224e0bf9bb5fd3256a07d606dabe1235291ab28dcb5efba1ac85f841a5",
+    "scripts/colab_cli_20261020/Status_PushT_Fresh_Restore.bat": "e644802967266c0c6857c593e2a9b69e5bc6080a1dbe3f0a1c383858f38b9b02",
+    "scripts/colab_cli_20261020/Monitor_PushT_Fresh_Restore.bat": "4bfdad155911ad0f649df23b02131b242e3204555edc6ad4f0c9c7d6473d9489",
+    "research/pusht_min_train_20261021/sdk_runtime_r6_windows.py": "2cf78140d320b26f501d657dd27ef7e795e0e2c8feb3722b6f48add76f1800cd",
+    "research/pusht_min_train_20261021/windows_route_r6.py": "a0ac25e7a5db642432c138b124c554280345db5dfadbec4ad275d7d2e358a3d1",
+    "research/pusht_min_train_20261021/windows_route.py": "796a0291fd7405c3ee900ef948de569f33731c5f35f8b7ff6bbca05cf6d076df",
+    "research/pusht_min_train_20261021/host_transport_r6.py": "59da133708bbdc3180f2f34836ef0db3229dd6f58daae7653ea7836802f18634",
+    "scripts/colab_maintenance_20261021/execution/b1_windows_v1/sdk_websocket.py": "9a3334ba5be89b1d77217b6ddd9143781dcd35b2fe865bb3e3603299c3c1f3cc",
+    "scripts/colab_maintenance_20261021/runtime/windows_account_v1.py": "904928bdca8e960bc2ac16adb9861f987f5b66bb869b93a059083e70c6c27b3a",
+    "scripts/colab_cli_20261020/allocation_intent.py": "3419604dc32fdb5ed4cefefb2f4d9ed03557492928f36d8596b9ab9d044ef518",
+    "scripts/colab_cli_20261020/m2_v4/owner_identity.py": "7e78f9fd77269786822e0674ab5a36019907f529ab0e1e4017c38325da07ac4e",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa"
+  },
+  "cloud_source_path": "research/pusht_fresh_restore_20261022/cloud.py",
+  "driver_source_path": "research/pusht_fresh_restore_20261022/driver.py",
+  "host_sdk_source": "research/pusht_fresh_restore_20261022/sdk.py",
+  "host_controller_source": "research/pusht_fresh_restore_20261022/controller.py",
+  "launcher_source": "scripts/colab_cli_20261020/Launch_PushT_Fresh_Restore.ps1",
+  "attempt_local_namespace": ".runtime/pusht_fresh_restore_20261022/attempt001",
+  "attempt_report_namespace": "reports/pusht_fresh_restore_20261022/attempt001",
+  "alias": "pusht-mainline-act-fresh-t4-20261022-a1",
+  "runtime_revision": "FRESH_VM_R1_REPLAY_ONLY_MATCHED_PARENT_STATE",
+  "identity_migration": "Preserve parent scientific checkpoint identity; bind new operational source separately. Only driver changes are genuine boot identity guard and saved successful step3 output. Tensor computation/inputs/objective/strict state comparisons unchanged.",
+  "local_proof": {
+    "path": "reports/pusht_fresh_restore_20261022/LOCAL_PRODUCTION_PREFLIGHT.json",
+    "sha256": "5ab5a035e8b311052ec77c174819332d3bf0d5e36683206be9498372c2b5dd2a"
+  },
+  "result_acceptance": [
+    "New actual endpoint and VM boot differ from released parent before heavy restore",
+    "Full-SHA input/environment/parent archive and exact member selection",
+    "One actual model load and1optimizer/4forward from complete step2 state",
+    "Exact original step3 model/optimizer/scheduler/sampler/RNG/input/metrics match",
+    "New complete step3 checkpoint preserved with actual source and parent references",
+    "Provider full SHA followed by exact release and independent post-release full readback"
+  ],
+  "created_at_utc": "2026-10-22T00:42:37.011835+00:00",
+  "formal_data_admission": false,
+  "old_UNKNOWN_and_closed_runs_unchanged": true,
+  "contract_id": "47668543e80810185e0789982bbae85ecbba18291ce715f67542f2d4d4364b50"
+}

@@ -1,0 +1,59 @@
+{
+  "A": {
+    "structural": "PASS",
+    "launch": "BLOCKED_AS_DESIGNED",
+    "launch_error_count": 21,
+    "launch_errors": [
+      "contract is not FROZEN",
+      "execution_enabled is false",
+      "bounded stage resource approval is absent",
+      "novelty admission unresolved/not distinct",
+      "one or more immutable inputs are unbound/unverified",
+      "confirm pool is not sealed",
+      "design.inference_plan is missing",
+      "design.baseline_qualification_record is missing",
+      "budget is still a proposal",
+      "resources.owner_id is missing",
+      "resources.lease_id is missing",
+      "resources.hardware is missing",
+      "resources.precision is missing",
+      "resources.physical_storage_id is missing",
+      "existing worker conflict unresolved",
+      "provider/resource ownership unresolved",
+      "storage capacity unbound",
+      "resource times unbound/invalid: missing UTC timestamp",
+      "engineering qualification not complete",
+      "STOP path not bound",
+      "--project-root is required for documentary receipt checks"
+    ]
+  },
+  "B": {
+    "structural": "PASS",
+    "launch": "BLOCKED_AS_DESIGNED",
+    "launch_error_count": 22,
+    "launch_errors": [
+      "contract is not FROZEN",
+      "execution_enabled is false",
+      "bounded stage resource approval is absent",
+      "novelty admission unresolved/not distinct",
+      "one or more immutable inputs are unbound/unverified",
+      "confirm pool is not sealed",
+      "design.inference_plan is missing",
+      "design.baseline_qualification_record is missing",
+      "budget is still a proposal",
+      "budget.teacher_nfe is unbounded",
+      "resources.owner_id is missing",
+      "resources.lease_id is missing",
+      "resources.hardware is missing",
+      "resources.precision is missing",
+      "resources.physical_storage_id is missing",
+      "existing worker conflict unresolved",
+      "provider/resource ownership unresolved",
+      "storage capacity unbound",
+      "resource times unbound/invalid: missing UTC timestamp",
+      "engineering qualification not complete",
+      "STOP path not bound",
+      "--project-root is required for documentary receipt checks"
+    ]
+  }
+}

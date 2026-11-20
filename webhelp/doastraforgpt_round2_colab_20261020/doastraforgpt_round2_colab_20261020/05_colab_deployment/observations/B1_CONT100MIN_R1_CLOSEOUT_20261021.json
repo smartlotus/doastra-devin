@@ -1,0 +1,55 @@
+{
+  "schema": "doastra.public.owner.closeout.v1",
+  "status": "B1_CONT100_T1_QUALIFICATION_FAILED_ZERO_NEW_ROOTS_RESCUED_RELEASED",
+  "observed_at_utc": "2026-10-21T11:56:15.524030+00:00",
+  "endpoint": "m-s-kkb-ase1b1-4h5tcx2dakxu",
+  "new_scope_lease_seconds": 657.9580702781677,
+  "released_confirmed_epoch": 1792583334.8554754,
+  "old_three_scope_lease_seconds": 2024.0382638,
+  "combined_recorded_continuation_lease_seconds": 2681.996334078168,
+  "confirmed_dispositions": {
+    "COMPLETED_SUCCESS": 35,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "NOT_RUN": 98
+  },
+  "new_root_OPENED": 0,
+  "new_training_updates": 0,
+  "initial_T1": "Actual forced refresh/private atomic publication/readback PASS",
+  "qualification_renewal_T1": "Actual master refresh PASS; nested owned CPUCLI activation exec timedout; publication/readback false, ACKfalse, new root blocked",
+  "controller_exit": "PID30284 exactcreation absent, no FINAL/exitreceipt, cause UNKNOWN; originalowner closed remote child then evidence/release only rescue",
+  "independent_provider_final_state_readback": {
+    "bytes": 34325,
+    "sha256": "80f70e70a311e972874be916b768554eaede06a0e475e426f4308263a3f81875",
+    "status": "DOWNLOADED_PROVIDER_SHA256_VERIFIED"
+  },
+  "refs": {
+    "MANUAL_CLOSEOUT.json": {
+      "path": "reports/branch1_cont100min_r1_20261021/run/MANUAL_CLOSEOUT.json",
+      "sha256": "ed842e5d217a0246e48b2a587f9457cc7d5a6d5d3311ab3f9eba033f12af8897"
+    },
+    "RESCUE_OWNER_CHECK.json": {
+      "path": "reports/branch1_cont100min_r1_20261021/run/RESCUE_OWNER_CHECK.json",
+      "sha256": "31ec3cf3c68b16b4c89625188465e3c766021d9baea86f3c3c262b82cf4b03db"
+    },
+    "RESCUE_QUEUE_RESULT.json": {
+      "path": "reports/branch1_cont100min_r1_20261021/run/RESCUE_QUEUE_RESULT.json",
+      "sha256": "6ee8658a43345af460f7d7601b801328d6c1c8a64cf88e6f2d5f8fe871549173"
+    },
+    "RESCUE_FINAL_STATE_READBACK.json": {
+      "path": "reports/branch1_cont100min_r1_20261021/run/RESCUE_FINAL_STATE_READBACK.json",
+      "sha256": "5b6ec26dc4382bc95b1a31e419e5742a7cd2a34c81c5a843a34eff9b3db212c2"
+    },
+    "t1/initial.json": {
+      "path": "reports/branch1_cont100min_r1_20261021/run/t1/initial.json",
+      "sha256": "eba899deac854ec035be4a893235fd767e44377d578bf3fe1310a1116a5a8423"
+    },
+    "t1/qualification_renewal.json": {
+      "path": "reports/branch1_cont100min_r1_20261021/run/t1/qualification_renewal.json",
+      "sha256": "56cc5c908fae1ee34a7c6d1f60b372e59e7602dad0793ae415b5631afa1146da"
+    }
+  },
+  "no_replacement_allowed": true,
+  "new_B1_resource_ticket_issued": false,
+  "exact_own_CU": "UNKNOWN_SHARED_ACCOUNT"
+}

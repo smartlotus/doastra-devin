@@ -1,0 +1,201 @@
+{
+  "status": "PASS_SAVED_POINT_LABEL_INPUTS_ONLY",
+  "teacher_run": "runs/student636_teacher_20261015",
+  "teacher_contract_digest": "a1cd9cd4117a9f3855bc9a790de53833709b237eb7f62dee32a05541f053d17b",
+  "saved_audit_sha256": "b353c6ea7df29c8be5f4792525748a629cbf0f224e7e171883cb5b3d66af3b84",
+  "action_stats_sha256": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+  "normalization": "original train-only minmax to[-1,1], no clipping",
+  "contexts": 2,
+  "executed_lanes": 12,
+  "independent_resets": 1,
+  "samples": [
+    {
+      "id": "candidate_6101|student636",
+      "query_key": "candidate_6101|636",
+      "source_query": "runs/student636_teacher_20261015/units/teacher_queries/e511f398306222c0bd321e024aed2607f36a952a6930ef789ee1b93f50e0b474.npz",
+      "source_query_sha256": "26af72359538d729df3f2e789178b7331ad2ee6463f25f2eab47e0591d65e4c3",
+      "source_receipt": "runs/student636_teacher_20261015/units/teacher_queries/e511f398306222c0bd321e024aed2607f36a952a6930ef789ee1b93f50e0b474.json",
+      "source_receipt_sha256": "1a6a6cf39bd6a5e1b1a65c2d1cc6098d7fc89c0c7466529214e201bcad5d36ba",
+      "input_sha256": "5731aecae14e693b56e39124d3b05067a52d2d6e0b86a37db362e66bb1791cc9",
+      "native_sha256": "621293ef864d7b0fa9d31af0bc1b5ca1c6fea6929a31077d3bb1b2d4114f480d",
+      "reset_id": 20300005,
+      "step": 636,
+      "valid_lanes": 6,
+      "label_xy_m": [
+        [
+          0.2024042010307312,
+          -0.06807946413755417
+        ],
+        [
+          0.2039920687675476,
+          -0.06746802479028702
+        ],
+        [
+          0.20608371496200562,
+          -0.06614432483911514
+        ],
+        [
+          0.2082844376564026,
+          -0.06456853449344635
+        ],
+        [
+          0.21031829714775085,
+          -0.06296844035387039
+        ],
+        [
+          0.21231484413146973,
+          -0.06133250147104263
+        ]
+      ],
+      "label_normalized": [
+        [
+          -0.15123307704925537,
+          -0.4727710485458374
+        ],
+        [
+          -0.1408708095550537,
+          -0.46857166290283203
+        ],
+        [
+          -0.12722086906433105,
+          -0.4594804048538208
+        ],
+        [
+          -0.11285912990570068,
+          -0.4486578106880188
+        ],
+        [
+          -0.0995863676071167,
+          -0.4376682639122009
+        ],
+        [
+          -0.08655703067779541,
+          -0.4264325499534607
+        ]
+      ],
+      "supervision_mask": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "candidate_6102|student636",
+      "query_key": "candidate_6102|636",
+      "source_query": "runs/student636_teacher_20261015/units/teacher_queries/5285890b78e546381b191a8bf65bf7283c08b85258aab31692296252cfbf0c20.npz",
+      "source_query_sha256": "dac8b1e288f4852ae3a16481e0eb220e3fe107ae120ccb7bbf250f6ac5d4559b",
+      "source_receipt": "runs/student636_teacher_20261015/units/teacher_queries/5285890b78e546381b191a8bf65bf7283c08b85258aab31692296252cfbf0c20.json",
+      "source_receipt_sha256": "4c5306a3e5d9b93094173efad83b510165cb82d5c8379ba342b537099ad332f6",
+      "input_sha256": "675bd8d45eeddc070d7918599a83fe9ab88763e867ded408c41f58c44c527e79",
+      "native_sha256": "0e3335d48efdffb34efec92a3663f0a8644c1b2e63b903dafd937a72ef8077f1",
+      "reset_id": 20300005,
+      "step": 636,
+      "valid_lanes": 6,
+      "label_xy_m": [
+        [
+          0.20434901118278503,
+          -0.06392601877450943
+        ],
+        [
+          0.20555001497268677,
+          -0.06328131258487701
+        ],
+        [
+          0.2072690725326538,
+          -0.06212974339723587
+        ],
+        [
+          0.20904815196990967,
+          -0.06085905432701111
+        ],
+        [
+          0.21074610948562622,
+          -0.05967206507921219
+        ],
+        [
+          0.21248948574066162,
+          -0.058535486459732056
+        ]
+      ],
+      "label_normalized": [
+        [
+          -0.13854140043258667,
+          -0.44424498081207275
+        ],
+        [
+          -0.13070374727249146,
+          -0.43981707096099854
+        ],
+        [
+          -0.11948531866073608,
+          -0.4319080710411072
+        ],
+        [
+          -0.10787522792816162,
+          -0.42318087816238403
+        ],
+        [
+          -0.0967944860458374,
+          -0.41502857208251953
+        ],
+        [
+          -0.08541733026504517,
+          -0.4072225093841553
+        ]
+      ],
+      "supervision_mask": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "excluded_teacher_induced_windows": 20,
+  "new_model_forward": 0,
+  "new_training": 0,
+  "new_query": 0,
+  "launch_authorized": false,
+  "scope": "Two point inputs with actually executed H6 targets. No new encoder features have been computed; no training or scientific launch authorized."
+}

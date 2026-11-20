@@ -1,0 +1,16 @@
+{
+  "schema": "n6c-batched-eval-v1",
+  "source_run": "runs/n6_coverage_diffusion",
+  "policy": "diffusion",
+  "mode": "diffusion",
+  "condition": "home",
+  "arms": ["d8", "d24"],
+  "seeds": [4201, 4202],
+  "eval_seed_base": 85000,
+  "eval_count": 20,
+  "max_steps": 1000,
+  "batch": 10,
+  "node_hours": 2,
+  "total_hours": 8,
+  "min_free_gib": 5
+}

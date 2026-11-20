@@ -1,0 +1,265 @@
+{
+  "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED",
+  "rows": [
+    {
+      "root": "feasibility-002",
+      "seed": 954111001,
+      "arm": "original",
+      "status": "SUCCESS",
+      "controls": 105,
+      "assigned_step": null,
+      "exposure": "NO_INTERVENTION",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 105,
+        "physics_steps": 5250,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 18,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 18
+      },
+      "seconds": 40.27124406799999,
+      "trace": {
+        "bytes": 47722,
+        "sha256": "5953303638ce0fb8807b360bd984ca30eec2f42f5f242568ac51be5e6ec681e4"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111001,
+      "arm": "fixed_sibling",
+      "status": "SUCCESS",
+      "controls": 105,
+      "assigned_step": 120,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 105,
+        "physics_steps": 5250,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 18,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 18
+      },
+      "seconds": 38.48784721300012,
+      "trace": {
+        "bytes": 47722,
+        "sha256": "5953303638ce0fb8807b360bd984ca30eec2f42f5f242568ac51be5e6ec681e4"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111001,
+      "arm": "random_sibling",
+      "status": "SUCCESS",
+      "controls": 105,
+      "assigned_step": 162,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 105,
+        "physics_steps": 5250,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 18,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 18
+      },
+      "seconds": 38.52417847499987,
+      "trace": {
+        "bytes": 47722,
+        "sha256": "5953303638ce0fb8807b360bd984ca30eec2f42f5f242568ac51be5e6ec681e4"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111001,
+      "arm": "fixed_reflected",
+      "status": "SUCCESS",
+      "controls": 105,
+      "assigned_step": 120,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 105,
+        "physics_steps": 5250,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 18,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 18
+      },
+      "seconds": 38.75242224699991,
+      "trace": {
+        "bytes": 47722,
+        "sha256": "5953303638ce0fb8807b360bd984ca30eec2f42f5f242568ac51be5e6ec681e4"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111002,
+      "arm": "original",
+      "status": "SUCCESS",
+      "controls": 98,
+      "assigned_step": null,
+      "exposure": "NO_INTERVENTION",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 98,
+        "physics_steps": 4900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 17,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 17
+      },
+      "seconds": 36.272540144999994,
+      "trace": {
+        "bytes": 44675,
+        "sha256": "b9e493101120d7f45c9d6be59721db99d058cfd4f394be7fbec027b39132042b"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111002,
+      "arm": "fixed_sibling",
+      "status": "SUCCESS",
+      "controls": 98,
+      "assigned_step": 120,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 98,
+        "physics_steps": 4900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 17,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 17
+      },
+      "seconds": 35.034878646999914,
+      "trace": {
+        "bytes": 44675,
+        "sha256": "b9e493101120d7f45c9d6be59721db99d058cfd4f394be7fbec027b39132042b"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111002,
+      "arm": "random_sibling",
+      "status": "SUCCESS",
+      "controls": 98,
+      "assigned_step": 162,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 98,
+        "physics_steps": 4900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 17,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 17
+      },
+      "seconds": 36.167763208999986,
+      "trace": {
+        "bytes": 44675,
+        "sha256": "b9e493101120d7f45c9d6be59721db99d058cfd4f394be7fbec027b39132042b"
+      }
+    },
+    {
+      "root": "feasibility-002",
+      "seed": 954111002,
+      "arm": "fixed_reflected",
+      "status": "SUCCESS",
+      "controls": 98,
+      "assigned_step": 120,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "900c8e1fac427d05e10e02d3d2b60d484ae4fa95462f2c0dd7ee54c68a774a5d",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 98,
+        "physics_steps": 4900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 17,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 17
+      },
+      "seconds": 36.09742935700001,
+      "trace": {
+        "bytes": 44675,
+        "sha256": "b9e493101120d7f45c9d6be59721db99d058cfd4f394be7fbec027b39132042b"
+      }
+    }
+  ],
+  "missing": [],
+  "counts": {
+    "controls": 812,
+    "physics_steps": 40600,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 140,
+    "resets": 8,
+    "optimizer_updates": 0,
+    "native_policy_queries": 140
+  },
+  "pending": null,
+  "full_run_completeness": "COMPLETE",
+  "root": {
+    "id": "feasibility-002",
+    "role": "REGISTERED_PROSPECTIVE_SEED",
+    "cohort": "feasibility",
+    "reset_seed": 2068111801,
+    "physical_reset_sha256": "61021a0716b470629f9fd6f6356a1ae238d9d15bb84eccf62fdb0c64d4cf90c2",
+    "native_vector_sha256": "41ddbd8327049554051dff4eb080aa0cce4d1420caa67d31be0535bf1acdd5c0"
+  },
+  "status_at_provider": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+  "archive": {
+    "file_id": "1i20i4TjQDaiO2rsSd3a5L28pArvDdlup",
+    "bytes": 409600,
+    "sha256": "361a86416234e680ac35df67ccc676e558873cec53d6ab6b641eae64ac57c172"
+  },
+  "release": {
+    "endpoint": "gpu-t4-s-usw1b0-39l0iqgdbguuu",
+    "notebook_uuid": "b2a55879-3e46-4aa5-8c21-aafac5a5a16d",
+    "requested_epoch": 1795148720.084727,
+    "transport": "ACCOUNT_OAUTH_NO_KERNEL_PROXY",
+    "request_returned": true,
+    "absence_observed_epoch": 1795148723.134844,
+    "status": "RELEASE_CONFIRMED",
+    "errors": [],
+    "observed_epoch": 1795148723.134844,
+    "cloud_self_release_verified": false
+  },
+  "paid_lease_seconds": 641.4433178901672,
+  "active_worker_seconds": 615.9604189395905,
+  "predecessor_transport_seconds": 0,
+  "time_caps_pass": true,
+  "unknown_original_g03_g04": 50
+}

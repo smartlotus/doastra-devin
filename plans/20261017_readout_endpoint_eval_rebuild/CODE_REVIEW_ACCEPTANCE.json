@@ -1,0 +1,15 @@
+{
+  "accepted": true,
+  "source_sha256": "478b117c89ab7a1492018d8161b5fd7962fb92da6c7f3e08107d10007b331af8",
+  "admission_bundle_sha256": "b6dcbef49ccbd966fcbe809b7c42e4e1f3ef2df2515d52c9786621a27ef9c91b",
+  "basis": "Executor local corrective adjudication following independent c021/c022 reviews and actual15 CPU fault tests; NOT a claim that webpage accepted the final source",
+  "review_status_raw": "REVISE, narrow issues corrected locally",
+  "review_capture_sha256": "701f158c48f961727515b2e243981165b160218fe66d2a88451900160fa93938",
+  "verification_sha256": "8ccfefe57b75670609e0a60e37dc17c1b45a8a9dd0452752ea6a95ac1cc381a0",
+  "unchanged_engineering_evidence_sha256": "b03aa523405fc3c2a50c6a92d68fac65250d961f622ec36fde7c2aa497a039e8",
+  "required_adjustments": [
+    "001_conservative_prelude.json",
+    "002_repair_verification.json"
+  ],
+  "mandatory_prep_floor_s": 1050.0
+}

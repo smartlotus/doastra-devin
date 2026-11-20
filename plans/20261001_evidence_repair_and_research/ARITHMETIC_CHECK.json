@@ -1,0 +1,53 @@
+{
+  "scope": "Arithmetic on aggregate values transcribed from connector-read records; not raw-trajectory integrity verification.",
+  "rc0": {
+    "per_seed_dG_pp": [
+      9.693877551020408,
+      8.5
+    ],
+    "mean_dG_pp": 9.096938775510203,
+    "per_seed_dH_pp": [
+      8.163265306122447,
+      -1.9999999999999962
+    ],
+    "mean_dH_pp": 3.0816326530612255
+  },
+  "rc1": {
+    "planned_spatial_episodes": 1500,
+    "observed_spatial_episodes": 1493,
+    "missing": 7,
+    "BC": {
+      "successes": 34,
+      "observed": 493,
+      "home_successes": 5,
+      "home_observed": 100,
+      "shifted_successes": 29,
+      "shifted_observed": 393
+    },
+    "UNIFORM_CONSISTENCY": {
+      "successes": 0,
+      "observed": 500
+    },
+    "VALIDITY_WEIGHTED": {
+      "successes": 0,
+      "observed": 500
+    },
+    "equal_cell_observed_weighted_minus_BC_shift_pp": -7.25,
+    "equal_unit_home_weighted_minus_BC_pp": -5.0,
+    "planned_denominator_missing_outcome_sensitivity_pp": [
+      -9.0,
+      -7.25
+    ],
+    "imputed_missing_outcomes": false
+  },
+  "c01": {
+    "successes": 0,
+    "observed": 200
+  },
+  "rc1_progress_record": {
+    "max_seconds": 600.0,
+    "recorded_elapsed_seconds": 845.735,
+    "difference_seconds": 245.735,
+    "interpretation": "Recorded elapsed/cap discrepancy; physical timing scope not remeasured."
+  }
+}

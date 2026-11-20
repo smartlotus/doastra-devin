@@ -1,0 +1,349 @@
+{
+  "status": "PASS_STATIC_FACTORY_NO_INIT_OBSERVATION_OR_INTEGRATION",
+  "files": [
+    {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\backend.py",
+      "sha256": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+      "methods": [
+        {
+          "symbol": "RealBackend.__init__",
+          "first_line": 12,
+          "last_line": 39,
+          "calls": [
+            "check_runtime",
+            "prepare_local_backbone",
+            "torch.device",
+            "source_files",
+            "sys.path.insert",
+            "PushT",
+            "LeRobotDatasetMetadata",
+            "mujoco.mj_name2id",
+            "RuntimeError",
+            "RuntimeError",
+            "str",
+            "str",
+            "str",
+            "self.env.close",
+            "ValueError",
+            "torch.cuda.is_available",
+            "self.paths['dataset'].absolute"
+          ],
+          "text": "    def __init__(self,device=\"cuda\",expected=None):\n        check_runtime()\n        from .runtime import prepare_local_backbone\n        prepare_local_backbone()\n        self.expected=expected\n        import numpy as np\n        import torch\n        # torchvision does not honor HF_HUB_OFFLINE. Cache must be prepared locally.\n        def deny_download(*args,**kwargs):\n            raise RuntimeError(\"Network model download disabled; supply verified local cache\")\n        torch.hub.download_url_to_file=deny_download\n        import mujoco\n        from lerobot.datasets.lerobot_dataset import LeRobotDatasetMetadata\n        self.np=np; self.torch=torch; self.mj=mujoco\n        if device==\"cuda\" and not torch.cuda.is_available(): raise RuntimeError(\"CUDA unavailable; no silent CPU fallback\")\n        self.device=torch.device(device); self.paths=source_files()\n        # Read-only source import; -B prohibits bytecode writes.\n        sys.path.insert(0,str(self.paths[\"env_source\"]))\n        from env_gym_ee import PushT\n        from helper import t_region_coverage\n        self.coverage=t_region_coverage\n        self.env=PushT(str(self.paths[\"xml\"]),max_steps=1000)\n        self.meta=LeRobotDatasetMetadata(str(self.paths[\"dataset\"].absolute()))\n        self.bundle=None; self.variant=None\n        self.ee=mujoco.mj_name2id(self.env.model,mujoco.mjtObj.mjOBJ_BODY,\"Fixed_Jaw\")\n        if self.ee<0:\n            self.env.close()\n            raise ValueError(\"Missing verified actual end-effector body Fixed_Jaw\")"
+        },
+        {
+          "symbol": "RealBackend.close",
+          "first_line": 166,
+          "last_line": 170,
+          "calls": [
+            "getattr",
+            "gc.collect",
+            "self.torch.cuda.is_available",
+            "self.env.close",
+            "self.torch.cuda.empty_cache"
+          ],
+          "text": "    def close(self):\n        if getattr(self,\"env\",None): self.env.close()\n        self.bundle=None\n        gc.collect()\n        if self.torch.cuda.is_available(): self.torch.cuda.empty_cache()"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\runtime.py",
+      "sha256": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+      "methods": [
+        {
+          "symbol": "check_runtime",
+          "first_line": 11,
+          "last_line": 19,
+          "calls": [
+            "Path.cwd().resolve",
+            "ValueError",
+            "ValueError",
+            "inside",
+            "os.environ.get",
+            "ValueError",
+            "str",
+            "str",
+            "os.environ.get",
+            "ValueError",
+            "Path.cwd"
+          ],
+          "text": "def check_runtime():\n    if Path.cwd().resolve()!=ROOT: raise ValueError(\"Use scripts/run.ps1: cwd must be project root\")\n    if not sys.dont_write_bytecode: raise ValueError(\"Python -B required\")\n    for key in (\"HF_HOME\",\"HF_HUB_CACHE\",\"HF_DATASETS_CACHE\",\"TORCH_HOME\",\"TORCH_EXTENSIONS_DIR\",\n                \"MPLCONFIGDIR\",\"XDG_CACHE_HOME\",\"TEMP\",\"TMP\",\"TMPDIR\",\"CUDA_CACHE_PATH\",\"NUMBA_CACHE_DIR\"):\n        if not os.environ.get(key): raise ValueError(f\"Missing {key}\")\n        inside(ROOT,os.environ[key])\n    if os.environ.get(\"HF_HUB_OFFLINE\")!=\"1\": raise ValueError(\"Offline loading required\")\n    return {\"cwd\":str(ROOT),\"bytecode_disabled\":True,\"cache_root\":str(ROOT/\".runtime\")}"
+        },
+        {
+          "symbol": "prepare_local_backbone",
+          "first_line": 154,
+          "last_line": 165,
+          "calls": [
+            "inside",
+            "file_hash",
+            "target.exists",
+            "source.is_file",
+            "FileNotFoundError",
+            "atomic_bytes",
+            "str",
+            "str",
+            "file_hash",
+            "ValueError",
+            "source.read_bytes"
+          ],
+          "text": "def prepare_local_backbone():\n    \"\"\"torchvision constructs the pretrained backbone before restoring ACT weights.\"\"\"\n    from .core import atomic_bytes\n    source=SOURCE/\"cache/torch/hub/checkpoints/resnet18-f37072fd.pth\"\n    target=inside(ROOT,ROOT/\".runtime/cache/torch/hub/checkpoints/resnet18-f37072fd.pth\")\n    if not source.is_file(): raise FileNotFoundError(f\"Required offline backbone cache: {source}\")\n    expected=file_hash(source)\n    if target.exists():\n        if file_hash(target)!=expected: raise ValueError(\"Local backbone cache differs from read-only source\")\n    else:\n        atomic_bytes(target,source.read_bytes())\n    return {\"source\":str(source),\"local\":str(target),\"sha256\":expected}"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\synchronized_visual_capture\\worker.py",
+      "sha256": "77488eb3fb581d07c1dc9ecc040cb3cecb5d780d4d6ee8b45586dbe811f7fd8d",
+      "methods": [
+        {
+          "symbol": "make_backend",
+          "first_line": 46,
+          "last_line": 54,
+          "calls": [
+            "RealBackend",
+            "require_discrete",
+            "release"
+          ],
+          "text": "def make_backend():\n    from spatial.backend import RealBackend\n    from research.shared_cut.gpu import require_discrete\n    b=RealBackend(\"cuda:0\")\n    try: receipt=require_discrete(b)\n    except BaseException:\n        release(b)\n        raise\n    return b,receipt"
+        },
+        {
+          "symbol": "release",
+          "first_line": 57,
+          "last_line": 59,
+          "calls": [
+            "bound_release"
+          ],
+          "text": "def release(backend):\n    from research.perception_lifecycle.probe import bound_release\n    bound_release(backend)"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\shared_cut\\gpu.py",
+      "sha256": "a4cc92b1ffba4482862fbcb2d59c06ffdd6aa140644d751c4875aa995b4752ae",
+      "methods": [
+        {
+          "symbol": "require_discrete",
+          "first_line": 5,
+          "last_line": 18,
+          "calls": [
+            "torch.cuda.set_device",
+            "torch.cuda.get_device_name",
+            "backend.env.renderer._gl_context.make_current",
+            "ctypes.WinDLL",
+            "get",
+            "get",
+            "vendor.decode",
+            "renderer.decode",
+            "torch.cuda.is_available",
+            "RuntimeError",
+            "RuntimeError",
+            "RuntimeError",
+            "RuntimeError",
+            "vendor.upper"
+          ],
+          "text": "def require_discrete(backend):\n    import torch\n    if not torch.cuda.is_available():raise RuntimeError('NVIDIA CUDA unavailable;no fallback')\n    torch.cuda.set_device(0)\n    name=torch.cuda.get_device_name(0)\n    if 'RTX 5060' not in name:raise RuntimeError('Unexpected dedicated CUDA device:'+name)\n    backend.env.renderer._gl_context.make_current()\n    library=ctypes.WinDLL('opengl32')\n    get=library.glGetString;get.argtypes=[ctypes.c_uint];get.restype=ctypes.c_char_p\n    vendor=get(0x1F00);renderer=get(0x1F01)\n    if vendor is None or renderer is None:raise RuntimeError('Cannot verify current OpenGL renderer')\n    vendor=vendor.decode('utf-8','replace');renderer=renderer.decode('utf-8','replace')\n    if 'NVIDIA' not in vendor.upper() or 'RTX 5060' not in renderer:raise RuntimeError('Renderer is not required NVIDIA dGPU:'+vendor+' / '+renderer)\n    return {'compute_device':'cuda:0','compute_name':name,'gl_vendor':vendor,'gl_renderer':renderer}"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\perception_lifecycle\\probe.py",
+      "sha256": "72e56e48d08ed03cc9937be174b442e353ed7c091d328e77a1f8067b1a81f459",
+      "methods": [
+        {
+          "symbol": "bound_release",
+          "first_line": 8,
+          "last_line": 19,
+          "calls": [
+            "backend.close",
+            "getattr",
+            "context.make_current",
+            "renderer._mjr_context.free",
+            "getattr",
+            "ValueError"
+          ],
+          "text": "def bound_release(backend):\n    \"\"\"Release ONLY the owned MjrContext while its own GL context is still current.\n\n    No installed-library bytes or scientific state are changed. The native backend\n    then releases its GL window with MjrContext already cleared, avoiding double free.\n    \"\"\"\n    renderer=backend.env.renderer\n    if renderer is not None and getattr(renderer,'_mjr_context',None) is not None:\n        context=getattr(renderer,'_gl_context',None)\n        if context is None:raise ValueError('no owned GL context available for bound release')\n        context.make_current();renderer._mjr_context.free();renderer._mjr_context=None\n    backend.close()"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py",
+      "sha256": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284",
+      "methods": [
+        {
+          "symbol": "PushT.__init__",
+          "first_line": 36,
+          "last_line": 107,
+          "calls": [
+            "super().__init__",
+            "mujoco.MjModel.from_xml_path",
+            "mujoco.MjData",
+            "mujoco.mj_name2id",
+            "mujoco.mj_name2id",
+            "self.model.body_pos[self.sign_body][:2].astype(np.float64).copy",
+            "spaces.Box",
+            "spaces.Dict",
+            "str",
+            "mujoco.Renderer",
+            "mujoco.mj_name2id",
+            "np.asarray(target_xy, dtype=np.float64).reshape",
+            "super",
+            "RuntimeError",
+            "self.model.body",
+            "self.model.body_pos[self.sign_body][:2].astype",
+            "ValueError",
+            "np.linalg.norm",
+            "ValueError",
+            "np.array",
+            "np.array",
+            "spaces.Box",
+            "spaces.Box",
+            "np.asarray",
+            "spaces.Box",
+            "xy.tolist",
+            "xy.tolist",
+            "self.sign_home_xy.tolist"
+          ],
+          "text": "    def __init__(self, xml_path, max_steps=1000, render_mode=\"rgb_array\",\n                 width=224, height=224, target_xy=None):\n        super().__init__()\n        self.render_mode = render_mode\n        self.max_steps = max_steps\n        self.pos_random_range = 0.05\n        self.width = width\n        self.height = height\n\n        self.model = mujoco.MjModel.from_xml_path(str(xml_path))\n        self.data = mujoco.MjData(self.model)\n\n        try:\n            self.renderer = mujoco.Renderer(self.model, height=height, width=width)\n        except Exception as exc:  # noqa: BLE001 - translate to an actionable error\n            raise RuntimeError(\n                \"Failed to create the MuJoCo GLFW/WGL renderer. \"\n                \"This is the usual hybrid-GPU / virtual-display crash point. \"\n                \"Please close remote-graphics tools (UU远程/GameViewer, spacedesk, \"\n                \"Parsec, Sunshine/Moonlight, virtual displays), make sure a real \"\n                \"monitor session is active, and verify the per-app GPU preference \"\n                \"for this python.exe is set to 'High performance'.\"\n            ) from exc\n\n        self.act_names = [\"Rotation\", \"Pitch\", \"Elbow\", \"Wrist_Pitch\", \"Wrist_Roll\"]\n        self.act_ids = [\n            mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, n)\n            for n in self.act_names\n        ]\n        self.mocap_id = self.model.body(\"target_mocap\").mocapid[0]\n\n        t_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, \"T_block\")\n        self.t_qpos_adr = self.model.jnt_qposadr[self.model.body_jntadr[t_body_id]]\n\n        # T_sign has no joint: its pose is a model field, so reset() can move it and\n        # mj_forward then makes the render AND the T_sign_anchor predicate follow from\n        # that one write. None = leave it exactly where the XML welded it (default\n        # protocol, byte-identical to before this argument existed).\n        self.sign_body = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, \"T_sign\")\n        self.sign_home_xy = self.model.body_pos[self.sign_body][:2].astype(np.float64).copy()\n        self.target_xy = None\n        if target_xy is not None:\n            xy = np.asarray(target_xy, dtype=np.float64).reshape(-1)\n            if xy.size != 2:\n                raise ValueError(f\"target_xy needs 2 values, got {xy.tolist()}\")\n            if np.linalg.norm(xy - self.sign_home_xy) > 0.15:\n                raise ValueError(\n                    f\"target_xy {xy.tolist()} is >150 mm from the authored pose \"\n                    f\"{self.sign_home_xy.tolist()}; refusing to invent an out-of-workspace goal\"\n                )\n            self.target_xy = xy\n\n        self.action_space = spaces.Box(\n            low=np.array([-1.0, -1.0], dtype=np.float32),\n            high=np.array([1.0, 1.0], dtype=np.float32),\n            dtype=np.float32,\n        )\n        self.observation_space = spaces.Dict(\n            {\n                \"cam_top\": spaces.Box(low=0, high=255, shape=(height, width, 3), dtype=np.uint8),\n                \"cam_side\": spaces.Box(low=0, high=255, shape=(height, width, 3), dtype=np.uint8),\n                **{\n                    name: spaces.Box(low=STATE_LOW, high=STATE_HIGH, shape=(), dtype=np.float32)\n                    for name in self.act_names\n                },\n            }\n        )\n\n        self.current_step = 0\n        self.key_id = 0\n        self._obs = None\n        self._closed = False"
+        },
+        {
+          "symbol": "PushT.get_observation",
+          "first_line": 116,
+          "last_line": 129,
+          "calls": [
+            "self.renderer.update_scene",
+            "self.renderer.render().copy",
+            "self.renderer.update_scene",
+            "self.renderer.render().copy",
+            "float",
+            "self.renderer.render",
+            "self.renderer.render",
+            "zip"
+          ],
+          "text": "    def get_observation(self):\n        self.renderer.update_scene(self.data, camera=\"top_view\")\n        img_top = self.renderer.render().copy()\n\n        self.renderer.update_scene(self.data, camera=\"side_view\")\n        img_side = self.renderer.render().copy()\n\n        state = {\n            name: float(self.data.qpos[jid])\n            for name, jid in zip(self.act_names, self.act_ids)\n        }\n\n        self._obs = {\"cam_top\": img_top, \"cam_side\": img_side, **state}\n        return self._obs"
+        },
+        {
+          "symbol": "PushT.reset",
+          "first_line": 132,
+          "last_line": 159,
+          "calls": [
+            "super().reset",
+            "mujoco.mj_resetDataKeyframe",
+            "self.np_random.uniform",
+            "mujoco.mj_forward",
+            "self.np_random.uniform",
+            "self.np_random.uniform",
+            "np.cos",
+            "np.sin",
+            "self.get_observation",
+            "super"
+          ],
+          "text": "    def reset(self, seed=None, options=None):\n        super().reset(seed=seed)\n\n        self.current_step = 0\n        mujoco.mj_resetDataKeyframe(self.model, self.data, self.key_id)\n\n        # Randomize T_block planar position (same distribution as upstream).\n        self.data.qpos[self.t_qpos_adr:self.t_qpos_adr + 2] = [\n            self.np_random.uniform(0.25 - self.pos_random_range, 0.25 + self.pos_random_range),\n            self.np_random.uniform(-self.pos_random_range, self.pos_random_range),\n        ]\n        self.data.qpos[self.t_qpos_adr + 2] = 0.01\n\n        # Randomize T_block yaw (quaternion around z).\n        rad = self.np_random.uniform(-0.5, 0.5)\n        self.data.qpos[self.t_qpos_adr + 3:self.t_qpos_adr + 7] = [\n            np.cos(rad), 0.0, 0.0, np.sin(rad)\n        ]\n\n        # Place the target sign. Writing the home xy back is a no-op, so the default\n        # protocol is untouched, and a shared env object recovers after a probe run.\n        # No np_random draw here: block randomization must stay seed-reproducible.\n        self.model.body_pos[self.sign_body][:2] = (\n            self.sign_home_xy if self.target_xy is None else self.target_xy\n        )\n\n        mujoco.mj_forward(self.model, self.data)\n        return self.get_observation(), {}"
+        },
+        {
+          "symbol": "PushT.close",
+          "first_line": 200,
+          "last_line": 211,
+          "calls": [
+            "super().close",
+            "getattr",
+            "self.renderer.close",
+            "super"
+          ],
+          "text": "    def close(self):\n        \"\"\"Release the MuJoCo GL context while the GLFW module is still alive.\"\"\"\n        if self._closed:\n            return\n        self._closed = True\n        if getattr(self, \"renderer\", None) is not None:\n            try:\n                self.renderer.close()\n            except Exception:  # noqa: BLE001 - best effort at shutdown\n                pass\n            self.renderer = None\n        return super().close()"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\mujoco\\renderer.py",
+      "sha256": "91f5bff15ea5ec7bf9939e88a64582bd4d00eee471adf386af635ea050cd0d86",
+      "methods": [
+        {
+          "symbol": "Renderer.__init__",
+          "first_line": 30,
+          "last_line": 97,
+          "calls": [
+            "_structs.MjvScene",
+            "_structs.MjvOption",
+            "_render.MjrRect",
+            "_render.MjrContext",
+            "_render.mjr_setBuffer",
+            "ValueError",
+            "ValueError",
+            "gl_context.GLContext",
+            "self._gl_context.make_current",
+            "f'\\nImage width {width} > framebuffer width {buffer_width}. Either reduce the image\\nwidth or specify a larger offscreen framebuffer in the model XML using the\\nclause:\\n<visual>\\n  <global offwidth=\"my_width\"/>\\n</visual>'.lstrip",
+            "f'\\nImage height {height} > framebuffer height {buffer_height}. Either reduce the\\nimage height or specify a larger offscreen framebuffer in the model XML using\\nthe clause:\\n<visual>\\n  <global offheight=\"my_height\"/>\\n</visual>'.lstrip"
+          ],
+          "text": "  def __init__(\n      self,\n      model: _structs.MjModel,\n      height: int = 240,\n      width: int = 320,\n      max_geom: int = 10000,\n      font_scale: _enums.mjtFontScale = _enums.mjtFontScale.mjFONTSCALE_150,\n  ) -> None:\n    \"\"\"Initializes a new `Renderer`.\n\n    Args:\n      model: an MjModel instance.\n      height: image height in pixels.\n      width: image width in pixels.\n      max_geom: Optional integer specifying the maximum number of geoms that can\n        be rendered in the same scene. If None this will be chosen automatically\n        based on the estimated maximum number of renderable geoms in the model.\n      font_scale: Optional enum specifying the font scale for text.\n\n    Raises:\n      ValueError: If `camera_id` is outside the valid range, or if `width` or\n        `height` exceed the dimensions of MuJoCo's offscreen framebuffer.\n    \"\"\"\n    buffer_width = model.vis.global_.offwidth\n    buffer_height = model.vis.global_.offheight\n    if width > buffer_width:\n      raise ValueError(f\"\"\"\nImage width {width} > framebuffer width {buffer_width}. Either reduce the image\nwidth or specify a larger offscreen framebuffer in the model XML using the\nclause:\n<visual>\n  <global offwidth=\"my_width\"/>\n</visual>\"\"\".lstrip())\n\n    if height > buffer_height:\n      raise ValueError(f\"\"\"\nImage height {height} > framebuffer height {buffer_height}. Either reduce the\nimage height or specify a larger offscreen framebuffer in the model XML using\nthe clause:\n<visual>\n  <global offheight=\"my_height\"/>\n</visual>\"\"\".lstrip())\n\n    self._width = width\n    self._height = height\n    self._model = model\n\n    self._scene = _structs.MjvScene(model=model, maxgeom=max_geom)\n    self._scene_option = _structs.MjvOption()\n\n    self._rect = _render.MjrRect(0, 0, self._width, self._height)\n\n    # Create render contexts.\n    # TODO(nimrod): Figure out why pytype doesn't like gl_context.GLContext\n    self._gl_context = None  # type: ignore\n    if gl_context.GLContext is not None:\n      self._gl_context = gl_context.GLContext(width, height)\n    if self._gl_context:\n      self._gl_context.make_current()\n    self._mjr_context = _render.MjrContext(model, font_scale.value)\n    _render.mjr_setBuffer(\n        _enums.mjtFramebuffer.mjFB_OFFSCREEN.value, self._mjr_context\n    )\n    self._mjr_context.readDepthMap = _enums.mjtDepthMap.mjDEPTH_ZEROFAR\n\n    # Default render flags.\n    self._depth_rendering = False\n    self._segmentation_rendering = False"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\mujoco\\glfw\\__init__.py",
+      "sha256": "584c79c72fd857343441cb79c8a8b32b4a39d19b0837ab59d6cb3722b31b1806",
+      "methods": [
+        {
+          "symbol": "GLContext.__init__",
+          "first_line": 23,
+          "last_line": 28,
+          "calls": [
+            "glfw.init",
+            "glfw.window_hint",
+            "glfw.create_window"
+          ],
+          "text": "  def __init__(self, max_width, max_height):\n    glfw.init()\n    glfw.window_hint(glfw.VISIBLE, 0)\n    self._context = glfw.create_window(width=max_width, height=max_height,\n                                       title='Invisible window', monitor=None,\n                                       share=None)"
+        },
+        {
+          "symbol": "GLContext.make_current",
+          "first_line": 30,
+          "last_line": 31,
+          "calls": [
+            "glfw.make_context_current"
+          ],
+          "text": "  def make_current(self):\n    glfw.make_context_current(self._context)"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\gymnasium\\core.py",
+      "sha256": "7aab6444435e0d404adc67475a44252ec7159bde912ea656cd72c219c43d222c",
+      "methods": []
+    },
+    {
+      "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\lerobot\\datasets\\lerobot_dataset.py",
+      "sha256": "e0930de3c1dac7aedec3458cdabc6f5838e61c020927de2f7fe41308bd639809",
+      "methods": [
+        {
+          "symbol": "LeRobotDatasetMetadata.__init__",
+          "first_line": 87,
+          "last_line": 113,
+          "calls": [
+            "Path",
+            "self.load_metadata",
+            "is_valid_version",
+            "(self.root / 'meta').mkdir",
+            "self.pull_from_repo",
+            "self.load_metadata",
+            "get_safe_version"
+          ],
+          "text": "    def __init__(\n        self,\n        repo_id: str,\n        root: str | Path | None = None,\n        revision: str | None = None,\n        force_cache_sync: bool = False,\n        metadata_buffer_size: int = 10,\n    ):\n        self.repo_id = repo_id\n        self.revision = revision if revision else CODEBASE_VERSION\n        self.root = Path(root) if root is not None else HF_LEROBOT_HOME / repo_id\n        self.writer = None\n        self.latest_episode = None\n        self.metadata_buffer: list[dict] = []\n        self.metadata_buffer_size = metadata_buffer_size\n\n        try:\n            if force_cache_sync:\n                raise FileNotFoundError\n            self.load_metadata()\n        except (FileNotFoundError, NotADirectoryError):\n            if is_valid_version(self.revision):\n                self.revision = get_safe_version(self.repo_id, self.revision)\n\n            (self.root / \"meta\").mkdir(exist_ok=True, parents=True)\n            self.pull_from_repo(allow_patterns=\"meta/\")\n            self.load_metadata()"
+        },
+        {
+          "symbol": "LeRobotDatasetMetadata.load_metadata",
+          "first_line": 163,
+          "last_line": 169,
+          "calls": [
+            "load_info",
+            "check_version_compatibility",
+            "load_tasks",
+            "load_subtasks",
+            "load_episodes",
+            "load_stats"
+          ],
+          "text": "    def load_metadata(self):\n        self.info = load_info(self.root)\n        check_version_compatibility(self.repo_id, self._version, CODEBASE_VERSION)\n        self.tasks = load_tasks(self.root)\n        self.subtasks = load_subtasks(self.root)\n        self.episodes = load_episodes(self.root)\n        self.stats = load_stats(self.root)"
+        }
+      ]
+    }
+  ],
+  "local_backbone_cache_already_present": true,
+  "local_metadata_present": true,
+  "scope": "Torch/library imports and metadata/cache byte checks are not neural model construction/loading. Runtime guards additionally forbid reset/step/mj_forward/model init/load/forward and out-of-getter renders."
+}

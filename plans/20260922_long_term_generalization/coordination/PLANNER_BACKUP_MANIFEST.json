@@ -1,0 +1,29 @@
+{
+  "kind": "exact_planner_document_backup_list_not_runtime_state",
+  "files": {
+    "docs/RESEARCH_COLLABORATION.md": "2fd90af10c5a80d4740dfe350b881c8431549769cb966e69d87fc6162c60ea36",
+    "plans/20260922_long_term_generalization/coordination/C001_FEASIBILITY_v1.md": "f58d6d4c732e600998040a4c26a43e675f1651edd14ea8a0b67d141555816149",
+    "plans/20260922_long_term_generalization/coordination/C001_DECISION_v1.md": "0a35d21bb1597dce9dfe4f02589480de982bac41e6c1cf9996600875a7146806",
+    "plans/20260922_long_term_generalization/coordination/C002_IMPLEMENTATION_v1.md": "8eb22c31f03e8589b3526f7377df19c7512a85a4935c80090bb1e03ebc439790",
+    "plans/20260922_long_term_generalization/coordination/INTEGRATION_EVIDENCE_20261016.md": "6128c5ba6e58d11bba759f001b492fc296e5d54d502bf4280f55fa1cde3c8d39",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/manifest.json": "d0e0bb0902bea95e0a47760025d9829a7d64f4527fb1ed4c7432922e664c88b4",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/prompt.md": "bbcc640da69897298d10d9d58f11bb7c34718541efe42702e2829b66cb95554f",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/DELIVERY_ATTEMPT.json": "f5a17d2a3db71ecebfe600a039ab74f04d6fe44f86b55b11e37f28dd153a5ee0",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/DELIVERY_CONFIRMED.json": "515fe300c41b4754ed9a70c608df1eaab72a3dcb37b17c5ff2fe7e75156e345b",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/COMPLETION_SIGNAL.json": "c7d369fb0cb17f241c908e6f5439434db191170f71c9b08389564e14cb8de9eb",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/browser_response.txt": "45e6ed248b6f1fa0ef1c6aa8ba9c65cce041e18886e1f8bad31cacb3a8c1da2c",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/response.md": "45e6ed248b6f1fa0ef1c6aa8ba9c65cce041e18886e1f8bad31cacb3a8c1da2c",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/capture.json": "14cda55405747d5f8871670fe1f01b86e3a868118d49ee1ab213fb39d21f0628",
+    "webhelp/chatgpt_review/l1_three_role_workflow_review_20261016_v1/LOCAL_REVIEW.md": "e1e9a6b98a7606f1e9c6c138f411004e6fb1447e07873231e4a180a9c8190e0b"
+  },
+  "include_manifest_itself": true,
+  "git_writer": "executor_01a1425a-d16e-7612-a366-4d9ce6d6d060",
+  "authorization": "User project private checkpoint authorization; three-role coordination request",
+  "excluded": [
+    "research source edits",
+    "raw data",
+    "model weights",
+    "unrelated workspace changes"
+  ],
+  "verification": "C001 report+bindings hashes match; web capture integrity previously verified; reviewed input files unchanged"
+}

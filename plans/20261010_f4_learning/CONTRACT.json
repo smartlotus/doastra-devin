@@ -1,0 +1,74 @@
+{
+  "schema": "f4-execution-aligned-learning-v1",
+  "phase": "F4_P0_P1_PREPARED",
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\f4_learning_20261010",
+  "runtime_sources": {
+    "research\\f4_learning\\config.py": "a8707f43d94ff8b532a84d58a81343fbc73954fac2fb40ae8e11a2a7e12e2884",
+    "research\\f4_learning\\control.py": "a3c86d3b0a4fc0f1a82818ddc3838c26c2dbbfae64945aac1b1b9fbf700baa37",
+    "research\\f4_learning\\dense_cache.py": "e32b0c26d3f12e8ec264e508a4991585c1144b7c3641bdef6972a53f9a6d3391",
+    "research\\f4_learning\\evaluate.py": "de9e5754344d6c3b4ffc43b33cf9603f2e675da04ee503f0a8b1f3e262f706ba",
+    "research\\f4_learning\\loss.py": "0a0cae9af80dbda6118edac8b97704253ddcbec26f81baf4011cb06b75441842",
+    "research\\f4_learning\\monitor.py": "35bb8de5680ce2ae7cf4405d1773190ef1ce7b28f7dddf7243f643e0db951ce1",
+    "research\\f4_learning\\train.py": "dcd23f5029811b48bd1f767daf04472642c340f98901ae6194590a3f48251b9f",
+    "research\\f4_learning\\__init__.py": "06dda2963d0ec388fd09d5129b345262ce597126814a34d0799aefc5ce9de5b8",
+    "operations\\f4_learning\\entry.ps1": "d6b75a606e1108d2d7c9d82f958bbd8fc8de871d5803a614f12f715b673ecd43",
+    "准备F4执行对齐学习试点.bat": "54521691885af392f6f8b10d9d6826463f6313fa469868e863b9806e58c2ec07",
+    "发车F4执行对齐学习试点.bat": "58be4951977076eca3b2e8d5b3fe8ba4941007195e5392dbbd59022971fbdee9",
+    "恢复F4执行对齐学习试点.bat": "f9aa1b75feabda6be0230e0e7d35056280d8f7eb490c939819da536aedcaf50c",
+    "暂停F4执行对齐学习试点.bat": "b495d62e5701c126b24ea7ca58c9f8babe623556926f58234768bf0cba900d6d",
+    "监控F4执行对齐学习试点.bat": "2cad157b922b0ced4e4c619b51fac46fd5e856988a41fbd00c41ae579749f3b9"
+  },
+  "source_f3_contract": "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261010_ensemble_split\\CONTRACT.json",
+  "source_teacher_split": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\FTE_SPLIT.json",
+  "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\rbc_teacher_rollouts_20261006\\TEACHER_ROLLOUT_RECEIPT.json",
+  "action_stats": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\ACTION_STATS.json",
+  "fte_bridge": {
+    "head": {
+      "hidden": 256
+    },
+    "train_updates": 3000,
+    "horizon": 6
+  },
+  "train": {
+    "updates": 3000,
+    "batch": 64,
+    "head_lr": 0.0003,
+    "beta": 0.02,
+    "decay": 0.01,
+    "execution_lambda": 1.0,
+    "checkpoint_every": 100
+  },
+  "caps": {
+    "cache_hours": 2.0,
+    "train_hours": 0.5,
+    "evaluation_hours": 3.0
+  },
+  "evaluation": {
+    "new_base_seed": 20287001,
+    "max_probe": 900,
+    "states": 20,
+    "models": 8,
+    "episodes": 200,
+    "modes": [
+      "h6",
+      "h1_te"
+    ]
+  },
+  "dense_cache": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\f4_learning_20261010\\dense_cache",
+  "arms": [
+    "uniform_dense",
+    "execution_aligned"
+  ],
+  "seeds": [
+    6101,
+    6102
+  ],
+  "inputs": {
+    "f3_contract": "1a946a7cc9bc8dad5eb1576dd0b5bda1dcd0ab6bfc2d3e22fabb8f0270606014",
+    "split": "07d4456aeab24700d4ab1ec0dd8373d6cf88df5083db9272d538ab88491f065b",
+    "action_stats": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "receipt": "e3432d23d580d50159e69c31636b356c71fc902f3602c80b04bbd629d570cef2"
+  },
+  "scientific_scope": "training-stage test of execution-aligned supervision; no novelty, no independent confirmation, no robot",
+  "digest": "032c347fc30ac37a9061940c5697fb79299c444ef4c9bc764130056e003677df"
+}

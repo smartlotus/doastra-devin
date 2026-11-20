@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SYNTHETIC_FULL_PACKET_ACTUAL_WORKER_READER",
+  "actual_reader": {
+    "status": "PASS_ACTUAL_FIXED_WORKER_INPUT_READER",
+    "outer_contract_id": "6b248ae3c93a6185fbd4571ebd579abcc2338f4d2b5f8e4403d6525fd1bba9bc",
+    "data_contract_id": "3c746f5114303fde54f0ef947c9d2f11b77820bffc4bd6578c00820dcf38d1ac",
+    "model_updates": 0,
+    "CUDA_qualification": false,
+    "budget_frozen": false
+  },
+  "synthetic_rows": 129,
+  "legal_train_fixture_rows": 120,
+  "synthetic_validation_rows": 9,
+  "feature_files": 516,
+  "corruption_rejected_before_model": true,
+  "production_fixture_promotion_refused": true,
+  "temporary_fixture_deleted": true,
+  "actual_expert_data_exported": 0,
+  "training_updates": 0,
+  "VM_allocations": 0,
+  "native_calls": 0,
+  "budget_frozen": false,
+  "elapsed_seconds": 9.5
+}

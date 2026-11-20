@@ -1,0 +1,58 @@
+{
+  "schema": "ab-a-next-cpu-audit-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a1_population_20261112_001",
+  "ref": "lotus30/doastra-ab-a-next-a1-audit-20261112-001",
+  "purpose": "Outcome-independent read of all 288 A03 journals and all 32 A04 slots, including 60 branch journals",
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-mechanism-20261111-001/1",
+    "lotus30/doastra-ab-a-mechanism-20261111-002/1",
+    "lotus30/doastra-ab-a-mechanism-20261111-003/1",
+    "lotus30/doastra-ab-a-mechanism-20261111-004/1",
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 1800,
+  "audit_cpu_seconds_cap": 900,
+  "cap_is_measured_completion_estimate": false,
+  "new_native_controls_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "new_model_loads_cap": 0,
+  "inputs": {
+    "archive_count": 5,
+    "member_count": 667,
+    "compressed_bytes": 681571121,
+    "lock_sha256": "8f69a6d336a1ec8825a7b3210cf2fe74bda7dec08421f6456319c9aa9b1dc811",
+    "pins_sha256": "3b8f3e4b4b96946a7afb1fd82201b77971427973a90c6e3abb90174adaa9c343"
+  },
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 149846,
+    "sha256": "e9a954734e18d5c70a4658983839d4cd3bb1cb2e8a9f4d8423944796f4a09e64"
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 16075,
+    "sha256": "7efa146a2d4dae5f874a937d1b8bbab944ba1a89ead4e27cf7d577b3192d078b"
+  },
+  "result_limits": {
+    "individual_json_bytes": 262144,
+    "total_host_download_bytes": 1572864,
+    "local_archive_download_allowed": false
+  },
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "route": "Existing cloud-to-cloud publisher; fresh run binding required after explicit approval",
+    "acceptance": "Exact provider file ID, archive manifest, byte count and full byte SHA-256 readback"
+  },
+  "stop_and_reconcile": "On partial/failure retain this run and costs. Never resubmit automatically or replay source science.",
+  "owner": "Root only: submission, archive transfer, durable acceptance and host collection",
+  "authorization_required": "AB11.12 README common-gate item 5 and A executor section 0 exclude new provider mutation. Request explicit CPU audit plus Drive archive approval.",
+  "automatic_replay": false
+}

@@ -1,0 +1,7 @@
+# N29: coupled-goal teacher reachability
+
+N28 closed the single initial-block hypothesis after four oracle-assisted failures. N29 tests one fixed state only: candidate6102/reset20292018 at H6 boundary870, where yaw is already below5 degrees but distance is53.06mm. The original N28 trajectory has130 actions remaining to step1000. Its history includes the archived teacher block at600 and later student actions; it is retained as a development diagnostic anchor.
+
+Before teacher outcomes, replay the saved history and capture genuine RGB/joints/full physical state at870. Then run one original DDPM100 teacher continuation for at most130 actions, raw16[1:7] labels, fixed absolute-step seeds and at most42 cumulative attempts (22 planned plus20 replay allowance). Zero training, new reset selection, student inference, horizon extension or additional teacher seed. Cache completed logical queries only after full physical/joint/input checksum checks. Elapsed time is advisory; manual STOP, fixed action/query counts and exact run identity remain authoritative.
+
+Register `coupled_reference_recovery_demonstrated` only on complete healthy simultaneous success by step1000; a healthy timeout is `bounded_coupled_recovery_not_demonstrated`. Missing or invalid work is technical, not a policy failure. This result is a bounded known-state teacher diagnostic, not student learning, independent confirmation or novelty. No CubePlace/P2 or recurring scheduler.

@@ -1,0 +1,20 @@
+{
+  "status": "PASS_READONLY_SEED_SCAN_WITH_LIMITS",
+  "generated_utc": "2026-10-15T02:20:00Z",
+  "scan_roots": ["runs", "reports", "plans"],
+  "file_filter": "JSON files at or below 20 MB; numeric fields whose key contains seed or reset and whose value is an 8-digit integer",
+  "numeric_occurrences": 24370,
+  "distinct_values": 1067,
+  "min_value": 10315974,
+  "max_value": 99932692,
+  "known_overlaps": {
+    "20278001_20278025": [20278001,20278002,20278003,20278004,20278005,20278006,20278007,20278008,20278009,20278010,20278011,20278012,20278013,20278014,20278015,20278016,20278017,20278018,20278019,20278020,20278021,20278022,20278023,20278024,20278025],
+    "20300005_20300014": [20300005,20300006,20300007,20300008,20300009,20300010,20300011,20300012,20300013,20300014],
+    "20320001_20320029": [20320001,20320002,20320003,20320004,20320005,20320006,20320007,20320008,20320009,20320010,20320011,20320012,20320013,20320014,20320015,20320016,20320017,20320018,20320019,20320020,20320021,20320022,20320023,20320024,20320025,20320026,20320027,20320028,20320029],
+    "20330001_20330024": [20330001,20330002,20330003,20330004,20330005,20330006,20330007,20330008,20330009,20330010,20330011,20330012,20330013,20330014,20330015,20330016]
+  },
+  "interpretation": "The scan identifies planned and recorded seed values, not a complete authoritative registry of every attempted reset. Common candidate intervals are already present in project plans or evidence and cannot be selected by guesswork. A future confirmation pool needs a contract-bound registry check against all relevant manifests before freeze.",
+  "new_resets": 0,
+  "training": 0,
+  "scope": "read-only planning audit; no simulation, model forward, teacher query or training"
+}

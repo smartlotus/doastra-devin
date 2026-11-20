@@ -1,0 +1,83 @@
+{
+ "coverage_gate": {
+  "status": "PASS",
+  "train_dx_moving_fraction": 0.07663551401869159
+ },
+ "dataset": "datasets/c3_x_offset_20260924_001",
+ "dataset_bundle_file_sha256": "002b80a3c7b18523b0fce0b9f7e3ce1b9cd962730a83f2efb227c031eee9a6bd",
+ "dataset_bundle_sha256": "55da9c09724a480ca7727d5e08fe4439842fb06fb7602cb1518c8ff26b1dd7aa",
+ "expected_stages": [
+  "train",
+  "baseline",
+  "evaluate",
+  "compare"
+ ],
+ "frozen_at_local": "2026-09-24",
+ "gpu": {
+  "device": "cuda",
+  "guard": "require_dedicated_gpu fails closed unless torch resolves the NVIDIA dGPU"
+ },
+ "n9_state_checked": false,
+ "plan": "configs/c3_r1_plan_20260925_001.json",
+ "purpose": "development_only",
+ "schema_version": "c3-r1-contract-freeze-v1",
+ "seed_audit": {
+  "data_seeds_reused_from": "c3_x_offset_20260924_001 (875120-875139)",
+  "home_seeds": [
+   875300,
+   875301,
+   875302,
+   875303
+  ],
+  "new_seed_count": 0,
+  "note": "seeds are deliberately reused for a single-factor contrast; not an independent confirmation",
+  "sampler_seed": 875202,
+  "training_seed": 875201
+ },
+ "sha256": {
+  "Start_C3_R1_Contract.bat": "5b6697c9ad1d89e5d5b40ed522300415a05364efed4dd245b45b183c4e5adecb",
+  "configs/c3_home_collect_20260924_001.json": "59c2681c02e0bbd1f5812c4132ab2d8404891f3d7fa0c97661b6d8c8f663bd76",
+  "configs/c3_home_freeze_20260924_001.json": "6c8f3abe77459d23faf3930b6e127c6d6c82baac48e1c9a3c7d3bc3ce05740a3",
+  "configs/c3_home_pilot_20260924_001.json": "23ff982f0c390d200b9efc5e9e21135a4ed9d2f971a8e2146e17434b8904fc71",
+  "configs/c3_home_train_20260924_001.json": "a05de5bb367434ff2b3bb9b27859e8c29ab62c6b5b978ddffa5b0ca4704ea5c6",
+  "configs/c3_r1_collect_20260925_001.json": "086f298393c220268a9f679215d45c3ad0616e89cf76a9222564b63326ef3a4f",
+  "configs/c3_r1_plan_20260925_001.json": "0a8615e71c55a138a22a0543cd5aba045f42de7065b38f144e4f7df6f6b8bc0f",
+  "configs/c3_r1_train_20260925_001.json": "d97a5b89308af4b1b7bab92a7bb263b744afd10f1777c65ad1425ec3f1128c8f",
+  "configs/r1_estimator_calibration_20260924.json": "4c30cb679b2419c9366ac1e765c8e0ac89fea803e1cc395e7fee4875aba57698",
+  "pyproject.toml": "a2788c2f1d374efb403ae328494061e4463a14b1ded6ad06ab033940e3d5ffa7",
+  "reports/r1_contract_20260924/estimator_001/ESTIMATOR_GATE.json": "719527f7b0fb69c89dcf60d9544a1efb04baa45144d5e61505ab84be8fd5b983",
+  "requirements.lock": "2001dc625df67bc949809a118f099e447d35971181795172e728fc001e4b670a",
+  "scripts/calibrate_r1_estimator.py": "f4f1d14d1a94b8735a03f724c84833b4346bfd7078ff556013c70ad08fa7257d",
+  "scripts/freeze_r1_contract.py": "012554e5f4d2c51dc2919321662542eb97205d994668527f16a9d785e4598f33",
+  "scripts/run.ps1": "099c8b96bb60cb021821753914272a43e095452382c2db755713496d98d40deb",
+  "scripts/worker.ps1": "4fc22b31aae3172f6a1fa17050f3aaa59d0facf691f5895c2e3ecb22250a9ff4",
+  "src/manipulation_lab/__init__.py": "4fa91cea1cd2026bba6974ba66d98803ddd46e62663120bd358bf50dc09336f7",
+  "src/manipulation_lab/__main__.py": "ed989db565bac6023b61419020d295a9c6a8591103720f82483d46c0347145a7",
+  "src/manipulation_lab/budget.py": "04d4182d68e93d52b9b6dddcc981e25a983406605ccdf79081d93f8ab52cae8b",
+  "src/manipulation_lab/c3_home_report.py": "b781cbf0bd05ed84ab8d4001cbb2f300f82ffbadd8d06746307cfa73df55cd84",
+  "src/manipulation_lab/c3_pilot.py": "560c709439cdbcc0c597049708cfc304f3276f95345be7121bf180ae3ffd67b5",
+  "src/manipulation_lab/dataset.py": "76533a77ae26b76c5bd5c7cc0eb8d87bf392d9ccac470e7a1db4218d40fe32d3",
+  "src/manipulation_lab/env.py": "7d473590fa0706496b1a5e23b49a00f18f4f2497d603ce0c3e9fc26b65b4f737",
+  "src/manipulation_lab/estimates.py": "afa8f0763014aedf44f75107486b81c635184bfd6e19866298c7cfac0f2a223f",
+  "src/manipulation_lab/evaluation.py": "9d5b060746b327481d629dde2ededc26ec7a50648aca91fd1a7033d2e30ee0cc",
+  "src/manipulation_lab/expert.py": "86bb48544a72cd4ce76564fd9b704de6c4c51bc899b836be7832717cc1105238",
+  "src/manipulation_lab/learning.py": "821842757d88ecbd47d483ceb416cf7033d792e2f6be1482308dbd264fa12db2",
+  "src/manipulation_lab/operator.py": "70324af64f848cb340d51a9314442775583a0fc983df8bc05d892a096ee2d2d9",
+  "src/manipulation_lab/preview.py": "b4f942cb849a6beaded5eaf31ae68a5b208e804d981cd5c0a74ede2b8637a16e",
+  "src/manipulation_lab/r1_estimator.py": "3bc7bef350867bb7d421d3a3895dec28aac60c1b698b38067eef104247b44dc5",
+  "src/manipulation_lab/r1_pilot.py": "305f1cc6d59b16e487fed900bd2607a170da44c33207ac54f9bddfb37e9456c0",
+  "src/manipulation_lab/runner.py": "5174835755aa4eb9ebeda4d7fecc2a30ea705e37cee3c00e87492f0eed614417",
+  "src/manipulation_lab/runtime.py": "221d2965863e72bfce3bbfe027d646c41541740ec2f014f394bead76a07133b9",
+  "src/manipulation_lab/specs.py": "2046ab26ef46c4034c7f8ad073a99faa48916fa6370cf01ae68a61e9ab993e57",
+  "src/manipulation_lab/storage.py": "2b9d76f51b2871d1215e6ea547320a3b6faef69ab0755ab3ad41aa27d7e0771d",
+  "src/manipulation_lab/telemetry.py": "7840216aa2228a8139ab9aa505d3fa1b4e9886bd62119524b97cb5a0d205fec1",
+  "src/manipulation_lab/tui.py": "ea2debdccf5c419ba1a8ab923e715236ba37a13cd393f32663545d6f2637e089"
+ },
+ "single_factor_contract": {
+  "access": "simulator_geometry",
+  "changed": "observation.task_reference (goal_position_v1)",
+  "unchanged": "data, split, model, optimiser, seeds, home resets"
+ },
+ "spatial_permitted": false,
+ "status": "PREPARED_NOT_LAUNCHED"
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "ab-a-next-scoped-candidate-proposal-v1",
+  "run_id": "ab_a_next_a2_scoped_candidates_20261116_001",
+  "ref": "lotus30/doastra-ab-a-a2-scoped-candidates-20261116-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "session_timeout_seconds": 720,
+  "purpose": "Materialize and screen 320 prospective roots once without any task outcome",
+  "dataset_sources": [
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1",
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-next-a2-catalog-legacy-20261114-001/1",
+    "lotus30/doastra-ab-a-a2-capture-projection-20261116-001/1",
+    "lotus30/doastra-ab-a-next-a2-rng-source-20261113-001/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/scoped_candidate_cpu.py",
+    "bytes": 7200,
+    "sha256": "1cda7324a052573c5590aecd54a4b9f01167e3c164a8a3f902e64528d8bded7d"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/scoped_candidate_cpu.py",
+      "bytes": 7200,
+      "sha256": "1cda7324a052573c5590aecd54a4b9f01167e3c164a8a3f902e64528d8bded7d"
+    },
+    {
+      "path": "research/ab_a_next/scoped_candidate_worker.py",
+      "bytes": 2979,
+      "sha256": "e4bb144a2dc5a73b9e7662559fd599ed8a80c7df502986bb45de98a7274b0d92"
+    },
+    {
+      "path": "research/ab_a_next/native_reset_worker.py",
+      "bytes": 10985,
+      "sha256": "0f0bad81806eba6629a68022dbb14f014ad572c7fcbd4a193c606c7f2176e74b"
+    },
+    {
+      "path": "research/ab_a_next/native_reset_cpu.py",
+      "bytes": 16444,
+      "sha256": "3eee1e231956a856ee4d774352360460332cebfcf8744ead7d969ea07e32b304"
+    },
+    {
+      "path": "research/ab_a_next/frozen_rng_cpu.py",
+      "bytes": 9366,
+      "sha256": "78ba623109900771098ca26850a91d1b021e23fefc212079c3ddae615d9b2480"
+    },
+    {
+      "path": "research/ab_a_next/frozen_rng_worker.py",
+      "bytes": 6205,
+      "sha256": "8cbc7b623d8018a31a5bb4481c241f020814bdf29f1fa70c48c34427bf82fe16"
+    },
+    {
+      "path": "research/ab_a_next/reset_configuration_cpu.py",
+      "bytes": 9971,
+      "sha256": "d1597e355d3916cde7e3f684887f4598156feb14eaecda9413314d26869075e2"
+    },
+    {
+      "path": "research/ab_a_next/prospective_admission.py",
+      "bytes": 18239,
+      "sha256": "4f80063e34796b712bcd8c4090266853f96d5d704cfad5ff420e1cc5a0316e47"
+    },
+    {
+      "path": "research/ab_a_next/scoped_admission.py",
+      "bytes": 7326,
+      "sha256": "5a7b1bc010ce14e2267a7318b13192f9056e638de8371289f6f1050e59392e44"
+    },
+    {
+      "path": "research/ab_a_next/scoped_candidate_ci_transfer.py",
+      "bytes": 4364,
+      "sha256": "caaec3c002137518f86cdc846552f284f2653828b27c2c742e78c94547f0fdb5"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_CONTRACT_DRAFT_001.json",
+      "bytes": 3554,
+      "sha256": "b4e90c90d22d7322fd6019fe81252eae780638cd3709a6ab40f4d1365dfde429"
+    }
+  ],
+  "compact_result_names": [
+    "CANDIDATE_AUDIT.json"
+  ],
+  "inputs": {
+    "pins_sha256": "5b311fb5f1adf12ebea741f6e3257f48a4755a325f623c2ea94ac6e82bb602b8"
+  },
+  "notebook": {
+    "bytes": 132707,
+    "sha256": "b0dee616b0082b725a4024564c51279dfe30613f69295720b04a37dbdcbe79e6"
+  },
+  "transfer_worker": "research/ab_a_next/scoped_candidate_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3",
+      "cloud_name": "ab_a_profile_base.py"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "host_download_bytes_cap": 131072,
+  "native_api_calls_cap": 662,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "automatic_replay": false
+}

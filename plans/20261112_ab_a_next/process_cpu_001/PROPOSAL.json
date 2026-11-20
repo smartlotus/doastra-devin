@@ -1,0 +1,80 @@
+{
+  "schema": "ab-a-next-cpu-process-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_process_20261113_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-process-20261113-001",
+  "purpose": "Actual cloud OS/source gate on three disposable CPU-only processes;serialized fixture continuation,duplicate refusal,source mismatch refusal and expected child failure retention",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 120,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [],
+  "inputs": {
+    "pins_sha256": "ed1ddce919cc2161e319ec10a7c688c70aabb0d05667e02d4f0c9e4e09ba52ae",
+    "archive_count": 0,
+    "member_count": 0
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/process_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/process_cpu_001/source/qualification_process.py",
+      "bytes": 9054,
+      "sha256": "69256043b9e0b44225341251e5f0c4df5976d369ef3885281cd3d0f98c35f3b2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/process_cpu_001/source/process_cpu_rehearsal.py",
+      "bytes": 3275,
+      "sha256": "b9f18a2b86f2f979c901d4c64d58685cac9888c83559ccea37e40a9810a9bb12"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/process_cpu_001/source/process_fixture_entry.py",
+      "bytes": 295,
+      "sha256": "5262b456075f7495779fc269fdb7e9f6bcddb6fcacfe60c29fd7a0baf3ea3cd1"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 48472,
+    "sha256": "2ac2259e99398285b5cf34b110781f39a3d06e78cca09a7d7a550b15dfe60e11"
+  },
+  "compact_result_names": [
+    "PROCESS_REHEARSAL.json"
+  ],
+  "transfer_worker": "research/ab_a_next/process_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 262144,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

@@ -1,0 +1,17 @@
+# Direct-prior reassessment for the AB11.12 full-prefix question
+
+State NOVELTY_REVIEWED. Candidate disposition DISTINCT_TESTABLE_CANDIDATE within the five pinned sources.
+
+| Prior | Question / input | Timing / supervision / query cost | Established overlap | Remaining combined difference | Source locations |
+|---|---|---|---|---|---|
+| PACE v4 | Choose execution boundary of the current chunk. Decoded motion-speed profile and train-demo calibration | After query; chosen prefix schedules next query. Calibration without paired task-outcome labels. One base call per chosen boundary plus selector | Motion phase and execution scheduling | No same-cut old-tail/new-prefix complete-task paired supervision | PDF pp4-5 section3.2-3.3; p8 section4.4; p16 AppB.2; p20 AppD.2 |
+| BCP v1 | Choose ordered horizon of a new chunk. Visual-language tokens, predicted chunk and flow velocity | Replanning boundary; execute prefix and query again. Trajectory GRPO with fixed-horizon reference and efficiency reward. Reused base features; base calls depend on horizon | Frozen base and learned continuation | No restored-cut old/new sequence intervention with paired outcome supervision | PDF pp3-4 section3/Fig2; p6 Table4; p11 runtime appendix |
+| RDE v1 | Select temporally aligned prediction from a sampled observation lag. Historical observation, lag and aligned action lane | Fresh inference at each simulation control. Frozen base without adoption-label training. One inference per control; hardware experiment adds common delay | Aligned stale predictions and implicit ensemble | No persistent complete-sequence choice with paired restored-cut labels | PDF pp10-12 section5-6; pp24-26 AppA.5; p26 AppB.1 |
+| DEHP v2 | Choose execution length of the new chunk. Current observation and complete predicted chunk | Chunk boundary; prefix execution then discard suffix. Chunk-level PPO with elapsed-time discounting and state critic. Additional head; selected horizon controls calls | State-dependent horizon on frozen base | No two-plan restored-cut paired complete-task supervision | PDF pp4-6 section3/Eq1,5-8; p10 image-policy limitation |
+| TAS v2 | Choose an aligned temporal candidate action. Observation, entire candidate set and per-candidate embeddings | Per-control selection; same-chunk continuation is supported. Online PPO with sparse success and successor coherence. Per-control base prediction plus selector and RL | Learned historical/current selection, alignment and old-plan coherence | No enforced complete-tail/prefix intervention with restored-cut paired supervision | PDF pp3-4 IV-A/B and Eq1-5; p5 V-A; pp7-8 V-E/SAME-NEWER-OLDER |
+
+The estimator still needs an explicit intervention end, tail-exhaustion rule and treatment of paid opportunities that occur during complete execution. Those are open draft-contract choices.
+
+The four existing primary PDFs and the pinned PACE subset were independently rehashed and read. Root retrieved the versioned TAS PDF, then the independent reviewer rehashed and read its method and caching sections. All five PDF identities are recorded in SOURCE_MANIFEST.json.
+
+Primary TAS source https://arxiv.org/pdf/2511.04421v2. Its SAME/NEWER/OLDER analysis and successor-coherence objective establish continuation of the old originating chunk. The candidate distinction concerns the combined sequence intervention and paired supervision design.

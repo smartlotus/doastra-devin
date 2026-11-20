@@ -1,0 +1,52 @@
+{
+  "status": "CAN_SOURCE_SELECTION_AND_DATA_INTERFACE_LOCAL_PASS_NATIVE_UNQUALIFIED",
+  "observed_at_utc": "2026-10-20T14:56:13.179627+00:00",
+  "actual_source_preparation": {
+    "status": "SOURCE_AND_NESTED_SELECTION_PREPARED_VISUAL_UNQUALIFIED",
+    "contract_id": "48f602845b0a45b6c4a8135fa12baf7ecc76a2119de142cac0d42c03a72c8992",
+    "raw_sha256": "86961df85af1b9c6b9d4182a3755a8a4db6d0660cd550e45cca1f7accdb6d73d",
+    "raw_bytes": 64932974,
+    "official_train": 180,
+    "official_validation": 20,
+    "base45": 45,
+    "raw_actions": 23207,
+    "train_actions": 20883,
+    "valid_actions": 2324,
+    "base45_action_rows": 5197,
+    "qualified_visual_episodes": 0,
+    "elapsed_s": 0.2970000000004802,
+    "model_constructions": 0,
+    "optimizer_updates": 0,
+    "physics": 0,
+    "renders": 0,
+    "raw_observation_conversion": false,
+    "normalization_fitted": false,
+    "license": "Repository MIT declaration inherited; asset redistribution scope remainsUNKNOWN; no source upload"
+  },
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_can_data.py --basetemp verification/can_shared_stats_tests_20261020",
+    "passed": 12,
+    "elapsed_s": 4.75,
+    "scope": "Actual prepared mask/count metadata plus synthetic legal arrays for lazy batch/actionpadding/timing/receipt/hiddenfeatures/stats45shared/leakage rejection; no nativeCan or model"
+  },
+  "source_sha256": {
+    "can_unit/contract.py": "e2578a7d0d455310e5472c9eb99e6e94ae8ff49000affde247eecfcc68c3399d",
+    "can_unit/dataset.py": "02aa8ad3d3a7df44ff3b4591580774594f46fd0fb62e9c22a912f33f4ac5714c",
+    "can_unit/prepare.py": "48e1b79f36b5bdcffa2091c37e6dca0c8b81351a2ca26a5a86e377e7fa76c206",
+    "can_unit/__init__.py": "821bc00fa4e4d741a50eeccd12c035143e32172ead2cb4221c1bc7224028be80"
+  },
+  "actual_visual_qualified_episodes": 0,
+  "can_training_worker": false,
+  "global_environment_modified": false,
+  "h5py_observation": "DefaultPythonimportfailedNumPyABI;existingh5dumpread-onlyfallbacksucceeded;noinstall",
+  "blocked_fields": [
+    "ActualRGB/proprio/actionnativequalification",
+    "Qualified20Hz7Dactiontophysicalalignment",
+    "Actualcameraframesandqextraction",
+    "Physicalinitialstate/splitindependence",
+    "FrozenCanACTrecipe/batch/updates/seeds/endpoints/budget"
+  ],
+  "old_can_closed_unknown_replayed": false,
+  "cloud_vm_allocated": false,
+  "model_optimizer_physics_render_calls": 0
+}

@@ -1,0 +1,39 @@
+{
+  "status": "EXISTING_ASSETS_REFERENCED_NO_INSTALL_OR_DOWNLOAD",
+  "environment_archive": {
+    "archive": "/content/drive/MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_461a04f0.tar",
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+    "bytes": 4531578880,
+    "contract_id": "33fd64f0cedd5373a166366f9cc96e1e1f38085cbc528697da515fbc31783440",
+    "status": "COMMITTED_READ_BACK_THROUGH_DRIVE_MOUNT"
+  },
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "lerobot": "0.4.4",
+    "numpy": "2.2.6",
+    "pillow": "11.3.0",
+    "safetensors": "0.6.2"
+  },
+  "environment_evidence_scope": "Existing ACT environment archive/mount-readback; mainline MIN new run not qualified",
+  "actual_source_refs": {
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/ENVIRONMENT_ACCEPTANCE_20261020.json": {
+      "sha256": "cc24af481a9c1e078786f8c833c0a831355bf240b0bc1b072e182aca10840181"
+    },
+    "plans/project_review_merged_20261021/MINIMAL_TRAINING_LOOP.md": {
+      "sha256": "6c35157b3e97deb97506426f722e960cace441403cab5a103ed5c44457f2f8e3"
+    },
+    "research/pusht_act_pool_20261021/portable_unit/vendor_act.py": {
+      "sha256": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d"
+    },
+    "research/pusht_act_pool_20261021/portable_unit/state.py": {
+      "sha256": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e"
+    },
+    "reports/mainline_input_ready_20261021/REAL_SAMPLE_PROVIDER_READBACK.json": {
+      "sha256": "8bb67ee76b061db4e331983396a2713760b3c405e8f393786349a8bbbeb57799"
+    }
+  },
+  "engineering_dataset_cache": ".runtime/mainline_input_ready_20261021/real_inputs001",
+  "stats": "Pinned one-root diagnostic; not base24",
+  "base": "Only ImageNetResNet18 backbone pretrained; full ACT seeded new policy, not a full pretrained teacher"
+}

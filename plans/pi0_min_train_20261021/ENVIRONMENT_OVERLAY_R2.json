@@ -1,0 +1,42 @@
+{
+  "schema": "pi0.isolated.environment.overlay.v1",
+  "python": "CPython3.13",
+  "platform": "Linux_x86_64",
+  "transformers": {
+    "version": "4.53.3",
+    "git_url": "https://github.com/huggingface/transformers.git",
+    "commit": "dcddb970176382c0fcf4521b0c0e6fc15894dfe0"
+  },
+  "wheels": [
+    {
+      "package": "tokenizers",
+      "version": "0.21.4",
+      "filename": "tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f2/90/273b6c7ec78af547694eddeea9e05de771278bd20476525ab930cecaf7d8/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 3115426,
+      "sha256": "51b7eabb104f46c1c50b486520555715457ae833d5aee9ff6ae853d1130506ff",
+      "requires_python": ">=3.9"
+    },
+    {
+      "package": "scipy",
+      "version": "1.14.1",
+      "filename": "scipy-1.14.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/56/46/2449e6e51e0d7c3575f289f6acb7f828938eaab8874dbccfeb0cd2b71a27/scipy-1.14.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 40798288,
+      "sha256": "5149e3fd2d686e42144a093b206aef01932a0059c2a33ddfa67f5f035bdfe13e",
+      "requires_python": ">=3.10"
+    }
+  ],
+  "base_environment": "EXISTING_SHARED_CP313_WHEELHOUSE_RESTORED_IN_TASK_LOCAL_VENV_ONLY",
+  "installed": false,
+  "pi0_model_constructed": false,
+  "shared_environment_mutations": 0,
+  "install_order": [
+    "existing hash-locked wheelhouse",
+    "existing fixed LeRobot supplements",
+    "pinned transformer VCS and hash-verified overlay wheels",
+    "pip check",
+    "verify_environment"
+  ],
+  "no_smolfamily_environment_mutation": true
+}

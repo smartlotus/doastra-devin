@@ -1,0 +1,68 @@
+{
+  "scope": "Generated Markdown plan package only. No user-workspace tests, training, rollout, or full raw-trajectory verification were executed.",
+  "review_date": "2026-10-01",
+  "status": "PASS",
+  "checks": {
+    "markdown_file_count": 8,
+    "utf8_roundtrip": true,
+    "replacement_characters_absent": true,
+    "balanced_code_fences": true,
+    "single_h1_per_document_excluding_code_fences": true,
+    "internal_file_links": 13,
+    "unknown_workspace_reference_ids": [],
+    "unknown_literature_reference_ids": [],
+    "rc0_arithmetic_cross_check": true,
+    "rc1_count_and_missingness_cross_check": true,
+    "proposed_protocol_counts_consistent": true,
+    "protected_user_workspace_modified": false
+  },
+  "coverage": {
+    "workspace_full_read_files": 34,
+    "workspace_partial_read_files": 1,
+    "additional_search_only_files": 2,
+    "all_repository_files_semantically_reviewed": false,
+    "fresh_user_workspace_tests_executed": false
+  },
+  "document_stats": [
+    {
+      "file": "00_README.md",
+      "lines": 63,
+      "characters": 2459
+    },
+    {
+      "file": "01_PROJECT_AUDIT.md",
+      "lines": 225,
+      "characters": 10132
+    },
+    {
+      "file": "02_LONG_TERM_STRATEGY.md",
+      "lines": 148,
+      "characters": 5940
+    },
+    {
+      "file": "03_AGENT_EXECUTION_PLAN.md",
+      "lines": 291,
+      "characters": 12556
+    },
+    {
+      "file": "04_ACCEPTANCE_AND_PROTOCOL_SPEC.md",
+      "lines": 313,
+      "characters": 11310
+    },
+    {
+      "file": "05_RESEARCH_REVIEW.md",
+      "lines": 106,
+      "characters": 4775
+    },
+    {
+      "file": "06_READING_COVERAGE_AND_SOURCES.md",
+      "lines": 113,
+      "characters": 6855
+    },
+    {
+      "file": "07_NEXT_AGENT_PROMPT.md",
+      "lines": 52,
+      "characters": 2007
+    }
+  ]
+}

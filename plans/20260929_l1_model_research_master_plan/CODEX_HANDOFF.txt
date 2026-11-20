@@ -1,0 +1,25 @@
+Codex 交接：L1_MODEL_MASTER_20260929_V1_EVIDENCE_GATED
+
+1. 确认唯一工作区为 C:/Users/28389/Desktop/doastraforgpt。
+2. 将附件完整 RESEARCH_PROGRAM.md 保存为：
+   C:/Users/28389/Desktop/doastraforgpt/plans/20260929_l1_model_research_master_plan/RESEARCH_PROGRAM.md
+   保存前再次检查；已存在则使用未占用的 _v2、_v3 目录，禁止覆盖历史。
+3. 只领取计划中的 L1-M00，完成 CPU 离线的状态/exposure 增量账本和 RC0 参考系可行性准入。
+4. 预期新输出：
+   reports/l1_model_master_20260929/entry_audit/ENTRY_AUDIT.md
+   reports/l1_model_master_20260929/entry_audit/EXPOSURE_LEDGER.json
+   reports/l1_model_master_20260929/entry_audit/RC0_ADMISSION.md
+   输出目录被占用时另建版本。状态只能为 FEASIBLE、
+   FEASIBLE_WITH_EXPLICIT_NEW_RESOURCE、NOT_FEASIBLE 或明确 BLOCKED。
+5. 必须保留：
+   V3 final_analysis_r2 的 NOT_WORTH_REPLICATION_AT_THIS_BUDGET；
+   D1 pool2 未过门、pool1 技术不完整；
+   最新 retreat probe 的 D 分支以及 m1 test 示范已暴露记录。
+6. 禁止：正式采集、训练、仿真评测、GPU forward、原 D1/V3 续跑、
+   重调旧门或 seed、覆盖现有修改、自动 commit/clean/reset/进程控制。
+   不得读取或修改 C:/Users/28389/Desktop/doastra；
+   LeRobot 仅按项目指定来源作只读证据，不修改其代码、缓存、checkpoint、状态或 Git。
+7. 完成后把准入依据交回规划模型；不要因 CPU 测试通过自动发车。
+
+附带的 V3_CSV_ARITHMETIC_RECHECK.json 是已读取条件计数的独立算术复核，
+不是重新加载全部 trace 的完整性票据。本交接不包含任何正式实验授权。

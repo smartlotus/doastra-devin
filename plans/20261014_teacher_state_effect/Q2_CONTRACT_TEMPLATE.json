@@ -1,0 +1,61 @@
+{
+  "schema": "teacher-state-effect-q2-draft-v1",
+  "status": "DRAFT_NOT_FROZEN",
+  "launch_authorized": false,
+  "scientific_run_started": false,
+  "question": "At the Q1-qualified B state636, do the four frozen N33 student H6 action blocks produce different task-relevant physical effects?",
+  "scope": "one post-hoc known teacher-path development state; mechanism diagnostic only",
+  "source_state": {
+    "reset_seed": 20300005,
+    "optimizer_seed": 6102,
+    "cut_step": 600,
+    "qualified_step": 636,
+    "source": "candidate_6102|20300005|cut600",
+    "q1_run": "runs/teacher_state_effect_20261014_r6"
+  },
+  "reference": {
+    "teacher_q1_trace": "runs/teacher_state_effect_20261014_r6/TEACHER_Q1_TRACE.npz",
+    "teacher_q1_result": "runs/teacher_state_effect_20261014_r6/RESULT.json"
+  },
+  "student_arms": [
+    {"id":"control_6101","source":"runs/recovery_path_fit_20261014/control_6101.npz","pair":"6101"},
+    {"id":"candidate_6101","source":"runs/recovery_path_fit_20261014/candidate_6101.npz","pair":"6101"},
+    {"id":"candidate_6102","source":"runs/recovery_path_fit_20261014/candidate_6102.npz","pair":"6102"},
+    {"id":"control_6102","source":"runs/recovery_path_fit_20261014/control_6102.npz","pair":"6102"}
+  ],
+  "execution": {
+    "common_state": "independent copies of the Q1-qualified state636; never inherit another arm's terminal state",
+    "max_controls_per_arm": 6,
+    "max_new_student_controls": 24,
+    "new_training": 0,
+    "new_teacher_queries": 0,
+    "new_reset_ids": 0,
+    "new_model_forward": 0,
+    "early_stop": "original 15 mm AND 5 degree success predicate",
+    "action_semantics": "saved float32 physical H6 targets; no new inference or resampling"
+  },
+  "observables": [
+    "actual action count and terminal reason",
+    "source label for every action",
+    "signed block XY delta, net/path displacement",
+    "EE trajectory and target distance",
+    "signed and absolute yaw error",
+    "original success predicate",
+    "full native integration trace and branch identity"
+  ],
+  "stop_rules": [
+    "Q1 state identity cannot be independently reused or reconstructed",
+    "any arm fails source/action/state provenance validation",
+    "technical renderer/GPU/ownership failure",
+    "position and yaw effects cannot be interpreted without an invented post-hoc score",
+    "budget or STOP boundary reached"
+  ],
+  "interpretation_limits": [
+    "not autonomous recovery",
+    "not transfer or independent confirmation",
+    "not a population success rate",
+    "not proof of gradient interference or representation causation",
+    "not a new method or publication result"
+  ],
+  "authorization_boundary": "Requires a separate explicit user launch instruction and a frozen Q2 contract; this template is not a launch command."
+}

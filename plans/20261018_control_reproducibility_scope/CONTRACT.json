@@ -1,0 +1,43 @@
+{
+  "scope": "All40control/root archived pairs and directly bound inference/observation sources only",
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; Astra bounded archive identification audit",
+  "hypotheses": {
+    "A": "Matched-input numerical inference differs",
+    "B": "Unrecorded visual/history/native input differs",
+    "C": "Action recording/execution timing differs"
+  },
+  "activity_cap_s": 300,
+  "derived_cap_bytes": 16777216,
+  "forward": 0,
+  "physics": 0,
+  "render": 0,
+  "train": 0,
+  "teacher": 0,
+  "newroot": 0,
+  "rule": "Use exact stored values, no epsilon search or outcome selection; missing layers UNKNOWN; no historical RGB reconstruction",
+  "source_sha256": {
+    "reports/geometry_auxiliary_baseline_20261018/audit_reproducibility_scope.py": "684005fa5e61b7d959a8119390add9aa5fb28b43c31e1e38b49cf3d31c896698",
+    "reports/geometry_auxiliary_baseline_20261018/CONTROL_TRACE_COMPARISON.json": "5e483f211cb9089ce9f7206b61eddbede1927b0ecd624117090377774cd2fedb",
+    "reports/geometry_auxiliary_baseline_20261018/CONTROL_FIRST_DIVERGENCES.json": "0362864e501146af85b37f9c5b302413a608dac0fd940a9ccffcf9ac9f4a74ac",
+    "reports/geometry_auxiliary_baseline_20261018/CONTROL_WEIGHT_COMPARISON.json": "12683b918f8a301d53791aa1fd28286bd771873ee777cdeda33b2076f153893c",
+    "runs/relative_geometry_io_recovery_20261018/ACTUAL_RUNTIME_FLAGS_6101.json": "44a68c51ad1fadd6eb95f7419b53bb265fea09642ef2d343db33fae44e3cacba",
+    "runs/relative_geometry_io_recovery_20261018/ACTUAL_RUNTIME_FLAGS_6102.json": "44a68c51ad1fadd6eb95f7419b53bb265fea09642ef2d343db33fae44e3cacba",
+    "runs/geometry_auxiliary_baseline_20261018/ACTUAL_RUNTIME_FLAGS.json": "3acd14208b70535bb488e89dba583cd0a82d9a1481e31dad96dd3ee47780eb87",
+    "plans/20261018_relative_geometry_io_recovery/CONTRACT.json": "eb90f76ec28b0d1f741bb1737dcde11ecfd61130a445af771714d33327ba9ed8",
+    "plans/20261018_geometry_auxiliary_baseline/CONTRACT.json": "b2b7361d58c00785bb395d683e54389ed58e2b3c200bd9cec684b9c4c79a8389",
+    "research/relative_geometry_20261017.py": "641542bb17f357fbb650c64600764823666d49958935772d856b63f302f02ffa",
+    "research/relative_geometry_aligned_20261018.py": "5b4d6779e2c2a0a18ad3548e4a5f2e458e597bc1ffb1b69b52b7a9162362a568",
+    "research/relative_geometry_io_recovery_20261018.py": "bc2a58b3d6e444f53f1bb88283a5e4520a14a0661e2365c1053339e6698fe44c",
+    "research/geometry_auxiliary_20261018.py": "5009a424189d84d82c4cd243c124c53b704b60f31c3a7ca1555c8a972e13d2d8",
+    "research/readout_recovery_20261017.py": "4a0620a68ae7a8a67e39eb1f3356b8fa6921b9029e7847e3094febc1054cd775",
+    "research/skill_recovery/teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "research/skill_recovery/rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "research/fte_followup/recovery_validation.py": "c2ea674cef447901229771095aa615ecac712875b23554c3729220fe3c12ac55",
+    "research/readout_endpoint_eval_20261017.py": "478b117c89ab7a1492018d8161b5fd7962fb92da6c7f3e08107d10007b331af8",
+    "src/spatial/backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "runs/relative_geometry_io_recovery_20261018/ENDPOINTS_SEALED.json": "089336581c2a4ce0d0b5b515d7a4d2ea69ea938a566e7bc4d536b267f70e9384",
+    "runs/geometry_auxiliary_baseline_20261018/ENDPOINTS_SEALED.json": "0ffce0adf3b4f3648c811d76f10823a0536acfaa6e7a6eaa5570d850adaa3fa1",
+    "runs/relative_geometry_io_recovery_20261018/RUNTIME_SOURCE_IDENTITY.json": "bdf737e9160c68aaee7e4b926d3192f64d5c2d36734fd473d69437d46ea973ad",
+    "runs/geometry_auxiliary_baseline_20261018/RUNTIME_SOURCE_IDENTITY.json": "e02915ed4b4c70f8a6941e3be2ee98a37a01a0682923e344aed487be3ef3b106"
+  }
+}

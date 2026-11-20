@@ -1,0 +1,320 @@
+{
+  "status": "FRESH_REPORT_MAINLINE_CPU_RELEASED_SMOL_NEW_L4_PREDEPLOYMENT",
+  "observed_at_utc": "2026-10-21T04:12:45+00:00",
+  "check_started_at_utc": "2026-10-21T04:06:20.018Z",
+  "threads": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "f4a3357d-9896-4115-bb79-df5766d0f845:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c9f-b527-7481-8412-06b6361e33df",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792555332,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_096775a1973ac00f016ad8394c2700819096743b38ca7b0739",
+          "latestAssistantMessage": {
+            "id": "msg_096775a1973ac00f016ad8394c2700819096743b38ca7b0739",
+            "turnId": "01a15c9f-b527-7481-8412-06b6361e33df",
+            "phase": "commentary",
+            "text": "已收到这次有限范围授权。我会先核验冻结代码、当前费率和会话库存，再通过已准备的入口分配唯一 CPU 并启动诊断。此次只复现已有资格轨迹，不启动采集或训练。"
+          },
+          "latestToolMarkerId": "exec-617c1ace-dc79-4966-baa1-f79da61bb820",
+          "latestToolMarker": {
+            "id": "exec-617c1ace-dc79-4966-baa1-f79da61bb820",
+            "turnId": "01a15c9f-b527-7481-8412-06b6361e33df",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15c95-cb88-72a2-8617-a562f52c3620",
+        "threadId": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "27af2121-07c1-48bb-87bd-d3286fcc30c9:15",
+          "revision": 15,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c95-cb88-72a2-8617-a562f52c3620",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792554683,
+            "completedAt": 1792554884,
+            "durationMs": 201265
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad8377c7810819e888fe4419af25fa4",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad8377c7810819e888fe4419af25fa4",
+            "turnId": "01a15c95-cb88-72a2-8617-a562f52c3620",
+            "phase": "final_answer",
+            "text": "已核对：代码和恢复包保持完整，当前没有启动采集或 Colab。 可用内存约 1.51 GiB，未达到启动前稳定 2.5 GiB 的条件；你最新选择的“继续代码准备”仍有效。因此完整目标已标记为阻塞等待，不会重复空转检查。 数据仍为 101/120。准备代码及最新状态已备份；释放内存后告诉我“继续”即可接续。"
+          },
+          "latestToolMarkerId": "exec-33e45c0b-b89f-464e-9c33-d642f44afdca",
+          "latestToolMarker": {
+            "id": "exec-33e45c0b-b89f-464e-9c33-d642f44afdca",
+            "turnId": "01a15c95-cb88-72a2-8617-a562f52c3620",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5c5bff87-3266-44e7-8c15-6893c6a91bca:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15ca3-7a76-76d3-b1d7-58e3f19b3ce6",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792555580,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0be4bcab6f102dce016ad83a5784d481958bbc303bf654e36a",
+          "latestAssistantMessage": {
+            "id": "msg_0be4bcab6f102dce016ad83a5784d481958bbc303bf654e36a",
+            "turnId": "01a15ca3-7a76-76d3-b1d7-58e3f19b3ce6",
+            "phase": "commentary",
+            "text": "检查本次父批次交付。"
+          },
+          "latestToolMarkerId": "exec-87bb13df-9055-4f78-8f8f-aa5515bd43b6",
+          "latestToolMarker": {
+            "id": "exec-87bb13df-9055-4f78-8f8f-aa5515bd43b6",
+            "turnId": "01a15ca3-7a76-76d3-b1d7-58e3f19b3ce6",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "12d0df06-b68e-4fb1-ae3e-60183d33ddda:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c65-fccd-7630-9c7e-3378c5a41e90",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792551550,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "call_f502d77da7f04d81be016601f91b5fd3",
+          "latestAssistantMessage": {
+            "id": "call_f502d77da7f04d81be016601f91b5fd3",
+            "turnId": "01a15c65-fccd-7630-9c7e-3378c5a41e90",
+            "phase": "final_answer",
+            "text": "本次 CPU 因本地地址校验失败，已在约 31 秒后释放，尚未运行原生检查。修复版和验证已完成。是否允许再分配 1 台 CPU、最多 3500 秒，继续同一套 6 状态图像检查和 14 控制校准（最多 350 物理步）？两次合计仍低于 60 分钟、累计账户额度下降不超过原 0.25 CU，不用 GPU、不训练、不自动换机。需要补充确认，是因为你原授权明确只允许 1 台且自动替换 0 次。 授权追加这1台CPU并继续 暂不分配，保留准备"
+          },
+          "latestToolMarkerId": "call_f7aadaff07f449978c444c2c97afa121",
+          "latestToolMarker": {
+            "id": "call_f7aadaff07f449978c444c2c97afa121",
+            "turnId": "01a15c65-fccd-7630-9c7e-3378c5a41e90",
+            "type": "sleep",
+            "name": "sleep",
+            "status": null
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5c828f7c-5b7b-4718-9259-1ed2d150fc48:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c9f-9fb5-7360-bd33-3179d0f3fb07",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792555327,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "call_4d7a94c6854c4c53a2a25c9ddf4e5264",
+          "latestAssistantMessage": {
+            "id": "call_4d7a94c6854c4c53a2a25c9ddf4e5264",
+            "turnId": "01a15c9f-9fb5-7360-bd33-3179d0f3fb07",
+            "phase": "final_answer",
+            "text": "第三台 L4 的实际 Google Drive 授权页面已在浏览器打开。请在 Google 页面完成同意，然后选择“已完成”。CLI 已保留在当前请求，不会重新分配实例。 已在 Google 完成授权 页面打不开，请给链接"
+          },
+          "latestToolMarkerId": "exec-a0325a1a-054f-4dbc-ab11-564a07e5d8cd",
+          "latestToolMarker": {
+            "id": "exec-a0325a1a-054f-4dbc-ab11-564a07e5d8cd",
+            "turnId": "01a15c9f-9fb5-7360-bd33-3179d0f3fb07",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "initial_sample": "04:07UTC inventory2(1L4+1CPU),balance195.77CU/rate1.62CUh",
+    "latest_sample": "04:12UTC inventory and usage rechecked after mainline release",
+    "active_assignments": 1,
+    "cpu": 0,
+    "gpu": 1,
+    "accelerator": "L4",
+    "endpoint": "gpu-l4-s-kkb-ass1a1-xt09z3ehe1sp",
+    "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+    "owner_title": "smolva支线",
+    "account_balance_cu": 195.64,
+    "account_rate_cu_per_hour": 1.54,
+    "rate_scope": "Actual shared account, not isolated owner billing"
+  },
+  "mainline": {
+    "title": "主线",
+    "new_diagnostic_human_authorized": true,
+    "cpu_endpoint": "m-s-kkb-usc1b2-3mhu3706ox0jl",
+    "allocation_source": "reports/pusht_pool_a160_20261021_v1/attempt002/timing_lifecycle/ALLOCATION.json",
+    "terminal_source": "reports/pusht_pool_a160_20261021_v1/attempt002/timing_lifecycle/CONTROLLER_EXIT.json",
+    "status": "RELEASE_CONFIRMED",
+    "error": "Drive authorization300s bound",
+    "native_dispatch_receipt_present": false,
+    "actual_native_result": "NOT_STARTED_NOT_INFERRED_FROM_ALLOCATED_VM",
+    "released_endpoint_absent_on_second_inventory": true,
+    "old_a160_scientific_terminal_unchanged": true
+  },
+  "b1": {
+    "title": "支线01",
+    "owner_status": "idle",
+    "latest_human_scope": "Continue code preparation only",
+    "qualified_sources": 101,
+    "target": 120,
+    "latest_owner_ram_gib": 1.51,
+    "required_stable_ram_gib": 2.5,
+    "new_native_started": false,
+    "next": "Preserve frozen recovery package and39.28s refusal history; original owner resumes only when resource/current human conditions met"
+  },
+  "b2": {
+    "title": "支线02",
+    "owner_status": "active receipt check",
+    "diagnostic_expert_parents_archived": 71,
+    "full120_admitted": false,
+    "new_scientific_units_confirmed": 0
+  },
+  "can": {
+    "title": "支线03",
+    "owner_status": "active, extension question in original chat",
+    "source": "reports/branch3_can_r2_20261020/CURRENT_STAGE.json",
+    "old_prerequisite_cpu": "Local address guard failed, released~31seconds,0native",
+    "new_scope": "Additional1CPU<=3500s,V1+V2<60min/cumulative<=0.25CU, same6states/14controls/<=350physicssteps, noGPU/training/noauto replacement",
+    "authorization_status": "PENDING_IN_ORIGINAL_CHAT_AT_SAMPLE",
+    "current_can_vm_in_inventory": false
+  },
+  "smolvla": {
+    "title": "smolva支线",
+    "binding": "reports/smolvla_colab_pilot_20261021/attempt003/ALLOCATION.json",
+    "source": "reports/smolvla_colab_pilot_20261021/CURRENT_HANDOFF.md",
+    "attempt": 3,
+    "new_allocation_human_authorized": true,
+    "original_deadline_epoch": 1792565351.987501,
+    "original_cumulative_cu_cap": 20,
+    "phase": "Actual newL4 assigned, original owner retains Drive consent CLI3609, no newEnter or kernel injection here",
+    "drive_mount_confirmed_by_monitor": false,
+    "formal_updates_confirmed": false,
+    "source_bootstrap": "Owner records actual47.16s WSL pip-bootstrap qualification, not real Smol cloud training qualification",
+    "fourth_allocation_authorized": false
+  },
+  "actions": {
+    "messages": 0,
+    "worker_controls": 0,
+    "vm_allocations_by_monitor": 0,
+    "remote_kernel_commands": 0,
+    "new_observers": 0,
+    "source_edits": 0,
+    "extra_readonly_inventory_for_release_confirmation": 1
+  },
+  "new_verified_changes": [
+    "Mainline finite diagnostic CPU was allocated but hit300sDrive authorization timeout; now released/server absence confirmed",
+    "SmolVLA current L4 is separately human-authorized third allocation with original budget/deadline, awaiting actual Drive confirmation",
+    "Can priorCPUclosed0native; resource extension pending original user question"
+  ],
+  "user_action": "Only existing original-chat questions: Smol GoogleDrive consent and Can additionalCPU decision; no duplicate approval question from coordinator",
+  "next": "Original owners handle consent/closeout/resource decisions; no new machine or restart/STOP bypass by coordinator.",
+  "evidence_sha256": {
+    "reports/pusht_pool_a160_20261021_v1/attempt002/timing_lifecycle/ALLOCATION.json": "fff9dc405d6cd0fb9a54c29fb9612a78c6b2961c96370d4258d9d3412f7ed63e",
+    "reports/pusht_pool_a160_20261021_v1/attempt002/timing_lifecycle/CONTROLLER_EXIT.json": "1186842029468deb55fd1bbf69878799fd5e97756c5d521c2df442a6c3a4b8ff",
+    "reports/smolvla_colab_pilot_20261021/attempt003/ALLOCATION.json": "cdde1279cec81e8f3611de79c2706bcaeab2c06cac90a3566b4447ada488f5e8"
+  }
+}

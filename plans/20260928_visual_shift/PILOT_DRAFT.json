@@ -1,0 +1,96 @@
+{
+  "schema": "l1-visual-shift-planning-v1",
+  "protocol_id": "L1_VISUAL_SHIFT_PILOT_V1",
+  "status": "DRAFT_NOT_LAUNCHABLE",
+  "design_source": "webhelp/r6/NEXT_CANDIDATE_CHARTER_AFTER_P0.md",
+  "data": {
+    "training_demo_count": 24,
+    "source_support": "runs/n9_spatial_response_5703c375964a/TRAINING_SUPPORT_AUDIT.json",
+    "new_expert_attempts": 0,
+    "historical_data_pools": 1,
+    "new_independently_generated_cohorts": 0,
+    "training_ids_status": "BIND_EXACT_IDS_AND_HASHES_BEFORE_FREEZE"
+  },
+  "arms": [
+    "C",
+    "T"
+  ],
+  "training": {
+    "updates": 5000,
+    "microbatch": 4,
+    "accumulate": 4,
+    "optimizer": "Adam",
+    "lr": 0.0001,
+    "weight_decay": 0.000001,
+    "clip": 10,
+    "warmup": 500,
+    "schedule_denominator": 5000,
+    "checkpoint_every": 1000,
+    "selection": "final_step_005000",
+    "precision": "float32",
+    "optimizer_seeds": null,
+    "seed_pairs": 3,
+    "act_mode": "act_a0",
+    "initialization": "imagenet_backbone_random_policy"
+  },
+  "augmentation": {
+    "arm": "T",
+    "training_only": true,
+    "probability_per_sample": 0.5,
+    "shared_enable_across_cameras": true,
+    "pad_pixels": 8,
+    "padding": "replicate",
+    "dx_dy_inclusive": [
+      -8,
+      8
+    ],
+    "camera_offsets": "independent",
+    "history_offsets": "shared_per_camera",
+    "crop_origin": "[8+dy,8+dx]",
+    "output_hw": [
+      224,
+      224
+    ],
+    "placement": "before_image_normalization",
+    "private_rng": true
+  },
+  "evaluation": {
+    "conditions": [
+      "home",
+      "joint_x_m020",
+      "joint_x_p020",
+      "joint_y_m020",
+      "joint_y_p020"
+    ],
+    "count_per_cell": 100,
+    "windows_by_seed_pair": null,
+    "minimum_valid_per_cell": 80,
+    "models": 6,
+    "cells": 30,
+    "episodes": 3000,
+    "max_steps": 1000,
+    "success_xy_m": 0.015,
+    "success_yaw_deg": 5
+  },
+  "screen": {
+    "mean_shifted_gain_min": 0.05,
+    "positive_pairs_min": 2,
+    "mean_home_gain_min": 0,
+    "all_complete_required": true
+  },
+  "budget": {
+    "proposed_active_hours_cap": 24,
+    "contingency_multiplier": 1.25,
+    "evaluation_rate_before_calibration_multiplier": 2,
+    "authorization": false
+  },
+  "unbound_fields": [
+    "complete_ACT_model_config",
+    "checkpoint_processor_pretraining_hashes",
+    "transform_overlap_audit",
+    "training_and_normalization_IDs",
+    "optimizer_and_evaluation_seeds",
+    "measured_timing_forecast",
+    "augmentation_rng_implementation"
+  ]
+}

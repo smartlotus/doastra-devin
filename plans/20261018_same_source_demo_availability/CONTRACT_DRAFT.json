@@ -1,0 +1,203 @@
+{
+  "schema": "same-ddpm-complete-demo-availability-DRAFT-v1",
+  "status": "DESIGN_ONLY_NOT_FROZEN",
+  "execution_enabled": false,
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016 persists; this draft is not an executable launch",
+  "question": "Can the same frozen DDPM100 source supply a finite new complete training cohort under a fully accounted budget, before considering a controlled added-data learning test?",
+  "proposal_route": "Same teacher source and original observation/action semantics; not primitive expert or memory architecture",
+  "run": "runs/same_source_demo_availability_20261018",
+  "attempts": [
+    {
+      "index": 0,
+      "reset_seed": 2310180100,
+      "condition": "home",
+      "split": "train"
+    },
+    {
+      "index": 1,
+      "reset_seed": 2310180101,
+      "condition": "home",
+      "split": "train"
+    },
+    {
+      "index": 2,
+      "reset_seed": 2310180102,
+      "condition": "home",
+      "split": "train"
+    },
+    {
+      "index": 3,
+      "reset_seed": 2310180103,
+      "condition": "home",
+      "split": "train"
+    },
+    {
+      "index": 4,
+      "reset_seed": 2310180104,
+      "condition": "home",
+      "split": "train"
+    },
+    {
+      "index": 5,
+      "reset_seed": 2310180105,
+      "condition": "home",
+      "split": "train"
+    }
+  ],
+  "selection": "six consecutive IDs2310180100..2310180105 before outcomes; same home generator as current development task; no replacements, resampling or success-conditioned ID choice",
+  "id_exclusion_report": "plans/20261018_same_source_demo_availability/INDEXED_ID_EXCLUSION.json",
+  "teacher": {
+    "protocol": "reports/deployment_direction_20261003/G05_PROTOCOL.json",
+    "weights_path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion",
+    "weights_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "registered_files": {
+      ".gitattributes": {
+        "sha256": "88023d0a029a0c409b30c03b689c68605b559f5cefe06376e4a26b38ed795269",
+        "bytes": 1554
+      },
+      "config.json": {
+        "sha256": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527",
+        "bytes": 2284
+      },
+      "model.safetensors": {
+        "sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+        "bytes": 1066229968
+      },
+      "policy_postprocessor.json": {
+        "sha256": "3efed8e9bf3bf2d77d090a4ea2d278ea806f8ec07d90922ddcd30824510e6927",
+        "bytes": 689
+      },
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+        "sha256": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+        "bytes": 7404
+      },
+      "policy_preprocessor.json": {
+        "sha256": "aaf87d7915b08ff410b12b73242c3d2a8c5dd89660deed2c6dd0b069bedc2f60",
+        "bytes": 1394
+      },
+      "policy_preprocessor_step_3_normalizer_processor.safetensors": {
+        "sha256": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+        "bytes": 7404
+      },
+      "README.md": {
+        "sha256": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17",
+        "bytes": 24
+      }
+    },
+    "files_exist": {
+      ".gitattributes": true,
+      "config.json": true,
+      "model.safetensors": true,
+      "policy_postprocessor.json": true,
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": true,
+      "policy_preprocessor.json": true,
+      "policy_preprocessor_step_3_normalizer_processor.safetensors": true,
+      "README.md": true
+    },
+    "current_full_weight_rehash_and_reload": "NOT_PERFORMED_IN_THIS_DESIGN",
+    "observation_frames": 2,
+    "cameras": [
+      "cam_top",
+      "cam_side"
+    ],
+    "raw_horizon": 16,
+    "executed_slice": [
+      1,
+      7
+    ],
+    "executed_count": 6,
+    "scheduler": "DDPM",
+    "denoiser_evaluations_per_chunk": 100,
+    "pre_post_processors": "Exact registered saved config/tensors and dataset metadata, no refitting",
+    "rng_rule": "Per attempt/query: int.from_bytes(SHA256(teacher_weight_sha256|SAME_DDPM_AVAILABILITY_20261018_V1|reset_seed|absolute_query_step)[:8],little) mod 2**31; seed CPU and CUDA before each conditional sample",
+    "rng_scope": "New reproducible acquisition condition, not claimed to reconstruct unspecified old sampling stream",
+    "serving": "Pinned TeacherChunkServer two-current/previous real frames, raw[1:7]; equivalence to original select_action queue needs qualification before freeze"
+  },
+  "original_rules": {
+    "attempts": 40,
+    "qualified": 28,
+    "failed": 12,
+    "qualification": "joint_success and not initially_joint_successful; old collector did not require stable hold or primitive replay",
+    "joint_success": "distance<=0.015m AND abs_yaw<=5degrees at same observation",
+    "termination": "first joint success or1000actual controls/environment truncation",
+    "split_rule": "sort qualified rows by(condition,reset_seed,episode_id); stride28//4=7; validation indices0,7,14,21; remaining24train",
+    "split_reconstruction": "PASS_FROM_SAVED_RECEIPT",
+    "legal_H6": "anchors0,6,... with anchor+6<=actual_actions; initial observation padding only; exclude copied terminal action row"
+  },
+  "prospective_qualification": {
+    "complete_demo": "Original noninitial joint success plus genuine synchronous finite RGB/joints/applied actions and legal H6 targets; integrity checks are technical qualifications, not relaxed success",
+    "initial_success": "Record consumed attempt, no training data, no replacement",
+    "failure": "Keep complete failed trajectory and counters; no expert relabeling or synthetic tail",
+    "short_success": "Record original successful outcome; if fewer than6realactions contributes0legalH6windows and does not satisfy usable-demo screen",
+    "technical_unknown": "Preserve reserved pending cost/input; stop package, no silent retry or replacement",
+    "availability_screen": "At least4of6 usable complete demonstrations with>=1legalH6window each; otherwise close exact collection version",
+    "after_screen": "No automatic training, feature extraction, student evaluation or confirmation; later old-data repetition versus added same-source data needs separate fixed-exposure contract"
+  },
+  "caps": {
+    "total_activity_s": 3600,
+    "persistent_bytes": 2147483648,
+    "free_floor_bytes": 1073741824,
+    "attempts": 6,
+    "resets": 6,
+    "live_controls": 6000,
+    "native_substeps": 300000,
+    "teacher_chunk_queries": 1002,
+    "denoiser_evaluations": 100200,
+    "teacher_visual_query_calls": 1002,
+    "teacher_camera_frame_units": 4008,
+    "original_style_max_render_calls": 12024,
+    "student_queries": 0,
+    "primitive_trials": 0,
+    "primitive_replays": 0,
+    "training_updates": 0,
+    "new_confirmation_roots": 0
+  },
+  "formulas": {
+    "queries": "6*ceil(1000/6)=1002; no uncounted warmup/fixture queries",
+    "native": "50substeps per actual live control; verify actual backend unchanged",
+    "render": "Conservative6*(2*1000+4)=12024 calls; instrument actual reset/get_observation path; no extra capture render",
+    "initialization": "One admitted teacher/backend construction; admission/initialization/save/audit included in3600s; constructor forwards forbidden or explicitly charged"
+  },
+  "storage": {
+    "raw_rgb_max_bytes": 1808142336,
+    "other_persistent_cap_bytes": 67108864,
+    "temporary_peak_cap_bytes": 134217728,
+    "accounted_peak_bound_bytes": 2009468928,
+    "layout": "One uint8 two-camera observation stream per attempt; action lengthT, observationsT+1; no duplicate NPZ+NPY pixels; query records reference frame indices rather than copying image tensors; commit by rename without whole-corpus copy",
+    "history_collector_layout_ready": false,
+    "required_free_before_admission_bytes": 3083210752
+  },
+  "time_estimate": {
+    "historical_seconds": 5754.316451599996,
+    "historical_actions": 19091,
+    "historical_s_per_action": 0.30141514072599634,
+    "six_full_length_extrapolated_s": 1808.4908443559782,
+    "qualification": "Historical rough estimate; not current measured throughput or completion guarantee"
+  },
+  "control": {
+    "single_owner": "Existing worker_session and projectGPU lock; GPU/render serial",
+    "stop": "Existing root/run STOP before query; flush query-boundary RNG/policy-buffer/full-native state or close consumed partial attempt explicitly; no unqualified midphysics resume",
+    "resume": "Not implemented/admitted for this new adapter; preserve attempt and reservation exactly, refuse UNKNOWN replay",
+    "entry": "scripts/run.ps1 via a future named bounded adapter; original teacher_rollouts.collect is not admitted as-is"
+  },
+  "scientific_scope": "Availability/source qualification only. Success-selected teacher distribution; not independent confirmation, coverage causality, student improvement or novelty.",
+  "implementation_gaps": [
+    "Explicit pinned teacher queue/action/100denoising qualification",
+    "Dedicated bounded wrapper with prospectively reserved teacher/physics/render/time counters and full failures",
+    "No-duplicate bounded storage and actual diskpeak verification",
+    "Existing STOP/owner/native+RNG pause-resume path for new collection adapter",
+    "Current source/checkpoint/environment fingerprints and indexed exclusions refreshed immediately before freeze"
+  ],
+  "sources_sha256": {
+    "research/skill_recovery/teacher_rollouts.py": "3284cf33e2d86f87384600dbebc36e2af8838fdf734434b4ec6d477ae172622b",
+    "research/skill_recovery/teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "research/skill_recovery/rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "research/deployment_efficiency/g05_teacher_cache.py": "a8bb43a59df4ac8eb972dddf6560428e305f83ef588b91aa3dbb82e99bd0c528",
+    "src/spatial/backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "reports/deployment_direction_20261003/G05_PROTOCOL.json": "8322ac1a2654a8feff5990233e9d78ff8e3f9491c86211e02451a3b696dd0ca5",
+    "runs/rbc_teacher_rollouts_20261006/budget_ledger.json": "642d76aafbd627afbc8b9aee4df5da434a06fb3aaaa797ff9e000a87f0cb5da0",
+    "reports/temporal_memory_pilot_20261018/NEXT_INFORMATION_SOURCE_FEASIBILITY.md": "e9314096b453b5cb667fb2be7de8ef3abcd445e0092d400dcec56a55d28026b4",
+    "webhelp/chatgpt_review/c038_history_completed_decision_20261018_v1/LOCAL_REVIEW.md": "cafd5c256de69330211a11401e784458c713cdafbaf23850557e3cdb50eb9f4f"
+  },
+  "draft_sha256": "e914a4c196c3a5fb99b058b357a159bf395fb0fdd3f1892b7ce3692d15982e68"
+}

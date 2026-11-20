@@ -1,0 +1,69 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "MIN_TRAIN_01_L4_001",
+  "task_id": "MIN-TRAIN-01",
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "ADMITTED_MIN_TRAIN_01_L4_NO_USER_CAP",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "gpu_type": "L4",
+  "max_allocations": 1,
+  "allocation_count_role": "Single owned attempt duplicate protection,not projectglobalcapacity",
+  "max_lease_seconds": "NO_USER_CAP",
+  "stage_cap_cu": "NO_USER_CAP",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_request_cutoff": "NOT_APPLICABLE",
+  "allocation_not_after_epoch": "NOT_APPLICABLE",
+  "daily_release_deadline": "NOT_APPLICABLE",
+  "contract_digest": "ee1c30dfa45f2113577c325b24dbf101ddb68d47d666eaa98c583443aae2f9d9",
+  "contract_file_sha256": "dcb427450e32d635de1271d7c2d51062eaf964d44fbf8eded23a6163f8b0b715",
+  "local_admission_sha256": "447c82211519141ddcab74b80a211b952b33c0466f3b90aea2d1c12a4c1d579d",
+  "input_bindings_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "t0_receipt": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+  "t0_receipt_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+  "issued_at_utc": "2026-10-21T15:14:15Z",
+  "human_authority": {
+    "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+    "message_ids": [
+      "01a15ede-c5a0-7551-ac81-dd5beeb4baa3",
+      "01a15edf-8748-7bd3-bcbb-ec34f313eb46"
+    ],
+    "direct_human_read": true
+  },
+  "actual_inventory": {
+    "sample_epoch": 1792595559.7258592,
+    "balance_CU": 193.438640105617,
+    "account_rate_CUh": 0,
+    "assignments": []
+  },
+  "workload": {
+    "main_optimizer_updates": 3,
+    "same_VM_fresh_process_step2_replay_updates": 1,
+    "total_optimizer_updates": 4,
+    "training_forward_calls": 4,
+    "strict_Base_full_keys": 500,
+    "approved_dtype_casts_only": 199,
+    "checkpoint_generations": [
+      "main_step0",
+      "main_step2",
+      "main_step3",
+      "resume_step3"
+    ],
+    "provider_submission": "Terminaldrain andindependent fullbyteSHA, sameVMlocalcheckpointrestore",
+    "formal250_or1000": 0,
+    "native_evaluation": 0,
+    "cross_VM_restore_experiment": 0,
+    "periodic_renewal_qualification": 0
+  },
+  "provider_lease_expiry": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "proxy_and_Drive_expiry": "Actualcredential constraints,notVMlease",
+  "runtime_lifecycle": "Originalowner exactguard/UUID/fullSDK private beforealias, taskcompletion/fault save+release exactendpoint",
+  "old_user_budget_and_day_gates": "NOT_APPLICABLE",
+  "other_ready_lines_wait": "NOT_APPLICABLE",
+  "old_closed_attempts_and_costs_preserved": true,
+  "no_purchase": true,
+  "unknown_legacy_CPU_stop_authorized": false,
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT"
+}

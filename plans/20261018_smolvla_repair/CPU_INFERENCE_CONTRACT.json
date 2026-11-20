@@ -1,0 +1,17 @@
+{
+  "task": "smolvla_repair_cpu_tensor_inference",
+  "authority": "Current user request: low-cost real model/interface verification; no training or formal rollout",
+  "reason": "Verify the meta-constructed policy beyond parameter and native-buffer equality and inspect real output tensors",
+  "device": "cpu",
+  "torch_threads": 2,
+  "seed": 18102026,
+  "dataset_indices": [0],
+  "policy_select_action_calls": 1,
+  "native_flow_steps": 10,
+  "optimizer_updates": 0,
+  "environment_steps": 0,
+  "seconds_limit": 180,
+  "stop_conditions": ["nonfinite output", "shape mismatch", "timeout", "load/input drift", "less than 2 GiB available RAM"],
+  "non_claim": "Raw base output is not a valid zero-shot PushT control or performance result",
+  "parent": "CONTRACT.json (unchanged; its qualification phase has zero neural calls)"
+}

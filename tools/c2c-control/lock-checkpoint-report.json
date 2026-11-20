@@ -1,0 +1,16 @@
+{
+  "completed": [
+    "Atomically publish flushed recovery owner records without exposing empty JSON",
+    "Archive the verified ownerless zero-byte legacy lock and deploy the helper",
+    "Restore the fixed connection and pass public and installed EXE checks"
+  ],
+  "remaining": [],
+  "decisions": ["Preserve unknown ownership and all original pairing/configuration bytes"],
+  "risks": ["No current ChatGPT tool instance for an authenticated file read", "Power-loss and long-duration availability are untested"],
+  "next_steps": ["Use the existing desktop controller; no re-pairing is needed"],
+  "verification": [
+    {"command": "node --test tools/c2c-control/tests/lock-publication.test.mjs tools/c2c-control/tests/transport.test.mjs tools/c2c-control/tests/runtime-recovery.test.mjs tools/c2c-control/tests/state-migration.test.mjs", "exit_code": 0, "summary": "36 checks passed including real interrupted writer and eight-process contention", "evidence": ["tools/c2c-control/LOCK_REPAIR_20261112.md"]},
+    {"command": "tools/c2c-control/dist/C2CControl.exe --verify", "exit_code": 0, "summary": "All five installed controller checks passed", "evidence": ["tools/c2c-control/LOCK_REPAIR_20261112.md"]},
+    {"command": "tools/c2c-control/c2c.ps1 start", "exit_code": 0, "summary": "Final controlled start succeeded with the fixed URL and PID 67076", "evidence": ["tools/c2c-control/LOCK_REPAIR_20261112.md"]}
+  ]
+}

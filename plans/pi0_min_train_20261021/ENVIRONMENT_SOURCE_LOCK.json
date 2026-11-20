@@ -1,0 +1,59 @@
+{
+  "lerobot_commit": "8fff0fde7c79f23a93d845d1a50e985de01f8b8a",
+  "transformers_commit": "dcddb970176382c0fcf4521b0c0e6fc15894dfe0",
+  "receipts": [
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/lerobot/8fff0fde7c79f23a93d845d1a50e985de01f8b8a/pyproject.toml",
+      "revision": "8fff0fde7c79f23a93d845d1a50e985de01f8b8a",
+      "path": "reports/pi0_min_train_20261021/upstream_sources/lerobot/pyproject.toml",
+      "sha256": "d01b641512f7c38fb2c8d312b9eb48df08df80476f32eb88ae1bac0e1c7b4f78",
+      "bytes": 14415
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/dcddb970176382c0fcf4521b0c0e6fc15894dfe0/setup.py",
+      "revision": "dcddb970176382c0fcf4521b0c0e6fc15894dfe0",
+      "path": "reports/pi0_min_train_20261021/upstream_sources/transformers/setup.py",
+      "sha256": "c1e2c72f54e0243a23c7350071cf34b615b54471b5a2342550a612e208bf6e5b",
+      "bytes": 17819
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/dcddb970176382c0fcf4521b0c0e6fc15894dfe0/src/transformers/models/siglip/check.py",
+      "revision": "dcddb970176382c0fcf4521b0c0e6fc15894dfe0",
+      "path": "reports/pi0_min_train_20261021/upstream_sources/transformers/src/transformers/models/siglip/check.py",
+      "sha256": "93efc9ab01e707e4a68c00cb04620ef958091e11a8018d98588d3bba1cef960e",
+      "bytes": 173
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/lerobot/8fff0fde7c79f23a93d845d1a50e985de01f8b8a/src/lerobot/policies/pi0/configuration_pi0.py",
+      "revision": "8fff0fde7c79f23a93d845d1a50e985de01f8b8a",
+      "path": "reports/pi0_min_train_20261021/upstream_sources/lerobot/src/lerobot/policies/pi0/configuration_pi0.py",
+      "sha256": "ec9ac485df10f85fb500ad14e8514ad0716e89eda843b8c9e03ab01d01713f8b",
+      "bytes": 6499,
+      "installed_sha256": "ec9ac485df10f85fb500ad14e8514ad0716e89eda843b8c9e03ab01d01713f8b",
+      "exact_installed_match": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/lerobot/8fff0fde7c79f23a93d845d1a50e985de01f8b8a/src/lerobot/policies/pi0/modeling_pi0.py",
+      "revision": "8fff0fde7c79f23a93d845d1a50e985de01f8b8a",
+      "path": "reports/pi0_min_train_20261021/upstream_sources/lerobot/src/lerobot/policies/pi0/modeling_pi0.py",
+      "sha256": "c32e988bea423a0372fece9eaccbdbd45cd06c3c749cd02452f7d6d69ed348e3",
+      "bytes": 53430,
+      "installed_sha256": "c32e988bea423a0372fece9eaccbdbd45cd06c3c749cd02452f7d6d69ed348e3",
+      "exact_installed_match": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/lerobot/8fff0fde7c79f23a93d845d1a50e985de01f8b8a/src/lerobot/policies/pi0/processor_pi0.py",
+      "revision": "8fff0fde7c79f23a93d845d1a50e985de01f8b8a",
+      "path": "reports/pi0_min_train_20261021/upstream_sources/lerobot/src/lerobot/policies/pi0/processor_pi0.py",
+      "sha256": "fc8fe6f705820f910738b0e966c10ede259dd1639b50b18a226bf1ef596a1e48",
+      "bytes": 6303,
+      "installed_sha256": "fc8fe6f705820f910738b0e966c10ede259dd1639b50b18a226bf1ef596a1e48",
+      "exact_installed_match": true
+    }
+  ],
+  "isolation": "TASK_LOCAL_RESTORED_ENV_ONLY",
+  "shared_environment_mutations": 0,
+  "construct_check": "transformers.models.siglip.check; no placeholder or bypass",
+  "actual_installation": "NOT_RUN",
+  "actual_pi0_model": "NOT_CONSTRUCTED"
+}

@@ -1,0 +1,83 @@
+{
+  "status": "CONDITIONAL_FEASIBILITY_PROGRESS",
+  "observed_utc": "2026-11-20T04:27:40.446886+00:00",
+  "owner": "codex-b-resume-20261117",
+  "roots_audited": 2,
+  "planned_roots": 8,
+  "closed_cells": 16,
+  "planned_cells": 64,
+  "first_released": true,
+  "current_root_counts": {
+    "controls": 812,
+    "physics_steps": 40600,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 140,
+    "resets": 8,
+    "optimizer_updates": 0,
+    "native_policy_queries": 140
+  },
+  "active_root": {
+    "path": ".runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03",
+    "contract_id": "3afc1f0bcb0be36316b46d5c8a9e9b8ed1da684f52643da4ffabd775738e073b",
+    "pid": 726,
+    "endpoint": "gpu-t4-s-usw1b3-10ovlmr96rwuh"
+  },
+  "assessment": {
+    "disposition": "FEASIBILITY_INCONCLUSIVE",
+    "per_seed_primary_complete": false,
+    "timing_selectivity": "FIXED_TIMING_UNRESOLVED",
+    "direction_selectivity": "DIRECTIONAL_PREFERENCE_UNRESOLVED",
+    "successor_validation_permission_created": false,
+    "observed_lease_seconds": 2594.3144857883453,
+    "original_g03_g04_states_unknown": 50,
+    "evidence_scope": "CONDITIONAL_OPERATIONAL_FEASIBILITY"
+  },
+  "primary_counts": {
+    "954111001": {
+      "observed_table": {
+        "00": 0,
+        "01": 0,
+        "10": 0,
+        "11": 2
+      },
+      "missing_pairs": 6
+    },
+    "954111002": {
+      "observed_table": {
+        "00": 1,
+        "01": 0,
+        "10": 0,
+        "11": 1
+      },
+      "missing_pairs": 6
+    }
+  },
+  "completed": [
+    "Archived the exact native raw evidence for registered root 02, independently checked 8 rows and verified provider release.",
+    "Across 2 rooted archives, 16 of 64 intended cells have independently audited rows."
+  ],
+  "remaining": [
+    "Complete or explicitly disposition the still-intended cells and compute the conditional feasibility estimands."
+  ],
+  "decisions": [
+    "Use the frozen root order, intervention definitions, evidence scope and per-root operation caps.",
+    "Keep the original G03/G04 physical states unresolved and the original v1 record unchanged."
+  ],
+  "risks": [
+    "A partial enrolled pool does not establish prospective harm, rescue or a validation admission."
+  ],
+  "next_steps": [
+    "Continue the exact active root through durable archival and release, then verify archive and trace counts before advancing."
+  ],
+  "verification": [
+    {
+      "command": "Independent Colab root archive and trace audit 2",
+      "exit_code": 0,
+      "summary": "Archived raw trajectories and secure hashes reproduced and lease reconcile observed.",
+      "evidence": [
+        "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_ROOT_02_INDEPENDENT_AUDIT.json"
+      ]
+    }
+  ]
+}

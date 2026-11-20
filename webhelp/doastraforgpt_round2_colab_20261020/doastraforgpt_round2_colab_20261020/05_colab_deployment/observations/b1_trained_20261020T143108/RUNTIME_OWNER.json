@@ -1,0 +1,22 @@
+{
+  "schema": "doastra.colab.runtime-owner.v1",
+  "name": "doastra-r2-b1-cubeplace-t4-20261020",
+  "display_name": "Doastra | B1 CubePlace | Base30 ACT Training | T4",
+  "owner_chat": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "endpoint": "gpu-t4-s-kkb-ass1a1-33vskq9dz5vln",
+  "hostname_audit_only": "271dda8a4889",
+  "hardware": "Tesla T4",
+  "observed_at_utc": "2026-10-20T14:11:47.279022+00:00",
+  "phase": "RUNNING_BASE30_STANDALONE_ACT_TRAINING",
+  "purpose": "Train standalone base30 ACT seed886101 fixed10000 updates;2400s active cap; full checkpoint every250",
+  "formal_training": false,
+  "mainline_cpu_session": "doastra-cli-env-20261020",
+  "working_root": "/content/doastra_round2",
+  "environment": "/content/doastra_round2/env_attempt_01",
+  "controls": "This chat owns this T4. Check active process/run receipts before any additional GPU work; do not restart/reset/remove files.",
+  "current_run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+  "seed": 886101,
+  "target_updates": 10000,
+  "paired_dose_comparison": false,
+  "training_scope": "STANDALONE_BASE30_NOT_COMPLETE_PAIRED120_CAMPAIGN"
+}

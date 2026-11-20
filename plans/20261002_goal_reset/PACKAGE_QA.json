@@ -1,0 +1,43 @@
+{
+  "schema": "goal_reset_package_qa_v1",
+  "result": "PASS",
+  "checks": {
+    "transcribed_rc0_arithmetic": "PASS",
+    "local_links": "PASS",
+    "utf8": "PASS",
+    "markdown_code_fences": "PASS"
+  },
+  "documents": {
+    "00_START_HERE.md": {
+      "utf8": true,
+      "fences_balanced": true,
+      "characters": 1901,
+      "local_links": 4
+    },
+    "01_GOAL_AND_RESEARCH_DIRECTION.md": {
+      "utf8": true,
+      "fences_balanced": true,
+      "characters": 6032,
+      "local_links": 0
+    },
+    "02_AGENT_EXECUTION_PLAN.md": {
+      "utf8": true,
+      "fences_balanced": true,
+      "characters": 12182,
+      "local_links": 3
+    },
+    "03_EVIDENCE_AND_REVIEW.md": {
+      "utf8": true,
+      "fences_balanced": true,
+      "characters": 8659,
+      "local_links": 0
+    }
+  },
+  "missing_links": [],
+  "not_tested": [
+    "Windows project code or unit tests",
+    "Original NPZ/checkpoint/source.zip byte integrity",
+    "GPU latency or resource use",
+    "Scientific validity beyond the explicitly scoped analysis"
+  ]
+}

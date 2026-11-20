@@ -1,0 +1,109 @@
+{
+  "status": "DRAFT_NOT_FROZEN_OR_COLLECTED",
+  "seed_namespace_audit": {
+    "base": 20330001,
+    "span": 16,
+    "conflicts": [],
+    "scope": "seed/base fields in project JSON and CSV at preparation time; rechecked at launch",
+    "checked_utc": "2026-10-14T00:35:03Z"
+  },
+  "slots": [
+    {
+      "slot_id": "slot01",
+      "reset_seed": 20330001,
+      "actor_seed": 6101,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot02",
+      "reset_seed": 20330002,
+      "actor_seed": 6102,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot03",
+      "reset_seed": 20330003,
+      "actor_seed": 6101,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot04",
+      "reset_seed": 20330004,
+      "actor_seed": 6102,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot05",
+      "reset_seed": 20330005,
+      "actor_seed": 6101,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot06",
+      "reset_seed": 20330006,
+      "actor_seed": 6102,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot07",
+      "reset_seed": 20330007,
+      "actor_seed": 6101,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot08",
+      "reset_seed": 20330008,
+      "actor_seed": 6102,
+      "stratum": "near_rotation"
+    },
+    {
+      "slot_id": "slot09",
+      "reset_seed": 20330009,
+      "actor_seed": 6101,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot10",
+      "reset_seed": 20330010,
+      "actor_seed": 6102,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot11",
+      "reset_seed": 20330011,
+      "actor_seed": 6101,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot12",
+      "reset_seed": 20330012,
+      "actor_seed": 6102,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot13",
+      "reset_seed": 20330013,
+      "actor_seed": 6101,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot14",
+      "reset_seed": 20330014,
+      "actor_seed": 6102,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot15",
+      "reset_seed": 20330015,
+      "actor_seed": 6101,
+      "stratum": "early_motion"
+    },
+    {
+      "slot_id": "slot16",
+      "reset_seed": 20330016,
+      "actor_seed": 6102,
+      "stratum": "early_motion"
+    }
+  ],
+  "scope": "numeric reset IDs not found in registered metadata at audit time; initial states and outcomes not materialized; physical-state disjointness remains to be checked"
+}

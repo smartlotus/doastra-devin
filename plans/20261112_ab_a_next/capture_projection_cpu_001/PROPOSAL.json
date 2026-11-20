@@ -1,0 +1,67 @@
+{
+  "schema": "ab-a-next-capture-projection-proposal-v1",
+  "run_id": "ab_a_next_a2_capture_projection_20261116_001",
+  "ref": "lotus30/doastra-ab-a-a2-capture-projection-20261116-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "session_timeout_seconds": 240,
+  "purpose": "Derive conditional exclusions from the exact fifty reconstructed configurations without native replay",
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-next-live-stop-20261115-001/18"
+  ],
+  "dataset_sources": [],
+  "parser": {
+    "path": "research/ab_a_next/capture_projection_cpu.py",
+    "bytes": 7189,
+    "sha256": "a4726be1fd064f6863b97d345c3ea20782a2e9fd3187761dd4420dd6012d110b"
+  },
+  "inputs": {
+    "pins_sha256": "9290034d0829ea5a3db2119f6a100e560dd42fbe533fe861a2aee115cacc8391",
+    "archive_count": 1,
+    "member_count": 74
+  },
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 41232,
+    "sha256": "1367a3c3364d5c50eb373f32014ebfa3b6c4176fa03c8a94b2ef9c05e1eb47e2"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_CONTRACT_DRAFT_001.json",
+      "bytes": 3554,
+      "sha256": "b4e90c90d22d7322fd6019fe81252eae780638cd3709a6ab40f4d1365dfde429"
+    },
+    {
+      "path": "research/ab_a_next/auxiliary_cpu_ci_transfer.py",
+      "bytes": 6306,
+      "sha256": "d19f66c5e5e756ec1ffb67d0b743fea65337708ec4ef3be9c0020ae16da98030"
+    }
+  ],
+  "compact_result_names": [
+    "CAPTURE_PROJECTION_AUDIT.json"
+  ],
+  "transfer_worker": "research/ab_a_next/auxiliary_cpu_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3",
+      "cloud_name": "ab_a_profile_base.py"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "host_download_bytes_cap": 131072,
+  "native_calls_cap": 0,
+  "new_Y_labels": 0,
+  "outcome_access": false,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "automatic_replay": false
+}

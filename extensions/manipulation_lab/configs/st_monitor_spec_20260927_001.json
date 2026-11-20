@@ -1,0 +1,84 @@
+{
+ "schema_version": "sampling-experiment-spec-v2",
+ "frozen": true,
+ "name": "Strategy comparison (20260927): S0 no-screen / S1 uniform+P / S2 phasev2+P",
+ "arms": [
+  {
+   "name": "s0_879701",
+   "run_path": "runs/training/st_s0_uniform_noscreen_seed879701_001"
+  },
+  {
+   "name": "s0_879711",
+   "run_path": "runs/training/st_s0_uniform_noscreen_seed879711_001"
+  },
+  {
+   "name": "s0_879721",
+   "run_path": "runs/training/st_s0_uniform_noscreen_seed879721_001"
+  },
+  {
+   "name": "s0_879731",
+   "run_path": "runs/training/st_s0_uniform_noscreen_seed879731_001"
+  },
+  {
+   "name": "s0_879741",
+   "run_path": "runs/training/st_s0_uniform_noscreen_seed879741_001"
+  },
+  {
+   "name": "s0_879751",
+   "run_path": "runs/training/st_s0_uniform_noscreen_seed879751_001"
+  },
+  {
+   "name": "s1_879801",
+   "run_path": "runs/training/st_s1_uniform_p038_seed879801_001"
+  },
+  {
+   "name": "s1_879811",
+   "run_path": "runs/training/st_s1_uniform_p038_seed879811_001"
+  },
+  {
+   "name": "s1_879821",
+   "run_path": "runs/training/st_s1_uniform_p038_seed879821_001"
+  },
+  {
+   "name": "s1_879831",
+   "run_path": "runs/training/st_s1_uniform_p038_seed879831_001"
+  },
+  {
+   "name": "s1_879841",
+   "run_path": "runs/training/st_s1_uniform_p038_seed879841_001"
+  },
+  {
+   "name": "s1_879851",
+   "run_path": "runs/training/st_s1_uniform_p038_seed879851_001"
+  },
+  {
+   "name": "s2_879901",
+   "run_path": "runs/training/st_s2_phasev2_p038_seed879901_001"
+  },
+  {
+   "name": "s2_879911",
+   "run_path": "runs/training/st_s2_phasev2_p038_seed879911_001"
+  },
+  {
+   "name": "s2_879921",
+   "run_path": "runs/training/st_s2_phasev2_p038_seed879921_001"
+  },
+  {
+   "name": "s2_879931",
+   "run_path": "runs/training/st_s2_phasev2_p038_seed879931_001"
+  },
+  {
+   "name": "s2_879941",
+   "run_path": "runs/training/st_s2_phasev2_p038_seed879941_001"
+  },
+  {
+   "name": "s2_879951",
+   "run_path": "runs/training/st_s2_phasev2_p038_seed879951_001"
+  }
+ ],
+ "common_train_spec": {
+  "updates": 10000,
+  "max_seconds": 2700
+ },
+ "experiment_id": "strategy-comparison-20260927"
+}

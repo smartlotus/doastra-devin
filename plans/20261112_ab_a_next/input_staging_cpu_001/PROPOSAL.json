@@ -1,0 +1,101 @@
+{
+  "schema": "ab-a-next-source-bound-input-staging-cpu-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_input_staging_20261114_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-input-staging-20261114-001",
+  "purpose": "Run exact derivative input staging on real immutable cloud mounts;verify all original head/processor/encoder pins and retain explicit source-context proof;no environment/model/native/render/scientific work",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 180,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-fte-parity-20261110-001/1",
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "dataset_sources": [
+    "lotus30/doastra-ab-a-g05-teacher-input-20261107-001/2",
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1",
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+    "lotus30/doastra-ab-a-fte-heads-20261110-001/1"
+  ],
+  "inputs": {
+    "pins_sha256": "473f6196d50daedb75623f8c8dbdefcc58d1d67960e4f4d3a934c13e309fb04a",
+    "archive_count": 1,
+    "member_count": 104,
+    "input_cloud_bytes": 42703077
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/input_staging_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/input_staging_cpu_001/source/native_input_cpu.py",
+      "bytes": 2592,
+      "sha256": "a2ef2cec9e098ac47bb7969d1837648bdff74a04214436c3003cda51ceb35f52"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/input_staging_cpu_001/source/native_manifest_resolver.py",
+      "bytes": 5272,
+      "sha256": "8723b78a353072d2c45b5cb26863878c95cabc376087a2ddd932e4bef53ae96c"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/input_staging_cpu_001/source/native_input_staging.py",
+      "bytes": 6369,
+      "sha256": "5abdc811c1d7f8eeab06db4558ab9e9d542f2f616a191134b8b2f31a6932cb8f"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/input_staging_cpu_001/source/ORIGINAL_STAGING.py",
+      "bytes": 14188,
+      "sha256": "cff1ab8ea8ada84c52b1d2c191662a7e7433b7d0b86ef279a4454c9cabdf5e25"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/input_staging_cpu_001/source/STAGING_SPEC.json",
+      "bytes": 45563,
+      "sha256": "55f61915afd16d81cfa18093124dcd5ea7eb0bb9383637d7001fecd194bad288"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 131010,
+    "sha256": "02520b0b3c8e365cb3118f90c8c0279db483c9b5c47039f413e4b6d575679c45"
+  },
+  "compact_result_names": [
+    "INPUT_STAGING_AUDIT.json"
+  ],
+  "transfer_worker": "research/ab_a_next/input_staging_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 262144,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

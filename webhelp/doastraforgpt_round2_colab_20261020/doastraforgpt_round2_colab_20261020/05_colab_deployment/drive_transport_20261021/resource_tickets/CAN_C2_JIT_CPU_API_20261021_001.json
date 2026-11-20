@@ -1,0 +1,96 @@
+{
+  "status": "PUBLIC_COORDINATOR_GRANTED_CAN_C2_JIT_FACTORIAL",
+  "owner_chat": "01a15680-b37d-7193-9190-f5410765f9a7",
+  "task_id": "C2",
+  "cpu_vms": 1,
+  "gpu_vms": 0,
+  "max_lease_seconds": 900,
+  "automatic_replacement": 0,
+  "original_account_baseline": 195.77,
+  "shared_account_cap": 2,
+  "package_account_baseline": 194.90614979833947,
+  "package_shared_account_cap": 0.15,
+  "allocation_not_after_epoch": 1792573133.4337587,
+  "t0_status": "T0_PASS",
+  "t0_receipt_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+  "candidate_sha256": "ba96173456fb3299dc5159004b20b8e62189f833c3d408718a99148959267226",
+  "source_sha256": {
+    "extensions/can_r2/jit_factorial_worker.py": "13c9db1d8f41d399d745854461ad4143d77cea3d0980f0efc91fc9405a8115a0",
+    "extensions/can_r2/jit_factorial_supervisor.py": "79e297f163a46345fc2132c72413bf7fde09d9ae31df7cfcde4c421ae5456408",
+    "extensions/can_r2/jit_factorial_restore.py": "ec5755eb4eb9f9fbfadf09c11a339db89f5ce8c5d163bd227e6683f7964c65e6",
+    "extensions/can_r2/public_drive_adapter.py": "7a331fb4d6d63fed7344cf89c5299d6f4ae73c58ed6cb0643450c5cc49dd08bf",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa",
+    "extensions/can_r2/jit_factorial_binding.py": "01766dcab18596dfc576d18c943632b3f4a28470639f3eec24ac6ea7231c9725",
+    "extensions/can_r2/jit_factorial_cli.py": "2e26a7acd83ddced644d88ca699016848cad08392f8632d18662bf607ce19ee4",
+    "extensions/can_r2/jit_factorial_closeout.py": "1eb6e4c608f19f33a29cfb8c4d21cfdc63ef796fdb5f9af5f3dcd12a0eb8485d",
+    "extensions/can_r2/jit_factorial_control.py": "b0ac93b688cc4287d5cff1e63cda034bb5043ad21c2a383ad93b60da862b0a4a",
+    "extensions/can_r2/jit_factorial_deadline.py": "7c893bf49ef7ac6307d585b38ae57f370eec324c524d7498cdd630416f895871",
+    "extensions/can_r2/jit_factorial_status.py": "b479c7e51af6fe350bcdc1e2d66756c50f37d73414479679b5a248056e18cdde",
+    "extensions/can_r2/publish_jit_factorial_access.py": "7e2d907b55a38345c2b861c4caedbc688ddeb2bbaf30fc72187bfd3018b7b5d9"
+  },
+  "physics": 0,
+  "render": 0,
+  "controls": 0,
+  "model_calls": 0,
+  "training": 0,
+  "conditions": [
+    {
+      "label": "O0_AS8",
+      "osmesa": false,
+      "limit_as": true
+    },
+    {
+      "label": "O1_AS8",
+      "osmesa": true,
+      "limit_as": true
+    },
+    {
+      "label": "O0_FREE",
+      "osmesa": false,
+      "limit_as": false
+    },
+    {
+      "label": "O1_FREE",
+      "osmesa": true,
+      "limit_as": false
+    }
+  ],
+  "child_wall_seconds": 60,
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "CAN_C2_JIT_CPU_API_20261021_001",
+  "issued_at_utc": "2026-10-21T08:48:53.433758+00:00",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "fresh_precise_balance": {
+    "value": 194.90614979833947,
+    "observed_epoch": 1792572445.797084,
+    "source": "OfficialColabClient.get_consumption_user_info.paid_compute_units_balance",
+    "rounded_CLI_balance": 194.91
+  },
+  "original_Can_cap_not_additive": true,
+  "global_round_baseline": 195,
+  "global_CU_cap": 20,
+  "Can_slice_CU_cap": 2,
+  "current_actual_inventory": "08:46Z official: one StandardCPU SmolS1 m-s-kkb-use5c2-3wegp9dr6gvh; noGPU",
+  "max_concurrent_CPU": 2,
+  "account_total_rate_before_C2_CU_hour": 0.08,
+  "conservative_projected_rate_CU_hour": 0.18,
+  "projected_900s_drawdown_CU": 0.045,
+  "no_purchase": true,
+  "authority": "Current human-authorized scheduler CURRENT_DISPATCH C2; four separate pure-math cells, not oldC1 replay",
+  "preparation_reference": {
+    "path": "reports/branch3_can_r2_20261020/jit_factorial_v1/PREPARATION_VERIFICATION.json",
+    "sha256": "88e30867d96348fd7cf1f00b1c4751a0826d0df525342be10ea7104a25f1780c"
+  },
+  "own_VM_provider_probe_required": true,
+  "own_environment_full_get_SHA_required": true,
+  "release": "Original Can solecontroller; restore+300/stopnew+600/sync+720/release_trigger+780/hard+900; local Windows/WSL/network required",
+  "timelines": {
+    "restore": 300,
+    "stop_new": 600,
+    "sync": 720,
+    "release": 780,
+    "hard": 900
+  },
+  "no_causal_claim_from_fixtures": true,
+  "no_auto_robot_controls": true
+}

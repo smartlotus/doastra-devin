@@ -1,0 +1,37 @@
+{
+  "schema": "doastra.round2.portable.v1",
+  "status": "TRAINED_FINAL_INFERENCE_ONLY_NOT_RECOVERY_CAPSULE",
+  "bundle_kind": "cubeplace_inference",
+  "step": 10000,
+  "training_contract": "2621864c48757a621b57d224bbfd355d1682b7918b76d83c419d8bdf1aa217ea",
+  "stats_sha256": "365ba797b9486993d27acf949defa09204dc71fafeeb4ae19c9a0be276cc8ad8",
+  "recipe_sha256": "5baffe2f63471c854dc2cb8467102e2fa4c3814d6868a3f5b66b35425bd6734c",
+  "assets": [
+    {
+      "relative_path": "model.safetensors",
+      "size_bytes": 26,
+      "sha256": "ba91333361bdf26508eb8822325054a49bf665487a2fe4efdbf8f1c5f9f7670a"
+    },
+    {
+      "relative_path": "RECIPE.json",
+      "size_bytes": 35,
+      "sha256": "53e0ec67a2eef69f45f4e50c2c2c7ca5ba183fb1844aef26d267fe1fa013bcf1"
+    },
+    {
+      "relative_path": "STATS.json",
+      "size_bytes": 88,
+      "sha256": "0f8723859e997fd61dde500f9482b12a87011fb6a400f226ff3e2dd3abc74dd4"
+    },
+    {
+      "relative_path": "TRAINING_CONTRACT.json",
+      "size_bytes": 137,
+      "sha256": "6288c7ba96f5df5529022a539a069f13abe467c3ba7952c8e022f1a462198bdd"
+    },
+    {
+      "relative_path": "TRAINING_RESULT.json",
+      "size_bytes": 161,
+      "sha256": "2a1184ac50384908889a00942397f061fa39f20787d1c554dcaa52a343937aa7"
+    }
+  ],
+  "contract_id": "b2004fb795aafc8f7d2b512616c59d06fbacdf0030412858d057ae1b8b0e0768"
+}

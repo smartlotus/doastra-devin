@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-10-20T13:24:02.849484+00:00",
+  "status": "LOCAL_ENGINEERING_PASS_AND_USER_RETURNED_ENVIRONMENT_PASS_REAL_ACT_RESTORE_PENDING",
+  "test_commands": [
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_wheel_metadata_regression.py tests/test_environment_recovery.py tests/test_b1_notebook.py --basetemp verification/notebook_recovery_tests_20261020",
+      "passed": 12,
+      "elapsed_s": 22.9,
+      "scope": "Both corrected wheel freezers, V2 recovery orchestration and error/traceback ZIP, actual345MB data archive Notebook stage/prepare/reuse/tamper rejection and disabled/closed-run guards; no GPU calls"
+    },
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_portable.py tests/test_cubeplace_adapter.py --basetemp verification/source_worker_tests_20261020",
+      "passed": 39,
+      "elapsed_s": 51.07,
+      "scope": "Current portable delivery+environment source integrity and B1 adapter/control/complete-state tests. Independent worker subprocess tests use synthetic CPU models, not actual ACT"
+    }
+  ],
+  "distinct_tests_passed": 51,
+  "actual_release_wheel_regression": "WHEEL_FREEZER_REGRESSION.json",
+  "notebook_actual_data": "Fixed v2 archive staged and verified in a new directory; no substitution of load_inputs or model methods; prepare created no run/worker/checkpoint",
+  "source_files_sha256": {
+    "cubeplace_unit/__init__.py": "c9e5c0d4af1fdc729c52eae47651c355680c76abc4a52685d8504a969939b31d",
+    "cubeplace_unit/adapter.py": "825c427086d4ae3739604dbacd574c9c2fa84ad31fb7166d5dc4f2981f420b9e",
+    "cubeplace_unit/control_memory.py": "82e5709e8f6731009f7a9a40f470fabf555c962ea1d46966c5c743176689804c",
+    "cubeplace_unit/export.py": "96c30297be1115667693a97519be8ed9b0f9b174bf14f7256532169adcede0fc",
+    "cubeplace_unit/model_backend.py": "a2d1ae0a3a8e456fb5fa1d74d56789dc0757b0d55af28c34aeda9e985922a3c4",
+    "cubeplace_unit/prepare.py": "4bd70083ae02ad3ae6daa5c13a08b3355bc00c7e1a0d9b7d1cacc81eae36c879",
+    "cubeplace_unit/vendor_data.py": "4219776fe1a08dccd8a142fad20dd36e93eb9884007d0e17e236c2f86a5fcb4d",
+    "cubeplace_unit/vendor_model.py": "5340626fae51db9e4a87b8e528289b5280e8eae0db99ce58844fab321fb2daf6",
+    "cubeplace_unit/worker.py": "561ec9401504df8da7cfe8196c5d0eacb607fdbb2cb8b24024f7814f4338c0c0",
+    "portable_unit/__init__.py": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808",
+    "portable_unit/bundle.py": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+    "portable_unit/checkpoint_store.py": "be7e6f1309262bed0a3ac34425aab92a9085f75b2aff5b82e7c675a2c7106333",
+    "portable_unit/dataset_adapter.py": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+    "portable_unit/environment.py": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+    "portable_unit/environment_setup.py": "ffd856dde5e3f889267a86ef65ae409808d8d1d6181a21ae4788fe5b338b6d68",
+    "portable_unit/manifest.py": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+    "portable_unit/state.py": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+    "portable_unit/train_worker.py": "1415978788b229232a66f53b7aaad5fbaa5ebcbb448379b734edee470ee89d78",
+    "portable_unit/vendor_act.py": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+    "portable_unit/vendor_data.py": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+    "portable_unit/verify_bundle.py": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1",
+    "COLAB_ENV_RESUME_V2.py": "a07d45700f895f66249e0c4ec1c56969c3970fd2abe115bbbcbb861bba693ce4",
+    "COLAB_B1_QUALIFICATION.ipynb": "7581c18bffd484553562c8cbfb3f561621d7c27e66b77df417899c85380258ba",
+    "build_b1_notebook.py": "a45ae815a05c6f5d9874137a6c75c393744136077b7538585c723b00e1fb77b5",
+    "build_delivery.py": "5df0e78d0eaf219428854c9e8925a2620918e9c54a5b999e994e8c2ee6c2e7ab",
+    "backup_checkpoint.py": "d046de34d07d67a9f2dfc5a125ffe5a004206e0b2265959f7cd0d5f56d63bef9"
+  },
+  "original_sources_sha256": {
+    "research/short01_act_model_20261017.py": "5ff096e930d5b28465814ed47723e82f6b88b2a7ecde472c8b15d0a0f0731951",
+    "research/short01_act_data_20261017.py": "4b1595f2953cfdc5bbb58fe37868c2588c70eafe5c2d974404cc1a1b3d012658",
+    "research/p3a_data_scale/data.py": "b9fee53421213f6ea0e62a987ea4f9efd3f0b9c965be83b6b6a4869d4ad7908c"
+  },
+  "original_sources_unchanged": true,
+  "immutable_v2_archive_sha256": "4c43f70967fbad01ba084b1b2a46f4f435d77a50a71f8cfd25b4ba12d1516a92",
+  "delivered_fixed_tools": {
+    "status": "SOURCE_DELIVERY_BUILT_NOT_GPU_QUALIFIED",
+    "source_archive": "round2_colab_tools_d14a1cc917cc4def.tar",
+    "sha256": "a137e427984a7041fe3d8cdc7b62bd034eebf2d5cae40467bde1c967a57f9096",
+    "bytes": 81920,
+    "source_contract": "d14a1cc917cc4deffe1f79343f5e94840c9820df3b98a4d52d0aa6b5bc1a8125"
+  },
+  "environment_acceptance": "observations/ENVIRONMENT_ACCEPTANCE_20261020.json",
+  "actual_ACT_optimizer_updates": "NOT_RUN",
+  "actual_ACT_full_state_restore": "NOT_RUN",
+  "formal_training": "NOT_RUN",
+  "student_learning": "NOT_MEASURED"
+}

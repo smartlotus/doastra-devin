@@ -1,0 +1,63 @@
+{
+  "schema": "ab-a-next-prospective-time-age-rules-v1",
+  "status": "DESIGN_RULES_NOT_A_FROZEN_SCIENTIFIC_RUN",
+  "time_epochs": [
+    24,
+    120
+  ],
+  "old_ages": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "strata": 8,
+  "complete_balancing_block_roots": 32,
+  "exact_cut_controls": [
+    25,
+    26,
+    27,
+    29,
+    121,
+    122,
+    123,
+    125
+  ],
+  "phase_semantics": "Nominal elapsed-control strata,not claimed contact/approach/task-progress phases",
+  "selection": "One time/age stratum per physical root,shared by both fixed heads;no outcome-triggered cuts orreplacement",
+  "primary_eligible_ages": [
+    1,
+    2,
+    3
+  ],
+  "diagnostic_only_ages": [
+    5
+  ],
+  "hash_order_salt": "AB_A_A2_PROSPECTIVE_TIME_AGE_001",
+  "maximum_primary_root_fraction": 0.75,
+  "power_interpretation": "Earlier sensitivity counts primary independent roots,not total roots;this design has atmost24primary roots per32planned beforeparent/initial exclusions",
+  "parent_success": "Unavailable cut retained as PARENT_SUCCESS with no replacement;doesnot become failure",
+  "arm_order": "Four cyclic orders,balanced across positions in each time/age stratum percomplete32-root block",
+  "head_order": "Two fixed heads alternate first position within each time/age stratum",
+  "fourth_arm": "Retain only if holding prior absoluteXY is natively qualified before scientific freeze;never change arms after outcomes",
+  "analysis": {
+    "unit": "Physical root",
+    "heads": "Equally weighted fixed head estimates within root,never two independent samples",
+    "primary": "CompleteNewPrefix minusCompleteOldTail onremaining>=3",
+    "mechanism": "CompleteNewPrefix minusNewFirstActionOnly",
+    "weights": "Equal prespecified weights for six primary time/age strata andtwo fixed heads",
+    "eligibility": "Remaining>=3 andboth frozen heads havevalid sharedparent cuts;availability is checked before branch intervention. Parent-success/initial-invalid roots retained outside this conditional estimand,with no replacement",
+    "outcome_semantics": "Full native task success=1;qualified valid-policy timeout/refusal without prior success=0,with separate disposition;technical UNKNOWN is never 0",
+    "missing": "Keep every preeligible root in the denominator. Unknown pairedY gives an interval in[-1,1],not deletion;propagate withinroot equalhead weights beforefixedstratum weights",
+    "uncertainty": "Root-cluster inference onlower/upper identification bounds;point estimate only ifidentified. Prespecify final bootstrap/budget details before scientific freeze"
+  },
+  "new_root_count": null,
+  "reset_seeds": null,
+  "query_rng_seeds": null,
+  "predictor_split": null,
+  "cost_budget": null,
+  "inputs_pinned": false,
+  "execution_enabled": false,
+  "automatic_replay": false,
+  "next": "Measure native full-prefix qualification andcomplete root/physical admission before choosing rootcount,finitecostcaps andfinal missingness/predictor rules"
+}

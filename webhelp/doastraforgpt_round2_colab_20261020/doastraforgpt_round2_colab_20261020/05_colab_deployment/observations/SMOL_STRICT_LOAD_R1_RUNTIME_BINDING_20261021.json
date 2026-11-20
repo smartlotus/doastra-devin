@@ -1,0 +1,32 @@
+{
+  "schema": "doastra.public.runtime_binding.v1",
+  "observed_at_utc": "2026-10-21T13:34:21.524553+00:00",
+  "ticket": "SMOL_STRICT_LOAD_R1_L4_001_R2",
+  "status": "CONSUMED_ACTUAL_L4_STRICT_LOAD_R1_DEPLOYING",
+  "allocation": {
+    "status": "ASSIGNED",
+    "endpoint": "gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy",
+    "notebook_uuid": "36cd4c12-580e-406b-b506-9920b669a0aa",
+    "allocation_start_epoch": 1792589595.5471864,
+    "max_lease_seconds": 3291,
+    "balance_before": 193.95312435351047,
+    "max_total_cu": 1.486653992489238
+  },
+  "actual_hard_deadline_epoch": 1792592886.5471864,
+  "guard": {
+    "pid": 30572,
+    "created": 1792589581.9489276,
+    "observed_epoch": 1792589582.1327991,
+    "method": "Win32_Process.Create",
+    "local_computer_required": true
+  },
+  "evidence_sha256": {
+    "ALLOCATION.json": "d60c6b3b44f6b9e0ea6471ef6134a66d5505aa993596205e4a681f2f7b8e0f3c",
+    "ALLOCATION_REQUEST.json": "7238402c250d70aae9adb0eb7f87417502125826d9cdc3a79800be40cda74f2f",
+    "GUARD_DISPATCH.json": "8c804f847637d3b750a27d98bb7143e87d2926547b897d3f70314e414a45237b"
+  },
+  "training_forward": "NOT_YET_VERIFIED",
+  "optimizer_updates": "NOT_YET_VERIFIED",
+  "original_preassign_path_failure_preserved": true,
+  "unknown_old_endpoint_not_controlled": true
+}

@@ -1,0 +1,458 @@
+{
+  "started_utc": "2026-09-17T01:42:46.788271+00:00",
+  "finished_utc": "2026-09-17T01:42:59.011126+00:00",
+  "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2",
+  "recorded": 23400,
+  "expected": 23400,
+  "a0_complete": true,
+  "a0_recorded": 11700,
+  "stages": [
+    {
+      "group": "current_support",
+      "training_seed": 101,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "current_support",
+      "training_seed": 202,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "current_support",
+      "training_seed": 303,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "random",
+      "training_seed": 101,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "random",
+      "training_seed": 202,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "random",
+      "training_seed": 303,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "stratified",
+      "training_seed": 101,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "stratified",
+      "training_seed": 202,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    },
+    {
+      "group": "stratified",
+      "training_seed": 303,
+      "recorded": 2600,
+      "expected": 2600,
+      "gate_pass": true,
+      "a0_recorded": 1300,
+      "a2_recorded": 1300
+    }
+  ],
+  "training": [
+    {
+      "group": "current_support",
+      "training_seed": 101,
+      "updates": 5000,
+      "selected_step": 3000,
+      "validation_l1": 0.3296085804700851,
+      "training_minutes": 22.265366666666765,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_current_support_101\\checkpoints\\step_003000"
+    },
+    {
+      "group": "current_support",
+      "training_seed": 202,
+      "updates": 5000,
+      "selected_step": 3000,
+      "validation_l1": 0.3724314093589783,
+      "training_minutes": 21.51848333333328,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_current_support_202\\checkpoints\\step_003000"
+    },
+    {
+      "group": "current_support",
+      "training_seed": 303,
+      "updates": 5000,
+      "selected_step": 4000,
+      "validation_l1": 0.3114157721400261,
+      "training_minutes": 23.247649999999947,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_current_support_303\\checkpoints\\step_004000"
+    },
+    {
+      "group": "random",
+      "training_seed": 101,
+      "updates": 5000,
+      "selected_step": 3000,
+      "validation_l1": 0.5201752305030822,
+      "training_minutes": 20.863016666666468,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_random_101\\checkpoints\\step_003000"
+    },
+    {
+      "group": "random",
+      "training_seed": 202,
+      "updates": 5000,
+      "selected_step": 3000,
+      "validation_l1": 0.3941123396158218,
+      "training_minutes": 22.436716666666324,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_random_202\\checkpoints\\step_003000"
+    },
+    {
+      "group": "random",
+      "training_seed": 303,
+      "updates": 5000,
+      "selected_step": 4000,
+      "validation_l1": 0.36240564584732055,
+      "training_minutes": 34.87708333333333,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_random_303\\checkpoints\\step_004000"
+    },
+    {
+      "group": "stratified",
+      "training_seed": 101,
+      "updates": 5000,
+      "selected_step": 3000,
+      "validation_l1": 0.2916882187128067,
+      "training_minutes": 29.503133333333246,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_stratified_101\\checkpoints\\step_003000"
+    },
+    {
+      "group": "stratified",
+      "training_seed": 202,
+      "updates": 5000,
+      "selected_step": 2000,
+      "validation_l1": 0.36719154715538027,
+      "training_minutes": 22.739316666666674,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_stratified_202\\checkpoints\\step_002000"
+    },
+    {
+      "group": "stratified",
+      "training_seed": 303,
+      "updates": 5000,
+      "selected_step": 2000,
+      "validation_l1": 0.44931846857070923,
+      "training_minutes": 21.754949999999855,
+      "checkpoint": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\train_stratified_303\\checkpoints\\step_002000"
+    }
+  ],
+  "summary": [
+    {
+      "group": "current_support",
+      "region": "home",
+      "trained_models": 3,
+      "successes": 98,
+      "valid": 294,
+      "mean_macro": 0.3333333333333333,
+      "sd_across_runs": 0.01558699215971373,
+      "min_macro": 0.3163265306122449,
+      "max_macro": 0.3469387755102041
+    },
+    {
+      "group": "current_support",
+      "region": "interp10",
+      "trained_models": 3,
+      "successes": 338,
+      "valid": 1170,
+      "mean_macro": 0.2889140192159338,
+      "sd_across_runs": 0.018499978917794736,
+      "min_macro": 0.27698295813170626,
+      "max_macro": 0.31022512097622557
+    },
+    {
+      "group": "current_support",
+      "region": "train20",
+      "trained_models": 3,
+      "successes": 231,
+      "valid": 1194,
+      "mean_macro": 0.1935016835016835,
+      "sd_across_runs": 0.030176855725890437,
+      "min_macro": 0.1632828282828283,
+      "max_macro": 0.22363636363636363
+    },
+    {
+      "group": "current_support",
+      "region": "extra30",
+      "trained_models": 3,
+      "successes": 95,
+      "valid": 1194,
+      "mean_macro": 0.07941077441077442,
+      "sd_across_runs": 0.02269788129445007,
+      "min_macro": 0.05522727272727273,
+      "max_macro": 0.10025252525252525
+    },
+    {
+      "group": "random",
+      "region": "home",
+      "trained_models": 3,
+      "successes": 85,
+      "valid": 294,
+      "mean_macro": 0.2891156462585034,
+      "sd_across_runs": 0.07239386616936315,
+      "min_macro": 0.22448979591836735,
+      "max_macro": 0.3673469387755102
+    },
+    {
+      "group": "random",
+      "region": "interp10",
+      "trained_models": 3,
+      "successes": 276,
+      "valid": 1170,
+      "mean_macro": 0.23604390209692125,
+      "sd_across_runs": 0.05454130476714529,
+      "min_macro": 0.18738165369240478,
+      "max_macro": 0.29499789606564275
+    },
+    {
+      "group": "random",
+      "region": "train20",
+      "trained_models": 3,
+      "successes": 235,
+      "valid": 1194,
+      "mean_macro": 0.19691919191919194,
+      "sd_across_runs": 0.07093871237323189,
+      "min_macro": 0.14068181818181819,
+      "max_macro": 0.2766161616161616
+    },
+    {
+      "group": "random",
+      "region": "extra30",
+      "trained_models": 3,
+      "successes": 131,
+      "valid": 1194,
+      "mean_macro": 0.10956228956228957,
+      "sd_across_runs": 0.05663545439703859,
+      "min_macro": 0.06512626262626263,
+      "max_macro": 0.17333333333333334
+    },
+    {
+      "group": "stratified",
+      "region": "home",
+      "trained_models": 3,
+      "successes": 77,
+      "valid": 294,
+      "mean_macro": 0.2619047619047619,
+      "sd_across_runs": 0.12676629356179744,
+      "min_macro": 0.1836734693877551,
+      "max_macro": 0.40816326530612246
+    },
+    {
+      "group": "stratified",
+      "region": "interp10",
+      "trained_models": 3,
+      "successes": 252,
+      "valid": 1170,
+      "mean_macro": 0.2153727470369591,
+      "sd_across_runs": 0.09185336724299971,
+      "min_macro": 0.15116768356827268,
+      "max_macro": 0.3205869976856722
+    },
+    {
+      "group": "stratified",
+      "region": "train20",
+      "trained_models": 3,
+      "successes": 187,
+      "valid": 1194,
+      "mean_macro": 0.15665824915824914,
+      "sd_across_runs": 0.07628942240008835,
+      "min_macro": 0.0880050505050505,
+      "max_macro": 0.2387878787878788
+    },
+    {
+      "group": "stratified",
+      "region": "extra30",
+      "trained_models": 3,
+      "successes": 128,
+      "valid": 1194,
+      "mean_macro": 0.10708754208754208,
+      "sd_across_runs": 0.04422781610837097,
+      "min_macro": 0.08015151515151515,
+      "max_macro": 0.15813131313131312
+    }
+  ],
+  "effects": [
+    {
+      "training_seed": 101,
+      "region": "home",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": 7.142857142857145
+    },
+    {
+      "training_seed": 101,
+      "region": "home",
+      "contrast": "stratified_minus_random",
+      "difference_pp": 18.367346938775512
+    },
+    {
+      "training_seed": 101,
+      "region": "interp10",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": 4.360403955396597
+    },
+    {
+      "training_seed": 101,
+      "region": "interp10",
+      "contrast": "stratified_minus_random",
+      "difference_pp": 9.483484115295603
+    },
+    {
+      "training_seed": 101,
+      "region": "train20",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": 7.550505050505049
+    },
+    {
+      "training_seed": 101,
+      "region": "train20",
+      "contrast": "stratified_minus_random",
+      "difference_pp": 9.81060606060606
+    },
+    {
+      "training_seed": 101,
+      "region": "extra30",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": 7.537878787878786
+    },
+    {
+      "training_seed": 101,
+      "region": "extra30",
+      "contrast": "stratified_minus_random",
+      "difference_pp": 6.790404040404038
+    },
+    {
+      "training_seed": 202,
+      "region": "home",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -13.26530612244898
+    },
+    {
+      "training_seed": 202,
+      "region": "home",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -18.367346938775512
+    },
+    {
+      "training_seed": 202,
+      "region": "interp10",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -10.517041868293708
+    },
+    {
+      "training_seed": 202,
+      "region": "interp10",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -12.063433620871027
+    },
+    {
+      "training_seed": 202,
+      "region": "train20",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -5.04040404040404
+    },
+    {
+      "training_seed": 202,
+      "region": "train20",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -13.34343434343434
+    },
+    {
+      "training_seed": 202,
+      "region": "extra30",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": 2.775252525252524
+    },
+    {
+      "training_seed": 202,
+      "region": "extra30",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -9.035353535353536
+    },
+    {
+      "training_seed": 303,
+      "region": "home",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -15.306122448979592
+    },
+    {
+      "training_seed": 303,
+      "region": "home",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -8.163265306122447
+    },
+    {
+      "training_seed": 303,
+      "region": "interp10",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -15.90574374079529
+    },
+    {
+      "training_seed": 303,
+      "region": "interp10",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -3.6213970124132104
+    },
+    {
+      "training_seed": 303,
+      "region": "train20",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -13.563131313131313
+    },
+    {
+      "training_seed": 303,
+      "region": "train20",
+      "contrast": "stratified_minus_random",
+      "difference_pp": -8.545454545454549
+    },
+    {
+      "training_seed": 303,
+      "region": "extra30",
+      "contrast": "stratified_minus_current_support",
+      "difference_pp": -2.010101010101009
+    },
+    {
+      "training_seed": 303,
+      "region": "extra30",
+      "contrast": "stratified_minus_random",
+      "difference_pp": 1.5025252525252526
+    }
+  ],
+  "campaign_terminal_at_end": true,
+  "audit": "JSON identities, jobs, gate counts, common valid A0 reset sets, training manifest and checkpoint receipt identities. No full checkpoint file rehash or NPZ replay.",
+  "scope": "Both A0 and A2 are complete for all nine students; final campaign analysis."
+}

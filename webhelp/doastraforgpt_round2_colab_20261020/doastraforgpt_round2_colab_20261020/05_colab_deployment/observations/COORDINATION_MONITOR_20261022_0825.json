@@ -1,0 +1,95 @@
+{
+  "schema": "doastra.colab.coordination_monitor.v1",
+  "observed_at_utc": "2026-10-22T00:26:54.893178+00:00",
+  "beijing_time": "2026-10-22T08:26:54.893178+08:00",
+  "five_line_check": {
+    "method": "five separate one-target wait_threads(timeoutMs=0) calls completed this heartbeat",
+    "thread_check_at": "2026-10-22T00:26:54.893178+00:00",
+    "resource_sample_epoch": 1792628448.429507,
+    "resource_sample_beijing": "2026-10-22T08:20:48.429507+08:00",
+    "resource_sample_age_minutes": 6.11,
+    "titles": {
+      "mainline": "主线",
+      "b1": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "b2": "🧩 B2 父批次｜接收与诊断",
+      "can": "🧩 Can 原生先决包｜恢复检查与控制校准",
+      "smol": "🧩 SmolVLA CLI｜连接 Drive 并继续部署"
+    }
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 4,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "assignments_at_sample": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "balance_CU": 192.50516470268462,
+    "account_total_rate_CUh": 0.0,
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "current_after_sample": "UNKNOWN"
+  },
+  "lines": {
+    "mainline": {
+      "thread_status": "active/inProgress",
+      "R6_status": "ENGINEERING_MINIMAL_TRAINING_LOOP_PASS; provider archive fullSHA, independent postrelease fullSHA readback and endpoint release confirmed",
+      "counts": {
+        "model_loads": 2,
+        "optimizer_updates": 4,
+        "training_forward": 16,
+        "formal_models": 0,
+        "formal_eval_episodes": 0,
+        "new_qualified_episodes": 0
+      },
+      "blocker": "Formal 24 subset of 96 still missing shifted sample 48; full goal not complete",
+      "next": "Original owner compile final report/backup; later scientific scope required for formal scale"
+    },
+    "b1": {
+      "thread_status": "active/inProgress",
+      "status": "signed Windows ticket not consumed; exact ticket hold remains",
+      "counts": {
+        "historical_root_success": 35,
+        "historical_not_run": 98,
+        "registered_denominator": 133,
+        "new_updates": 0
+      },
+      "blocker": "v1 lifecycle could bind/unassign a foreign preexisting endpoint; L v2 guard/local regression passes, but B1 source/host binding is not yet migrated/frozen",
+      "next": "E/B1 freeze new host binding/source manifest on v2, then public issues a new ticket"
+    },
+    "b2": {
+      "thread_status": "idle/completed",
+      "status": "blocked awaiting student artifact",
+      "counts": {
+        "expert_roots": 34,
+        "student_trajectories": 0
+      },
+      "next": "No repeated expert work"
+    },
+    "can": {
+      "thread_status": "idle/completed",
+      "status": "Windows host binding pending E; access-only initial delivered and validated",
+      "counts": {
+        "new_cloud_diagnostics": 0,
+        "new_updates": 0
+      },
+      "next": "E new frozen host package/boundary verification, then new ticket"
+    },
+    "smol": {
+      "thread_status": "idle/completed",
+      "status": "blocked on control route",
+      "counts": {
+        "models": 0,
+        "optimizer_updates": 0
+      },
+      "next": "Wait for real control route/access event"
+    }
+  },
+  "additional_models": {
+    "pi0": "BLOCKED_EXTERNAL; no actual fixed asset/token event",
+    "act_time": "host binding prep; 0 model/load/update",
+    "mx01": "Windows host binding prep; 0 optimizer/update"
+  },
+  "user_action": "本轮无需额外操作"
+}

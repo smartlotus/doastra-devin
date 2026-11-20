@@ -1,0 +1,66 @@
+{
+  "schema": "doastra.round2.portable.v1",
+  "status": "DRAFT",
+  "line_id": "mainline_pusht",
+  "contract_id": null,
+  "source_snapshot": {
+    "git_head": null,
+    "dirty_inventory_sha256": null,
+    "files": []
+  },
+  "data": {
+    "source_contract": null,
+    "attempt_registry_sha256": null,
+    "large_episode_ids": [],
+    "small_episode_ids": [],
+    "qualified_roots": [],
+    "excluded": [],
+    "split_manifest_sha256": null,
+    "normalization_fit_ids": [],
+    "normalization_sha256": null
+  },
+  "assets": [],
+  "path_map": [],
+  "runtime": {
+    "python": null,
+    "platform_fingerprint": null,
+    "dependency_lock_sha256": null,
+    "torch_source": null,
+    "lerobot_source_sha256": null,
+    "cuda": null,
+    "gpu": null,
+    "precision": "fp32",
+    "versions": {},
+    "lerobot_source_hashes": {},
+    "act_config": null,
+    "backbone": null,
+    "dependency_lock": null,
+    "wheelhouse": null
+  },
+  "experiment": {
+    "dose_sizes": [],
+    "optimization_seeds": [],
+    "model_order": [],
+    "updates_per_model": null,
+    "effective_batch": null,
+    "micro_batch": null,
+    "accumulation": null,
+    "evaluation_root_ids": [],
+    "conditions": []
+  },
+  "budget": {
+    "cu_available_observed": null,
+    "cu_per_hour_observed": null,
+    "seconds_per_update_observed": null,
+    "max_cu": null,
+    "max_wall_seconds": null,
+    "min_free_bytes": null,
+    "checkpoint_reserve_bytes": null,
+    "max_output_bytes": null,
+    "qualification_max_seconds_per_attempt": null,
+    "prep_io_qualification_hours": null,
+    "max_wall_seconds_per_model": null
+  },
+  "episodes": [],
+  "stats": {}
+}

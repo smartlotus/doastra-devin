@@ -1,0 +1,11 @@
+\begin{table}[htbp]\centering\small
+\caption{Data, exposure and compute records are distinct. Prior teacher pretraining is UNKNOWN for all dependent recipes; opened development comparisons are not independent confirmation.}\label{tab:training}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}}\toprule
+Package & Data/support & Logical exposure & Measured cost or caveat\\\midrule
+FTE 6101 / 6102 &24 train / 4 validation episodes &2$\times$3,000 updates; 384,000 cached-context presentations &Earlier 1,000-update pilots separate; not an end-to-end cost estimate\\
+Native ACT 7101 / 7102 &Same additional 24/4 episodes; dense native contexts &2$\times$5,000 updates; 160,000 logical sample presentations &10,142 attempted updates; 162,272 reserved windows; 5,477.546 s training\\
+Geometry auxiliary &24/4 episodes, 20 opened development roots &Four 3,000-update heads; 768,000 train windows &569.563 s training / 200.453 s evaluation; recipe closed\\
+Eight-frame history &Original 24/4 episodes, 20 opened roots &Four 3,000-update heads; 768,000 anchors &661.219 s training / 596.031 s evaluation; different frame exposure\\
+D1a teacher screen &4 opened roots $\times$5 conditions &0 policy updates; 15,653 scientific controls plus 6 qualification &4,576.999 s cumulative ledger; retained loader failure included\\\bottomrule
+\end{tabular}
+\end{table}

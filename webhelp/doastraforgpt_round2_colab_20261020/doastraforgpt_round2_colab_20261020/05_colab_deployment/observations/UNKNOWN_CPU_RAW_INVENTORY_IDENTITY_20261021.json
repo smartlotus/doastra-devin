@@ -1,0 +1,28 @@
+{
+  "schema": "doastra.public.official.raw.inventory.identity.observation.v1",
+  "observed_epoch": 1792585644.6755679,
+  "top_field_names": [
+    "assignments"
+  ],
+  "assignments": [
+    {
+      "field_names": [
+        "endpoint",
+        "variant",
+        "machineShape",
+        "accelerator",
+        "runtimeProxyInfo"
+      ],
+      "safe_identity_fields": {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "variant": 0,
+        "machineShape": 0,
+        "accelerator": "NONE"
+      }
+    }
+  ],
+  "raw_sensitive_fields_not_printed_or_saved": true,
+  "model_dropped_creation_notebook_fields_found": false,
+  "raw_response_sha256_not_content": "7864048c8895173514ddc760b5deaaf26a2d00e42110ff1441a83aae52ba4efb",
+  "new_assign_or_stop": false
+}

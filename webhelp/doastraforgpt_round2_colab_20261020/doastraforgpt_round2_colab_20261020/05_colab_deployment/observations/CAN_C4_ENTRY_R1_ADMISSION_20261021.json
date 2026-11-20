@@ -1,0 +1,55 @@
+{
+  "status": "C4_ENTRY_R1_REVISION_TICKET_ISSUED_OLD_GRANT_REVOKED_NOT_ALLOCATED",
+  "observed_at_utc": "2026-10-21T11:20:05.899788+00:00",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_C4_LOCAL_PREREQUISITE_ENTRY_R1_CPU_20261021_002.json",
+  "ticket_sha256": "208631eb2c28ca03d2eccffcdf36880cbafd25f68f4ed1f82f97718c1ccfa6b8",
+  "candidate_sha256": "c728505784f929bc7eb5bc4fc1b07bdf5adf5522956d4e4e4e0cb354debc37e7",
+  "source_count_verified": 23,
+  "cloud_sources_unchanged": 15,
+  "production_new_fakeSDK_regressions": 3,
+  "old_ticket_disposition_ref": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_C4_LOCAL_PREREQUISITE_CPU_20261021_001_DISPOSITION.json",
+    "sha256": "26c8566871e692c21cab86e9886c3a068c568efd7878390d07427106db5fb8d3"
+  },
+  "budget_baseline_unchanged": 194.84158770278182,
+  "total_C4_VM_allowance": 1,
+  "actual_prior_assign_calls": 0,
+  "actual_prior_VM": 0,
+  "actual_inventory_sample": {
+    "observed_epoch": 1792581560.8811946,
+    "assignments": [],
+    "balance_CU": 194.84158770278182,
+    "account_rate_CUh": 0
+  },
+  "live_native": "NOT_RUN",
+  "public_readonly_first_invocation": "Wrong old --c4-local-v1 flag refused before allocation; corrected to actual frozen --c4-entry-r1; no owner source changes",
+  "actual_live_CLI_guard_PASS": {
+    "exit_code": 0,
+    "guard_verdict": {
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+      "balance": 194.84158770278182,
+      "phase_baseline": 194.84158770278182,
+      "phase_drawdown": "0E-14",
+      "historical_drawdown": "0.92841229721818",
+      "prior_attempt_costs_preserved": true,
+      "own_endpoint_fee": "UNKNOWN"
+    },
+    "sample": {
+      "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+      "sample_epoch": 1792581634.4195528,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+      "balance": 194.84158770278182,
+      "phase_baseline": 194.84158770278182,
+      "phase_drawdown": "0E-14",
+      "historical_drawdown": "0.92841229721818",
+      "prior_attempt_costs_preserved": true,
+      "own_endpoint_fee": "UNKNOWN"
+    },
+    "sample_age_seconds": 0.06217145919799805,
+    "checked_epoch": 1792581634.4817243
+  }
+}

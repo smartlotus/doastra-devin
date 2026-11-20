@@ -1,0 +1,100 @@
+{
+  "schema": "ab-a-next-scoped-throughput-gpu-proposal-v1",
+  "run_id": "ab_a_next_a2_scoped_throughput_20261116_004",
+  "ref": "lotus30/doastra-ab-a-a2-scoped-throughput-20261116-004",
+  "status": "BOUNDED_ENGINEERING_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "session_timeout_seconds": 3600,
+  "dataset_sources": [
+    "lotus30/doastra-ab-a-g05-teacher-input-20261107-001/2",
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1",
+    "lotus30/doastra-mx-native-environment-20261025-v1/1",
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1",
+    "lotus30/doastra-ab-a-fte-heads-20261110-001/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-a2-scoped-candidates-20261116-001/1",
+    "lotus30/doastra-ab-a-fte-parity-20261110-001/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/scoped_throughput_cloud.py",
+    "bytes": 10861,
+    "sha256": "a2b150c3247b974ee25f5c6b8c3b999b35128d50f3a49686cdb0e059def183ca"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/scoped_throughput_cloud.py",
+      "bytes": 10861,
+      "sha256": "a2b150c3247b974ee25f5c6b8c3b999b35128d50f3a49686cdb0e059def183ca"
+    },
+    {
+      "path": "research/ab_a_next/scoped_throughput_worker.py",
+      "bytes": 7651,
+      "sha256": "80d43f2934cf0a49ddb652c69ced76a2fa3efc1763cc641d40d546e52d674842"
+    },
+    {
+      "path": "research/ab_a_next/scoped_throughput_inputs.py",
+      "bytes": 917,
+      "sha256": "a2b744327a998259a792e0e39ac8e2c2da2aeaa213a91bbf4a7d7145604b707f"
+    },
+    {
+      "path": "research/ab_a_next/scoped_throughput_ci_transfer.py",
+      "bytes": 5381,
+      "sha256": "60563b5e628756bf06bcb7f8abb1d76bebacb2c07f0443e1c8ec722f42bbdda6"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_CONTRACT_DRAFT_001.json",
+      "bytes": 3554,
+      "sha256": "b4e90c90d22d7322fd6019fe81252eae780638cd3709a6ab40f4d1365dfde429"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_THROUGHPUT_DRAFT_001.json",
+      "bytes": 2992,
+      "sha256": "2f7bed493f2720a5d9dc9c45398dbd0099b8542beecc3704e98b87fd5a22c542"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_BRANCH_TIMING_DRAFT_001.json",
+      "bytes": 2900,
+      "sha256": "6853a6c0b5f9c0e62a8da1fae1ee07d5883b186b71f6a684fe04485b57036708"
+    }
+  ],
+  "inputs": {
+    "pins_sha256": "8a09ef791bb1c3352d97f9dbc462e71de4633acd79210122c4d2b4bf1add469a"
+  },
+  "notebook": {
+    "bytes": 256985,
+    "sha256": "fff47e90622a2b3360581199db9e300e803e68f9ab1d19dda0d343ac54dbb400"
+  },
+  "compact_result_names": [
+    "THROUGHPUT_RESULT.json"
+  ],
+  "transfer_worker": "research/ab_a_next/scoped_throughput_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3",
+      "cloud_name": "ab_a_profile_base.py"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "host_download_bytes_cap": 131072,
+  "active_seconds_cap": 3300,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "engineering_only": true,
+  "formal_A2_execution_enabled": false,
+  "automatic_replay": false,
+  "kernel_source_outputs": {
+    "lotus30/doastra-ab-a-a2-scoped-candidates-20261116-001/1": "doastra_ab_a_next_a2_scoped_candidates_20261116_001_b5ab2ca87b9c90f4.tar.gz",
+    "lotus30/doastra-ab-a-fte-parity-20261110-001/1": "doastra_ab_a_a02_fte_parity_20261110_001_3c626f48770dbba3.tar.gz"
+  }
+}

@@ -1,0 +1,340 @@
+"""Build a reusable exact ACT successor and execute its actual notebook CPU fixture."""
+import argparse
+import ast
+from contextlib import contextmanager
+import copy
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+
+from common import (
+    BASE029, BASE033, CONTRACT, HERE, HISTORY_NAME, INHERITED, LEGACY_COUNT,
+    MAX_BATCH, OUTPUTS, QUALIFICATION, RECOVERY, RELAY_INTERVAL, ROOT, SCRATCH,
+    UNKNOWN, acceptance_chain, acceptance_path, case, eligible, prepared, proof,
+    put, read, reference, require_running_allowed,
+)
+
+FLAT_START = 35
+MANIFEST = 'FLAT_FRONTIER.json'
+CPU_PASS = 'ACT_ACTUAL_NOTEBOOK_EXACT_FLAT_FRONTIER_CPU_PASS'
+ROUTES = dict(scope='FORMAL_SCOPE.json', worker_terminal='formal_work/WORKER_TERMINAL.json',
+              terminal_archive='FORMAL_TERMINAL.tar')
+NAMES = dict(scope='scope.json', worker_terminal='worker.json', terminal_archive='terminal.tar.bin')
+
+
+def bindings(revision):
+    records = acceptance_chain(revision - 1)
+    _, head = records[-1]
+    partition = head['formal_partition_after']
+    consumed = partition['accepted'] - INHERITED
+    selected = eligible()[consumed:consumed + MAX_BATCH]
+    assert selected and len(selected) == min(MAX_BATCH, partition['known_unexecuted'])
+    nodes, anchor = [], None
+    for rev, record in records:
+        folder = Path(record['source_output_root'])
+        prefix = f'history/{rev:03}/'
+        node = dict(revision=f'{rev:03}',
+                    acceptance=dict(path=prefix + 'acceptance.json', **proof(acceptance_path(rev))))
+        for key, name in ROUTES.items():
+            node[key] = dict(path=prefix + NAMES[key], **record['raw_files'][f'{folder.name}/{name}'])
+        if HISTORY_NAME in record['raw_files']:
+            expected = read(prepared(rev) / 'FREEZE.json')
+            assert expected['publish_relay'] and expected['node_count'] == len(nodes)
+            assert record['history_relay'] == dict(nodes=len(nodes), proof=record['raw_files'][HISTORY_NAME])
+            anchor = dict(revision=rev, nodes=len(nodes), proof=record['raw_files'][HISTORY_NAME])
+        nodes.append(node)
+    recent = [rev for rev, _ in records[anchor['nodes'] if anchor else 0:]]
+    assert 1 <= len(recent) <= RELAY_INTERVAL
+    if anchor:
+        assert recent[0] == anchor['revision']
+    return records, nodes, anchor, recent, partition, selected
+
+
+def notebook_template():
+    notebook = read(BASE033 / 'kernel/notebook.ipynb')
+    lines = ''.join(notebook['cells'][0]['source']).splitlines(True)
+    invocation = lines.pop()
+    assert invocation.startswith('subprocess.run(')
+    code = ''.join(lines)
+    assert code.count('\nfor name in parent_paths:') == 1
+    # Preserve the full byte gate on the exact baseline and all 88 original files.
+    return notebook, code[:code.index('\nfor name in parent_paths:')], invocation
+
+
+def make(revision, *, trial_package=None):
+    assert revision >= FLAT_START or trial_package is not None
+    require_running_allowed(revision)
+    records, nodes, anchor, recent, partition, selected = bindings(revision)
+    package = trial_package or prepared(revision)
+    if trial_package is not None:
+        assert package.resolve().is_relative_to(SCRATCH.resolve())
+    assert not package.exists()
+    parent_payload = read(BASE033 / 'delta_input/PAYLOAD.json')
+    payload = copy.deepcopy(parent_payload)
+    nonce = str(uuid.uuid4())
+    old = payload['notebook_uuid']
+    for key in ('root', 'home', 'input', 'output'):
+        payload[key] = payload[key].replace(old.replace('-', ''), nonce.replace('-', ''))
+    payload['notebook_uuid'] = nonce
+    payload['config']['worker_base'] = payload['root']
+    payload['native_delta_ref'] = 'KERNEL_OUTPUT:' + reference(revision - 1) + '/1'
+    inputs = package / 'delta_input'
+    inputs.mkdir(parents=True, exist_ok=False)
+    for name, expected in parent_payload['runtime_sources'].items():
+        source = BASE033 / 'delta_input' / name
+        assert proof(source) == expected, source
+        if name == 'frontier_native026.py':
+            source = HERE / 'runtime' / name
+        shutil.copyfile(source, inputs / name)
+    for name in ('history_pack.py', 'assemble_history.py'):
+        shutil.copyfile(HERE / 'runtime' / name, inputs / name)
+    payload['runtime_sources'] = {p.name: proof(p) for p in inputs.iterdir()}
+
+    legacy = RECOVERY.parent / 'recovery025/frontier_candidate002'
+    manifest = dict(schema='ACT_NATIVE_FLAT_FRONTIER_V1',
+                    source_packet_sha256=payload['source_packet']['sha256'],
+                    original_contract_sha256=CONTRACT, original_unknown_replayed=False,
+                    legacy=dict(root='legacy025',
+                                frontier=dict(path='FRONTIER.json', **proof(legacy / 'FRONTIER.json')),
+                                acceptance=dict(path='ROOT_ACCEPTANCE.json', **proof(legacy / 'ROOT_ACCEPTANCE.json'))),
+                    nodes=nodes, acceptance=nodes[-1]['acceptance'],
+                    qualification_queries_before_next_deployment=records[-1][1]['known_qualification_queries_after'])
+    put(inputs / MANIFEST, manifest)
+    payload['frontier'] = dict(path=MANIFEST, **proof(inputs / MANIFEST))
+    payload['frontier_acceptance'] = manifest['acceptance']
+    payload['formal_admission'].update(notebook_uuid=nonce, episodes=len(selected),
+        known_qualification_query_spend=manifest['qualification_queries_before_next_deployment'],
+        frontier_sha256=payload['frontier']['sha256'],
+        frontier_acceptance_sha256=payload['frontier_acceptance']['sha256'])
+    put(inputs / 'PAYLOAD.json', payload)
+
+    notebook, code, invocation = notebook_template()
+    assert code.count(repr(parent_payload['input'])) == 1
+    code = code.replace(repr(parent_payload['input']), repr(payload['input']))
+    embedded = {p.name: p.read_bytes() for p in inputs.iterdir()}
+    for rev, node in zip(recent, nodes[-len(recent):], strict=True):
+        embedded[node['acceptance']['path']] = acceptance_path(rev).read_bytes()
+    publish = len(recent) == RELAY_INTERVAL or trial_package is not None
+    relay_out = f'/kaggle/working/{HISTORY_NAME}' if publish else None
+    code += '\nembedded=' + repr(embedded) + '\n'
+    code += '''for name, value in embedded.items():
+ dest = target / name
+ dest.parent.mkdir(parents=True, exist_ok=True)
+ dest.write_bytes(value)
+sys.path.insert(0, str(target))
+from assemble_history import assemble
+'''
+    code += f'assemble(target, Path("/kaggle/input"), parent_paths, {nodes!r}, {anchor!r}, {relay_out!r})\n'
+    code += invocation
+    ast.parse(code)
+    notebook['cells'][0]['source'] = code.splitlines(True)
+    notebook['cells'][0]['id'] = f'act{revision:03}-exact-flat-successor'
+    kernel = package / 'kernel'
+    kernel.mkdir()
+    put(kernel / 'notebook.ipynb', notebook)
+    metadata = read(BASE033 / 'kernel/kernel-metadata.json')
+    ref = reference(revision)
+    metadata.update(id=ref, title=ref.split('/')[1], kernel_sources=[reference(r) + '/1' for r in recent])
+    put(kernel / 'kernel-metadata.json', metadata)
+    put(package / 'FREEZE.json', dict(status='ACT_EXACT_FLAT_SUCCESSOR_FROZEN',
+        revision=revision, ref=ref, local_trial=trial_package is not None,
+        original_contract_sha256=CONTRACT, original_budget_unchanged=True,
+        partition_before=partition, selected=selected, qualification_before=manifest['qualification_queries_before_next_deployment'],
+        qualification_new_cap=QUALIFICATION, node_count=len(nodes), recent=recent, anchor=anchor,
+        publish_relay=publish, notebook=proof(kernel / 'notebook.ipynb'),
+        metadata=proof(kernel / 'kernel-metadata.json'), payload=proof(inputs / 'PAYLOAD.json'),
+        manifest=proof(inputs / MANIFEST), runtime_sources=payload['runtime_sources'],
+        input_receipts={str(r): proof(acceptance_path(r)) for r, _ in records},
+        host_sources={name: proof(HERE / name) for name in ('common.py', 'prepare.py', 'accept.py', 'provider.py')},
+        provider_mutations=0, observed_epoch=time.time()))
+
+
+def check(revision, require_cpu=True, *, trial_package=None):
+    package = trial_package or prepared(revision)
+    inputs = package / 'delta_input'
+    frozen = read(package / 'FREEZE.json')
+    metadata = read(package / 'kernel/kernel-metadata.json')
+    _, nodes, anchor, recent, partition, selected = bindings(revision)
+    assert frozen['revision'] == revision and frozen['ref'] == reference(revision)
+    assert frozen['local_trial'] is (trial_package is not None)
+    assert frozen['original_contract_sha256'] == CONTRACT and frozen['original_budget_unchanged']
+    assert (frozen['selected'], frozen['partition_before'], frozen['anchor'], frozen['recent']) == (selected, partition, anchor, recent)
+    assert frozen['publish_relay'] == (len(recent) == RELAY_INTERVAL or trial_package is not None)
+    assert frozen['node_count'] == len(nodes)
+    assert read(inputs / MANIFEST)['nodes'] == nodes
+    for key, name in (('notebook', 'kernel/notebook.ipynb'), ('metadata', 'kernel/kernel-metadata.json'),
+                      ('payload', 'delta_input/PAYLOAD.json'), ('manifest', 'delta_input/' + MANIFEST)):
+        assert frozen[key] == proof(package / name), name
+    for name, expected in frozen['runtime_sources'].items():
+        assert proof(inputs / name) == expected, name
+    for name, expected in frozen['host_sources'].items():
+        assert proof(HERE / name) == expected, name
+    assert metadata['is_private'] and metadata['machine_shape'] == 'NvidiaTeslaT4'
+    assert metadata['kernel_sources'] == [reference(r) + '/1' for r in recent]
+    assert metadata['dataset_sources'] == read(BASE033 / 'kernel/kernel-metadata.json')['dataset_sources']
+    if require_cpu:
+        cpu = read(package / 'VERIFICATION.json')
+        assert cpu['status'] == CPU_PASS and cpu['freeze'] == proof(package / 'FREEZE.json')
+        assert cpu['selected'] == selected and cpu['partition_before'] == partition
+        assert cpu['scientific_calls'] == cpu['provider_mutations'] == 0 and cpu['worker_intercepted']
+    return frozen, metadata
+
+
+@contextmanager
+def scratch(revision):
+    parent = SCRATCH.resolve()
+    assert parent.parent == OUTPUTS.parent.resolve()
+    parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f'{revision:03}-', dir=parent) as tmp:
+        path = Path(tmp).resolve()
+        assert path.parent == parent
+        yield path
+
+
+def stage(source, dest):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if source.drive.casefold() == dest.drive.casefold():
+        os.link(source, dest)
+    else:
+        shutil.copyfile(source, dest)
+
+
+def fixture(revision, *, trial_package=None):
+    frozen, _ = check(revision, require_cpu=False, trial_package=trial_package)
+    package = trial_package or prepared(revision)
+    payload = read(package / 'delta_input/PAYLOAD.json')
+    code = ''.join(read(package / 'kernel/notebook.ipynb')['cells'][0]['source'])
+    records = dict(acceptance_chain(revision - 1))
+    with scratch(revision) as tmp:
+        mounts, target = tmp / 'm', tmp / 'r'
+        mounts.mkdir()
+        for rev in frozen['recent']:
+            home = Path(records[rev]['source_output_root'])
+            for name in ROUTES.values():
+                stage(home / name, mounts / f'{rev:03}' / name)
+        if frozen['anchor']:
+            rev = frozen['anchor']['revision']
+            stage(Path(records[rev]['source_output_root']).parent / HISTORY_NAME, mounts / f'{rev:03}' / HISTORY_NAME)
+        replacements = {
+            '/kaggle/input/datasets/lotus30/doastra-act-cli-formal-20261101-input015':
+                (RECOVERY.parent / 'formal_frontier002/prepared_formal015/flat_input').as_posix(),
+            '/kaggle/input/datasets/lotus30/doastra-act-cli-formal-20261102-input022': (BASE029 / 'input').as_posix(),
+            '/kaggle/input/datasets/' + payload['source_packet_route']['dataset_ref'].rsplit('/', 1)[0] + '/' +
+                payload['source_packet_route']['filename']:
+                (ROOT / '.runtime/act_continuation_20261027/recovery351/deployment003/launch002/input/RECOVERY351_PACKET.tar.bin').as_posix(),
+            payload['input']: target.as_posix(),
+            'Path("/kaggle/input")': f'Path({mounts.as_posix()!r})',
+        }
+        if frozen['publish_relay']:
+            replacements[f'/kaggle/working/{HISTORY_NAME}'] = (tmp / HISTORY_NAME).as_posix()
+        for old, new in replacements.items():
+            assert old in code, old
+            code = code.replace(old, new)
+
+        actual_run, actual_symlink = subprocess.run, Path.symlink_to
+        calls = []
+        def intercept(args, **kwargs):
+            calls.append(args)
+            return subprocess.CompletedProcess(args, 0)
+        def packet_link(path, source, *args, **kwargs):
+            assert path.parent == target and path.name == 'SOURCE_PACKET.tar.bin'
+            stage(Path(source), path)
+        subprocess.run, Path.symlink_to = intercept, packet_link
+        try:
+            exec(compile(code, '<exact ACT notebook CPU fixture>', 'exec'), {})
+        finally:
+            subprocess.run, Path.symlink_to = actual_run, actual_symlink
+        assert len(calls) == 1 and calls[0][2] == str(target / 'entry.py')
+
+        sys.path[:0] = [str(target), str(ROOT)]
+        for name in ('batch', 'native', 'frontier', 'core_native', 'paired', 'frontier_legacy025', 'frontier_native026'):
+            sys.modules.pop(name, None)
+        import batch
+        import entry
+        import frontier
+        import native
+        from research.act_continuation_20261027.recovery351 import adapter
+        from research.act_continuation_20261027.recovery351.test_adapter import fixture as cpu_scope
+
+        # Use the exact notebook's boot packet and overlay. The local mirror and
+        # owned ledger share E:, satisfying the real preload containment check.
+        cpu_root = tmp / 'boot'
+        entry.unpack(target / 'SOURCE_PACKET.tar.bin', cpu_root)
+        for relative, expected in payload['source_overlay'].items():
+            source = target / expected['filename']
+            assert proof(source) == {k: expected[k] for k in ('bytes', 'sha256')}
+            dest = cpu_root / relative
+            assert dest.resolve().is_relative_to(cpu_root)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest)
+        plan = read(cpu_root / 'DEPLOYMENT003.json')
+        runtime_payload = dict(payload, input=str(target), started_wall=time.time())
+        boot = tmp / 'BOOT_ID'
+        boot.write_text('ACT_EXACT_CPU_FIXTURE\n', encoding='utf8')
+        scope, evidence, selected = batch.scope_and_units(cpu_root, runtime_payload, boot_file=boot)
+        assert selected == frozen['selected']
+        verified, costs, _ = frontier.load(target, payload['frontier'], payload['frontier_acceptance'],
+                                            evidence.value['contract'], eligible(), payload['source_packet']['sha256'],
+                                            plan['source'])
+        assert len(verified) == frozen['partition_before']['accepted'] - INHERITED
+        assert costs == scope['formal_batch']['prior_spent']
+        test = cpu_scope(evidence)
+        test['budget'] = scope['budget']
+        test['native_persistence_revision'] = scope['native_persistence_revision']
+        ledger_root = cpu_root / 'ledger'
+        frontier.install(ledger_root, verified)
+        native.install_preload()
+        ledger, _ = adapter.preload(cpu_root, test, ledger_root)
+        summary = ledger.summary()['counts']
+        assert summary['NOT_RUN'] == frozen['partition_before']['known_unexecuted']
+        assert summary['UNKNOWN_OPEN_NO_REPLAY'] == 2 and ledger.next_unit()['id'] == selected[0]
+        assert len(ledger.native_units) == len(verified) - LEGACY_COUNT
+        units = list(ledger.native_units)
+        replayed = []
+        for unit in [units[0], units[-1], *UNKNOWN]:
+            try:
+                ledger.open(unit)
+            except (ValueError, AssertionError):
+                replayed.append(unit)
+            else:
+                raise AssertionError('Historical unit admitted for replay')
+        relay = proof(tmp / HISTORY_NAME) if frozen['publish_relay'] else None
+        count = sum(p.is_file() for p in target.rglob('*'))
+        sys.path.remove(str(target))
+    put(package / 'VERIFICATION.json', dict(status=CPU_PASS, freeze=proof(package / 'FREEZE.json'),
+        selected=selected, partition_before=frozen['partition_before'], qualification_before=frozen['qualification_before'],
+        replay_rejections=replayed, native_commits=len(units), prior_frontier_costs=costs, reconstructed_files=count,
+        relay_fixture=relay, worker_intercepted=True, scientific_calls=0, provider_mutations=0,
+        provider_mount_verified=False, observed_epoch=time.time()))
+
+
+def trial(revision):
+    with scratch(revision) as tmp:
+        package = tmp / 'p'
+        make(revision, trial_package=package)
+        fixture(revision, trial_package=package)
+        result = read(package / 'VERIFICATION.json')
+        result['trial_only'] = True
+        result['production_package_written'] = False
+        put(HERE / f'OFFLINE_TRIAL_{revision:03}_{time.time_ns()}.json', result)
+        print(__import__('json').dumps(result), flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('operation', choices=('make', 'fixture', 'check', 'trial'))
+    p.add_argument('revision', type=int)
+    args = p.parse_args()
+    require_running_allowed(args.revision)
+    globals()[args.operation](args.revision)
+    print(f'ACT{args.revision:03} {args.operation.upper()} PASS', flush=True)
+
+
+if __name__ == '__main__':
+    main()

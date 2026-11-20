@@ -1,0 +1,136 @@
+{
+  "status": "NON_INTRUSIVE_CHECK_COMPLETED_AND_AUTHORIZED_B1_CONTINUATION_HANDED_BACK",
+  "observed_at_utc": "2026-10-20T15:58:15+00:00",
+  "check_started_at_utc": "2026-10-20T15:54:00+00:00",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "polls": [
+        {
+          "status": "active",
+          "turn_status": "inProgress",
+          "cursor": "d72724a9-dff2-45bd-8322-8ae1993b6fc2:4",
+          "latest_text": "新快照已到 54/128 次提交、47 条合格（home 26、X+30 mm 21）。同时，本地原 CLI 传输进程已不存在，但云端仍产生了更新后的提交；这说明关闭本地客户端没有中断采集。 我再核验一次云端原生进程的精确身份，随后继续复用既有低频接续任务，不重新发车。"
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "polls": [
+        {
+          "status": "idle",
+          "turn_status": "completed",
+          "cursor": "ff7a324a-2b1b-4761-a09c-9e3a55a5cdd0:4",
+          "latest_text": "已重新连接原网页，并完成本轮四个 root 的运行、审计与收尾。 结果：1/4合格，低于要求的2/4，本版本按计划关闭。 1例合法接管，专家完成放置，获得84条连续合法教师动作。 2例首次张爪时无双指接触；1例已在18毫米目标区内，因此均未触发接管。 这说明本版本获取合格恢复监督的机会不足，不能据此认定专家恢复无效或学生已学会。 原生活动耗时 62.2秒，技术UNKNOWN为0、训练更新为0。网页复查确认结论，代码与审计已完成私有备份；不追加root、采集或训练。 完整结果报告 已回传的Colab新模型仍需作为独立任务进行闭环评测。"
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "polls": [
+        {
+          "status": "idle",
+          "turn_status": "completed",
+          "cursor": "c68f9037-e654-4c83-b1c8-895c73bc8d71:2",
+          "latest_text": "目前没有在跑。 我刚核对了B1对话状态、交接和进程：B1执行端处于空闲，没有发现对应运行进程。 目前是三个不同状态： 项目 当前情况 旧Oracle恢复资格 已结束，1/4合格，未达到2/4门槛，该版本关闭 Colab新base30模型 已训练10,000更新，但闭环评测尚未执行 R2的30／120数量对照 新增90条示范尚缺，六模型对照未完成 现在需要由B1原执行端接续工作： 完成已回传base30模型的评测合同与运行准入，执行有限闭环评测，获取真实行为轨迹。 按R2计划核对采集合同，补充90条合格独立示范，再进行30／120、三个seed的六模型训练。 将符合合同的新父轨迹交给B2，计算抓取、稳定抬升、到位、释放和完整放置指标。 其中，单模型评测是独立的行为检查，不能替代R2六模型对照。B2当前接口已准备好；当前缺的是B1实际产生并交付新轨迹。"
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "polls": [
+        {
+          "status": "active",
+          "turn_status": "inProgress",
+          "cursor": "7aacefac-4bc5-48a8-b7e5-281f0ac4c59a:5",
+          "latest_text": "Colab上的两项真实CPU验证已通过：合法状态查询正常完成；已关闭身份即使被标为“准备好”，也被正确拒绝，退出码23。两项合计约0.147秒，原始回执已打包。 这证明修正后的文件入口可审计，还不是Can环境通过。我正在校验回传证据并释放CPU，随后让原网页规划端审议C1的渲染和动作时序资格。"
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "polls": [
+        {
+          "status": "notLoaded",
+          "turn_status": "completed",
+          "cursor": "17b4ffdb-e587-494f-b46b-42021ad21e88:1",
+          "latest_text": "已做好，你退出 GPT 后可自行操作： 双击发车：启动后自动打开 TUI。 实时监控：随时打开，每2秒刷新。 启动前检查：只检查资源，不开跑。 关闭 GPT、发车窗口或监控窗口都不会停止后台 worker；Q 只关闭监控。 已通过7项控制测试和独立后台运行测试，代码已备份。正式实验当前尚未启动。"
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_vm_count": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "endpoint": "m-s-kkb-euw4b1-4dykhbnde8j9",
+    "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+    "session": "pusht-mainline-collect-cpu-20261020",
+    "verification": "Successful sessions inventory earlier in this heartbeat; Can owner server release receipt independently agrees"
+  },
+  "mainline": {
+    "progress_source": "Original owner commentary; this chat's direct STATE download failed DNS, not a worker failure",
+    "submitted": 54,
+    "registered": 128,
+    "qualified": 47,
+    "qualified_by_condition": {
+      "home": 26,
+      "target_x_p030": 21
+    },
+    "native_identity_source": "reports/pusht_round2_20261020_v1/REMOTE_LIFECYCLE_20261020.json",
+    "native_identity_observed_utc": "2026-10-20T15:54:02.486062+00:00",
+    "native_pid": 7027,
+    "linux_start_ticks": 150001,
+    "identity_matches": true,
+    "process_state": "R",
+    "boot_id": "9fad0a0b-fc4e-4fbf-b99e-3984a84217f3",
+    "interpretation": "Owned original remote worker alive at sample despite old local client/observer exit",
+    "direct_monitor_transport": "DNS_RESOLUTION_FAILED_NO_STATE_FILE_CONFIRMED",
+    "resolution": "Consumed owner's fresh exact-identity evidence; no duplicate remote commands or relaunch"
+  },
+  "b1": {
+    "oracle_status": "CLOSED_RECOVERY_SOURCE_NOT_QUALIFIED",
+    "eligible": 1,
+    "registered": 4,
+    "closed_loop_fixed_colab_model": "NOT_RUN",
+    "cpu_wiring_tests": 9,
+    "preparation": "reports/branch1_colab_final10000_eval_v1/PROPOSED_EVALUATION.md",
+    "handoff_sent": true,
+    "handoff_target_title": "支线01",
+    "handoff_authority": "Human explicit permission to send fixed model/evaluation handoff plus continued coordination instruction",
+    "handoff_scope": "Resume original planner disposition and bounded native admission; no reopening Oracle/no automatic launch from closure"
+  },
+  "can": {
+    "status": "PASS_ACTUAL_COLAB_C0_FILE_INGRESS_ONLY",
+    "source": "reports/branch3_can_r2_20261020/file_entry_v1/FINAL_ACCEPTANCE.json",
+    "conditions": [
+      {
+        "condition": "CPU_A",
+        "exit_code": 0
+      },
+      {
+        "condition": "CPU_B",
+        "exit_code": 23
+      }
+    ],
+    "elapsed_cpu_phase_seconds": 0.1466330690000177,
+    "native_calls": 0,
+    "qualified_visual_episodes": 0,
+    "C1": "NOT_ADMITTED",
+    "release_receipt": "reports/branch3_can_r2_20261020/file_entry_v1/RELEASE_RECEIPT.json",
+    "release_status": "RELEASED_CONFIRMED_BY_SERVER_ASSIGNMENT_INVENTORY",
+    "released_endpoint": "m-s-kkb-usc1b1-3su5t8c9k9bdj"
+  },
+  "boundaries": {
+    "vm_allocations": 0,
+    "worker_controls": 0,
+    "source_edits": 0,
+    "new_observers": 0,
+    "duplicate_scientific_retries": 0,
+    "messages": 1,
+    "smolvla": "MANUAL_ONLY_UNCHANGED",
+    "monitor": "ACTIVE_EVERY15MIN",
+    "full_deployment_goal": "BLOCKED_ON_UPSTREAM_INPUTS_NOT_COMPLETE"
+  },
+  "next": "Original owners continue their tasks; consume actual new qualified inputs or actionable failures at next eligible heartbeat."
+}

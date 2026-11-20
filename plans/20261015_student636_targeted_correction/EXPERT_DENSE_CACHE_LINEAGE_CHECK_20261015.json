@@ -1,0 +1,315 @@
+{
+  "status": "PASS_DENSE_CACHE_FTE_SPLIT_LINEAGE",
+  "fte_split": "runs/fte_bridge_20261007/FTE_SPLIT.json",
+  "dense_manifest": "runs/f4_learning_20261010/dense_cache/MANIFEST.json",
+  "fte_train_count": 24,
+  "fte_validation_count": 4,
+  "dense_group_count": 27,
+  "rows_match": 27,
+  "dense_reset_seeds": [
+    46000,
+    46001,
+    46002,
+    46003,
+    46005,
+    46010,
+    46011,
+    46013,
+    46016,
+    46017,
+    46019,
+    46020,
+    46021,
+    46023,
+    46024,
+    46025,
+    46026,
+    46027,
+    46028,
+    46029,
+    46030,
+    46032,
+    46033,
+    46034,
+    46035,
+    46037,
+    46039
+  ],
+  "rows": [
+    {
+      "episode_id": "391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2",
+      "split": "train",
+      "reset_seed": 46005,
+      "steps": 203,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "1ca78dc09377dacf63aedfca7f2fa3ea4127d8314899eea7c9208e0d7b697cb0"
+    },
+    {
+      "episode_id": "be3805febfdc65256f795e26a988ca4bc764bb3ac77055c1bc0a3b584c7df6ad",
+      "split": "train",
+      "reset_seed": 46010,
+      "steps": 35,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "52131e6898f50b5483f96e1e16b3a5812671897a302560d1efbc6d173cd72678"
+    },
+    {
+      "episode_id": "4d84519a7d9aa05aed2099241e061e64c6c180dcee2d2770be704e16d34abf81",
+      "split": "train",
+      "reset_seed": 46020,
+      "steps": 160,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "8d94d1153b2ea5de6f1d620dd9fc81101b7ae63d85d58c756ac01b74e949501f"
+    },
+    {
+      "episode_id": "47430c32b5a2bdc46e2135c888bbbdbef468573e524c3b8fe1e377bedbe74871",
+      "split": "train",
+      "reset_seed": 46025,
+      "steps": 70,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "4f34d4e751d9c1fb595d62c5da22585c67d41be8db11264a3bfc0be63c9746f6"
+    },
+    {
+      "episode_id": "24f54cfd17bc2d5127355a720afff0cb5ccebf891071b32151b0615a3e4d1427",
+      "split": "train",
+      "reset_seed": 46030,
+      "steps": 82,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "4ec3a740b869a9cfcfd07b876249052298e983c2adcfaf7a3588e0b5a8db6718"
+    },
+    {
+      "episode_id": "e7e0a03f3df4f6b5aa629ff62194961976c198e027410ebbe41c816be10db0ae",
+      "split": "train",
+      "reset_seed": 46001,
+      "steps": 861,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "f680e6bc33be7e89f898baead7828030a2a4f376fe27a1e605f71937cd1e0c64"
+    },
+    {
+      "episode_id": "e42dddc91b07ced8f18ba685edb7f24542068120e75f6b4bccd4d07022cbf8b3",
+      "split": "train",
+      "reset_seed": 46011,
+      "steps": 216,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "b6369ad2ff14ba45d45fa77ae11298bf34c36a496a3ca613770ed299775e377f"
+    },
+    {
+      "episode_id": "5844b826f15cb8b71034420c2daae8c575e9357939c0a9476acb718dd72ece06",
+      "split": "train",
+      "reset_seed": 46016,
+      "steps": 166,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "8fd4334918990c50fc6564815b036e8c018da015e19fbe5fd2c6128b9797f2ee"
+    },
+    {
+      "episode_id": "e05d950e0528afd82b364001b593a24970646a620820548920f4eff7655b565a",
+      "split": "train",
+      "reset_seed": 46021,
+      "steps": 225,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "3c4bb70f9f98ae6133e0296fba46cf51190a267b975f6303e9ad4a07d4477e19"
+    },
+    {
+      "episode_id": "061ed52fe7fc7b2ed338372b02ceaa3df0032f8cd1b747fe853c4b84ee60c824",
+      "split": "train",
+      "reset_seed": 46026,
+      "steps": 189,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "503029cf4ab63ad08cd846bd519009e3355fa5c0ef7b4e1a62ff9bdd6c489436"
+    },
+    {
+      "episode_id": "e9c1079c9c656074f4166806b9476e7f7bed2e214639f33f05b79358cf01beb9",
+      "split": "train",
+      "reset_seed": 46002,
+      "steps": 130,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "061c08e5a73486fb5fe270d506eb98da7e222aea0f7f42ab6ee1ee5dd2bbf491"
+    },
+    {
+      "episode_id": "6ac0153afdf3968c0e6feb53b5eb1ee35077a14ce7734e9ac6d1fb21eda5a5c1",
+      "split": "train",
+      "reset_seed": 46027,
+      "steps": 185,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "43acf0b47742601c77cfc11acec91563472da68d5bd0b46e20b6599689a40b8f"
+    },
+    {
+      "episode_id": "14857642517b1220a1c1d95674323034ea86ce8ec1c66dc418a98e38edb2db2a",
+      "split": "train",
+      "reset_seed": 46032,
+      "steps": 549,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "39207d75e2454004041280bf121015f7e548c89e91b4caf2374453ce90572c51"
+    },
+    {
+      "episode_id": "1a1ef922585ae228564098009eda8b7382da4ce89f9446d6e5aa10ac56850c66",
+      "split": "train",
+      "reset_seed": 46037,
+      "steps": 188,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "32942dd492e68ee51085953bb28409b9666ad6384fbbaec98a593e570056b62c"
+    },
+    {
+      "episode_id": "1208249d007021f1c744fbbb03f3f36dfff7cab6a607b0a82c36b36e9462b19e",
+      "split": "train",
+      "reset_seed": 46003,
+      "steps": 825,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "b2fd35aaac4bf401087d67fe4b709bd24368b97952417e39a6dc7e3c70af2384"
+    },
+    {
+      "episode_id": "46d2415d5b5bca22bf0befc84079d28cd500ea3dd746cdd4236f78ec7fa9a22e",
+      "split": "train",
+      "reset_seed": 46013,
+      "steps": 84,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "20e6a57b30eac464d5095908583fb3185403bc422bd661e2809f5c880863e541"
+    },
+    {
+      "episode_id": "46b63f137de96979c01c7bff1077ebcbe4833b7464a5d01fed7d83451409b616",
+      "split": "train",
+      "reset_seed": 46023,
+      "steps": 48,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "ffee482cc14805db1b9df8da5fad7184f4278c7b7d138b03528161e86f6c7a9c"
+    },
+    {
+      "episode_id": "6d8064f92b9fa20771159250a45fa92f035dda5e69b6524d2c2e45d49cbe942c",
+      "split": "train",
+      "reset_seed": 46033,
+      "steps": 606,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "5352f797ddf18cd8b0333523b314e1109b2ea6c4985bccd52c3d27018478086c"
+    },
+    {
+      "episode_id": "138e8d1cf0f6b1690d63d4f08d25d73f9e37f38c93fcfa222c5f53f9497ffdb8",
+      "split": "train",
+      "reset_seed": 46019,
+      "steps": 501,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "2c2e7e6e610aa3ec4c31cfb3229cc811deb85be4e9106de92f6e1eaca33c938b"
+    },
+    {
+      "episode_id": "ba8c94789a635b5fc560dd0617243942e080078722eb0e78549b9e751bb7ddf0",
+      "split": "train",
+      "reset_seed": 46024,
+      "steps": 148,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "ae858ff98c95dbe0d5ab8cd752e95d7be6ecccf811c236da9ae927caf6779729"
+    },
+    {
+      "episode_id": "9c8f52de6db4793a364f24532058b56005291d94e6d4f34065e51d0e8d8a978f",
+      "split": "train",
+      "reset_seed": 46029,
+      "steps": 99,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "2e8422279a99d8ff15b6f400e0010719707d8707a30741a17c49082bf94eace4"
+    },
+    {
+      "episode_id": "a13879549195d4d94446970a2d0c1881b8c52aab3ff5bb1b9ef179a579d2a5e4",
+      "split": "train",
+      "reset_seed": 46034,
+      "steps": 77,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "80838a72884b6174ecb5afcdc128cca3b14c349cf481239bef49a7c41e4cbbf9"
+    },
+    {
+      "episode_id": "86192324dc02a16024590e11c89d0956fcd753545c1897848aff402de3d796f5",
+      "split": "train",
+      "reset_seed": 46039,
+      "steps": 89,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "96cd6d3458b7fd9d03eaa858dc1743d49e10c7142b7d0437c637a577fc4996bd"
+    },
+    {
+      "episode_id": "415d7fdb03e60e848a8d3051bfd3750419faa42a95498d0b25cf69e565c9279e",
+      "split": "validation",
+      "reset_seed": 46000,
+      "steps": 30,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "3aed3e40c9fce36b2acf354439844cc8a2aba4c0a6fd28e66d3d561c40cba15d"
+    },
+    {
+      "episode_id": "6d270278b62e027164f9596efcf31011392d57ed05395328eaded437e03189e5",
+      "split": "validation",
+      "reset_seed": 46035,
+      "steps": 82,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "01365cf9b75e37f65c15e51cc8a7762b67405e67e684cd707d915611312671c0"
+    },
+    {
+      "episode_id": "49c505550d69820da35791f8b3efd13a12d0d2d265c45c1d6cc6375e44a9d9e1",
+      "split": "validation",
+      "reset_seed": 46017,
+      "steps": 408,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "93dd69072a4a7d6ed23406e2f00b166fc6765dd6ed7b0efc2c716b2a93f9259a"
+    },
+    {
+      "episode_id": "9dba5d25921832737097406c308c2b9e57640480017c74011e2f6828d5a72abf",
+      "split": "validation",
+      "reset_seed": 46028,
+      "steps": 825,
+      "split_entry_present": true,
+      "split_match": true,
+      "steps_match": true,
+      "dense_sha256": "c2add160d73f5eebbc2ad7631341a6db28cdd6d4bacd031c487bfacaaa692b6f"
+    }
+  ],
+  "limits": [
+    "This closes FTE split to dense-cache episode/group lineage for the recorded groups.",
+    "It does not prove absence of overlap with every other historical or future physical state.",
+    "No model, reset, simulation, forward, training, teacher query or evaluation executed."
+  ]
+}

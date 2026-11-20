@@ -1,0 +1,19 @@
+# N14: reference recovery from fixed late student states
+
+N13 completed six episodes and23 full labels, but its queries occurred at steps0–138 and missed the three persistent failures. Seed20287008 stalls at about36.3mm/66.5degrees;20287015 at49.8mm/80.5degrees;20287007 at21.8mm/1.0degree. All three remain failures at1000 steps, whereas N12 solved these reset states. This supports a new question: can the reference teacher recover after the student's executed trajectory has reached a late stalled state?
+
+## Fixed comparison and information value
+
+Select exactly the three N13 failed episodes, ascending reset seed, before any late-state teacher outcome. Reuse each saved first600 actual actions as a scripted prefix. Both arms perform fresh simulation from the original reset and execute that exact prefix; they then continue for at most400 steps with the fixed candidate6101 student or the unchanged DDPM100 teacher raw[1:7] H6. This creates a controlled live late state; it does not reconstruct a missing full simulator snapshot from the historical low-dimensional trace.
+
+At each prefix replan, require saved/live block/target/end-effector positions, joints, distance and yaw to agree within1e-8. At the600-step boundary require exact full physical fingerprint and two-frame/two-camera hash pairing between arms. Record the fresh full physical snapshot, queried input receipts, generated chunks, applied actions and source switching. State or camera mismatch is a technical failure, never a teacher failure. The fresh native pairing must be rehearsed before formal dispatch.
+
+The three cases are reused diagnostic development cases, selected for failure, with one reference inference seed per case. Seed20287007 is evaluated first with student then teacher;20287008 teacher then student;20287015 student then teacher, balancing the small order effect without selecting outcomes. Teacher randomness is seeded by the registered trajectory reset rule1000000+reset_seed. Prefix600 aligns with the six-action queue boundary. Neither arm receives labels or updates.
+
+## Budget and registered reading
+
+Exactly six episodes,1000 total steps each, no new reset, zero training. Teacher planned maximum3×ceil(400/6)=201 chunks;221 attempted calls total includes20 predeclared interruption replay calls. Charge before sampling.30 active minutes total; expected4–9 minutes from the measured DDPM cost and low student/replay cost. A paused episode replays from reset; committed episodes are checksum-verified and skipped. Attempts and time survive resume, with no implicit extension. Human STOP is preserved. If replay reaches a ceiling, retain this run and stop.
+
+Require all six technically qualified units and exact paired late states. If both arms solve a state, or neither does, it contributes no exclusive reference gain. `late_reference_signal` requires at least two of the three teacher-only wins and zero student-only wins. Any lesser complete pattern is `late_recovery_not_established`; no automatic extra states/seeds/calls. Descriptive displacement/yaw and failure phases are reported without replacing the rule. A technical failure has no scientific reading. A signal motivates a separately contracted late-state supervision/intervention experiment; no signal closes this exact late takeover test and directs analysis toward earlier irreversible errors or unavailable reference recovery.
+
+This is a diagnostic of reference recovery, not a learned student improvement, general success-rate claim, independent confirmation or novelty. It differs from N13's finite-label collection and the historical short-assistance recipe: it measures actual closed-loop recovery from paired stalled live states with up to400 steps, rather than assuming a label is helpful. The completed N13 receives no additional budget.

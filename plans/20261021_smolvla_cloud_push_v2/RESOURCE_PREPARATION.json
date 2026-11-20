@@ -1,0 +1,63 @@
+{
+  "status": "DRAFT_WAITING_FOR_PUBLIC_STORAGE_AND_RESOURCE_TICKET_NO_ALLOCATION",
+  "proposed_job_id": "smolvla_cloud_push_20261021_v2",
+  "scientific_parent_contract_digest": "39bae5f6a2519318cb0f463f8c3010591359de552469112ba63de43f52922bf6",
+  "max_owned_live_gpu_workers": 1,
+  "proposed_gpu": "L4",
+  "native_bf16_required": true,
+  "proposed_new_allocations": 1,
+  "automatic_replacement_allocations": 0,
+  "reserved_cu_upper": 3,
+  "proposed_lease_seconds_including_setup_and_closeout": 6000,
+  "proposed_closeout_reserve_seconds": 900,
+  "required_public_fields": [
+    "Actual admitted storage protocol and source/environment object access",
+    "Storage write/readback and capacity evidence with exact account/runtime identity",
+    "Unique GPU queue ownership and resource ticket",
+    "Actual allowed type/maximum lease, current cost reference and reservation",
+    "Global daily budget admission receipt and bounded expiry",
+    "Available authoritative storage transfer/helper interface"
+  ],
+  "lease_is_proposal_not_permission": true,
+  "day_cutoffs_local": {
+    "stop_new_long_tasks": "2026-10-21T23:30:00+08:00",
+    "start_last_sync_release": "2026-10-21T23:50:00+08:00",
+    "target_release_verification": "2026-10-22T00:00:00+08:00"
+  },
+  "science_unchanged": {
+    "split": "166train/21validation/21sealed development test",
+    "stats": "train-only; same Base/adapted processors",
+    "engineering_updates": 3,
+    "restore": "two fresh processes, trainable/Adam/scheduler/RNG/sampler/next loss and gradient equality; frozen VLM unchanged",
+    "native_qualification": "excluded root18102999, at most3 policy controls; no clipping",
+    "formal_updates": "250 first; only original behavioral gate permits cumulative1000 within remaining time/CU",
+    "evaluation": "same12 registered development roots per endpoint, at most36episodes/36000controls/6012queries/60120flowsteps",
+    "recipe": "Full pinnedBase; true2D action_is_pad loss; frozenVLM; fixed Adam/BF16/seed/chunk16/execute6/flow10",
+    "if_budget_cannot_finish_unit": "Refuse new unit; preserve complete checkpoints and registered denominators/UNKNOWN, never force continuation"
+  },
+  "storage": {
+    "source_archive_bytes": 1019484160,
+    "source_archive_sha256": "b7dc1409faec8592abfa3791edb389d4e47aaeb4e1c9640c45872c7ead0da457",
+    "source_archive_legacy_drive_path": "/content/drive/MyDrive/doastra_smolvla_20261021/source/source_inputs_b7dc1409faec8592abfa3791edb389d4e47aaeb4e1c9640c45872c7ead0da457.tar",
+    "environment_bytes": 4531578880,
+    "environment_sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+    "environment_legacy_drive_path": "/content/drive/MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_461a04f0.tar",
+    "bootstrap_pip_bytes": 1752557,
+    "bootstrap_pip_sha256": "6d67a2b4e7f14d8b31b8b52648866fa717f45a1eb70e83002f4331d07e953717",
+    "bootstrap_evidence": "reports/smolvla_colab_pilot_20261021/BOOTSTRAP_QUALIFICATION.json",
+    "new_full_checkpoint_generations": "Retain every completed generation with commit marker last and complete model/optimizer/RNG/sampler/config/processor/stat/source/input/environment/accounting identities",
+    "transport": "PENDING_PUBLIC_INTERFACE",
+    "local_gb_archive_builds": false,
+    "local_model_imports": false,
+    "local_increment_upper_bytes": 268435456
+  },
+  "historical_expense": {
+    "old_allocations_consumed": 3,
+    "old_reference_cu": 196.8710848489003,
+    "old_final_display_cu": 195.0,
+    "old_decrease_approx_cu": 1.87,
+    "old_original_deadline_epoch": 1792565351.987501,
+    "old_outcome": "UNKNOWN/pre-model deployment failures;0model/optimizer/native/formal calls",
+    "preserve_old_contracts_and_ledgers": true
+  }
+}

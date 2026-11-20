@@ -1,0 +1,84 @@
+{
+  "schema": "ab-a-next-scoped-a2-branch-timing-draft-v1",
+  "status": "BRANCH_TIMING_SCOPE_PREPARED_NOT_SUBMITTED",
+  "scope_id": "AB11.12-A2-SCOPED-001",
+  "basis": "Independent engineering branch runtime following the closed parent-success measurement. Keep the late-cut result and do not repeat it.",
+  "prior_parent_probe": {
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-a2-scoped-throughput-20261116-003",
+      "kernel_id": 145301508,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_scoped_throughput_20261116_003",
+      "source_sha256": "557d8718413df8e8cbfbfa5762af38ce8d0328ca1927f91330f3fff8e14cbef8",
+      "automatic_replay": false
+    },
+    "durable": {
+      "name": "doastra_ab_a_next_a2_scoped_throughput_20261116_003_9ae5d27e17bc741d.tar.gz",
+      "bytes": 225608,
+      "sha256": "9ae5d27e17bc741d6d12f67277f5bf36ab3e91be1b1381d0fec3f3cff2405edd",
+      "file_id": "1MntPv4JVFDN81gMAlFg8T9dO3ZNA4PK8",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "unavailable_branches": 6
+  },
+  "candidate_source": {
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-a2-scoped-candidates-20261116-001",
+      "kernel_id": 145297491,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_scoped_candidates_20261116_001",
+      "source_sha256": "0be073eb9c71d687e43c87705dbac1fdf1a64c49f436370ca8ae48e977f4889c",
+      "automatic_replay": false
+    },
+    "archive": {
+      "name": "doastra_ab_a_next_a2_scoped_candidates_20261116_001_b5ab2ca87b9c90f4.tar.gz",
+      "bytes": 110142,
+      "sha256": "b5ab2ca87b9c90f4a9744c085ec41e4038cd55f4f7ce1325a7eff9c7abb6cceb",
+      "file_id": "1khZOQbGMXL60-Gai57iLKrGc_thokLSJ",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "precheck": {
+      "name": "PRECHECK.jsonl",
+      "bytes": 119496,
+      "sha256": "cf790022a6fb59e9d6989b4fd979d3e3659df86f4202ce369f378892dc69b6ea"
+    }
+  },
+  "engineering_root": {
+    "id": "a2s-candidate-318",
+    "order": 318,
+    "reset_seed": 3065694086,
+    "native_vector_sha256": "daa94d33692ff85eb4ea5afb6f5b39a2842c6d62c2a2c10dc0d233df724b377f"
+  },
+  "excluded_formal_candidate_orders": [
+    318,
+    319
+  ],
+  "cut_control": 1,
+  "old_age": 1,
+  "head_order": [
+    6101,
+    6102
+  ],
+  "arm_order": [
+    "COMPLETE_OLD_TAIL",
+    "COMPLETE_NEW_PREFIX",
+    "NEW_FIRST_ACTION_ONLY"
+  ],
+  "native_horizon": 1000,
+  "operation_ceiling": {
+    "controls": 5996,
+    "capture_controls": 2,
+    "branch_controls": 5994,
+    "active_queries": 1000,
+    "physics_steps": 299800,
+    "renders": 6004,
+    "resets": 2,
+    "restores": 6
+  },
+  "scientific_strata_unchanged": true,
+  "exclude_engineering_outcomes_from_scientific_labels": true,
+  "formal_A2_execution_enabled": false,
+  "automatic_replay": false
+}

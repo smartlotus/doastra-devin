@@ -1,0 +1,145 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "observed_at_utc": "2026-10-21T13:00:19.393358+00:00",
+  "five_thread_checks_completed_utc": "2026-10-21T12:57:32Z",
+  "resource_sample_epoch": 1792587403.1160898,
+  "resources": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "balance_CU": 194.00244667141348,
+    "account_total_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "hardware": "Accelerator.NONE",
+        "shape": "Shape.STANDARD",
+        "owner": "UNKNOWN",
+        "worker_activity": "UNKNOWN"
+      }
+    ]
+  },
+  "thread_checks": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "cursor": "bd15461f-218b-4dc9-be33-cac62f656ee6:3",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "我会接续 MAINLINE-INPUT-READY 本地工作包，把分配记录修复、来源校验和种子计数适配接入一个新生产入口，并验证完整启动包。全过程为零 VM、零原生仿真、零 GPU；会用现存真实合格样本验证输入，同时保留 shift 仅47条时的明确拒绝结果。"
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "cursor": "5664a289-6ab8-461c-a01a-dfa884ab0ba7:4",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "15 项本地情形已复验通过，代码也已备份。总调度已批准一个独立的云端资格包：最多一台 CPU、15 分钟、0.15 CU，只验证续期和释放，不采集、不训练。我正在准备最终部署包，并补上分配前持久保存 Notebook UUID 和真实返回值的记录，避免分配结果不明时失去定位依据。"
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "cursor": "8191d45b-395b-41cd-b75c-a1c1c3a1d91d:1",
+      "thread_status": {
+        "type": "idle"
+      },
+      "turn_status": "completed",
+      "latest_message": "目标已重新标记为 blocked（等待外部输入），尚未完成。 B1仍为35/120条数据、0/6个新模型，学生开发/确认轨迹尚未产生。B2的34条专家诊断及备份保持完整，需实际学生工件和具名接收范围到达后才能继续。"
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "cursor": "e34785a6-b68d-4371-b8f2-6e47cc34378e:3",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "实际入口测试发现了一个需要处理的平台差异：WSL 在当前 Windows 目录上没有真正呈现 0600 权限。我会先给本任务的私有证据目录设置并核验“仅当前用户和 SYSTEM 可访问”的 Windows ACL，再写原始错误日志；公共报告仍只保留脱敏内容和哈希。"
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "cursor": "12207473-90c3-4e02-9dc3-9382f216392b:4",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "CLI 已成功连接 Drive，并读回一个 36,651 字节文件，SHA-256 与原记录一致，全程未使用网页。当前没有自有云实例，因此这次验证的是 Drive API 连接；下次获准分配后可继续用这条路径传输数据。 我继续完成严格加载修复和有限训练恢复提案，交总调度决定下一次云端执行。"
+    }
+  ],
+  "lines": {
+    "mainline": {
+      "title": "主线",
+      "stage": "ZERO_VM_MAINLINE_INPUT_READY_IMPLEMENTATION; M2_R3_ASSIGNMENT_BINDING_UNKNOWN",
+      "qualified": 99,
+      "home": 52,
+      "shift": 47,
+      "new32_NOT_RUN": 32,
+      "full_registered": 160
+    },
+    "B1": {
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "stage": "AUTHORIZED_T1_QUAL_FINAL_PACKAGE_IMPLEMENTATION_NO_NEW_TICKET",
+      "SUCCESS": 35,
+      "NOT_RUN": 98,
+      "registered": 133,
+      "target": 120,
+      "new_models": 0,
+      "request_validation_public_review": "FIX_VERIFIED_BEFORE_AUTH_INTENT",
+      "durable_assignment": "3_LOCAL_CASES_PASS_NOT_ACTUAL_SDK_ACCEPTANCE",
+      "missing_for_admission": "Final production bundle/contract/freeze and unique guard wiring, owner still implementing",
+      "current_package": "BOOTSTRAP71680B/ad13c3e08cefa59bc96c33768c716f772db3c31ba3f098398b064c7fc75d11d4 built; final contract/production freeze still pending"
+    },
+    "B2": {
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "stage": "COMPLETE_34_EXPERT_DIAGNOSTICS_WAIT_STUDENT_ARTIFACTS",
+      "continuation_unique": 34,
+      "stable5": 0,
+      "new_VM": 0
+    },
+    "Can": {
+      "title": "支线03",
+      "stage": "ZERO_VM_PUBLICATION_PARENT_LOGGING_AND_PRIVATE_ACL_IMPLEMENTATION",
+      "previous_reset_native": 0,
+      "previous_C4_controls": "1/14",
+      "new_cloud_authority": false,
+      "local_result": "8 actual publisher/parent fixture cases PASS,0RPC; activation_mechanism_fixed=false"
+    },
+    "Smol": {
+      "title": "🧩 SmolVLA｜CLI 连接 Drive 并完成部署",
+      "stage": "ZERO_VM_STRICT_LOADER_IMPLEMENTATION_AND_FINITE_PROPOSAL",
+      "full_processor_restore": "PASS",
+      "R2_batch_checks": "2/2",
+      "G1_invalid_keys": 199,
+      "actual_target_census": "NOT_EXPORTED_UNKNOWN",
+      "training_forward": 0,
+      "optimizer": 0,
+      "new_GPU_authority": false,
+      "local_result": "15 strict-loader metadata/alias/negative cases PASS; no Torch/fulltarget/fullweight load,245760Boverlay built"
+    }
+  },
+  "human_action": {
+    "needed": true,
+    "item": "R0 original chat exact UNKNOWN CPU disposal question pending; no duplicate question here",
+    "unknown_endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh"
+  },
+  "new_progress": [
+    "B1 pre-refresh request validation fix verified before intent/auth; durable UUID3local cases PASS,71680Bproduction bootstrap built; finalfreeze pending",
+    "Smol strict-loader15local casesPASS+245760Boverlay; actualtarget/fullstrictload notexecuted",
+    "Can actualpublisher/parent8local casesPASS,private evidence wiring; activation mechanism remains unqualified"
+  ],
+  "budget_precision": "Whole-account decline counted once; own_fee UNKNOWN_SHARED_ACCOUNT",
+  "old_single_model_training": "Historical B1 base30 ACT10000 updates completed, separate from current formal model comparison which has no new training result",
+  "thread_check_time_semantics": "Five individual tool snapshots completed after actual resource sample12:56:43Z and were confirmed by clock12:57:32Z; no simultaneous sampling claim.",
+  "local_evidence_refs": {
+    "reports/branch1_t1_cloud_qualification_r1_20261021/BOOTSTRAP.json": "8821354810010533cad622edf5640d0b1e281081712250d741451845e2d41a36",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/REQUEST_VALIDATION_VERIFICATION.json": "9ea5c27a490d47a0ffcc383b97cee95e66c809523ab35b33330ba15182072588",
+    "reports/branch1_t1_cloud_qualification_r1_20261021/DURABLE_ASSIGNMENT_VERIFICATION.json": "f2d9e50f5e09e8ddb9b38c6f0ab053dee95d42995969886cfb1d97d036c218c9",
+    "reports/smolvla_strict_load_r1_20261021/LOCAL_TEST_RESULT.json": "bcfdf6372e6d4c1f5f4042edf37bc60418f5bf28b29825102c27627386192554",
+    "reports/smolvla_strict_load_r1_20261021/PACKAGE.json": "d6a71eb8e35a8d1423cfd7c194d7b34a8a5c2bb5d380127360e300d23642b9bf",
+    "reports/branch3_can_r2_20261020/can_publication_evidence_r2/FINAL_LOCAL_VERIFICATION.json": "c68f70b277f7a54318afa272fe5cfa594ad8ed05e0a4f1b83f5da32c56d5d314"
+  }
+}

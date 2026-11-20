@@ -1,0 +1,53 @@
+{
+  "observed_at_utc": "2026-10-20T14:10:17.564808+00:00",
+  "B1_TRAIN_DISPATCH.json": {
+    "status": "TRAINING_PROCESS_DISPATCHED_NOT_YET_ACCEPTED",
+    "pid": 24076,
+    "create_time": 1792505397.97,
+    "run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+    "contract_id": "fd806a8c3721d5150a71d45ad638cb7a6ad4a6b311d3e077815f58a737833a60",
+    "log": "/content/doastra_round2/standalone_training/b1_linux_base30_seed886101_20261020_v1/WORKER.log",
+    "worker": "/content/doastra_round2/standalone_training/b1_linux_base30_seed886101_20261020_v1/train_base30.py",
+    "contract": "/content/doastra_round2/standalone_training/b1_linux_base30_seed886101_20261020_v1/CONTRACT.json"
+  },
+  "B1_TRAIN_STATUS.json": {
+    "event": "TRAINING",
+    "step": 225,
+    "target": 10000,
+    "seed": 886101,
+    "dose": 30,
+    "run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+    "utc": 1792505421.8697183,
+    "elapsed_s": 22.91879237900048,
+    "attempt": "ebe956c896a14a4b88a5c03c22fe8366",
+    "formal_paired_campaign": false,
+    "metrics": {
+      "loss": 0.3537348508834839,
+      "gradient_norm": 29.337825775146484,
+      "elapsed_s": 0.04789977300060855,
+      "sampled_windows": 4
+    },
+    "sampled_windows": 900
+  },
+  "RUNTIME_OWNER.json": {
+    "schema": "doastra.colab.runtime-owner.v1",
+    "name": "doastra-r2-b1-cubeplace-t4-20261020",
+    "display_name": "Doastra | B1 CubePlace | T4 | recovery qualification",
+    "owner_chat": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+    "endpoint": "gpu-t4-s-kkb-ass1a1-33vskq9dz5vln",
+    "hostname_audit_only": "271dda8a4889",
+    "hardware": "Tesla T4",
+    "observed_at_utc": "2026-10-20T13:54:17.621763+00:00",
+    "phase": "RUNNING_BASE30_STANDALONE_ACT_TRAINING",
+    "purpose": "CubePlace base30; fixed two-process ACT recovery; 3 engineering updates, 300s cumulative cap",
+    "formal_training": false,
+    "mainline_cpu_session": "doastra-cli-env-20261020",
+    "working_root": "/content/doastra_round2",
+    "environment": "/content/doastra_round2/env_attempt_01",
+    "controls": "This chat owns this T4. Check active process/run receipts before any additional GPU work; do not restart/reset/remove files.",
+    "current_run": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1",
+    "seed": 886101,
+    "target_updates": 10000,
+    "paired_dose_comparison": false
+  }
+}

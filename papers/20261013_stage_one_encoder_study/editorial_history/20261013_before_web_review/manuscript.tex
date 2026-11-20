@@ -1,0 +1,288 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[letterpaper, 10pt, conference]{ieeeconf}
+\overrideIEEEmargins
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{mathptmx}
+\newcommand{\tablerows}[1]{\csname @@input\endcsname #1 }
+\title{Task-Trained Visual Encoders for Compact Visuomotor Control:\newline A Paired Capability--Cost Study}
+% Anonymous review copy. Human author information is managed separately.
+\author{\vspace{1.2em}}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+An existing diffusion policy may provide useful perception after its action denoiser is removed. We evaluate a frozen teacher encoder (FTE) with a deterministic six-action head in an SO100 planar pushing simulation. With 24 additional successful trajectories, two fixed heads achieve 50\% and 41\% success on 100 shared home states. Same-data ImageNet behavioral cloning achieves 10--19\% when frozen and 15--16\% when fine-tuned; later frozen-R3M heads achieve 3\% and 5\%. A separately fixed control retains the complete conditioning graph, preprocessing, action labels and training schedules while replacing visual weights with one untrained realization. Its heads achieve 4\% and 10\%. The two paired comparisons support a contribution from inherited complete visual weights relative to this fixed same-graph comparator. FTE uses 11.34 versus 266.55 million deployed parameters and generates actions in 4.68--4.95\,ms versus DDIM25's 411.24\,ms, while sacrificing 24--33 percentage points of success. Correction improves label fitting without improving success counts; a later frozen residual edit rescues no baseline failure in 120 fresh-reset episodes. The results define a bounded capability--cost tradeoff, not a new distillation algorithm, cross-task generalization or physical control-loop acceleration.
+
+\end{abstract}
+
+\section{Introduction}
+Diffusion policies express conditional action-sequence distributions and have demonstrated effective visuomotor control~\cite{diffusion}. Iterative action generation, however, adds deployment computation. When an existing task-trained policy is available, an inexpensive alternative is to reuse its conditioning representation and train a small feedforward head. The resulting policy may inherit useful perception while losing behavior provided by the teacher's action generator.
+
+This alternative raises two distinct questions. First, does a complete representation-reuse recipe outperform reasonable compact behavioral cloning (BC) recipes trained on the same additional demonstrations? Second, what capability is sacrificed for its measured deployment savings? Matching new demonstrations alone does not match historical pretraining resources, isolate encoder weights, or guarantee that faster action generation produces a faster physical control loop.
+
+We investigate these questions in a fixed SO100 planar pushing simulation. A frozen teacher encoder (FTE) supplies two-frame visual and proprioceptive conditioning to a small multilayer perceptron predicting six absolute planar targets. We compare two trained FTE instances with four ImageNet BC instances, the original DDPM100 teacher, and a fixed-target hold controller. All eight policies share 100 physical initial states. The additional training trajectories, action labels, observation history, task definition, and execution horizon are held constant across the compact recipes; their readouts and preprocessing differ.
+
+The contributions are an auditable empirical comparison and a bounded account of its limitations:
+\begin{enumerate}
+\item Both retained FTE seeds outperform the corresponding frozen and fine-tuned BC recipes by 26--34 percentage points on shared home states. Paired statistics and every failure remain visible.
+\item A common raw-observation-to-action-array timing protocol measures parameter and warm-generation savings against DDPM100 and a fixed DDIM25 follow-up, together with loading peaks and a substantial capability deficit.
+\item A separately fixed frozen-R3M comparison tests whether a broader robot-oriented visual prior improves the original globally pooled BC recipe. Both fixed endpoints and all outcomes are retained.
+\item A same-graph visual-weight control adds two paired contrasts, separating inherited complete visual weights from the conditioning architecture for one fixed untrained initialization.
+\item A matched-update correction comparison and descriptive physical trajectories show that label-fitting gains need not predict a complete-task gain. We separate this observation from untested explanations of why recovery fails.
+\end{enumerate}
+A later, prospectively fixed same-graph control replaces only the complete visual encoder weights while sharing observation processors, joint conditioning, action labels and head-training schedules. Its two seed-matched paired contrasts test whether inherited visual weights add capability beyond this fixed untrained realization. This narrower intervention does not make FTE versus ImageNet or R3M a matched pretraining-source comparison.
+
+The study is useful as a reproducible deployment baseline when a task teacher already exists. It does not propose representation reuse as a new algorithm or establish general superiority over accelerated generative policies.
+
+\section{Related Work and Scope}
+\subsection{Task knowledge in visual representations}
+R3M learns visual representations from human video for downstream robot manipulation~\cite{r3m}. FTE instead retains the conditioning pathway of an already task-trained policy. Both approaches rely on inherited knowledge; the amount and source of prior training must be distinguished from new action-head demonstrations. The original FTE--ImageNet/R3M comparisons measure complete recipes with different spatial readouts and normalizations. The later same-graph intervention separately tests complete inherited visual weights against one fixed untrained realization.
+
+Robot-DIFT distills a diffusion-derived perception teacher into a deterministic backbone and exposes spatial--semantic features to the control policy~\cite{robotdift}. Its feature distillation and readout interventions differ from directly retaining an existing policy's conditioning encoder. This related work motivates measuring perception and readout jointly; it also prevents treating diffusion-derived compact perception as a novel concept in our study.
+
+\subsection{Accelerated action generation}
+DDIM offers alternative, shorter sampling trajectories for diffusion models~\cite{ddim}. Consistency Policy uses teacher-guided consistency training to generate action sequences with fewer inference evaluations~\cite{consistency}. One-Step Diffusion Policy aligns a compact generator with a pretrained policy distribution~\cite{onedp}. These methods retain a generative training objective, whereas FTE fits recorded executed commands with deterministic regression. Their reported scores and latencies arise from different tasks and implementations and are not numerical baselines for this simulator.
+
+Freeze, Share, Shrink routes adaptation through conditioning while retaining a pretrained action prior; it also studies smaller action backbones~\cite{freeze}. LightDP combines denoising-network compression with shorter sampling for mobile deployment~\cite{lightdp}. Hybrid Consistency Policy combines a stochastic prefix and a consistency jump to balance mode coverage with generation cost~\cite{hcp}. FTE removes the denoiser and trains the action head instead. This architectural contrast defines the studied recipe, without establishing novelty. Our DDPM100 timing comparison is explicitly reference-specific: We additionally measure a fixed DDIM25 sampler on retained P1 states. Trained generative students remain distinct alternatives; their cross-task scores and latencies are not numerical baselines here, and the comparison does not establish a universally superior deployment frontier.
+
+\subsection{Corrective imitation}
+DAgger aggregates labels on learner-induced states to address the distribution mismatch of imitation learning~\cite{dagger}. The correction experiment here is narrower: 52 archived labels, one continuation budget, and 20 development resets. Its negative outcome neither refutes DAgger nor identifies a unique reason for a compact policy's deficit. We report it to distinguish learning an offline target from recovering in an unassisted closed loop.
+
+\section{Task, Data, and Policies}
+\subsection{Observation, action, and success}
+The custom MuJoCo simulator contains an SO100 manipulator and a planar T-shaped block. This is a PushT-style task; its distance/yaw success criterion does not reproduce the standard planar PushT overlap benchmark, and its success rates are not directly comparable to that leaderboard. The policy observes two consecutive frames, each containing top and side RGB images and five joint coordinates. The first frame is repeated at episode start. Raw images are 224$\times$224 for both teacher and student serving. The teacher declares 224$\times$224 inputs without a resize or crop; BC retains its bilinear resize-to-224 preprocessing. Ground-truth object pose and contact logs are evaluation signals and are not policy inputs.
+
+An action $\mathbf a_t\in\mathbb R^2$ is an absolute planar mocap target in metres, not a displacement vector. Each planning call supplies
+\begin{equation}
+\mathbf A_t=(\mathbf a_t,\ldots,\mathbf a_{t+5}),
+\end{equation}
+and six controls execute before the next observation window. The teacher produces 16 raw actions and serves the registered slice $[1:7]$; the compact policies directly produce six targets. These output scopes match at the serving interface, although their internal computations differ.
+
+Let $d_t$ be planar block--goal distance and $e_t$ the absolute yaw error. Success is the first simultaneous attainment
+\begin{equation}
+d_t\leq15\,\mathrm{mm}\quad\land\quad e_t\leq5^\circ
+\end{equation}
+within 1,000 executed controls. Position-only minima do not count as success. Eligible final resets start beyond both tolerances and without the specified initial block--jaw contact. Rejected probes are preserved. Hold repeats the initial mocap target; an absolute zero command would be a different control.
+
+\subsection{Additional demonstrations and inherited resources}
+Twenty-eight successful teacher trajectories are split by episode into 24 training and four diagnostic validation trajectories. The split supplies 945 legal training windows and 223 validation windows. Anchors are $0,6,12,\ldots$ while six truly executed labels remain. The first-frame repeat is legal; terminal copied padding is excluded. Action normalization uses training episodes only and is shared across compact recipes. BC joint normalization also uses training episodes only. No final test state selects an endpoint or changes the training schedule.
+
+The teacher was already trained on the task. Its original full data provenance and training cost have not been reconstructed. Therefore, 24 trajectories describe \emph{additional} demonstrations, not the data needed to learn the entire system from scratch. ImageNet and R3M initialization are other inherited resources. The comparison matches new task data, not total pretraining information or end-to-end training cost.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figure_1.pdf}
+\caption{FTE retains task-trained conditioning and replaces iterative denoising with a newly trained six-action head. The teacher's inherited training is distinct from the 24 additional training trajectories.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Compact recipes and fixed endpoints}
+FTE retains the frozen teacher conditioning encoder and its deployed preprocessing. A 266-input MLP has two 256-wide hidden layers, LayerNorm and GELU, followed by 12 outputs. The head has 138,252 parameters; the encoder-inclusive deployed policy has 11,335,340. The U-Net is removed from student deployment. Two retained optimizer seeds, 6101 and 6102, use fixed 3,000-update full-stage endpoints: AdamW, constant learning rate $3\times10^{-4}$, zero weight decay, batch 64 cached contexts, and normalized SmoothL1 with $\beta=0.02$. FTE shuffles the cached-window order and clips the global gradient norm at 10. A preceding 1,000-update pilot is separate screening cost; the full stage initializes its own head rather than inheriting pilot weights.
+
+FTE's shared ResNet18 uses GroupNorm, a 32-keypoint spatial-softmax readout, a 64-dimensional learned projection and ReLU. Four camera/frame outputs and ten joint coordinates form its 266-dimensional conditioning. Both BC recipes instead share a ResNet18~\cite{resnet} initialized with ImageNet weights~\cite{imagenet}. Four globally pooled 512-dimensional features and two five-dimensional joint states form a 2,058-dimensional head input. The head again uses two 256-wide LayerNorm/GELU layers and 12 outputs. Each BC policy has 11,773,516 deployed parameters. Frozen BC trains only the 597,004-parameter head. Fine-tuned BC trains head and backbone. Both preserve batch-normalization running statistics in evaluation mode; only the fine-tuned arm trains backbone affine parameters. BC preprocessing scales RGB to $[0,1]$, bilinearly resizes it, and uses ImageNet channel statistics. Normalization architecture as well as spatial readout and inherited weights therefore differs.
+
+Each new BC training uses 3,000 AdamW updates, effective batch 64, microbatch eight, eight accumulation steps, float32, zero weight decay, and normalized SmoothL1 loss with $\beta=0.02$. BC samples windows with replacement and applies no corresponding gradient clip. Head learning rate is $3\times10^{-4}$; the fine-tuned backbone uses $10^{-5}$. The endpoints are fixed independently of validation and final results. The full teacher retains 266,551,074 parameters and uses the original DDPM100 schedule. Preprocessing, readouts, head inputs and sampling details differ, so these are recipe-level comparisons.
+
+The later frozen-R3M supplement changes the shared encoder to the official R3M ResNet18 weights~\cite{r3m}, retaining the original frozen-BC GAP readout, joint normalization, action head, data split and update schedule. Four RGB frames are scaled and normalized using the official 224-pixel route without an additional resize or crop. Its 2,058-dimensional cached contexts are fixed before head training. Each of the same two seeds receives exactly 3,000 updates; no outcome chooses a checkpoint or expands the sample. This is a specific R3M-based BC recipe, not a reproduction of every downstream setting in the R3M paper.
+
+\subsection{A same-graph untrained visual control}
+The additional control reconstructs the teacher's complete RGB encoder, including its spatial-softmax projection, with one fixed initialization seed 42001. All visual parameters remain frozen. GroupNorm, shared two-camera ResNet18, pooling, 64-dimensional projection/ReLU, teacher observation processors and joint coordinates are unchanged. Conditioning remains 266-dimensional: each of two frames concatenates five joints and two 64-dimensional camera features. Both arms therefore retain inherited observation normalization; the comparator is not a system trained from scratch with no inherited resources.
+
+Two new heads use optimizer seeds 6101/6102 and the original FTE trainer: the same 945/223 window/label split, training-only action normalization, independently reset head RNG, shuffled sampling, 3,000 AdamW updates, batch 64, learning rate $3\times10^{-4}$, zero weight decay, SmoothL1 $\beta=0.02$ and gradient clipping 10. Saved endpoint sampler order/cursor/RNG match the corresponding original FTE schedules. Initial head construction is deterministically reconstructed; historical step-zero weights were not archived. Eight genuine original conditioning windows reproduce exactly on the same CUDA path, and labels, window order and all joint coordinates are unchanged over the complete cache.
+
+Both endpoints execute on the retained 100 P1 physical states with the original H6/1,000-control task predicate: 200 further episodes, no teacher action queries, no new resets or endpoint selection. The original trained-FTE records supply the references after physical pairing and source checks. This is a later retained-pool weight intervention, not independent confirmation. One untrained encoder realization and two heads do not estimate a population of initialization effects. The control is not timed; no cost value is imputed from FTE.
+
+\section{Evaluation and Reproducibility}
+\subsection{Fixed paired final evaluation}
+The final comparison uses 100 new eligible home initial states screened from the predeclared interval beginning at reset seed 20271001. The eight policy instances execute from identical physical states, giving 800 committed episodes. There is no outcome-dependent sample expansion. A separate 40-state hold diagnostic uses historical recovery-screen states and is not added to this final denominator.
+
+Technical interruptions retain committed units and remain distinct from policy failures. Fixed-budget operational repairs preserve policies, states, thresholds and scientific outcomes; their raw receipts remain in the audit record.
+
+\subsection{Statistical estimands}
+We report each trained model separately. Wilson 95\% intervals describe success over sampled resets conditional on that model. For seed-matched FTE--BC comparisons, resets are paired before computing discordant wins/losses, exact two-sided McNemar tests, and 10,000 paired reset-bootstrap draws with seed 7301. The four BC contrast tests additionally receive Holm correction. Bootstrap intervals are pointwise, not simultaneous intervals. The later trained-minus-untrained contrasts use the same reset-bootstrap/McNemar procedure and a separate two-test Holm family. Their prospectively fixed interpretation requires both pointwise lower bounds above zero; it neither asserts population-wide visual-weight superiority nor turns a null result into equivalence. No inference over a population of training cohorts or optimizer seeds follows from two fixed trained instances.
+
+The recorded 24/four additional-demonstration reset identifiers do not overlap the 100 final reset identifiers. This verifies separation for the recorded task-head dataset, not the teacher's unknown historical pretraining data or all geometrically equivalent states. We describe a fixed evaluation protocol, not a publicly registered benchmark. This manuscript revision and any later analyses are retrospective interpretations of that completed protocol. Follow-up experiments receive their own prospective identities; inspecting existing test results does not create a new independent confirmation set.
+
+\subsection{Common deployment-cost protocol}
+All timed policies are measured on the same RTX 5060 Laptop GPU, PyTorch 2.10.0+cu128, float32, batch-one two-frame/two-camera input. Device synchronization bounds the raw-observation-to-physical-six-action-CPU-array call. One first call, ten warmups and 100 measured warm calls use one fixed training observation window. Each recipe retains its own preprocessing. Rendering, physical motion, scheduling and sensor acquisition are excluded. The measurement does not establish robot-loop frequency, energy use or physical task-completion speed.
+
+Parameter counts include encoders. CUDA peaks are reset before model construction, so allocated and reserved peaks include loading and first-call behavior. FTE temporarily loads the full teacher before removing the denoiser; its initialization peak need not shrink with its deployed parameter count. Construction and cold-call time remain relevant even when steady action generation is fast. Teacher pretraining, FTE and R3M feature caching, and the FTE pilot are additional costs, preventing a whole-system training-efficiency claim.
+
+\subsection{Evidence audit and its boundaries}
+The primary evidence audit reopens all 800 NPZ trajectory units and checksum receipts. It checks action lengths, H6 cadence, finite values, initial block/goal/joint/effector arrays, first physical success, final outcomes, and all eight cost records. Saved planar coordinates recompute distance; saved signed yaw checks absolute yaw. Success counts, Wilson intervals, paired tests, bootstrap intervals and timing quantiles are reproduced before populating tables. Full object quaternions, every RGB observation and all predicted chunks are not present in these units; no complete pixelwise simulator replay is claimed. This audit establishes consistency of preserved evidence, not independent scientific replication or peer review.
+
+\section{Results}
+\subsection{Capability on shared home states}
+Table~\ref{tab:main} summarizes the original, sampler and robot-prior policies; the same-graph control is reported separately in Table~\ref{tab:encoder}. FTE achieves 50/100 and 41/100 successes, compared with 19/100 and 10/100 for frozen BC, and 16/100 and 15/100 for fine-tuned BC. Each paired FTE--BC difference is positive, 26--34 points, with pointwise bootstrap intervals excluding zero (Table~\ref{tab:paired}). All four tests remain below 0.05 after Holm correction. These results support the tested representation-reuse recipes over the tested same-additional-data BC recipes.
+
+\begin{table}[t]
+\caption{Shared 100-state capability and synchronized warm generation. CI: Wilson 95\%; parameters include encoders. DDIM25 and R3M are later retained-pool comparisons.}
+\label{tab:main}\centering
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Policy & Success & CI (\%) & Params (M) & p50/p95 (ms)\\\midrule
+\tablerows{table_results.tex}
+\midrule
+\tablerows{table_sampler_result.tex}
+\midrule
+\tablerows{table_robot_result.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{FTE minus corresponding BC. Pointwise paired-bootstrap CI in percentage points; exact McNemar $p$ adjusted over four BC contrasts.}
+\label{tab:paired}\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Seed, BC & Diff. & CI & Wins/losses & Holm $p$\\\midrule
+\tablerows{table_paired.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+The full teacher achieves 71/100, leaving FTE deficits of 21 and 30 points. Paired FTE-minus-teacher intervals are $[-33,-9]$ and $[-41,-19]$ points. The nine-point difference between FTE seeds remains visible; two seeds cannot characterize training variability precisely. Hold achieves 0/100, with a Wilson upper bound of approximately 3.7\%, and 0/40 in the separate diagnostic. Active student control is therefore supported under this protocol, without claiming passive success is impossible in every state.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figure_2.pdf}
+\caption{Eight original policy instances, three later retained-pool instances, and four original paired contrasts. Reset uncertainty is conditional on these endpoints; no seed-pooled population interval is claimed.}
+\label{fig:capability}
+\end{figure}
+
+\subsection{Deployment savings retain a capability cost}
+FTE reduces deployed parameters by 95.75\% (23.52-fold). Its 4.68--4.95\,ms warm medians versus DDPM100's 1,845.21\,ms imply 373.0--394.6-fold generation ratios specific to this sampler. Table~\ref{tab:loading} reports cold-start and memory context.
+
+\begin{table}[t]
+\caption{Cold-start behavior and peak allocated CUDA memory, including construction. Values are reported per instance, not combined across seeds.}
+\label{tab:loading}\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Policy & Load (ms) & First call (ms) & Peak (MiB)\\\midrule
+\tablerows{table_loading.tex}
+\midrule
+\tablerows{table_sampler_loading.tex}
+\midrule
+\tablerows{table_robot_loading.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+BC is slightly faster than FTE at similar parameter scale. FTE's advantage over BC is observed capability, while its advantage over DDPM100 is lower parameter count and generation cost at lower success. Loading peaks remain close to the teacher because of the construction path. The result therefore supports selective deployment tradeoffs, not a reduction in every form of memory or initialization overhead.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figure_3.pdf}
+\caption{Measured capability--generation-cost frontier, including later DDIM25 and R3M instances. Circle area scales with deployed parameters. This is not a physical control-frequency plot.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{A measured accelerated teacher}
+A separately fixed follow-up retains the original teacher weights and replaces its sampler with DDIM25 at $\eta=0$. It adds 100 valid episodes on the same retained P1 physical states, with no new training or checkpoint selection. The original episode seed procedure is retained; scheduler-dependent random-number consumption differs, so this is a serving-recipe comparison rather than a noise-matched NFE intervention. No observed outcome chooses a new sampler or expands its pool.
+
+DDIM25 achieves 74/100 versus DDPM100's 71/100. The paired difference is $+3$ points with a pointwise 95\% interval of $[-8,14]$; this does not establish equivalence, non-inferiority or improvement. It exceeds FTE 6101 and FTE 6102 by 24 and 33 points, with intervals $[14,34]$ and $[23,43]$ (Table~\ref{tab:sampler}).
+
+\begin{table}[t]
+\caption{Later DDIM25 minus retained policies. Pointwise paired-bootstrap intervals in percentage points; exact McNemar $p$ adjusted over these three follow-up contrasts.}
+\label{tab:sampler}\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Reference & Diff. & CI & Wins/losses & Holm $p$\\\midrule
+\tablerows{table_sampler_paired.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+The synchronized DDIM25 median/p95 is 411.24/416.78\,ms. It retains all 266.55 million parameters. FTE's resulting warm-generation ratios are 83.1 and 87.9, with capability deficits of 24 and 33 points. Thus the compression tradeoff remains visible against a substantially faster teacher; the original roughly 380-fold ratio is specific to DDPM100.
+
+The supplement retains 6,654 attempted calls, including 111 timing calls and 6,518 queries for committed episodes. Twenty-five evaluation attempts were interrupted or recomputed within the fixed allowance. Technical interruptions retained committed units. The full audit verifies served raw slices, input windows, physical pairing and first task success. Because P1 outcomes were already inspected, this is a later retained-pool study, not independent confirmation.
+
+\subsection{A frozen robot-oriented prior in the same BC recipe}
+The R3M supplement adds 200 episodes on the retained P1 states after their original outcomes were inspected. Both frozen-backbone heads complete their fixed 3,000 updates on the same 945 training and 223 validation windows. Seed 6101 achieves 3/100 and seed 6102 achieves 5/100. Table~\ref{tab:robot} reports all four predeclared paired follow-up contrasts, with a separate Holm family. Relative to seed-matched FTE, the differences are $-47$ and $-36$ points, with pointwise intervals $[-57,-37]$ and $[-46,-26]$. Relative to frozen ImageNet BC, they are $-16$ and $-5$ points; the second interval $[-13,3]$ includes zero.
+
+\begin{table}[t]
+\caption{Later R3M minus retained references. Pointwise paired-bootstrap intervals in percentage points; exact McNemar $p$ adjusted over these four follow-up contrasts.}
+\label{tab:robot}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Seed, reference & Diff. & CI & Wins/losses & Holm $p$\\\midrule
+\tablerows{table_robot_paired.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Both R3M policies retain 11.77 million parameters and generate actions at medians of 4.73 and 6.75\,ms. Feature caching takes 7.02\,s and the head trainings take 100.32 and 99.99\,s on this host; inherited pretraining is excluded. Across the 192 failures, 73 never register the specified contact, 19 register it without progress, 67 fall in rotation completion, and 33 in endgame. These descriptive buckets have the same limitations as those below. The backbone matches the official tensors. Same-CUDA preprocessing reproduces eight cached contexts exactly; a separate CPU feature discrepancy of 0.002301 is retained without an equivalence claim.
+
+This comparison does not support the hypothesis that simply replacing ImageNet with this frozen robot-oriented prior closes the compact recipe's deficit. It neither rejects R3M broadly nor attributes FTE's advantage exclusively to task-trained encoder weights: FTE retains a different spatial readout, conditioning representation and preprocessing. Every initial physical fingerprint, raw six-action lane, first task attainment and cost quantile passes the saved-evidence audit; full serving RGB arrays are not retained. No fresh independent confirmation is claimed.
+
+\subsection{What survives a same-graph weight intervention}
+The two untrained-encoder heads achieve 4/100 and 10/100, compared with the retained trained-FTE heads' 50/100 and 41/100. Table~\ref{tab:encoder} reports both trained-minus-untrained effects, without pooling optimizer seeds. Both pointwise paired intervals exclude zero in favor of trained FTE. This supports the inherited complete visual weights over the fixed untrained realization under this graph and training schedule. It does not identify a specific layer, isolate task-specific versus generic pretraining, or remove FTE--BC readout/normalization confounds.
+
+\begin{table}[t]
+\caption{Later trained FTE minus the fixed same-graph untrained encoder. CI: pointwise paired reset bootstrap in percentage points; separate two-test Holm family. No untrained-control latency was measured.}
+\label{tab:encoder}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}\toprule
+Seed & Trained & Untrained & Diff. & CI & Holm $p$\\\midrule
+\tablerows{table_encoder_control.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+The original and three later supplements together contain 1,300 episodes across 13 policy instances sharing 100 physical resets. They are not 1,300 independent initial states or 13 pretraining replications. Every new physical fingerprint, first task attainment, served six-action lane and cumulative attempt ledger is checked against raw receipts. Interrupted attempts remain charged within the fixed allowance. Parameter counts remain 11.34 million for these same-graph compact policies; timing comparisons remain limited to the 11 actually measured policy instances.
+
+\subsection{What the failure trajectories establish}
+Among FTE 6101's 50 failures, descriptive buckets contain 24 rotation-completion, 10 endgame, 11 approach-without-specified-contact and five approach-with-contact/no-progress episodes. FTE 6102's 59 failures contain 20, 11, 15 and 13, respectively. The rotation bucket means distance entered a 30\,mm neighborhood while yaw never reached 5$^\circ$; it does not mean the 15\,mm position goal was attained. Endgame means the near-position and angular conditions were encountered separately without simultaneous task success.
+
+These buckets are descriptive. The sampled Fixed\_Jaw--T\_block flag may miss transient or other-body contact. Its absence does not prove absent interaction; stable block pose does not establish zero commands, absent effector motion, slipping or a limit cycle.
+
+\subsection{Corrective label fitting without a net gain}
+In a separate historical experiment, teacher-only continuation and student-state correction each receive 1,000 additional updates. The 52 teacher-proposed labels come from twelve FTE rollouts: eleven labels are home-state observations and 41 are observations under four 20\,mm target-shift conditions. The labels retain raw teacher lanes $[1:7]$; they are proposed commands, not executed teacher recovery demonstrations. Only six labels fall in the near-target angular bucket. On these same labels, coordinate MAE is 3.4794\,mm for continuation and 1.1858\,mm for correction, independently reproduced by CPU inference from the checksum-verified endpoints and cached features. Both trained arms achieve 10/20 on matched home development resets; the unchanged original FTE achieves 12/20 and is shown only as a reference with no assigned correction-label MAE (Fig.~\ref{fig:correction}). This small, phase-imbalanced collection spans different goal conditions from the home-only assessment. Equal success counts do not establish equivalence, and the observation does not isolate capacity or refute corrective imitation.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figure_4.pdf}
+\caption{Historical matched-update fitting comparison. MAE belongs to the two trained arms; the unchanged 12/20 FTE is a separate reference. Improved label fitting does not establish a closed-loop advantage at this budget.}
+\label{fig:correction}
+\end{figure}
+
+\section{Discussion and Limitations}
+\subsection{What the visual-weight control identifies}
+The original FTE--BC contrasts compare complete recipes with matched additional demonstrations. The later control holds the complete conditioning graph and task-head training schedule fixed while changing the complete visual encoder weights. The resulting contrasts support a contribution from inherited complete visual weights relative to this fixed same-graph comparator. The intervention includes the encoder's learned spatial projection; it does not identify backbone convolutions alone. Sharing the teacher's observation normalizer also leaves inherited information in both arms. Neither this control nor the negative R3M GAP recipe establishes that task-specific pretraining generally beats generic visual pretraining under matched readouts. Encoder reuse and deterministic regression are established practices; the contribution is an empirical capability--cost comparison and its bounded attribution.
+
+\subsection{Local correction does not imply full-reset transfer}
+Later recovery probes concern corrective-trained FTE heads, not the original P1 endpoints. DDPM100 recovers two outcome-selected cut 600 states in 268 and 45 actions within their 400-action windows; the students fail. This shows those states are recoverable, not that all 109 P1 failures share one cause.
+
+Retrieval-based visual imitation is established~\cite{vinn}. A frozen residual memory uses 53 genuine recovery contexts and 313 executed teacher labels, distinct from the 52 proposed correction labels. Two later 3,800-update heads are held fixed. Always-on correction recovers 4/4 selected continuations but retains 1/2 old completions; soft protection gives 2/4 and 2/2; hard nearest-support arbitration gives 4/4 and 2/2. Teacher-support and successful-learner-support hard variants have identical outcomes. These 36 developmental continuations are correlated selected cases, not a population recovery rate.
+
+A prospectively fixed fresh-reset comparison then evaluates base/soft-self/hard-self on 20 resets per head, 120 episodes. Success counts are 14/13/14 and 11/11/10. Neither edit rescues a base failure; hard correction is inactive in 12/15 base failures. Equal counts and a degenerate empirical interval do not prove equivalence. At one later common cut, complete simulator state, input and first prediction are shared: base finishes in 3 controls, while one corrected chunk and persistent correction both fail 180. After the common 3 controls, yaw is 4.590 degrees for base versus 7.145 degrees after correction. This isolates local first-command harm, not a population effect or encoder diagnosis.
+
+These adverse results constrain recovery claims. They do not refute corrective imitation generally or establish multimodal action collapse. SmoothL1 does not universally target a conditional mean, and an averaged absolute target need not be zero displacement. Broader mechanism and method development remain separate research questions; no new recovery algorithm is claimed here.
+
+\subsection{Remaining scope and publication evidence}
+All primary final states are home states in one custom simulator. Fresh reset evaluation does not establish spatial out-of-distribution generalization, cross-task transfer or physical-robot performance. Inherited teacher data and compute remain incompletely known. The timing probe uses a single observation window and does not characterize every possible serving workload. Parameter reduction does not imply equal savings in initialization peaks or training cost.
+
+The accelerated-teacher follow-up substantially reduces the headline generation ratio: FTE is 83--88 times faster than DDIM25, compared with 373--395 times against DDPM100. A trained distribution-distillation policy could define another frontier and is not reproduced here. The R3M supplement uses a globally pooled readout. The new same-graph trained-versus-untrained comparison addresses complete inherited visual weights within one graph, but does not compare task-specific and generic pretraining under a shared spatial readout. The observed recipe advantage should not be presented as an exhaustive comparison of modern robot representations or generative policy families.
+
+\section{Conclusion}
+With an existing task-trained teacher available, a compact deterministic FTE learned useful control from 24 additional successful trajectories. On 100 paired home states, both retained instances exceeded tested same-additional-data BC recipes by 26--34 points. The later frozen-R3M recipe achieved 3\% and 5\%; this does not reject broader robot representation learning. Deployed parameters and warm-generation time were much lower than DDPM100, while success remained 21--30 points below DDPM100 and 24--33 points below DDIM25. The later same-graph contrasts support a contribution from inherited complete visual weights relative to this fixed same-graph comparator. Corrective fitting improved without a task-success-count advantage at its fixed budget. A frozen hard residual pilot recovered two selected failure states for both retained heads while preserving two selected old completions; its subsequent 120-episode fresh-reset evaluation rescued no base failure and did not establish full-reset transfer. These results provide a bounded capability--cost comparison and explicit recovery limitations. They do not establish a universally superior lightweight policy or a novel residual algorithm.
+
+\section*{Reproducibility and Disclosure}
+The anonymous numerical archive supplies 1,300 primary/supplement outcomes, 15 paired contrasts with separate Holm families, 11 raw timing records and 52-label correction predictions. Four standalone scripts actually run from the extracted archive without cached outputs. Separate 36 known-state continuations, 120 prospective residual-edit outcomes and three common-cut branches retain their own denominators and supplied source arrays. All endpoints and raw trajectory receipts are locally checksum-bound. This supports numerical reproduction, not a complete training/simulator rerun or independent scientific replication. Not all serving images were archived; the teacher's full historical pretraining data and cost remain unavailable. All additional demonstrations and evaluations reported here were simulated; no human teleoperation or physical-robot intervention was performed in these experiments. Author identities, funding, conflicts and release permissions remain factual author responsibilities and are not fabricated.
+
+\section*{Acknowledgment and AI Disclosure}
+OpenAI Codex assisted with research planning, experiment and audit code, drafting and revising Sections I--VII and captions, programmatic figure generation, and primary-source reference checks. The assistance extended beyond grammar editing. Human-author verification and the final factual declarations remain required before submission.
+
+\begin{thebibliography}{99}
+\bibitem{diffusion} C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. C. M. Burchfiel, and S. Song, ``Diffusion Policy: Visuomotor policy learning via action diffusion,'' in \emph{Robotics: Science and Systems}, 2023, doi: 10.15607/RSS.2023.XIX.026.
+\bibitem{r3m} S. Nair, A. Rajeswaran, V. Kumar, C. Finn, and A. Gupta, ``R3M: A universal visual representation for robot manipulation,'' in \emph{CoRL}, PMLR 205, pp. 892--909, 2023.
+\bibitem{robotdift} Y. Deng, Y. Jin, X. Jia, J. Xue, G. Neumann, and G. Chalvatzaki, ``Robot-DIFT: Correspondence-sensitive diffusion features for contact-rich robot manipulation,'' arXiv:2602.11934v2, 2026.
+\bibitem{ddim} J. Song, C. Meng, and S. Ermon, ``Denoising diffusion implicit models,'' in \emph{ICLR}, 2021.
+\bibitem{consistency} A. Prasad, K. Lin, J. Wu, L. Zhou, and J. Bohg, ``Consistency Policy: Accelerated visuomotor policies via consistency distillation,'' in \emph{Robotics: Science and Systems}, 2024, doi: 10.15607/RSS.2024.XX.071.
+\bibitem{onedp} Z. Wang \emph{et al.}, ``One-step diffusion policy: Fast visuomotor policies via diffusion distillation,'' in \emph{ICML}, PMLR 267, pp. 63399--63416, 2025.
+\bibitem{freeze} J. Zhou, S. Lin, S. Fu, Z. Li, G. Zhou, and Q. Wu, ``Freeze, Share, Shrink: Rethinking the action backbone in diffusion policies,'' arXiv:2511.12101v3, 2026.
+\bibitem{dagger} S. Ross, G. Gordon, and D. Bagnell, ``A reduction of imitation learning and structured prediction to no-regret online learning,'' in \emph{AISTATS}, PMLR 15, pp. 627--635, 2011.
+\bibitem{resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{CVPR}, pp. 770--778, 2016.
+\bibitem{imagenet} J. Deng \emph{et al.}, ``ImageNet: A large-scale hierarchical image database,'' in \emph{CVPR}, 2009, doi: 10.1109/CVPR.2009.5206848.
+\bibitem{lightdp} Y. Wu, H. Wang, Z. Chen, J. Pang, and D. Xu, ``On-device diffusion transformer policy for efficient robot manipulation,'' in \emph{ICCV}, pp. 14073--14083, 2025.
+\bibitem{hcp} Q. Zhao \emph{et al.}, ``Hybrid consistency policy: Decoupling multi-modal diversity and real-time efficiency in robotic manipulation,'' \emph{IEEE Robot. Autom. Lett.}, vol. 11, no. 7, pp. 8825--8832, 2026, doi: 10.1109/LRA.2026.3701559.
+\bibitem{vinn} J. Pari, N. M. Shafiullah, S. P. Arunachalam, and L. Pinto, ``The surprising effectiveness of representation learning for visual imitation,'' in \emph{Robotics: Science and Systems}, 2022, doi: 10.15607/RSS.2022.XVIII.010.
+\end{thebibliography}
+\end{document}

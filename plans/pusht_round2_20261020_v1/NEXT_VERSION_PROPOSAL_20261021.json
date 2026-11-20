@@ -1,0 +1,25 @@
+{
+  "status": "PROPOSAL_ONLY",
+  "execution_authorized": false,
+  "created_utc": "2026-10-20T23:54:50.576198+00:00",
+  "original_contract_unchanged": true,
+  "original_registered": 128,
+  "durable_committed": 112,
+  "producer_claimed_qualified": {
+    "home": 52,
+    "target_x_p030": 47
+  },
+  "recommended": "A_EXPLICIT_NEW160_POOL_WITH_SOURCE_AND_RAW_ADMISSION",
+  "new_attempts_proposed": 32,
+  "new_attempts_per_condition": 16,
+  "original_roots_replayed": 0,
+  "proposed_cpu_assignments": 1,
+  "proposed_total_lease_s": 14400,
+  "proposed_collection_s": 7200,
+  "proposed_conservative_global_cu_decrease": 1.0,
+  "gpu_assignments": 0,
+  "formal_updates": 0,
+  "alternative": "B_ALL_NEW128_NO_OLD_DATA_IN_TRAINING",
+  "decision_needed": "User choice of distinct new-version scope",
+  "source_evidence": "reports/pusht_round2_20261020_v1/CLOSEOUT_ACCEPTANCE_20261021.json"
+}

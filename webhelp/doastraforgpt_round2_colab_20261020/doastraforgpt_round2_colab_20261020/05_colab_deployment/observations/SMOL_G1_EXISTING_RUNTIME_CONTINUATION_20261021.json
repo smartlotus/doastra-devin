@@ -1,0 +1,52 @@
+{
+  "schema": "doastra.public.consumed.runtime.phase.confirmation.v1",
+  "status": "EXISTING_G1_RUNTIME_DEPLOYMENT_CONTINUATION_WITHIN_ORIGINAL_SCOPE",
+  "observed_at_utc": "2026-10-21T11:53:38.386194+00:00",
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "original_ticket": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/SMOL_G1_L4_001.json",
+    "sha256": "b7ddff6a121652b6c2a9d27206fd40d61748cbf0989f8d4ad46537a45caecd8d"
+  },
+  "current_public_status": "CONSUMED_ASSIGNED_ORIGINAL_OWNER_DEPLOYMENT",
+  "do_not_restore_new_allocation_admission": true,
+  "existing_endpoint": "gpu-l4-s-ass1a1-25mmpm6ag0ytm",
+  "existing_alias": "smolvla-g1-l4-20261021",
+  "allocation_start_epoch": 1792582717.4943445,
+  "actual_max_lease_seconds": 3597,
+  "absolute_hard_deadline_epoch": 1792586314.4943445,
+  "original_stage_baseline": 194.83371280745692,
+  "stage_max_shared_CU": 1,
+  "Smol_total_cap_CU": 3,
+  "global_cap_CU": 20,
+  "old_costs_preserved": true,
+  "max_total_G1_allocations": 1,
+  "new_allocations_authorized": 0,
+  "actual_optimizer_cap": 4,
+  "no_budget_or_lease_extension": true,
+  "original_model_worker_sources_31_hashes_verified": true,
+  "local_admission_sha256": "7346a88731669a442d1fdde179b2ff254f035a3ace690f30baf44f008ab2017c",
+  "input_bindings_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "contract_digest": "df52bfb8cf37174aa3a99e0df5e9aa830f78de20616d759a30aee35f3c877c41",
+  "original_guard": {
+    "pid": 43996,
+    "created_epoch": 1792582707.4300902,
+    "status": "Originalowner psutil/CIM and public CIM confirmed absent; no EXIT/FAILURE receipt, cause UNKNOWN",
+    "old_claim_and_hashes_must_be_preserved": true
+  },
+  "allowed_runtime_revision": "Originalowner new named runtime_revision_001 validates exact consumed grant/ticket hash/owner/endpoint/deadline/source/input; sole lease owner resumes only after prior owner absence verified; preserve old claim. Guard/transfer/once-dispatch on SAME runtime, no new request or duplicate scientificworker",
+  "deployment_not_new_permission": "Original phase permission remains after allocation consumed; consumed forbids new assignment, not sameVM deployment",
+  "scientific_dispatch_gate": "Require fresh passive/exact original dispatch identity check; if dispatch already unknown do not replay. Complete actual processor provider/native gate before any model",
+  "if_rebinding_or_control_uncertain": "Bounded closeout/release only exact proven endpoint; no guessed new VM",
+  "public_write_scope": "Phase confirmation only; no owner source/hash/claim changed",
+  "official_inventory_sample": {
+    "observed_epoch": 1792583479.0900629,
+    "balance_CU": 194.58658127018944,
+    "account_rate_CUh": 1.54,
+    "assignments": [
+      {
+        "endpoint": "gpu-l4-s-ass1a1-25mmpm6ag0ytm",
+        "hardware": "L4"
+      }
+    ]
+  }
+}

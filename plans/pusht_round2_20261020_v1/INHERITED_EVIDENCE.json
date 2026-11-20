@@ -1,0 +1,88 @@
+{
+  "authorization": "User20261020 explicitly requests new24/96 and separate mainline GPU qualification",
+  "old_runs_read_only": true,
+  "old_unknown2036102112_replayed": false,
+  "evidence": [
+    {
+      "path": "reports/20261020_p3a_reentry_v3/STAGE_SUMMARY.json",
+      "sha256": "b0be7f09445b3c24036d2538f48a17bd28f0c396a9ed06b9cd16ba9e918583e1",
+      "evidence": {
+        "status": "INCOMPLETE_COLLECTION_TIME_CAP",
+        "registered": 64,
+        "committed": 12,
+        "original_task_firsthits": 12,
+        "label_qualified": 11,
+        "hold_fail": 1,
+        "unknown": 1,
+        "not_run": 51,
+        "formal_training": 0,
+        "formal_evaluation": 0,
+        "new_method_established": false,
+        "run_closed": true,
+        "evidence_audit": "PASS_SAVED_PARTIAL_RUN_EVIDENCE_AUDIT",
+        "source_of_truth": "TERMINAL_SAVED_AUDIT.json",
+        "unknown_root_not_replayable": 2036102112
+      }
+    },
+    {
+      "path": "reports/20261020_p3a_minimal_json_producer_v1/FINAL_RESULT.json",
+      "sha256": "6e66ab777b8045d75df6907283b2d09b6b6f49a7d5f9a655e25b8a635a5d9264",
+      "evidence": {
+        "status": "STOP_PRODUCER_BOOTSTRAP",
+        "phase": "cpu",
+        "error": "RuntimeError('STOP_PRODUCER_BOOTSTRAP no worker/supervision within60s')",
+        "elapsed_s": 1571.4060000000009,
+        "phase_cost_s": {
+          "preparation": 1509.844000000001
+        },
+        "public_cpu_routes": 1,
+        "scientific_collection_training_evaluation": 0,
+        "no_auto_successor": true
+      }
+    },
+    {
+      "path": "reports/colab_cli_20261020/FINAL_VERIFICATION.json",
+      "sha256": "df736d73519d4796964391b6fc006cbbac747b7a8935b830f2bdc8458f40bb94",
+      "evidence": {
+        "status": "PASS_CLI_MAINLINE_CPU_ENVIRONMENT_RESTORE_NOT_TRAINING_QUALIFIED",
+        "observed_at_utc": "2026-10-20T13:33:39.724518+00:00",
+        "session": "doastra-cli-env-20261020",
+        "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "logical_cpu_count": 2,
+        "memory_bytes": {
+          "MemTotal": 13605830656,
+          "MemAvailable": 12318420992
+        },
+        "disk_free_bytes": 198134644736,
+        "accelerator": "NONE",
+        "environment": {
+          "status": "ENVIRONMENT_IMPORT_PASS_NOT_TRAINING_QUALIFIED",
+          "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+          "versions": {
+            "torch": "2.10.0+cu128",
+            "torchvision": "0.25.0+cu128",
+            "lerobot": "0.4.4",
+            "numpy": "2.2.6",
+            "pillow": "11.3.0",
+            "safetensors": "0.6.2"
+          },
+          "cuda_available": false,
+          "lerobot_sources": 316
+        },
+        "setup": {
+          "status": "ENVIRONMENT_SETUP_EXIT",
+          "exit_code": 0,
+          "elapsed_seconds": 454.0152395509999,
+          "formal_updates": 0,
+          "payload_sha256": "68b79db1c8a320455e0bcbeda9cda874eed0870b92b40c3a24162aa7f0c9a0b8",
+          "work": "/content/doastra_cli_20261020/env_attempt_cli_01",
+          "mode": "restore_existing_environment",
+          "environment_archive_sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f"
+        },
+        "formal_updates": 0,
+        "physics_calls": 0,
+        "other_project_runtime_controlled": false
+      }
+    }
+  ]
+}

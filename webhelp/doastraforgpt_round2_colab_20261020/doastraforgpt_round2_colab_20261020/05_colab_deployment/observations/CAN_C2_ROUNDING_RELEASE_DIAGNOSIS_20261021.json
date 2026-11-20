@@ -1,0 +1,23 @@
+{
+  "schema": "doastra.public.observation.v1",
+  "observed_at_utc": "2026-10-21T08:53:08.715766+00:00",
+  "status": "CONFIRMED_ROUNDED_DISPLAY_VS_PRECISE_BASELINE_CREDIT_BRANCH",
+  "source": "extensions/can_r2/jit_factorial_deadline.py",
+  "source_sha256": "7c893bf49ef7ac6307d585b38ae57f370eec324c524d7498cdd630416f895871",
+  "usage_reference": {
+    "path": "reports/branch3_can_r2_20261020/jit_factorial_v1/USAGE_1792572603227286655.json",
+    "sha256": "ab3444124187286f85e383ca819fcda824c327f88c76e4dc2861886212c32176"
+  },
+  "precise_baseline": 194.90614979833947,
+  "rounded_display": 194.91,
+  "computed_branches": {
+    "historical_cap_reached": false,
+    "package_cap_reached": false,
+    "rounded_credit_branch": true
+  },
+  "recorded_release_status": "GRANTED_SHARED_ACCOUNT_CU_CEILING",
+  "conclusion": "C2 guard release branch true solely on rounded_display>precise_package_baseline; neither recorded cap condition true. Actual provider credit NOT_ESTABLISHED.",
+  "fix_scope": "Original Can owner new version: use precise officialprovider numeric balance end-to-end or interval-aware rounded comparison and distinct credit/cap statuses; no active/frozen old run edits.",
+  "old_allocation_consumed": true,
+  "no_replacement_authorized": true
+}

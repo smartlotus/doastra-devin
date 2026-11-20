@@ -1,0 +1,35 @@
+{
+  "schema": "doastra.public.closeout.v1",
+  "status": "CAN_RESET_PRIVATE_PUBLICATION_FAILED_BEFORE_NATIVE_RELEASED",
+  "observed_at_utc": "2026-10-21T12:41:53.043508+00:00",
+  "endpoint": "m-s-kkb-usw3b2-g40me8qizucx",
+  "allocation_epoch": 1792586117.3953922,
+  "released_confirmed_epoch": 1792586184.6617498,
+  "lease_seconds": 67.26635766029358,
+  "native_dispatch_attempted": false,
+  "native_physics_render_training": 0,
+  "error": "Publication subprocess returned nonzero; parent lost stdout/stderr, precise cause UNKNOWN",
+  "no_replacement": true,
+  "refs": {
+    "CPU_BINDING.json": {
+      "path": "reports/branch3_can_r2_20261020/can_reset_component_r1/CPU_BINDING.json",
+      "sha256": "7cb81e74f50d9ca59387139faa230c2e92219b7912daf93697494d3ab615fbd4"
+    },
+    "RELEASE_READY.json": {
+      "path": "reports/branch3_can_r2_20261020/can_reset_component_r1/RELEASE_READY.json",
+      "sha256": "d3d12c0bdeea53b0fc7ce980feeccc653a1066f2a3b9e463a916be89714fe475"
+    },
+    "LOCAL_FAILURE.json": {
+      "path": "reports/branch3_can_r2_20261020/can_reset_component_r1/LOCAL_FAILURE.json",
+      "sha256": "4e84ffa9b67f91a4f7797384b5e066354fb7aabf784497d4cbf58ea4731ac617"
+    },
+    "RELEASE_COMMAND.json": {
+      "path": "reports/branch3_can_r2_20261020/can_reset_component_r1/RELEASE_COMMAND.json",
+      "sha256": "71ad0067109ed04b232418ea4da72f17dc37092e198198a42754a994cd97a381"
+    },
+    "POST_RELEASE_INVENTORY.json": {
+      "path": "reports/branch3_can_r2_20261020/can_reset_component_r1/POST_RELEASE_INVENTORY.json",
+      "sha256": "4da042aeda56f2981f2063c35220b92f940311290e55bbe46ddb338399111537"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "identity": "fd806a8c3721d5150a71d45ad638cb7a6ad4a6b311d3e077815f58a737833a60",
+  "step": 10000,
+  "platform": {
+    "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "versions": {
+      "torch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128",
+      "lerobot": "0.4.4",
+      "numpy": "2.2.6",
+      "safetensors": "0.6.2",
+      "pillow": "11.3.0"
+    },
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "devices": [
+      {
+        "name": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "bytes": 15637086208
+      }
+    ],
+    "cublas_workspace": ":4096:8",
+    "driver": "580.82.07"
+  },
+  "elapsed": 987.2737333240002,
+  "schema": "doastra.round2.checkpoint.v1",
+  "status": "COMMITTED",
+  "object": "g_010000_865c580373b747abb610ff0454fbc69a.pt",
+  "bytes": 147476913,
+  "sha256": "2964f2dc0ed3b7eb7c2febde8b004a5ae143834786606f356c344f964b8825a5",
+  "parent": "/content/drive/MyDrive/doastra_round2/b1_training/b1_linux_base30_seed886101_20261020_v1/checkpoints/g_010000_408563fdf62f414ebbcfc7aaccb914dc.COMMITTED.json"
+}

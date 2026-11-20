@@ -1,0 +1,87 @@
+{
+  "schema": "mx01.minimal_training_contract.v1",
+  "task_id": "MX01-MIN-TWO-ARM-R4",
+  "owner_thread": "01a15f00-70bc-78e2-a595-8e064a81be57",
+  "case_id": "93abbd50b31067745144c2606d33a5ada202408c3ffa308a1078e20e045addc5",
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; direct user request in this chat 20261021 deploy and train when ready; R0 direct human continue20261022",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "scope": "ENGINEERING_TWO_ARMS_3_PLUS_1_NOT_FORMAL_96",
+  "proposal": "ACT_ADJACENT_TIME_MIX_V1",
+  "package": {
+    "sha256": "785cecf0e74ea6dee4f2229fe06791eaf3c9b74f93d4d2adefa3e866c00c3cd7",
+    "bytes": 81346560,
+    "members_sha256": {
+      "CASE.json": "7951495600b04737960fb49ca041a5c35735effb699d4fa38867a33cd0964c39",
+      "data/manifest.json": "3ca91f134ed2bcd895f94db139b3a2f81821fca51e9b1cb5db1769dadc760ce7",
+      "research/act_time_mix_20261021/core.py": "92b0fd488dd21f1712d180df13e780884c8f2076d4f1390f0ebedfd10869a920",
+      "research/act_time_mix_20261021/driver.py": "7c58003ecf5e82e906af08f3d756b4edf4b38a7abfdf6fd2c2c4b73b5656233f",
+      "research/act_time_mix_20261021/job.py": "350c9989449372d0e6e30a6878798a1758b6ca9d2f7b9fc1b63eb731fea5dd94",
+      "research/pusht_act_pool_20261021/portable_unit/vendor_act.py": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+      "research/pusht_act_pool_20261021/portable_unit/state.py": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e"
+    }
+  },
+  "initialization": "INDEPENDENT_ENGINEERING_NATIVE_ACT_SEED7101_STEP0_IMAGE_NET_BACKBONE_ONLY_NOT_TRAINED_LARGE96",
+  "data": {
+    "root": 2036103000,
+    "anchors": [
+      1,
+      56,
+      111,
+      112
+    ],
+    "past_anchors": [
+      0,
+      55,
+      110,
+      111
+    ],
+    "N_actions": 113,
+    "N_observations": 114,
+    "statistics_scope": "ONE_REAL_ROOT_DIAGNOSTIC_ONLY_NOT_BASE24"
+  },
+  "workload": {
+    "arms": [
+      "C0",
+      "C1"
+    ],
+    "reference_per_arm": 3,
+    "replay_per_arm": 1,
+    "actual_optimizer_updates": 8,
+    "current_forward": 8,
+    "anchor_forward": 8,
+    "backward": 8,
+    "zero_latent_verified": 16,
+    "formal_updates": 0,
+    "native_rollouts": 0
+  },
+  "batch": 4,
+  "gradient_accumulation": 1,
+  "seed": 7101,
+  "precision": "fp32",
+  "AMP": false,
+  "environment": {
+    "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+    "bytes": 4531578880,
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f"
+  },
+  "namespace": {
+    "schema": "doastra.drive.namespace.v1",
+    "line": "mx01",
+    "parent_id": "1iR13YCRiZvHKdyEZzdFmTC0pwkWOGKHI",
+    "app_property_key": "doastra_line",
+    "app_property_value": "mx01"
+  },
+  "transport_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport_models_v2.py",
+  "transport_sha256": "442887732886fdaa2477aee965194407ab91d961fcb87fa8c7f4e73a9e360bb1",
+  "capacity": {
+    "min_free_bytes": 2147483648,
+    "checkpoint_reserve_bytes": 2147483648,
+    "max_output_bytes": 8589934592
+  },
+  "acceptance": "Exact sameVM independent-process third-step full-state/input/loss replay; fixed vision/CVAE/anchor; provider all states and evidence fullSHA; exact release; no method/behavior claim",
+  "allocation_requests": 1,
+  "auto_replacement": false,
+  "created_at_utc": "2026-10-21T16:17:36.128027+00:00"
+}

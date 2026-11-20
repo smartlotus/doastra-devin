@@ -1,0 +1,71 @@
+{
+  "status": "USER_HANDOFF_COLAB_ROOT_THREE_RETAINED",
+  "observed_utc": "2026-11-20T04:33:46.949347+00:00",
+  "live_witness_utc": "2026-11-20T04:32:02.463934+00:00",
+  "owner": "codex-b-resume-20261117",
+  "released_verified_roots": [
+    1,
+    2
+  ],
+  "verified_cells": 16,
+  "planned_cells": 64,
+  "updates": 0,
+  "active_root": {
+    "index": 3,
+    "path": ".runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03",
+    "contract_id": "3afc1f0bcb0be36316b46d5c8a9e9b8ed1da684f52643da4ffabd775738e073b",
+    "endpoint": "gpu-t4-s-usw1b3-10ovlmr96rwuh",
+    "notebook_uuid": "c1571cbe-94ce-454b-9970-5584ab28f8a0",
+    "guard": {
+      "pid": 62476,
+      "creation_epoch": 1795148773.2051659
+    },
+    "worker": {
+      "pid": 726,
+      "endpoint": "gpu-t4-s-usw1b3-10ovlmr96rwuh"
+    },
+    "source_groups_verified": 11,
+    "processing_stop_epoch": 1795152888.2906876,
+    "lease_end_epoch": 1795153128.2906876,
+    "last_live_status": "EXACT_BOUND_ENDPOINT_INPUTS_RESTORED_NO_EPISODE_RECEIPTS_YET"
+  },
+  "completed": [
+    "Frozen conditionally scoped batch and first 16 independent scientific cells archived. Both prior Colab endpoints released.",
+    "Verified the exact third deployed worker and owner, restored input groups and its fixed stopping and release envelope.",
+    "Wrote self-contained context, result links and exact audit and successor operator commands for the next conversation."
+  ],
+  "remaining": [
+    "Root 3 remains on its original owned Colab lease. After it closes, audit the exact archive and verify release.",
+    "Roots 4 through 8 remain unstarted. Preserve the 64-cell denominator and apply the stopping/readout criteria before continuing."
+  ],
+  "decisions": [
+    "At the explicit user handoff, stop this conversation after checkpoint verification while retaining Colab execution under its original guard.",
+    "User transfers the next observation and dispatch to another conversation. No simultaneous B writer."
+  ],
+  "risks": [
+    "Six roots remain without independent accepted outcomes. Present 16 cells do not establish paired rescue or harm.",
+    "The conditional comparison does not recover the 50 unknown historical G03/G04 original states."
+  ],
+  "next_steps": [
+    "Use the exact retained bound T4 and existing root 3 guard. Run audit_conditional_pilot.py 3 after verified archive acceptance and release, then inspect summarize_conditional_pilot.py output before dispatching root 4."
+  ],
+  "verification": [
+    {
+      "command": "Actual Colab Contents and Windows owner process identity readback",
+      "exit_code": 0,
+      "summary": "Existing T4 and exact guard matched. Eleven input groups verified; no episode receipt at observation.",
+      "evidence": [
+        "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_HANDOVER_001.md"
+      ]
+    },
+    {
+      "command": "Check both independently audited root archives",
+      "exit_code": 0,
+      "summary": "Two accepted raw archives, sixteen exact live evaluation rows, both releases confirmed.",
+      "evidence": [
+        "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_ROOT_01_INDEPENDENT_AUDIT.json",
+        "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_ROOT_02_INDEPENDENT_AUDIT.json"
+      ]
+    }
+  ]
+}

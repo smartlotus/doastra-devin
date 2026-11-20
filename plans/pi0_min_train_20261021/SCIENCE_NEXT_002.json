@@ -1,0 +1,286 @@
+{
+  "schema": "pi0.pusht.adaptation-proposal.v2",
+  "status": "PREPARED_FOR_SCIENCE_REVIEW_NOT_CLOUD_EXECUTABLE",
+  "owner_thread": "01a15efa-5115-7262-9b5e-9f2796bd831e",
+  "cloud_execution_authorized": false,
+  "question": "Does fixed 250-update expert-only adaptation on the new common PushT large96 improve paired development behavior over its identical official Base?",
+  "interpretation": "Finite adaptation development signal, not model ranking, convergence or independent generalization confirmation",
+  "prior_engineering": {
+    "path": "reports/pi0_min_train_20261021/R3_FINAL_EVIDENCE/CLOSEOUT.json",
+    "sha256": "a98a3fc3b6bd3a3723a6400c239c52e5f8008cd8b320fba6346d295db0e74c2d"
+  },
+  "excluded_initialization": "All R3 step0/2/3/replay checkpoints use one-root engineering stats; none is a formal endpoint or warm start.",
+  "source_plan": {
+    "path": "plans/project_review_merged_20261021/EXECUTION_PLAN.md",
+    "sha256": "18d96c1aa62c2f9ce4e3c77c86877be1fd8d49b3a20bc091741b29b633c25939"
+  },
+  "proposal_origin": {
+    "path": "webhelp/old/doastraforgpt_review_20261021/doastraforgpt_review_20261021/branch05_pi0_proposal/B5_AI_PLAN.md",
+    "sha256": "aa1605681c843aa6bc47161f37a982c258c07cc331bfd10f98912fb6af0f4180"
+  },
+  "model": {
+    "family": "pi0",
+    "backend": "LeRobot 0.4.4 expert-only",
+    "base_repo": "lerobot/pi0_base",
+    "base_revision": "6e245399ad403ccf02b8112b73cfdc2633068f38",
+    "base_sha256": "8229fd9a7c3c2aafc1e223567b61b5fe3e25eef873bb4233928dbee4bd836303",
+    "source_lock": {
+      "path": "plans/pi0_min_train_20261021/ENVIRONMENT_SOURCE_LOCK.json",
+      "sha256": "6f604e5bdd623bf7da0ede099b2e4ac7a96ae5defe142b89b6c728c2dd523f99"
+    },
+    "overlay": {
+      "path": "plans/pi0_min_train_20261021/ENVIRONMENT_OVERLAY_R2.json",
+      "sha256": "a5623269d719aa91fa3249d57a64177b04f89e5cb9eb8f9e0ea462d1b0ca1512"
+    },
+    "trainable": "expert and original five projection families; frozen PaliGemma",
+    "precision": "native BF16 mixed",
+    "flow_steps": 10,
+    "chunk": 16,
+    "execute": 6,
+    "n_obs": 1,
+    "TE": false
+  },
+  "data": {
+    "status": "NOT_ESTABLISHED",
+    "sole_external_scientific_delivery": "Mainline qualified common-data export: immutable raw96/split/base24stats/provenance/selection manifest with SHA; no model weights required from mainline",
+    "train": "large96 selected first48 qualified per condition after full192 cohort dispositions",
+    "normalizer": "only base24 executed rows; shared state/action means/std, eps floor1e-6 as exporter; no ImageNet normalization for pi0 images",
+    "raw": "N+1 uint8 RGB224 two cameras and joint_state5 radians; N actionXY absolute meters,10Hz,label_shift0",
+    "old_counts": {
+      "home_qualified": 52,
+      "shift_qualified": 47
+    },
+    "formal_manifest_sha256": null,
+    "stats_sha256": null,
+    "train_holdout_disjoint": true,
+    "validation_split": "none; fixed final endpoint, no best checkpoint selection",
+    "consumer_sources": [
+      {
+        "path": "research/pusht_act_pool_20261021/portable_unit/manifest.py",
+        "sha256": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7"
+      },
+      {
+        "path": "research/pusht_act_pool_20261021/portable_unit/dataset_adapter.py",
+        "sha256": "74e547f955707a49d901c90a256a10e36319114be88a078023e0d108cc34a160"
+      },
+      {
+        "path": "research/pusht_act_pool_20261021/portable_unit/pool_provenance.py",
+        "sha256": "f69e0f51acb1b38c1e683c58a61eec92a1ad9f5ae7fef85bf2b7db3cf7cd52dd"
+      }
+    ]
+  },
+  "training": {
+    "new_proposal_not_inherited_ACT_recipe": true,
+    "seed": 7101,
+    "updates": 250,
+    "microbatch": 1,
+    "accumulation": 1,
+    "effective_batch": 1,
+    "sampled_windows": 250,
+    "sampler": "Reuse common condition-uniform then episode-uniform then anchor-uniform streams; save all RNG states/exposure; sample with replacement",
+    "optimizer": "AdamW",
+    "lr": 2.5e-05,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "clip_norm": 1.0,
+    "warmup_updates": 25,
+    "schedule": "For update u=1..25 lr=2.5e-5*u/25; u=26..250 lr=2.5e-6+0.5*(2.5e-5-2.5e-6)*(1+cos(pi*(u-25)/225)); assign LR before optimizer.step, scheduler state stores next u. First1e-6,last2.5e-6.",
+    "loss": "native flow residual over trueXY and valid times, per-sample denominator2*valid_count; padding targets zero before native forward",
+    "checkpoint_updates": [
+      0,
+      125,
+      250
+    ],
+    "restore": "Reuse proven full-state components; generalize fixed3-anchor sampler to common sampler, verify next batch locally; no duplicate engineering3+1 run",
+    "endpoint_selection": "step250 only; undertraining interpretation explicitly retained",
+    "rng_boundary": "Seed all training RNGs at official Base init and re-seed to7101 immediately before first training draw; qualification/evaluation RNG consumption cannot alter train sampler. Resume restores saved states rather than reseeding."
+  },
+  "evaluation": {
+    "endpoints": [
+      "official_Base_common_stats",
+      "adapted_final250_common_stats"
+    ],
+    "optimizer_seed": 7101,
+    "development_roots_proposed": [
+      2036306000,
+      2036306001,
+      2036306002,
+      2036306003,
+      2036306004,
+      2036306005
+    ],
+    "root_registration_status": "PROPOSED_NO_MATCH_IN_LOCAL_PLANS_RESEARCH_REPORTS_SCAN_NOT_YET_CENTRALLY_REGISTERED",
+    "conditions": {
+      "home": [
+        0.0,
+        0.0
+      ],
+      "target_x_p030": [
+        0.03,
+        0.0
+      ]
+    },
+    "episodes": 24,
+    "independent_root_clusters": 6,
+    "per_endpoint_cases": 12,
+    "per_endpoint_per_condition": 6,
+    "inference_seed_rule": "root+1000000+7101 same at both endpoints",
+    "max_controls": 1000,
+    "max_queries_per_episode": 167,
+    "max_physics_per_episode": 50000,
+    "success": "first post-control dxy<=0.015m AND wrapped abs yaw<=5deg; no change to thresholds",
+    "invalid_initial": "Already-successful reset is INVALID, retained in registration; no replacement",
+    "unit_states": [
+      "NOT_RUN",
+      "RUNNING",
+      "VALID_SUCCESS",
+      "VALID_FAILURE",
+      "INVALID",
+      "UNKNOWN"
+    ],
+    "unknown": "seal partial evidence, do not silently retry or remove denominator",
+    "pairing": "same root/condition, exact initial integration and camera identities required under same backend",
+    "report": [
+      "registered24, attempted/valid/invalid/UNKNOWN/NOT_RUN",
+      "success per valid n and per registered12 each endpoint",
+      "per-condition paired success difference",
+      "final distance/yaw, displacement, contact/behavior stage",
+      "raw normalized16, physical16, proposed/served action and legality",
+      "query counts and measured latency samples, actual counters"
+    ],
+    "primary_estimand": "mean over 6 root clusters of average adapted-minus-Base binary success across 2 conditions, only complete paired data; if incomplete show bounds/coverage and no single complete-design estimate",
+    "uncertainty": "six root clusters only; descriptive effects and 10000 root-cluster bootstrap seed7301 if all complete; not significance/confirmation",
+    "continuation_rule": "After all24 valid cases only: net>=2/12, neither condition decline, both legal>=.95 labels DEVELOPMENT_SIGNAL only. Every outcome closes this fixed250/24 scope; no automatic extra updates/roots/seeds. Incomplete or UNDEFINED legality cannot pass. Negative result is limited to this short recipe.",
+    "reserved_exclusions": [
+      "2036103200..2036103247 holdout",
+      "2036205000..2036205031 new training cohort",
+      "ACT-TIME registered roots if supplied"
+    ],
+    "phase_order": [
+      "data_and_central_roots_and_package_ready",
+      "source_bound49control_observation_qualification",
+      "excluded6control_pi0_serving_prefix",
+      "Base_all12_cases_complete",
+      "fresh_optimizer_fixed250adaptation",
+      "adapted250_all12_cases_complete",
+      "persist_close"
+    ],
+    "formal_caps": {
+      "optimizer_updates": 250,
+      "episodes": 24,
+      "controls": 24000,
+      "physics": 1200000,
+      "queries": 4008,
+      "flow_steps": 40080,
+      "resets": 24,
+      "renders": 48048
+    },
+    "render_cap_derivation": "two cameras once at reset and after each served control:24*(2+2*1000); no hidden extra forward/render or duplicate reset",
+    "action_disposition": {
+      "finite_out_of_bounds": "Refuse before mocap/physics write; terminate VALID_FAILURE; preserve proposed action and boundary identity; no clip/resample/replacement",
+      "nonfinite_model_or_physics": "Stop endpoint and seal UNKNOWN with attempted/completed counts; no automatic replay or continuing later phases",
+      "technical_fault": "Seal UNKNOWN, preserve completed pairs, stop package; no training after Base hard fault",
+      "legality": "legal finite proposed action count / all proposed actions including terminal rejected proposal; zero proposals UNDEFINED",
+      "physical_bounds_source": "UNBOUND pending source-frozen Linux World action contract; no arbitrary bounds inserted",
+      "initial_success": "Record shared pair INVALID at common reset; retains both registered endpoint rows and disallows development signal; never replace root"
+    },
+    "central_registry_receipt": null
+  },
+  "native_backend": {
+    "status": "UNQUALIFIED_FOR_PI0",
+    "target": "Linux MuJoCo3.3.7 NumPy2.2.6 OSMesa with frozen PushT World post-step observation semantics; no Windows pixel-equivalence claim",
+    "fixed_reference": {
+      "path": "plans/pusht_data_extension_20261022/OBSERVATION_CONTRACT.json",
+      "sha256": "275f56482c65c3f2f5d81a7d23ac8dcec11d185162c2750e2cca1830fc568b30"
+    },
+    "existing_serving_semantics": {
+      "path": "research/skill_recovery/rollout.py",
+      "sha256": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81"
+    },
+    "backend_sha256": null,
+    "bridge_status": "NOT_IMPLEMENTED; existing rollout RealBackend ABI cannot be asserted equivalent to new Linux World",
+    "qualification_required": "Bind excluded49-control reference from fixed OBSERVATION_CONTRACT and separately registered6-control prefix; actual caller must match caps without hidden reset/render/forward. If implementation needs other counts, review explicit new revision before compute. Reset model queues and RNG at formal boundaries.",
+    "existing_gpu_evidence": "Strict loading/processor/3+1 reused; no native/rendering evidence supplied by that run",
+    "qualification_caps": {
+      "source_observation_fixture": {
+        "root": 2036102999,
+        "condition": "home",
+        "controls": 49,
+        "physics": 2450,
+        "renders": 6,
+        "model_constructors": 1,
+        "data_constructors": 2,
+        "renderer_constructors": 1,
+        "technical_reset": 1,
+        "mj_forward": 1,
+        "neural_queries": 0,
+        "optimizer_updates": 0
+      },
+      "pi0_serving_prefix": {
+        "root_proposed": 2036305999,
+        "condition": "home",
+        "registration": "EXCLUDED_QUALIFICATION_ROOT_REQUIRES_CENTRAL_CHECK",
+        "controls": 6,
+        "physics": 300,
+        "renders": 14,
+        "technical_reset": 1,
+        "mj_forward": 1,
+        "neural_queries": 1,
+        "flow_steps": 10,
+        "optimizer_updates": 0,
+        "new_neural_model_constructors_max": 1,
+        "new_world_constructors": 0,
+        "new_renderer_constructors": 0
+      },
+      "all_phases_physics": 1202750,
+      "all_phases_controls": 24055,
+      "all_phases_queries": 4009,
+      "all_phases_flow_steps": 40090,
+      "all_phases_renders": 48068,
+      "attempts_each": 1,
+      "failure": "Stop and preserve; no alternate root or qualification retry"
+    }
+  },
+  "next_actual_unit": {
+    "local_now": "Observation-only pi0 adapter already implemented and checked on3 real anchors; consume forthcoming exact mainline manifest, add raw dataset reader and common sampler identity; complete Linux backend bridge with observation-only policy seam",
+    "cloud_after_review": "Fresh official Base common-stats initialization, integrated required native qualification, fixed250adaptation and both24-episode endpoints, full persistence and resource closeout",
+    "no_allocation_while_waiting": true
+  },
+  "resource": {
+    "user_wall_cap": "NO_USER_CAP",
+    "user_CU_cap": "NO_USER_CAP",
+    "finite_work": "250 optimizer updates,24 scientific episodes plus named native qualification only",
+    "hardware": "A100 BF16 sufficient memory, no silent alternate precision",
+    "time_cost": "NOT_MEASURED for formal reader/native evaluation; prior3 updates not enough for p95 or full250 extrapolation",
+    "checkpoint_bytes_reference": "R3 complete trained state approx2.44GB each; new data identity and evaluation archives separately size before admission",
+    "execution_requirements": [
+      "R0 science scope accepted and central dev roots registered",
+      "Mainline immutable common-data manifest delivered",
+      "Owner Linux backend bridge/package implemented and source frozen; native qualification integrated before science",
+      "Public actual resource/access/storage admission and lifecycle save/closeout bound"
+    ]
+  },
+  "local_adapter": {
+    "path": "research/pi0_min_train_20261021/science_next/adapter.py",
+    "sha256": "b5eeadbbd822164ff9b00de2f8ad415763ac016590d38dbf1add0e4c9f39bbc3"
+  },
+  "local_verification": {
+    "path": "reports/pi0_min_train_20261021/SCIENCE_ADAPTER_CPU_001.json",
+    "sha256": "fe9dbfcbbcec10d11b4d89d427e6e3f9b6456d49fde1e7705c30aad0a31ba104"
+  },
+  "actual_new_scientific_updates": 0,
+  "actual_new_scientific_episodes": 0,
+  "supersedes": {
+    "path": "plans/pi0_min_train_20261021/SCIENCE_NEXT_001.json",
+    "sha256": "ab55a4a1f16765e128ca93ba07a07a419ebdb21712df335af20b287d4e5a7a4e"
+  },
+  "scientific_review": {
+    "path": "reports/science_contract_review_20261022/PI0_SCIENCE_NEXT_REVIEW_001.md",
+    "sha256": "76f7960899288ee9804704b471611ee30a2311bde0eefeac2627ea78bbcffcec",
+    "disposition": "SUPPORT_FINITE_SCOPE_EXECUTION_DETAILS_REQUIRED_NO_CLOUD_AUTHORITY"
+  }
+}

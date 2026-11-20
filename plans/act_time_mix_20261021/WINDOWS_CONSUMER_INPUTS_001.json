@@ -1,0 +1,104 @@
+{
+  "schema": "mx01.windows_host_consumer_inputs.v1",
+  "status": "EXACT_EXISTING_SCIENTIFIC_INPUTS_READY_WINDOWS_CONSUMER_NOT_YET_DELIVERED",
+  "observed_at_utc": "2026-10-21T23:35:32.992176+00:00",
+  "owner_thread": "01a15f00-70bc-78e2-a595-8e064a81be57",
+  "scientific_case_id": "93abbd50b31067745144c2606d33a5ada202408c3ffa308a1078e20e045addc5",
+  "original_case": {
+    "path": "plans/act_time_mix_20261021/EXECUTION_CASE_001.json",
+    "sha256": "d24992a270cd2676cab9a64d3037553a923b05891435791ab7ff49f26d145319"
+  },
+  "original_contract": {
+    "path": "plans/act_time_mix_20261021/CONTRACT.json",
+    "sha256": "6013c5d8091ab4ec985cc16134f29c84ae745c07dbe9b3e074aaf2fd7f145d5d"
+  },
+  "original_resource_closed": "reports/act_time_mix_20261021/ATTEMPT_E001_CLOSEOUT.json",
+  "original_assign_requests": 1,
+  "cumulative_cost": "UNKNOWN_SHARED_ACCOUNT_PRESERVED",
+  "references": {
+    "package": {
+      "file_id": "1yJVHAI_Regx6KGDGeaDgEXr1cqkg_B3O",
+      "parent_id": "1iR13YCRiZvHKdyEZzdFmTC0pwkWOGKHI",
+      "line": "mx01",
+      "generation": "mx01-r4-package-785cecf0e74e",
+      "bytes": 81346560,
+      "sha256": "785cecf0e74ea6dee4f2229fe06791eaf3c9b74f93d4d2adefa3e866c00c3cd7",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:19:38.774684+00:00"
+    },
+    "environment": {
+      "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+      "bytes": 4531578880,
+      "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+      "python_abi": "cp313",
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "torchvision": "0.25.0+cu128",
+        "lerobot": "0.4.4",
+        "numpy": "2.2.6",
+        "pillow": "11.3.0",
+        "safetensors": "0.6.2"
+      },
+      "reference_evidence": "reports/colab_cli_20261020/FINAL_VERIFICATION.json"
+    }
+  },
+  "namespace_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/model_namespaces_v2/namespace-mx01.json",
+  "transport_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport_models_v2.py",
+  "remote_adapter": {
+    "path": "scripts/colab_maintenance_20261021/execution/cloud_case.py",
+    "frozen_original_sha256": "e946ca7d34357a6cf71e37d14cd7388f51977f180225d354ddf7d2b184cf4d85",
+    "acceptance_function": "accept_mx",
+    "child_argv": [
+      [
+        "{python}",
+        "-B",
+        "-m",
+        "research.act_time_mix_20261021.job",
+        "{job_config}"
+      ]
+    ],
+    "job_config_fields": [
+      "package_root",
+      "run_root",
+      "python",
+      "transport_path",
+      "access_path",
+      "namespace",
+      "line_id",
+      "endpoint",
+      "case_id",
+      "storage"
+    ]
+  },
+  "actual_call_counts": {
+    "current_forward": 8,
+    "anchor_forward": 8,
+    "backward": 8,
+    "optimizer_returned": 8,
+    "zero_latent_verified": 16
+  },
+  "capacity": {
+    "min_free_bytes": 2147483648,
+    "checkpoint_reserve_bytes": 2147483648,
+    "max_output_bytes": 8589934592
+  },
+  "host_requirements": [
+    "reuse existing L Windows account/guard and E Contents/Runtime factory, not B1 hard-bound scientific consumer",
+    "persist unique intent UUID and original assign capture before alias",
+    "record dispatch once and reconcile same endpoint after WSS/observation failures, no redispatch",
+    "consume unchanged R4 job/driver and original result/checkpoint ABI",
+    "provider all states plus final evidence full SHA; independent readback; exact release; short access only"
+  ],
+  "new_resource_contract_and_ticket_required": true,
+  "requested_new_resource": {
+    "accelerator": "T4",
+    "new_assign_requests": 1,
+    "replacements": 0,
+    "fallback": false,
+    "physical_optimizer_updates": 8,
+    "formal_updates": 0,
+    "native_rollouts": 0
+  },
+  "not_authorization_to_assign": true,
+  "no_new_source_package": true
+}

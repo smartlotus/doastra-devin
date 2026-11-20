@@ -1,0 +1,27 @@
+{
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; Astra temporal history preparation",
+  "scope": "Only selected F1/F2/N11/N19/N22/N29/N30/N33 plans/results and original24/4 demonstration metadata",
+  "cap_activity_s": 120,
+  "derived_bytes_cap": 8388608,
+  "encoder_forward": 0,
+  "training": 0,
+  "physics": 0,
+  "render": 0,
+  "teacher": 0,
+  "source_sha256": {
+    "plans/20261010_feedback_cycle/RESEARCH_PLAN.md": "6227c646d75930e55d0f2e78fd9db3d71c61054969eeb4a8ee21071893b5baa8",
+    "plans/20261010_execution_split/CONTRACT.json": "643251fd8b5e3273e74a5fb56184c82ea3bbf38569d1909669d3dbc5fbccfc6e",
+    "reports/feedback_cycle_20261010/F1_RESULT_REPORT.md": "0ce572980734273ccdc74eeccbe29fa4d89a0774e6c49ff75e741dd40d963eec",
+    "reports/execution_split_20261010/RESULT_REPORT.md": "96873f00eb306bf468d39be1e0772aaa7fe917db5419fd7f1ee0d90eb72d091f",
+    "reports/matched_execution_loss_20261011/N11_RESULT_REPORT.md": "a22bd65827426f4dc7c94ec3e869bc6450ae3083e6811ce7075d8b34910049b7",
+    "reports/contact_path_20261011/N19_RESULT_REPORT.md": "5febfe74fce02ca7979dca3b7d60690dbfe4120278d7e47a0fd85c58d813eee0",
+    "reports/fixed_cadence_tail_20261012/N22_RESULT_REPORT.md": "4782be6fd69c4a003d0ae11465d8a0e83d0c5521021de2585051e51f6280f6aa",
+    "reports/coupled_goal_20261012/N29_RESULT_REPORT.md": "e81bd294ef84992928ce506a3cd1cb788d3a32323196730fc54d20279016cd24",
+    "reports/coupled_learning_20261012/N30_RESULT_REPORT.md": "a075bd9ae2a75a8415f64cb989cb6ed83dcb55351af3c241b94d0811de5f1037",
+    "reports/recovery_learning_20261012/N33_RESULT_REPORT.md": "bd3356386e9fd4513155a2c46f2561e055fc64864e5c8264c8d8c909421f0bd0",
+    "plans/20261017_readout_pilot_preparation/FULL_CACHE_CONTRACT.json": "993eec3bb0db650cd38d3608db0b33179c31876275fd0dc442fd7caac9c3bf2f",
+    "research/skill_recovery/rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "research/skill_recovery/teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec"
+  },
+  "source_script_sha256": "b7215714bc22e3a76978832388ff8c71ab60e657b4f43c8e1f902ec25fee9346"
+}

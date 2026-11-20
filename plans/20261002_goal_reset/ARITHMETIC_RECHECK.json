@@ -1,0 +1,173 @@
+{
+  "schema": "planning_arithmetic_recheck_v1",
+  "date": "2026-10-02",
+  "source": "runs/l1_rc0_replication_v2_ef603edb6933/ANALYSIS.json",
+  "scope": "Recalculation from connector-read aggregate counts transcribed here; no original NPZ, model or frozen source archive was revalidated.",
+  "condition_order": [
+    "home",
+    "joint_x_m020",
+    "joint_x_p020",
+    "joint_y_m020",
+    "joint_y_p020"
+  ],
+  "rows": [
+    {
+      "cohort": "queue_a",
+      "seed": 4421,
+      "arm": "ABS",
+      "successes": [
+        29,
+        17,
+        17,
+        23,
+        17
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_a",
+      "seed": 4422,
+      "arm": "ABS",
+      "successes": [
+        28,
+        20,
+        17,
+        23,
+        14
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_a",
+      "seed": 4421,
+      "arm": "EE_REL",
+      "successes": [
+        27,
+        19,
+        22,
+        28,
+        26
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_a",
+      "seed": 4422,
+      "arm": "EE_REL",
+      "successes": [
+        26,
+        23,
+        21,
+        21,
+        25
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_b",
+      "seed": 4421,
+      "arm": "ABS",
+      "successes": [
+        15,
+        12,
+        15,
+        13,
+        13
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_b",
+      "seed": 4422,
+      "arm": "ABS",
+      "successes": [
+        15,
+        11,
+        11,
+        9,
+        12
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_b",
+      "seed": 4421,
+      "arm": "EE_REL",
+      "successes": [
+        17,
+        10,
+        14,
+        13,
+        9
+      ],
+      "n_each": 50
+    },
+    {
+      "cohort": "queue_b",
+      "seed": 4422,
+      "arm": "EE_REL",
+      "successes": [
+        19,
+        20,
+        11,
+        18,
+        14
+      ],
+      "n_each": 50
+    }
+  ],
+  "per_cohort_seed": [
+    {
+      "cohort": "queue_a",
+      "seed": 4421,
+      "dG_pp": 10.5,
+      "dH_pp": -4.0
+    },
+    {
+      "cohort": "queue_a",
+      "seed": 4422,
+      "dG_pp": 8.0,
+      "dH_pp": -4.0
+    },
+    {
+      "cohort": "queue_b",
+      "seed": 4421,
+      "dG_pp": -3.5,
+      "dH_pp": 4.0
+    },
+    {
+      "cohort": "queue_b",
+      "seed": 4422,
+      "dG_pp": 10.0,
+      "dH_pp": 8.0
+    }
+  ],
+  "overall": {
+    "ABS": {
+      "home_successes": 87,
+      "home_n": 200,
+      "home_percent": 43.5,
+      "shift_successes": 244,
+      "shift_n": 800,
+      "shift_percent": 30.5
+    },
+    "EE_REL": {
+      "home_successes": 89,
+      "home_n": 200,
+      "home_percent": 44.5,
+      "shift_successes": 294,
+      "shift_n": 800,
+      "shift_percent": 36.75
+    }
+  },
+  "mean_dG_pp": 6.25,
+  "mean_dH_pp": 1.0,
+  "all_cohort_seed_dG_positive": false,
+  "cohort_mean_dG_positive": true,
+  "optimizer_seed_means_across_cohorts": {
+    "4421": 3.5,
+    "4422": 9.0
+  },
+  "gate_warning": "Frozen require_each_seed_dG_positive=true is not evaluated by current analyse(). Consult pre-result binding/amendments; do not choose favorable aggregation after results.",
+  "gate_restatement": "Positive mean effect observed. Historical POSITIVE_DEV_REPLICATION remains an emitted verdict; full protocol compliance is not certified here."
+}

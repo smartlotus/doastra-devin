@@ -1,0 +1,7 @@
+# N25 early/late rotation reference controls
+
+Exact run: `runs/rotation_reference_20261012`. Four fixed teacher continuations from two reused N24 failures at cuts48 and600. Original DDPM100 and raw16[1:7] H6 serving; at most400 continuation steps per cell,288 attempted teacher calls and1200 active seconds. No student inference, new reset selection or training.
+
+The Prepare, Launch, Pause, Resume, Monitor and Status BATs are named `N25旋转可恢复性`. Q only closes the monitor. The worker is detached and observes existing serial GPU/render admission. Pause is checked before/after teacher calls and at replans; a saved raw query may exist before any of its actions execute. An uncommitted episode is replayed from reset, and a saved query is reused only if its actual pixels, joint input, full physical fingerprint and fixed sampling identity match. Otherwise resume refuses rather than resampling or changing a checksum. Completed trajectories skip on re-entry; attempt/time ledgers never reset. Caps cannot be enlarged by Resume.
+
+Recorded prefix actions are student history, never teacher labels. Each teacher input's genuine RGB/joints/raw16/served6 are saved separately; the committed trajectory establishes which lanes actually executed. Failed continuations are not successful demonstrations. Native acceptance admits the four actual cuts without queries and uses one separately bounded engineering teacher call on old20287007 for real query-STOP/reuse testing.

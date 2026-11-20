@@ -1,0 +1,212 @@
+{
+  "status": "PASS",
+  "scope": "Saved continuation traces and recorded endpoint identities; separate from original P1 models",
+  "cycles": {
+    "failure_recovery_20261012": {
+      "units": 4,
+      "rows": [
+        {
+          "key": "candidate_6102|20300005|cut600|student",
+          "model": "candidate_6102",
+          "arm": "student",
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 19.492885158437122,
+          "final_yaw_deg": 10.559058446015557,
+          "endpoint_sha256": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4"
+        },
+        {
+          "key": "candidate_6101|20300014|cut600|student",
+          "model": "candidate_6101",
+          "arm": "student",
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 29.809328361744807,
+          "final_yaw_deg": 7.432724566997213,
+          "endpoint_sha256": "5ea7e570a7cacfecf7d1b676b70f502d9d17bc05758938f5423de619e04ec3be"
+        },
+        {
+          "key": "candidate_6101|20300014|cut600|teacher",
+          "model": "candidate_6101",
+          "arm": "teacher",
+          "success": true,
+          "cut": 600,
+          "continuation_actions": 268,
+          "final_mm": 14.827708205140459,
+          "final_yaw_deg": 4.92140926043074,
+          "endpoint_sha256": "5ea7e570a7cacfecf7d1b676b70f502d9d17bc05758938f5423de619e04ec3be"
+        },
+        {
+          "key": "candidate_6102|20300005|cut600|teacher",
+          "model": "candidate_6102",
+          "arm": "teacher",
+          "success": true,
+          "cut": 600,
+          "continuation_actions": 45,
+          "final_mm": 11.166021371029492,
+          "final_yaw_deg": 4.257292186894224,
+          "endpoint_sha256": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4"
+        }
+      ],
+      "trace_sha256": {
+        "runs/failure_recovery_20261012/evaluation/units/evaluation/b0b3c9c64d18ca2b030a2dcf7748f9935093133041fc0b1a7e32a50cdd52a800.npz": "82dcecb8ac311c592a4ab73407f863391d3cb84331f04827af5ed90df51d2720",
+        "runs/failure_recovery_20261012/evaluation/units/evaluation/b50a46d39c11a7fc8df2e495ce6a58d9fa315b37a94e7d58311070535c834cf1.npz": "bfa7e2539f79710600ccf6bfe68517780fa019e24e814b394b98485e75cd4ded",
+        "runs/failure_recovery_20261012/evaluation/units/evaluation/c142220034af6a7d2b50630756ea4e09041d57cf2beb928e2e1f9d5664a3eeee.npz": "bdfcc13cfbde42c91124337e80e28c8b026f9df8cc1feef286c1c50e322e5310",
+        "runs/failure_recovery_20261012/evaluation/units/evaluation/dd63b869b094a13c1c9ea603e1715696deb2a076512a723ca8cd871a9cb7b1ac.npz": "c30d4b5641ebe16351c65c688f1125ac2d95885a6020d23bd2b18531bec2b53b"
+      }
+    },
+    "recovery_learning_20261012": {
+      "units": 12,
+      "rows": [
+        {
+          "key": "control_6102|candidate_6101|20300014|cut600",
+          "model": "control_6102",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 26.705639712505672,
+          "final_yaw_deg": 10.435850016351553,
+          "endpoint_sha256": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f"
+        },
+        {
+          "key": "candidate_6102|candidate_6102|20300005|cut600",
+          "model": "candidate_6102",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 19.393402767339477,
+          "final_yaw_deg": 10.665343452500055,
+          "endpoint_sha256": "abfd7ae0cfc1af6ea501813e89df7c512917352929778ce18e48fc4d61c51b16"
+        },
+        {
+          "key": "control_6102|retention_coupled",
+          "model": "control_6102",
+          "arm": null,
+          "success": true,
+          "cut": 870,
+          "continuation_actions": 54,
+          "final_mm": 11.302863363798117,
+          "final_yaw_deg": 4.479753107748385,
+          "endpoint_sha256": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f"
+        },
+        {
+          "key": "control_6101|candidate_6101|20300014|cut600",
+          "model": "control_6101",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 29.812347236442726,
+          "final_yaw_deg": 7.437202821580299,
+          "endpoint_sha256": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11"
+        },
+        {
+          "key": "candidate_6102|retention_coupled",
+          "model": "candidate_6102",
+          "arm": null,
+          "success": true,
+          "cut": 870,
+          "continuation_actions": 55,
+          "final_mm": 11.889260615383103,
+          "final_yaw_deg": 4.421878742294472,
+          "endpoint_sha256": "abfd7ae0cfc1af6ea501813e89df7c512917352929778ce18e48fc4d61c51b16"
+        },
+        {
+          "key": "control_6102|candidate_6102|20300005|cut600",
+          "model": "control_6102",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 19.492885158437122,
+          "final_yaw_deg": 10.559058446015557,
+          "endpoint_sha256": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f"
+        },
+        {
+          "key": "candidate_6101|candidate_6101|20300014|cut600",
+          "model": "candidate_6101",
+          "arm": null,
+          "success": true,
+          "cut": 600,
+          "continuation_actions": 227,
+          "final_mm": 6.686697557229282,
+          "final_yaw_deg": 4.9747616500550995,
+          "endpoint_sha256": "ff80f54e47cdf0c583cc6605d32101dc20b768128043555d49669dca0c3886c6"
+        },
+        {
+          "key": "candidate_6101|retention_coupled",
+          "model": "candidate_6101",
+          "arm": null,
+          "success": false,
+          "cut": 870,
+          "continuation_actions": 130,
+          "final_mm": 39.12737887811583,
+          "final_yaw_deg": 8.28095688823829,
+          "endpoint_sha256": "ff80f54e47cdf0c583cc6605d32101dc20b768128043555d49669dca0c3886c6"
+        },
+        {
+          "key": "control_6101|candidate_6102|20300005|cut600",
+          "model": "control_6101",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 19.492885158437122,
+          "final_yaw_deg": 10.559058446015557,
+          "endpoint_sha256": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11"
+        },
+        {
+          "key": "control_6101|retention_coupled",
+          "model": "control_6101",
+          "arm": null,
+          "success": true,
+          "cut": 870,
+          "continuation_actions": 91,
+          "final_mm": 14.291019655643638,
+          "final_yaw_deg": 1.2070097528094246,
+          "endpoint_sha256": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11"
+        },
+        {
+          "key": "candidate_6102|candidate_6101|20300014|cut600",
+          "model": "candidate_6102",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 26.57581533083361,
+          "final_yaw_deg": 10.852216358003014,
+          "endpoint_sha256": "abfd7ae0cfc1af6ea501813e89df7c512917352929778ce18e48fc4d61c51b16"
+        },
+        {
+          "key": "candidate_6101|candidate_6102|20300005|cut600",
+          "model": "candidate_6101",
+          "arm": null,
+          "success": false,
+          "cut": 600,
+          "continuation_actions": 400,
+          "final_mm": 19.492885158437122,
+          "final_yaw_deg": 10.559058446015557,
+          "endpoint_sha256": "ff80f54e47cdf0c583cc6605d32101dc20b768128043555d49669dca0c3886c6"
+        }
+      ],
+      "trace_sha256": {
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/1a02213e3002b99dea7c93db6190fac97d9e8e018f5efea45e311ff97708eb7b.npz": "4f44911ac75fe6094036c805e5d0c5bd3ca5ae6f90dec37c0bf9b7f1f8db623d",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/24f70effac0886af8bb77bec0bcc3bc3cb60022b49a985fdfa46dde0fec620c2.npz": "48ecad261822d5e49cd9ca6df305cc1615fe66d1e1d417bcc583ad8a03c80a05",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/36da97d8e2892bb7a483026ca7bae08a1538cde0e4866efb4e55ac7e0661b15e.npz": "265196e1b37008d8c5c8e6135658fe24a97799cc9e740974ce0d85cc5a3a38c3",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/43e002fb88c544e02ddc57e2b07f2f583d05588c7ca07bd1ad31416a532423ae.npz": "59c8591d2ce8835a66252b899b58db71efebdea653227ccbc2852f09da5e575f",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/69c75287652aecffbb8494662031794b56939ed806744c7908b8927c9acc8946.npz": "7550eaa70966ede82dc99ddc0ff046d4d5d916611bd2050d740b09af73e11b72",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/7410cfd69e4683b02ff03f8a4b1ffb4c1b26be88643bddaa039f45c80e9c15a6.npz": "eb75e7fc98a4bab3198c52b5cb93cf4af972f69d45880b5baf7fbf28e833006e",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/937d4f5b7919c22b6bcfa3dc0771adbc8bc84acb122c828f648016bfb03484b9.npz": "d84cbc12e825b36aa66a0dd62e410e392a0ebee04be327e0f8ace632c12e35a7",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/a6ffa8f3796051c01a06aa9ec0ebf185319431773f5d21aa5f61d647310c5f28.npz": "636a1a2fd5f11010590c8ada692e1d0492ea5608da1733cdcf7760853d018e85",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/aa876a0db51a25ff34632f581f250ebb5b466dc12b0d98452ea481fa7d429e03.npz": "927335b151edc67d87e3f2b83c99a04c292c6ad6c3dce78f42085db58e287d25",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/c360f974fafa1f7e02f427818df0e177a0e0ed7eeafaf8e9f12aec5595968b81.npz": "00bf7a58ec0c2b62eed9f25c6e97b3fe393469021b94acb78ad4864f579672fb",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/d12c4e9f7701dec906dc5e32f6707df0d61488f7de33ba1432cf9ac2096a1313.npz": "43cce398cb970fccf86101f572fee23e4f2fe1574967696b82e87bfa9194e530",
+        "runs/recovery_learning_20261012/evaluation/units/evaluation/d4741f2235915256535533df2f9f48cfb1fd21cf083eca1c8507efcea91c7c97.npz": "aaa6a28745b88921b0a6f01529a4bfa1a7a21749d9b0922d82027f7d9bce76f1"
+      }
+    }
+  }
+}

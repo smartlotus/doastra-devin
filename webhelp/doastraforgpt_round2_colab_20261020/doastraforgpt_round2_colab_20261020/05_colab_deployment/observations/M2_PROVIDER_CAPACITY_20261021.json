@@ -1,0 +1,18 @@
+{
+  "schema": "doastra.drive.storage.quota.observation.v1",
+  "status": "PROVIDER_LIMIT_AND_USAGE_OBSERVED",
+  "observed_at_utc": "2026-10-21T10:56:30.661296+00:00",
+  "provider": "GoogleDriveAPI_v3_about_storageQuota",
+  "command": "Drive_Transport.ps1 status --refresh",
+  "actual_exit_code": 0,
+  "raw_quota": {
+    "limit": "5497558138880",
+    "usage": "106481721403",
+    "usageInDrive": "20580567544",
+    "usageInDriveTrash": "5420736396"
+  },
+  "available_bytes": 5391076417477,
+  "required_bytes": 15979814912,
+  "provider_write_verified_by_this_read": false,
+  "scope": "Storage capacity only; no new VM qualification inferred"
+}

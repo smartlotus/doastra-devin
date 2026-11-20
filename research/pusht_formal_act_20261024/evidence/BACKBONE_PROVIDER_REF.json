@@ -1,0 +1,28 @@
+{
+  "schema": "doastra.storage.asset_binding.v1",
+  "observed_at_utc": "2026-10-21T16:17:47.185863+00:00",
+  "request_sha256": "6991335a2d7ba42524c270d824ed606f5011aa3d31bec4fbbbf0fbf9b6672bad",
+  "case_id": "a37a3156afd8bc3d1fa6832198b96b242efbe1d9af5724085df6402b29e4c8b0",
+  "line": "act_time",
+  "generation": "act-time-case001-backbone-f37072fd47e8",
+  "transport_sha256": "442887732886fdaa2477aee965194407ab91d961fcb87fa8c7f4e73a9e360bb1",
+  "namespace_sha256": "b091ab4c00f1de5dc9f2d616ddfcccae608949a30f2d163e5ba0c010adf031db",
+  "asset": {
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "bytes": 46830571
+  },
+  "worker_activation_proven": false,
+  "model_loads": 0,
+  "optimizer_updates": 0,
+  "provider_receipt": {
+    "file_id": "1VK0EWA4GQamgTryJrFIJC7TBXrdV4LvX",
+    "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+    "line": "act_time",
+    "generation": "act-time-case001-backbone-f37072fd47e8",
+    "bytes": 46830571,
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "committed_at_utc": "2026-10-21T16:18:34.017640+00:00"
+  },
+  "status": "PROVIDER_FULL_SHA_ASSET_COMMITTED_NOT_WORKER_ACTIVE"
+}

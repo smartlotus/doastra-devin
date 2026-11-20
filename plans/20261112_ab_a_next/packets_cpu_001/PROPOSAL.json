@@ -1,0 +1,73 @@
+{
+  "schema": "ab-a-next-cpu-packets-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_packets_20261113_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-packets-20261113-001",
+  "purpose": "Inspect every30archived NPZ packets and preserve2missing slots; produce2original-source admissions without native restore or inference",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 420,
+  "audit_active_wall_seconds_cap": 240,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "inputs": {
+    "pins_sha256": "ccb9bcc73f2200b73260622ea9ba887b9c8ac0e1e6f9fcb80853b70a02f9e003",
+    "archive_count": 1,
+    "member_count": 171
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "research/ab_a_next/native_cut_archive_check.py",
+      "bytes": 10161,
+      "sha256": "9ba272c0623bc91c42731726a5c25b62fdebc0c3cf0787b906da4e3cd01bdedd"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 95420,
+    "sha256": "d944ad3a41a0d8d8cb27ecee4856eebe11ea9ec330fd948d3a3efe9825ce4505"
+  },
+  "compact_result_names": [
+    "PACKET_CHECK.json",
+    "SOURCE_ADMISSION.json"
+  ],
+  "transfer_worker": "research/ab_a_next/packets_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 393216,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

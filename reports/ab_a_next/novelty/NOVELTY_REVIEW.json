@@ -1,0 +1,73 @@
+{
+  "schema": "ab-a-next-prior-review-v1",
+  "status": "NOVELTY_REVIEWED",
+  "candidate_disposition": "DISTINCT_TESTABLE_CANDIDATE",
+  "scope": "Five fixed, fully hashed primary papers",
+  "matrix": [
+    {
+      "prior": "PACE v4",
+      "question": "Choose execution boundary of the current chunk",
+      "inputs": "Decoded motion-speed profile and train-demo calibration",
+      "decision": "After query; chosen prefix schedules next query",
+      "supervision": "Calibration without paired task-outcome labels",
+      "query_cost": "One base call per chosen boundary plus selector",
+      "overlap": "Motion phase and execution scheduling",
+      "difference": "No same-cut old-tail/new-prefix complete-task paired supervision",
+      "locations": "PDF pp4-5 section3.2-3.3; p8 section4.4; p16 AppB.2; p20 AppD.2"
+    },
+    {
+      "prior": "BCP v1",
+      "question": "Choose ordered horizon of a new chunk",
+      "inputs": "Visual-language tokens, predicted chunk and flow velocity",
+      "decision": "Replanning boundary; execute prefix and query again",
+      "supervision": "Trajectory GRPO with fixed-horizon reference and efficiency reward",
+      "query_cost": "Reused base features; base calls depend on horizon",
+      "overlap": "Frozen base and learned continuation",
+      "difference": "No restored-cut old/new sequence intervention with paired outcome supervision",
+      "locations": "PDF pp3-4 section3/Fig2; p6 Table4; p11 runtime appendix"
+    },
+    {
+      "prior": "RDE v1",
+      "question": "Select temporally aligned prediction from a sampled observation lag",
+      "inputs": "Historical observation, lag and aligned action lane",
+      "decision": "Fresh inference at each simulation control",
+      "supervision": "Frozen base without adoption-label training",
+      "query_cost": "One inference per control; hardware experiment adds common delay",
+      "overlap": "Aligned stale predictions and implicit ensemble",
+      "difference": "No persistent complete-sequence choice with paired restored-cut labels",
+      "locations": "PDF pp10-12 section5-6; pp24-26 AppA.5; p26 AppB.1"
+    },
+    {
+      "prior": "DEHP v2",
+      "question": "Choose execution length of the new chunk",
+      "inputs": "Current observation and complete predicted chunk",
+      "decision": "Chunk boundary; prefix execution then discard suffix",
+      "supervision": "Chunk-level PPO with elapsed-time discounting and state critic",
+      "query_cost": "Additional head; selected horizon controls calls",
+      "overlap": "State-dependent horizon on frozen base",
+      "difference": "No two-plan restored-cut paired complete-task supervision",
+      "locations": "PDF pp4-6 section3/Eq1,5-8; p10 image-policy limitation"
+    },
+    {
+      "prior": "TAS v2",
+      "question": "Choose an aligned temporal candidate action",
+      "inputs": "Observation, entire candidate set and per-candidate embeddings",
+      "decision": "Per-control selection; same-chunk continuation is supported",
+      "supervision": "Online PPO with sparse success and successor coherence",
+      "query_cost": "Per-control base prediction plus selector and RL",
+      "overlap": "Learned historical/current selection, alignment and old-plan coherence",
+      "difference": "No enforced complete-tail/prefix intervention with restored-cut paired supervision",
+      "locations": "PDF pp3-4 IV-A/B and Eq1-5; p5 V-A; pp7-8 V-E/SAME-NEWER-OLDER"
+    }
+  ],
+  "distinction": "Complete legal old-tail versus new-prefix commitment, paired same-restored-state complete-task labels, common continuation and paid fixed absolute opportunities as a combined estimand.",
+  "limits": [
+    "TAS establishes same-chunk continuation and old-plan coherence. Binary choice and fixed clocks alone provide no distinguishing claim.",
+    "A04 measured a first-action intervention. Complete-sequence value remains unmeasured.",
+    "BCP-FTE, DEHP and TAS strongest-selector parity remain unqualified."
+  ],
+  "falsifier": "Downgrade to replication or boundary research if a verified prior establishes the same combined intervention and paired supervision.",
+  "reviewer": "/root/ab1112_priors",
+  "review_type": "Independent medium-agent read-only full-text review plus root source verification",
+  "scientific_execution_enabled": false
+}

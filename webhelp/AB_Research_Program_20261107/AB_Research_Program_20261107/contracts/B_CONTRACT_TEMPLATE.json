@@ -1,0 +1,139 @@
+{
+  "schema_version": "ab-contract-v1",
+  "branch": "AB-B",
+  "stage_id": "B03",
+  "status": "DRAFT",
+  "execution_enabled": false,
+  "authority": {
+    "goal_request": "User requested two long-term research branches and detailed plans on 2026-11-07.",
+    "resource_approval_record": null,
+    "approval_scope": "GOAL_ONLY"
+  },
+  "novelty": {
+    "verdict": "UNRESOLVED",
+    "review_path": null,
+    "review_sha256": null
+  },
+  "source": {
+    "workspace": "doastraforgpt",
+    "branch": "codex/n20-repair-20261012",
+    "observed_head": "6a5eb51dab",
+    "dirty": true,
+    "working_tree_manifest": null,
+    "manifest_sha256": null
+  },
+  "inputs": [
+    {
+      "role": "base_policy_checkpoint",
+      "path": null,
+      "sha256": null,
+      "status": "UNBOUND"
+    },
+    {
+      "role": "normalizers",
+      "path": null,
+      "sha256": null,
+      "status": "UNBOUND"
+    },
+    {
+      "role": "dataset_split",
+      "path": null,
+      "sha256": null,
+      "status": "UNBOUND"
+    },
+    {
+      "role": "environment_source",
+      "path": null,
+      "sha256": null,
+      "status": "UNBOUND"
+    },
+    {
+      "role": "policy_source",
+      "path": null,
+      "sha256": null,
+      "status": "UNBOUND"
+    },
+    {
+      "role": "teacher_checkpoint_and_sampler",
+      "path": null,
+      "sha256": null,
+      "status": "UNBOUND"
+    }
+  ],
+  "design": {
+    "experiment_kind": "DEVELOPMENT_SCIENCE",
+    "arms": [
+      "base_proposal",
+      "teacher_proposal",
+      "mix_025_teacher",
+      "mix_075_teacher",
+      "teacher_plus_frozen_offset",
+      "teacher_minus_frozen_offset"
+    ],
+    "planned_episodes": 216,
+    "max_controls_per_episode": 1000,
+    "action_semantics": "absolute XY mocap target in metres; served horizon 6; raw lane map separately pinned",
+    "success_predicate": "exists recorded control: distance <= 0.015 m AND abs(wrapped yaw) <= 5 degrees; original horizon 1000",
+    "split_manifest": null,
+    "split_manifest_sha256": null,
+    "root_descendants_inherit_split": true,
+    "confirm_sealed": false,
+    "primary_estimand": "At most 16 capture rollouts + 192 proposal continuations + 8 teacher-recovery continuations. Not 216 independent roots; unavailable cuts retained.",
+    "inference_plan": null,
+    "baseline_qualification_record": null,
+    "candidate_budget_notes": "B03 only: up to 216000 controls including capture and recovery. Teacher-recovery labels are not finite-set student-continuation labels."
+  },
+  "budget": {
+    "active_seconds": 28800,
+    "wall_deadline_utc": null,
+    "controls": 216000,
+    "physics_steps": 10800000,
+    "policy_queries": 216000,
+    "teacher_queries": 1600,
+    "teacher_nfe": null,
+    "optimizer_updates": 0,
+    "window_presentations": 0,
+    "output_bytes": 2147483648,
+    "min_free_bytes": 8589934592,
+    "cost_ceiling": 0,
+    "cost_currency": "USD",
+    "limits_are_proposals": true
+  },
+  "resources": {
+    "owner_id": null,
+    "lease_id": null,
+    "hardware": null,
+    "precision": null,
+    "physical_storage_id": null,
+    "proof_path": null,
+    "proof_sha256": null,
+    "observed_at_utc": null,
+    "expires_at_utc": null,
+    "free_bytes": null,
+    "existing_worker_conflict": null,
+    "provider_release_known": null,
+    "max_parallel_heavy_workers": 1
+  },
+  "validations": {
+    "code_qualified": false,
+    "restore_qualified": false,
+    "action_interface_qualified": false,
+    "truth_leakage_test_passed": false,
+    "qualification_receipt": null,
+    "receipt_sha256": null
+  },
+  "stopping": {
+    "stop_file": null,
+    "unknown_replay_allowed": false,
+    "extend_after_results_allowed": false,
+    "budget_first_limit_stops": true,
+    "missing_outcome_rule": "retain_all_planned_and_report_worst_best_bounds",
+    "technical_revision_limit": 1,
+    "scientific_change_requires_new_identity": true
+  },
+  "publication": {
+    "submitted": false,
+    "public_release_allowed": false,
+    "human_author_facts_verified": false
+  }
+}

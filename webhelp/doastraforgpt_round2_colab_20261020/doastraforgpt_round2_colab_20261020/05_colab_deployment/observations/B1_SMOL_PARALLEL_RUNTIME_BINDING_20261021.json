@@ -1,0 +1,59 @@
+{
+  "schema": "doastra.public.parallel.runtime.binding.v1",
+  "observed_at_utc": "2026-10-21T11:42:45.783477+00:00",
+  "official_resource_sample_epoch": 1792582796.1477146,
+  "balance_CU": 194.83371280745692,
+  "account_total_rate_CUh": 1.62,
+  "assignments": [
+    {
+      "endpoint": "m-s-kkb-ase1b1-4h5tcx2dakxu",
+      "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "alias": "b1-cont100min-cpu-20261021",
+      "task": "B1-CONT-100MIN-R1",
+      "hardware": "STANDARD_CPU",
+      "allocation_epoch": 1792582676.8974051,
+      "hard_deadline_epoch": 1792588676.8974051,
+      "phase": "DEPLOYED_T1_CREDENTIAL_BOUNDARY_PENDING_NO_NEW_ROOT_CONFIRMED",
+      "controller_pid": 30284,
+      "controller_created_epoch": 1792582652.1093557
+    },
+    {
+      "endpoint": "gpu-l4-s-ass1a1-25mmpm6ag0ytm",
+      "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "alias": "smolvla-g1-l4-20261021",
+      "task": "G1",
+      "hardware": "GPU_L4_STANDARD",
+      "allocation_epoch": 1792582717.4943445,
+      "hard_deadline_epoch": 1792586314.4943445,
+      "phase": "ALLOCATED_DEPLOYMENT_PREMODEL_GATE_NOT_YET_CONFIRMED",
+      "controller_pid": 43996,
+      "controller_created_epoch": 1792582707.4300902
+    }
+  ],
+  "actual_server_count": 2,
+  "cpu_count": 1,
+  "L4_count": 1,
+  "allocation_not_training": true,
+  "new_scientific_roots_or_optimizer_updates_confirmed": false,
+  "refs": {
+    "reports\\branch1_cont100min_r1_20261021\\CPU_ALLOCATIONS.json": {
+      "sha256": "ec910c272d70819731df0e1086703fc4a1e21ea38139c6bd0f1b988a4e69465c"
+    },
+    "reports\\branch1_cont100min_r1_20261021\\run\\CONTROLLER_DISPATCH.json": {
+      "sha256": "7384dd383e47733e6f583716c3ecc8e3a1a7497dc8e6ad569da9aada58e68813"
+    },
+    "reports\\smolvla_g1_20261021\\ALLOCATION.json": {
+      "sha256": "15a2e864ce1c01eab23f43759d0f8e240e893a83560643fb4a93c28f2c15657c"
+    },
+    "reports\\smolvla_g1_20261021\\GUARD_DISPATCH.json": {
+      "sha256": "5057056271ba69d55db39ccd9ef64e3ca7e953b6e84d8c7b221b7b4627af0fee"
+    },
+    "reports\\smolvla_g1_20261021\\LEASE.json": {
+      "sha256": "67053daed15c88627337e4f9dad71a1070288bb7f2640f125d7c6993e247e766"
+    }
+  },
+  "current_M2_R1_budget_disposition": "Not yet ticketed; original shared1CU full-root reserve1.441 exceeds remaining.9869 at observed1.62accountCUh; R0decision pending before19:50",
+  "Can_C4": "Released preserved actualnegative gate; see CAN_C4_ENTRY_R1_CLOSEOUT_20261021.json",
+  "last_full_five_thread_check_utc": "2026-10-21T11:28:04Z",
+  "this_is_local_runtime_event_not_five_line_repoll": true
+}

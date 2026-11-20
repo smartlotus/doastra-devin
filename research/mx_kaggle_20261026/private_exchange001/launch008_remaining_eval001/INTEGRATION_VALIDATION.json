@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_INTEGRATION_PASS_NOT_PROVIDER_OR_MODEL_ACCEPTANCE",
+  "observed_utc": "2026-10-26T14:06:43.568786+00:00",
+  "tests": 12,
+  "elapsed_seconds": 2.307,
+  "exit_code": 0,
+  "command": "python -B -m unittest research.mx_kaggle_20261026.private_exchange001.launch008_remaining_eval001.test_remaining research.mx_kaggle_20261026.private_exchange001.launch008_remaining_eval001.test_integration -q",
+  "files": {
+    "test_integration.py": "85b99332ec20478e268ca9a3c04b60a182e53abcdcb55015f90f68a73fed3856",
+    "continuation.py": "cc083064cb2ddc428830d23422027c06ac2e5534f1eeed8afaf11f7781428ad7",
+    "launch.py": "7ffb03259dd55d4ec0f964e4e60a15f474bf1308967034beb3ffa028a992a423",
+    "SOURCE_PACKET.json": "4b5009d8cfd0afbed835ee905c9521f93a0525b2c48addb72129dca786cfa8b4",
+    "remaining.py": "de7d2f17157ef9e772f6703ff77efc55ec157c9f0ca290155d9aedb6ae9acefd",
+    "runtime.py": "89f2e6c3add43ecf9b66e8a9b7209a3ae77756d76812bc0c3dbbda58804a6134"
+  },
+  "production_source_changed": false,
+  "provider_calls": 0,
+  "git_actions": 0,
+  "uncovered": [
+    "actual native capsule deserialization",
+    "Linux process ownership and real flock",
+    "live mailbox renewal",
+    "new private source publication",
+    "new provider launch",
+    "remaining22 evaluation",
+    "terminal readback"
+  ]
+}

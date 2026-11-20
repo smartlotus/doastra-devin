@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN_BEFORE_QUALIFICATION",
+  "activity_cap_s": 180,
+  "optimizer_update_cap": 2,
+  "query_cap": 2,
+  "model_construction_cap": 1,
+  "no_physics": true,
+  "source_hashes": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_qualification.py": "82e3e86eb759f73d463710b36b7d029bf29311b587632770c9144c0e47a57f2c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_runtime.py": "7782a1e8e0be0065123acded5146fa11f8336a02eafab0dce0f9e3ff179710f7",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_train.py": "bbdce8ac69a232b6165ef8ab364dedf1c3a8aa4f6e659f3ba78af8de3dda1f7c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\masking.py": "8c6cce825a4bedff3de144c62516dfdc8c920be63c9b79e7f88c41b4e21fa421",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\source_dataset.py": "394c831a0ba58fbcc7dc991abd86716510556c1812b22f915a64a99582ccbaa2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\short01_act_model_20261017.py": "5ff096e930d5b28465814ed47723e82f6b88b2a7ecde472c8b15d0a0f0731951",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\short01_act_data_20261017.py": "4b1595f2953cfdc5bbb58fe37868c2588c70eafe5c2d974404cc1a1b3d012658"
+  },
+  "source_bundle": "reports/state_robust_visual_control_20261018/P2_SOURCE_BUNDLE_A_DDPM100_FTE.json",
+  "checkpoint": {
+    "path": "runs\\state_robust_p2_20261018_v2\\A_DDPM100_FTE\\FULL\\7101\\recovery_04830.pt",
+    "sha256": "40ae17bed9bd97b6805310b6688c5f6e671c9ef58762ac64454dc52afd8e0bfa",
+    "step": 4830
+  },
+  "scope": "Real optimizer/Adam/scheduler/sampler/RNG full-state save/reload/replay qualification on already opened train input only. Formal4830 checkpoint unchanged; outputs not used as selected endpoint."
+}

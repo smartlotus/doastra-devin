@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-10-26T12:24:58.792078+00:00",
+  "journal_files": {
+    "AUDIT035.json": {
+      "bytes": 2040,
+      "sha256": "4ee28f651ea985a566e753186ca0c91ca241279a0b947f027b18e98e14598294"
+    },
+    "CAPACITY_AFTER.json": {
+      "bytes": 2920,
+      "sha256": "e9cbb7ce656083f7d1c75fdfe89cc9540550c4da4472455abbee213a21262129"
+    },
+    "FAILURE.json": {
+      "bytes": 155,
+      "sha256": "9629c1271bd8c27cd166dcd394327bd5231333b820919ba70926593792d6efdd"
+    },
+    "host.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "host.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "INTENT.json": {
+      "bytes": 3042,
+      "sha256": "4c10a01b5511d183530a1fc5a98f009a6a3f4c1a614e5684ef86b3e77d5d4278"
+    },
+    "PROTECTED.json": {
+      "bytes": 799,
+      "sha256": "24c2ce7585f8b82c11d1f689e5cf7f014f5faebd78d85fc38cabdb58aa3c64e2"
+    },
+    "RELEASE035.json": {
+      "bytes": 959,
+      "sha256": "d9b5d7623c07771a5546b8a1e11fb6a91113c40a41311772bb641463ff9ae457"
+    },
+    "START_INTENT.json": {
+      "bytes": 111,
+      "sha256": "a5363801ea9818205dd9d2267d56b288a14f6eaab19c6b9be015b5b46ad0fb74"
+    }
+  },
+  "controller_sha256": "1918cfcecbefcbcac241a6d9493feecf281aea3d65d28fce990b7e8b20f98910",
+  "next_index": 38,
+  "target_unit_exists": true,
+  "target_registered_operations": [],
+  "diagnosis": "No PID/returncode was persisted. Missing matching native identity is confirmed; rapid exit versus observation timing and exact exit cause remain unknown.",
+  "live_action": false
+}

@@ -1,0 +1,41 @@
+{
+  "observed_at_utc": "2026-10-21T22:41:20.791057+00:00",
+  "five_line_check_completed_at_utc": "2026-10-21T17:03:49+00:00",
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "official_inventory_last_sample_epoch": 1792602439.1246474,
+    "assignments_at_sample": 0,
+    "current_inventory": "UNKNOWN_AFTER_WSL_SESSIONS_USAGE_FAILURE",
+    "account_balance_last_sample_epoch": 1792600849.7494009,
+    "balance_CU": 193.11586575928817,
+    "account_rate_CUh": 0.0,
+    "current_account_usage": "UNKNOWN_AFTER_WSL_SESSIONS_USAGE_FAILURE",
+    "current_known_CPU": 0,
+    "current_known_GPU": 0
+  },
+  "five_lines": {
+    "mainline": "R4 allocation POST HTTP503; same UUID read found no endpoint; no confirmed worker/model/update; no replay.",
+    "B1": "V2 assignment error/same UUID no endpoint; earlier remote optimizer/result UNKNOWN. V3 frozen package passes focused source/evidence checks; ticket signed; consumer/assignment pending.",
+    "B2": "blocked awaiting a real B1 student trajectory; experts-34 remain expert results.",
+    "Can": "R3 closed with no scientific dispatch. Original R4 ticket was all-zero and unconsumed; new unique ticket 002 supersedes it, consumer/assignment pending.",
+    "Smol": "R2C closed after initial short-credential publication failed; no worker receipt; storage bridge diagnosis remains owner work."
+  },
+  "other_model_owners": {
+    "ACT": "exact endpoint officially absent at last inventory sample; absence cause and remote work result UNKNOWN; no model/optimizer receipt.",
+    "MX": "single request HTTP503 and same UUID no endpoint; 0 confirmed updates.",
+    "pi0": "no paid run or optimizer update; fixed asset access not yet verified."
+  },
+  "recovery": {
+    "index_rebuilt_from_verified_commit": true,
+    "baseline_commit": "e30b3587139b0f1ac3b9e4c57df2d7fede18ac3a",
+    "current_ticket_files_reconciled": 42,
+    "corrupt_original_bytes_preserved": true,
+    "old_user_caps_inactive": true,
+    "WSL_sessions_usage": "failed locally; no provider conclusion"
+  }
+}

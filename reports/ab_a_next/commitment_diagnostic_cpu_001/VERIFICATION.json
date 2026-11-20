@@ -1,0 +1,36 @@
+{
+  "status": "A2_COMMITMENT_DIAGNOSTIC_AND_DURABILITY_PASS",
+  "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+  "observed_utc": "2026-11-17T00:30:57.380963+00:00",
+  "compute": {
+    "ref": "lotus30/doastra-ab-a-a2-motion-diagnostic-20261117-001",
+    "kernel_id": 145502354,
+    "version": 1,
+    "provider_status": "COMPLETE",
+    "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+    "source_sha256": "c33bfded100866e7781f57d2ab90c1e95c5d1ff9fca5327a78f59a175dfd0d3e",
+    "automatic_replay": false
+  },
+  "active_cpu_seconds": 41.848110065000014,
+  "publisher": {
+    "github_run": 43987864177,
+    "head": "93f1f3b5d05324340d24c14a03605ce5e8f97c1d",
+    "branch": "codex/ab-a-next-transfer-a1_1794875280293193400"
+  },
+  "durable": {
+    "name": "doastra_ab_a_next_a2_commitment_diagnostic_20261117_001_8c6a055e46e54683.tar.gz",
+    "bytes": 31897,
+    "sha256": "8c6a055e46e54683b256894cd2a0547f292a09e4dd3f825391d312495eaf0731",
+    "file_id": "1hV8rqX9mnlBmTF5mTi8csj4RBXLLj_X4",
+    "provider_readback": "FULL_BYTE_SHA256_PASS"
+  },
+  "manifest_members": 7,
+  "host_compact_bytes": 40730,
+  "source_archives": 8,
+  "independent_drive_metadata_match": true,
+  "temporary_secret_removed": true,
+  "new_native_controls": 0,
+  "policy_queries": 0,
+  "optimizer_updates": 0,
+  "automatic_replay": false
+}

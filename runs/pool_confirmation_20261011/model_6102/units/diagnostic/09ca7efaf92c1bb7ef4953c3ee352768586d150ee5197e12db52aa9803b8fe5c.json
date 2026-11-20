@@ -1,0 +1,31 @@
+{
+  "key": "6102|baseline_te|20289006",
+  "row": {
+    "steps": 1000,
+    "success": false,
+    "initial_success": false,
+    "valid": true,
+    "timeout": true,
+    "mode": "h1_te",
+    "reset_seed": 20289006,
+    "condition": "home",
+    "generations": 1000,
+    "final_dxy": 0.0547876453496346,
+    "final_yaw_error_deg": 17.40710769225426,
+    "final_signed_yaw_error_deg": 17.40710769225426,
+    "latency_ms_p95": 7.688639999105361,
+    "stage": "approach_no_contact",
+    "reached_near": false,
+    "closed_angle": false,
+    "ee_block_contact": false,
+    "wall_s": 8.4514,
+    "generation_time_s": 6.336,
+    "lane_accounting_matches": false,
+    "lane_accounting_segments": 1000,
+    "lane_accounting_max_abs_error": 0.026343966074767855,
+    "arm": "baseline_te",
+    "initial_state_sha256": "fc049f3e9bc3a67dc1fd58b5936c77bf7881c8b600617939071812ac618f3a02",
+    "contract_digest": "c9701b3adb480d6c138ba093c6709bdc243e2f278322fb469b69eed4bc008b4a"
+  },
+  "arrays_sha256": "9c7004a524418409abb80c4e66e0387c986fb71f10d4ba37f4ee5297cc2d17fd"
+}

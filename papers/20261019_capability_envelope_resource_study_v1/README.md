@@ -1,0 +1,32 @@
+# Capability envelope and deployment-cost manuscript
+
+Current complete anonymous English draft: `main.pdf`. Editable project: `main.tex` includes `manuscript.tex` and `tables/*.tex`; figures are in `images/`. This is a separate empirical reanalysis paper, preserving the earlier S1/ACTV2 source and PDF identities. It is not a submission, independent method confirmation, or new spatial-generalization algorithm.
+
+The current11-page draft includes7tables and3figures. `BUILD_RECEIPT.json` binds current sources, local Tectonic tool identity, embedded fonts, exported PDF and page renders. `VISUAL_ACCEPTANCE.json` records actual inspection of every latest page; unchanged earlier render bytes were reused only where identical. Desktop-editor compilation also succeeded before the final local typography/table additions; the delivered local PDF is separately bound by its final build receipt, not inferred from editor startup.
+
+## Evidence and reproduction scope
+
+The parent evidence directory is `reports/20261019_l1_envelope_paper_closeout_v1/`. Main numeric sources:
+
+- `CAPABILITY_ENVELOPE_BY_PROTOCOL.csv`: all76historical scan model/condition rows;1520registered/1516valid. Original job/result/NPZ identities and compact counts were verified. Historical regular offsets are10/20/40mm; the separate asymmetric51.7mm probe is retained in CSV. No30mm point was fabricated.
+- `TRACE_DIAGNOSTIC_SUMMARY.csv`, `TERMINAL_JOINT_TRAJECTORY.csv` and `RESET_AND_IMAGE_AUDIT.csv`:20D1a saved traces;4openedclusters,12positionreaches/6jointsuccesses/6reacheswithoutjointsuccess; nominal times and semantic/calibration limits explicit.
+- `P2_D1A_DESCRIPTIVE_CROSSTAB.csv`:799committedP2 traces plus20D1a, separately grouped, with original1UNKNOWN retained. Different protocols are never pooled into a new treatment test.
+- `BEHAVIOR_COMPARISON.csv`:13historical+2ACT fixed instances on100retainedhomekeys each. `NUMERIC_REPRODUCTION/reproduced_ACT.json` supplies allsixpairedACTcontrasts and fourfreshserver profiles, with the newHolmfamily preserved.
+- `RESOURCE_COMPARISON_BY_PROTOCOL.csv`:historical Hquery, nativeACT Aprofile and separate Eexport/load records are distinct. Reported parameters include the nativeACT unusedtrainingCVAE; allocator peaks are not totalVRAM; no precise new cross-protocol speedup is claimed.
+- `TRAINING_AND_DATA_COSTS.csv` plus `TRAINING_COST_SOURCE_ADDENDUM.json`:costs, logical exposure and inherited teacher pretraining are distinguished. The addendum resolves FTE's6000fullstageupdates/384000contextpresentations from its preserved source; it is not a matched exposure claim againstACT.
+
+The five supplied numerical scripts in `NUMERIC_REPRODUCTION/` require only Python/NumPy and their included small numerical inputs. They recompute supplied numbers without models, physics, teacher queries or training. The project-level raw-trace audit/figure scripts additionally require the original local receipts/NPZ inputs identified by SHA-256. The numerical archive is not a complete weight/data/renderer disaster-recovery package. No public data release or license grant is implied.
+
+## Compilation and integrity
+
+The project uses standard LaTeX packages. The existing local Tectonic engine was used via `reports/20261019_l1_envelope_paper_closeout_v1/build_manuscript.py`; it writes local logs/rendered pages/build metadata. The desktop editor can also open this project and compile its remembered `main.tex`. The source asset/analysis scripts deliberately refuse overwriting their original measurement outputs; do not rerun them into a populated evidence directory or reinterpret an old generation manifest as the current PDF receipt.
+
+Newanalysis budget: CPU-only600s/invocation, <=2numericalthreads, initial64MiBoutputcap/freefloor2GiB. No new experimental worker, optimization, GPU, MuJoCo render or teacher call was used. PDF rendering is artifact QA, not environment simulation.
+
+Web review task `s008_envelope_resource_manuscript_20261019_v1` completed with bounded corrections. Its nine findings were locally verified and addressed; the original reviewed PDF/source ZIP remain in `review_baseline/`. Targeted follow-up `s009_envelope_targeted_revision_20261019_v1` read the eight current inputs and returned `ACCEPT_WITH_SCOPE_LIMITS`; both full responses and local dispositions are archived. The webpage did not independently inspect PDF pages, rehash files or rerun models. The exact revised PDF is locally compiled and visually accepted. The visual receipt's pending s009 label is a frozen pre-follow-up snapshot; the captured s009 response/local review and final delivery acceptance supersede that historical stage label.
+
+The exceptional scan condition is **target X-51.7mm**, not positive51.7. `S008_REVISION_ADDENDUM.json` explicitly corrects the erroneous prose in the preserved assembly-stage JSON files; their `NOT_YET_WRITTEN` field is historical. The underlying CSV and all results were unchanged. `REPRODUCIBILITY_INDEX.json/md` link the five numerical execution records and original D4 reports, audits, per-root outcomes, RESULT records and endpoint seals. H/E resource records identify RTX5060LaptopGPU/PyTorch2.10.0+cu128/FP32; A hardware/runtime identity remains UNKNOWN. The resource table distinguishes loaded parameters from inference-active components and reports standalone FTE allocator measurements without inventing cross-protocol speedups.
+
+Final source/PDF and small numerical-evidence archives are under `reports/20261019_l1_envelope_paper_closeout_v1/deliverables/`, with ZIP readback hashes in `PACKAGE_RECEIPT.json`. `FINAL_ACCEPTANCE.json` is the local final requirement check; `GITHUB_CHECKPOINT_003.json` and its verified remote SHA cover the exact private checkpoint. Original weights and raw run arrays remain local. The three generated tables can be reconstructed into a new empty project-local directory using `prepare_manuscript_assets.py --output-dir PATH`; the regenerated behavior/resource/training tables were checked byte-for-byte against the delivered TeX. The two other included table files are authored sources.
+
+Authors are anonymous and factual author/funding/conflict/venue fields remain unverified. Submission, public release, payment and real-robot operations are not authorized. The user-selected20261019read-onlypapercontract supersedes directD1a-to-D2continuation; closed recipes and all failure/UNKNOWN lineages remain unchanged.

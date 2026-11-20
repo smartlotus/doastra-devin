@@ -1,0 +1,39 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "recorded_at_utc": "2026-10-22T02:25:50.797279+00:00",
+  "five_line_checked_utc": "2026-10-22T02:25:50.797279+00:00",
+  "resource_evidence": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/OFFICIAL_ACCOUNT_1792635904017787900.json",
+  "resource_sample_epoch": 1792635899.5749934,
+  "inventory": {
+    "status": "PASS",
+    "assignment_count": 0,
+    "assignments": []
+  },
+  "usage": {
+    "status": "PASS",
+    "paid_compute_units_balance": 191.66708867138732,
+    "consumption_rate_hourly": 0.0
+  },
+  "report_interval_minutes": 10,
+  "new_since_previous_periodic_report": {
+    "qualified_data": 0,
+    "confirmed_optimizer": 12,
+    "main_training": 9,
+    "replay": 3,
+    "formal_models": 0,
+    "additional_scientific_diagnostics": 0,
+    "refined_existing_diagnostic": "Can14 sampled flags changed;909transactions/440payloads verified"
+  },
+  "engineering_optimizer_cumulative": 17,
+  "lines": {
+    "mainline": "5updates historical engineering;new32 preparation",
+    "B1": "instrumented004 no assignment; OAuth proxy timeout closed",
+    "B2": "expert34 complete;waiting student",
+    "Can": "independent drift audit PASS;alignment UNQUALIFIED;released",
+    "Smol": "3+1 recovery/save PASS;recovered closeout released",
+    "MX": "6+2 two-arm recovery/readback PASS;released",
+    "ACT": "V4 firstkernelGET ProxyError/timeout;released;Contents retry branch untested",
+    "pi0": "finalbinding/freshaccess pending;0VM"
+  },
+  "user_action_required": false
+}

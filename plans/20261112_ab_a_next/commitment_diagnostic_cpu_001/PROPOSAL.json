@@ -1,0 +1,99 @@
+{
+  "schema": "ab-a-next-commitment-diagnostic-cpu-proposal-v1",
+  "run_id": "ab_a_next_a2_commitment_diagnostic_20261117_001",
+  "ref": "lotus30/doastra-ab-a-a2-motion-diagnostic-20261117-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "session_timeout_seconds": 900,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s01/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s02/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s03/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s04/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s05/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s06/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s07/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s08/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/a2_commitment_diagnostic.py",
+    "bytes": 13687,
+    "sha256": "3ebede7947ec0be9a83152a4b5a3a3c9c8c0b1d36a6ad054e19a10bb3bd412da"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/a2_commitment_diagnostic.py",
+      "bytes": 13687,
+      "sha256": "3ebede7947ec0be9a83152a4b5a3a3c9c8c0b1d36a6ad054e19a10bb3bd412da"
+    },
+    {
+      "path": "research/ab_a_next/scoped_pilot_audit.py",
+      "bytes": 8999,
+      "sha256": "a03b6db53bc2c09b45cb671faebb71c432460ef2af7e20bdae801bc3fd5abb11"
+    },
+    {
+      "path": "research/ab_a_next/a2_commitment_ci_transfer.py",
+      "bytes": 4641,
+      "sha256": "cf49d5417d4621c9ef1fb26f67f03f1e8e7d9c548e5db1b18133bc6fb257f3e0"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_COMMITMENT_DIAGNOSTIC_001.md",
+      "bytes": 4958,
+      "sha256": "701ddc173b2788e1ef4458ba811612343d4afe5df504ad53e39e0d4d9999c38d"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json",
+      "bytes": 31864,
+      "sha256": "8b3aff119d8c7b34182d5fc72b574dce3957d615c1fce9a527ae2012aa5d2c4f"
+    },
+    {
+      "path": "reports/ab_a_next/scoped_analysis_cpu_001/VERIFICATION.json",
+      "bytes": 1211,
+      "sha256": "4221b5fd9cf10cafe3f1579b2450082a6fea9f8c6c0064cc0803c7bec5156225"
+    },
+    {
+      "path": "research/ab_a_next/prepare_scoped_analysis.py",
+      "bytes": 11416,
+      "sha256": "381bf560dffa3e2e9a31591c2858339f0f5238a3002f7b3e0dc1b21699c9a857"
+    },
+    {
+      "path": "research/ab_a_next/prepare_a2_commitment_diagnostic.py",
+      "bytes": 5957,
+      "sha256": "64508fb1d381441e8a5620456acc77fa14b9f544bb19b059e05d4e83d54a5436"
+    }
+  ],
+  "inputs": {
+    "pins_sha256": "935a420fc2f20266e8e542040a086f0e6176e67f95c38fe7f7f2ccf5cd35bbd2"
+  },
+  "notebook": {
+    "bytes": 31109,
+    "sha256": "0f54c19dcddb087d1ad75838839946465b0b6337fd0c3d238a39b73daa1b553c"
+  },
+  "compact_result_names": [
+    "MECHANISM_RESULT.json"
+  ],
+  "host_download_bytes_cap": 131072,
+  "transfer_worker": "research/ab_a_next/a2_commitment_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3",
+      "cloud_name": "ab_a_profile_base.py"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "native_calls_cap": 0,
+  "new_Y_labels": 0,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "automatic_replay": false
+}

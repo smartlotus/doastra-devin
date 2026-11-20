@@ -1,0 +1,115 @@
+{
+  "trajectories": 480,
+  "receipts": 480,
+  "source_digest": "2d928648a9291b43f2994ec1d87142fa821518b4b571e3df402cce8d69ffef10",
+  "physical_roots": 80,
+  "head_root_pairs": 160,
+  "stops": {
+    "horizon": 351,
+    "first_joint_hit": 129
+  },
+  "maximum_distance_discrepancy_m": 2.7755575615628914e-17,
+  "raw_yaw_pairs": 0,
+  "checks": {
+    "sample": true,
+    "initial_fields_match": true,
+    "twelve_cells": true,
+    "paired_transitions": true,
+    "stopping_counts": true
+  },
+  "discrepancies": [],
+  "outcomes": {
+    "F3 6101 baseline_h1": {
+      "neither_reached": 24,
+      "yaw_only": 9,
+      "joint_success": 3,
+      "both_unsynchronized": 1,
+      "position_only": 3
+    },
+    "F3 6101 baseline_te": {
+      "neither_reached": 13,
+      "position_only": 5,
+      "joint_success": 18,
+      "yaw_only": 4
+    },
+    "F3 6101 baseline_h6": {
+      "neither_reached": 10,
+      "joint_success": 18,
+      "yaw_only": 5,
+      "position_only": 5,
+      "both_unsynchronized": 2
+    },
+    "F3 6102 baseline_h6": {
+      "yaw_only": 8,
+      "joint_success": 21,
+      "position_only": 3,
+      "neither_reached": 7,
+      "both_unsynchronized": 1
+    },
+    "F3 6102 baseline_te": {
+      "joint_success": 21,
+      "neither_reached": 9,
+      "both_unsynchronized": 2,
+      "yaw_only": 5,
+      "position_only": 3
+    },
+    "F3 6102 baseline_h1": {
+      "neither_reached": 26,
+      "position_only": 4,
+      "joint_success": 6,
+      "yaw_only": 4
+    },
+    "Step4 6101 baseline_h6": {
+      "neither_reached": 10,
+      "joint_success": 20,
+      "yaw_only": 3,
+      "both_unsynchronized": 4,
+      "position_only": 3
+    },
+    "Step4 6101 baseline_h1": {
+      "joint_success": 5,
+      "neither_reached": 27,
+      "position_only": 3,
+      "yaw_only": 4,
+      "both_unsynchronized": 1
+    },
+    "Step4 6101 baseline_te": {
+      "joint_success": 17,
+      "position_only": 4,
+      "neither_reached": 11,
+      "yaw_only": 7,
+      "both_unsynchronized": 1
+    },
+    "Step4 6102 baseline_h1": {
+      "neither_reached": 40
+    },
+    "Step4 6102 baseline_te": {
+      "neither_reached": 40
+    },
+    "Step4 6102 baseline_h6": {
+      "neither_reached": 40
+    }
+  },
+  "h6_success_to_h1": {
+    "F3 6101": {
+      "yaw_only": 4,
+      "position_only": 2,
+      "neither_reached": 10,
+      "joint_success": 2
+    },
+    "F3 6102": {
+      "joint_success": 4,
+      "neither_reached": 12,
+      "yaw_only": 3,
+      "position_only": 2
+    },
+    "Step4 6101": {
+      "joint_success": 2,
+      "neither_reached": 13,
+      "yaw_only": 2,
+      "both_unsynchronized": 1,
+      "position_only": 2
+    },
+    "Step4 6102": {}
+  }
+}

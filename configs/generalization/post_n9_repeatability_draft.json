@@ -1,0 +1,63 @@
+{
+ "schema": "post-n9-repeat-diagnostic-v1",
+ "status": "DESIGN_ONLY_NOT_LAUNCHABLE",
+ "execution_enabled": false,
+ "research_track": "L1",
+ "purpose": "P1 bounded repeat-home diagnostic per plans/20260927_post_n9/NEXT_RESEARCH_PLAN.md section 4: the same six frozen N9 checkpoints at home only, the first 40 resets of the N9 window, two NEW inference-noise realizations per model/reset (480 episodes). This draft is not launchable; execution follows the prepared run plan under an explicit diagnostic-launch instruction.",
+ "source_n9": {
+  "config": "configs/n9_spatial_response.json",
+  "run": "runs/n9_spatial_response_5703c375964a",
+  "final_report": "reports/n9_spatial_response_5703c375964a/final/REPORT.json"
+ },
+ "models": [
+  {"id": "act_d24_3101", "policy": "act", "mode": "act_a0", "batch": 1,
+   "checkpoint": "runs/n5_dose_response/train_d24_3101/checkpoints/step_001000"},
+  {"id": "act_d24_3102", "policy": "act", "mode": "act_a0", "batch": 1,
+   "checkpoint": "runs/n5_dose_response/train_d24_3102/checkpoints/step_001000"},
+  {"id": "diffusion_d24_4301", "policy": "diffusion", "mode": "diffusion", "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4301_r4000/checkpoints/step_004000"},
+  {"id": "diffusion_d24_4302", "policy": "diffusion", "mode": "diffusion", "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4302_r4000/checkpoints/step_004000"},
+  {"id": "diffusion_d24_4303", "policy": "diffusion", "mode": "diffusion", "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4303_r4000/checkpoints/step_004000"},
+  {"id": "diffusion_d24_4304", "policy": "diffusion", "mode": "diffusion", "batch": 10,
+   "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4304_r4000/checkpoints/step_004000"}
+ ],
+ "condition": {"id": "home", "kind": "home", "delta": [0.0, 0.0]},
+ "reset_window": {
+  "n9_base": 91000,
+  "n9_count": 100,
+  "subset_count": 40,
+  "selection": "first 40 reset seeds of the existing N9 window by index, fixed before inspecting any subset outcome; the remaining 60 seeds stay untouched; these are deliberately reused development cases for repeated measurement, not a fresh confirmation set"
+ },
+ "repeats": [1, 2],
+ "repeat_identity": "repeat index enters every job key; N9 repeat-zero records cannot be reused as new replicates",
+ "max_steps": 1000,
+ "success_predicate": {"distance_m": 0.015, "yaw_deg": 5.0},
+ "budget": {
+  "total_active_hours_cap": 5.0,
+  "estimated_active_hours": 3.2654,
+  "per_episode_seconds": {"diffusion": 33.58039, "act": 6.31057},
+  "source": "N9 config budget.seconds_per_episode_anchors home-condition measured means",
+  "extension_rule": "no outcome-based extension of resets; the cap is never expanded after launch"
+ },
+ "control_root": ".runtime/p1_control",
+ "run_prefix": "runs/l1_repeat_home_",
+ "gpu_serial": "GPU admission with bounded wait before any policy load; the diagnostic never terminates another project's worker",
+ "outputs": [
+  "PAUSE_AND_IDENTITY_ACCEPTANCE.json",
+  "REPEAT_HOME_TRANSITIONS.csv",
+  "NOISE_VS_SHIFT_DIAGNOSTIC.md",
+  "COMPLETENESS_LEDGER.json"
+ ],
+ "analysis_contract": {
+  "comparisons": [
+   "original N9 home versus each repeated home on jointly valid resets",
+   "repeated homes versus each other",
+   "these disagreements against N9 fixed spatial contrasts on exactly the same 40 resets"
+  ],
+  "reporting": "absolute discordance and losses per jointly valid reset; conditional losses with their small denominators; uncertainty grouped by reset and Diffusion batch",
+  "interpretation_guard": "subtracting home-repeat disagreement does not identify a pure causal spatial effect; for ACT, unexplained disagreement under deterministic inference requires a reset/state/software audit before any representation claim; for Diffusion, large repeat-home turnover weakens any rule anchored on a single home observation"
+ },
+ "limits": "Draft protocol; the prepared run plan, audits and resource checks precede any launch."
+}

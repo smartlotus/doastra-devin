@@ -1,0 +1,118 @@
+{
+  "status": "COMPLETE_OFFLINE",
+  "source_label_yaw_range_deg": [
+    1.0044030464335414,
+    1.0044030464335414
+  ],
+  "eligible_resets": {
+    "6101": [
+      20292018
+    ],
+    "6102": [
+      20292005,
+      20292022
+    ]
+  },
+  "selection_rule": "per optimizer seed choose lowest reset seed among shared failures reaching1000 steps, recorded contact before600, dxy600<=30mm and yaw600>5deg",
+  "selection": [
+    {
+      "optimizer_seed": 6101,
+      "model": "candidate_6101",
+      "seed": 20292018,
+      "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\terminal_development_20261012\\evaluation",
+      "source_stage": "evaluation",
+      "source_key": "candidate_6101|20292018",
+      "source_unit_sha256": "97f32148745f7b3a532657949d4d69c9c3d950657587a30edad7f66b630718ab",
+      "source_receipt_sha256": "c77327463e49f27525a2f54f80604661bcc9dd0ecf34d03dca3ac4a8d3426caf",
+      "initial_state_sha256": "54804c768d56ed130a0520c5f7a5558a3a63f4dbd6afa1648c4f278f625dccfc",
+      "first_recorded_contact_after_action": 46,
+      "early_cut_step": 48,
+      "late_cut_step": 600,
+      "cuts": {
+        "early": {
+          "step": 48,
+          "dxy_mm": 38.944775227533675,
+          "yaw_deg": 47.31063008546529,
+          "camera_sha256": [
+            {
+              "cam_top": "c31507d94a7075779468ed4ea293953e4925c31a12921ae4214b955d5072b372",
+              "cam_side": "9ec850edafad5d72f6d7b767d208dbe2ca80aefdb3cd2e3290afb11fb7db5382"
+            },
+            {
+              "cam_top": "e680f2f78dddb265b75cab63b758148f82a410b457988086957c2cbc5a69e6a6",
+              "cam_side": "023506fd1651ed44a703b9972542a7d05ab03f77fe6179ef02290abbbcd3eac1"
+            }
+          ],
+          "prefix_action_sha256": "d428f0f85081724ee306c5f156f077e61f98404d92182e82be60ffb3a981aeb4"
+        },
+        "late": {
+          "step": 600,
+          "dxy_mm": 15.645066149052544,
+          "yaw_deg": 132.63491623155358,
+          "camera_sha256": [
+            {
+              "cam_top": "f93f3344e4a98d832f1884fb87745a1c2834a957d33b8aaee91a7579c19d0806",
+              "cam_side": "a50bd33e284a052799bcb494562dbd36df656635ef22253ef48189b1ea461e9a"
+            },
+            {
+              "cam_top": "d4790b939ee691f0a828cdb2a844e1953094c42588c6a4d4c6fc15b4b5125078",
+              "cam_side": "ffbf08ee6c440c3e89bc2d6efdd226d2e9e0d41a69fc5d7eebb83b8fb8e486ca"
+            }
+          ],
+          "prefix_action_sha256": "62f2c6a72457d13c589a32883f32438ece8ac7fcb3f7150a2c6b764db0cfeda0"
+        }
+      }
+    },
+    {
+      "optimizer_seed": 6102,
+      "model": "candidate_6102",
+      "seed": 20292005,
+      "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\terminal_development_20261012\\evaluation",
+      "source_stage": "evaluation",
+      "source_key": "candidate_6102|20292005",
+      "source_unit_sha256": "04d8c7c7de5242f46e6f570d8eab87a154563bbc296f3304ab846fdbb8f03e29",
+      "source_receipt_sha256": "07363d1e553982ac8460778f452ec3de3c76009db22d4e0a5c6da42e77128b76",
+      "initial_state_sha256": "7140c2d9d661691684ae443739f249c2c0de24e2e4d33a0caa9b459392ef375e",
+      "first_recorded_contact_after_action": 44,
+      "early_cut_step": 48,
+      "late_cut_step": 600,
+      "cuts": {
+        "early": {
+          "step": 48,
+          "dxy_mm": 41.20138408931382,
+          "yaw_deg": 42.89722315230319,
+          "camera_sha256": [
+            {
+              "cam_top": "cd6748db23cc0e331e2945ecfce4d90022886000612f0ba725414b27b27fad01",
+              "cam_side": "cdbbc3b2c7553ac2a236df798dff4dd842e1411cfa2d832aba5816d69df64004"
+            },
+            {
+              "cam_top": "67abf91185e55dc7006b76847a35ae873e61fda4182fb2e6a1c79477ee9bf6af",
+              "cam_side": "4385b695a3508ce7e60f955bf948f1e7749f605de95180e21017cdf2294d1b35"
+            }
+          ],
+          "prefix_action_sha256": "dc5f7633952f0a47c12f3ff4b4641c8391913efadbefbe192f60e706f9013f7b"
+        },
+        "late": {
+          "step": 600,
+          "dxy_mm": 16.26446148444331,
+          "yaw_deg": 132.88842279753214,
+          "camera_sha256": [
+            {
+              "cam_top": "f3a6f38aeb059d7ce9d45dd62fb0cb95417ad918c79d05e8395de117208af7ae",
+              "cam_side": "d68b42c814a2414a6196e73d912bf22a11ddd5c3d1cde1511ef8ab03dfb2b43d"
+            },
+            {
+              "cam_top": "f3772af0b50bbb31ed58d01f65ac35e4b012bdf3976c9d83ac669ce8cd089683",
+              "cam_side": "b82957a9e6d5269de7f95c3f3df62723d5a15ac3888b342f40794b22f3f1971c"
+            }
+          ],
+          "prefix_action_sha256": "8f2c36b3895bf0de7f61e513271ffafb4d64dda3fd2c915d7aa827bd6b824835"
+        }
+      }
+    }
+  ],
+  "teacher_action_queries": 0,
+  "training_updates": 0,
+  "interpretation": "supervised source windows begin already angle-aligned; selected new failures undergo large rotation after contact. Label-support mismatch is descriptive, not causal proof."
+}

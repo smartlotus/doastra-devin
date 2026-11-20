@@ -1,0 +1,39 @@
+{
+  "scope": "ENGINEERING_ONLY_NOT_FORMAL_24_96",
+  "root": 2036103000,
+  "source_contract": "a9136da136ec8dea2672a883b9018f76687210217d4296aca45c5e81e39530be",
+  "source_archive_sha256": "5f3a5b765e2d7851c979ff98f397c72bf93d80de25f0a58ac430df41ad0b1ab4",
+  "dataset_manifest_sha256": "3ca91f134ed2bcd895f94db139b3a2f81821fca51e9b1cb5db1769dadc760ce7",
+  "stats_sha256": "4354a3fd8eb2a638dd54d75b245ee1825332c6fcf9070ba5913b7735eef27ae1",
+  "stats_scope": "ONE_REAL_ROOT_DIAGNOSTIC_ONLY_NOT_BASE24",
+  "anchors": [
+    0,
+    28,
+    56,
+    112
+  ],
+  "batch_size": 4,
+  "accumulation": 1,
+  "logical_optimizer_steps": 3,
+  "aggregate_physical_optimizer_updates_cap": 4,
+  "aggregate_training_forward_cap": 4,
+  "cut_after_step": 2,
+  "replay_step": 3,
+  "model_seed": 7101,
+  "precision": "fp32",
+  "AMP": false,
+  "scaler": null,
+  "model_assets": {
+    "config.json": {
+      "relative_name": "model_assets/config.json",
+      "sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+      "bytes": 1740
+    },
+    "resnet18-f37072fd.pth": {
+      "relative_name": "model_assets/resnet18-f37072fd.pth",
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "bytes": 46830571
+    }
+  },
+  "case_id": "f1b4aed49cb60c33bc3674ff4c6752499c0a3e8239157d4244a7a005a1358c29"
+}

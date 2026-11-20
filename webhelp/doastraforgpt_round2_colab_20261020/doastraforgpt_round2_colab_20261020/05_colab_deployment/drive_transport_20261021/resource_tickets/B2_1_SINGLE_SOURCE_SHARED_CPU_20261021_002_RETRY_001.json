@@ -1,0 +1,52 @@
+{
+  "schema": "doastra.public.resource.ticket.revision.v1",
+  "ticket": "B2_1_SINGLE_SOURCE_SHARED_CPU_20261021_002_RETRY_001",
+  "status": "ONE_NEW_JOB_PREWORK_DEPLOYMENT_REPAIR_ADMITTED",
+  "parent_ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/B2_1_SINGLE_SOURCE_SHARED_CPU_20261021_002.json",
+  "parent_ticket_sha256": "bc1e83a10f2e2bb0c2a53d3d34bb4f054808659ac7535acbc9f1bb9bb919f7b9",
+  "owner_thread": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+  "VM_control_owner": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "endpoint": "m-s-kkb-usw4b2-23cxorwv5670l",
+  "issued_at_utc": "2026-10-21T08:28:32.528458+00:00",
+  "job_id": "4c00b42e419d4b229b820b666106a158",
+  "archive": "reports/branch2_firstroot_b2_1_20261021/job_4c00b42e419d4b229b820b666106a158.tar",
+  "archive_bytes": 153600,
+  "archive_sha256": "337a9424540471a38918fd5d1d77d0d28418ac17eebd9037d9b2debf17b88b5a",
+  "failed_job_preserved": "d560f0543f9d433c9b49383d0e7b48c0",
+  "failure_accounting": [
+    {
+      "path": "reports/branch2_firstroot_b2_1_20261021/cloud_intake_20261021/jobs/d560f0543f9d433c9b49383d0e7b48c0/FAILED_DEPLOYMENT_AUDIT.json",
+      "sha256": "92055b7811519f268fa082b480fc59fc9285d72b1abf9cff93a22fc565a19e65"
+    },
+    {
+      "path": "reports/branch2_firstroot_b2_1_20261021/cloud_intake_20261021/jobs/d560f0543f9d433c9b49383d0e7b48c0/AUDITED_OWNERSHIP_RELEASED.json",
+      "sha256": "a5b1d66c66be0988610a0f609cd9187cd4742c8db15f0b4d67261a452c295425"
+    }
+  ],
+  "cumulative_cpu_before": 15,
+  "remaining_reserved_cpu": 45,
+  "total_CPU_cap": 60,
+  "preparation_charge": 5,
+  "prior_technical_failure_charge": 10,
+  "prior_failure_charge_semantics": "Conservative technical cost, not zero or measuredCPU",
+  "max_wall_seconds": 180,
+  "max_CU": 0.1,
+  "output_cap_bytes": 8388608,
+  "only_root": 944000,
+  "new_VM": 0,
+  "new_native": 0,
+  "training": 0,
+  "execution_deadline_epoch": 1792571540.283183,
+  "maximum_start_epoch": 1792571360.283183,
+  "save_reserve_seconds": 240,
+  "original_hard_deadline_epoch": 1792572546.3087728,
+  "required_deployment_step": "capsule/reports/branch2_firstroot_b2_1_20261021/processed",
+  "regression": {
+    "path": "reports/branch2_firstroot_b2_1_20261021/DEPLOYMENT_EMPTY_DIRECTORY_REGRESSION.json",
+    "sha256": "95d17da844a6e1769eedd779862fe4d71bd2f81ca35522b9ac8c8df36a63d36b"
+  },
+  "source_contract_sha256": "3a2a6015a5ac5ef0bbfb0e1d5cf9641939958470f0be66b48fa81a5b8d4bb317",
+  "no_third_retry": true,
+  "after_start_cutoff": "DO_NOT_START; preserve source/job/cost and safely release, no time extension",
+  "authority": "R0 exact finite pre-work fix authorization; unchanged existing human scope"
+}

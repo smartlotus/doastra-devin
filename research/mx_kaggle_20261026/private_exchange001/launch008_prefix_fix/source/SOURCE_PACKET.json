@@ -1,0 +1,44 @@
+{
+  "schema": "mx.prospective-source-packet008",
+  "files": {
+    "continuation002.py": {
+      "bytes": 9533,
+      "sha256": "3937dd62b8f3741bc8a49f1fbac1b12874d9ed7ec681776e47ac45c82bfc6c9e"
+    },
+    "continuation008.py": {
+      "bytes": 10225,
+      "sha256": "ae1cf2b4136ac993d54310a66e166dbcf3d3757129df56d486239c82d04c7dc4"
+    },
+    "job.py": {
+      "bytes": 14945,
+      "sha256": "e01e66098a5a4052211606149244d1176cc54ca9bb5d64b5f22ee938045d441a"
+    },
+    "packet010.tar.bin": {
+      "bytes": 18073600,
+      "sha256": "3eac9bbb59bc44f7888a632661d2fe35b2c13d947961e9438f4968a0aaa80fd9"
+    },
+    "prefix_prospective.py": {
+      "bytes": 7589,
+      "sha256": "5cdc7f95305f6bb34d89733c8d40f6d5e1044686f352314a6f7b4435c1755c16"
+    }
+  },
+  "base_packet_unchanged": true,
+  "original_validators_unchanged": true,
+  "provider_calls": 0,
+  "science": {
+    "updates": 500,
+    "episodes": 24,
+    "provider_seconds": 4800,
+    "worker_seconds": 2400,
+    "publication_seconds": 600,
+    "drain_seconds": 600
+  },
+  "prior007": {
+    "status": "FAILED_NO_AUTOMATIC_REPLAY",
+    "controls": 49,
+    "physics": 2450,
+    "renders": 6,
+    "updates": 0,
+    "episodes": 0
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "status": "USER_REQUESTED_CURRENT_PROJECT_STATUS_CHECK_COMPLETE",
+  "observed_at_utc": "2026-10-21T01:17:37+00:00",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "0d668e81-07f5-48b3-81b6-12193f900c63:6",
+          "revision": 6,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bff-3990-7990-85ae-19398015abbe",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792544816,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0a8f79d445690b4a016ad810416ec081998d0a1fe7d2966e4d",
+          "latestAssistantMessage": {
+            "id": "msg_0a8f79d445690b4a016ad810416ec081998d0a1fe7d2966e4d",
+            "turnId": "01a15bff-3990-7990-85ae-19398015abbe",
+            "phase": "commentary",
+            "text": "已收到追加1次 CPU 分配的授权。我会保留第一次失败记录，继续沿用今天12:47截止和累计1 CU上限；先核对剩余时间、原 VM 释放状态及修复后的部署路径，再启动这唯一一次补充分配，不增加 root 或 GPU。"
+          },
+          "latestToolMarkerId": "exec-6a8abd10-c695-4583-a23d-6e56408a4ee0",
+          "latestToolMarker": {
+            "id": "exec-6a8abd10-c695-4583-a23d-6e56408a4ee0",
+            "turnId": "01a15bff-3990-7990-85ae-19398015abbe",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "05376d69-6d8f-4854-a54d-ff8096ca2db4:8",
+          "revision": 8,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541353,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad812433f48819e99149b0a5a118968",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad812433f48819e99149b0a5a118968",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "phase": "commentary",
+            "text": "最新进入第41个新根，累计活动约19分钟。按当前平均耗时，补齐90条还需约20—30分钟，仍在原采集上限内。 另外发现人工监控入口仍指向已关闭的旧采集版本，已修正为当前版本，并加入基于实际耗时的估时显示；运行中的采集代码未改动。"
+          },
+          "latestToolMarkerId": "exec-35639580-5ba2-419c-90f0-6bd9d082a862",
+          "latestToolMarker": {
+            "id": "exec-35639580-5ba2-419c-90f0-6bd9d082a862",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "daa615d2-ea59-45fb-936a-27607a695e8e:5",
+          "revision": 5,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bf0-d1d3-7781-a7f0-82b0e779df19",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792543872,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0115aa0597853035016ad8112544bc819ab807463f6ea6dacb",
+          "latestAssistantMessage": {
+            "id": "msg_0115aa0597853035016ad8112544bc819ab807463f6ea6dacb",
+            "turnId": "01a15bf0-d1d3-7781-a7f0-82b0e779df19",
+            "phase": "commentary",
+            "text": "接收链已补齐，15项针对性验收通过：包括B1现有导出格式的准入与提交、重复批次不增计数、来源变化拒绝、无损JSON对照和累计预算检查。原增量处理器及19项验收保持不变。 现在可用一条命令读取B1的B2_PARENT_DELIVERY.json并完成准入和处理；该真实交付记录目前尚未出现。"
+          },
+          "latestToolMarkerId": "exec-647e6532-672f-4137-9c66-9dbb41fdbdc9",
+          "latestToolMarker": {
+            "id": "exec-647e6532-672f-4137-9c66-9dbb41fdbdc9",
+            "turnId": "01a15bf0-d1d3-7781-a7f0-82b0e779df19",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "8dbfbeff-292f-452b-9362-9bb1fecc6bd8:5",
+          "revision": 5,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c03-2a2b-73d3-8395-fdd1becbb6c9",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792545073,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad81143aed0819d8f1ca13e5172b398",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad81143aed0819d8f1ca13e5172b398",
+            "turnId": "01a15c03-2a2b-73d3-8395-fdd1becbb6c9",
+            "phase": "commentary",
+            "text": "上一轮取得了实际进展：环境包已保存并核验，原网页也完成了下一阶段审议。本轮继续补齐 C1 原生合同的调用计数、状态映射和验收判据；先核对源码证据，再准备可执行包。"
+          },
+          "latestToolMarkerId": "exec-6d13ffff-22e8-47c9-a207-961ef877eaf6",
+          "latestToolMarker": {
+            "id": "exec-6d13ffff-22e8-47c9-a207-961ef877eaf6",
+            "turnId": "01a15c03-2a2b-73d3-8395-fdd1becbb6c9",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+        "threadId": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5b3b7d49-8ea1-4a79-8aaa-6306439a3250:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792543873,
+            "completedAt": 1792544053,
+            "durationMs": 179932
+          },
+          "latestAssistantMessageId": "msg_0047e8b1a93ae2a1016ad80d2a71fc81989efdc39d48f4392b",
+          "latestAssistantMessage": {
+            "id": "msg_0047e8b1a93ae2a1016ad80d2a71fc81989efdc39d48f4392b",
+            "turnId": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+            "phase": "final_answer",
+            "text": "已记录 Colab 入口及适用限制，并链接到当前交接。 SmolVLA 手动启动限制保持；未分配 VM、启动训练、修改冻结合同或重复测试。"
+          },
+          "latestToolMarkerId": "exec-bef6b79d-f327-41a2-9386-c44984d710f2",
+          "latestToolMarker": {
+            "id": "exec-bef6b79d-f327-41a2-9386-c44984d710f2",
+            "turnId": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "sample_utc": "2026-10-21T01:15:45Z",
+    "source": "Actual Colab_Round2.ps1 sessions; no active assignments"
+  },
+  "mainline": {
+    "owner": "active",
+    "latest_authorization": "One additional CPU allocation approved by human; original12:47+08 cutoff and cumulative1CU retained",
+    "current_scope": "Predeployment checks before supplemental allocation; snapshot does not confirm new VM",
+    "old128_immutable": true
+  },
+  "b1": {
+    "scope": "Local expert demonstration collection",
+    "run": "extensions/manipulation_lab/runs/expert/b1_r2_nominal_extension_20261021_v2",
+    "root": 940044,
+    "status": "RUNNING",
+    "active_seconds": 1250.834411314012,
+    "pid": 34400,
+    "created": 1792544177.4663427,
+    "process_identity_verified": true,
+    "process_running": true,
+    "optimizer_updates": 0,
+    "qualified_new_demo_count": "NOT_RECOMPUTED_HERE"
+  },
+  "b2": {
+    "source": "reports/branch2_parent_r2/intake_20261021/VERIFICATION.json",
+    "status": "RECEIVER_READY_REAL_PARENT_DELIVERY_MISSING",
+    "tests": 15,
+    "original19_reused": true,
+    "real_parent_units": 0,
+    "actual_B1_delivery": "MISSING",
+    "cloud_allocations": 0
+  },
+  "can": {
+    "source": "reports/branch3_can_r2_20261020/CURRENT_STAGE.json",
+    "status": "ENVIRONMENT_PREPARED_DRIVE_MOUNT_READBACK_AND_SDK_FLUSH_ONLY",
+    "current_can_vms": 0,
+    "environment_persisted": true,
+    "native_calls": 0,
+    "qualified_visual_episodes": 0,
+    "next": "Original owner prepares C1 native contract/counters/criteria; no native launch inferred"
+  },
+  "smolvla": "Idle manual-only",
+  "actions": {
+    "messages": 0,
+    "vm_allocations": 0,
+    "worker_controls": 0,
+    "code_changes": 0
+  },
+  "next": "Keep original owners working; no duplicate observer or scientific retry"
+}

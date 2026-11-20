@@ -1,0 +1,14 @@
+\begin{table}[htbp]\centering\small
+\caption{Failure geometry reported by each stratum. Reach means any recorded state within 15\,mm of the target; the task additionally requires yaw $\leq 5^\circ$ at the same state. A dash means the stratum does not expose that statistic; it is missing evidence, not a zero.}\label{tab:near}
+\begin{tabular}{llrrr}\toprule
+Stratum & Unit group & Traces & Position reach & Min distance (mm)\\ \midrule
+ACT final observed outcomes & 24\_7101 & 93/94 & 50 & 14.8 (median) \\
+ACT final observed outcomes & 24\_7102 & 94/96 & 55 & 14.5 (median) \\
+ACT final observed outcomes & 96\_7101 & 94/96 & 65 & 12.7 (median) \\
+ACT final observed outcomes & 96\_7102 & 94/96 & 64 & 12.7 (median) \\
+\midrule
+SmolVLA base & 12 paired states & 5/12 & 2 & 12.402 (minimum) \\
+SmolVLA 250-update & 12 paired states & 12/12 & 2 & 5.233 (minimum) \\
+\midrule
+$\pi_0$ 5000 updates & 12 final episodes & 12 & 1 & 8.648 (minimum) \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,154 @@
+\input{tables/numbers.tex}
+\begin{abstract}
+We compare task-specific and pretrained robot policies on a simulated planar-pushing task using four distinct evaluation protocols. The retained reference pool contains 100 home states shared by fifteen policy instances and controls. The three newer protocols evaluate four native ACT checkpoints, a pretrained SmolVLA model and its 250-update fine-tune, and a $\pi_0$ policy trained for 5{,}000 updates. ACT succeeds on \ActK/\ActN{} accepted units of the 384-unit contract, including \ActHomeK/\ActHomeN{} at home and \ActShiftK/\ActShiftN{} with a $+30$\,mm target shift. All executable ACT units are complete; two original UNKNOWN outcomes remain, precluding registered confirmation. In the completed SmolVLA pilot, both arms succeed on one of twelve paired states, on different states. The fine-tune reduces validation loss and action-support violations, while its median paired final position error increases by \SmolPairMedianDelta\,mm. The registered screen returns MISS. The $\pi_0$ policy succeeds on 0/12 episodes, with eight action-envelope refusals and four timeouts. Only one episode reaches the position threshold. These results characterize the tested policy instances under their respective data, interfaces and evaluation protocols.
+
+\end{abstract}
+
+\section{Introduction}
+
+The earlier capability and cost study evaluated compact policy instances on a shared home-state pool. These included frozen-teacher-encoder (FTE) heads, native Action Chunking Transformer (ACT) policies~\cite{act}, a diffusion policy~\cite{diffusion}, and encoder controls. The present study adds a separate ACT dose evaluation and two vision-language-action lines, SmolVLA~\cite{smolvla} and $\pi_0$~\cite{pi0}. Their training exposure, reset states and action interfaces differ.
+
+We ask which parts of the task each policy completes under its own protocol. Task success requires simultaneous position and yaw accuracy. A policy can fall short by failing to approach, by reaching one threshold in isolation, or by terminating at an invalid action. The saved records distinguish these observations with different coverage across protocols.
+
+We report accepted ACT counts by checkpoint and condition, paired SmolVLA outcomes and final pose errors, and $\pi_0$ termination reasons and approach distances. The retained 100-state pool provides a within-pool reference. Trace coverage and source digests accompany the results.
+
+\section{Related Work}
+
+\paragraph{Imitation learning and action-chunked policies.}
+Offline imitation learns policies from demonstrations, and closed-loop performance depends on data coverage, the observation distribution and the mismatch between expert and learner states~\cite{robomimic,dagger,osa}. ACT predicts action chunks with a transformer and executes a prefix of each chunk~\cite{act}; Diffusion Policy instead generates action sequences by iterative denoising~\cite{diffusion}. The experiments below inherit these interfaces but evaluate them under separate, frozen contracts rather than replaying a single benchmark suite.
+
+\paragraph{Vision-language-action policies.}
+Large robot policies condition on images and language and are pretrained on heterogeneous manipulation data~\cite{rt1,rt2,oxe,openvla,octo,droid}. $\pi_0$ couples a vision-language backbone with a flow-matching action head~\cite{pi0}, SmolVLA targets affordable hardware with a compact architecture~\cite{smolvla}, and LeRobot supplies the surrounding training and deployment stack~\cite{lerobot}. These systems are usually reported on their own benchmarks or leaderboards; this paper instead compares fixed, accepted policy endpoints inside one simulator and reports where the protocols cannot be pooled.
+
+\paragraph{Benchmarks, statistics and reporting.}
+Manipulation benchmarks such as PushT, CALVIN and LIBERO emphasize task suites and language conditioning~\cite{diffusion,calvin,libero}, and simulation-based evaluation has been proposed to reduce the cost of repeated real-world testing~\cite{simpler}. Our strata differ in initial states, sample sizes and acceptance state. We retain pointwise Wilson summaries~\cite{wilson} for the non-ACT protocols. The frozen ACT contract forbids confirmatory analysis with UNKNOWN outcomes, so its results are counts and descriptive fractions without intervals or tests. Exact McNemar tests~\cite{mcnemar} with Holm adjustment~\cite{holm} belong to the earlier paired retained-pool analysis; we do not add tests across the present protocols. Policy capability remains conditional on its evaluation protocol.
+
+\section{Task, success predicate and interfaces}
+
+The task is planar pushing of a T-shaped block with an SO100 manipulator in a custom MuJoCo simulation. Policies receive top and side RGB images ($224\times224$) and five measured joint coordinates. Object and target pose fields are audit signals, not policy inputs. An action $\mathbf a_t\in\mathbb R^2$ is an absolute planar mocap target in metres; each control interval is nominally 0.1\,s with 50 native integration steps. Episodes end at success or after 1{,}000 controls, with earlier action-envelope termination in the $\pi_0$ protocol.
+
+Success is the first index satisfying the simultaneous conjunction
+\begin{equation}\label{eq:success}
+S=\mathbb{1}\!\left[\exists t\leq1000:\ d_t\leq0.015\ \mathrm{m}\ \land\ |e_t|\leq5^{\circ}\right],
+\end{equation}
+where $d_t$ is block--goal planar distance and $e_t$ wrapped yaw error. Separate minima of $d_t$ and $e_t$ do not satisfy it. This is first pose reaching, not sustained placement; the expert hold10 criterion qualifies demonstration data only. Initial states that already satisfy the predicate are handled by each original protocol; we did not harmonize them across strata.
+
+The interfaces differ and matter for interpretation. The ACT contract serves chunk size 16 and executes the first six actions without temporal ensembling, at checkpoints selected at 5{,}000 optimizer steps. The SmolVLA pilot evaluates a pretrained base and a 250-update fine-tune on identical initial states. The $\pi_0$ run evaluates a single 5{,}000-update policy and rejects proposals outside a frozen action envelope; a rejected proposal terminates the episode as a policy failure, not as an infrastructure error.
+
+\section{Evidence strata and the non-pooling rule}
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Evidence strata. Each stratum has its own initial states, contract and acceptance state; rows are never pooled.}
+\label{tab:strata}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}\toprule
+Stratum & Policy instances & Units & Status at writing\\\midrule
+Retained 100-state & 15 lightweight instances (teacher, DDIM25, FTE, native ACT, encoder controls) & 100 shared home states each & complete (September 2026)\\
+ACT 384-unit contract & 4 checkpoints: dose $\{24,96\}\times$ seeds $\{7101,7102\}$ & 48 independent roots $\times$ 2 conditions $\times$ 4 checkpoints $=384$ & \ActN{} accepted, 2 UNKNOWN never replayed, \ActUnexecuted{} not run\\
+SmolVLA paired pilot & base and 250-update fine-tune & 12 paired initial states, both policies & \SmolBaseN{} base accepted; \SmolCandN{} candidate accepted (complete)\\
+$\pi_0$ final evaluation & one 5{,}000-update policy & 6 home $+$ 6 target X$+$30\,mm & complete\\
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:strata} lists the four strata. They are not interchangeable designs. The retained comparison uses 100 shared home reset keys and fixed endpoints; the ACT contract uses 48 new independent roots and two conditions; the SmolVLA pilot pairs base and candidate on the same 12 fixed initial states; the $\pi_0$ evaluation uses six home and six target-shifted episodes. Initial-state sets overlap only by task family, not by key. Consequently all quantitative statements below are within-stratum, and a cross-stratum sentence may compare orders of magnitude but not estimate a treatment difference.
+
+Two further asymmetries are recorded. First, outcome availability differs. The ACT contract has accepted all \ActN{} executable units, while two original home outcomes at dose 24 and seed 7101 remain UNKNOWN and are ineligible for replay. The other checkpoint--condition cells are complete, and the SmolVLA pilot has all \SmolCandN{} paired states. Second, training exposure is not matched: the ACT checkpoints were selected at 5{,}000 optimizer steps, the SmolVLA fine-tune used 250 updates from a pretrained base, and $\pi_0$ used 5{,}000 updates. No claim in this paper rests on a matched-budget assumption.
+
+\input{tables/identity.tex}
+
+Table~\ref{tab:identity} records the model-side identity each stratum exposes. Full-state checkpoint sizes differ by family (ACT about 619\,MB, SmolVLA 1.20\,GB, $\pi_0$ 2.44\,GB), but these are training-state sizes, not inference-active parameter counts, and the retained instances are not re-measured here. We therefore do not convert them into a cross-family efficiency comparison.
+
+\section{Results}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{images/success_by_stratum.png}
+\caption{Success by stratum. Panel B shows the final accepted ACT counts without intervals, retaining two original UNKNOWN outcomes outside its observed denominators. Panels A, C and D show pointwise Wilson 95\% summaries. Panels use different initial states and protocols; bar lengths do not estimate cross-protocol effects. Numerators and denominators are printed beside each bar. Panel C covers all twelve paired initial states.}\label{fig:success}
+\end{figure}
+
+\subsection{Retained lightweight comparison}
+
+Table~\ref{tab:retained} recomputes every retained instance from the stored comparison table. The ordering is stable and wide: DDIM25 74/100, the DDPM100 teacher 71/100, FTE 50/100 and 41/100, native ACT 34/100 and 33/100, ImageNet-initialized heads 10--19/100, R3M 3--5/100, untrained-encoder controls 4--10/100, and a no-motion hold 0/100. These are fixed instances on shared reset keys, not population estimates; two optimizer seeds per family do not estimate training-seed variability. They nevertheless establish the reference scale used below: on this pool, a competent compact policy is expected to land in the tens of percent, and the best retained instance reaches roughly three quarters.
+
+\input{tables/retained.tex}
+
+\subsection{ACT: frozen 384-unit contract}
+
+The ACT line evaluates four checkpoints---training-episode doses 24 and 96 (the registered dose ladder over a 96-episode pool) crossed with optimization seeds 7101 and 7102---on 48 independent roots under two conditions: the home state and a target shifted by $+30$\,mm in X. Within each root and condition, all four checkpoints share the same native initial snapshot and camera pixels. The root is the registered statistical unit. The contract fixes 1{,}000 controls per episode, chunk 16 with an executed prefix of six, no temporal ensembling, and a preregistered primary contrast of dose 96 minus dose 24 on the shifted condition.
+
+The final accepted set contains \ActK/\ActN{} successes (\ActPct\%) and \ActFailure{} failures, with \ActHomeK/\ActHomeN{} successes at home and \ActShiftK/\ActShiftN{} under the $+30$\,mm shift. The per-checkpoint counts are \ActCkA, \ActCkB, \ActCkC{} and \ActCkD{} (Table~\ref{tab:act}). No known units remain unexecuted. The two original UNKNOWN outcomes are preserved and were not replayed. All shifted-state pairs are complete, but the registered analysis requires all 384 valid outcomes for confirmation. We therefore report no ACT confidence intervals, hypothesis tests or confirmatory effect estimates.
+
+Within the shifted condition, the fixed 96-episode checkpoints record \ActShiftHighK/\ActShiftHighN{} successes across the two registered seeds, compared with \ActShiftLowK/\ActShiftLowN{} for the 24-episode checkpoints. These counts describe the evaluated endpoints. Shared roots and only two fixed optimization seeds limit inference beyond this contract.
+
+\input{tables/act.tex}
+
+The rehash of the first 48 accepted units records 19/48 successes. In one later shifted-state pair (root 2036103207, optimization seed 7101), the 96-episode checkpoint succeeds in 18 controls, reaching 14.5\,mm and $4.6^\circ$. The 24-episode checkpoint reaches $1.0^\circ$ yaw error at timeout while remaining 44.8\,mm from the goal. This pair illustrates how yaw alignment can occur without sufficient translation.
+
+\subsection{SmolVLA: paired base and fine-tune pilot}
+
+The SmolVLA pilot evaluates a pretrained base (\texttt{lerobot/smolvla\_base}, revision \texttt{c83c3163}) and a 250-update fine-tune on the same twelve fixed initial states; the contract records seeds but no target-shift condition, so we do not label these states as home or shifted. The base succeeds in 1/12 episodes (seed 18103011, 24 controls, final distance 12.4\,mm). The fine-tune succeeds in \SmolCandK/\SmolCandN{} (seed 18103003, 20 controls, final distance 10.5\,mm); the paired pilot is complete. The registered promotion screen returns MISS: the net paired success gain is \SmolNetGain, \SmolDistImproved{} of twelve pairs improve final distance by at least 10\,mm, \SmolBlockMoved{} candidate blocks move at least 10\,mm, and the legal rate is \SmolLegalRate. The screen requires a net gain of at least two or eight distance-improving pairs; this is a pilot decision, not a significance test.
+
+One state succeeds only with the base and one only after fine-tuning. The remaining ten fail in both arms. Final distance medians are \SmolMedianBase\,mm for the base and \SmolMedianCand\,mm after fine-tuning. The median within-state change (fine-tune minus base) is \SmolPairMedianDelta\,mm. On the same 63 validation rows, mean loss falls from 2.491 to 0.592. All action proposals meet the legal bounds (\SmolBaseLegal/\SmolBaseProposals{} and \SmolCandLegal/\SmolCandProposals). Proposals outside empirical action support fall from \SmolBaseOod/\SmolBaseProposals{} to \SmolCandOod/\SmolCandProposals. Mean final distance increases from \SmolBaseMeanFinal\,m to \SmolCandMeanFinal\,m.
+
+\subsection{\texorpdfstring{$\pi_0$}{Pi0} final evaluation}
+
+The $\pi_0$ policy completed 5{,}000 optimizer updates and a twelve-episode final evaluation: six home and six target X$+$30\,mm episodes, one policy, no replay of intermediate checkpoints. None succeeds. Eight episodes terminate at the first proposal outside the frozen action envelope and four reach the 1{,}000-control limit. Across the twelve episodes the policy executes 7{,}188 controls and 1{,}206 queries. Eleven of twelve never come within the 15\,mm position threshold. The single near approach (root 2036306005, shifted condition) reaches 8.648\,mm, but its yaw error at that state is 32.05$^\circ$; the episode later ends at 126.238\,mm and 16.154$^\circ$ before an envelope refusal. Conversely, one home episode ends with 2.961$^\circ$ yaw error but 188.053\,mm position error at timeout. No episode records a simultaneous position-and-yaw success.
+
+The refusal mode is informative for comparison. It is not a timeout and not an environment error: the policy itself proposes actions outside the registered envelope, so the episode ends early---as few as 29 controls in one case. A success-rate comparison that ignored termination mode would conflate a policy that never approaches with one that approaches and then proposes illegal actions.
+
+\subsection{Failure geometry}
+
+\input{tables/near_miss.tex}
+
+Rehashed trajectories cover \ActTraceN{} of the \ActN{} accepted ACT episodes; seven historical trajectories are unavailable. Of the \ActTraceReach{} traced episodes that reach the 15\,mm position threshold, \ActTraceReachFail{} fail the joint position and yaw predicate. Thus successful approach alone does not imply task completion. The $\pi_0$ record has one position reach in twelve episodes. Table~\ref{tab:near} reports coverage alongside the geometry for each group.
+
+In SmolVLA, two of the twelve candidate traces reach the position threshold. In all eleven candidate timeouts, recorded block coordinates remain exactly unchanged over the final \SmolStallLo{} to \SmolStallHi{} action transitions. Every candidate episode moves the block by at least 10\,mm over the episode, so this pattern places the observed stall after displacement. The base has five analyzed trajectories. This coverage supports an arm-level description of the candidate timeouts and limits paired comparisons of when the stall begins.
+
+\subsection{Recorded exposure and cost}
+
+Table~\ref{tab:cost} lists the exposure each stratum records. Across \ActN{} accepted ACT units, the recorded formal episode counters total \ActControls{} controls, \ActPhysics{} native physics steps and \ActQueries{} policy queries. The recorded cumulative \ActQualificationQueries{} qualification queries are separate from formal evaluation costs. These totals come from saved counters, without estimating query counts from chunk length. The SmolVLA pilot recorded \SmolControls{} controls and \SmolQueries{} queries across \SmolEpisodes{} episodes, plus \SmolUpdates{} optimizer updates and \SmolValFwd{} validation forwards; its recorded evaluation time is \SmolEvalS\,s and training time 509.2\,s. The $\pi_0$ evaluation executed 7{,}188 controls and 1{,}206 queries after 5{,}000 updates. These are measurements of different contracts and cannot be converted into a cross-family efficiency ranking; the earlier manuscript already distinguishes parameter counts, allocator memory and timing protocols for the retained instances, and we do not extend those measurements to the new families.
+
+\input{tables/cost.tex}
+
+\input{tables/success.tex}
+
+\section{Discussion}
+
+The retained pool establishes the range of outcomes for fixed instances under the shared home-state protocol. Its leading DDIM25 instance succeeds on 74/100 states, and the two FTE heads succeed on 50/100 and 41/100. The newer experiments answer different questions. The completed executable ACT set establishes that the tested policies finish some episodes under both conditions, with higher recorded shifted-condition success counts at dose 96 than at dose 24. Its traced position reaches that fail the joint predicate identify a remaining pose-completion limitation, without establishing why it occurs. The SmolVLA fine-tune improves offline fit and reduces proposals outside empirical support while failing to improve paired success. The $\pi_0$ traces show that poor approach and envelope refusal both matter under its deployment rules.
+
+These records localize observed failures to different parts of the rollout. The SmolVLA stall is compatible with loss of contact or with commands that cease to drive the block. The recorded stationary coordinates alone cannot distinguish these explanations.
+
+\section{Reproducibility and data availability}
+
+All numbers in this paper are generated by \texttt{make\_tables.py} from the evidence files listed in Table~\ref{tab:provenance}; \texttt{verify\_manuscript.py} re-derives each quoted aggregate and rejects the manuscript if a value disagrees. The retained comparison is recomputed from \texttt{BEHAVIOR\_COMPARISON.csv}; the ACT results from the 48-unit rehash and accepted batches through ACT062, cross-checked against the final 384-row CSV and its audited summary; the SmolVLA rows from the collected provider evaluation directory and its budget snapshot; and the $\pi_0$ rows from the final behavior table and the local recomputation record. The scripts perform no model inference, physics, provider call or training. Full ACT process archives remain in cloud storage, with provider identities, hashes and compact acceptance evidence retained locally. Older original files were rehashed in cloud or local runtimes before final acceptance. The comparison scripts and derived tables are version-controlled with the paper.
+
+\input{tables/provenance.tex}
+
+\section{Limitations}
+
+The evidence is observational with respect to architecture. No family was trained on a matched budget, and no family was evaluated on another family's roots. Two ACT optimization seeds and one $\pi_0$ run do not estimate training-seed or pretraining variability. The non-ACT Wilson intervals are descriptive binomial summaries; they do not account for shared states and cannot support paired tests or population inference. ACT shares roots across checkpoints and conditions, so its 382 accepted episodes are not 382 independent experimental units. All executable ACT units are complete, but two original UNKNOWN outcomes prevent registered confirmation, and seven historical missing trajectories limit mechanism analysis. SmolVLA has all twelve pairs, with one success per arm and limited trace coverage for the base. The $\pi_0$ refusal mechanism is a property of the registered envelope; a different envelope could change both the termination mode and the success rate, and we do not extrapolate. Finally, the SmolVLA base and fine-tune differ by only 250 updates from a pretrained initialization; the comparison speaks to that endpoint, not to the family's ceiling.
+
+\section{Conclusion}
+
+The tested policies show distinct failure patterns on planar pushing. ACT can reach the target position without satisfying the yaw requirement. SmolVLA can move the block and then stall despite improved offline fit. The $\pi_0$ policy rarely reaches the target position, and eight episodes end at the action envelope. Shared resets and a common evaluation contract would be required to estimate cross-family differences.
+
+\begin{thebibliography}{9}
+\bibitem{diffusion} C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. Burchfiel, and S. Song. Diffusion policy: visuomotor policy learning via action diffusion. \href{https://doi.org/10.15607/RSS.2023.XIX.026}{\emph{Robotics: Science and Systems}}, 2023.
+\bibitem{act} T. Z. Zhao, V. Kumar, S. Levine, C. Finn. Learning fine-grained bimanual manipulation with low-cost hardware. \emph{Robotics: Science and Systems}, 2023.
+\bibitem{pi0} K. Black, N. Brown, D. Driess, et al. $\pi_0$: a vision-language-action flow model for general robot control. \emph{arXiv:2410.24164}, 2024.
+\bibitem{smolvla} M. Shukor et al. SmolVLA: a vision-language-action model for affordable and efficient robotics. \href{https://arxiv.org/abs/2506.01844}{arXiv:2506.01844}, 2025.
+\bibitem{robomimic} A. Mandlekar, D. Xu, J. Wong, S. Nasiriany, C. Wang, R. Kulkarni, L. Fei-Fei, S. Savarese, Y. Zhu, R. Mart\'in-Mart\'in. What matters in learning from offline human demonstrations for robot manipulation. \emph{Conference on Robot Learning}, 2021.
+\bibitem{dagger} S. Ross, G. Gordon, D. Bagnell. A reduction of imitation learning and structured prediction to no-regret online learning. \emph{International Conference on Artificial Intelligence and Statistics}, 2011.
+\bibitem{osa} T. Osa, J. Pajarinen, G. Neumann, J. A. Bagnell, P. Abbeel, J. Peters. An algorithmic perspective on imitation learning. \emph{Foundations and Trends in Robotics}, 2018.
+\bibitem{rt1} A. Brohan, N. Brown, J. Carbajal, et al. RT-1: robotics transformer for real-world control at scale. \emph{arXiv:2212.06817}, 2022.
+\bibitem{rt2} A. Brohan, N. Brown, J. Carbajal, et al. RT-2: vision-language-action models transfer web knowledge to robotic control. \emph{arXiv:2307.15818}, 2023.
+\bibitem{oxe} Open X-Embodiment Collaboration. Open X-Embodiment: robotic learning datasets and RT-X models. \emph{IEEE International Conference on Robotics and Automation}, 2024.
+\bibitem{openvla} M. J. Kim, K. Pertsch, S. Karamcheti, et al. OpenVLA: an open-source vision-language-action model. \emph{Conference on Robot Learning}, 2024.
+\bibitem{octo} O. M. Team. Octo: an open-source generalist robot policy. \emph{Robotics: Science and Systems}, 2024.
+\bibitem{droid} A. Khazatsky, K. Pertsch, S. Nair, et al. DROID: a large-scale in-the-wild robot manipulation dataset. \emph{Robotics: Science and Systems}, 2024.
+\bibitem{lerobot} R. Cadene, S. Alibert, A. Soare, et al. LeRobot: state-of-the-art machine learning for real-world robotics in PyTorch. Hugging Face, 2024.
+\bibitem{calvin} O. Mees, L. Hermann, E. Rosete-Beas, W. Burgard. CALVIN: a benchmark for language-conditioned policy learning for long-horizon robot manipulation tasks. \emph{IEEE Robotics and Automation Letters}, 2022.
+\bibitem{libero} B. Liu, Y. Zhu, C. Gao, Y. Feng, Q. Liu, Y. Zhu, P. Stone. LIBERO: benchmarking knowledge transfer for lifelong robot learning. \emph{Advances in Neural Information Processing Systems}, 2023.
+\bibitem{simpler} X. Li, K. Hsu, J. Gu, et al. Evaluating real-world robot manipulation policies in simulation. \emph{Conference on Robot Learning}, 2024.
+\bibitem{wilson} E. B. Wilson. Probable inference, the law of succession, and statistical inference. \emph{Journal of the American Statistical Association}, 1927.
+\bibitem{mcnemar} Q. McNemar. Note on the sampling error of the difference between correlated proportions or percentages. \emph{Psychometrika}, 1947.
+\bibitem{holm} S. Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 1979.
+\end{thebibliography}

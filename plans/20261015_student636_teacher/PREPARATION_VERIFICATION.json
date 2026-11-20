@@ -1,0 +1,60 @@
+{
+  "status": "PASS_CPU_STATIC_PREPARATION_ONLY",
+  "verified_utc": "2026-10-15T00:13:28.895450+00:00",
+  "contract_digest": "dcf4b4208266e91281c1b04ea07ad7fc96eb61f0373e1a893dca10ab74b257f0",
+  "launch_authorized": false,
+  "contract_sha256": "a7bb84fb1c652a2b39a7894d50dfe7143a6f66d2a9c8bcdd3194e437127a1d77",
+  "local_sources": 226,
+  "native_resources": 37,
+  "teacher_files": 8,
+  "focused_cpu_tests": 11,
+  "reused_native_copy_cpu_tests": 3,
+  "static_validate": true,
+  "status_entry": true,
+  "actual_draft_launch_refused_before_run_creation": true,
+  "powershell_parse": true,
+  "crlf_aware_whitespace_check": true,
+  "source_archives": {
+    "prior": {
+      "path": "plans/20261015_student_state636/SOURCE_SNAPSHOT_V6.zip",
+      "sha256": "bd28b872a86b4fdfdf634cd321cbea7c93dc39a1bf4c068f2303527e2ec62309"
+    },
+    "additions": {
+      "path": "plans/20261015_student636_teacher/SOURCE_ADDITIONS.zip",
+      "sha256": "7295de4f6efb9bde727979746283ef34437fa4b8a17936995c11cc76243f8ccc",
+      "members": [
+        "operations/student636_teacher/entry.ps1",
+        "plans/20261015_student_state636/CONTRACT_FROZEN.json",
+        "reports/deployment_direction_20261003/G05_PROTOCOL.json",
+        "reports/student_state636_qualification_20261015/SAVED_ARRAY_AUDIT.json",
+        "research/deployment_efficiency/g05_contract.py",
+        "research/deployment_efficiency/g05_teacher_cache.py",
+        "research/shared_cut/gpu.py",
+        "research/student636_teacher.py",
+        "research/teacher_state_effect/branch.py",
+        "runs/student_state636_qualification_20261015/RESULT.json",
+        "scripts/run.ps1",
+        "发车学生636教师续行.bat",
+        "恢复学生636教师续行.bat",
+        "暂停学生636教师续行.bat",
+        "查看学生636教师续行状态.bat",
+        "检查学生636教师续行准备.bat",
+        "监控学生636教师续行.bat"
+      ]
+    },
+    "all226_source_bytes_verified": true
+  },
+  "commands": [
+    "scripts/run.ps1 -Command test -Rest @('-p','test_student636_teacher.py')",
+    "scripts/run.ps1 -Command test -Rest @('-p','test_teacher_state_effect.py')",
+    "operations/student636_teacher/entry.ps1 -Action validate",
+    "operations/student636_teacher/entry.ps1 -Action status",
+    "operations/student636_teacher/entry.ps1 -Action launch (expected refusal)"
+  ],
+  "new_teacher_queries": 0,
+  "new_student_forwards": 0,
+  "new_training": 0,
+  "new_native_simulations": 0,
+  "real_combined_native_teacher_pause_resume_tested": false,
+  "historical_native_source_map_limitation": "branch.py omitted in old map, retained exact checkpoint41ca1ab blob independently compared; new draft explicitly pins it; old contract unchanged"
+}

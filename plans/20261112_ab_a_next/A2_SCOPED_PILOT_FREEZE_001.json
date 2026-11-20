@@ -1,0 +1,59 @@
+{
+  "status": "PROSPECTIVE_SHARDS_FROZEN",
+  "scientific_plan_binding": "1d9cf2ef725fa0fea45fa4cc4e1c1d1f99f3f0ac943f08a86a66949fd4d48c54",
+  "source_bundle_sha256": "df0f2be01eeb117f49c5df0e592f395f4e0ce462c4a983a17751223df1c2460d",
+  "runs": [
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s01",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s01",
+      "notebook_bytes": 298053,
+      "binding": "29608c303813019d7d68a250ae858fae329a47fed3419391f78b838b71e7be16"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s02",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s02",
+      "notebook_bytes": 298069,
+      "binding": "eb4c8669b82ca98b5b7ba0a031195145ffd8f73fbe621518b2b21b6827351a7f"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s03",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s03",
+      "notebook_bytes": 298061,
+      "binding": "a3e0447c01c96e5b246cb81c87d58b50b16c72d99deaa2733ef7c032312452af"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s04",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s04",
+      "notebook_bytes": 298073,
+      "binding": "c24bc9efccc7c2650c333c36a8f5f9c8c649730a6882fc31f89dd76f63f04ccb"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s05",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s05",
+      "notebook_bytes": 298089,
+      "binding": "634805b9c6f05d83824dc4ca6ef994bb3a07e2f5d53d20b56fe54937bd5a8aa0"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s06",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s06",
+      "notebook_bytes": 298109,
+      "binding": "2c43753a18721b10cefc3ecdc2f16725ae6db727137ad821dd59302696634847"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s07",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s07",
+      "notebook_bytes": 298081,
+      "binding": "2585949c47f74f13c831f5c3d3f095ba89060a27caa806275c451734d079806a"
+    },
+    {
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s08",
+      "notebook_bytes": 298097,
+      "binding": "eacc8c325910c44f308f4b34e67b9b4d28d3f08c256050bd0094ced3fc584b92"
+    }
+  ],
+  "ordered": true,
+  "automatic_replay": false,
+  "total_session_seconds_cap": 13920,
+  "qualification": "Each shard recomputes already accepted full-horizon native success/timeout journals before any new policy call."
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "B1_MIN_TRAIN_T4_20261021_001",
+  "task_id": "B1-MIN-TRAIN",
+  "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "hardware": "GPU",
+  "accelerator": "T4",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "contract_sha256": "2fdab423f325c220045aed06d8c87e1d95b26378d043e1c41090ed2766c8bdaa",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_daily_cutoff": "NOT_APPLICABLE",
+  "max_allocations": 1,
+  "no_purchase": true,
+  "issued_at_utc": "2026-10-21T15:43:34.747914+00:00",
+  "workload": {
+    "main_optimizer_updates": 3,
+    "replay_optimizer_updates": 1,
+    "total_optimizer_updates": 4,
+    "expected_training_forwards": 4,
+    "physical_sampled_windows": 16,
+    "native_calls": 0,
+    "formal_training": false
+  },
+  "provider_quota": "ACTUAL_ASSIGN_RESPONSE_REQUIRED_NO_FALLBACK",
+  "inventory_observation": "Official sessions this turn returned no active sessions; allocation transaction must recheck actual balance/quota",
+  "owner_account_check": "controller.py actual positive balance before assign",
+  "old_costs_and_closed_attempts_retained": true
+}

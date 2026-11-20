@@ -1,0 +1,44 @@
+{
+  "execution_location": "assistant isolated CPU container, NOT user workspace",
+  "torch_version": "2.10.0+cpu",
+  "project_gpu_training_or_rollout_executed": false,
+  "bn_control_flow": {
+    "observed_bn_training_flags": [
+      false,
+      false,
+      true
+    ],
+    "legacy_comparison_bit_identical": true,
+    "corrected_mode_max_abs_output_difference": 23.372896194458008,
+    "scope": "toy model proves the measurement control-flow defect only"
+  },
+  "normalization_mode": {
+    "changing_mode_string_only_changes_output": false,
+    "actual_output_at_x_half": [
+      -3.6979727745056152,
+      -3.046135663986206,
+      -1.7883142232894897
+    ],
+    "imagenet_constant_output_at_x_half": [
+      0.0655021145939827,
+      0.1964285522699356,
+      0.41777780652046204
+    ],
+    "scope": "source-equivalent normalization excerpt; no project weights"
+  },
+  "schema_and_units": {
+    "extended_bundle_rejected_by_reviewed_loader": "unexpected bundle schema",
+    "mae_per_coordinate_mm": 3.0,
+    "mean_L1_per_action_mm": 6.0,
+    "note": "These are different metrics, even though both have mm units."
+  },
+  "calculations": {
+    "zero_of_twenty_wilson95_upper": 0.16112515805281938,
+    "mcnemar_two_sided_exact_0_vs_5_discordance": 0.0625,
+    "normalization_beta_mm": [
+      2.622205466032028,
+      2.755444496870041
+    ],
+    "interpretation": "Conditional descriptive calculations, not repeated-training inference; no multiple-comparison correction or confirmatory claim."
+  }
+}

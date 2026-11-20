@@ -1,0 +1,39 @@
+{
+  "status": "CUDA_KERNEL_AND_ACT_IMPORT_PASS_NOT_TRAINING_QUALIFIED",
+  "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+  "versions": {
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "lerobot": "0.4.4",
+    "numpy": "2.2.6",
+    "pillow": "11.3.0",
+    "safetensors": "0.6.2"
+  },
+  "cuda_available": true,
+  "lerobot_sources": 316,
+  "gpu": "Tesla T4",
+  "cuda": "12.8",
+  "arch": [
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "matmul": true,
+  "conv2d": true,
+  "optimizer_updates": 0,
+  "reused_existing_wheels": true,
+  "frozen_environment_contract": "33fd64f0cedd5373a166366f9cc96e1e1f38085cbc528697da515fbc31783440",
+  "recovery_directory": "/content/doastra_round2/env_attempt_01/recovery_20261020T131221_985c40a9",
+  "drive_environment_backup": "COMMITTED_READ_BACK",
+  "saved_environment": {
+    "archive": "/content/drive/MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_090bc487.tar",
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+    "bytes": 4531578880,
+    "contract_id": "33fd64f0cedd5373a166366f9cc96e1e1f38085cbc528697da515fbc31783440",
+    "status": "COMMITTED_READ_BACK_THROUGH_DRIVE_MOUNT"
+  }
+}

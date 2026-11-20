@@ -1,0 +1,52 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "PUSHT_MIN_TRAIN_R4_T4_20261022_001",
+  "task_id": "PUSHT-MIN-TRAIN",
+  "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "PUSHT_MIN_TRAIN_ADMITTED",
+  "contract_id": "f85ed5413be40cf1ecb9859ada7844942e907e6b15268b7e7f08eee18277d99c",
+  "contract_file_sha256": "e79c8d2890e43840c4705b3ac7a6df3677db62a29a52d88113009016f3fd44a0",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "request_day_cutoff": "NOT_APPLICABLE",
+  "hardware": "GPU",
+  "accelerator": "T4",
+  "max_allocations": 1,
+  "replacement": 0,
+  "no_purchase": true,
+  "provider_quota": "Actual unique assignment response decides availability; no hardware fallback",
+  "actual_inventory": {
+    "last_successful_sample_epoch": 1792600504.3540466,
+    "balance_CU": 193.24477767789287,
+    "account_rate_CUh": 1.54,
+    "assignments": [
+      {
+        "endpoint": "gpu-l4-s-kkb-ass1b1-18k8ba3eqda8q",
+        "accelerator": "Accelerator.L4",
+        "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9"
+      }
+    ],
+    "sample_note": "Mainline R3 attempt002 failed preassign SQLite ACL; current T4 inventory not re-queried; assignment will make a fresh actual provider request"
+  },
+  "workload": {
+    "reference_optimizer_updates": 3,
+    "cut_after_step": 2,
+    "replay_step": 3,
+    "replay_optimizer_updates": 1,
+    "total_optimizer_updates": 4,
+    "training_forward": 16,
+    "micro_batch": 4,
+    "accumulation": 4,
+    "formal_updates": 0,
+    "native_evaluation": 0
+  },
+  "provider_VM_lease": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "old_R3_ticket_sha256": "97f894df65c0afdf398f73b2ba9b3a6f633f5392841b2584bebaebbf8ace3ca3",
+  "old_R3_disposition": "CLOSED_PREALLOCATION_HOST_SQLITE_PERMISSION_NO_ASSIGN; preserved as report history",
+  "old_failures_and_costs_preserved": true,
+  "issued_at_utc": "2026-10-21T16:40:16.632408+00:00",
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT"
+}

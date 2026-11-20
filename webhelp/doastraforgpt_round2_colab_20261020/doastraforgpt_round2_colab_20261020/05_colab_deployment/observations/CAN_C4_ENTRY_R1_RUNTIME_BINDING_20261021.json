@@ -1,0 +1,49 @@
+{
+  "schema": "doastra.public.runtime.binding.v1",
+  "status": "CAN_C4_ENTRY_R1_ONLY_VM_ASSIGNED_AND_DISPATCHED_NATIVE_RESULT_PENDING",
+  "observed_at_utc": "2026-10-21T11:24:31.621703+00:00",
+  "endpoint": "m-s-kkb-usc1c1-3ikm3ua2ra0px",
+  "owner_thread": "01a15680-b37d-7193-9190-f5410765f9a7",
+  "alias": "doastra-can-c4-local-prerequisite-entry-r1-20261021",
+  "allocation_epoch": 1792581730.0068252,
+  "hard_deadline_epoch": 1792583530.0068252,
+  "release_trigger_epoch": 1792583230.0068252,
+  "guard": {
+    "pid": 410,
+    "start_ticks": 139085,
+    "starts_before_assign": true
+  },
+  "creation_identity_notebook_hash": "e31ca3ac-f310-411d-8070-a4305c0d23d5",
+  "ownership_proof_kind": "AUTHENTICATED_ASSIGN_RESPONSE",
+  "refs": {
+    "CPU_BINDING.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/CPU_BINDING.json",
+      "sha256": "634dcce7c9dc69c2e227d51f562b3d650fc80dbe7e1e609428203866e1053dd4"
+    },
+    "DEADLINE_OWNER.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/DEADLINE_OWNER.json",
+      "sha256": "c2632750579fed35d77491739fb8387e7426f64dc23d75e4d57ffb16d7d48f49"
+    },
+    "DISPATCH_REQUESTED.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/DISPATCH_REQUESTED.json",
+      "sha256": "e5ee60b016344da4468ee3a16245737ec304ab6715c5ced63227344e97ee5ea7"
+    }
+  },
+  "official_resource_sample": {
+    "observed_epoch": 1792581776.0860097,
+    "balance_CU": 194.84158770278182,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usc1c1-3ikm3ua2ra0px",
+        "hardware": "STANDARD_CPU",
+        "owner": "CanC4entryR1"
+      }
+    ]
+  },
+  "C302_normal_path": "Actual guard before assign and authenticated response proof; lost-response coverage remains offline only",
+  "native_qualification": "NOT_YET_CONFIRMED",
+  "phase_baseline_CU": 194.84158770278182,
+  "phase_cap_CU": 0.2,
+  "no_replacement": true
+}

@@ -1,0 +1,19 @@
+{
+  "base_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+  "reason": "Prelaunch code-path review: allow exact PREPARED launch as well as explicit PAUSED resume, bind append-only runtime identity, require measured6000MiBheadroom. No scientific/data/seed/budget/qualificationmath changes. Checkpoint/fullRNG/servingfunctions used by realGPUqualification unchanged.",
+  "replacements": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_runtime.py": {
+      "previous_sha256": "7782a1e8e0be0065123acded5146fa11f8336a02eafab0dce0f9e3ff179710f7",
+      "sha256": "d342f558524b6b442effa2d5451dc48e51951d7df1f558240c1b0c5824fcde2c"
+    },
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\recovery_train.py": {
+      "previous_sha256": "68b92ea6073ba53fd59bb8310631f0782ddc9280f6f4e007bc4291cd11d833e8",
+      "sha256": "ed1cb9333bd9464588e5bbf00858bc692f206a3156b8c9a81a0c5c72761db6a9"
+    },
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\state_robust_visual_control_20261018\\test_recovery.py": {
+      "previous_sha256": "cbe585769ebc9ba5038669ee3234d2fed5e8492f40e616721921ddf1dc0649ae",
+      "sha256": "ccbae7e7b11307cd2c9189a952814bed076ab0b2610ff88dbce437d6c67ec519"
+    }
+  },
+  "before_any_formal_recovery_worker": true
+}

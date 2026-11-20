@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doastra Colab 云训练"
+  short_description: "按任务类型通过CLI准备云计算，及时持久保存、准确对账并有界收尾"
+  default_prompt: "使用 $doastra-colab 按当前授权和任务类型自动推进 Colab 工作包，先验证Drive写回和收尾预算，复用环境、及时保存、准确对账并核验释放；未实现能力据实记录。"

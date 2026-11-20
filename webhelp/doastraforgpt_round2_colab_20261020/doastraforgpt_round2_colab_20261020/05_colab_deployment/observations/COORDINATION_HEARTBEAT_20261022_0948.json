@@ -1,0 +1,22 @@
+{
+  "schema": "doastra.public.heartbeat.v1",
+  "observed_epoch": 1792633751.8197587,
+  "five_line_snapshot_reused": "COORDINATION_MONITOR_20261022_0939.json",
+  "five_line_check_utc": "2026-10-22T01:39:20+00:00",
+  "resource_sample_epoch": 1792633483.1185482,
+  "resource_evidence": "CAN_KERNEL_V3_ACCOUNT_1792633486191667400.json",
+  "resource_age_seconds": 268.7012104988098,
+  "scientific_delta_since_previous_report": {
+    "qualified_independent_data": 0,
+    "optimizer_updates": 0,
+    "formal_models": 0,
+    "effective_scientific_diagnostics": 0
+  },
+  "note": "Previously reported mainline restore optimizer update is not counted again. No new science acceptance observed.",
+  "ready_dependencies": {
+    "Can": "134 source verified; exact new access path absent; run absent",
+    "ACT": "114 source verified; exact new access path absent; run absent",
+    "MX": "new kernelV3 binding exists; exact new access path absent; run absent"
+  },
+  "user_action_required": false
+}

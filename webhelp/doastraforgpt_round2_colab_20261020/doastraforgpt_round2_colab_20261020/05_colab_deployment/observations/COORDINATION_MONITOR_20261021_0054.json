@@ -1,0 +1,308 @@
+{
+  "status": "CAN_ENVIRONMENT_PERSISTENCE_OBSERVED_MAINLINE_UPLOAD_FAILURE_OWNERS_HANDLE",
+  "observed_at_utc": "2026-10-21T00:56:31.052036+00:00",
+  "check_started_at_utc": "2026-10-21T00:54:08.155Z",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "0d668e81-07f5-48b3-81b6-12193f900c63:5",
+          "revision": 5,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541052,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0a8f79d445690b4a016ad80cbf010c819992413a27e88a4362",
+          "latestAssistantMessage": {
+            "id": "msg_0a8f79d445690b4a016ad80cbf010c819992413a27e88a4362",
+            "turnId": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "phase": "commentary",
+            "text": "Drive 授权已成功，但随后部署失败了：我把包清单中的 Windows 反斜杠路径直接传给了 WSL CLI，导致上传找不到文件。这是我漏做路径转换的缺陷。控制器已释放本次 CPU；尚未启动云端 worker、打开新 root 或执行仿真。 我会先修复并补上针对性验证，再汇报。你批准的范围不允许自动换机，我不会悄悄重新分配。"
+          },
+          "latestToolMarkerId": "exec-80533a74-0efe-4ed7-9cb8-d3114b4d949b",
+          "latestToolMarker": {
+            "id": "exec-80533a74-0efe-4ed7-9cb8-d3114b4d949b",
+            "turnId": "01a15bc5-ce9b-7982-8204-8f6f23298117",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "05376d69-6d8f-4854-a54d-ff8096ca2db4:7",
+          "revision": 7,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541353,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_05e367bebf85575c016ad80bf2adf08198906636db09052a6a",
+          "latestAssistantMessage": {
+            "id": "msg_05e367bebf85575c016ad80bf2adf08198906636db09052a6a",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "phase": "commentary",
+            "text": "诊断得到了一条有区分力的结果：默认初始化下小场景渲染失败，先初始化 CUDA 上下文后，同一 MuJoCo／GLFW 路径完成了渲染。这支持启动条件问题，但还不能证明生产采集合格。 我已准备唯一的 V2 操作修订，交原网页审议：保留940000为UNKNOWN，只迁移原先未尝试的99个根，不增加根数，并扣除已用时间和预约预算。"
+          },
+          "latestToolMarkerId": "exec-e3665d9b-03a3-4509-93c0-2121ffeecf3b",
+          "latestToolMarker": {
+            "id": "exec-e3665d9b-03a3-4509-93c0-2121ffeecf3b",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "daa615d2-ea59-45fb-936a-27607a695e8e:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bf0-d1d3-7781-a7f0-82b0e779df19",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792543872,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0115aa0597853035016ad80c8b7020819ab961321a1436f124",
+          "latestAssistantMessage": {
+            "id": "msg_0115aa0597853035016ad80c8b7020819ab961321a1436f124",
+            "turnId": "01a15bf0-d1d3-7781-a7f0-82b0e779df19",
+            "phase": "commentary",
+            "text": "我会补齐本地接收入口：给定B1实际封包目录后，核验来源、合同、原始收据映射和哈希，再调用现有增量处理器一次。先完成不依赖新数据的接入准备；真实父批次缺失时明确拒绝处理，不创建云服务器。"
+          },
+          "latestToolMarkerId": "exec-4a8711e8-d544-4a8c-99e2-38dd0ed9a116",
+          "latestToolMarker": {
+            "id": "exec-4a8711e8-d544-4a8c-99e2-38dd0ed9a116",
+            "turnId": "01a15bf0-d1d3-7781-a7f0-82b0e779df19",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "8dbfbeff-292f-452b-9362-9bb1fecc6bd8:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792539251,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad80d001d28819d9587a5ca209f3cc1",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad80d001d28819d9587a5ca209f3cc1",
+            "turnId": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "phase": "commentary",
+            "text": "你贴出的堆栈与已保存的 V2 挂载失败记录完全一致；后面的 RuntimeError 是本地 CLI 转报同一个远端错误。它发生在 Google Drive 挂载阶段，不能说明 MuJoCo、CUDA 或训练环境失败。 当前 V3 已实测挂载成功，并已将 365 MB 环境包写入 Drive、完成同挂载哈希回读。已采取的修复包括：授权等待从 120 秒改为 600 秒、先验证 Drive 写回再安装、固定依赖版本、提前保存和释放。V2 的 mount failed 没有给出更具体原因，因此仍保留为原因未完全确定；我正在核验并归档 V3 的成功收据。"
+          },
+          "latestToolMarkerId": "exec-a97e2aea-b856-4259-b8c1-65bb61df559a",
+          "latestToolMarker": {
+            "id": "exec-a97e2aea-b856-4259-b8c1-65bb61df559a",
+            "turnId": "01a15baa-5373-74a2-85e0-d37b9e455d30",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": false,
+      "wake": {
+        "reason": "turnCompleted",
+        "turnId": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+        "threadId": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+        "hostId": "local"
+      },
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5b3b7d49-8ea1-4a79-8aaa-6306439a3250:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "idle"
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+            "status": "completed",
+            "error": null,
+            "startedAt": 1792543873,
+            "completedAt": 1792544053,
+            "durationMs": 179932
+          },
+          "latestAssistantMessageId": "msg_0047e8b1a93ae2a1016ad80d2a71fc81989efdc39d48f4392b",
+          "latestAssistantMessage": {
+            "id": "msg_0047e8b1a93ae2a1016ad80d2a71fc81989efdc39d48f4392b",
+            "turnId": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+            "phase": "final_answer",
+            "text": "已记录 Colab 入口及适用限制，并链接到当前交接。 SmolVLA 手动启动限制保持；未分配 VM、启动训练、修改冻结合同或重复测试。"
+          },
+          "latestToolMarkerId": "exec-bef6b79d-f327-41a2-9386-c44984d710f2",
+          "latestToolMarker": {
+            "id": "exec-bef6b79d-f327-41a2-9386-c44984d710f2",
+            "turnId": "01a15bf0-d97b-7793-87d8-1b29e6d81456",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "endpoint": "m-s-kkb-ase1a2-21pibwxxktrb",
+    "session": "doastra-can-c1-recovery-cpu-v3-20261021",
+    "owner_thread": "01a15680-b37d-7193-9190-f5410765f9a7",
+    "binding": "reports/branch3_can_r2_20261020/c1_recovery_v3/CPU_BINDING.json",
+    "inventory": "Actual Colab_Round2.ps1 sessions read; allocation does not imply current computation"
+  },
+  "can": {
+    "evidence": "reports/branch3_can_r2_20261020/c1_recovery_v3/STATUS_OBSERVATION_2.json",
+    "environment_saved": true,
+    "environment_bytes": 365117440,
+    "environment_sha256": "db1accf72b29bcec5a89008f8d3edd48170f17a1b479070d34664e05400b9db2",
+    "drive_object": "MyDrive/doastraforgpt/can_r2_20261020/c1_recovery_v3_20261021/environment/db1accf72b29bcec5a89008f8d3edd48170f17a1b479070d34664e05400b9db2_ENVIRONMENT.tar",
+    "durability": "DRIVE_MOUNT_READBACK",
+    "provider_readback": false,
+    "fresh_vm_restore": false,
+    "native_calls": 0,
+    "native_admitted": false,
+    "worker_sample": "STATUS_OBSERVATION_2 has same-start pid5074 stateZ; actual sample time1792543894.7370887, not a fresh process poll",
+    "owner": "Active verifying receipts and closing out",
+    "deadline_owner_receipt": "reports/branch3_can_r2_20261020/c1_recovery_v3/DEADLINE_OWNER.json",
+    "existing_deadline_controller_pid": 428,
+    "release_at_epoch": 1792545999.6837811,
+    "hard_deadline_epoch": 1792546299.6837811,
+    "control_or_duplicate_observer_by_monitor": false,
+    "old_current_stage_index": "Stale environment_persisted=false not used over newer raw DRIVE_RECEIPT"
+  },
+  "mainline": {
+    "owner_active": true,
+    "error": "Windows backslash source path passed unchanged to WSL upload; local file missing",
+    "source": "reports/pusht_pool_a160_20261021_v1/CONTROLLER_EXIT.json",
+    "status": "CLOSED_RELEASE_CONFIRMED",
+    "released_endpoint": "m-s-kkb-use1d1-3mg97u88uktw5",
+    "formal_updates": 0,
+    "new_collection": "Owner confirms no worker/native/new root started",
+    "repair": "reports/pusht_pool_a160_20261021_v1/WSL_PATH_PREFLIGHT.json",
+    "repair_scope": "Actual WSL source path exists and hash matches; not actual upload or native acceptance",
+    "next": "Original owner repairs/tests; no automatic replacement under consumed allocation authorization"
+  },
+  "b1": {
+    "owner_active": true,
+    "scope": "One local root940000 UNKNOWN retained; original owner reviews CUDA-context initialization revision for remaining99unattempted roots only, no extra budget or replay",
+    "b2_export": "Request sent previously; actual SEALED batch not yet confirmed by monitor"
+  },
+  "b2": {
+    "owner_active": true,
+    "scope": "Implementing explicit local receive/admit/incremental entry under authorized followup; no dataset result yet"
+  },
+  "smolvla": {
+    "status": "idle",
+    "new_skill_acknowledged": true,
+    "manual_only": true
+  },
+  "skill": {
+    "commit": "1761223c2030ea733d94896bda3db423f70eee49",
+    "offline_checks": 11,
+    "all_five_notifications_sent": true,
+    "new_real_cloud_acceptance_by_skill_task": false
+  },
+  "actions": {
+    "messages": 0,
+    "worker_controls": 0,
+    "remote_kernel_commands": 0,
+    "vm_allocations": 0,
+    "new_observers": 0,
+    "scientific_source_edits": 0
+  },
+  "next": "Original active owners handle current repair/closeout and B1-B2 adapters; do not repeat installs, reallocate or replay UNKNOWN.",
+  "evidence_sha256": {
+    "reports/branch3_can_r2_20261020/c1_recovery_v3/CPU_BINDING.json": "708e5657288049a5075947eba29e1b75fcf299f3236d23d90887c6b38acfab69",
+    "reports/branch3_can_r2_20261020/c1_recovery_v3/STATUS_OBSERVATION_2.json": "2a8336c19fb39adbd360998881f9d8db59729fd61a8f574263d860ab8cc18dee",
+    "reports/pusht_pool_a160_20261021_v1/CONTROLLER_EXIT.json": "a9fe6386f2d8fc45e079868fb3ed24f01144f232f5daeb7b0ab9e1a9e79d4535",
+    "reports/pusht_pool_a160_20261021_v1/WSL_PATH_PREFLIGHT.json": "94e2024e56ce9a3fad3efb272c008834d41bedd306a1432ca3b6856f054c7603"
+  }
+}

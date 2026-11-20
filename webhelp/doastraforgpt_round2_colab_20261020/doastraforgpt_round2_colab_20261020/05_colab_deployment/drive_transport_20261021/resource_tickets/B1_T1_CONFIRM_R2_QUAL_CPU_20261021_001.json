@@ -1,0 +1,100 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "B1_T1_CONFIRM_R2_QUAL_CPU_20261021_001",
+  "task_id": "B1-T1-CONFIRM-R2-QUAL",
+  "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "issued_at_utc": "2026-10-21T13:51:35Z",
+  "allocation_request_before_epoch": 1792591295,
+  "hardware": "CPU",
+  "machine_shape": "STANDARD",
+  "max_allocations": 1,
+  "max_lease_seconds": 900,
+  "closeout_reserve_seconds": 300,
+  "new_scope_shared_CU_cap": 0.15,
+  "new_scope_account_baseline": 193.54742488533907,
+  "no_replacement": true,
+  "replacements": 0,
+  "contract_path": "reports/branch1_t1_confirm_r2_qual_20261021/CONTRACT.json",
+  "contract_sha256": "1ad2df9a1a840fb19812b80734aeedb500e81688ac6af830df471dda439b05b9",
+  "bootstrap": {
+    "bytes": 71680,
+    "sha256": "2c22f701e60276a613df7674ec43e055a2b58a9dd7993ff78459b592f9eb16c7",
+    "members": 9
+  },
+  "workload": {
+    "events": [
+      "initial",
+      "qualification_renewal"
+    ],
+    "active_slot_GET_attempts_max": 2,
+    "GET_per_attempt_seconds": 20,
+    "GET_total_seconds": 45,
+    "phase_and_hard_deadline_stricter": true,
+    "non_read_operation_retry": false,
+    "provider_probes_per_event": 1,
+    "scientific_roots_OPENED": 0,
+    "native_calls": 0,
+    "models": 0,
+    "training_forward": 0,
+    "optimizer_updates": 0
+  },
+  "qualification_only_not_collection_authority": true,
+  "joint_B1_B2_CU_cap": 7,
+  "global_baseline_CU": 195,
+  "global_CU_cap": 20,
+  "stop_new_global_drawdown_CU": 19,
+  "no_purchase": true,
+  "old_costs_and_attempts_preserved": true,
+  "old_R1_qualification_seconds": 87.98559212684631,
+  "old_CONT100_not_reopened": true,
+  "old_R1_qualification_FAIL_not_reopened": true,
+  "concurrency_policy": "PROVIDER_QUOTA_ONLY",
+  "actual_inventory": {
+    "sample_epoch": 1792590610.131625,
+    "balance_CU": 193.54742488533907,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD"
+      }
+    ]
+  },
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "budget_reservation": {
+    "current_account_rate_CUh": 0.08,
+    "additional_standard_CPU_proxy_CUh": 0.08,
+    "finite_900s_account_reserve_CU": 0.04,
+    "conservative_whole_account_drop_once": 1.452575114660931,
+    "stage_cap_CU": 0.15,
+    "allow": true,
+    "owner_must_recheck_raw_before_assign": true
+  },
+  "preceding_Smol_release": {
+    "endpoint": "gpu-l4-s-kkb-ass1a2-1jndjl1d41lhy",
+    "released_confirmed_epoch": 1792590523.548534,
+    "official_absence_in_fresh_inventory": true,
+    "local_closeout_complete": true,
+    "provider_objects": 55,
+    "neural_updates": 0,
+    "scope_FAIL_preserved": true
+  },
+  "provider_quota": "One actual authorized standardCPU assign decides availability; no replacement on refusal/ambiguousresult",
+  "T0_receipt": {
+    "path": "drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+    "sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5"
+  },
+  "pre_assign": {
+    "exact_guard_alive": true,
+    "durable_uuid_and_intent_before_assign": true,
+    "private_full_SDK_response_before_alias": true,
+    "actual_user_SYSTEM_DACL_required": true,
+    "unknown_existing_endpoint_no_claim_or_stop": true
+  },
+  "day_latest_request_beijing": "2026-10-21T23:30:00+08:00",
+  "day_final_release_beijing": "2026-10-21T23:50:00+08:00",
+  "cloud_self_release": "NOT_VERIFIED_LOCAL_WINDOWS_WSL_NETWORK_REQUIRED"
+}

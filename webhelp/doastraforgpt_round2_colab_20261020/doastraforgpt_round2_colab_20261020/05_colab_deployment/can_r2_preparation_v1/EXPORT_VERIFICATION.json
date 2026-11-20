@@ -1,0 +1,34 @@
+{
+  "status": "CAN_PORTABLE_WHITELIST_TRANSFER_LOCAL_PASS_ACTUAL_NATIVE_INPUTS_PENDING",
+  "observed_at_utc": "2026-10-20T15:10:28.752327+00:00",
+  "implementation": "can_unit/export.py",
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_can_export.py --basetemp verification/can_export_freshprocess_tests_20261020",
+    "passed": 3,
+    "elapsed_s": 8.91,
+    "scope": "Actualtar.xzbuild/safestage/freshPythonprocessverifiesandreads200syntheticepisodearrayviews;originalsourcescorruptedafterstage;unrelatedcredential/rawstatesentinelnotexported;tamperedcopyrejected;realunqualifiedcontractcreatesnooutput"
+  },
+  "previous_data_tests": {
+    "passed": 12,
+    "elapsed_s": 4.75,
+    "evidence": "can_r2_preparation_v1/VERIFICATION.json"
+  },
+  "original_combined_test_result": {
+    "passed": 14,
+    "failed": 1,
+    "reason": "Testexpectedoutermanifestmessagebuthashedfeatureloaderalreadyrejectedtamper;freshprocessprobechangedtoverifyouterbeforearrayread;nointegrityguardrelaxed"
+  },
+  "source_sha256": {
+    "can_unit/contract.py": "e2578a7d0d455310e5472c9eb99e6e94ae8ff49000affde247eecfcc68c3399d",
+    "can_unit/dataset.py": "02aa8ad3d3a7df44ff3b4591580774594f46fd0fb62e9c22a912f33f4ac5714c",
+    "can_unit/export.py": "e18edfdbb870bd5500bb922716f094d126b517d57279a5593b73bf28bed4cd77",
+    "can_unit/prepare.py": "48e1b79f36b5bdcffa2091c37e6dca0c8b81351a2ca26a5a86e377e7fa76c206",
+    "can_unit/__init__.py": "821bc00fa4e4d741a50eeccd12c035143e32172ead2cb4221c1bc7224028be80"
+  },
+  "actual_native_can_calls": 0,
+  "actual_model_optimizer_calls": 0,
+  "actual_qualified_visual_episodes": 0,
+  "cloud_vm_allocated": false,
+  "real_can_export": "NOT_RUN_UNQUALIFIED_INPUT",
+  "expected_next": "OriginalCanexecutorprovidesactualqualifiedRGB/proprio/actionarraysandnativeevidence;toolthenpackagesitsfrozencontractwithoutchoosingtrainingrecipe"
+}

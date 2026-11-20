@@ -1,0 +1,203 @@
+{
+  "external_records": {
+    "attempt_001_binding": {
+      "kernel_ref": "lotus30/doastra-b1-objective017-pair001",
+      "notebook_sha256": "b48bf29d54cb878093c1ac99e10b8e25645439f1813a7c86cd243d75bf70cf07"
+    },
+    "host091_files_sha256": {
+      "reports/b1_objective017_deployment/host091/REPORT.md": "77ed146ebd53705f5a84399cf1eda8bbff2c1799e7a80492ec57ae8c624251fe",
+      "research/b1_objective017_deployment/host091/__init__.py": "8bef8e328a08e9936e9cc7a041598fe38f72684703f219175cdd9935a6b762c7",
+      "research/b1_objective017_deployment/host091/host.py": "7f3cc8984b63ea136d76e37684dbc2e00863d3003d6f874ea64dc0c6c21fe202",
+      "research/b1_objective017_deployment/host091/test_host.py": "c8cf077765f4dbedc8fefd97713519966c543dfcf27737622836c42a16e3a1ad"
+    },
+    "root_verification_tests_run": 18
+  },
+  "files": {
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/DISPATCH_CLOCK.json": {
+      "bytes": 76,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:00+00:00",
+      "sha256": "ae73a50fb3b52413dab60bf0be9392517be585339ca2603a37d54d033aeb4017"
+    },
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/HOST_BINDING.json": {
+      "bytes": 743,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:00+00:00",
+      "sha256": "a3a4945b2318cb30be1ecca138a67d82d2490bf222432cd3871993d825780e9a"
+    },
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/INTENT.json": {
+      "bytes": 600,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:00+00:00",
+      "sha256": "705d1c3c4c1721fa53d6a09119b311ddb798178a40cdba8c70bd5d391f55c9ea"
+    },
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/SAVE_ATTEMPT.json": {
+      "bytes": 95,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:00+00:00",
+      "sha256": "6b2c9c9cd3e67048ee2bd4cb36bd61e41a5512c60cb065d50a7f5726a9116b96"
+    },
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/SAVE_ERROR.json": {
+      "bytes": 79,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:08+00:00",
+      "sha256": "103b303fabbd40cbead965070b38893753b7556d5cea60f57be07284fd6c4807"
+    },
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/SAVE_RESPONSE.json": {
+      "bytes": 224,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:08+00:00",
+      "sha256": "ab5ad6bd7e684ceaf7e5f549ada23b481c7df69277c522699c7cab6582f57042"
+    },
+    ".runtime/b1_objective017_deployment/host091/objective017-pair001/STATE.json": {
+      "bytes": 600,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:32:00+00:00",
+      "sha256": "705d1c3c4c1721fa53d6a09119b311ddb798178a40cdba8c70bd5d391f55c9ea"
+    },
+    "research/b1_objective017_deployment/accept.py": {
+      "bytes": 3893,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:23:46+00:00",
+      "sha256": "31247349340616a491d13aa2849f679195a6119a7305562c86bb77d1cab77650"
+    },
+    "research/b1_objective017_deployment/host091/__init__.py": {
+      "bytes": 80,
+      "externally_recorded_hash": true,
+      "mtime_utc": "2026-10-29T08:39:02+00:00",
+      "sha256": "8bef8e328a08e9936e9cc7a041598fe38f72684703f219175cdd9935a6b762c7"
+    },
+    "research/b1_objective017_deployment/host091/host.py": {
+      "bytes": 10674,
+      "externally_recorded_hash": true,
+      "mtime_utc": "2026-10-29T08:39:02+00:00",
+      "sha256": "7f3cc8984b63ea136d76e37684dbc2e00863d3003d6f874ea64dc0c6c21fe202"
+    },
+    "research/b1_objective017_deployment/host091/test_host.py": {
+      "bytes": 10658,
+      "externally_recorded_hash": true,
+      "mtime_utc": "2026-10-29T08:39:02+00:00",
+      "sha256": "c8cf077765f4dbedc8fefd97713519966c543dfcf27737622836c42a16e3a1ad"
+    },
+    "research/b1_objective017_deployment/notebook.py": {
+      "bytes": 10702,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:36:12+00:00",
+      "sha256": "fbf759889f23bf38c26fe071954072946bb9ea807c8083e68b4e8fdb4b97c34c"
+    },
+    "research/b1_objective017_deployment/observe.py": {
+      "bytes": 5984,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T08:37:35+00:00",
+      "sha256": "cf27e85e5f5d05eaab00d9e0ca0a0fc501c22737904db33d825e59c1aa61ccb3"
+    },
+    "research/b1_objective017_deployment/overlay.py": {
+      "bytes": 7312,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:18:07+00:00",
+      "sha256": "da7ac4b2cd5f24aea1e66a31073f22368a103d5647fe395dcd06bb64f24d7995"
+    },
+    "research/b1_objective017_deployment/packet.py": {
+      "bytes": 4695,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T05:40:08+00:00",
+      "sha256": "613f30b273c46fb99f1fccabcd372ad56673c2d7402914b0830686315ec70bda"
+    },
+    "research/b1_objective017_deployment/readback.py": {
+      "bytes": 5199,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T05:56:25+00:00",
+      "sha256": "99b15ef61d75a1fe741ea251ec33299b629b8abb18b8fe0ae507fccef57aa010"
+    },
+    "research/b1_objective017_deployment/reconcile038/probe.py": {
+      "bytes": 4116,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T10:53:40+00:00",
+      "sha256": "8aa989063097d2b633b1c16b6dc2763e6077683c61367318d35a13aceaddbaf2"
+    },
+    "research/b1_objective017_deployment/reconcile038/test_probe.py": {
+      "bytes": 3030,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T10:53:40+00:00",
+      "sha256": "6e2ee70bdb50a5a8943cede842080f92a1dd65eb49396927fa5eaa695746a0cb"
+    },
+    "research/b1_objective017_deployment/release.py": {
+      "bytes": 3190,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:53:29+00:00",
+      "sha256": "8662193fe27bec9afa262a7b54a8625c226ff3a8384550890e4029bcfa901d7f"
+    },
+    "research/b1_objective017_deployment/request.py": {
+      "bytes": 2779,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:42:50+00:00",
+      "sha256": "63624682460f1f42a15a74c1a0911e40038b7ca368366b2af80fc37be8a7d972"
+    },
+    "research/b1_objective017_deployment/targets.py": {
+      "bytes": 3897,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:13:02+00:00",
+      "sha256": "7cbe9e0b99058cc96ef520c64c56d1ab383bbfcffc4956167d0e48891e2d909e"
+    },
+    "research/b1_objective017_deployment/test_accept.py": {
+      "bytes": 2137,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:23:46+00:00",
+      "sha256": "6664f730123642ebcadbdf388b867e0e13c42431f51c1731838cfcdc5432e2c7"
+    },
+    "research/b1_objective017_deployment/test_notebook.py": {
+      "bytes": 6815,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-29T13:37:27+00:00",
+      "sha256": "eee274ce31e5c2b53627a1b5d177c74ca8b57030637e4619a46a5a58f345fb6d"
+    },
+    "research/b1_objective017_deployment/test_observe.py": {
+      "bytes": 3915,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T08:37:35+00:00",
+      "sha256": "fc2ee0aad581ff2d40563092543e7c5545a75307235c863eaa1ac1c43a1a0da1"
+    },
+    "research/b1_objective017_deployment/test_overlay.py": {
+      "bytes": 2900,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:18:29+00:00",
+      "sha256": "319901a68abf545795409ae6233b503ab505d1ecae1259b8f33dd5eebbcd5c22"
+    },
+    "research/b1_objective017_deployment/test_packet.py": {
+      "bytes": 1580,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T05:40:27+00:00",
+      "sha256": "ba0f2b0edfdd2b6e6956f504ab28b6b3b302645d209d4e5ba25ea55e5869dc76"
+    },
+    "research/b1_objective017_deployment/test_readback.py": {
+      "bytes": 3660,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T05:56:53+00:00",
+      "sha256": "3b90f89f6c73b714e0fd5473af00c1d289dd39a99fb842224847d90d866ce667"
+    },
+    "research/b1_objective017_deployment/test_release.py": {
+      "bytes": 1406,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:53:29+00:00",
+      "sha256": "a7da9960109b4baf2948c549d0d96fc76f6db996f9850df62b2eeeb6bb329ad5"
+    },
+    "research/b1_objective017_deployment/test_request.py": {
+      "bytes": 1700,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:24:54+00:00",
+      "sha256": "8d49e8c9595a205a3096cf6c7f6b843f1774c8cd587e32cd512037ff90f99eac"
+    },
+    "research/b1_objective017_deployment/test_targets.py": {
+      "bytes": 6683,
+      "externally_recorded_hash": false,
+      "mtime_utc": "2026-10-28T06:13:50+00:00",
+      "sha256": "f921798b94111aed95543778be11546b94f662a438a522d72cf55af706dcb7e5"
+    }
+  },
+  "invariant": "attempt 001 is a consumed transaction; its kernel_ref, notebook hash and budget binding must keep pointing at the original frozen values",
+  "provider_calls": 0,
+  "recorded_at_utc": "2026-10-29T14:01:09+00:00",
+  "recorded_by": ".runtime/kaggle_adapter_20261024/venv/Scripts/python.exe -B -m research.b1_objective017_deployment.revision002.test_tree_unmodified --record",
+  "schema": "doastra.b1.objective017.revision002.frozen-tree-baseline.v1",
+  "scope": "every file under research/b1_objective017_deployment except revision002, plus the closed attempt 001 host journal under .runtime"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "doastra.coordination.event.v1",
+  "observed_at_utc": "2026-10-21T08:29:57.006167+00:00",
+  "last_five_line_check": "2026-10-21T08:21Z",
+  "five_line_snapshot": "COORDINATION_MONITOR_20261021_0821.json",
+  "resource_actual": {
+    "active_CPU": 2,
+    "GPU": 0,
+    "balance_CU": 194.92,
+    "total_rate_CU_hour": 0.16,
+    "owners": [
+      "B1",
+      "Can C1"
+    ]
+  },
+  "M1": {
+    "native_result": "FROZEN_TIMING_REPRODUCTION_PASS_NOT_COLLECTION_ADMISSION",
+    "provider_evidence_sha256": "1241c29e6b507888df060fbd56f165baee0771e66f5cdf647a6e8b3bd8fa9da8",
+    "release": "CONFIRMED_AND_SERVER_ABSENT",
+    "scientific_roots": 0,
+    "training": 0
+  },
+  "B2": {
+    "first_job": "PREWORK_DEPLOYMENT_FAILED_NO_SCIENTIFIC_CHILD",
+    "retry": "NEW_JOB_4c00_EXACT_BOUND_REPAIR_GRANTED; actual exit/import pending",
+    "max_start_epoch": 1792571360.283183,
+    "execution_deadline_epoch": 1792571540.283183
+  },
+  "Can": {
+    "endpoint": "m-s-kkb-use1b0-fy7vwchxdgmc",
+    "phase": "ALLOCATED_ACCESS_ONLY_PUBLICATION_VERIFIED_NOT_ENV_OR_NATIVE_PASS"
+  },
+  "user_action": "NONE",
+  "updated_at_utc": "2026-10-21T08:35:24.346627+00:00",
+  "latest_resource": {
+    "at_utc": "2026-10-21T08:35:24.346627+00:00",
+    "active_CPU": 1,
+    "GPU": 0,
+    "balance_CU": 194.92,
+    "total_rate_CU_hour": 0.08,
+    "owner": "SmolVLA S1",
+    "endpoint": "m-s-kkb-use5c2-3wegp9dr6gvh"
+  },
+  "Can_result": "A_SIGSEGV_5.22455s;BC_NOT_RUN;provider_archive_verified;released_and_absent",
+  "B2_final": "Retry4c00_Popen_gate_expired_no_child;no_new_diagnostic_result;owner_closes_costs/locks",
+  "Smol": "Actual1CPUallocated; original lease and controller; ownenvironment/2batch results NOT_YET_VERIFIED",
+  "public_backup": "8fbb8fa54379883f9df70d5aa633dab78ba11879 remoteSHAverified;sharedindexpreserved"
+}

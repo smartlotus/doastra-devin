@@ -1,0 +1,129 @@
+{
+  "schema": "doastra.colab.coordination_monitor.v1",
+  "observed_at_utc": "2026-10-21T23:50:56.178916+00:00",
+  "beijing_time": "2026-10-22T07:50:56.178916+08:00",
+  "five_line_check": {
+    "method": "five separate one-target wait_threads(timeoutMs=0) calls; all five returned",
+    "thread_check_completed_at": "2026-10-21T23:50:56.178916+00:00",
+    "resource_sample_epoch": 1792626307.8995764,
+    "resource_sample_beijing": "2026-10-22T07:45:07.899576+08:00",
+    "resource_sample_age_minutes": 5.8,
+    "titles": {
+      "mainline": "主线",
+      "b1": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "b2": "🧩 B2 父批次｜接收与诊断",
+      "can": "🧩 Can 原生先决包｜恢复检查与控制校准",
+      "smol": "🧩 SmolVLA CLI｜连接 Drive 并继续部署"
+    }
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "sample_epoch": 1792626307.8995764,
+    "sample_beijing": "2026-10-22T07:45:07.899576+08:00",
+    "assignment_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "assignments": [],
+    "balance_CU": 192.6217181485517,
+    "account_total_rate_CUh": 0.0,
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "current_inventory_after_sample": "UNKNOWN",
+    "evidence_path": "reports/colab_maintenance_20261021/runtime/WINDOWS_OFFICIAL_SAMPLE_1792626307899576.json",
+    "evidence_sha256": "31c91bcf3364029cec5e36b26dc20531821fe86a92098303cb914d90b541b9f1"
+  },
+  "five_lines": {
+    "mainline": {
+      "thread_status": "active/inProgress",
+      "stage": "PUSHT R5 attempt003 closed and released; owner is building a new local websocket dependency selection, not replaying R5",
+      "reliable_counts": {
+        "new_qualified_data": 0,
+        "model_loads": 0,
+        "optimizer_updates": 0,
+        "training_forward": 0,
+        "formal_models": 0
+      },
+      "blocker": "R5 actual WSS gate failed before payload because ambient websocket-client 0.58.0 lacks SDK send_text/send_bytes; SDK venv 1.9.2 contains them",
+      "next": "E/L validate a new version locally; only a fresh source-bound attempt may receive a new ticket"
+    },
+    "b1": {
+      "thread_status": "active/inProgress",
+      "stage": "B1-specific Windows consumer code written; local qualification in progress",
+      "reliable_counts": {
+        "new_updates": 0,
+        "historical_root_success": 35,
+        "registered_not_run": 98,
+        "root_denominator": 133
+      },
+      "blocker": "Original V3 ticket remains superseded; public short transaction helper integration is not yet qualified in the consumer",
+      "next": "finish focused verification and freeze new consumer/source manifest before a new ticket"
+    },
+    "b2": {
+      "thread_status": "idle/completed",
+      "stage": "34 expert diagnostics remain closed; blocked awaiting student artifact",
+      "reliable_counts": {
+        "expert_roots": 34,
+        "student_trajectories": 0,
+        "stable5": 0
+      },
+      "blocker": "No B1 student checkpoint/root artifact",
+      "next": "Consume one real student trajectory when delivered; no repeat expert run"
+    },
+    "can": {
+      "thread_status": "active/inProgress",
+      "stage": "R0-authorized CAN-WIN-DIAG-R4-HOST 0VM binding handed to E",
+      "reliable_counts": {
+        "new_cloud_diagnostics": 0,
+        "old_C4_controls": 1,
+        "C4_control_denominator": 14,
+        "C4_physics": 25,
+        "C4_render": 34
+      },
+      "blocker": "Windows host binding not yet delivered; old ticket 002 remains unallocated and must not be reused",
+      "next": "E returns a frozen consumer/source hash and 0VM boundary verification; then public signs a new exact ticket"
+    },
+    "smol": {
+      "thread_status": "idle/completed",
+      "stage": "CPU publication scope remains blocked on actual control route",
+      "reliable_counts": {
+        "new_models": 0,
+        "new_optimizer_updates": 0,
+        "R2_batches_passed": 2,
+        "R2_batches_required": 2,
+        "G1_strict_load_passed": false
+      },
+      "blocker": "Control path unavailable; no CPU/GPU allocation",
+      "next": "Wait for real route/access event; no polling login or idle runtime"
+    }
+  },
+  "model_threads": {
+    "pi0": {
+      "status": "BLOCKED_EXTERNAL",
+      "token_present": false,
+      "default_token_file_present": false,
+      "VM": 0,
+      "updates": 0
+    },
+    "act_time": {
+      "status": "R0-authorized Windows host binding preparation; no VM/load/update"
+    },
+    "mx01": {
+      "status": "R0-authorized Windows host binding preparation; no VM/update; access receipt delivered"
+    },
+    "worker_inference": "Thread active/inProgress is not a worker; only mainline had a known assignment, which official post-release sample now reports absent."
+  },
+  "events": {
+    "r5_closeout_path": "reports/pusht_min_train_20261021/attempt003/CLOSEOUT.json",
+    "r5_release_path": ".runtime/pusht_min_train_20261021/attempt003/RELEASE.json",
+    "r5_release_epoch": 1792626085.4557877,
+    "r5_request_to_release_seconds": 730.6555824279785,
+    "r5_terminal_status": "CLOSED_ENTRY_GATE_FAIL_RELEASE_CONFIRMED",
+    "r5_root_cause": "Windows ambient websocket-client 0.58.0 lacks SDK-required send_text/send_bytes; existing SDK venv version 1.9.2 provides them",
+    "new_resource_attempts": 0
+  },
+  "user_action": "本轮无需额外操作"
+}

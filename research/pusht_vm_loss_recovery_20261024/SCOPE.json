@@ -1,0 +1,56 @@
+{
+  "task_id": "ACT-VM-LOSS-STEP250-READBACK-20261024",
+  "owner_thread": "01a1697a-601b-7c50-bc59-0cda4d940adf",
+  "authorization": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; current chat exclusive control",
+  "purpose": "Determine whether the original persisted step250 capsule survived VM loss; no training or restoration",
+  "max_new_assignments": 1,
+  "replacement_attempts": 0,
+  "hardware": "CPU",
+  "optimizer_updates": 0,
+  "model_loads": 0,
+  "native_calls": 0,
+  "original_objects_written": 0,
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "reference": {
+    "file_id": "1d993gvvK3L4rAGDaOB-LUumbf1CIPq_2",
+    "bytes": 618946560,
+    "sha256": "9a29a3b03e059a5cee77877946f763afb4df7a720361189393fd68407bc3f010"
+  },
+  "expected": {
+    "file_id": "1d993gvvK3L4rAGDaOB-LUumbf1CIPq_2",
+    "archive_bytes": 618946560,
+    "archive_sha256": "9a29a3b03e059a5cee77877946f763afb4df7a720361189393fd68407bc3f010",
+    "metadata_sha256": {
+      "FINAL_COMMITTED.json": "a1ff1e83d8e63eeb06e624dfe2ece0744d5e3ff6eae0386fcc1152ffaf1f90ce",
+      "RUN.json": "04a5919b8434406672ee2ba3c9378aa3fb5f7e4473ca016ab628354ab8fbd08a"
+    },
+    "producer_boot_id": "e9894a63-1f6f-44a6-9a32-0d8b90b9581d",
+    "step": 250,
+    "model_id": "96_7101",
+    "training_contract_id": "dc8aa926f5900ed89d7f93eece2d56c66c0f9a7f6d9ccf816d451c0995435a79"
+  },
+  "original_absence": {
+    "account": {
+      "status": "ORIGINAL_ACCOUNT_GET_COMPLETE",
+      "epoch": 1792787694.2975245,
+      "assignments": [],
+      "control_posts": 0
+    },
+    "uuid": {
+      "epoch": 1792787711.6603415,
+      "status": "ORIGINAL_UUID_GET_RETURNED",
+      "response_type": "GetAssignmentResponse",
+      "endpoint": null,
+      "control_posts": 0
+    },
+    "evidence_sha256": {
+      "reports/pusht_host_repair_20261024/ACCOUNT_OBSERVATION_002.json": "277f9c90f0114b73605861a2d0f9a4fffb8e19f437722c20850cce3a68ce9ca5",
+      "reports/pusht_host_repair_20261024/ORIGINAL_UUID_OBSERVATION_002.json": "778cefab1ede6673cde940a47330c07c6a5379265f7828124b36949ed0c05f22"
+    }
+  },
+  "original_release_confirmed": false,
+  "original_unpersisted_compute": "UNKNOWN; last observed model96_7101 step500; original physical work not erased",
+  "success": "Full-byte SHA matches and original metadata matches; fresh CPU exact release; small proof independently read",
+  "failure": "STOP, access expiry, byte/SHA/identity mismatch or uncertain allocation/publication: retain evidence, no automatic replacement or original object writes"
+}

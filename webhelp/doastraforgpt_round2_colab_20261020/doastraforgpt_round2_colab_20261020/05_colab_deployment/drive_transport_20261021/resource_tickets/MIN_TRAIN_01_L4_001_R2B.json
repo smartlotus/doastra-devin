@@ -1,0 +1,71 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "MIN_TRAIN_01_L4_001_R2B",
+  "task_id": "MIN-TRAIN-01-R2B",
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "ADMITTED_MIN_TRAIN_01_L4_NO_USER_CAP",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "gpu_type": "L4",
+  "max_allocations": 1,
+  "replacement": 0,
+  "max_lease_seconds": "NO_USER_CAP",
+  "stage_cap_cu": "NO_USER_CAP",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_request_cutoff": "NOT_APPLICABLE",
+  "allocation_not_after_epoch": "NOT_APPLICABLE",
+  "daily_release_deadline": "NOT_APPLICABLE",
+  "contract": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2b/G1_CONTRACT.json",
+  "contract_digest": "3f59890c6a993057e7e6533f215bc35704e4159876fff645cff81c67da05b0d4",
+  "contract_file_sha256": "d8038c81b6ce809b8198b773093f4733d5c8c5c920f3115769f9ca0e2a3cf8aa",
+  "consumer_abi": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2b/CONSUMER_ABI.json",
+  "consumer_abi_sha256": "6c7851c65eb1a663e0db6d4be7b17f9ad327d09afe39f077dca74b24941e5202",
+  "local_admission": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2b/LOCAL_ADMISSION.json",
+  "local_admission_sha256": "3528809cb7ebec371483193d628664b8863ab00720a87b846be812efc80cd8c9",
+  "input_bindings": "reports/smolvla_min_cost_observation_r2_20261021/cloud_run_r2b/INPUT_BINDINGS.json",
+  "input_bindings_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "private_ACL_sha256": "b5f2e67d160f7b3702b22d1828c1b033230a6875ae07135d77d3bac2276a780c",
+  "t0_receipt": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+  "t0_receipt_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+  "frozen_small_source_tar_sha256": "9bf8b493149d0ba4ccbf8886205e155c937ad2dfb4c7c8aefa298b4ea0c569d9",
+  "frozen_small_source_tar_bytes": 624640,
+  "human_authority": {
+    "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+    "message_ids": [
+      "01a15ede-c5a0-7551-ac81-dd5beeb4baa3",
+      "01a15edf-8748-7bd3-bcbb-ec34f313eb46"
+    ],
+    "direct_human_read": true
+  },
+  "actual_inventory": {
+    "latest_successful_sample_epoch": 1792599274.6581056,
+    "latest_successful_balance_CU": 193.2830750423268,
+    "latest_successful_account_rate_CUh": 0.0,
+    "latest_successful_assignments": [],
+    "subsequent_sessions_recheck": "DNS_NAME_RESOLUTION_FAILED",
+    "current_assignment_state": "UNKNOWN_AFTER_FAILED_RECHECK"
+  },
+  "provider_lease_expiry": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "credential_expiry": "Actual secret-free owner guard check before assignment; not VM lease",
+  "actual_quota": "Must be checked at unique actual assign; assignment rejection means no replacement card",
+  "workload": {
+    "main_optimizer_updates": 3,
+    "same_VM_fresh_process_step2_replay_updates": 1,
+    "total_optimizer_updates": 4,
+    "training_forward_calls": 4,
+    "checkpoint_generations": [
+      "main_step0",
+      "main_step2",
+      "main_step3",
+      "resume_step3"
+    ],
+    "formal250_or1000": 0,
+    "native_evaluation": 0
+  },
+  "no_purchase": true,
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "old_closed_attempts_and_costs_preserved": true,
+  "issued_at_utc": "2026-10-21T16:18:49.209144+00:00"
+}

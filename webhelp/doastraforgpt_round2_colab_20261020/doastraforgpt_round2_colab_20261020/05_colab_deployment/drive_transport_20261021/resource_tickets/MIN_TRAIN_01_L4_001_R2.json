@@ -1,0 +1,40 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_request_cutoff": "NOT_APPLICABLE",
+  "max_allocations": 1,
+  "no_purchase": true,
+  "issued_at_utc": "2026-10-21T15:44:33.963138+00:00",
+  "provider_quota": "ACTUAL_ASSIGN_RESPONSE_REQUIRED",
+  "actual_inventory": {
+    "sample_epoch": 1792597393.7267585,
+    "balance_CU": 193.2854794926056,
+    "account_rate_CUh": 0,
+    "assignments": []
+  },
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "old_closed_attempts_and_costs_preserved": true,
+  "ticket": "MIN_TRAIN_01_L4_001_R2",
+  "task_id": "MIN-TRAIN-01-R2",
+  "status": "ADMITTED_MIN_TRAIN_01_L4_NO_USER_CAP",
+  "owner_thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "gpu_type": "L4",
+  "contract_digest": "7ca949230d7bad89fd58879dc9da434c609f1f41b81d71058a7e06e523f9644c",
+  "contract_file_sha256": "66181d21ca4ae3de0603fec06cc7e348bc7edaf4b66d69bd8fecea4a56ace7c6",
+  "local_admission_sha256": "891180c2c3095ddb12014047d9f932a46efaec625460a65859f614d45a764eb5",
+  "input_bindings_sha256": "dcd1ee9f6204718e0f4a9d742c0b46b44ee52d4bb4e48035949c5208e178a653",
+  "t0_receipt": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+  "t0_receipt_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+  "max_lease_seconds": "NO_USER_CAP",
+  "stage_cap_cu": "NO_USER_CAP",
+  "workload": {
+    "total_optimizer_updates": 4,
+    "training_forward_calls": 4,
+    "checkpoint_generations": 4,
+    "formal": 0,
+    "native": 0
+  }
+}

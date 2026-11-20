@@ -1,0 +1,9 @@
+{
+  "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+  "source_title": "🧩 Colab 云端推进｜恢复自动工作流",
+  "human_message_id": "01a15dea-b9dc-7b01-8a50-5d1fcbcb5035",
+  "text": "为什么现在好像其他支线卡住了一样？他们好像不知道在进行什么，为什么不进行训练呢？\n\n同时，我提出以下几点要求：\n\n1. Colab 并行设置：\n现在要求 Colab 可以随意进行并行，不用做任何限制，不需要规定一定要多少块 CPU 或多少块服务器，可以随意进行。因为我这个 Colab 的额度很高。\n\n2. 工作流 Skill 化：\n我想把现在的工作流总结成一个 Skill。这个 Skill 是这个项目特化的专项专用 Skill，现在不考虑泛化的问题，以后再去考虑能不能给其他 AI 使用。\n\n3. 多对话协作机制：\n我认为最核心的应该是建立一个多对话协作机制：由一个主对话进行协调，配合副对话执行。在多个对话协作时，能够分好工，让各个对话负责各自的内容，并同时进行汇报。具体来说，就是要能够并行，同时运行比较大型的任务。比如像这个一样，当有一个主线和很多条支线的时候，能够以比较好的效果运行。\n\n大概是这样，我说的可能不完全，你自己再去理解一下我的意思，提取出我们现在这个新增工作流的精髓，然后去创造一个新的 skill。同时，你现有的任务也要继续进行。\n",
+  "direct_human_message_read": true,
+  "scope": "Remove artificial parallel VM count / cross-VM GPU render serialization; provider quotas, per-task finite budgets, ownership and current20CU preserved",
+  "verified_at_utc": "2026-10-21T10:12:22.575838+00:00"
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "n12-failure-state-selection-v1",
+  "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\matched_execution_loss_20261011",
+  "source_result_sha256": "54027f21c0efa4f155396b42ba66a32c17744626cb9be686380629eb71959e67",
+  "rule": "first two sorted unique reset seeds per approach/rotation/endgame failure group from valid N11 controls; no teacher outcomes consulted; exclude prior selected seeds",
+  "selected": [
+    {
+      "diagnostic_phase": "approach",
+      "reset": {
+        "seed": 20287006,
+        "initial_dxy": 0.0387,
+        "initial_yaw_error_deg": 42.69,
+        "block_other_contacts": 8,
+        "initial_state_sha256": "9b34af64bfa87f3e456dcffb55946b2d010ec4c18b110ff49f957fc9ebc531ca"
+      },
+      "source_failures": [
+        {
+          "model": "control_6102",
+          "stage": "approach_no_contact",
+          "steps": 1000
+        }
+      ]
+    },
+    {
+      "diagnostic_phase": "approach",
+      "reset": {
+        "seed": 20287008,
+        "initial_dxy": 0.0381,
+        "initial_yaw_error_deg": 14.0,
+        "block_other_contacts": 8,
+        "initial_state_sha256": "eff9f9580f89639b5bdeed3fc14c25fcdc549ae4bc3bf99ef09cb69a3f8f3b1c"
+      },
+      "source_failures": [
+        {
+          "model": "control_6101",
+          "stage": "approach_contact_no_progress",
+          "steps": 1000
+        }
+      ]
+    },
+    {
+      "diagnostic_phase": "rotation_completion",
+      "reset": {
+        "seed": 20287013,
+        "initial_dxy": 0.0305,
+        "initial_yaw_error_deg": 45.31,
+        "block_other_contacts": 8,
+        "initial_state_sha256": "4792f287f50ec919ee838a176b505a42e8afbfcfa423a0d4a789fff34c05643b"
+      },
+      "source_failures": [
+        {
+          "model": "control_6102",
+          "stage": "rotation_completion",
+          "steps": 1000
+        }
+      ]
+    },
+    {
+      "diagnostic_phase": "rotation_completion",
+      "reset": {
+        "seed": 20287015,
+        "initial_dxy": 0.0326,
+        "initial_yaw_error_deg": 30.67,
+        "block_other_contacts": 14,
+        "initial_state_sha256": "6f5cdfb8c5dc0f7f529ed6e6a554982244e9c3af57799718871428acb99fd067"
+      },
+      "source_failures": [
+        {
+          "model": "control_6102",
+          "stage": "rotation_completion",
+          "steps": 1000
+        }
+      ]
+    },
+    {
+      "diagnostic_phase": "endgame",
+      "reset": {
+        "seed": 20287004,
+        "initial_dxy": 0.0264,
+        "initial_yaw_error_deg": 27.91,
+        "block_other_contacts": 8,
+        "initial_state_sha256": "ea270ea41c527c259be064f44aa099eea6d4a25d39c15bbba1a6a8907377ebc5"
+      },
+      "source_failures": [
+        {
+          "model": "control_6101",
+          "stage": "endgame",
+          "steps": 1000
+        }
+      ]
+    },
+    {
+      "diagnostic_phase": "endgame",
+      "reset": {
+        "seed": 20287007,
+        "initial_dxy": 0.0357,
+        "initial_yaw_error_deg": 25.27,
+        "block_other_contacts": 8,
+        "initial_state_sha256": "c4aa4583e3848a83470702f4f44430653bd046b8c8bc42a8a47373eeb7784a2f"
+      },
+      "source_failures": [
+        {
+          "model": "control_6101",
+          "stage": "endgame",
+          "steps": 1000
+        },
+        {
+          "model": "control_6102",
+          "stage": "endgame",
+          "steps": 1000
+        }
+      ]
+    }
+  ],
+  "episodes": 6,
+  "new_states": 0,
+  "scope": "post-hoc diagnostic on reused development states, not confirmation"
+}

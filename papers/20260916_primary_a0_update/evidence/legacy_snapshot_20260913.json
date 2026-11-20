@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-09-13T09:05:01.251914+00:00",
+  "active_state_observed": {
+    "status": "RUNNING",
+    "stage": "eval_current_support_202",
+    "completed": 2354,
+    "expected": 2600,
+    "seconds": 26817.282000000007,
+    "variant": "act_a2",
+    "condition": "target_y_p010",
+    "seed": 80054,
+    "updated": "2026-09-13T09:04:58.451575+00:00"
+  },
+  "included": [
+    "baseline",
+    "scan",
+    "mechanism",
+    "confirmation",
+    "local_confirmation",
+    "eval_current_support_101",
+    "eval_random_101",
+    "eval_stratified_101"
+  ],
+  "excludes": "All incomplete student stages and all seed-202/303 results, including completed training without complete paired group block.",
+  "audit_scope": "All included episode JSON identities, job hashes and gate counts; one figure NPZ hash. No full trace replay or full NPZ rehash.",
+  "expert_accepted": 243,
+  "expert_attempted": 248,
+  "expert_by_split": {
+    "train": 168,
+    "validation": 38,
+    "test": 37
+  },
+  "oracle": {
+    "status": "COMPLETE",
+    "attempted": 60,
+    "accepted": 57,
+    "dataset": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\student_campaign_20260910_095428_89133ce2\\oracle\\dataset.json",
+    "training_ready": false,
+    "deficient_train_cells": [],
+    "learnability_validated": false,
+    "dataset_sha256": "db0a8742af602783bc4e3335f2129026c4da050b2f0f1428d03ff2a5965bd7f7"
+  },
+  "counts": [
+    {
+      "stage": "baseline",
+      "records": 240,
+      "valid": 240,
+      "success": 148
+    },
+    {
+      "stage": "scan",
+      "records": 1520,
+      "valid": 1516,
+      "success": 916
+    },
+    {
+      "stage": "mechanism",
+      "records": 520,
+      "valid": 520,
+      "success": 164
+    },
+    {
+      "stage": "confirmation",
+      "records": 1400,
+      "valid": 1400,
+      "success": 1072
+    },
+    {
+      "stage": "local_confirmation",
+      "records": 900,
+      "valid": 900,
+      "success": 468
+    },
+    {
+      "stage": "eval_current_support_101",
+      "records": 2600,
+      "valid": 2568,
+      "success": 446
+    },
+    {
+      "stage": "eval_random_101",
+      "records": 2600,
+      "valid": 2568,
+      "success": 364
+    },
+    {
+      "stage": "eval_stratified_101",
+      "records": 2600,
+      "valid": 2568,
+      "success": 545
+    }
+  ],
+  "local_primary": [
+    {
+      "condition": "target_x_p020",
+      "a": "act_a0",
+      "b": "diffusion",
+      "paired_n": 100,
+      "a_only": 4,
+      "b_only": 52,
+      "p_exact": 1.1008055578187737e-11,
+      "p_holm3": 3.302416673456321e-11
+    },
+    {
+      "condition": "target_x_p020",
+      "a": "act_a2",
+      "b": "diffusion",
+      "paired_n": 100,
+      "a_only": 8,
+      "b_only": 49,
+      "p_exact": 2.7168525665310916e-08,
+      "p_holm3": 5.433705133062183e-08
+    },
+    {
+      "condition": "joint_x_p020",
+      "a": "act_a2",
+      "b": "diffusion",
+      "paired_n": 100,
+      "a_only": 15,
+      "b_only": 43,
+      "p_exact": 0.0003069470155465659,
+      "p_holm3": 0.0003069470155465659
+    }
+  ]
+}

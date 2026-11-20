@@ -1,0 +1,86 @@
+{
+  "schema": "ab-a-drive-archive-upload-v1",
+  "kind": "teacher",
+  "observed_utc": "2026-11-08T03:36:43.535601+00:00",
+  "provider_mutations": 1,
+  "automatic_replay": false,
+  "manifest": {
+    "schema": "ab-a-drive-archive-manifest-v1",
+    "kind": "teacher",
+    "created_utc": "2026-11-08T03:23:50.146769+00:00",
+    "files": [
+      {
+        "archive_name": "teacher/.gitattributes",
+        "bytes": 1554,
+        "sha256": "88023d0a029a0c409b30c03b689c68605b559f5cefe06376e4a26b38ed795269"
+      },
+      {
+        "archive_name": "teacher/config.json",
+        "bytes": 2284,
+        "sha256": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527"
+      },
+      {
+        "archive_name": "teacher/model.safetensors",
+        "bytes": 1066229968,
+        "sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14"
+      },
+      {
+        "archive_name": "teacher/policy_postprocessor.json",
+        "bytes": 689,
+        "sha256": "3efed8e9bf3bf2d77d090a4ea2d278ea806f8ec07d90922ddcd30824510e6927"
+      },
+      {
+        "archive_name": "teacher/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+        "bytes": 7404,
+        "sha256": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4"
+      },
+      {
+        "archive_name": "teacher/policy_preprocessor.json",
+        "bytes": 1394,
+        "sha256": "aaf87d7915b08ff410b12b73242c3d2a8c5dd89660deed2c6dd0b069bedc2f60"
+      },
+      {
+        "archive_name": "teacher/policy_preprocessor_step_3_normalizer_processor.safetensors",
+        "bytes": 7404,
+        "sha256": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4"
+      },
+      {
+        "archive_name": "teacher/README.md",
+        "bytes": 24,
+        "sha256": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17"
+      }
+    ],
+    "archive": {
+      "bytes": 1066270720,
+      "sha256": "d7ce78c8e2ee27311c2f34466a399eab5a60a9434bc820818cd1438f8b0963e0"
+    },
+    "manifest_sha256": "2462107562c0f6c65e051a408721a958af81e67a62e50f3b8564d6f73e042991",
+    "reused_stage": true
+  },
+  "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+  "folder_created": false,
+  "status": "DRIVE_ARCHIVE_FULL_SHA_COMMITTED",
+  "uploaded": {
+    "file_id": "19fEsVvJL72OqA6ZZQA4JFLkjXbnOJsiX",
+    "name": "ab_a_teacher_20261108_d7ce78c8e2ee.tar",
+    "parent_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "bytes": 1066270720,
+    "sha256": "d7ce78c8e2ee27311c2f34466a399eab5a60a9434bc820818cd1438f8b0963e0",
+    "provider_readback": "FULL_BYTE_SHA256_PASS",
+    "metadata": {
+      "id": "19fEsVvJL72OqA6ZZQA4JFLkjXbnOJsiX",
+      "name": "ab_a_teacher_20261108_d7ce78c8e2ee.tar",
+      "mimeType": "application/x-tar",
+      "parents": [
+        "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am"
+      ],
+      "appProperties": {
+        "doastra_line": "ab_a",
+        "sha256": "d7ce78c8e2ee27311c2f34466a399eab5a60a9434bc820818cd1438f8b0963e0"
+      },
+      "md5Checksum": "be7620a0090646fe508657f77dccf554",
+      "sha256Checksum": "d7ce78c8e2ee27311c2f34466a399eab5a60a9434bc820818cd1438f8b0963e0",
+      "size": "1066270720"
+    }
+  }
+}

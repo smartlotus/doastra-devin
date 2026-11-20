@@ -1,0 +1,84 @@
+{
+  "schema": "n8-schedule-train-eval-v1",
+  "identity": "n8a-schedule-isolated-1000u-stretched-cosine",
+  "question": "N6F raised updates 1000 to 4000 and also re-shaped the cosine decay, because the schedule denominator is (updates - warmup). One seed jumped from 4/148 to 18/148 and the other did not move, which leaves two explanations on the table: more gradient steps, or a learning rate that was still near its peak when training stopped. N8-A keeps the update count, the data, the split and the optimizer seed identical to N6D and stretches only the cosine denominator to 4000. Any difference from the N6D cell is then attributable to the schedule alone.",
+  "policy": "diffusion",
+  "mode": "diffusion",
+  "condition": "home",
+  "bundle": "runs/student_campaign_20260910_095428_89133ce2/prepare/bundle.json",
+  "frozen_manifest": "runs/n6_coverage_diffusion/manifest.json",
+  "arms": [
+    "d24"
+  ],
+  "seeds": [
+    4201,
+    4202
+  ],
+  "updates": 1000,
+  "baseline_updates": 1000,
+  "schedule_updates": 4000,
+  "checkpoint_every": 1000,
+  "eval_seed_base": 86000,
+  "eval_count": 150,
+  "max_steps": 1000,
+  "batch": 10,
+  "paired_with": "runs/n6d_highpower_b10",
+  "pairing_reason": "Same home condition, same 86000-86149 reset window and same 150-episode count as the N6D 1000-update cells, with the same optimizer seeds and the same demonstration members. Each episode is therefore matched to the N6D episode that started from the identical simulator reset, and the only intended difference is the learning-rate denominator. The window is also shared by runs/n6f_d4000_b10 and runs/n7_act_paired, so this cell is directly comparable to those as well.",
+  "train_hours": 1,
+  "node_hours": 2,
+  "total_hours": 5,
+  "min_free_gib": 8,
+  "seconds_per_update": 0.68,
+  "seconds_per_episode": 38.1,
+  "cost_anchors": "Training: 1000 updates at the registered 0.68 s/update is 680 s per cell. Evaluation: the batched home cell measured 95.3 min for 150 episodes in n6f_d4000_b10, i.e. 38.1 s per episode, so 5715 s per cell. Two cells total 12,790 s = 3.6 h, and the 5 h cap leaves the registered 1.25x headroom.",
+  "seed_audit": [
+    {
+      "from": 82000,
+      "to": 82099,
+      "cell": "n3 evaluation cells (configs/n3.json base 82000)"
+    },
+    {
+      "from": 82040,
+      "to": 82051,
+      "cell": "n6 group-a cells (configs/n6.json eval_seed_base_a, 12 per condition)"
+    },
+    {
+      "from": 83000,
+      "to": 83099,
+      "cell": "n4 evaluation cells (configs/n4.json base 83000)"
+    },
+    {
+      "from": 84000,
+      "to": 84039,
+      "cell": "n5 dose-response home cells, 40 episodes (configs/n5.json base 84000)"
+    },
+    {
+      "from": 85000,
+      "to": 85019,
+      "cell": "n6b and n6c_batched_eval_b10 group-b home cells"
+    },
+    {
+      "from": 87000,
+      "to": 87149,
+      "cell": "n6e_highpower_b11 ACT anchor cells (registered in configs/n6e_highpower.json)"
+    },
+    {
+      "from": 86000,
+      "to": 86149,
+      "cell": "DISCLOSED SHARED WINDOW: also measured by n6f_d4000_b10 (4000 updates) and n7_act_paired (ACT anchor); those comparisons stay labelled by what they compare",
+      "shares_with": [
+        "runs/n6f_d4000_b10",
+        "runs/n7_act_paired"
+      ],
+      "run": "runs/n6f_d4000_b10"
+    },
+    {
+      "from": 86000,
+      "to": 86149,
+      "run": "runs/n6d_highpower_b10",
+      "cell": "PAIRED WITH: N6D diffusion 1000-update home cells, identical window by design"
+    }
+  ],
+  "decision_rule": "Both comparisons are pre-declared, one per optimizer seed, against the N6D cell of the same seed and data. If the stretched-schedule 1000-update checkpoint beats the normal-schedule 1000-update checkpoint on the matched resets, part of the N6F gain was the learning-rate shape rather than extra training, and the budget explanation must be reduced accordingly. If it does not, the N6F movement was not a schedule artefact at these two seeds, and the remaining budget question is about update count only. Either way this is two checkpoints on a development window: it isolates one confound, it does not measure a population effect, and it licenses no architecture claim. Thresholds, episode counts and seeds are not adjusted afterwards.",
+  "expected_wall": "about 3.6 h of GPU for two train+eval cells"
+}

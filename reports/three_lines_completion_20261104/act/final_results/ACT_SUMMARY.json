@@ -1,0 +1,3788 @@
+{
+  "audit": {
+    "cloud_rehashed_collections": [
+      {
+        "acceptance": {
+          "bytes": 29224,
+          "sha256": "847cca3f68fd74279f630550a4b3e8ab0eefe06b23f503c49a1cedf126e568de"
+        },
+        "archive_members_rehashed": 56,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 34885175,
+        "bytes_rehashed": 34885175,
+        "completed_units": [
+          "2036103213/home/24_7102",
+          "2036103213/home/96_7102",
+          "2036103213/target_x_p030/24_7101",
+          "2036103213/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 1485,
+          "neural_queries": 250,
+          "physics_steps": 74250
+        },
+        "file_count": 67,
+        "files_rehashed": 67,
+        "identity": {
+          "kernel_id": 143060190,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-043",
+          "source_sha256": "d3e430ad16ed14c4478580051a5865cd53e3f48865ea0ec198f73955defbdd2c",
+          "version": 1
+        },
+        "native_commits_digest": "b153e0efc427fbd3cf7355136e6e548be31e2b74a5602ed75d91a0fe0e849b29",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 40584,
+          "sha256": "37bfc0617748b8dec96ce07782a8872da7e4958ea4630a67def2716f6871992e"
+        },
+        "original_terminal": {
+          "bytes": 357,
+          "sha256": "b561189c7a9a650c8cac7668bf3d4e1da0daaba492c3e07566c9c33a0e813020"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "bb7498fbba2180e57608788443d43d8b6938bce2bc5dc37b92b1ab38e9e1f142",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 43,
+        "trace_rows": [
+          {
+            "controls": 97,
+            "final_dxy_mm": 14.836273245509332,
+            "final_yaw_deg": 3.6946504701128524,
+            "first_joint_hit": 97,
+            "id": "2036103213/home/24_7102",
+            "min_dxy_mm": 14.836273245509332,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 17,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.6946504701128524
+          },
+          {
+            "controls": 332,
+            "final_dxy_mm": 14.155035421708899,
+            "final_yaw_deg": 0.13324652597305497,
+            "first_joint_hit": 332,
+            "id": "2036103213/home/96_7102",
+            "min_dxy_mm": 10.861618639762114,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 56,
+            "success": true,
+            "yaw_at_min_dxy_deg": 13.860942814794694
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 19.763998822156786,
+            "final_yaw_deg": 5.992613092941802,
+            "first_joint_hit": null,
+            "id": "2036103213/target_x_p030/24_7101",
+            "min_dxy_mm": 19.763998822156786,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 5.992613092941802
+          },
+          {
+            "controls": 56,
+            "final_dxy_mm": 11.901951218752624,
+            "final_yaw_deg": 4.131902756534199,
+            "first_joint_hit": 56,
+            "id": "2036103213/target_x_p030/96_7101",
+            "min_dxy_mm": 11.901951218752624,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 10,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.131902756534199
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 64,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 274,
+          "SUCCESS": 44,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 29232,
+          "sha256": "8788f7ee987bdafe8dd8c4ecec81358439b688d2c5535b6ac76c202f8e04509d"
+        },
+        "archive_members_rehashed": 56,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 48647744,
+        "bytes_rehashed": 48647744,
+        "completed_units": [
+          "2036103213/target_x_p030/24_7102",
+          "2036103213/target_x_p030/96_7102",
+          "2036103214/home/24_7101",
+          "2036103214/home/96_7101"
+        ],
+        "costs_new": {
+          "controls": 2105,
+          "neural_queries": 352,
+          "physics_steps": 105250
+        },
+        "file_count": 67,
+        "files_rehashed": 67,
+        "identity": {
+          "kernel_id": 143163625,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-044",
+          "source_sha256": "cda094c43380b602809fe1ad5eecee83f2e86312ce28aef0679b254e47c69ec8",
+          "version": 1
+        },
+        "native_commits_digest": "6f901bdbb4354a5346713a252ff8a2fdfc56482206bc0d86ec5eb6f4f7e32416",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 40710,
+          "sha256": "f267dbf07445525526ef875fe364ace3d81189a4feb24051ddf216758e336b49"
+        },
+        "original_terminal": {
+          "bytes": 357,
+          "sha256": "89aadc1def54de47216e62d18d0715a6f55c1775118fe789b227305c2604fe43"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "aac961f5ed4d5bbb86dfe492c04e20397dd59d08c0b4df54f45ec880c3849387",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 44,
+        "trace_rows": [
+          {
+            "controls": 34,
+            "final_dxy_mm": 13.879205068263074,
+            "final_yaw_deg": 4.802163420711239,
+            "first_joint_hit": 34,
+            "id": "2036103213/target_x_p030/24_7102",
+            "min_dxy_mm": 13.879205068263074,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 6,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.802163420711239
+          },
+          {
+            "controls": 71,
+            "final_dxy_mm": 12.28995970787011,
+            "final_yaw_deg": 3.7927992051475843,
+            "first_joint_hit": 71,
+            "id": "2036103213/target_x_p030/96_7102",
+            "min_dxy_mm": 12.28995970787011,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 12,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.7927992051475843
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 184.94059494573395,
+            "final_yaw_deg": 127.78252023317512,
+            "first_joint_hit": null,
+            "id": "2036103214/home/24_7101",
+            "min_dxy_mm": 37.99547257708235,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 41.368112521186774
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 26.112295383857653,
+            "final_yaw_deg": 109.24586526178605,
+            "first_joint_hit": null,
+            "id": "2036103214/home/96_7101",
+            "min_dxy_mm": 26.11222564940728,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 109.24586547164716
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 66,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 270,
+          "SUCCESS": 46,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 29268,
+          "sha256": "862e3256d84dea3b515488dea898e48d6946cf7e3a90ed70054682cfec44ba2e"
+        },
+        "archive_members_rehashed": 56,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 91281655,
+        "bytes_rehashed": 91281655,
+        "completed_units": [
+          "2036103214/home/24_7102",
+          "2036103214/home/96_7102",
+          "2036103214/target_x_p030/24_7101",
+          "2036103214/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 4000,
+          "neural_queries": 668,
+          "physics_steps": 200000
+        },
+        "file_count": 67,
+        "files_rehashed": 67,
+        "identity": {
+          "kernel_id": 143166973,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-045",
+          "source_sha256": "5681a9a56b3ee4b2ba7b94ffe822a04b7c8e062df85f20db1b31ced1f465429b",
+          "version": 1
+        },
+        "native_commits_digest": "9842625aaa63ab43b5f735e2c595b8e5307024e0c728ff82fde2a229c54fd103",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 40835,
+          "sha256": "addf0a68365d912c39c000566bf3b0728b56f9f5e89a5744ffee3d96004e0aeb"
+        },
+        "original_terminal": {
+          "bytes": 357,
+          "sha256": "214b826773bbd9c730f78f060f0c5917542afbd13e60366b88e9864f7581a38d"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "e197416ba6e1ae105c667022dbd68ba9edc433a05d8584c27ea4195577af11a1",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 45,
+        "trace_rows": [
+          {
+            "controls": 1000,
+            "final_dxy_mm": 27.92149311193734,
+            "final_yaw_deg": 126.84459077280727,
+            "first_joint_hit": null,
+            "id": "2036103214/home/24_7102",
+            "min_dxy_mm": 8.07113350716049,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 131.73763637365929
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 20.3558129922637,
+            "final_yaw_deg": 97.20520285918805,
+            "first_joint_hit": null,
+            "id": "2036103214/home/96_7102",
+            "min_dxy_mm": 20.347828380261333,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 97.20872561626757
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 210.9785490557717,
+            "final_yaw_deg": 36.649447960876536,
+            "first_joint_hit": null,
+            "id": "2036103214/target_x_p030/24_7101",
+            "min_dxy_mm": 18.20025241254044,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 41.368112521186774
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 46.349068270490555,
+            "final_yaw_deg": 77.66448494558755,
+            "first_joint_hit": null,
+            "id": "2036103214/target_x_p030/96_7101",
+            "min_dxy_mm": 16.865760034334727,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 29.550059557482854
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 70,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 266,
+          "SUCCESS": 46,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94642,
+          "sha256": "ae87e5d07d25bcb816b24b06bfaa81a0f5af6b9c787311c048479ea25dff433f"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 225684385,
+        "bytes_rehashed": 225684385,
+        "completed_units": [
+          "2036103214/target_x_p030/24_7102",
+          "2036103214/target_x_p030/96_7102",
+          "2036103215/home/24_7101",
+          "2036103215/home/96_7101",
+          "2036103215/home/24_7102",
+          "2036103215/home/96_7102",
+          "2036103215/target_x_p030/24_7101",
+          "2036103215/target_x_p030/96_7101",
+          "2036103215/target_x_p030/24_7102",
+          "2036103215/target_x_p030/96_7102",
+          "2036103216/home/24_7101",
+          "2036103216/home/96_7101",
+          "2036103216/home/24_7102",
+          "2036103216/home/96_7102",
+          "2036103216/target_x_p030/24_7101",
+          "2036103216/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 9929,
+          "neural_queries": 1662,
+          "physics_steps": 496450
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143173992,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-046",
+          "source_sha256": "9e516b40ff94fbbadefd87f6eaa01a907c01b68462395c5b11974405fb3b3703",
+          "version": 1
+        },
+        "native_commits_digest": "bce2ffc19217c39485037904ce6509f22cf1ff4008f9420404b6eac8ef10323d",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 41372,
+          "sha256": "f16dd7fbfba57a8a7bf6b99fba6adcdbb11a0b148eef81fafdb3ab2ae37d15e2"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "09ad89d2258b2271d607f88553fd85d6595adb1e4176b6a1462fd3628777ec2f"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "d8a0de1f7b822b0ea982e43d89c444672b9846ea94cf7dd5cb9b4690bb0a2473",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 46,
+        "trace_rows": [
+          {
+            "controls": 1000,
+            "final_dxy_mm": 20.67213328305804,
+            "final_yaw_deg": 110.71415713966984,
+            "first_joint_hit": null,
+            "id": "2036103214/target_x_p030/24_7102",
+            "min_dxy_mm": 15.118360071791027,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 59.01837735669677
+          },
+          {
+            "controls": 333,
+            "final_dxy_mm": 12.092283589968586,
+            "final_yaw_deg": 3.4578988525777024,
+            "first_joint_hit": 333,
+            "id": "2036103214/target_x_p030/96_7102",
+            "min_dxy_mm": 10.707920640080747,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 56,
+            "success": true,
+            "yaw_at_min_dxy_deg": 18.471471975201048
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 18.756894615161706,
+            "final_yaw_deg": 6.325353903242755,
+            "first_joint_hit": null,
+            "id": "2036103215/home/24_7101",
+            "min_dxy_mm": 0.7519307122372738,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 22.15006196045707
+          },
+          {
+            "controls": 110,
+            "final_dxy_mm": 5.552441796167512,
+            "final_yaw_deg": 1.0140243137480618,
+            "first_joint_hit": 110,
+            "id": "2036103215/home/96_7101",
+            "min_dxy_mm": 5.552441796167512,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 19,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.0140243137480618
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 32.18217961660807,
+            "final_yaw_deg": 2.3366931590635316,
+            "first_joint_hit": null,
+            "id": "2036103215/home/24_7102",
+            "min_dxy_mm": 1.711799448601755,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 21.881833087450353
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 52.98282570216965,
+            "final_yaw_deg": 30.111910232820616,
+            "first_joint_hit": null,
+            "id": "2036103215/home/96_7102",
+            "min_dxy_mm": 34.665326758941866,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 40.727600293548186
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 218.06136175845384,
+            "final_yaw_deg": 176.15417045772415,
+            "first_joint_hit": null,
+            "id": "2036103215/target_x_p030/24_7101",
+            "min_dxy_mm": 2.008697499839257,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 18.351307666886825
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 98.82895459347412,
+            "final_yaw_deg": 126.13040917492347,
+            "first_joint_hit": null,
+            "id": "2036103215/target_x_p030/96_7101",
+            "min_dxy_mm": 30.49055537764727,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 44.05250606913978
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 56.529897330419736,
+            "final_yaw_deg": 27.68333041618482,
+            "first_joint_hit": null,
+            "id": "2036103215/target_x_p030/24_7102",
+            "min_dxy_mm": 56.37088648268264,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 27.68002783358869
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 43.29685587923894,
+            "final_yaw_deg": 8.381186580386727,
+            "first_joint_hit": null,
+            "id": "2036103215/target_x_p030/96_7102",
+            "min_dxy_mm": 28.822200263708517,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 23.91805460685196
+          },
+          {
+            "controls": 97,
+            "final_dxy_mm": 14.285150792224112,
+            "final_yaw_deg": 1.4765788226605463,
+            "first_joint_hit": 97,
+            "id": "2036103216/home/24_7101",
+            "min_dxy_mm": 13.864513520697495,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 17,
+            "success": true,
+            "yaw_at_min_dxy_deg": 13.491001297994586
+          },
+          {
+            "controls": 11,
+            "final_dxy_mm": 9.395741530149857,
+            "final_yaw_deg": 2.888011311224858,
+            "first_joint_hit": 11,
+            "id": "2036103216/home/96_7101",
+            "min_dxy_mm": 9.395741530149857,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 2,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.888011311224858
+          },
+          {
+            "controls": 94,
+            "final_dxy_mm": 14.308772749602326,
+            "final_yaw_deg": 1.998916521460825,
+            "first_joint_hit": 94,
+            "id": "2036103216/home/24_7102",
+            "min_dxy_mm": 14.308772749602326,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 16,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.998916521460825
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 26.53775782861022,
+            "final_yaw_deg": 21.7643942103658,
+            "first_joint_hit": null,
+            "id": "2036103216/home/96_7102",
+            "min_dxy_mm": 8.90618157678108,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 24.74083878773865
+          },
+          {
+            "controls": 259,
+            "final_dxy_mm": 14.962136589040515,
+            "final_yaw_deg": 2.874580624343479,
+            "first_joint_hit": 259,
+            "id": "2036103216/target_x_p030/24_7101",
+            "min_dxy_mm": 14.962136589040515,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 44,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.874580624343479
+          },
+          {
+            "controls": 25,
+            "final_dxy_mm": 13.800178485211845,
+            "final_yaw_deg": 1.0387338208519103,
+            "first_joint_hit": 25,
+            "id": "2036103216/target_x_p030/96_7101",
+            "min_dxy_mm": 13.800178485211845,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 5,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.0387338208519103
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 79,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 250,
+          "SUCCESS": 53,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94871,
+          "sha256": "9d825541e397907779461a1afc330c7ad562fd038af49514b08ff8cd1351e91b"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 234225504,
+        "bytes_rehashed": 234225504,
+        "completed_units": [
+          "2036103216/target_x_p030/24_7102",
+          "2036103216/target_x_p030/96_7102",
+          "2036103217/home/24_7101",
+          "2036103217/home/96_7101",
+          "2036103217/home/24_7102",
+          "2036103217/home/96_7102",
+          "2036103217/target_x_p030/24_7101",
+          "2036103217/target_x_p030/96_7101",
+          "2036103217/target_x_p030/24_7102",
+          "2036103217/target_x_p030/96_7102",
+          "2036103218/home/24_7101",
+          "2036103218/home/96_7101",
+          "2036103218/home/24_7102",
+          "2036103218/home/96_7102",
+          "2036103218/target_x_p030/24_7101",
+          "2036103218/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 5785,
+          "neural_queries": 971,
+          "physics_steps": 289250
+        },
+        "file_count": 188,
+        "files_rehashed": 188,
+        "identity": {
+          "kernel_id": 143193700,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-047",
+          "source_sha256": "d4e186ce717440fa51fd168577d81d5717f4d8e889e1b8c6fb5fb5b273b898b6",
+          "version": 1
+        },
+        "native_commits_digest": "fc5dcda3847ee2fd66603c2ef1d3d5321cab28b84ea1fd17dbf0a6c73a29aac3",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 41877,
+          "sha256": "d6f693ccaeda2f0a82244f662bc0ca68f4519717fe23f363343716238a985885"
+        },
+        "original_terminal": {
+          "bytes": 357,
+          "sha256": "aa56d72108ea00fb8ef9ee091c7af4592cf7cda73f557316e7c876ae80fb16be"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "0cf7d3085816b1ca35621d1b54f0ca804a7ee7d48520a637114dc89b782ef73a",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 47,
+        "trace_rows": [
+          {
+            "controls": 90,
+            "final_dxy_mm": 2.2636365616516385,
+            "final_yaw_deg": 2.3665322645538724,
+            "first_joint_hit": 90,
+            "id": "2036103216/target_x_p030/24_7102",
+            "min_dxy_mm": 2.2636365616516385,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 15,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.3665322645538724
+          },
+          {
+            "controls": 288,
+            "final_dxy_mm": 14.902545599674554,
+            "final_yaw_deg": 2.589843323891243,
+            "first_joint_hit": 288,
+            "id": "2036103216/target_x_p030/96_7102",
+            "min_dxy_mm": 12.535129596177581,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 48,
+            "success": true,
+            "yaw_at_min_dxy_deg": 41.1935668184772
+          },
+          {
+            "controls": 103,
+            "final_dxy_mm": 14.02419195409039,
+            "final_yaw_deg": 4.732312585605589,
+            "first_joint_hit": 103,
+            "id": "2036103217/home/24_7101",
+            "min_dxy_mm": 14.02419195409039,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 18,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.732312585605589
+          },
+          {
+            "controls": 65,
+            "final_dxy_mm": 14.02459354376529,
+            "final_yaw_deg": 0.2363213829075017,
+            "first_joint_hit": 65,
+            "id": "2036103217/home/96_7101",
+            "min_dxy_mm": 14.02459354376529,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 11,
+            "success": true,
+            "yaw_at_min_dxy_deg": 0.2363213829075017
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 27.658773190726617,
+            "final_yaw_deg": 1.5783876807105908,
+            "first_joint_hit": null,
+            "id": "2036103217/home/24_7102",
+            "min_dxy_mm": 14.806456588976314,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 16.527694924271284
+          },
+          {
+            "controls": 20,
+            "final_dxy_mm": 4.650177816670973,
+            "final_yaw_deg": 4.7854279547494825,
+            "first_joint_hit": 20,
+            "id": "2036103217/home/96_7102",
+            "min_dxy_mm": 4.650177816670973,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 4,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.7854279547494825
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 18.199871397578516,
+            "final_yaw_deg": 0.7959462784998266,
+            "first_joint_hit": null,
+            "id": "2036103217/target_x_p030/24_7101",
+            "min_dxy_mm": 15.399720933702126,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 2.607577364254389
+          },
+          {
+            "controls": 16,
+            "final_dxy_mm": 14.776868643495595,
+            "final_yaw_deg": 2.5551001252613736,
+            "first_joint_hit": 16,
+            "id": "2036103217/target_x_p030/96_7101",
+            "min_dxy_mm": 14.776868643495595,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 3,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.5551001252613736
+          },
+          {
+            "controls": 45,
+            "final_dxy_mm": 12.21630595101176,
+            "final_yaw_deg": 3.4130664061970877,
+            "first_joint_hit": 45,
+            "id": "2036103217/target_x_p030/24_7102",
+            "min_dxy_mm": 12.21630595101176,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 8,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.4130664061970877
+          },
+          {
+            "controls": 25,
+            "final_dxy_mm": 12.112363862282976,
+            "final_yaw_deg": 3.31495570928606,
+            "first_joint_hit": 25,
+            "id": "2036103217/target_x_p030/96_7102",
+            "min_dxy_mm": 12.112363862282976,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 5,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.31495570928606
+          },
+          {
+            "controls": 61,
+            "final_dxy_mm": 14.866016246090235,
+            "final_yaw_deg": 2.4402228618365673,
+            "first_joint_hit": 61,
+            "id": "2036103218/home/24_7101",
+            "min_dxy_mm": 5.508884658628161,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 11,
+            "success": true,
+            "yaw_at_min_dxy_deg": 42.92637989314722
+          },
+          {
+            "controls": 57,
+            "final_dxy_mm": 14.386898123423162,
+            "final_yaw_deg": 1.573635963349911,
+            "first_joint_hit": 57,
+            "id": "2036103218/home/96_7101",
+            "min_dxy_mm": 5.508884658628161,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 10,
+            "success": true,
+            "yaw_at_min_dxy_deg": 42.92637989314722
+          },
+          {
+            "controls": 15,
+            "final_dxy_mm": 12.317605432648001,
+            "final_yaw_deg": 4.406408207345034,
+            "first_joint_hit": 15,
+            "id": "2036103218/home/24_7102",
+            "min_dxy_mm": 5.112447627464661,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 3,
+            "success": true,
+            "yaw_at_min_dxy_deg": 42.414548413475956
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 20.650162428696994,
+            "final_yaw_deg": 0.40679918934733267,
+            "first_joint_hit": null,
+            "id": "2036103218/home/96_7102",
+            "min_dxy_mm": 5.508884658628161,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.92637989314722
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 64.38760494670221,
+            "final_yaw_deg": 116.68131784251763,
+            "first_joint_hit": null,
+            "id": "2036103218/target_x_p030/24_7101",
+            "min_dxy_mm": 25.38960969036943,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 39.57309636022607
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 62.62158700300391,
+            "final_yaw_deg": 68.86771677637904,
+            "first_joint_hit": null,
+            "id": "2036103218/target_x_p030/96_7101",
+            "min_dxy_mm": 18.270316333622056,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 28.521875473320613
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 84,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 234,
+          "SUCCESS": 64,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94641,
+          "sha256": "7e87579956ebc3e36828a72f14dcf7a8b5d543c9afb9b555bb3af640dc9ea246"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 224173498,
+        "bytes_rehashed": 224173498,
+        "completed_units": [
+          "2036103218/target_x_p030/24_7102",
+          "2036103218/target_x_p030/96_7102",
+          "2036103219/home/24_7101",
+          "2036103219/home/96_7101",
+          "2036103219/home/24_7102",
+          "2036103219/home/96_7102",
+          "2036103219/target_x_p030/24_7101",
+          "2036103219/target_x_p030/96_7101",
+          "2036103219/target_x_p030/24_7102",
+          "2036103219/target_x_p030/96_7102",
+          "2036103220/home/24_7101",
+          "2036103220/home/96_7101",
+          "2036103220/home/24_7102",
+          "2036103220/home/96_7102",
+          "2036103220/target_x_p030/24_7101",
+          "2036103220/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 9852,
+          "neural_queries": 1649,
+          "physics_steps": 492600
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143202721,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-048",
+          "source_sha256": "637423a1d89a92e2bf08095c371a8c48719ea7f3ae02adb608008525571826cf",
+          "version": 1
+        },
+        "native_commits_digest": "36ae195635c89b33827f871de82945c5d676b9c248f9443c155f7310a061f97d",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 42381,
+          "sha256": "69e3f572239dc2f1bfbb82d241d04ffc43f505f47ddaca600171fb936fe54afd"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "a9d3c5c42e5c0a3dfa04d53c75d50f5546c6432c97dea086b1ae317f6712444e"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "0184840207e5bade6836a0df0062629e12081e9be1c9959b584f339e5c8a327c",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 48,
+        "trace_rows": [
+          {
+            "controls": 1000,
+            "final_dxy_mm": 56.68056383904184,
+            "final_yaw_deg": 52.92837994220515,
+            "first_joint_hit": null,
+            "id": "2036103218/target_x_p030/24_7102",
+            "min_dxy_mm": 22.66377533438607,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 21.131033942601224
+          },
+          {
+            "controls": 29,
+            "final_dxy_mm": 11.726102129229504,
+            "final_yaw_deg": 1.3967647270907335,
+            "first_joint_hit": 29,
+            "id": "2036103218/target_x_p030/96_7102",
+            "min_dxy_mm": 11.726102129229504,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 5,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.3967647270907335
+          },
+          {
+            "controls": 392,
+            "final_dxy_mm": 14.842368384264596,
+            "final_yaw_deg": 2.9547071292200604,
+            "first_joint_hit": 392,
+            "id": "2036103219/home/24_7101",
+            "min_dxy_mm": 14.842368384264596,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 66,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.9547071292200604
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 33.02314632630295,
+            "final_yaw_deg": 148.02039044075684,
+            "first_joint_hit": null,
+            "id": "2036103219/home/96_7101",
+            "min_dxy_mm": 4.350429772671154,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 178.46441245406058
+          },
+          {
+            "controls": 44,
+            "final_dxy_mm": 11.864471073770344,
+            "final_yaw_deg": 4.417726982173514,
+            "first_joint_hit": 44,
+            "id": "2036103219/home/24_7102",
+            "min_dxy_mm": 11.864471073770344,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 8,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.417726982173514
+          },
+          {
+            "controls": 43,
+            "final_dxy_mm": 12.793589968963088,
+            "final_yaw_deg": 3.342819427474757,
+            "first_joint_hit": 43,
+            "id": "2036103219/home/96_7102",
+            "min_dxy_mm": 10.446999085507231,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 8,
+            "success": true,
+            "yaw_at_min_dxy_deg": 6.008511306796662
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 45.07165436053591,
+            "final_yaw_deg": 40.6640735746125,
+            "first_joint_hit": null,
+            "id": "2036103219/target_x_p030/24_7101",
+            "min_dxy_mm": 17.917847293540635,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 1.1661355214913156
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 176.35040770719053,
+            "final_yaw_deg": 85.71874789898008,
+            "first_joint_hit": null,
+            "id": "2036103219/target_x_p030/96_7101",
+            "min_dxy_mm": 20.51390195772331,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 35.606070870735756
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 74.46430126568217,
+            "final_yaw_deg": 30.14187116097481,
+            "first_joint_hit": null,
+            "id": "2036103219/target_x_p030/24_7102",
+            "min_dxy_mm": 20.51390195772331,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 35.606070870735756
+          },
+          {
+            "controls": 43,
+            "final_dxy_mm": 3.4035012265356834,
+            "final_yaw_deg": 4.689687777346586,
+            "first_joint_hit": 43,
+            "id": "2036103219/target_x_p030/96_7102",
+            "min_dxy_mm": 3.4035012265356834,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 8,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.689687777346586
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 17.47777954748373,
+            "final_yaw_deg": 1.821516721734896,
+            "first_joint_hit": null,
+            "id": "2036103220/home/24_7101",
+            "min_dxy_mm": 9.168370748945804,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 37.67143826025468
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 31.522428774282968,
+            "final_yaw_deg": 88.28146318891197,
+            "first_joint_hit": null,
+            "id": "2036103220/home/96_7101",
+            "min_dxy_mm": 5.983906203167796,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 74.10190538928687
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 23.989088853208937,
+            "final_yaw_deg": 2.2513358266894308,
+            "first_joint_hit": null,
+            "id": "2036103220/home/24_7102",
+            "min_dxy_mm": 12.203582166710436,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 55.99845831112438
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 54.71192109860676,
+            "final_yaw_deg": 103.22331523165822,
+            "first_joint_hit": null,
+            "id": "2036103220/home/96_7102",
+            "min_dxy_mm": 28.913413365403475,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 94.1933065702858
+          },
+          {
+            "controls": 216,
+            "final_dxy_mm": 14.558792409866168,
+            "final_yaw_deg": 2.4921952400591327,
+            "first_joint_hit": 216,
+            "id": "2036103220/target_x_p030/24_7101",
+            "min_dxy_mm": 2.8176584839809706,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 36,
+            "success": true,
+            "yaw_at_min_dxy_deg": 26.15671898721028
+          },
+          {
+            "controls": 85,
+            "final_dxy_mm": 14.369609800142138,
+            "final_yaw_deg": 4.578565028208353,
+            "first_joint_hit": 85,
+            "id": "2036103220/target_x_p030/96_7101",
+            "min_dxy_mm": 14.369609800142138,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 15,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.578565028208353
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 93,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 218,
+          "SUCCESS": 71,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94670,
+          "sha256": "3ef2dc7ce37886c8b17aa924d02e5c186f28d26d542a109672f400406d07f41e"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 259522830,
+        "bytes_rehashed": 259522830,
+        "completed_units": [
+          "2036103220/target_x_p030/24_7102",
+          "2036103220/target_x_p030/96_7102",
+          "2036103221/home/24_7101",
+          "2036103221/home/96_7101",
+          "2036103221/home/24_7102",
+          "2036103221/home/96_7102",
+          "2036103221/target_x_p030/24_7101",
+          "2036103221/target_x_p030/96_7101",
+          "2036103221/target_x_p030/24_7102",
+          "2036103221/target_x_p030/96_7102",
+          "2036103222/home/24_7101",
+          "2036103222/home/96_7101",
+          "2036103222/home/24_7102",
+          "2036103222/home/96_7102",
+          "2036103222/target_x_p030/24_7101",
+          "2036103222/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 11432,
+          "neural_queries": 1912,
+          "physics_steps": 571600
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143211915,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-049",
+          "source_sha256": "638a688221ba779ade22682f5d3078c7d045371436f64106d32bb46f9cee9bf9",
+          "version": 1
+        },
+        "native_commits_digest": "f734f19bb2747cbd85c72606b02ea81ec57499868b4798043a33fa56b386bf67",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 42885,
+          "sha256": "594ce51d9baee23aa7f5c7f09a1aca675a90a84c44db81cc599b2e179d14a605"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "a161d4f158684d9459b37ef6318799cb79297e7243d2caa1c3d7824c2f9146eb"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "998b9128463b5252299fcbecfc54d47015cec16485b595422031b6d535aad3ea",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 49,
+        "trace_rows": [
+          {
+            "controls": 43,
+            "final_dxy_mm": 9.803784563622852,
+            "final_yaw_deg": 4.995839220395229,
+            "first_joint_hit": 43,
+            "id": "2036103220/target_x_p030/24_7102",
+            "min_dxy_mm": 9.803784563622852,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 8,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.995839220395229
+          },
+          {
+            "controls": 115,
+            "final_dxy_mm": 13.944194525600906,
+            "final_yaw_deg": 0.5681793397580999,
+            "first_joint_hit": 115,
+            "id": "2036103220/target_x_p030/96_7102",
+            "min_dxy_mm": 12.0399460924914,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 20,
+            "success": true,
+            "yaw_at_min_dxy_deg": 13.999715613784096
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 75.37142358802546,
+            "final_yaw_deg": 48.73227385977054,
+            "first_joint_hit": null,
+            "id": "2036103221/home/24_7101",
+            "min_dxy_mm": 47.58375301343171,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 146.13549497419908,
+            "final_yaw_deg": 120.98856486449881,
+            "first_joint_hit": null,
+            "id": "2036103221/home/96_7101",
+            "min_dxy_mm": 47.58375301343171,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 14.386317802318073,
+            "final_yaw_deg": 97.38642874380565,
+            "first_joint_hit": null,
+            "id": "2036103221/home/24_7102",
+            "min_dxy_mm": 8.222443931833595,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 89.95664326358707
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 137.65117851571594,
+            "final_yaw_deg": 126.6288418802415,
+            "first_joint_hit": null,
+            "id": "2036103221/home/96_7102",
+            "min_dxy_mm": 47.58375301343171,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 105.11718318894417,
+            "final_yaw_deg": 18.56940718191038,
+            "first_joint_hit": null,
+            "id": "2036103221/target_x_p030/24_7101",
+            "min_dxy_mm": 25.143287014007786,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 166.1824797995817,
+            "final_yaw_deg": 117.39999225561698,
+            "first_joint_hit": null,
+            "id": "2036103221/target_x_p030/96_7101",
+            "min_dxy_mm": 25.143287014007786,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 163.18017943981116,
+            "final_yaw_deg": 97.02193447178695,
+            "first_joint_hit": null,
+            "id": "2036103221/target_x_p030/24_7102",
+            "min_dxy_mm": 25.143287014007786,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 89.27798671893608,
+            "final_yaw_deg": 64.25919601752068,
+            "first_joint_hit": null,
+            "id": "2036103221/target_x_p030/96_7102",
+            "min_dxy_mm": 25.143287014007786,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.556046874357556
+          },
+          {
+            "controls": 86,
+            "final_dxy_mm": 11.483254875868687,
+            "final_yaw_deg": 4.987247563331727,
+            "first_joint_hit": 86,
+            "id": "2036103222/home/24_7101",
+            "min_dxy_mm": 11.483254875868687,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 15,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.987247563331727
+          },
+          {
+            "controls": 98,
+            "final_dxy_mm": 12.944147859430737,
+            "final_yaw_deg": 1.803402540577864,
+            "first_joint_hit": 98,
+            "id": "2036103222/home/96_7101",
+            "min_dxy_mm": 12.944147859430737,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 17,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.803402540577864
+          },
+          {
+            "controls": 90,
+            "final_dxy_mm": 9.636874682881599,
+            "final_yaw_deg": 4.718129267744129,
+            "first_joint_hit": 90,
+            "id": "2036103222/home/24_7102",
+            "min_dxy_mm": 9.636874682881599,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 15,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.718129267744129
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 27.17195460489821,
+            "final_yaw_deg": 0.17791494331208516,
+            "first_joint_hit": null,
+            "id": "2036103222/home/96_7102",
+            "min_dxy_mm": 27.17195460489821,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 0.17791494331208516
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 67.74780386464548,
+            "final_yaw_deg": 28.95427058558109,
+            "first_joint_hit": null,
+            "id": "2036103222/target_x_p030/24_7101",
+            "min_dxy_mm": 18.472442413170192,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 5.295577384007041
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 28.781898057631242,
+            "final_yaw_deg": 7.238490876168376,
+            "first_joint_hit": null,
+            "id": "2036103222/target_x_p030/96_7101",
+            "min_dxy_mm": 25.498308265397476,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 4.7432547650597
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 104,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 202,
+          "SUCCESS": 76,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94676,
+          "sha256": "4610056a1e750b4bf4d4280029c3cc5c6b99b233dbdcbe42f3f8de8fdc82c3ff"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 276435822,
+        "bytes_rehashed": 276435822,
+        "completed_units": [
+          "2036103222/target_x_p030/24_7102",
+          "2036103222/target_x_p030/96_7102",
+          "2036103223/home/24_7101",
+          "2036103223/home/96_7101",
+          "2036103223/home/24_7102",
+          "2036103223/home/96_7102",
+          "2036103223/target_x_p030/24_7101",
+          "2036103223/target_x_p030/96_7101",
+          "2036103223/target_x_p030/24_7102",
+          "2036103223/target_x_p030/96_7102",
+          "2036103224/home/24_7101",
+          "2036103224/home/96_7101",
+          "2036103224/home/24_7102",
+          "2036103224/home/96_7102",
+          "2036103224/target_x_p030/24_7101",
+          "2036103224/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 12176,
+          "neural_queries": 2034,
+          "physics_steps": 608800
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143224632,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-050",
+          "source_sha256": "f2649a38043079cf03aba4c209d08351444146a79639dbe6317d4730fad352d3",
+          "version": 1
+        },
+        "native_commits_digest": "f4c3ce815083556f6aba7ab03e657e0d37a3e21f069ca4eed244a507d44bbd86",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 43390,
+          "sha256": "1dbbcdb7d70a3db027ccd5236c581dd0d2644f52de276f468d33f07db8864599"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "95d508e9f1ad90dcfe3877c0dd291dbe8c394ac078dd7d870ea6aa6a8b540f0d"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "4752ede11526812605f2bf9297dbf1869c34a86c6cfc0c7dfbde320227eb239e",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 50,
+        "trace_rows": [
+          {
+            "controls": 71,
+            "final_dxy_mm": 13.76868140425556,
+            "final_yaw_deg": 3.556897035940726,
+            "first_joint_hit": 71,
+            "id": "2036103222/target_x_p030/24_7102",
+            "min_dxy_mm": 13.76868140425556,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 12,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.556897035940726
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 45.57455958149133,
+            "final_yaw_deg": 120.05290692933798,
+            "first_joint_hit": null,
+            "id": "2036103222/target_x_p030/96_7102",
+            "min_dxy_mm": 20.279031538107386,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 4.065444031253231
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 40.667771583892,
+            "final_yaw_deg": 8.705849140379467,
+            "first_joint_hit": null,
+            "id": "2036103223/home/24_7101",
+            "min_dxy_mm": 29.699513694812115,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 20.468859534894722
+          },
+          {
+            "controls": 24,
+            "final_dxy_mm": 6.347987704063266,
+            "final_yaw_deg": 2.182962908258118,
+            "first_joint_hit": 24,
+            "id": "2036103223/home/96_7101",
+            "min_dxy_mm": 6.347987704063266,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 4,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.182962908258118
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 173.40511610541446,
+            "final_yaw_deg": 97.93292079473532,
+            "first_joint_hit": null,
+            "id": "2036103223/home/24_7102",
+            "min_dxy_mm": 29.699513694812115,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 20.468859534894722
+          },
+          {
+            "controls": 42,
+            "final_dxy_mm": 7.121218017299414,
+            "final_yaw_deg": 4.243676639842032,
+            "first_joint_hit": 42,
+            "id": "2036103223/home/96_7102",
+            "min_dxy_mm": 7.121218017299414,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 7,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.243676639842032
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 69.55537806154376,
+            "final_yaw_deg": 95.030245073253,
+            "first_joint_hit": null,
+            "id": "2036103223/target_x_p030/24_7101",
+            "min_dxy_mm": 2.6560545286187986,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 38.95772796132506
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 154.5573349262034,
+            "final_yaw_deg": 3.379664075720006,
+            "first_joint_hit": null,
+            "id": "2036103223/target_x_p030/96_7101",
+            "min_dxy_mm": 18.2809116960497,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 14.476922419997154
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 133.51000844838364,
+            "final_yaw_deg": 171.57393724978147,
+            "first_joint_hit": null,
+            "id": "2036103223/target_x_p030/24_7102",
+            "min_dxy_mm": 11.87505410761467,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 52.03552698688659
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 100.49465323728874,
+            "final_yaw_deg": 45.69442423336194,
+            "first_joint_hit": null,
+            "id": "2036103223/target_x_p030/96_7102",
+            "min_dxy_mm": 8.994942964792441,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 19.320664276050753
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 107.87438049103298,
+            "final_yaw_deg": 2.4204704659404728,
+            "first_joint_hit": null,
+            "id": "2036103224/home/24_7101",
+            "min_dxy_mm": 53.61123680272068,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 3.6661367930186026
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 16.705931586487175,
+            "final_yaw_deg": 1.4283507642223978,
+            "first_joint_hit": null,
+            "id": "2036103224/home/96_7101",
+            "min_dxy_mm": 15.210647478391353,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 0.15840283046632542
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 15.748888891741215,
+            "final_yaw_deg": 7.16791192419883,
+            "first_joint_hit": null,
+            "id": "2036103224/home/24_7102",
+            "min_dxy_mm": 14.800060299439755,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 5.8505031890320005
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 50.70935450562387,
+            "final_yaw_deg": 3.0328113247375494,
+            "first_joint_hit": null,
+            "id": "2036103224/home/96_7102",
+            "min_dxy_mm": 9.348765386646908,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 8.85073709978775
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 112.15075030506162,
+            "final_yaw_deg": 8.077733362814131,
+            "first_joint_hit": null,
+            "id": "2036103224/target_x_p030/24_7101",
+            "min_dxy_mm": 40.032463025500725,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 3.6661367930186026
+          },
+          {
+            "controls": 39,
+            "final_dxy_mm": 14.342371083210102,
+            "final_yaw_deg": 3.047781377156239,
+            "first_joint_hit": 39,
+            "id": "2036103224/target_x_p030/96_7101",
+            "min_dxy_mm": 14.342371083210102,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 7,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.047781377156239
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 116,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 186,
+          "SUCCESS": 80,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94609,
+          "sha256": "f070b10471b723b7151f42a3d2bc412316a2e73bb448a3308530a30412e7c1e8"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 208997641,
+        "bytes_rehashed": 208997641,
+        "completed_units": [
+          "2036103224/target_x_p030/24_7102",
+          "2036103224/target_x_p030/96_7102",
+          "2036103225/home/24_7101",
+          "2036103225/home/96_7101",
+          "2036103225/home/24_7102",
+          "2036103225/home/96_7102",
+          "2036103225/target_x_p030/24_7101",
+          "2036103225/target_x_p030/96_7101",
+          "2036103225/target_x_p030/24_7102",
+          "2036103225/target_x_p030/96_7102",
+          "2036103226/home/24_7101",
+          "2036103226/home/96_7101",
+          "2036103226/home/24_7102",
+          "2036103226/home/96_7102",
+          "2036103226/target_x_p030/24_7101",
+          "2036103226/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 9175,
+          "neural_queries": 1535,
+          "physics_steps": 458750
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143235512,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-051",
+          "source_sha256": "b02824e66e159bff51e2bfd38297c4d3d9415f3ca5dd7b45d353b534dcd26684",
+          "version": 1
+        },
+        "native_commits_digest": "d35cb72429dc6dd8876f6de1bcdf6123949995005f5bc65eeebf760bcfb32db3",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 43894,
+          "sha256": "23098ffbd1a7c3681cd2dbc86567b854d175709ce1c2883debe40f61cdd450b5"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "5a4fadbb0c668fb00b3f34009577eb7df2c985e0ffe6b062d350e1361dfdff9b"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "417dd398f96501122ff11d01ef21bb104d31a7b17bf31131f7f8ce1e169f810e",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 51,
+        "trace_rows": [
+          {
+            "controls": 880,
+            "final_dxy_mm": 7.277298070907024,
+            "final_yaw_deg": 4.6463477946229945,
+            "first_joint_hit": 880,
+            "id": "2036103224/target_x_p030/24_7102",
+            "min_dxy_mm": 7.277298070907024,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 147,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.6463477946229945
+          },
+          {
+            "controls": 68,
+            "final_dxy_mm": 14.698733408922322,
+            "final_yaw_deg": 1.0669845373283227,
+            "first_joint_hit": 68,
+            "id": "2036103224/target_x_p030/96_7102",
+            "min_dxy_mm": 14.698733408922322,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 12,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.0669845373283227
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 104.32904182837085,
+            "final_yaw_deg": 123.08698812629397,
+            "first_joint_hit": null,
+            "id": "2036103225/home/24_7101",
+            "min_dxy_mm": 4.874854984471652,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 26.896407106565224
+          },
+          {
+            "controls": 12,
+            "final_dxy_mm": 7.4336660331126945,
+            "final_yaw_deg": 1.4203265826062912,
+            "first_joint_hit": 12,
+            "id": "2036103225/home/96_7101",
+            "min_dxy_mm": 2.920635729395951,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 2,
+            "success": true,
+            "yaw_at_min_dxy_deg": 6.369174159107549
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 37.42891188403316,
+            "final_yaw_deg": 23.84662960723817,
+            "first_joint_hit": null,
+            "id": "2036103225/home/24_7102",
+            "min_dxy_mm": 1.2077987725676824,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 30.07972600800345
+          },
+          {
+            "controls": 50,
+            "final_dxy_mm": 7.130217251421115,
+            "final_yaw_deg": 4.956107784662765,
+            "first_joint_hit": 50,
+            "id": "2036103225/home/96_7102",
+            "min_dxy_mm": 5.243228922559142,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 9,
+            "success": true,
+            "yaw_at_min_dxy_deg": 10.47712606659279
+          },
+          {
+            "controls": 34,
+            "final_dxy_mm": 7.020932172130576,
+            "final_yaw_deg": 4.345980820209834,
+            "first_joint_hit": 34,
+            "id": "2036103225/target_x_p030/24_7101",
+            "min_dxy_mm": 7.020932172130576,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 6,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.345980820209834
+          },
+          {
+            "controls": 10,
+            "final_dxy_mm": 13.028936247623292,
+            "final_yaw_deg": 4.451943629685998,
+            "first_joint_hit": 10,
+            "id": "2036103225/target_x_p030/96_7101",
+            "min_dxy_mm": 13.028936247623292,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 2,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.451943629685998
+          },
+          {
+            "controls": 108,
+            "final_dxy_mm": 8.630402172719377,
+            "final_yaw_deg": 4.691436909179172,
+            "first_joint_hit": 108,
+            "id": "2036103225/target_x_p030/24_7102",
+            "min_dxy_mm": 8.630402172719377,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 18,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.691436909179172
+          },
+          {
+            "controls": 13,
+            "final_dxy_mm": 12.93999457303457,
+            "final_yaw_deg": 1.7960590142007327,
+            "first_joint_hit": 13,
+            "id": "2036103225/target_x_p030/96_7102",
+            "min_dxy_mm": 12.93999457303457,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 3,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.7960590142007327
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 51.36984291159233,
+            "final_yaw_deg": 77.8553021785333,
+            "first_joint_hit": null,
+            "id": "2036103226/home/24_7101",
+            "min_dxy_mm": 18.92493255046634,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 78.31866498918856
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 165.09992007877247,
+            "final_yaw_deg": 86.2705451073794,
+            "first_joint_hit": null,
+            "id": "2036103226/home/96_7101",
+            "min_dxy_mm": 51.89278714485464,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 53.04679886342755
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 156.1152423766649,
+            "final_yaw_deg": 144.50608126217702,
+            "first_joint_hit": null,
+            "id": "2036103226/home/24_7102",
+            "min_dxy_mm": 51.89278714485464,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 53.04679886342755
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 115.58854239961553,
+            "final_yaw_deg": 178.05774586668377,
+            "first_joint_hit": null,
+            "id": "2036103226/home/96_7102",
+            "min_dxy_mm": 51.89278714485464,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 53.04679886342755
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 15.637893705881634,
+            "final_yaw_deg": 78.19315818021461,
+            "first_joint_hit": null,
+            "id": "2036103226/target_x_p030/24_7101",
+            "min_dxy_mm": 10.726563571010784,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 85.92841660219109
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 176.74052673635637,
+            "final_yaw_deg": 96.86479628756167,
+            "first_joint_hit": null,
+            "id": "2036103226/target_x_p030/96_7101",
+            "min_dxy_mm": 24.684276107760176,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 50.1275614704937
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 124,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 170,
+          "SUCCESS": 88,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94674,
+          "sha256": "925d9e5e527001782fa53b4bc98b2ea202ecd161e9494d9275416ef8763b22b4"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 270870230,
+        "bytes_rehashed": 270870230,
+        "completed_units": [
+          "2036103226/target_x_p030/24_7102",
+          "2036103226/target_x_p030/96_7102",
+          "2036103227/home/24_7101",
+          "2036103227/home/96_7101",
+          "2036103227/home/24_7102",
+          "2036103227/home/96_7102",
+          "2036103227/target_x_p030/24_7101",
+          "2036103227/target_x_p030/96_7101",
+          "2036103227/target_x_p030/24_7102",
+          "2036103227/target_x_p030/96_7102",
+          "2036103228/home/24_7101",
+          "2036103228/home/96_7101",
+          "2036103228/home/24_7102",
+          "2036103228/home/96_7102",
+          "2036103228/target_x_p030/24_7101",
+          "2036103228/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 11919,
+          "neural_queries": 1992,
+          "physics_steps": 595950
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143251940,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-052",
+          "source_sha256": "e8fa7fae27cc73efd57fe7db93eaa4e9a9d12064c6033e3103fcc4730c5be9f8",
+          "version": 1
+        },
+        "native_commits_digest": "8d5e537177051843d083b14ada0841f907cc0d72afd948b03a7816c870885619",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 44399,
+          "sha256": "97d0584d4647031e221ce338d00bc0a8f3a90c4dc30a5bf13cc0d4d6dfc3cffd"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "2df2374d090aeeb28030b9a412e100925e5c9f502d1e54e8f4a367301d14a1d2"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "b229c13d2b7e262f4941a3eb57cdace90119a838cf3e050f5183e5c72fe6a6b9",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 52,
+        "trace_rows": [
+          {
+            "controls": 1000,
+            "final_dxy_mm": 7.707757225986322,
+            "final_yaw_deg": 90.45290466761443,
+            "first_joint_hit": null,
+            "id": "2036103226/target_x_p030/24_7102",
+            "min_dxy_mm": 7.707757225986322,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 90.45290466761443
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 126.11793215654139,
+            "final_yaw_deg": 157.99862987304817,
+            "first_joint_hit": null,
+            "id": "2036103226/target_x_p030/96_7102",
+            "min_dxy_mm": 27.28569951578053,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 53.04679886342755
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 20.996592996087404,
+            "final_yaw_deg": 52.94702814865555,
+            "first_joint_hit": null,
+            "id": "2036103227/home/24_7101",
+            "min_dxy_mm": 14.786262231527294,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 48.37908661965563
+          },
+          {
+            "controls": 24,
+            "final_dxy_mm": 13.364822597561254,
+            "final_yaw_deg": 2.964459936036773,
+            "first_joint_hit": 24,
+            "id": "2036103227/home/96_7101",
+            "min_dxy_mm": 13.364822597561254,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 4,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.964459936036773
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 143.81517041809386,
+            "final_yaw_deg": 7.1477713129969835,
+            "first_joint_hit": null,
+            "id": "2036103227/home/24_7102",
+            "min_dxy_mm": 54.61852604779657,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.3767450797997
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 163.65626179692464,
+            "final_yaw_deg": 92.95886863150666,
+            "first_joint_hit": null,
+            "id": "2036103227/home/96_7102",
+            "min_dxy_mm": 59.48535535061247,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 47.17154756655747
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 145.57056475721012,
+            "final_yaw_deg": 7.055019182151221,
+            "first_joint_hit": null,
+            "id": "2036103227/target_x_p030/24_7101",
+            "min_dxy_mm": 72.04288270601201,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 33.4083812096354
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 19.678107992127295,
+            "final_yaw_deg": 0.2725222586859379,
+            "first_joint_hit": null,
+            "id": "2036103227/target_x_p030/96_7101",
+            "min_dxy_mm": 8.346991404908731,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 10.54534591657891
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 75.8553616835743,
+            "final_yaw_deg": 41.25301065890175,
+            "first_joint_hit": null,
+            "id": "2036103227/target_x_p030/24_7102",
+            "min_dxy_mm": 75.8553616835743,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 41.25301065890175
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 174.54453369075267,
+            "final_yaw_deg": 87.85210022123529,
+            "first_joint_hit": null,
+            "id": "2036103227/target_x_p030/96_7102",
+            "min_dxy_mm": 80.92748036582748,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 38.80499627616299
+          },
+          {
+            "controls": 672,
+            "final_dxy_mm": 13.698070672820998,
+            "final_yaw_deg": 2.0522659212486425,
+            "first_joint_hit": 672,
+            "id": "2036103228/home/24_7101",
+            "min_dxy_mm": 13.698070672820998,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 112,
+            "success": true,
+            "yaw_at_min_dxy_deg": 2.0522659212486425
+          },
+          {
+            "controls": 75,
+            "final_dxy_mm": 6.83141610801365,
+            "final_yaw_deg": 3.80454946392033,
+            "first_joint_hit": 75,
+            "id": "2036103228/home/96_7101",
+            "min_dxy_mm": 6.83141610801365,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 13,
+            "success": true,
+            "yaw_at_min_dxy_deg": 3.80454946392033
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 26.22473312551731,
+            "final_yaw_deg": 7.373077178556205,
+            "first_joint_hit": null,
+            "id": "2036103228/home/24_7102",
+            "min_dxy_mm": 17.940451504139432,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 15.322507505109993
+          },
+          {
+            "controls": 68,
+            "final_dxy_mm": 3.3956655621962994,
+            "final_yaw_deg": 4.909878531292127,
+            "first_joint_hit": 68,
+            "id": "2036103228/home/96_7102",
+            "min_dxy_mm": 2.4693125533862643,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 12,
+            "success": true,
+            "yaw_at_min_dxy_deg": 5.3568517387188646
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 76.40852021858872,
+            "final_yaw_deg": 16.8475279127182,
+            "first_joint_hit": null,
+            "id": "2036103228/target_x_p030/24_7101",
+            "min_dxy_mm": 9.937520277627396,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 17.257352678292552
+          },
+          {
+            "controls": 80,
+            "final_dxy_mm": 9.830039960148742,
+            "final_yaw_deg": 2.6145671714189116,
+            "first_joint_hit": 80,
+            "id": "2036103228/target_x_p030/96_7101",
+            "min_dxy_mm": 9.476040470672821,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 14,
+            "success": true,
+            "yaw_at_min_dxy_deg": 5.5892633243227205
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 135,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 154,
+          "SUCCESS": 93,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94997,
+          "sha256": "d733c3e866086bfe3f0d50eeb387358992790e2e4b0b2c2054db636909f3c980"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 466681380,
+        "bytes_rehashed": 466681380,
+        "completed_units": [
+          "2036103228/target_x_p030/24_7102",
+          "2036103228/target_x_p030/96_7102",
+          "2036103229/home/24_7101",
+          "2036103229/home/96_7101",
+          "2036103229/home/24_7102",
+          "2036103229/home/96_7102",
+          "2036103229/target_x_p030/24_7101",
+          "2036103229/target_x_p030/96_7101",
+          "2036103229/target_x_p030/24_7102",
+          "2036103229/target_x_p030/96_7102",
+          "2036103230/home/24_7101",
+          "2036103230/home/96_7101",
+          "2036103230/home/24_7102",
+          "2036103230/home/96_7102",
+          "2036103230/target_x_p030/24_7101",
+          "2036103230/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 11153,
+          "neural_queries": 1865,
+          "physics_steps": 557650
+        },
+        "file_count": 188,
+        "files_rehashed": 188,
+        "identity": {
+          "kernel_id": 143264043,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-053",
+          "source_sha256": "f0d55519cebc93d717fe87132349ad78eb0737a41f0421f205cc5c4fc4064540",
+          "version": 1
+        },
+        "native_commits_digest": "369793196f9830bd50593cb681466eba0cd1df16c15f162fc588157f6578af18",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 44903,
+          "sha256": "4143e1291e93e2872ce8b31f0452cb98d09acfb6c4140066401f41f12a31f21e"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "cb921db58ad650760798045990ef7fb38a7e57324826153663fc096c1bef2390"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "252bdd624db40ce1826c62528289898d848df1dfcb3bc9b6bdc4085a9903bfdd",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 53,
+        "trace_rows": [
+          {
+            "controls": 1000,
+            "final_dxy_mm": 34.88261057711001,
+            "final_yaw_deg": 12.94176130472873,
+            "first_joint_hit": null,
+            "id": "2036103228/target_x_p030/24_7102",
+            "min_dxy_mm": 1.8801061787812754,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 21.50641455028735
+          },
+          {
+            "controls": 303,
+            "final_dxy_mm": 13.018216993068918,
+            "final_yaw_deg": 3.8952500769337006,
+            "first_joint_hit": 303,
+            "id": "2036103228/target_x_p030/96_7102",
+            "min_dxy_mm": 11.612850354444966,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 51,
+            "success": true,
+            "yaw_at_min_dxy_deg": 37.10303293539564
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 61.55954345993012,
+            "final_yaw_deg": 131.37062768289226,
+            "first_joint_hit": null,
+            "id": "2036103229/home/24_7101",
+            "min_dxy_mm": 43.21303684643547,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 74.06645540619033
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 72.03546814282524,
+            "final_yaw_deg": 78.5849307475577,
+            "first_joint_hit": null,
+            "id": "2036103229/home/96_7101",
+            "min_dxy_mm": 38.3202692825862,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.67707662677451
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 94.9240764728191,
+            "final_yaw_deg": 113.13954434931054,
+            "first_joint_hit": null,
+            "id": "2036103229/home/24_7102",
+            "min_dxy_mm": 48.5615365932824,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 18.256511258756312
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 30.794093198973165,
+            "final_yaw_deg": 9.726472870048086,
+            "first_joint_hit": null,
+            "id": "2036103229/home/96_7102",
+            "min_dxy_mm": 27.09991936885776,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 19.42073560192669
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 128.33094645578402,
+            "final_yaw_deg": 13.086564882382067,
+            "first_joint_hit": null,
+            "id": "2036103229/target_x_p030/24_7101",
+            "min_dxy_mm": 6.687834224790566,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 35.240529562184605
+          },
+          {
+            "controls": 67,
+            "final_dxy_mm": 14.574681302391564,
+            "final_yaw_deg": 0.8782462229825414,
+            "first_joint_hit": 67,
+            "id": "2036103229/target_x_p030/96_7101",
+            "min_dxy_mm": 14.574681302391564,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 12,
+            "success": true,
+            "yaw_at_min_dxy_deg": 0.8782462229825414
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 19.700914025422364,
+            "final_yaw_deg": 4.010433481461843,
+            "first_joint_hit": null,
+            "id": "2036103229/target_x_p030/24_7102",
+            "min_dxy_mm": 3.5329177452436644,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 22.142186421379893
+          },
+          {
+            "controls": 139,
+            "final_dxy_mm": 6.66045627121157,
+            "final_yaw_deg": 4.891685791349685,
+            "first_joint_hit": 139,
+            "id": "2036103229/target_x_p030/96_7102",
+            "min_dxy_mm": 6.66045627121157,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 24,
+            "success": true,
+            "yaw_at_min_dxy_deg": 4.891685791349685
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 41.74618023065728,
+            "final_yaw_deg": 0.08923426710994353,
+            "first_joint_hit": null,
+            "id": "2036103230/home/24_7101",
+            "min_dxy_mm": 18.877178473162125,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 3.845255200844805
+          },
+          {
+            "controls": 88,
+            "final_dxy_mm": 14.76098696248971,
+            "final_yaw_deg": 1.140800630103908,
+            "first_joint_hit": 88,
+            "id": "2036103230/home/96_7101",
+            "min_dxy_mm": 14.76098696248971,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 15,
+            "success": true,
+            "yaw_at_min_dxy_deg": 1.140800630103908
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 40.03213399877366,
+            "final_yaw_deg": 0.046878315556359997,
+            "first_joint_hit": null,
+            "id": "2036103230/home/24_7102",
+            "min_dxy_mm": 16.527519406371834,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 6.217574483518326
+          },
+          {
+            "controls": 491,
+            "final_dxy_mm": 14.293624105890848,
+            "final_yaw_deg": 2.8920138962516404,
+            "first_joint_hit": 491,
+            "id": "2036103230/home/96_7102",
+            "min_dxy_mm": 11.292307944596208,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 82,
+            "success": true,
+            "yaw_at_min_dxy_deg": 7.72607567966307
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 34.529300130182975,
+            "final_yaw_deg": 5.6004065323493215,
+            "first_joint_hit": null,
+            "id": "2036103230/target_x_p030/24_7101",
+            "min_dxy_mm": 9.784507680382271,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 15.470271719977337
+          },
+          {
+            "controls": 65,
+            "final_dxy_mm": 13.380260414642361,
+            "final_yaw_deg": 1.6086665652571128,
+            "first_joint_hit": 65,
+            "id": "2036103230/target_x_p030/96_7101",
+            "min_dxy_mm": 9.784507680382271,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 11,
+            "success": true,
+            "yaw_at_min_dxy_deg": 15.470271719977337
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 145,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 138,
+          "SUCCESS": 99,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      },
+      {
+        "acceptance": {
+          "bytes": 94731,
+          "sha256": "c84e702d3ae5d1905b1763e20877877862671d404d8bfbcde371ca158c86b6dd"
+        },
+        "archive_members_rehashed": 176,
+        "audit_config": {
+          "bytes": 5058301,
+          "sha256": "f0900b1393f085b7545780e2670965816003787052da2f492f0540320d8c5c36"
+        },
+        "byte_count": 340208962,
+        "bytes_rehashed": 340208962,
+        "completed_units": [
+          "2036103230/target_x_p030/24_7102",
+          "2036103230/target_x_p030/96_7102",
+          "2036103231/home/24_7101",
+          "2036103231/home/96_7101",
+          "2036103231/home/24_7102",
+          "2036103231/home/96_7102",
+          "2036103231/target_x_p030/24_7101",
+          "2036103231/target_x_p030/96_7101",
+          "2036103231/target_x_p030/24_7102",
+          "2036103231/target_x_p030/96_7102",
+          "2036103232/home/24_7101",
+          "2036103232/home/96_7101",
+          "2036103232/home/24_7102",
+          "2036103232/home/96_7102",
+          "2036103232/target_x_p030/24_7101",
+          "2036103232/target_x_p030/96_7101"
+        ],
+        "costs_new": {
+          "controls": 15012,
+          "neural_queries": 2507,
+          "physics_steps": 750600
+        },
+        "file_count": 187,
+        "files_rehashed": 187,
+        "identity": {
+          "kernel_id": 143340787,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-054",
+          "source_sha256": "428fb20dfbf5e863465231d772fbc12a87a5ffec735f09fcb6bf4c6ec6ec61a1",
+          "version": 1
+        },
+        "native_commits_digest": "d0c0c5edc40b5acc9ac18bbcb1b8a1e765128ef0976d840f60dd9d4d27b49c22",
+        "native_semantics_verified": true,
+        "original_scope": {
+          "bytes": 45407,
+          "sha256": "342667b767b70b6a4bb68a0a903a56c2592759576fe032b0cf0bdf6aa565cc14"
+        },
+        "original_terminal": {
+          "bytes": 358,
+          "sha256": "0bbca5d0c29bfed11ed5d5246ab25d590cbe2014b0b961fbe29384572ce186a3"
+        },
+        "provider": {
+          "kernel_id": 144455088,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-043-054-rawaudit-d3df17ca97c1",
+          "source_sha256": "a533a55305e73719c7e931168b6c249ed2f6b3b893ef30d783e8e813b2e2d54c",
+          "version": 1
+        },
+        "raw_files_digest": "d7f63b81caf7d4adee7eef289e77d6743801872d12342a5b320255adf15f2c99",
+        "receipt": {
+          "bytes": 70512,
+          "sha256": "98701e6d37a7a2bdc3fccba7643aefe70a296a7e67dd7ddde65ed8a4191130b0"
+        },
+        "revision": 54,
+        "trace_rows": [
+          {
+            "controls": 1000,
+            "final_dxy_mm": 67.0641363089484,
+            "final_yaw_deg": 51.22333659055889,
+            "first_joint_hit": null,
+            "id": "2036103230/target_x_p030/24_7102",
+            "min_dxy_mm": 9.784507680382271,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 15.470271719977337
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 29.491638919902822,
+            "final_yaw_deg": 8.24416292075431,
+            "first_joint_hit": null,
+            "id": "2036103230/target_x_p030/96_7102",
+            "min_dxy_mm": 9.592471924561725,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 12.671586604977577
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 33.07310860339038,
+            "final_yaw_deg": 14.697741648797985,
+            "first_joint_hit": null,
+            "id": "2036103231/home/24_7101",
+            "min_dxy_mm": 33.06358164490614,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 14.70384626048548
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 69.33244903120838,
+            "final_yaw_deg": 177.0142351824646,
+            "first_joint_hit": null,
+            "id": "2036103231/home/96_7101",
+            "min_dxy_mm": 7.68737804482407,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 130.76678400623365
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 42.35220493712543,
+            "final_yaw_deg": 81.01454925799848,
+            "first_joint_hit": null,
+            "id": "2036103231/home/24_7102",
+            "min_dxy_mm": 21.71044828732653,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 87.1480048154289
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 30.179216500099137,
+            "final_yaw_deg": 67.69111206411453,
+            "first_joint_hit": null,
+            "id": "2036103231/home/96_7102",
+            "min_dxy_mm": 29.77634175449666,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 65.13227793526129
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 193.55279385885635,
+            "final_yaw_deg": 157.29618766773805,
+            "first_joint_hit": null,
+            "id": "2036103231/target_x_p030/24_7101",
+            "min_dxy_mm": 70.53923693038651,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.137346706116496
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 98.99969085979275,
+            "final_yaw_deg": 54.66185710759464,
+            "first_joint_hit": null,
+            "id": "2036103231/target_x_p030/96_7101",
+            "min_dxy_mm": 36.24177121499347,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 92.74538591969359
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 98.38948648335528,
+            "final_yaw_deg": 18.752766310358712,
+            "first_joint_hit": null,
+            "id": "2036103231/target_x_p030/24_7102",
+            "min_dxy_mm": 41.06145914148808,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 5.5249327080300095
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 42.82441313646775,
+            "final_yaw_deg": 110.47018786544658,
+            "first_joint_hit": null,
+            "id": "2036103231/target_x_p030/96_7102",
+            "min_dxy_mm": 31.262540320261543,
+            "orientation_ever": false,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 42.93950787937142
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 61.89828178542313,
+            "final_yaw_deg": 4.935197917161331,
+            "first_joint_hit": null,
+            "id": "2036103232/home/24_7101",
+            "min_dxy_mm": 27.844382219716678,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 34.947286256800396
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 28.90617453012323,
+            "final_yaw_deg": 77.17870832424394,
+            "first_joint_hit": null,
+            "id": "2036103232/home/96_7101",
+            "min_dxy_mm": 6.814811990209345,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 105.29666952484963
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 29.79647469020451,
+            "final_yaw_deg": 4.8134178444233005,
+            "first_joint_hit": null,
+            "id": "2036103232/home/24_7102",
+            "min_dxy_mm": 27.844382219716678,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 34.947286256800396
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 89.90168702535126,
+            "final_yaw_deg": 34.40692879671861,
+            "first_joint_hit": null,
+            "id": "2036103232/home/96_7102",
+            "min_dxy_mm": 26.13113950372577,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": false,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 20.492532589671374
+          },
+          {
+            "controls": 1000,
+            "final_dxy_mm": 80.25713708279739,
+            "final_yaw_deg": 39.30237729603101,
+            "first_joint_hit": null,
+            "id": "2036103232/target_x_p030/24_7101",
+            "min_dxy_mm": 12.715343122387848,
+            "orientation_ever": true,
+            "outcome": "FAILURE",
+            "position_ever": true,
+            "queries": 167,
+            "success": false,
+            "yaw_at_min_dxy_deg": 34.947286256800396
+          },
+          {
+            "controls": 12,
+            "final_dxy_mm": 14.68717567927413,
+            "final_yaw_deg": 1.0131711277733775,
+            "first_joint_hit": 12,
+            "id": "2036103232/target_x_p030/96_7101",
+            "min_dxy_mm": 9.733188156231774,
+            "orientation_ever": true,
+            "outcome": "SUCCESS",
+            "position_ever": true,
+            "queries": 2,
+            "success": true,
+            "yaw_at_min_dxy_deg": 22.579569701983758
+          }
+        ],
+        "worker_summary_counts": {
+          "FAILURE": 160,
+          "INVALID_INITIAL": 0,
+          "NOT_RUN": 122,
+          "SUCCESS": 100,
+          "UNKNOWN_OPEN_NO_REPLAY": 2
+        }
+      }
+    ],
+    "confirmatory_statistics_allowed": false,
+    "contract_sha256": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+    "known_unexecuted": [],
+    "last_accepted": 62,
+    "native_spend_since_029": {
+      "controls": 217772,
+      "neural_queries": 36420,
+      "physics_steps": 10888600
+    },
+    "original_denominator": 384,
+    "outcomes": {
+      "FAILURE": 231,
+      "SUCCESS": 151
+    },
+    "partition": {
+      "accepted": 382,
+      "known_unexecuted": 0,
+      "unknown_no_replay": 2
+    },
+    "restored_collections": [],
+    "status": "ACT_EXECUTABLE_QUEUE_CLOSED_REHASH_VERIFIED",
+    "terminal_receipts": [
+      {
+        "acceptance": {
+          "bytes": 30029,
+          "sha256": "15aac6a3ba67939cf629ff34b70a8e9fda6e4b0e345c515f5e52aa4e8cf94a91"
+        },
+        "identity": {
+          "kernel_id": 142697818,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-029",
+          "source_sha256": "b0bd28ec88d2f2faa94299142eb03febe2728b4c72bdee1dad68c7854d9aee98",
+          "version": 1
+        },
+        "revision": 29
+      },
+      {
+        "acceptance": {
+          "bytes": 29700,
+          "sha256": "55b673114462233aa1c0d70ad2d524c6ab77623d67bcef79631fe718bc929318"
+        },
+        "identity": {
+          "kernel_id": 142704051,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-030",
+          "source_sha256": "a4a3902c4d015a2bde0b35ce0bf80ae6f233fca7e7acffb20e10442488ea4f96",
+          "version": 1
+        },
+        "revision": 30
+      },
+      {
+        "acceptance": {
+          "bytes": 29607,
+          "sha256": "4ff230b807000b0e3c9e9f7b1a21eec80fd4b201e53f421f029e4a49c15b9ec7"
+        },
+        "identity": {
+          "kernel_id": 142865369,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-031",
+          "source_sha256": "d50a63531ad4d903ac7c6e5b81226a995d0d9beae15e77a9500e9733665ce4d0",
+          "version": 1
+        },
+        "revision": 31
+      },
+      {
+        "acceptance": {
+          "bytes": 29817,
+          "sha256": "fc7a16e98ff09706ad9e9e0a316e10609613d176d9da5e74c4ed68bf9025063f"
+        },
+        "identity": {
+          "kernel_id": 143008257,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-032",
+          "source_sha256": "fc89e677350538041b8026476cb87447cdc81202182805d1d1697422a8220e2c",
+          "version": 1
+        },
+        "revision": 32
+      },
+      {
+        "acceptance": {
+          "bytes": 29834,
+          "sha256": "6dcdbe6325c6ef9159cbcbafa3f2a3e407951f6cb4c793885842516c97edb2fe"
+        },
+        "identity": {
+          "kernel_id": 143010962,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-033",
+          "source_sha256": "0da1b1514df06313e0f2074cba5d0af6c37700250ea3bea67e38397ac3980c3e",
+          "version": 1
+        },
+        "revision": 33
+      },
+      {
+        "acceptance": {
+          "bytes": 29829,
+          "sha256": "d3b062ea759dc07fcfef91b2b7c3e15d355309048a938c8b4e4df7e268020641"
+        },
+        "identity": {
+          "kernel_id": 143019635,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-034",
+          "source_sha256": "0c990b5b34c9430a2811ee6bceac319ffdb9cc2a2b5cea788e25460548eb9e32",
+          "version": 1
+        },
+        "revision": 34
+      },
+      {
+        "acceptance": {
+          "bytes": 29561,
+          "sha256": "b383c55eb43a66a78cfd63cf5bbdfb364c021bdc16c084750c7056fe5a59a4d3"
+        },
+        "identity": {
+          "kernel_id": 143023682,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-035",
+          "source_sha256": "e35b81dba1119e84dc8affd29d06a477848d6615944d6b3ed9611bf02e713584",
+          "version": 1
+        },
+        "revision": 35
+      },
+      {
+        "acceptance": {
+          "bytes": 29224,
+          "sha256": "1ea144349bbc777ab08e508be1d2e81ff950e305ace07d06582723f50e5af265"
+        },
+        "identity": {
+          "kernel_id": 143027949,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-036",
+          "source_sha256": "130c4549352888b8eb344dd4a158f98fdc43db6aef2e256ffe8994d7d1591d13",
+          "version": 1
+        },
+        "revision": 36
+      },
+      {
+        "acceptance": {
+          "bytes": 29201,
+          "sha256": "53dcb6819c0b019480c67659817b75a647ad16588d4bb1ceaeb0fee21534226c"
+        },
+        "identity": {
+          "kernel_id": 143031720,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-037",
+          "source_sha256": "2913c9944e7e1eae083f9446d85458bb7e03486f9c56d743e510b4d4ff03e316",
+          "version": 1
+        },
+        "revision": 37
+      },
+      {
+        "acceptance": {
+          "bytes": 29218,
+          "sha256": "ed1431e2402295613846403d95eaddd5d4cd1b1e4ceba9daf216118d53783a02"
+        },
+        "identity": {
+          "kernel_id": 143034627,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-038",
+          "source_sha256": "91c41f3b31c3583f8af1a2408da7e7670e4246644a00b16fb589f96cfbb9ca80",
+          "version": 1
+        },
+        "revision": 38
+      },
+      {
+        "acceptance": {
+          "bytes": 29219,
+          "sha256": "d9e67e363b9b14f0b2c411ba50eab94984091971f0809b21097b56b32f5743b6"
+        },
+        "identity": {
+          "kernel_id": 143038740,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-039",
+          "source_sha256": "e8e39ec002627a5828bf9fe3059fbf008f460ba33c2bd0d0794cdc868a856f12",
+          "version": 1
+        },
+        "revision": 39
+      },
+      {
+        "acceptance": {
+          "bytes": 29243,
+          "sha256": "d0ffd5ac85373e53c20be779a3634c65b36f547abbc6433a6f03d1052fe9ac37"
+        },
+        "identity": {
+          "kernel_id": 143042292,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-040",
+          "source_sha256": "a79beaa954dc076789ea73d9de8628bc9f8ace2daf3f23689793aadc08822b13",
+          "version": 1
+        },
+        "revision": 40
+      },
+      {
+        "acceptance": {
+          "bytes": 29570,
+          "sha256": "34ce2a02d4865f7b6c7f0ff8a3c0dbf166b1eb7d265b3e9880572b3c92fc1572"
+        },
+        "identity": {
+          "kernel_id": 143046918,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-041",
+          "source_sha256": "45cfa1f86b1122f98637fd27e6777cd93ff1261c5336a3b549128265c56317bc",
+          "version": 1
+        },
+        "revision": 41
+      },
+      {
+        "acceptance": {
+          "bytes": 29254,
+          "sha256": "f3a175fb5f7e6f5d7a1f3262a820c8fd191a21917570ba6dc6c8333fbc48d89a"
+        },
+        "identity": {
+          "kernel_id": 143050732,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-042",
+          "source_sha256": "cb4fd2cd341f9b31818fb142b55bee656c4d59bf9a5ce4a69e54be94e9629ccf",
+          "version": 1
+        },
+        "revision": 42
+      },
+      {
+        "acceptance": {
+          "bytes": 29224,
+          "sha256": "847cca3f68fd74279f630550a4b3e8ab0eefe06b23f503c49a1cedf126e568de"
+        },
+        "identity": {
+          "kernel_id": 143060190,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-043",
+          "source_sha256": "d3e430ad16ed14c4478580051a5865cd53e3f48865ea0ec198f73955defbdd2c",
+          "version": 1
+        },
+        "revision": 43
+      },
+      {
+        "acceptance": {
+          "bytes": 29232,
+          "sha256": "8788f7ee987bdafe8dd8c4ecec81358439b688d2c5535b6ac76c202f8e04509d"
+        },
+        "identity": {
+          "kernel_id": 143163625,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-044",
+          "source_sha256": "cda094c43380b602809fe1ad5eecee83f2e86312ce28aef0679b254e47c69ec8",
+          "version": 1
+        },
+        "revision": 44
+      },
+      {
+        "acceptance": {
+          "bytes": 29268,
+          "sha256": "862e3256d84dea3b515488dea898e48d6946cf7e3a90ed70054682cfec44ba2e"
+        },
+        "identity": {
+          "kernel_id": 143166973,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-045",
+          "source_sha256": "5681a9a56b3ee4b2ba7b94ffe822a04b7c8e062df85f20db1b31ced1f465429b",
+          "version": 1
+        },
+        "revision": 45
+      },
+      {
+        "acceptance": {
+          "bytes": 94642,
+          "sha256": "ae87e5d07d25bcb816b24b06bfaa81a0f5af6b9c787311c048479ea25dff433f"
+        },
+        "identity": {
+          "kernel_id": 143173992,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-046",
+          "source_sha256": "9e516b40ff94fbbadefd87f6eaa01a907c01b68462395c5b11974405fb3b3703",
+          "version": 1
+        },
+        "revision": 46
+      },
+      {
+        "acceptance": {
+          "bytes": 94871,
+          "sha256": "9d825541e397907779461a1afc330c7ad562fd038af49514b08ff8cd1351e91b"
+        },
+        "identity": {
+          "kernel_id": 143193700,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-047",
+          "source_sha256": "d4e186ce717440fa51fd168577d81d5717f4d8e889e1b8c6fb5fb5b273b898b6",
+          "version": 1
+        },
+        "revision": 47
+      },
+      {
+        "acceptance": {
+          "bytes": 94641,
+          "sha256": "7e87579956ebc3e36828a72f14dcf7a8b5d543c9afb9b555bb3af640dc9ea246"
+        },
+        "identity": {
+          "kernel_id": 143202721,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-048",
+          "source_sha256": "637423a1d89a92e2bf08095c371a8c48719ea7f3ae02adb608008525571826cf",
+          "version": 1
+        },
+        "revision": 48
+      },
+      {
+        "acceptance": {
+          "bytes": 94670,
+          "sha256": "3ef2dc7ce37886c8b17aa924d02e5c186f28d26d542a109672f400406d07f41e"
+        },
+        "identity": {
+          "kernel_id": 143211915,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-049",
+          "source_sha256": "638a688221ba779ade22682f5d3078c7d045371436f64106d32bb46f9cee9bf9",
+          "version": 1
+        },
+        "revision": 49
+      },
+      {
+        "acceptance": {
+          "bytes": 94676,
+          "sha256": "4610056a1e750b4bf4d4280029c3cc5c6b99b233dbdcbe42f3f8de8fdc82c3ff"
+        },
+        "identity": {
+          "kernel_id": 143224632,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-050",
+          "source_sha256": "f2649a38043079cf03aba4c209d08351444146a79639dbe6317d4730fad352d3",
+          "version": 1
+        },
+        "revision": 50
+      },
+      {
+        "acceptance": {
+          "bytes": 94609,
+          "sha256": "f070b10471b723b7151f42a3d2bc412316a2e73bb448a3308530a30412e7c1e8"
+        },
+        "identity": {
+          "kernel_id": 143235512,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-051",
+          "source_sha256": "b02824e66e159bff51e2bfd38297c4d3d9415f3ca5dd7b45d353b534dcd26684",
+          "version": 1
+        },
+        "revision": 51
+      },
+      {
+        "acceptance": {
+          "bytes": 94674,
+          "sha256": "925d9e5e527001782fa53b4bc98b2ea202ecd161e9494d9275416ef8763b22b4"
+        },
+        "identity": {
+          "kernel_id": 143251940,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-052",
+          "source_sha256": "e8fa7fae27cc73efd57fe7db93eaa4e9a9d12064c6033e3103fcc4730c5be9f8",
+          "version": 1
+        },
+        "revision": 52
+      },
+      {
+        "acceptance": {
+          "bytes": 94997,
+          "sha256": "d733c3e866086bfe3f0d50eeb387358992790e2e4b0b2c2054db636909f3c980"
+        },
+        "identity": {
+          "kernel_id": 143264043,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-053",
+          "source_sha256": "f0d55519cebc93d717fe87132349ad78eb0737a41f0421f205cc5c4fc4064540",
+          "version": 1
+        },
+        "revision": 53
+      },
+      {
+        "acceptance": {
+          "bytes": 94731,
+          "sha256": "c84e702d3ae5d1905b1763e20877877862671d404d8bfbcde371ca158c86b6dd"
+        },
+        "identity": {
+          "kernel_id": 143340787,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-054",
+          "source_sha256": "428fb20dfbf5e863465231d772fbc12a87a5ffec735f09fcb6bf4c6ec6ec61a1",
+          "version": 1
+        },
+        "revision": 54
+      },
+      {
+        "acceptance": {
+          "bytes": 96222,
+          "sha256": "33b61193c160f382ab926f84d57e90747f0d5e704f9d5b244ab248fb58ccf18e"
+        },
+        "identity": {
+          "kernel_id": 143414536,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-055-legacy",
+          "source_sha256": "4645dd8ed9fcb616741829c807f345b136f75816ac0380c6544564e611f9553e",
+          "version": 1
+        },
+        "revision": 55
+      },
+      {
+        "acceptance": {
+          "bytes": 96141,
+          "sha256": "6bffb94916a75de69fde43c9f80b669056a8658f4811a3abc15942a62e92ef7b"
+        },
+        "identity": {
+          "kernel_id": 144163333,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-056",
+          "source_sha256": "695822d2c57b664f0c3fcbf51d184385490baeb1e20c239ed7a95a5b05878693",
+          "version": 1
+        },
+        "revision": 56
+      },
+      {
+        "acceptance": {
+          "bytes": 96136,
+          "sha256": "2d825304ff208eff345513dd5f07a3a3990bdcd523ac5bfd619511a15c5b00ad"
+        },
+        "identity": {
+          "kernel_id": 144182502,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-057",
+          "source_sha256": "d4f2ff0215aa9cb00a36cc07fa034fd83da3f662da8e11f8921cdbf5b67400ac",
+          "version": 1
+        },
+        "revision": 57
+      },
+      {
+        "acceptance": {
+          "bytes": 96124,
+          "sha256": "726cb77dbaa289617108a526b99e7376630d6946dec11fbb84ad0aa6ecadbbe3"
+        },
+        "identity": {
+          "kernel_id": 144209758,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-058",
+          "source_sha256": "edf799b8d95b3d2acf84380fad5415dd2e7afc1a22200da8ea25c01dc9115d77",
+          "version": 1
+        },
+        "revision": 58
+      },
+      {
+        "acceptance": {
+          "bytes": 96523,
+          "sha256": "5b478b2ed76e75c330c2758e2431eec6a6f3600a60f7625dc2a43de02f40a2a1"
+        },
+        "identity": {
+          "kernel_id": 144306723,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-059",
+          "source_sha256": "92e030e37555c7804e97f87e2fac00f080c2b4699e898edf377e02b0b0938213",
+          "version": 1
+        },
+        "revision": 59
+      },
+      {
+        "acceptance": {
+          "bytes": 96142,
+          "sha256": "3969318091db0de03a3d3f148e6db9299b6ccbc6e5456d2c577a72d46566d3c3"
+        },
+        "identity": {
+          "kernel_id": 144317392,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-060",
+          "source_sha256": "4843c3a7d1fdc285f3ce194cbd23f5cbe7ba8d5bdd81659b9f6b032a7fabfbbe",
+          "version": 1
+        },
+        "revision": 60
+      },
+      {
+        "acceptance": {
+          "bytes": 96192,
+          "sha256": "7bb24d4c5358ef3981a1291da56d3577b10b9aa52f28552f3b9edb5346c1a633"
+        },
+        "identity": {
+          "kernel_id": 144429789,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-061",
+          "source_sha256": "313610f76571d39001c0c806e86652c6f64342dcaa2df74aa83fa237519f4a21",
+          "version": 1
+        },
+        "revision": 61
+      },
+      {
+        "acceptance": {
+          "bytes": 63490,
+          "sha256": "0ee1e2da3da1687f5775d1fbebe4007a2c2a73caba69a75482de0289ad4674a5"
+        },
+        "identity": {
+          "kernel_id": 144454117,
+          "provider_status": "COMPLETE",
+          "ref": "lotus30/doastra-act-t4-fp32-native-20261104-062",
+          "source_sha256": "9bc629dc7ca6c9eaf2d509b61274d9c0397ed584af279fad3b1c27961230eaf4",
+          "version": 1
+        },
+        "revision": 62
+      }
+    ],
+    "unknown_no_replay": [
+      "2036103200/home/24_7101",
+      "2036103204/home/24_7101"
+    ]
+  },
+  "confirmatory_statistics_allowed": false,
+  "contract_sha256": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+  "exact_recorded_costs": {
+    "controls": {
+      "missing_episode_ids": [],
+      "recorded_episodes": 382,
+      "recorded_total": 249940
+    },
+    "neural_queries": {
+      "missing_episode_ids": [],
+      "recorded_episodes": 382,
+      "recorded_total": 41799
+    },
+    "physics_steps": {
+      "missing_episode_ids": [],
+      "recorded_episodes": 382,
+      "recorded_total": 12497000
+    }
+  },
+  "experimental_controls": {
+    "incomplete_policy": "No confirmatory interval with UNKNOWN,NOT_RUN,INVALID_INITIAL,missing,duplicate or foreign rows; preserve384 denominator",
+    "max_controls": 1000,
+    "metric_scope": "Pose-reaching success; does not claim ten-control sustained placement. Expert hold10 remains a data qualification criterion.",
+    "paired_initial_state": "Identical native snapshot AND camera pixels within root/condition across four models",
+    "primary_contrast": "target_x_p030 success: mean over two registered optimization seeds of 96 minus24, then mean over48roots",
+    "secondary_contrasts": [
+      "home:96minus24",
+      "dose contrast on shift minus dose contrast on home"
+    ],
+    "serving": {
+      "chunk_size": 16,
+      "executed_prefix": 6,
+      "model_eval_mode": true,
+      "temporal_ensemble": false
+    },
+    "statistical_unit": "root",
+    "success_rule": "FIRST_POSE_REACH_DXY_LE015_YAW_LE5",
+    "training_seed_scope": "Conditional on registered seeds7101 and7102; not population-level training-seed uncertainty"
+  },
+  "groups": {
+    "condition:home": {
+      "accepted_n": 190,
+      "descriptive_success_fraction_accepted": 0.4,
+      "failure": 114,
+      "invalid_initial": 0,
+      "registered_n": 192,
+      "success": 76,
+      "unknown_no_replay": 2
+    },
+    "condition:target_x_p030": {
+      "accepted_n": 192,
+      "descriptive_success_fraction_accepted": 0.390625,
+      "failure": 117,
+      "invalid_initial": 0,
+      "registered_n": 192,
+      "success": 75,
+      "unknown_no_replay": 0
+    },
+    "model:24_7101": {
+      "accepted_n": 94,
+      "descriptive_success_fraction_accepted": 0.2765957446808511,
+      "failure": 68,
+      "invalid_initial": 0,
+      "registered_n": 96,
+      "success": 26,
+      "unknown_no_replay": 2
+    },
+    "model:24_7102": {
+      "accepted_n": 96,
+      "descriptive_success_fraction_accepted": 0.3125,
+      "failure": 66,
+      "invalid_initial": 0,
+      "registered_n": 96,
+      "success": 30,
+      "unknown_no_replay": 0
+    },
+    "model:96_7101": {
+      "accepted_n": 96,
+      "descriptive_success_fraction_accepted": 0.5,
+      "failure": 48,
+      "invalid_initial": 0,
+      "registered_n": 96,
+      "success": 48,
+      "unknown_no_replay": 0
+    },
+    "model:96_7102": {
+      "accepted_n": 96,
+      "descriptive_success_fraction_accepted": 0.4895833333333333,
+      "failure": 49,
+      "invalid_initial": 0,
+      "registered_n": 96,
+      "success": 47,
+      "unknown_no_replay": 0
+    },
+    "model_condition:24_7101/home": {
+      "accepted_n": 46,
+      "descriptive_success_fraction_accepted": 0.2826086956521739,
+      "failure": 33,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 13,
+      "unknown_no_replay": 2
+    },
+    "model_condition:24_7101/target_x_p030": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.2708333333333333,
+      "failure": 35,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 13,
+      "unknown_no_replay": 0
+    },
+    "model_condition:24_7102/home": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.3541666666666667,
+      "failure": 31,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 17,
+      "unknown_no_replay": 0
+    },
+    "model_condition:24_7102/target_x_p030": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.2708333333333333,
+      "failure": 35,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 13,
+      "unknown_no_replay": 0
+    },
+    "model_condition:96_7101/home": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.5208333333333334,
+      "failure": 23,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 25,
+      "unknown_no_replay": 0
+    },
+    "model_condition:96_7101/target_x_p030": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.4791666666666667,
+      "failure": 25,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 23,
+      "unknown_no_replay": 0
+    },
+    "model_condition:96_7102/home": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.4375,
+      "failure": 27,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 21,
+      "unknown_no_replay": 0
+    },
+    "model_condition:96_7102/target_x_p030": {
+      "accepted_n": 48,
+      "descriptive_success_fraction_accepted": 0.5416666666666666,
+      "failure": 22,
+      "invalid_initial": 0,
+      "registered_n": 48,
+      "success": 26,
+      "unknown_no_replay": 0
+    }
+  },
+  "last_accepted": 62,
+  "missing_historical_trajectory_ids": [
+    "2036103200/home/96_7101",
+    "2036103200/home/24_7102",
+    "2036103200/home/96_7102",
+    "2036103200/target_x_p030/24_7101",
+    "2036103200/target_x_p030/96_7101",
+    "2036103200/target_x_p030/24_7102",
+    "2036103200/target_x_p030/96_7102"
+  ],
+  "native_spend_since_029": {
+    "controls": 217772,
+    "neural_queries": 36420,
+    "physics_steps": 10888600
+  },
+  "original_denominator": 384,
+  "outcomes": {
+    "FAILURE": 231,
+    "SUCCESS": 151
+  },
+  "partition": {
+    "accepted": 382,
+    "known_unexecuted": 0,
+    "unknown_no_replay": 2
+  },
+  "qualification_queries": {
+    "known_cumulative_after_last": 188,
+    "scope": "Recorded qualification queries, separate from formal episode neural queries; earlier unrecorded work is not estimated."
+  },
+  "raw48_analysis": {
+    "bytes": 37802,
+    "sha256": "be149f7e6e59829db15f855444ce023cb538165e6bb0638a67b81e83f2e688ed"
+  },
+  "registered_confirmation": "UNAVAILABLE_REQUIRES_ALL_384_VALID_OUTCOMES",
+  "schema": "ACT_FINAL_DESCRIPTIVE_RESULTS_V1",
+  "status": "ALL_EXECUTABLE_ACT_UNITS_ACCEPTED_TWO_ORIGINAL_UNKNOWNS_RETAINED",
+  "unknown_no_replay": [
+    "2036103200/home/24_7101",
+    "2036103204/home/24_7101"
+  ]
+}

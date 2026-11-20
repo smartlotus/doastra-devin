@@ -1,0 +1,43 @@
+{
+ "payload": {
+  "attempts": [
+   {
+    "base_seed": null,
+    "condition": "home",
+    "group": "65070050d38fc6a34f41f87616e111d9bd49ab46a96566339a836bf50afb0ada",
+    "index": 1,
+    "seed": 1,
+    "success": true,
+    "termination": "success"
+   }
+  ],
+  "coverage": {
+   "columns": []
+  },
+  "episodes": [
+   {
+    "frames": 90,
+    "group": "65070050d38fc6a34f41f87616e111d9bd49ab46a96566339a836bf50afb0ada",
+    "id": "65070050d38fc6a34f41",
+    "seed": 1,
+    "trace_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "purpose": "research",
+  "schema": 1,
+  "source": "simulation_expert",
+  "split_seed": 82001,
+  "splits": {
+   "test": [
+    "65070050d38fc6a34f41"
+   ],
+   "train": [
+    "x"
+   ],
+   "validation": []
+  },
+  "stats": {},
+  "stats_from": []
+ },
+ "sha256": "018ecbb80d24f2b6c83b8e8cfab954926b1895ffb5251147f7724d414232a87b"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "ddim25-demo-manifest-v1",
+  "generated_utc": "2026-10-06T05:08:21Z",
+  "files": {
+    "load_ddim25.py": "263f55bf1bdcd9e50f17a33548152bdaff776e79398285b3513c04a63c395d57",
+    "QUALITY_SPEED_TABLE.json": "8343f487fb49dd348f3d25b32f4edd9899247a52a7af24914793d7bda58f37ca",
+    "README.md": "e6faeeb131ab8e2c4e5fa589caf5601944c71de849a4bb90f8506c8f071dec10",
+    "record_failure_videos.py": "(regenerated at build time; source of truth: research/skill_recovery/ddim25_demo.py)",
+    "serving_config.json": "bbaecde9c98eab130ab245d220ab7615062e68e6b04f321812c1e81b2f2b57e7"
+  },
+  "missing_or_pending": [
+    {
+      "item": "failure videos",
+      "status": "RECORDED",
+      "entry": "record_failure_videos.py",
+      "note": "frame bundles (cam_top, stride-10) for failed episodes of the DDIM-25 variant on the dev window; convert to MP4 on demand",
+      "receipt": "runs/rbc_ddim25_videos_20261006/FAILURES.json"
+    },
+    {
+      "item": "bundled checkpoint bytes",
+      "status": "NOT_BUNDLED",
+      "note": "no distributable bytes were ever received for the external checkpoint; serving uses the verified local path"
+    }
+  ],
+  "boundaries": [
+    "the registered 5pp quality gate was NOT passed (shifted macro -6.0pp vs teacher)",
+    "this is NOT parameter compression: weights are the full teacher",
+    "nothing here is a real-robot or real-time-control certificate",
+    "quality is measured on the G04 development window only"
+  ]
+}

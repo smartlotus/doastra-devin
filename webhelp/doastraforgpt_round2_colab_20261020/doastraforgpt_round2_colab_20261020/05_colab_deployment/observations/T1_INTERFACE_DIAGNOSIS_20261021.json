@@ -1,0 +1,45 @@
+{
+  "schema": "doastra.public.T1.interface.diagnosis.v1",
+  "status": "OFFLINE_INTERFACE_CAUSE_BOUNDARY_IDENTIFIED_NOT_CLOUD_FIX",
+  "observed_at_utc": "2026-10-21T12:35:43.078638+00:00",
+  "initial_event": "Actual forced refresh/Contents candidate+active readback PASS",
+  "qualification_event": "Forcedmasterrefresh true, callbackTimeoutExpired, published_readback false/ACKfalse; worker blocked newroots and saved35state",
+  "source_refs": {
+    "reports\\branch1_cont100min_r1_20261021\\issue_access.py": {
+      "sha256": "fc98769e8ee28fa4b8293419b7158bad289e087c8bc1f74a304b665707aa7fd1"
+    },
+    "reports\\branch1_cont100min_r1_20261021\\credential_boundary.py": {
+      "sha256": "1b82a338c5bdca7faba695abbb4f09b50d939a9d8e348950cf687bb0e331c2e1"
+    },
+    "webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\controller_access.py": {
+      "sha256": "9432ff7e06426d56ffb4d2eef6be6d20bf26c26b9afcc78ff2403fedd90f6633"
+    },
+    "scripts\\colab_cli_20261020\\m2_v3\\m2_auth_tick.py": {
+      "sha256": "6bb31598485bc32556e8bf9d981f80207d519a015695f6be17008a69546322fd"
+    },
+    "reports\\smolvla_g1_20261021\\storage.py": {
+      "sha256": "af8d65dc012df8c0337f23ab3ac4cd105a10bd688b39c03069e042298170c15f"
+    }
+  },
+  "B1_publisher_steps": [
+    "Contents candidate upload",
+    "candidate SHA readback",
+    "nested CPUCLI exec runs os.replace fixedslot, inner30s/outer45s",
+    "active slot SHA readback",
+    "ACK upload"
+  ],
+  "observed_failure_layer": "Nested local CLI activation wait TimeoutExpired; missing completed exec history does not prove whether remoteactivation happened",
+  "proven_circular_wait": false,
+  "unmeasured_cause": [
+    "remote kernel busy or websocket stall",
+    "request/network loss",
+    "local CLI subprocess/parent lifecycle interruption"
+  ],
+  "public_contract": "controller_access.tick delegates publisher and returns no-sync/no-new on failed endpoint/hash/active readback; it does not provide remote kernelfree activation by itself",
+  "M2_v3_interface": "Different immutable access_SHA path uploaded/downloaded; selected by complete verified response; no activation kernel exec in m2_auth_tick publisher. B1 failing os.replace RPC not present there",
+  "Smol_interface": "storage.py promotion uses same nested cloudCLIexec RPC family; this alone does not prove samefailure, actual Smol privatepublication succeeded before distinct deployment gate/owner failure",
+  "controller_missing": "B1 PID30284 and Smol43996 missing are separately verified, shared cause UNKNOWN; B1owner owns launcherforensics",
+  "minimal_new_kernel_free_protocol": "Controller uploads immutable access-only candidate and SHA-readback -> offer endpoint/request/path/hash/expiry -> closed-unit worker validates no in-flight/openroot, atomically activates local slot itself -> existing ShortAuth providerprobe -> ACTIVE_VERIFIED receipt. Candidate-only readback is not active/publication PASS",
+  "integration_status": "Proposal only, no frozen sharedsource/model/worker touched, no newVM/daemon",
+  "next": "Versioned owner-safe boundary handoff/local corruption/expiry/closed-root tests, then separately scoped actualVM qualification; never re-run closed B1 job"
+}

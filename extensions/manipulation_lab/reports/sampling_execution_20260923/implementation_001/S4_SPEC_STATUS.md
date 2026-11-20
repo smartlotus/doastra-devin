@@ -1,0 +1,5 @@
+# S4 specification status
+
+The immutable specification at `reports/sampling_validation_20260923/analysis_004/EXPERIMENT_SPEC.json` remains historical evidence of the earlier S4 freeze (spec file SHA-256 `d6b94c5bbdb21dc2fc3d44ddfb06536034849d00be6d8d067cd85675830eba5c`). Its frozen code identity was `581ffe7d4b902ae474d3b773a18dc381e97fcb7ad38f0358f8095d6162ac30b`; the current code identity is `1aa64927c6d798e1f4405303f691a9931e942197b5e7aae3fdaab0e882594d0b`. This implementation changed source files that are part of the training identity, including the branch resource scope, training recovery path, and evaluation/TUI interface. Do not launch an arm using that old identity.
+
+No replacement frozen spec was written in this phase. The new plan requires E2 resource authorization before the seed audit and final freeze. Once that gate is met, create a new version with `resource_scope: manipulation_lab`, current source/runtime hashes, both exact TrainSpecs, identical initial parameter hashes, run paths, budgets, and the required TUI/pause policy. Preserve the old S4 spec unchanged.

@@ -1,0 +1,68 @@
+{
+  "schema": "pi0.hardware-preflight.manifest.v1",
+  "revision": "001",
+  "status": "DATA_BOUND_NOT_TRAINING",
+  "scope": "SCIENCE_NEXT_004",
+  "contract": {
+    "path": "plans/pi0_min_train_20261021/SCIENCE_NEXT_004.json",
+    "sha256": "822d0732d1b0a94cd4351cc9e8ec3119df6f1e9908ea5bfded6782d9997eb648"
+  },
+  "requirements": {
+    "os": "Linux",
+    "python": "3.13",
+    "gpu_model": "A100",
+    "min_gpu_memory_bytes": 42949672960,
+    "precision": "BF16",
+    "min_free_bytes": 75238081998,
+    "min_host_available_bytes": 41875931136,
+    "exclusive_conflict": false,
+    "fresh_access": true,
+    "exact_ticket": true
+  },
+  "frozen_files": [
+    {
+      "path": "plans/pi0_min_train_20261021/SCIENCE_NEXT_004.json",
+      "sha256": "822d0732d1b0a94cd4351cc9e8ec3119df6f1e9908ea5bfded6782d9997eb648"
+    },
+    {
+      "path": "plans/pi0_min_train_20261021/ENVIRONMENT_SOURCE_LOCK.json",
+      "sha256": "6f604e5bdd623bf7da0ede099b2e4ac7a96ae5defe142b89b6c728c2dd523f99"
+    },
+    {
+      "path": "plans/pi0_min_train_20261021/ENVIRONMENT_OVERLAY_R2.json",
+      "sha256": "a5623269d719aa91fa3249d57a64177b04f89e5cb9eb8f9e0ea462d1b0ca1512"
+    },
+    {
+      "path": "plans/pi0_min_train_20261021/SCIENCE_PLATFORM_CASE_005.json",
+      "sha256": "d30a1c9f0a8315cd5d078ce98cc6ff143066fe8e8e6e1e2bb72472dda6153703"
+    },
+    {
+      "path": "plans/pi0_min_train_20261021/SCIENCE_HOST_TEMPLATE_005.json",
+      "sha256": "b4a590e4707a6b41c8034546eb6ec3bfc10ca4a983daa36ccc58f29b61d6963c"
+    }
+  ],
+  "data_binding": {
+    "final_receipt_path": "reports/pi0_min_train_20261021/data_restore_20261025_001/FINAL.json",
+    "case_path": "reports/pi0_min_train_20261021/data_restore_20261025_001/bound/CASE_DATA_BOUND.json",
+    "host_path": "reports/pi0_min_train_20261021/data_restore_20261025_001/bound/HOST_DATA_BOUND.json",
+    "manifest_sha256": "b20b551eadb3f385c5a3a00e83deec553a913a8ce64a2cd8b4f1fb2fb0ed4304",
+    "archive_sha256": "b14f6875a5e195cdf6546db0f694883d021f6fa6bf1f65ec55a8d96c2ed6d5cd",
+    "archive_bytes": 2723082240,
+    "status_semantics": "DATA_BOUND_NOT_TRAINING does not grant execution"
+  },
+  "admission_policy": {
+    "frozen_inputs_pass": true,
+    "live_observation_required": true,
+    "provider_submission": false,
+    "model_construction": false,
+    "optimizer_updates": false
+  },
+  "dependencies": {
+    "lerobot_commit": "8fff0fde7c79f23a93d845d1a50e985de01f8b8a",
+    "transformers_commit": "dcddb970176382c0fcf4521b0c0e6fc15894dfe0",
+    "source_lock_status": "actual_installation_not_run",
+    "overlay": "ENVIRONMENT_OVERLAY_R2",
+    "isolation": "TASK_LOCAL_RESTORED_ENV_ONLY",
+    "shared_environment_mutations": 0
+  }
+}

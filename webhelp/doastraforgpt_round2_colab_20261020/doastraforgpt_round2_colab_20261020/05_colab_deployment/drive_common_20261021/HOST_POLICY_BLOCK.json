@@ -1,0 +1,27 @@
+{
+  "status": "HOST_REJECTED_ACTION_NOT_EXECUTED",
+  "executable": false,
+  "launch_authorized_by_this_record": false,
+  "tool": "exec_command",
+  "returned_reason": "CreateProcess rejected: blocked by policy",
+  "specific_reason": "NOT_PROVIDED",
+  "attempted_effect": "Write B1 launch admission ticket and associated resource-index/source-audit updates",
+  "attempted_targets": ["drive_common_20261021/B1_B2_CPU_QUALIFICATION_001.json", "observations/CLOUD_PUSH_20261021_RESOURCE_INDEX.json", "drive_common_20261021/SOURCE_AUDIT.json"],
+  "command_text": "NOT_RETAINED_IN_CURRENT_CONTEXT; do not reconstruct as an exact original command",
+  "proposed_fields_not_issued": {
+    "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+    "proposed_status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+    "stage_cap_cu": 0.4,
+    "max_cpu": 1,
+    "max_lease_seconds": 2700,
+    "gpu": 0,
+    "native_contract_sha256": "71df9122c0500dbac903bf24ac44619266131fd3235be7e0b21d7b1ed5db06b7",
+    "first_root": 944000,
+    "scope": "One newly frozen Linux first root; not all133 roots or formal training"
+  },
+  "attempted_grant_written": false,
+  "equivalent_action_retried": false,
+  "shared_storage_failure": false,
+  "human20CU_authority_revoked": false,
+  "reentry": "Resolve host rejection through the user/host's normal approval mechanism; then review the original action and fresh inventory, cost, contract, storage and lease checks. This evidence is not a substitute grant."
+}

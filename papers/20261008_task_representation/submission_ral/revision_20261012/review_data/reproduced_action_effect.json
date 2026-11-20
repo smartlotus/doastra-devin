@@ -1,0 +1,62 @@
+{
+  "per_reset": {
+    "20310002": {
+      "n": 558,
+      "rmse": 0.10159931691551849,
+      "zero_rmse": 0.09346820902837194,
+      "mae": 0.0459500908004503,
+      "zero_mae": 0.02983408602129862
+    },
+    "20310003": {
+      "n": 555,
+      "rmse": 0.06692044757673311,
+      "zero_rmse": 0.06946180524463248,
+      "mae": 0.027064540111600123,
+      "zero_mae": 0.013142719412035615
+    },
+    "20310004": {
+      "n": 537,
+      "rmse": 0.028404623914033006,
+      "zero_rmse": 0.08347467675657418,
+      "mae": 0.019011692796678352,
+      "zero_mae": 0.017206458594373024
+    }
+  },
+  "macro_rmse": 0.06564146280209486,
+  "zero_macro_rmse": 0.08213489700985953,
+  "macro_mae": 0.03067544123624293,
+  "zero_macro_mae": 0.020061088009235752,
+  "heldout_corrected_minus_base": -0.002295464277267456,
+  "reading": "offline_action_effect_not_established",
+  "validation_action_comparisons": [
+    {
+      "reset": 20310002,
+      "step": 0,
+      "observed_right_minus_left": 0.008288055658340454,
+      "predicted_right_minus_left": -0.00035916268825531006,
+      "direction": "incorrect_or_predicted_tie"
+    },
+    {
+      "reset": 20310003,
+      "step": 0,
+      "observed_right_minus_left": 0.0,
+      "predicted_right_minus_left": -0.00013996055349707603,
+      "direction": "tie_in_observed_labels"
+    },
+    {
+      "reset": 20310004,
+      "step": 0,
+      "observed_right_minus_left": -0.014185160398483276,
+      "predicted_right_minus_left": -0.0010843724012374878,
+      "direction": "correct"
+    },
+    {
+      "reset": 20310002,
+      "step": 54,
+      "observed_right_minus_left": 0.10208471864461899,
+      "predicted_right_minus_left": -0.0022070729173719883,
+      "direction": "incorrect_or_predicted_tie"
+    }
+  ],
+  "scope": "Saved predictions and supplied paired-record arithmetic;no training rerun or independent confirmation"
+}

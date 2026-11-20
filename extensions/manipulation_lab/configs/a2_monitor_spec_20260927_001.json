@@ -1,0 +1,36 @@
+{
+ "schema_version": "sampling-experiment-spec-v2",
+ "frozen": true,
+ "name": "A2 placement arm (strategy v2 0.38 + approach frames)",
+ "arms": [
+  {
+   "name": "a2_seed879601",
+   "run_path": "runs/training/m1_a2_seed879601_20260927_001"
+  },
+  {
+   "name": "a2_seed879611",
+   "run_path": "runs/training/m1_a2_seed879611_20260927_001"
+  },
+  {
+   "name": "a2_seed879621",
+   "run_path": "runs/training/m1_a2_seed879621_20260927_001"
+  },
+  {
+   "name": "a2_seed879631",
+   "run_path": "runs/training/m1_a2_seed879631_20260927_001"
+  },
+  {
+   "name": "a2_seed879641",
+   "run_path": "runs/training/m1_a2_seed879641_20260927_001"
+  },
+  {
+   "name": "a2_seed879651",
+   "run_path": "runs/training/m1_a2_seed879651_20260927_001"
+  }
+ ],
+ "common_train_spec": {
+  "updates": 10000,
+  "max_seconds": 2700
+ },
+ "experiment_id": "a2-placement-20260927"
+}

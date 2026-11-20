@@ -1,0 +1,89 @@
+{
+  "summary": {
+    "base_6101": {
+      "successes": 14,
+      "n": 20
+    },
+    "softself_6101": {
+      "successes": 13,
+      "n": 20
+    },
+    "hardself_6101": {
+      "successes": 14,
+      "n": 20
+    },
+    "base_6102": {
+      "successes": 11,
+      "n": 20
+    },
+    "softself_6102": {
+      "successes": 11,
+      "n": 20
+    },
+    "hardself_6102": {
+      "successes": 10,
+      "n": 20
+    }
+  },
+  "contrasts": {
+    "softself_6101_minus_base": {
+      "difference_pp": -5.0,
+      "wins": 0,
+      "losses": 1,
+      "pointwise_paired_bootstrap_95_pp": [
+        -15.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0
+    },
+    "hardself_6101_minus_base": {
+      "difference_pp": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "pointwise_paired_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0
+    },
+    "softself_6102_minus_base": {
+      "difference_pp": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "pointwise_paired_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0
+    },
+    "hardself_6102_minus_base": {
+      "difference_pp": -5.0,
+      "wins": 0,
+      "losses": 1,
+      "pointwise_paired_bootstrap_95_pp": [
+        -15.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0
+    }
+  },
+  "coverage": {
+    "softself": {
+      "base_failed_pairs": 15,
+      "failed_pairs_with_no_intervention": 13,
+      "failed_pairs_with_intervention": 2,
+      "rescued_failures": 0,
+      "lost_successes": 1,
+      "all_pairs_with_no_intervention": 34
+    },
+    "hardself": {
+      "base_failed_pairs": 15,
+      "failed_pairs_with_no_intervention": 12,
+      "failed_pairs_with_intervention": 3,
+      "rescued_failures": 0,
+      "lost_successes": 1,
+      "all_pairs_with_no_intervention": 34
+    }
+  },
+  "scope": "120 prospective reset outcomes conditional on two retained heads; separate from original and known-state studies; [0,0] empirical interval is not equivalence"
+}

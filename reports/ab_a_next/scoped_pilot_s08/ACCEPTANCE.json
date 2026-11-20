@@ -1,0 +1,139 @@
+{
+  "status": "CPU_AUDIT_DURABLE_ARCHIVE_ACCEPTED",
+  "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+  "receipt": {
+    "schema": "cloud-direct-write-v1",
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s08",
+      "kernel_id": 145437894,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+      "source_sha256": "44c2ee000c3d7945628c73b6112ca999505c2246fab63d904da197638764823c",
+      "automatic_replay": false,
+      "compact_names": [
+        "COMPUTE.json"
+      ],
+      "archive": {
+        "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s08_e5ca2d611f3b90fb.tar.gz",
+        "bytes": 13922934,
+        "sha256": "e5ca2d611f3b90fb0c01c57536c07dc7b48ab4f2e4a34c1f222d30ca62798e5c"
+      }
+    },
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "archive": {
+      "bytes": 13922934,
+      "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s08_e5ca2d611f3b90fb.tar.gz",
+      "sha256": "e5ca2d611f3b90fb0c01c57536c07dc7b48ab4f2e4a34c1f222d30ca62798e5c",
+      "files": [
+        {
+          "bytes": 39870,
+          "name": "INPUTS.json",
+          "sha256": "3f6a05660b54945b228b3feab702060c5b01a2dbc5acb7051e776715655571b8"
+        },
+        {
+          "bytes": 182340,
+          "name": "SOURCES.xz",
+          "sha256": "df0f2be01eeb117f49c5df0e592f395f4e0ce462c4a983a17751223df1c2460d"
+        },
+        {
+          "bytes": 11484,
+          "name": "scoped_throughput_cloud.py",
+          "sha256": "9c9db37dca8d315f67c06102d8fb85b8e5d49c2cda9f9a12b3185a98e8cb6c6f"
+        },
+        {
+          "bytes": 23812,
+          "name": "THROUGHPUT_RESULT.json",
+          "sha256": "d6ad6b7e02b177e04848c62bd72485a8584c99e58f2cb325a43e8cda7213bea8"
+        },
+        {
+          "bytes": 13707844,
+          "name": "PROCESS.tar.gz",
+          "sha256": "eb852723cde34b7d3add1ffcbbff9668f101a5d3d86a97354c8d454922cef440"
+        },
+        {
+          "bytes": 11151,
+          "name": "PROCESS_MANIFEST.json",
+          "sha256": "a804d8856f25178620eac6850caf39630f51fb178a98a80de080debdd2468ddd"
+        },
+        {
+          "bytes": 838,
+          "name": "COMPUTE.json",
+          "sha256": "0b16dc20ff6ce1d329afbb53080108bfa57531f6257eb4acd6d11c05fb016ea4"
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 844,
+          "sha256": "6f32c89afc49c45efd231e62ab0e4cbcdd3fa8f2137475bc2eb1a4f003ed9e7c"
+        }
+      ]
+    },
+    "uploaded": {
+      "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s08_e5ca2d611f3b90fb.tar.gz",
+      "bytes": 13922934,
+      "sha256": "e5ca2d611f3b90fb0c01c57536c07dc7b48ab4f2e4a34c1f222d30ca62798e5c",
+      "file_id": "15cO4V8oW2q-5Dw6I6FfiovBqnaNlD2At",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "intended_file_id": "15cO4V8oW2q-5Dw6I6FfiovBqnaNlD2At",
+    "compact_results": [
+      {
+        "bytes": 838,
+        "name": "COMPUTE.json",
+        "sha256": "0b16dc20ff6ce1d329afbb53080108bfa57531f6257eb4acd6d11c05fb016ea4"
+      }
+    ],
+    "status": "FULL_BYTE_SHA256_PASS",
+    "automatic_replay": false,
+    "provider_mutations": 1,
+    "scientific_calls": 0
+  },
+  "publisher": {
+    "github_run": 43928581008,
+    "head": "cf82d9aac49cc77114fd355120f2ef37912f32c4",
+    "branch": "codex/ab-a-next-transfer-a1_1794853493346669200"
+  },
+  "audit_compute": {
+    "active_seconds": 356.13494713600005,
+    "archive": {
+      "bytes": 13922934,
+      "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s08_e5ca2d611f3b90fb.tar.gz",
+      "sha256": "e5ca2d611f3b90fb0c01c57536c07dc7b48ab4f2e4a34c1f222d30ca62798e5c"
+    },
+    "automatic_replay": false,
+    "budget": {
+      "binding": "eacc8c325910c44f308f4b34e67b9b4d28d3f08c256050bd0094ced3fc584b92",
+      "counts": {
+        "active_queries": 987,
+        "branch_controls": 5262,
+        "capture_controls": 638,
+        "controls": 5900,
+        "optimizer_updates": 0,
+        "physics_steps": 295000,
+        "renders": 5914,
+        "resets": 8,
+        "restores": 6,
+        "shadow_queries": 0
+      },
+      "pending": null,
+      "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08"
+    },
+    "completed_sources": [
+      "ab_a_next_a2_scoped_pilot_20261116_s08"
+    ],
+    "durable_accepted": false,
+    "engineering_only": false,
+    "error": null,
+    "formal_A2_execution_enabled": true,
+    "new_Y_labels": 6,
+    "pins_sha256": "3f6a05660b54945b228b3feab702060c5b01a2dbc5acb7051e776715655571b8",
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s08",
+    "source_sha256": "9c9db37dca8d315f67c06102d8fb85b8e5d49c2cda9f9a12b3185a98e8cb6c6f",
+    "status": "GPU_SCIENTIFIC_COMPUTED_DURABLE_UPLOAD_PENDING"
+  },
+  "scientific_acceptance": false,
+  "automatic_replay": false,
+  "local_archive_download": false,
+  "temporary_secret_removed": true
+}

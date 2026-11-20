@@ -1,0 +1,18 @@
+{
+  "schema": "n4-cohort-crossing-v1",
+  "source_campaign": "runs/student_campaign_20260910_095428_89133ce2",
+  "source_n3": "runs/n3_learning_calibration",
+  "cohorts": [[0, 1], [2, 3], [4, 5]],
+  "train_seeds": [2101, 2102],
+  "updates": 1000,
+  "eval_seed_base": 83000,
+  "eval_count": 40,
+  "mode": "act_a0",
+  "cpu_workers": 2,
+  "gpu_workers": 1,
+  "total_active_hours": 8,
+  "train_hours": 2,
+  "eval_hours": 0.5,
+  "max_steps": 1000,
+  "auto_n5": false
+}

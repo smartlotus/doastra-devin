@@ -1,0 +1,201 @@
+{
+  "created_utc": "2026-09-22T06:10:09.854371+00:00",
+  "scope": "Local planning consistency, paths, arithmetic, stored asset-audit checks, and inspected source hashes. Not implementation, literature novelty, full trace integrity or experiment acceptance.",
+  "verdict": "PASS",
+  "check_count": 48,
+  "local_links_checked": 17,
+  "checks": [
+    {
+      "check": "design_not_launchable",
+      "pass": true
+    },
+    {
+      "check": "no_formal_authorization",
+      "pass": true
+    },
+    {
+      "check": "audit_counts",
+      "pass": true
+    },
+    {
+      "check": "seventeen_nodes",
+      "pass": true
+    },
+    {
+      "check": "source_gates_agree",
+      "pass": true
+    },
+    {
+      "check": "34_sampled_traces",
+      "pass": true
+    },
+    {
+      "check": "sampled_traces_verified",
+      "pass": true
+    },
+    {
+      "check": "act_source_records",
+      "pass": true
+    },
+    {
+      "check": "act_source_valid",
+      "pass": true
+    },
+    {
+      "check": "act_source_successes",
+      "pass": true
+    },
+    {
+      "check": "diffusion_source_records",
+      "pass": true
+    },
+    {
+      "check": "diffusion_source_valid",
+      "pass": true
+    },
+    {
+      "check": "diffusion_source_successes",
+      "pass": true
+    },
+    {
+      "check": "B_formal_960",
+      "pass": true
+    },
+    {
+      "check": "B_formal_96_batches",
+      "pass": true
+    },
+    {
+      "check": "B_probe_960_requests",
+      "pass": true
+    },
+    {
+      "check": "B_rehearsal_40",
+      "pass": true
+    },
+    {
+      "check": "B_gpu_caps",
+      "pass": true
+    },
+    {
+      "check": "A_shadow_600",
+      "pass": true
+    },
+    {
+      "check": "A_shadow_split",
+      "pass": true
+    },
+    {
+      "check": "binomial_zero_error_59_needed",
+      "pass": true
+    },
+    {
+      "check": "quantile_19_minimum",
+      "pass": true
+    },
+    {
+      "check": "checkpoint_exists:runs/n5_dose_response/train_d24_3101/checkpoints/step_001000",
+      "pass": true
+    },
+    {
+      "check": "checkpoint_exists:runs/n5_dose_response/train_d24_3102/checkpoints/step_001000",
+      "pass": true
+    },
+    {
+      "check": "checkpoint_exists:runs/n8b_replicate_4000u_b10/train_b_d24_4301_r4000/checkpoints/step_004000",
+      "pass": true
+    },
+    {
+      "check": "checkpoint_exists:runs/n8b_replicate_4000u_b10/train_b_d24_4302_r4000/checkpoints/step_004000",
+      "pass": true
+    },
+    {
+      "check": "inspected_source_unchanged:src/spatial/backend.py",
+      "pass": true
+    },
+    {
+      "check": "inspected_source_unchanged:scripts/n6c_batched_eval.py",
+      "pass": true
+    },
+    {
+      "check": "inspected_source_unchanged:configs/n9_spatial_response.json",
+      "pass": true
+    },
+    {
+      "check": "inspected_source_unchanged:reports/final_review_20260917/FINAL_REVIEW_AND_NEXT_PLAN.md",
+      "pass": true
+    },
+    {
+      "check": "inspected_source_unchanged:reports/post_n8_closure_v2_20260921/CELL_COMPLETENESS.csv",
+      "pass": true
+    },
+    {
+      "check": "local_link:PROJECT_A_FAILURE_CALIBRATION.md:EXECUTOR_CONTRACT.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:PROJECT_A_FAILURE_CALIBRATION.md:EXECUTION_SPEC.json",
+      "pass": true
+    },
+    {
+      "check": "local_link:PROJECT_A_FAILURE_CALIBRATION.md:LITERATURE_AND_NOVELTY.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:PROJECT_B_STOCHASTIC_EVALUATION.md:EXECUTOR_CONTRACT.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:PROJECT_B_STOCHASTIC_EVALUATION.md:EXECUTION_SPEC.json",
+      "pass": true
+    },
+    {
+      "check": "local_link:PROJECT_B_STOCHASTIC_EVALUATION.md:LITERATURE_AND_NOVELTY.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:PROJECT_A_FAILURE_CALIBRATION.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:PROJECT_B_STOCHASTIC_EVALUATION.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:LITERATURE_AND_NOVELTY.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:ASSET_AUDIT.json",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:audit_assets.py",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:EXECUTOR_CONTRACT.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:EXECUTION_SPEC.json",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:PLAN_VERIFICATION.json",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:../../reports/final_review_20260917/FINAL_REVIEW_AND_NEXT_PLAN.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:../../reports/post_n8_closure_v2_20260921/INDEX.md",
+      "pass": true
+    },
+    {
+      "check": "local_link:README.md:../20260921_n9_spatial_design/SPATIAL_EXPERIMENT_PLAN.md",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "doastra.public.stage.closeout.v1",
+  "status": "CAN_C4_GATE_FAILED_INDEPENDENT_START_DRIFT_EXIT0_PERSISTED_RELEASED",
+  "observed_at_utc": "2026-10-21T11:39:12.408474+00:00",
+  "endpoint": "m-s-kkb-usc1c1-3ikm3ua2ra0px",
+  "native_status": "C1_PREREQUISITE_CLOSED_FAILED_OR_UNKNOWN",
+  "error": "Independent calibration start drift",
+  "completed": [
+    "G2_SIX_STATE_RGB_SAMPLES",
+    "CANONICAL_START_REPEATABLE",
+    "x_negative"
+  ],
+  "cloud_confirmed": [
+    "G2_SIX_STATE_RGB_SAMPLES",
+    "CANONICAL_START_REPEATABLE",
+    "x_negative"
+  ],
+  "controls_completed": 1,
+  "controls_registered": 14,
+  "remaining_controls_NOT_RUN": 13,
+  "physics_confirmed": 25,
+  "render_confirmed": 34,
+  "confirmed_transactions": 1321,
+  "pending_native_transaction": null,
+  "action_alignment": "UNQUALIFIED",
+  "student": "NOT_MEASURED",
+  "archive_bytes": 3758080,
+  "archive_sha256": "b5fe977b96e1eab707ca5c92a58d895000635a643e315a338acd64ce3d5e3ddc",
+  "raw_members": 86,
+  "provider_tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+  "provider_file_id": "11qA66fYor6wMRgJfv4YiaDYvv8k_RfX1",
+  "allocation_epoch": 1792581730.0068252,
+  "release_confirmation_epoch": 1792582156.8068578,
+  "lease_seconds": 426.8000326156616,
+  "client_wait_past_hard_seconds": 0.0,
+  "own_CU": "UNKNOWN_SHARED_ACCOUNT",
+  "phase_baseline_preserved": 194.84158770278182,
+  "old_failure_and_costs_preserved": true,
+  "native_replay_authorized": false,
+  "refs": {
+    "CLOUD_NATIVE_RESULT.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/CLOUD_NATIVE_RESULT.json",
+      "sha256": "6cec7b0f857d8bba45813682118a4f1125e3bb1a9d9136bc0d75db197ebad9fa"
+    },
+    "RAW_FINAL_VERIFICATION.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/RAW_FINAL_VERIFICATION.json",
+      "sha256": "afdd97f86e95c30a9b0e3d64335a073776f865cd85a594c9ed66caa829690b27"
+    },
+    "CLOUD_final_DRIVE_RECEIPT.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/CLOUD_final_DRIVE_RECEIPT.json",
+      "sha256": "d7892fba89550517db83e246174a13239058156bdf59761e411dd2624eb417a3"
+    },
+    "RELEASE_COMMAND.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/RELEASE_COMMAND.json",
+      "sha256": "b2bf8c517ebf823fd0d98d509748571621ab8fbfef203879d856abd48e5262d5"
+    },
+    "POST_RELEASE_INVENTORY.json": {
+      "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1/POST_RELEASE_INVENTORY.json",
+      "sha256": "99036f644a378d241393bc186bb44fc4b201bf4cfbaadc8102af1955b9233130"
+    }
+  },
+  "public_verification_scope": "Read owner original receipts/full-member audit; independent current official account absence checked, no raw native replay",
+  "official_resource_sample": {
+    "observed_epoch": 1792582527.087286,
+    "balance_CU": 194.83371280745692,
+    "account_rate_CUh": 0,
+    "assignments": []
+  }
+}

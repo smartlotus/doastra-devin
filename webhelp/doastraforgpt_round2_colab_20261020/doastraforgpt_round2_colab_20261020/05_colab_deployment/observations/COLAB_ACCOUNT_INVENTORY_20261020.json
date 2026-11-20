@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-10-20T14:56:13.179627+00:00",
+  "status": "LIVE_CLI_ASSIGNMENT_INVENTORY_ONE_CPU_NO_GPU",
+  "active_vm_count": 1,
+  "active_cpu_vms": 1,
+  "active_gpu_vms": 0,
+  "assignments": [
+    {
+      "endpoint": "m-s-kkb-euw4b1-4dykhbnde8j9",
+      "hardware": "CPU",
+      "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "session": "pusht-mainline-collect-cpu-20261020",
+      "purpose": "Mainline fresh PushT demonstration collection",
+      "ownership_source": "runs/pusht_round2_20261020_v1/MANIFEST.json plus .ops mainline section",
+      "job_progress_scope": "Not independently polled by deployment chat; session inventory confirms allocated VM only"
+    }
+  ],
+  "own_t4_released": true,
+  "other_machine_controlled": false
+}

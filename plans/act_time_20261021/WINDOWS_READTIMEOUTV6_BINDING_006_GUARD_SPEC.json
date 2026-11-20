@@ -1,0 +1,28 @@
+{
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_time_20261021\\local_attempt006_windows",
+  "controller_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\scripts\\colab_maintenance_20261021\\execution\\b1_windows_v2\\act_read_entry_v6.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\act_time_20261021\\WINDOWS_READTIMEOUTV6_BINDING_006.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\resource_tickets\\ACT_WINDOWS_READTIMEOUT_V6_T4_20261022_006.json"
+  ],
+  "closeout_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\scripts\\colab_maintenance_20261021\\execution\\b1_windows_v2\\act_read_entry_v6.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\act_time_20261021\\WINDOWS_READTIMEOUTV6_BINDING_006.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\resource_tickets\\ACT_WINDOWS_READTIMEOUT_V6_T4_20261022_006.json",
+    "--closeout"
+  ],
+  "cwd": "C:\\Users\\28389\\Desktop\\doastraforgpt",
+  "credential_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_time_20261021\\local_private006_windows\\access_initial.json",
+  "stop_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\act_time_20261021\\local_attempt006_windows\\STOP",
+  "safety_reserve_seconds": 300,
+  "stop_grace_seconds": 10,
+  "closeout_timeout_seconds": 120
+}

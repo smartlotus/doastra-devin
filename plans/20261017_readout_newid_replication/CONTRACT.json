@@ -1,0 +1,2289 @@
+{
+  "schema": "limited-source-newid-readout-replication-v1",
+  "scope": "Limited-source new-ID pool replication; historical local overlap unresolved, not independent confirmation",
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; Astra finite-source replication adjudication2026-10-17",
+  "execution_enabled": true,
+  "training_allowed": false,
+  "teacher_queries": 0,
+  "feature_reextraction": false,
+  "local_independence_status": "LOCAL_OVERLAP_UNRESOLVED",
+  "teacher_training_overlap": "UNKNOWN",
+  "no_unseen_physical_state_claim": true,
+  "root_ids": [
+    20500001,
+    20500002,
+    20500003,
+    20500004,
+    20500005,
+    20500006,
+    20500007,
+    20500008,
+    20500009,
+    20500010,
+    20500011,
+    20500012,
+    20500013,
+    20500014,
+    20500015,
+    20500016,
+    20500017,
+    20500018,
+    20500019,
+    20500020,
+    20500021,
+    20500022,
+    20500023,
+    20500024,
+    20500025,
+    20500026,
+    20500027,
+    20500028,
+    20500029,
+    20500030,
+    20500031,
+    20500032,
+    20500033,
+    20500034,
+    20500035,
+    20500036,
+    20500037,
+    20500038,
+    20500039,
+    20500040
+  ],
+  "models": [
+    {
+      "origin": "task",
+      "kind": "GAP",
+      "seed": 6101,
+      "name": "task_GAP_seed6101"
+    },
+    {
+      "origin": "task",
+      "kind": "GAP",
+      "seed": 6102,
+      "name": "task_GAP_seed6102"
+    },
+    {
+      "origin": "task",
+      "kind": "spatial",
+      "seed": 6101,
+      "name": "task_spatial_seed6101"
+    },
+    {
+      "origin": "task",
+      "kind": "spatial",
+      "seed": 6102,
+      "name": "task_spatial_seed6102"
+    }
+  ],
+  "unit_order": [
+    {
+      "id": "20500001|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500001
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500001|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500001
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500001|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500001
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500001|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500001
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500002|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500002
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500002|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500002
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500002|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500002
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500002|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500002
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500003|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500003
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500003|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500003
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500003|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500003
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500003|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500003
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500004|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500004
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500004|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500004
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500004|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500004
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500004|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500004
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500005|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500005
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500005|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500005
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500005|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500005
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500005|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500005
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500006|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500006
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500006|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500006
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500006|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500006
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500006|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500006
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500007|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500007
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500007|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500007
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500007|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500007
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500007|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500007
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500008|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500008
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500008|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500008
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500008|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500008
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500008|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500008
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500009|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500009
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500009|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500009
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500009|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500009
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500009|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500009
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500010|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500010
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500010|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500010
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500010|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500010
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500010|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500010
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500011|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500011
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500011|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500011
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500011|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500011
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500011|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500011
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500012|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500012
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500012|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500012
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500012|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500012
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500012|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500012
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500013|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500013
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500013|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500013
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500013|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500013
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500013|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500013
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500014|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500014
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500014|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500014
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500014|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500014
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500014|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500014
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500015|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500015
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500015|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500015
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500015|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500015
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500015|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500015
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500016|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500016
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500016|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500016
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500016|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500016
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500016|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500016
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500017|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500017
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500017|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500017
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500017|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500017
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500017|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500017
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500018|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500018
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500018|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500018
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500018|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500018
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500018|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500018
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500019|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500019
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500019|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500019
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500019|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500019
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500019|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500019
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500020|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500020
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500020|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500020
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500020|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500020
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500020|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500020
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500021|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500021
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500021|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500021
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500021|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500021
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500021|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500021
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500022|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500022
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500022|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500022
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500022|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500022
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500022|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500022
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500023|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500023
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500023|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500023
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500023|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500023
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500023|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500023
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500024|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500024
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500024|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500024
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500024|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500024
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500024|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500024
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500025|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500025
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500025|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500025
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500025|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500025
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500025|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500025
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500026|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500026
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500026|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500026
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500026|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500026
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500026|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500026
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500027|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500027
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500027|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500027
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500027|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500027
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500027|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500027
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500028|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500028
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500028|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500028
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500028|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500028
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500028|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500028
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500029|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500029
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500029|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500029
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500029|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500029
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500029|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500029
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500030|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500030
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500030|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500030
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500030|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500030
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500030|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500030
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500031|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500031
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500031|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500031
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500031|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500031
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500031|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500031
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500032|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500032
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500032|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500032
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500032|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500032
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500032|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500032
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500033|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500033
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500033|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500033
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500033|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500033
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500033|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500033
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500034|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500034
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500034|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500034
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500034|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500034
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500034|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500034
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500035|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500035
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500035|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500035
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500035|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500035
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500035|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500035
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500036|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500036
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500036|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500036
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500036|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500036
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500036|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500036
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500037|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500037
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500037|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500037
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500037|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500037
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500037|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500037
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500038|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500038
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500038|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500038
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500038|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500038
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500038|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500038
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500039|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500039
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500039|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500039
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500039|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500039
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500039|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500039
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500040|task_GAP_seed6101",
+      "reset": {
+        "seed": 20500040
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6101,
+        "name": "task_GAP_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500040|task_GAP_seed6102",
+      "reset": {
+        "seed": 20500040
+      },
+      "model": {
+        "origin": "task",
+        "kind": "GAP",
+        "seed": 6102,
+        "name": "task_GAP_seed6102"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500040|task_spatial_seed6101",
+      "reset": {
+        "seed": 20500040
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6101,
+        "name": "task_spatial_seed6101"
+      },
+      "actions_cap": 1000
+    },
+    {
+      "id": "20500040|task_spatial_seed6102",
+      "reset": {
+        "seed": 20500040
+      },
+      "model": {
+        "origin": "task",
+        "kind": "spatial",
+        "seed": 6102,
+        "name": "task_spatial_seed6102"
+      },
+      "actions_cap": 1000
+    }
+  ],
+  "stage_caps_s": {
+    "preparation": 1200,
+    "evaluation": 4800
+  },
+  "total_activity_s": 6000,
+  "persistent_bytes": 2147483648,
+  "free_floor_bytes": 1073741824,
+  "simultaneous_temp_reserve_bytes": 33554432,
+  "counter_caps": {
+    "attempts": 160,
+    "actions": 160000,
+    "queries": 26720,
+    "physics": 8000000,
+    "renders": 320640
+  },
+  "source_manifest": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\action_stats_6101.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\action_stats_6102.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\config.json": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\encoder.safetensors": "7350d8eab0cd36ecf9a6897d40b374ae6acc0cc49900fbbb6cdf4a47c92d20f7",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\features.json": "96d1a83431d82e6fa8299d47804739f179d0e2e92a8abfa92e1fd589a83663fc",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\head_6101.safetensors": "301e656bdaee6dba661cafecc235f3d610cf4917bf3bbd8e85d77f7f8931f261",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\head_6102.safetensors": "e1c6f16b7a99c3adc2980daa9ae893c0510cf02642e9a577e9cb992efc0a492a",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\head_config_6101.json": "1b2416716a90eb21ced64a5866a87ade744befb740ddbca9bc256f4726814b62",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\head_config_6102.json": "a09f70d35a2df3dfd4e9e874f9fb3f15015ba0c4f81ad4336302dbaef35c2fa6",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\policy_postprocessor.json": "3efed8e9bf3bf2d77d090a4ea2d278ea806f8ec07d90922ddcd30824510e6927",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\policy_postprocessor_step_0_unnormalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\policy_preprocessor.json": "aaf87d7915b08ff410b12b73242c3d2a8c5dd89660deed2c6dd0b069bedc2f60",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\data\\standalone_fte_20261017\\policy_preprocessor_step_3_normalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_recovery_audit_20261017\\BACKBONE_ASSET_MANIFEST.json": "66873f32d6f14f3b39679ee7be30d707adf7df84d223986181182331cf931e6e",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_recovery_audit_20261017\\NUMERICAL_IDENTITY.json": "7537fdcf434f32e0a9b9714a004f5a54e8a7f00f26816f87bf5bdb9e629cab4d",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_recovery_audit_20261017\\verified_backbones\\random42001.safetensors": "ad149a70f092ffea8e586f338b415344675b4e669d7b65dd1613682cf7edc2d5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_recovery_audit_20261017\\verified_backbones\\task.safetensors": "8fd0583a071249a3194b198d1a44f35b9b166f754b470d7d6e22f1069596f65c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\__init__.py": "5c328ee3345b50d404e83b61034eac9a721b1b1d3bc97d3e72f6030786677419",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\completion_probe.py": "c549ff403fc75e273fda85d3d4dd12f80eb8f163c47362dcfd4b756a9f6826f7",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\correction.py": "f6bdd1694af152bf268c90adb15c33eaa1ad71c767344ddb9720abb5c88eb37f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\cycle.py": "5c7e3f5c9522bbf9a2970d7107bb2568b3fdfe089c1eb4f9e299bd8fc16a9b80",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\d_cycle.py": "2aebe2bf0041f8d9da21697d731b8b950fc43ff5e94f1c72498ee975131722f5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\e2.py": "e41c1f2511417f0eb718ce0e07f0538b7ebacf92cd0bff70d54e8fa8cad21ee0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\recovery_validation.py": "c2ea674cef447901229771095aa615ecac712875b23554c3729220fe3c12ac55",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\fte_followup\\replication.py": "8fa3969e049deb39e656a4bf71e0fa51fc34a3c115f1f0765cf805e566d3df59",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_endpoint_eval_20261017.py": "478b117c89ab7a1492018d8161b5fd7962fb92da6c7f3e08107d10007b331af8",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_full_cost_20261017.py": "27060bd58678fc8f3703a5e18499e69bfc198a5a378201409479a0bbbbb5889d",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_recovery_20261017.py": "4a0620a68ae7a8a67e39eb1f3356b8fa6921b9029e7847e3094febc1054cd775",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_recovery_controls_20261017.py": "6a5b7b172d4708c83fc7f44af5e9e2740df603a67ba7481c96150a40ec1b24d1",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\__init__.py": "7561ea7c5f78c3eda3a43460352c89032939384a7c59b5f98d4ba850fbff47d1",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\common.py": "93c6ea4f1f935dc06c5e55e6401043adfaa0fefbc70a25526b4d31ad1ec1ee91",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\cycle_control.py": "40df78abd6c12d9ec3e2238ffe2ab5d27a3612d529723de3c66c4988b8808f88",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\ddim25_demo.py": "fa30bab3affc2bb3dd1e65f2e72bd978a5458dec0f77c7d580da5027a75ac371",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\deployment_fit.py": "fa0447b3e730c0635cd38ae8fe23bd3ffb20d2e19c395b64c8948c25644f6804",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\fte_chain.py": "4fbe319cd5b60e40c425fa5e202e27742beea978406398ad65c71c617e04a2a0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\probe.py": "d8ec01ea957bd2318a172a2c1da8ce2d17fa7ce80db3e6b15d38fa0170de0a5a",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\relabel.py": "66c500072f59a7d5d94b81f0d1191ff4ce4d44bba59d4c7ada42b2e8d95135f3",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\spatial_student.py": "63454dea4ca8e9a0f4095970493438a03bcdab0cdb8fdf4acc26fb79cb1c67aa",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\teacher_rollouts.py": "3284cf33e2d86f87384600dbebc36e2af8838fdf734434b4ec6d477ae172622b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\train.py": "31b297b2d85340d4315ad6e0a20803afc2f8bd89e99b0c7334f2bea69d90ab19",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\skill_recovery\\truth_state_diagnostic.py": "c2176085e4dee4f57f2efe4b985d9a9b02d03565724609982058bc24895cad53",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\CONTRACT_FROZEN.json": "672331019e345479e252042fccb258cc6baaffe2a140b02f6a2840976ab5ab5f",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6101\\CHECKPOINT.json": "4be3830e946e95371fc026eb50e0280d4ad74ee4f97038ecc4d172500a2dfbcf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6101\\checkpoints\\checkpoint_03000.pt": "34561bf49f8e2b2a8faf79e70db0e21cad94fe90ead84a833dc02b2452756e36",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6102\\CHECKPOINT.json": "0d7e43926e1a47347dc1a47161be2418842832f966519accc1991dc92335cb63",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_GAP_seed6102\\checkpoints\\checkpoint_03000.pt": "e3b7634fa05c50bbadb34b95b1cb8a543fcf2ab59262565a0cfed301b1c22951",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6101\\CHECKPOINT.json": "f666eb19141f5be6ff197f2555115526c5833227e287498cd90a4a487e10d2be",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6101\\checkpoints\\checkpoint_03000.pt": "fd35de55d8983b587ad517b45e29953110e8e25cf00a606c4ad126ed3700e1f0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6102\\CHECKPOINT.json": "f95f7fdedf75e4c930ec3078797689c50b036fb9401781ddc7ff5e049c85de5e",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\random42001_spatial_seed6102\\checkpoints\\checkpoint_03000.pt": "ae4b3d79a4bd84e58542fdc6832a39a2edc49857b7a42b0e625d6dde3803dd79",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6101\\CHECKPOINT.json": "272c451d971f07a522fb73a7c7c8029d855d2b23e4e173afcd9e2d374b393ed8",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6101\\checkpoints\\checkpoint_03000.pt": "f8d1880cd167ffbb2f547f67998e8d7b84942b1b5045ff7ecf4cecebb7757b48",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6102\\CHECKPOINT.json": "96391217bc5398cc98fa157bb370d8ba60bdb73a92645e2399a155760300d4bc",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_GAP_seed6102\\checkpoints\\checkpoint_03000.pt": "398acf57460c5e39d5c873ccbf3754cffadf0042a1397e5257ab3ee2f4328282",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6101\\CHECKPOINT.json": "5bb9bd0c788cd964c2793eecb121800143b9b9f18008416320a4435b09fa4ae0",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6101\\checkpoints\\checkpoint_03000.pt": "d9b6b9abcc6223cb60bc0c8ed8901325d3d0cb3fb5e2b7e6916614c5a4e6ed6b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6102\\CHECKPOINT.json": "3e434743658611fd4f51239d062c65ca636218f34932baf48c26dc027fd01d43",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\readout_formal_pilot_20261017\\models\\task_spatial_seed6102\\checkpoints\\checkpoint_03000.pt": "6f51d22eb3ed4e11560643d18f39e6f2784c6e1c0090e5137d8e85ac1b05fd7e",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\scripts\\run.ps1": "02e910d6c7150d9bf70778d65309222d68dba825e25acf8bc090e8d3e333ef0b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\core.py": "ea1ef564059d2648794e83ce7f359583536135406715bd1975f96a8c9f91ab37",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\runtime.py": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\lerobot\\policies\\diffusion\\modeling_diffusion.py": "3692491e0306bb505465c4ac76de3cce6e4a0ff5cd900b26b4c4c1e3ab7261a4",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\scene.xml": "afea80878c8a687d20d07c30c13ce85e4354eaac4671fd7f589a6b7f04a1bc45",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100.xml": "2b951b1930d6334150bebb2948003168ebd60ad21294c235f28f1c6b973439b3",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100_leader.xml": "8ccdc8af86e9897f84eb89b191897428e53b8632f9ea39ef853f87e4b1223a33",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\test_env.xml": "af63a6339e59e523bb507c0a6abff77a17a2e0bf6c7b1f61d832eaeb144c3412",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\diag_joystick.py": "d8e4a3466fa43cd882c7e56497c9cad4ee27737928a91abb85d7a5e0754ff758",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_servo.py": "7b5a75e5caae991e3ada4c2c7652c34de61f184663e989085e30d28ad1feb805",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_human_ee.py": "3835a110ffcd4033ac2a3115898d28c33d817a39975b99218018294f67dc0818",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_human_servo.py": "596120571caaf24eb7651e745fa7b619fcc3facd13712a67a0afd40b4c38a8a5",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\eval_policies.py": "1ba0d170c1ce8a1b73678c0cd8a163211730a676db302ac788613e2465fea58a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\gpu_check.py": "c4efd8fc7c0ad4de8ce348dab345ce6cf4ad8b9fa78f946e71d440f26ecd158f",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\helper.py": "01bf678a259f85c222bb70e60753f5858eee628bc9d4013008c31d255e0a8d59",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\infer.py": "bd44dd2aaf5211bd503ac6ed922c99ef9ca8203a5f799772ba7eac44fa60dc50",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\joystick_test.py": "470d648eaa22ffef4a9bd69933248fb12443673e919dc8d715ad36f66fcb1b9c",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\label_rewards.py": "df2c85c15ebb19e8211a1beeabd92cc7c1d8988afaf49965b2bddf5132bf08b7",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\make_eval_report.py": "c076f8016c0d7972cd07c092d47c922789a669ede80ee8471c40210acb6b1d34",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\probe_policies.py": "bbd607cec9b79191447f09f3b1cecac46fb6ef51041d594c74c3cd8cc23a0ff6",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\shift_episode_col.py": "71bb22687bcabb580fe6b5436ab8c62379e719f54058053935ec1f8c0c4a63ba",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\smoke_test.py": "b554458b0b18d16b570d1f23a488fc528173e87629255753dea9c50d41f535f1",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\train.py": "65e9574fb09dc9a6cda4a3e4949a8799593733447bf22c1af981e773ca676a46",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\view_env.py": "09310cf0f6edb2f9c4a6c7b8678f852a545d4e66bceaeb6c5147fd626d3580f6",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\readout_newid_replication_20261017.py": "73b5d04b38762972c9ecf219a5f3103dfed1157637139403f889b0cb7233f4cd",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_newid_replication_20261017\\test_config.py": "7e88dc8039234c394bdce8eb23f6f00e71bbb9d6e486dd7002daf33791d19de5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_confirmation_design_20261017\\CONTRACT_DRAFT_v2.json": "3998d0323ee1d6ba239ec80c14d15f01ba83399e0364f00925ee372eb9c84bd7",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_confirmation_design_20261017\\SUPPLEMENT.md": "69d05d5019e2440cffeda3c9cc79c4d79e5c615ef63e913737d7b6ba15cee780",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\readout_confirmation_design_20261017\\CANDIDATE_IDS_v2.json": "28bf79c97d2073d324790ac101b99596694a54752cc673de534b690ceca515ac"
+  },
+  "initial_rule": "first formal reset records full fingerprint, finite and initial-success; same-root resets exact-match; no replacement; invalid or alias prevents registered inference",
+  "invalid_policy": "zero actions/queries, retain qualified-invalid reset evidence for all four fixed endpoints; other roots descriptive only",
+  "initial_success": "invalid under historical original predicate; no zero-step legal success",
+  "action_contract": "unchanged rollout.trajectory H6,1000step,dxy<=.015 AND yaw<=5 after control",
+  "statistics": {
+    "per_seed": true,
+    "roots_shared": true,
+    "root_bootstrap_seed": 7311,
+    "root_bootstrap_draws": 10000,
+    "one_sided_exact_mcnemar": true,
+    "holm_family_alpha": 0.05,
+    "both_seeds_positive_and_reject_required": true
+  },
+  "engineering": "reuse unchanged counted backend/server and trajectory; zero new engineering episodes",
+  "old_runs_closed": true,
+  "pause_semantics": "episode-boundary only, committed units skipped, unknown attempts never replayed",
+  "historical_costs": "separate immutable prior evidence; metadata first pass timing UNKNOWN, external wall upper264s, not refunded or invented as measured debit",
+  "created_utc": "2026-10-17T06:52:00.243400+00:00"
+}

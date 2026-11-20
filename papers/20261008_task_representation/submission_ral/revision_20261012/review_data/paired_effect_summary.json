@@ -1,0 +1,536 @@
+{
+  "contract_digest": "701518147f21ce21c938493e3e622eab86a7ef47b149faa9b74f2de0e6f9bcb6",
+  "reading": {
+    "reading": "offline_paired_difference_not_established",
+    "informative_contexts": 6,
+    "informative_resets": 3,
+    "true_differences": [
+      0.014196574687957764,
+      0.06716273725032806,
+      0.37378933280706406,
+      0.29499825462698936,
+      -0.23776847124099731,
+      -0.21190854907035828
+    ],
+    "metrics": {
+      "pointwise": {
+        "pair_difference_rmse": 0.22738525949279867,
+        "correct_informative_signs": 3,
+        "predicted_differences": [
+          -0.008331909775733948,
+          -0.009194768965244293,
+          -0.01403971016407013,
+          0.0035864096134901047,
+          -0.0408269464969635,
+          -0.039374083280563354
+        ]
+      },
+      "differential": {
+        "pair_difference_rmse": 0.21658481610178815,
+        "correct_informative_signs": 3,
+        "predicted_differences": [
+          -0.027627766132354736,
+          -0.0326639860868454,
+          -0.04570552706718445,
+          0.0005907304584980011,
+          -0.1720784604549408,
+          -0.15925553441047668
+        ]
+      }
+    },
+    "sufficient_informative_contexts": true
+  },
+  "fit_diagnosis": {
+    "pointwise": {
+      "train": {
+        "n": 32,
+        "informative": 23,
+        "correct": 20,
+        "rmse": 0.07131362041830269
+      },
+      "validation": {
+        "n": 6,
+        "informative": 6,
+        "correct": 3,
+        "rmse": 0.22738528526774024
+      }
+    },
+    "differential": {
+      "train": {
+        "n": 32,
+        "informative": 23,
+        "correct": 23,
+        "rmse": 0.006960299358474249
+      },
+      "validation": {
+        "n": 6,
+        "informative": 6,
+        "correct": 3,
+        "rmse": 0.21658481553641665
+      }
+    }
+  },
+  "fit_records": {
+    "pointwise": [
+      {
+        "cell_id": "20310002_6101_36",
+        "training": false,
+        "true_difference": 0.014196574687957764,
+        "prediction": -0.008331924676895142
+      },
+      {
+        "cell_id": "20310002_6102_30",
+        "training": false,
+        "true_difference": 0.06716273725032806,
+        "prediction": -0.009194787591695786
+      },
+      {
+        "cell_id": "20310003_6101_24",
+        "training": false,
+        "true_difference": 0.37378933280706406,
+        "prediction": -0.014039739966392517
+      },
+      {
+        "cell_id": "20310003_6102_24",
+        "training": false,
+        "true_difference": 0.29499825462698936,
+        "prediction": 0.0035864152014255524
+      },
+      {
+        "cell_id": "20310004_6101_6",
+        "training": false,
+        "true_difference": -0.23776847124099731,
+        "prediction": -0.04082682728767395
+      },
+      {
+        "cell_id": "20310004_6102_6",
+        "training": false,
+        "true_difference": -0.21190854907035828,
+        "prediction": -0.039374083280563354
+      },
+      {
+        "cell_id": "20310005_6101_36",
+        "training": true,
+        "true_difference": 0.22405841946601868,
+        "prediction": 0.16241301596164703
+      },
+      {
+        "cell_id": "20310005_6102_36",
+        "training": true,
+        "true_difference": 0.27914687991142273,
+        "prediction": 0.25508660078048706
+      },
+      {
+        "cell_id": "20310006_6101_6",
+        "training": true,
+        "true_difference": 0.007226406596601009,
+        "prediction": 0.0009945202618837357
+      },
+      {
+        "cell_id": "20310006_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.0008601122535765171
+      },
+      {
+        "cell_id": "20310007_6101_120",
+        "training": true,
+        "true_difference": 0.07919551618397236,
+        "prediction": 0.04201317951083183
+      },
+      {
+        "cell_id": "20310007_6102_66",
+        "training": true,
+        "true_difference": -0.08995367400348186,
+        "prediction": -0.07900083996355534
+      },
+      {
+        "cell_id": "20310008_6101_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 7.266132161021233e-05
+      },
+      {
+        "cell_id": "20310008_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 4.953751340508461e-05
+      },
+      {
+        "cell_id": "20310009_6101_24",
+        "training": true,
+        "true_difference": -0.07232502102851868,
+        "prediction": -0.02056831121444702
+      },
+      {
+        "cell_id": "20310009_6102_60",
+        "training": true,
+        "true_difference": -0.03692758083343506,
+        "prediction": -0.009668275713920593
+      },
+      {
+        "cell_id": "20310013_6101_78",
+        "training": true,
+        "true_difference": 0.11632591485977173,
+        "prediction": 0.05276070535182953
+      },
+      {
+        "cell_id": "20310013_6102_150",
+        "training": true,
+        "true_difference": 0.03817284107208252,
+        "prediction": 0.009215593338012695
+      },
+      {
+        "cell_id": "20310014_6101_6",
+        "training": true,
+        "true_difference": -0.29650965332984924,
+        "prediction": -0.04001361131668091
+      },
+      {
+        "cell_id": "20310014_6102_18",
+        "training": true,
+        "true_difference": -0.07026208937168121,
+        "prediction": -0.05690518021583557
+      },
+      {
+        "cell_id": "20310015_6101_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 6.382353603839874e-06
+      },
+      {
+        "cell_id": "20310015_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 5.1519833505153656e-05
+      },
+      {
+        "cell_id": "20310016_6101_18",
+        "training": true,
+        "true_difference": -0.07023298740386963,
+        "prediction": -0.0047602057456970215
+      },
+      {
+        "cell_id": "20310016_6102_18",
+        "training": true,
+        "true_difference": -0.0834483802318573,
+        "prediction": -0.007722347974777222
+      },
+      {
+        "cell_id": "20310018_6101_48",
+        "training": true,
+        "true_difference": 0.01543492078781128,
+        "prediction": -0.0008940994739532471
+      },
+      {
+        "cell_id": "20310018_6102_48",
+        "training": true,
+        "true_difference": 0.15397172421216965,
+        "prediction": 0.0009116083383560181
+      },
+      {
+        "cell_id": "20310019_6101_18",
+        "training": true,
+        "true_difference": -0.13961040414869785,
+        "prediction": -0.008434053510427475
+      },
+      {
+        "cell_id": "20310019_6102_48",
+        "training": true,
+        "true_difference": 0.12802867591381073,
+        "prediction": 0.020776763558387756
+      },
+      {
+        "cell_id": "20310022_6101_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": -0.000127528328448534
+      },
+      {
+        "cell_id": "20310022_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": -7.236120291054249e-05
+      },
+      {
+        "cell_id": "20310024_6101_54",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": -0.00043723825365304947
+      },
+      {
+        "cell_id": "20310024_6102_114",
+        "training": true,
+        "true_difference": 0.16770640015602112,
+        "prediction": 0.045663028955459595
+      },
+      {
+        "cell_id": "20310025_6101_66",
+        "training": true,
+        "true_difference": 0.02143678069114685,
+        "prediction": -0.0017289817333221436
+      },
+      {
+        "cell_id": "20310025_6102_54",
+        "training": true,
+        "true_difference": 0.08950479328632355,
+        "prediction": 0.030619174242019653
+      },
+      {
+        "cell_id": "20310026_6101_24",
+        "training": true,
+        "true_difference": 0.006299234926700592,
+        "prediction": -0.0015917867422103882
+      },
+      {
+        "cell_id": "20310026_6102_66",
+        "training": true,
+        "true_difference": -0.030475519597530365,
+        "prediction": -0.0110885389149189
+      },
+      {
+        "cell_id": "20310027_6101_48",
+        "training": true,
+        "true_difference": 0.03335213661193848,
+        "prediction": 0.005296275019645691
+      },
+      {
+        "cell_id": "20310027_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": -0.0001261802390217781
+      }
+    ],
+    "differential": [
+      {
+        "cell_id": "20310002_6101_36",
+        "training": false,
+        "true_difference": 0.014196574687957764,
+        "prediction": -0.02762782573699951
+      },
+      {
+        "cell_id": "20310002_6102_30",
+        "training": false,
+        "true_difference": 0.06716273725032806,
+        "prediction": -0.032664015889167786
+      },
+      {
+        "cell_id": "20310003_6101_24",
+        "training": false,
+        "true_difference": 0.37378933280706406,
+        "prediction": -0.04570554196834564
+      },
+      {
+        "cell_id": "20310003_6102_24",
+        "training": false,
+        "true_difference": 0.29499825462698936,
+        "prediction": 0.0005907528102397919
+      },
+      {
+        "cell_id": "20310004_6101_6",
+        "training": false,
+        "true_difference": -0.23776847124099731,
+        "prediction": -0.17207854986190796
+      },
+      {
+        "cell_id": "20310004_6102_6",
+        "training": false,
+        "true_difference": -0.21190854907035828,
+        "prediction": -0.15925553441047668
+      },
+      {
+        "cell_id": "20310005_6101_36",
+        "training": true,
+        "true_difference": 0.22405841946601868,
+        "prediction": 0.22829556465148926
+      },
+      {
+        "cell_id": "20310005_6102_36",
+        "training": true,
+        "true_difference": 0.27914687991142273,
+        "prediction": 0.2830272316932678
+      },
+      {
+        "cell_id": "20310006_6101_6",
+        "training": true,
+        "true_difference": 0.007226406596601009,
+        "prediction": 0.006751425098627806
+      },
+      {
+        "cell_id": "20310006_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.0005233692936599255
+      },
+      {
+        "cell_id": "20310007_6101_120",
+        "training": true,
+        "true_difference": 0.07919551618397236,
+        "prediction": 0.07788528129458427
+      },
+      {
+        "cell_id": "20310007_6102_66",
+        "training": true,
+        "true_difference": -0.08995367400348186,
+        "prediction": -0.08557118102908134
+      },
+      {
+        "cell_id": "20310008_6101_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.00015837093815207481
+      },
+      {
+        "cell_id": "20310008_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.00016715005040168762
+      },
+      {
+        "cell_id": "20310009_6101_24",
+        "training": true,
+        "true_difference": -0.07232502102851868,
+        "prediction": -0.07144229114055634
+      },
+      {
+        "cell_id": "20310009_6102_60",
+        "training": true,
+        "true_difference": -0.03692758083343506,
+        "prediction": -0.03883454203605652
+      },
+      {
+        "cell_id": "20310013_6101_78",
+        "training": true,
+        "true_difference": 0.11632591485977173,
+        "prediction": 0.11733269691467285
+      },
+      {
+        "cell_id": "20310013_6102_150",
+        "training": true,
+        "true_difference": 0.03817284107208252,
+        "prediction": 0.03790789842605591
+      },
+      {
+        "cell_id": "20310014_6101_6",
+        "training": true,
+        "true_difference": -0.29650965332984924,
+        "prediction": -0.26578351855278015
+      },
+      {
+        "cell_id": "20310014_6102_18",
+        "training": true,
+        "true_difference": -0.07026208937168121,
+        "prediction": -0.07323470711708069
+      },
+      {
+        "cell_id": "20310015_6101_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 4.1851773858070374e-05
+      },
+      {
+        "cell_id": "20310015_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.00012752972543239594
+      },
+      {
+        "cell_id": "20310016_6101_18",
+        "training": true,
+        "true_difference": -0.07023298740386963,
+        "prediction": -0.0705314427614212
+      },
+      {
+        "cell_id": "20310016_6102_18",
+        "training": true,
+        "true_difference": -0.0834483802318573,
+        "prediction": -0.08316296339035034
+      },
+      {
+        "cell_id": "20310018_6101_48",
+        "training": true,
+        "true_difference": 0.01543492078781128,
+        "prediction": 0.012387394905090332
+      },
+      {
+        "cell_id": "20310018_6102_48",
+        "training": true,
+        "true_difference": 0.15397172421216965,
+        "prediction": 0.13432173430919647
+      },
+      {
+        "cell_id": "20310019_6101_18",
+        "training": true,
+        "true_difference": -0.13961040414869785,
+        "prediction": -0.1314733326435089
+      },
+      {
+        "cell_id": "20310019_6102_48",
+        "training": true,
+        "true_difference": 0.12802867591381073,
+        "prediction": 0.12901583313941956
+      },
+      {
+        "cell_id": "20310022_6101_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.0002816691994667053
+      },
+      {
+        "cell_id": "20310022_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 0.00021357834339141846
+      },
+      {
+        "cell_id": "20310024_6101_54",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": -0.0006359382532536983
+      },
+      {
+        "cell_id": "20310024_6102_114",
+        "training": true,
+        "true_difference": 0.16770640015602112,
+        "prediction": 0.16307982802391052
+      },
+      {
+        "cell_id": "20310025_6101_66",
+        "training": true,
+        "true_difference": 0.02143678069114685,
+        "prediction": 0.014390140771865845
+      },
+      {
+        "cell_id": "20310025_6102_54",
+        "training": true,
+        "true_difference": 0.08950479328632355,
+        "prediction": 0.08895285427570343
+      },
+      {
+        "cell_id": "20310026_6101_24",
+        "training": true,
+        "true_difference": 0.006299234926700592,
+        "prediction": 0.00605405867099762
+      },
+      {
+        "cell_id": "20310026_6102_66",
+        "training": true,
+        "true_difference": -0.030475519597530365,
+        "prediction": -0.0288875550031662
+      },
+      {
+        "cell_id": "20310027_6101_48",
+        "training": true,
+        "true_difference": 0.03335213661193848,
+        "prediction": 0.03306344151496887
+      },
+      {
+        "cell_id": "20310027_6102_6",
+        "training": true,
+        "true_difference": 0.0,
+        "prediction": 5.746213719248772e-05
+      }
+    ]
+  },
+  "scope": "fixed offline paired-action comparison; no actor update or closed-loop deployment"
+}

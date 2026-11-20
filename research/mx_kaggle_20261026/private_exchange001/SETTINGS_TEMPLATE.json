@@ -1,0 +1,28 @@
+{
+  "note": "UNBOUND TEMPLATE: root must freeze actual owner/profile/paths/hashes; not launchable",
+  "preparation": "/tmp/mx-owned/preparation",
+  "preparation_seconds": 1800,
+  "provider_wall_seconds": null,
+  "wall_seconds": null,
+  "publication_seconds": null,
+  "stop_grace_seconds": null,
+  "configuration_directory": "/tmp/mx-owned/config",
+  "control": "/tmp/mx-owned/control",
+  "run_root": "/tmp/mx-owned/run",
+  "access_path": "/tmp/mx-owned/private/access.json",
+  "exchange_base": "/tmp/mx-owned/private/exchange",
+  "public_result": "/kaggle/working/MX_FINAL.json",
+  "bootstrap_path": null,
+  "bootstrap_sha256": null,
+  "overlay_manifest_sha256": null,
+  "endpoint": null,
+  "logical_base": null,
+  "boot_id": null,
+  "job_profile": {
+    "exchange_timeout_seconds": null,
+    "save_reserve_seconds": null,
+    "worst_case_safe_boundary_seconds": null,
+    "next_unit_validity_seconds": {"initial": null, "checkpoint": null, "episode": null, "save": null},
+    "storage": {"max_output_bytes": null, "min_free_bytes": null, "checkpoint_reserve_bytes": null}
+  }
+}

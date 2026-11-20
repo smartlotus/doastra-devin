@@ -1,0 +1,74 @@
+{
+  "valid_records": 4200,
+  "primary_episodes": 480,
+  "contrasts": [
+    {
+      "study": "F3",
+      "model": "6101",
+      "h6_success": 18,
+      "h1_success": 3,
+      "difference_pp": -37.5,
+      "ci95_pp": [
+        -55.00000000000001,
+        -20.0
+      ],
+      "lost": 16,
+      "lost_categories": {
+        "neither_reached": 10,
+        "position_only": 2,
+        "yaw_only": 4
+      }
+    },
+    {
+      "study": "F3",
+      "model": "6102",
+      "h6_success": 21,
+      "h1_success": 6,
+      "difference_pp": -37.5,
+      "ci95_pp": [
+        -55.00000000000001,
+        -20.0
+      ],
+      "lost": 17,
+      "lost_categories": {
+        "neither_reached": 12,
+        "position_only": 2,
+        "yaw_only": 3
+      }
+    },
+    {
+      "study": "Step4",
+      "model": "6101",
+      "h6_success": 20,
+      "h1_success": 5,
+      "difference_pp": -37.5,
+      "ci95_pp": [
+        -57.49999999999999,
+        -17.5
+      ],
+      "lost": 18,
+      "lost_categories": {
+        "neither_reached": 13,
+        "yaw_only": 2,
+        "both_unsynchronized": 1,
+        "position_only": 2
+      }
+    },
+    {
+      "study": "Step4",
+      "model": "6102",
+      "h6_success": 0,
+      "h1_success": 0,
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "lost": 0,
+      "lost_categories": {}
+    }
+  ],
+  "lost_successes": 51,
+  "neither_among_lost": 35,
+  "scope": "Supplied event-level numerical reproduction; original NPZ geometry audit is separate."
+}

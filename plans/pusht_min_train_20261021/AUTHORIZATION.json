@@ -1,0 +1,28 @@
+{
+  "authority": "DIRECT_HUMAN_R0_CANCEL_ARTIFICIAL_TIME_CU_CAPS_AND_PARALLEL_MINIMAL_LOOPS",
+  "source_thread": "01a15d04-fa0b-77f2-96f1-9310ae8e1785",
+  "human_messages": [
+    "01a15ede-c5a0-7551-ac81-dd5beeb4baa3",
+    "01a15edf-8748-7bd3-bcbb-ec34f313eb46"
+  ],
+  "actual_human_text_read": true,
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "request_day_cutoff": "NOT_APPLICABLE",
+  "workload": {
+    "reference_optimizer": 3,
+    "replay_optimizer": 1,
+    "total_optimizer": 4,
+    "ACT_microbatches_per_update": 4,
+    "training_forward": 16,
+    "checkpoint_step": 2,
+    "replay_step": 3
+  },
+  "parallel_without_waiting_Smol": true,
+  "do_not_touch_old_UNKNOWN_CPU": true,
+  "do_not_reopen_old32_or_closed_runs": true,
+  "no_purchase": true,
+  "provider_actual_constraints_retained": true,
+  "verified_at_utc": "2026-10-21T14:50:23.676180+00:00"
+}

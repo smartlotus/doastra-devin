@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "protocol": "spatial-gpt-v2-expert",
+  "source_root": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace",
+  "max_steps": 1000,
+  "tau": 0.8,
+  "retries": 2,
+  "gpu_wait_minutes": 30,
+  "baseline": {
+    "seed_base": 31000,
+    "count": 20,
+    "repeats": 3,
+    "hours": 12
+  },
+  "scan": {
+    "seed_base": 32000,
+    "count": 20,
+    "repeats": 1,
+    "hours": 96
+  },
+  "mechanism": {
+    "seed_base": 32000,
+    "count": 20,
+    "repeats": 1,
+    "hours": 12
+  },
+  "confirmation": {
+    "seed_base": 33000,
+    "count": 100,
+    "repeats": 1,
+    "hours": 96,
+    "max_conditions": 7
+  },
+  "confirmation_selection": "nearest_tau_per_kind_axis_including_home",
+  "budget_mode": "stop_at_budget",
+  "device": "cuda",
+  "data_manifest": null,
+  "allowed_demo_sources": [
+    "simulation_expert"
+  ],
+  "run_training": false,
+  "run_hardware": false,
+  "expert_collection": "C:\\Users\\28389\\Desktop\\doastraforgpt\\configs\\expert_collection.json"
+}

@@ -1,0 +1,31 @@
+{
+  "kernel_ref": null,
+  "nonce": null,
+  "home": "/tmp/mx-owned",
+  "logical_base": null,
+  "total_seconds": 4800,
+  "provider_cap_verified": null,
+  "provider_cap_seconds": null,
+  "quota_receipt": null,
+  "source_input_receipt": null,
+  "private_input_receipt": null,
+  "bootstrap_path": null,
+  "bootstrap_sha256": null,
+  "settings_template": {
+    "preparation": "/tmp/mx-owned/preparation",
+    "preparation_seconds": 1800,
+    "provider_wall_seconds": 4800,
+    "wall_seconds": null,
+    "publication_seconds": null,
+    "stop_grace_seconds": null,
+    "configuration_directory": "/tmp/mx-owned/science_config",
+    "control": "/tmp/mx-owned/science_control",
+    "run_root": "/tmp/mx-owned/run",
+    "access_path": "/tmp/mx-owned/private/science_access.json",
+    "exchange_base": "/tmp/mx-owned/private/exchange",
+    "public_result": "/kaggle/working/MX_FINAL.json",
+    "job_profile": {
+      "storage": {"max_output_bytes": null, "min_free_bytes": null, "checkpoint_reserve_bytes": null}
+    }
+  }
+}

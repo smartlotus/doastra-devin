@@ -1,0 +1,28 @@
+{
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_dataset192_cloud_readback_20261023\\run001",
+  "controller_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pusht_dataset192_cloud_readback_20261023\\entry.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pusht_dataset192_cloud_readback_20261023\\HOST_BINDING_V2.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\old\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\resource_tickets\\DATA192_INDEPENDENT_READBACK_CPU_20261023_001.json"
+  ],
+  "closeout_command": [
+    "C:\\Users\\28389\\anaconda3\\python.exe",
+    "-B",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\pusht_dataset192_cloud_readback_20261023\\entry.py",
+    "--binding",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\pusht_dataset192_cloud_readback_20261023\\HOST_BINDING_V2.json",
+    "--ticket",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\old\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\drive_transport_20261021\\resource_tickets\\DATA192_INDEPENDENT_READBACK_CPU_20261023_001.json",
+    "--closeout"
+  ],
+  "cwd": "C:\\Users\\28389\\Desktop\\doastraforgpt",
+  "credential_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_dataset192_cloud_readback_20261023\\.private\\initial\\active_access.json",
+  "stop_path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\pusht_dataset192_cloud_readback_20261023\\run001\\STOP",
+  "safety_reserve_seconds": 600,
+  "stop_grace_seconds": 300,
+  "closeout_timeout_seconds": 120
+}

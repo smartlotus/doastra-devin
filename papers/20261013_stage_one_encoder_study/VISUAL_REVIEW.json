@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "reviewed_utc": "2026-10-13T14:09:05.369873+00:00",
+  "pdf_sha256": "15a077b494c9466362c6e0bd0edceb53995c9b303472689b3c3ffe64c9559c41",
+  "pages": 8,
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rendered_pages": {
+    "rendered/current/page_1.png": "b73939375906d8d9b8e3214c7f43eb93d2b7b87569c0bfe63a3acfb20f09cc2f",
+    "rendered/current/page_2.png": "4a69e6601a4c534e0b90ad489d42969b737586f5783474a0a729654e4fbaa65d",
+    "rendered/current/page_3.png": "15701a0ed8641f5d99c1036fe9d92b1e4d6423a5e627a386a323ae0d2af7b40b",
+    "rendered/current/page_4.png": "52eaabb00c457253119fad343d9893d201a845e15d0ff142ad76464263c88ca4",
+    "rendered/current/page_5.png": "22ee8dff94a38c2dd91a08f16bddda9ad7e01ee1a0c45e9d52946c23c098ed96",
+    "rendered/current/page_6.png": "49d6b2e930dbe85b11163b38702f615826fb92da87d55f3724ac7da4c52ad458",
+    "rendered/current/page_7.png": "d14fe3e0c61bcbddb4abb05c2b4d41bb55dac561fab9eaa27e74b58735c23770",
+    "rendered/current/page_8.png": "9a97cc544e0481b8d6317b3c60bd7c5b5065910a96357b48ed03c09b47987fb6"
+  },
+  "checks": [
+    "All 8 revised pages inspected at 2x; tables, formulas, figures and references legible; no clipping or overlap observed.",
+    "After the journal-reference placement correction only pages 2,3,8 changed, and those exact pages were re-inspected.",
+    "Abstract has 208 whitespace-delimited word tokens; 14 bibliography entries are readable.",
+    "After v5 quotation/setting/reference-order fixes, only pages 2,3,8 changed and their exact final renders were inspected again."
+  ],
+  "scope": "Executing-agent visual inspection of exact PDF; web review is pre-submission assistance, not peer review or experimental replication."
+}

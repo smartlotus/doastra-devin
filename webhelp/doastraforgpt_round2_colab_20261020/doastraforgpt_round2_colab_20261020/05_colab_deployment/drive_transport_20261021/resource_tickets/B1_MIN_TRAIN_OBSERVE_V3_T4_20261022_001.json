@@ -1,0 +1,81 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "B1_MIN_TRAIN_OBSERVE_V3_T4_20261022_001",
+  "task_id": "B1-MIN-TRAIN",
+  "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "hardware": "GPU",
+  "accelerator": "T4",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "contract_sha256": "04c175b402a84add7bbd6b882830a9c2d53294d6db65169f86cba7f4b443a550",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_daily_cutoff": "NOT_APPLICABLE",
+  "max_allocations": 1,
+  "allocation_count_role": "One new source-bound B1 attempt; duplicate protection only, not project concurrency limit",
+  "replacement": 0,
+  "no_purchase": true,
+  "actual_inventory": {
+    "last_successful_inventory_epoch": 1792602439.1246474,
+    "last_successful_assignments": [],
+    "current_inventory_state": "UNKNOWN_AFTER_WSL_SESSIONS_USAGE_FAILURE",
+    "last_successful_balance_sample_epoch": 1792600849.7494009,
+    "last_successful_balance_CU": 193.11586575928817,
+    "last_successful_account_rate_CUh": 0.0
+  },
+  "provider_quota": "One original-owner SDK assignment only; actual response decides T4 availability; no hardware fallback",
+  "work_unit_id": "3307a914e2f7a4157031a2b7d9158a71c60482c88baa1e8864b63bc80f842385",
+  "work_unit_provider_ref": {
+    "file_id": "1AKvoxtrVc_rjrNKbQ4K6l0iGG2_F4ENt",
+    "parent_id": "1CnEC9iU0jTBs3N4kvNfa7PUC-SujCSTh",
+    "line": "b1",
+    "generation": "b1-min-train-3307a914e2f7",
+    "bytes": 3798108,
+    "sha256": "e6e86eb5cf89357b07c24c91f2ff252e798e27ec2942e03713e1c46216d10bf8",
+    "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+    "committed_at_utc": "2026-10-21T15:12:48.985724+00:00"
+  },
+  "environment_provider_ref": {
+    "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+    "drive_path": "MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_461a04f0.tar",
+    "bytes": 4531578880,
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f"
+  },
+  "workload": {
+    "main_optimizer_updates": 3,
+    "replay_optimizer_updates": 1,
+    "total_optimizer_updates": 4,
+    "expected_training_forwards": 4,
+    "physical_sampled_windows": 16,
+    "native_calls": 0,
+    "formal_training": false
+  },
+  "prior_attempt": "B1_MIN_TRAIN_OBSERVE_V2_T4_20261022_001 consumed; same-UUID GET returned no endpoint, no dispatch/data/model/result; prior B1_MIN_TRAIN_T4 attempt retains optimizer result UNKNOWN",
+  "no_automatic_retry": true,
+  "old_costs_and_closed_attempts_retained": true,
+  "issued_at_utc": "2026-10-21T22:41:20.790057+00:00",
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "revision": "OBSERVATION_V3",
+  "source_sha256": {
+    "controller.py": "85a5a99bf945aec931d0084a80f54744f6571e64a88d0606f9d0f388fe686477",
+    "common.py": "460230d8b8725ca73a48f9aefaa6fb5fe3b943e51760c89a80f7040348d5851d",
+    "durable_assignment.py": "81302ed49c8b579458d4ea70b600a66a5a25dcd30681498cd693c37cd286625f",
+    "guard.py": "f34a093210ab7ca969582948a60665713b419af7f8d26698827d88298b1ecb5b",
+    "entry.py": "da3adbc6b945f37eecef75d229cc5bfba932551d2987baa2da14b8a4a9731a86",
+    "cloud_job.py": "8de0380f1a2de06812d5687815cd6c0aa11c773226121b4648bffc074cdf6442",
+    "job_launcher.py": "4d46f5c57e4d6464d06f3678f787e3296fafc22b1955fcddc210e7a20d9b1552",
+    "drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa",
+    "NAMESPACE.json": "93c6e5c568b214995dfe158888017a03287d43e11c1f1b3e34059ef81bb0037e",
+    "Secure_Min_Train.ps1": "53b04bac411523e1d7c7c595ab1805c067371e3ce9753defd9b6c53ed3e48dea",
+    "min_loop.py": "5fd00fde41f68dca0cc204c8ce5d1dc9d6c46c446e06c6b6847cc72006ab590f",
+    "observation.py": "76300d653687e8a8f205961a04cc80d1737783078e07763ec2249e830373584d",
+    "monitor.py": "d75100bb8b4d5d6df9ed8f4a01b67f8c6fa34622b3be04534f60ce984fa48827"
+  },
+  "evidence_sha256": {
+    "LOCAL_VERIFICATION.json": "978dec11fbfe42afae9fd3a13e43d95f7629bbd103f5682f99dd06425541b9db"
+  },
+  "local_verification_sha256": "978dec11fbfe42afae9fd3a13e43d95f7629bbd103f5682f99dd06425541b9db",
+  "allocation_status": "NOT_ALLOCATED_BY_PUBLIC_COORDINATOR"
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "ab-a-full-prefix-value-contract-draft-v1",
+  "status": "DRAFT",
+  "execution_enabled": false,
+  "state": "VALUE_CONTRACT_DRAFTED",
+  "authored_utc": "2026-11-13T04:22:33.613423+00:00",
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "scientific_question": "Does multi-lane plan adoption change complete-task outcomes beyond an isolated first-action change at the same restored cut?",
+  "a1_evidence": {
+    "path": "reports/ab_a_next/mechanism_population_001/VERIFICATION.json",
+    "sha256": "0511d21ffae56c7efe657bdd7b0403c03d7e36bc60c3633da37b9ca92be74989",
+    "status": "MECHANISM_AUDITED"
+  },
+  "intervention": {
+    "block_length_controls": 6,
+    "absolute_indices": "t..t+5",
+    "old_age_range": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "remaining": "m=6-old_age",
+    "short_old_tail_fill": "At offsets j>=m, execute cached cut-time new plan lane j without querying again",
+    "arms": {
+      "COMPLETE_OLD_TAIL": "old[age+j] for j<m, then cut_new[j]",
+      "COMPLETE_NEW_PREFIX": "cut_new[j] for every j=0..5; never truncate the new prefix at old expiry",
+      "NEW_FIRST_ACTION_ONLY": "cut_new[0], then old[age+j] for1<=j<m, then cut_new[j] forj>=m",
+      "NOOP_OR_PREVIOUS_ACTION": "Hold the previous executed absolute XY target for6 controls ONLY if native interface/envelope explicitly qualified"
+    },
+    "primary_eligible_remaining_minimum": 3,
+    "remaining_one": "Diagnostic only: NEW and FIRST are identical by construction",
+    "source_action_units": "Native physical absolute XY meters; no action clipping or unregistered fallback",
+    "legality": "Check only each selected immediate action before native execution. An unexecuted future-lane violation does not invalidate a proposal.",
+    "interpretation": "Explicit suffix-fill treatment protocols; not equal-length pure plan-content causal identification"
+  },
+  "shared_state": [
+    "Full simulator/wrapper/time/RNG identity",
+    "Adjacent observation history",
+    "Active aligned old plan and paid fresh six-lane plan",
+    "Previous executed action",
+    "Exact policy hash",
+    "Same post-cut-query policy RNG state"
+  ],
+  "query_clock": {
+    "cut_query": "One actual shared fresh proposal before branching; charge the physical call once and report conceptual per-arm cost separately",
+    "opportunities": "t+6k for integerk>=0; no query inside first commitment block",
+    "continuation": "At t+6 and each next6-control opportunity, query the frozen base on each branch own current observations and execute its full six-lane chunk",
+    "costs": "Equal scheduled opportunities; realized calls differ after early success/refusal/timeout. Report actual and normalized scheduled costs."
+  },
+  "termination": {
+    "native_horizon": 1000,
+    "deadline": "Shared absolute native horizon and a separately measured bounded wall/active contract",
+    "success": "Original full-task native predicate; no distance-only proxy",
+    "envelope": "Original physical bounds",
+    "initial_success": "Exclude and retain INVALID_INITIAL",
+    "parent_success": "Retain unavailable cuts without replacement",
+    "early_success": "Finish SUCCESS before block end; record the unexecuted commitment suffix",
+    "refusal": "Stop before offending control; retain ENVELOPE_REFUSAL and attempted action separately",
+    "unknown": "Missing technical outcome remains UNKNOWN; never silently label failure or drop",
+    "stop_resume": "ScopedSTOP checked before query/control. Persist full native/history/queue/RNG and cumulative ledger before safe resume; protocol cursor alone is not recovery state."
+  },
+  "selection": {
+    "roots": null,
+    "root_count": null,
+    "root_exclusion_manifest": null,
+    "physical_digest_deduplication_verified": false,
+    "required_exclusions": [
+      "A03",
+      "A04",
+      "B historical/new/shared pools",
+      "ACT inclUNKNOWN",
+      "Any training or model-selection state and its descendants"
+    ],
+    "phase_assignment": "One prospectively assigned phase/age stratum per physical root; no outcome-triggered cuts",
+    "proposed_factorization": "At least two task phases with the same old-age/remaining strata, rather than confounding control7/65 with age",
+    "exact_cut_controls": null,
+    "heads": [
+      6101,
+      6102
+    ],
+    "head_source_hashes": null,
+    "query_order": null,
+    "seeds": null,
+    "branch_order": "Prospective balanced order fixed before outcomes; not yet selected"
+  },
+  "estimands": {
+    "primary": "Y_COMPLETE_NEW_PREFIX-Y_COMPLETE_OLD_TAIL on eligible multi-lane strata",
+    "key_mechanism": "Y_COMPLETE_NEW_PREFIX-Y_NEW_FIRST_ACTION_ONLY",
+    "first_action": "Y_NEW_FIRST_ACTION_ONLY-Y_COMPLETE_OLD_TAIL",
+    "outcomes": [
+      "Full-task native success",
+      "Time-to-success",
+      "Target magnitude/direction/angle",
+      "Query count and wall/active cost",
+      "Envelope refusal",
+      "Parent success",
+      "Invalid/missing/UNKNOWN/timeout"
+    ],
+    "cluster": "Physical root; both fixed heads/branches are correlated",
+    "analysis": "Root-cluster paired randomization or cluster bootstrap with prespecified stratum/head weights and one primary contrast",
+    "power_design": "reports/ab_a_next/power_sensitivity_001/POWER_SIMULATION.json; sensitivity only, no sample size selected"
+  },
+  "predictor": {
+    "enabled": false,
+    "inputs": "Deployment-only adjacent RGB/joints, previous action, aligned legal plans/masks/age; no truth or future outcomes",
+    "admission": "A separately frozen outcome-independent fit/validation/held-out root split with nonzero variation and both-sign support; cannot be driven by one root/head",
+    "baselines": [
+      "Zero predictor",
+      "Simple same-library ranking using registered cumulative plan-separation and motion features"
+    ],
+    "seeds": null,
+    "update_budget": null,
+    "threshold_selection": null,
+    "decision": "Validation must exceed zero prediction before held-out deployment. Failure closes this version; no new seed/split/threshold to rescue it."
+  },
+  "implementation": {
+    "pure_protocol": "research/ab_a_next/sequence_protocol.py",
+    "native_integration_complete": false,
+    "code_qualified": false,
+    "resource_bound": false,
+    "input_pinned": false,
+    "reuse_scope": "A02/A04 historical native restore and interface evidence retained; not new full-prefix native qualification"
+  },
+  "resources": {
+    "gpu_training_launch_allowed_now": false,
+    "reason": "User asked to prepare code/related work while GPU quota is insufficient and wait for quota recovery",
+    "measured_runtime": null,
+    "active_seconds_cap": null,
+    "lease_seconds_cap": null,
+    "max_controls": null,
+    "max_queries": null,
+    "max_failed_charge": null,
+    "destination_folder": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "cloud_heavy_artifacts": true,
+    "host_compact_only": true
+  },
+  "freeze_blockers": [
+    "Root/ancestor exclusions and exact physical input IDs",
+    "Outcome-independent phase/cut/head/seed/order and sample-size choice",
+    "Native full-prefix runner integration and qualification inclSTOP/resume",
+    "Measured new-protocol throughput, cloud quota and finite cost caps",
+    "Final inference/predictor-support rules before outcome inspection"
+  ],
+  "automatic_replay": false,
+  "old_a04_reopened": false,
+  "old_a05_a07_reopened": false
+}

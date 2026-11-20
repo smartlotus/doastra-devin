@@ -1,0 +1,488 @@
+{
+  "schema": "C006-zero-action-restore-observation-v1",
+  "run": "runs/restore_observation_20261016",
+  "authorization_source": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; verified human resume; C006_RESTORE_OBSERVATION_v1.md",
+  "execution_enabled": true,
+  "cases": [
+    {
+      "key": "F_fresh_A",
+      "source_key": "6102|visit|2306101612",
+      "backend": "A"
+    },
+    {
+      "key": "P_fresh_B",
+      "source_key": "6101|visit|2306101608",
+      "backend": "B"
+    },
+    {
+      "key": "F_reused_B",
+      "source_key": "6102|visit|2306101612",
+      "backend": "B"
+    }
+  ],
+  "caps": {
+    "backends": 2,
+    "restores": 3,
+    "observations": 3,
+    "renders": 6,
+    "controls": 0,
+    "substeps": 0,
+    "resets": 0,
+    "policy_forwards": 0,
+    "neural_models": 0,
+    "search": 0,
+    "new_roots": 0
+  },
+  "case_controls": {
+    "F_fresh_A": 0,
+    "P_fresh_B": 0,
+    "F_reused_B": 0
+  },
+  "seconds_cap": 300,
+  "artifact_byte_cap": 268435456,
+  "optional_native_snapshot_limit": 25165824,
+  "inputs": {
+    "runs/multiroot_correction_20261016/units/cuts/1621706ff83f5d1c1633c8d60983a25471354f9ee5e31c9c786354f68a2b3364.json": "084ae1921d67a5f8e7adb4591bcb7a7b9ffb1b4eac3ca3b58e686a0525de6d11",
+    "runs/multiroot_correction_20261016/units/cuts/1621706ff83f5d1c1633c8d60983a25471354f9ee5e31c9c786354f68a2b3364.npz": "b1fd726b82e08cf9604d3bf13f2ecd09686989f0242079c82cf0548259be554a",
+    "runs/multiroot_correction_20261016/units/queries/252f5503936378ddd8b3954bdb750e066ef02a649074b29cb4d3ad23a2ff86b4.json": "c4444fcae3848574a933870a01f2bcf7ddf422783214631fef0e9cf072c5c032",
+    "runs/multiroot_correction_20261016/units/queries/252f5503936378ddd8b3954bdb750e066ef02a649074b29cb4d3ad23a2ff86b4.npz": "7758ef0df3815d4f7ba9627bf8c5a1e924fb7fe6a85af97638790feeedbc1aee",
+    "runs/multiroot_correction_20261016/units/cuts/dade06331da9410647066778fecbf62e7ac4c8d375f6634b7d63c6fcd50db92e.json": "fbb92a54cdaab1ffd14500e824a88664d66729bc01b6487abc5ffc265aa68159",
+    "runs/multiroot_correction_20261016/units/cuts/dade06331da9410647066778fecbf62e7ac4c8d375f6634b7d63c6fcd50db92e.npz": "549b46d09c485febbf46a716928fda86f4d59bba7de10cb7a5fe733ff0b44b8a",
+    "runs/multiroot_correction_20261016/units/queries/6ced3ffae7de21db70adccdd3690eddbfb555ef13c3f555d6d22466ef87c0ded.json": "095bf64a538b2723f3e2565fcc98c8f9222bb6e69260e6afd9870e7d46db89ee",
+    "runs/multiroot_correction_20261016/units/queries/6ced3ffae7de21db70adccdd3690eddbfb555ef13c3f555d6d22466ef87c0ded.npz": "189d613a812198be4aaf002c223310748df61073080483a238ce04f6b26b5031",
+    "plans/20260922_long_term_generalization/coordination/C006_RESTORE_OBSERVATION_v1.md": "8bccc530d364407cdc6438cb204f42c27346da61a220d2d9cae19a833733a7e7",
+    "reports/l1_coordination_20261016/C006_ENV_CONTEXT.md": "d31fd66ec9a387a1b7da76b9b134a618d539440927338903269ab9314f5b69c8",
+    "reports/multiroot_correction_20261016/FAILED_ENTRY_INPUT_PINS.json": "2e93bf3efee359d71f5437670ac36f312cabfd973d5eabdee91e9807e74e5910",
+    "webhelp/chatgpt_review/c005_failed_entry_diagnostic_20261016_v1/response.md": "0769f83278dab9c5b098b4b79c9da3dc34ecb5f6414de2f824dce27208e92e62"
+  },
+  "sources": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\runtime.py": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\synchronized_visual_capture\\worker.py": "77488eb3fb581d07c1dc9ecc040cb3cecb5d780d4d6ee8b45586dbe811f7fd8d",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\shared_cut\\gpu.py": "a4cc92b1ffba4482862fbcb2d59c06ffdd6aa140644d751c4875aa995b4752ae",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\perception_lifecycle\\probe.py": "72e56e48d08ed03cc9937be174b442e353ed7c091d328e77a1f8067b1a81f459",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\mujoco\\renderer.py": "91f5bff15ea5ec7bf9939e88a64582bd4d00eee471adf386af635ea050cd0d86",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\mujoco\\glfw\\__init__.py": "584c79c72fd857343441cb79c8a8b32b4a39d19b0837ab59d6cb3722b31b1806",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\gymnasium\\core.py": "7aab6444435e0d404adc67475a44252ec7159bde912ea656cd72c219c43d222c",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\lerobot\\datasets\\lerobot_dataset.py": "e0930de3c1dac7aedec3458cdabc6f5838e61c020927de2f7fe41308bd639809",
+    "research/restore_observation.py": "db7b9f89bb6f0f496c7cb9b59b786a85f094c633fa9c1cec44a4e54fa13a9929",
+    "research/skill_recovery/common.py": "93c6ea4f1f935dc06c5e55e6401043adfaa0fefbc70a25526b4d31ad1ec1ee91",
+    "research/privileged_native_cut/native.py": "a475f6c0ab07c693a313ec87c31882ec0c4e35e9fa1a8d710caccc42d482d87e",
+    "research/control_induced_transfer/native_entry.py": "b3ee432c0df56209f8a458a690eadbc22d24cf5e97c264c6371a4e418be688f5",
+    "research/rotation_reference/runner.py": "582a751d9e84688e6691a40777972ed7989cb519ce3b47cb73029787696110d6",
+    "research/teacher_state_effect/branch.py": "939943b785b02b573db8f8b575d3050fdf5782c906465edbc0c75627e2a50dc9",
+    "research/synchronized_visual_capture/ledger.py": "e3c7082c527b97eeaa8edb91d0d1c22f7ee7139927c4eb33823adf578f9517da",
+    "research/synchronized_visual_capture/control.py": "4d918c6c88a850195ef7314ed9382c7c590cbf5850b0a3eea4b8620cdb46c252",
+    "scripts/run.ps1": "fb1cb7e5495755692f29c40854ea072f75a59e2a92b38a5a0899a5d230d2cc74",
+    "scripts/fte_detach.ps1": "61c599ae97cac569f36f6668d86933b738574fb77f86dbaacbd601fa3d9981f7",
+    "scripts/fte_detached_worker.ps1": "873e9a47e231cbba6bc4d657708868e0860ea9c84f5e869dd62ce906c25d31a4",
+    "operations/restore_observation/entry.ps1": "31dbc7d9fed0348abd68ba4bea82449ed5d6b2d5da2fac718d53869b93feab64",
+    "tests/test_restore_observation.py": "83927c8b4e972a6c735410117417b35ae6ef26204a44e0d78790411e982f774f",
+    "research/skill_recovery/cycle_control.py": "40df78abd6c12d9ec3e2238ffe2ab5d27a3612d529723de3c66c4988b8808f88",
+    "src/spatial/core.py": "ea1ef564059d2648794e83ce7f359583536135406715bd1975f96a8c9f91ab37",
+    "research/p1_closeout/monitor.py": "926398b20227d0dbd2ad269f3bfeaf31db4e0709954760fc6337fa84b4b99805",
+    "research/p1_closeout/runtime.py": "2c32c8a7c7cb70ebee97827c09836a69dafd2200aa2a00f2df18789206c9c61b",
+    "research/shared_cut/gpu.py": "a4cc92b1ffba4482862fbcb2d59c06ffdd6aa140644d751c4875aa995b4752ae",
+    "research/perception_lifecycle/probe.py": "72e56e48d08ed03cc9937be174b442e353ed7c091d328e77a1f8067b1a81f459",
+    "research/student636_points_run.py": "e194599df35c5562c545fbcfa1cc1889c28194e8bad8e9b47152a5a497473d43",
+    "src/spatial/runtime.py": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+    "src/spatial/backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "发车原生恢复观测诊断.bat": "1e0ba0c11ac1c4407d8f701d47b194e90ffe82cdd5ef8b6f793bfc929ffa72cd",
+    "暂停原生恢复观测诊断.bat": "7d5b1cb1292d6fbf159119a2bceeb2b6afa88a5739f0f8723750c559960b0753",
+    "恢复原生恢复观测诊断.bat": "44308671ce7d373d0b091b148c948b240cead12159180fb8e7b3050b8111b417",
+    "监控原生恢复观测诊断.bat": "e16e1085cd1d72cf34ce2edb7af4973512fbc0f1aee629eed839cf08f685ea24",
+    "查看原生恢复观测诊断状态.bat": "d75611c225bc4abdbbc9ce074d7c4b82a46f79b9e3b49c45bc56f70157722479",
+    "检查原生恢复观测诊断准备.bat": "4102746e2bc314cdacae12ea845d2686c88308a3477814323c6477b25da0f2e1"
+  },
+  "native_resources": {
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\cache\\torch\\hub\\checkpoints\\resnet18-f37072fd.pth": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Base.stl": "bb8afb0303c0125f265a797625cfaf646ac214d5d2dc9c986348c415755e2a74",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Base_Motor.stl": "aac4485d448eca418d2a93df3f78f449bd59b21ec1af2a579171819fd44ea576",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw.stl": "5528867073033eaa4c27a8087180954f3f0635bd69d517d5cace92f01dd266b2",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw_Collision_1.stl": "c6f83e6b45d9bd3e3af5f624bd514604230609ff9a941702ab890cf366c684dd",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw_Collision_2.stl": "4b142e4390f13b15982612e705fa8e593a84c735ed4744aa72e555c06144a740",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Fixed_Jaw_Motor.stl": "0321bfb902d5a119c4f2a934ab4be7e9ea8c93a02e1685f066f99c24a5ca3ecf",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Lower_Arm.stl": "a04511bc65cbb702b2d6023764de947888b06a09fbf272803f39c22724329a3e",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Lower_Arm_Motor.stl": "07368fa4c50dea70e8157accee71072120c0cb374f672c85aba1d081702bc476",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw.stl": "6d9c923024c75e6f0a8d8300317c4d8a17dd49880260cbc60b7fe5e0c6dadfa8",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw_Collision_1.stl": "2221d6aab391dda19dd6a65e20d6a6fab3614e375e4b663ec48bc6e71f5bd258",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw_Collision_2.stl": "090684040392589bdb07436debf17da0af8998c7b954c252fecf7a59515da020",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Moving_Jaw_Collision_3.stl": "f7fd477de449365ba659425a01ac8c3c0f299b8609a6b832968b7fdb616d3746",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Rotation_Pitch.stl": "4a1476f57d28d2c065bc0ede6a674cb3ebacf1193372916ef1e0ff32eeb92cf0",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Rotation_Pitch_Motor.stl": "f4fbcf18d8f2e91d12a767c1679430140dce0c81ea1478cc153bfce3a162db61",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Upper_Arm.stl": "d97ad37c90400fe39bb2d5ace8b4290f3d1262e13f1d4f166494421752d5f3b7",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Upper_Arm_Motor.stl": "bafdb2cb9e9a884e62b5fbf15b1f706a65771da82764dbe703df128d9f34d723",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Wrist_Pitch_Roll.stl": "58e83ce1c8b24e1fa3a79672ea965ea4143986c81a21386dcd6da1cbcfdc94bb",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\assets\\Wrist_Pitch_Roll_Motor.stl": "89ac3fb1d2536fa4f7c40e7449be4b934d7d776f9cd0453c842767f980ff6c18",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\scene.xml": "afea80878c8a687d20d07c30c13ce85e4354eaac4671fd7f589a6b7f04a1bc45",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100.png": "ed8256172f3af6f285d28af3329a63b59dcd0e83886255969aab7b9ab70cb890",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100.xml": "2b951b1930d6334150bebb2948003168ebd60ad21294c235f28f1c6b973439b3",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100_leader.xml": "8ccdc8af86e9897f84eb89b191897428e53b8632f9ea39ef853f87e4b1223a33",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\test_env.xml": "af63a6339e59e523bb507c0a6abff77a17a2e0bf6c7b1f61d832eaeb144c3412",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-000.parquet": "c78e3af01a539ce331958d3925239c5887ebd450c274b8c3707e9fe13b4944ea",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-001.parquet": "51acbf622bbd9af2c0e5612f34efad43041532a830c837f51325294d125ae53c",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-002.parquet": "623bd9167df8f38664adb35fe2d942ce75784456506d9b5196a5fa3ddd1bd655",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-003.parquet": "fed8ab65bedd0a5beda59e22cf3a887f3bbe519d2e682d9abee0db0567133c4c",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-004.parquet": "12d47e2e95708a68f57d85e8747aeeefa3b2a45941be80e4321122687ad9f4d5",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-005.parquet": "e9c1b01612707b3208d151fc60b29327a00286fdc9ac6d25b7876e332152971c",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\episodes\\chunk-000\\file-006.parquet": "578da57ea13b2bf53dd728da60443aeff71ef6659aaf07e73ff4ed5ed42ed233",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\info.json": "2d0d2e6e8053a3c6de5b6a5354d7d324ea90ddae794da7e16cce340be16fbf96",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\stats.json": "32b8aaa42b12117ab670251c58517cf15b74668f941dc26043d20970246360d3",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\data\\so100-pusht\\meta\\tasks.parquet": "d282d0461f7cd94aa2cc2c95a546461019ee8ea9eda45b680c3f4225247ef231",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\helper.py": "01bf678a259f85c222bb70e60753f5858eee628bc9d4013008c31d255e0a8d59"
+  },
+  "factory_preflight": {
+    "status": "PASS_STATIC_FACTORY_NO_INIT_OBSERVATION_OR_INTEGRATION",
+    "files": [
+      {
+        "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\backend.py",
+        "sha256": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+        "methods": [
+          {
+            "symbol": "RealBackend.__init__",
+            "first_line": 12,
+            "last_line": 39,
+            "calls": [
+              "check_runtime",
+              "prepare_local_backbone",
+              "torch.device",
+              "source_files",
+              "sys.path.insert",
+              "PushT",
+              "LeRobotDatasetMetadata",
+              "mujoco.mj_name2id",
+              "RuntimeError",
+              "RuntimeError",
+              "str",
+              "str",
+              "str",
+              "self.env.close",
+              "ValueError",
+              "torch.cuda.is_available",
+              "self.paths['dataset'].absolute"
+            ],
+            "text": "    def __init__(self,device=\"cuda\",expected=None):\n        check_runtime()\n        from .runtime import prepare_local_backbone\n        prepare_local_backbone()\n        self.expected=expected\n        import numpy as np\n        import torch\n        # torchvision does not honor HF_HUB_OFFLINE. Cache must be prepared locally.\n        def deny_download(*args,**kwargs):\n            raise RuntimeError(\"Network model download disabled; supply verified local cache\")\n        torch.hub.download_url_to_file=deny_download\n        import mujoco\n        from lerobot.datasets.lerobot_dataset import LeRobotDatasetMetadata\n        self.np=np; self.torch=torch; self.mj=mujoco\n        if device==\"cuda\" and not torch.cuda.is_available(): raise RuntimeError(\"CUDA unavailable; no silent CPU fallback\")\n        self.device=torch.device(device); self.paths=source_files()\n        # Read-only source import; -B prohibits bytecode writes.\n        sys.path.insert(0,str(self.paths[\"env_source\"]))\n        from env_gym_ee import PushT\n        from helper import t_region_coverage\n        self.coverage=t_region_coverage\n        self.env=PushT(str(self.paths[\"xml\"]),max_steps=1000)\n        self.meta=LeRobotDatasetMetadata(str(self.paths[\"dataset\"].absolute()))\n        self.bundle=None; self.variant=None\n        self.ee=mujoco.mj_name2id(self.env.model,mujoco.mjtObj.mjOBJ_BODY,\"Fixed_Jaw\")\n        if self.ee<0:\n            self.env.close()\n            raise ValueError(\"Missing verified actual end-effector body Fixed_Jaw\")"
+          },
+          {
+            "symbol": "RealBackend.close",
+            "first_line": 166,
+            "last_line": 170,
+            "calls": [
+              "getattr",
+              "gc.collect",
+              "self.torch.cuda.is_available",
+              "self.env.close",
+              "self.torch.cuda.empty_cache"
+            ],
+            "text": "    def close(self):\n        if getattr(self,\"env\",None): self.env.close()\n        self.bundle=None\n        gc.collect()\n        if self.torch.cuda.is_available(): self.torch.cuda.empty_cache()"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\src\\spatial\\runtime.py",
+        "sha256": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+        "methods": [
+          {
+            "symbol": "check_runtime",
+            "first_line": 11,
+            "last_line": 19,
+            "calls": [
+              "Path.cwd().resolve",
+              "ValueError",
+              "ValueError",
+              "inside",
+              "os.environ.get",
+              "ValueError",
+              "str",
+              "str",
+              "os.environ.get",
+              "ValueError",
+              "Path.cwd"
+            ],
+            "text": "def check_runtime():\n    if Path.cwd().resolve()!=ROOT: raise ValueError(\"Use scripts/run.ps1: cwd must be project root\")\n    if not sys.dont_write_bytecode: raise ValueError(\"Python -B required\")\n    for key in (\"HF_HOME\",\"HF_HUB_CACHE\",\"HF_DATASETS_CACHE\",\"TORCH_HOME\",\"TORCH_EXTENSIONS_DIR\",\n                \"MPLCONFIGDIR\",\"XDG_CACHE_HOME\",\"TEMP\",\"TMP\",\"TMPDIR\",\"CUDA_CACHE_PATH\",\"NUMBA_CACHE_DIR\"):\n        if not os.environ.get(key): raise ValueError(f\"Missing {key}\")\n        inside(ROOT,os.environ[key])\n    if os.environ.get(\"HF_HUB_OFFLINE\")!=\"1\": raise ValueError(\"Offline loading required\")\n    return {\"cwd\":str(ROOT),\"bytecode_disabled\":True,\"cache_root\":str(ROOT/\".runtime\")}"
+          },
+          {
+            "symbol": "prepare_local_backbone",
+            "first_line": 154,
+            "last_line": 165,
+            "calls": [
+              "inside",
+              "file_hash",
+              "target.exists",
+              "source.is_file",
+              "FileNotFoundError",
+              "atomic_bytes",
+              "str",
+              "str",
+              "file_hash",
+              "ValueError",
+              "source.read_bytes"
+            ],
+            "text": "def prepare_local_backbone():\n    \"\"\"torchvision constructs the pretrained backbone before restoring ACT weights.\"\"\"\n    from .core import atomic_bytes\n    source=SOURCE/\"cache/torch/hub/checkpoints/resnet18-f37072fd.pth\"\n    target=inside(ROOT,ROOT/\".runtime/cache/torch/hub/checkpoints/resnet18-f37072fd.pth\")\n    if not source.is_file(): raise FileNotFoundError(f\"Required offline backbone cache: {source}\")\n    expected=file_hash(source)\n    if target.exists():\n        if file_hash(target)!=expected: raise ValueError(\"Local backbone cache differs from read-only source\")\n    else:\n        atomic_bytes(target,source.read_bytes())\n    return {\"source\":str(source),\"local\":str(target),\"sha256\":expected}"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\synchronized_visual_capture\\worker.py",
+        "sha256": "77488eb3fb581d07c1dc9ecc040cb3cecb5d780d4d6ee8b45586dbe811f7fd8d",
+        "methods": [
+          {
+            "symbol": "make_backend",
+            "first_line": 46,
+            "last_line": 54,
+            "calls": [
+              "RealBackend",
+              "require_discrete",
+              "release"
+            ],
+            "text": "def make_backend():\n    from spatial.backend import RealBackend\n    from research.shared_cut.gpu import require_discrete\n    b=RealBackend(\"cuda:0\")\n    try: receipt=require_discrete(b)\n    except BaseException:\n        release(b)\n        raise\n    return b,receipt"
+          },
+          {
+            "symbol": "release",
+            "first_line": 57,
+            "last_line": 59,
+            "calls": [
+              "bound_release"
+            ],
+            "text": "def release(backend):\n    from research.perception_lifecycle.probe import bound_release\n    bound_release(backend)"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\shared_cut\\gpu.py",
+        "sha256": "a4cc92b1ffba4482862fbcb2d59c06ffdd6aa140644d751c4875aa995b4752ae",
+        "methods": [
+          {
+            "symbol": "require_discrete",
+            "first_line": 5,
+            "last_line": 18,
+            "calls": [
+              "torch.cuda.set_device",
+              "torch.cuda.get_device_name",
+              "backend.env.renderer._gl_context.make_current",
+              "ctypes.WinDLL",
+              "get",
+              "get",
+              "vendor.decode",
+              "renderer.decode",
+              "torch.cuda.is_available",
+              "RuntimeError",
+              "RuntimeError",
+              "RuntimeError",
+              "RuntimeError",
+              "vendor.upper"
+            ],
+            "text": "def require_discrete(backend):\n    import torch\n    if not torch.cuda.is_available():raise RuntimeError('NVIDIA CUDA unavailable;no fallback')\n    torch.cuda.set_device(0)\n    name=torch.cuda.get_device_name(0)\n    if 'RTX 5060' not in name:raise RuntimeError('Unexpected dedicated CUDA device:'+name)\n    backend.env.renderer._gl_context.make_current()\n    library=ctypes.WinDLL('opengl32')\n    get=library.glGetString;get.argtypes=[ctypes.c_uint];get.restype=ctypes.c_char_p\n    vendor=get(0x1F00);renderer=get(0x1F01)\n    if vendor is None or renderer is None:raise RuntimeError('Cannot verify current OpenGL renderer')\n    vendor=vendor.decode('utf-8','replace');renderer=renderer.decode('utf-8','replace')\n    if 'NVIDIA' not in vendor.upper() or 'RTX 5060' not in renderer:raise RuntimeError('Renderer is not required NVIDIA dGPU:'+vendor+' / '+renderer)\n    return {'compute_device':'cuda:0','compute_name':name,'gl_vendor':vendor,'gl_renderer':renderer}"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\perception_lifecycle\\probe.py",
+        "sha256": "72e56e48d08ed03cc9937be174b442e353ed7c091d328e77a1f8067b1a81f459",
+        "methods": [
+          {
+            "symbol": "bound_release",
+            "first_line": 8,
+            "last_line": 19,
+            "calls": [
+              "backend.close",
+              "getattr",
+              "context.make_current",
+              "renderer._mjr_context.free",
+              "getattr",
+              "ValueError"
+            ],
+            "text": "def bound_release(backend):\n    \"\"\"Release ONLY the owned MjrContext while its own GL context is still current.\n\n    No installed-library bytes or scientific state are changed. The native backend\n    then releases its GL window with MjrContext already cleared, avoiding double free.\n    \"\"\"\n    renderer=backend.env.renderer\n    if renderer is not None and getattr(renderer,'_mjr_context',None) is not None:\n        context=getattr(renderer,'_gl_context',None)\n        if context is None:raise ValueError('no owned GL context available for bound release')\n        context.make_current();renderer._mjr_context.free();renderer._mjr_context=None\n    backend.close()"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py",
+        "sha256": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284",
+        "methods": [
+          {
+            "symbol": "PushT.__init__",
+            "first_line": 36,
+            "last_line": 107,
+            "calls": [
+              "super().__init__",
+              "mujoco.MjModel.from_xml_path",
+              "mujoco.MjData",
+              "mujoco.mj_name2id",
+              "mujoco.mj_name2id",
+              "self.model.body_pos[self.sign_body][:2].astype(np.float64).copy",
+              "spaces.Box",
+              "spaces.Dict",
+              "str",
+              "mujoco.Renderer",
+              "mujoco.mj_name2id",
+              "np.asarray(target_xy, dtype=np.float64).reshape",
+              "super",
+              "RuntimeError",
+              "self.model.body",
+              "self.model.body_pos[self.sign_body][:2].astype",
+              "ValueError",
+              "np.linalg.norm",
+              "ValueError",
+              "np.array",
+              "np.array",
+              "spaces.Box",
+              "spaces.Box",
+              "np.asarray",
+              "spaces.Box",
+              "xy.tolist",
+              "xy.tolist",
+              "self.sign_home_xy.tolist"
+            ],
+            "text": "    def __init__(self, xml_path, max_steps=1000, render_mode=\"rgb_array\",\n                 width=224, height=224, target_xy=None):\n        super().__init__()\n        self.render_mode = render_mode\n        self.max_steps = max_steps\n        self.pos_random_range = 0.05\n        self.width = width\n        self.height = height\n\n        self.model = mujoco.MjModel.from_xml_path(str(xml_path))\n        self.data = mujoco.MjData(self.model)\n\n        try:\n            self.renderer = mujoco.Renderer(self.model, height=height, width=width)\n        except Exception as exc:  # noqa: BLE001 - translate to an actionable error\n            raise RuntimeError(\n                \"Failed to create the MuJoCo GLFW/WGL renderer. \"\n                \"This is the usual hybrid-GPU / virtual-display crash point. \"\n                \"Please close remote-graphics tools (UU远程/GameViewer, spacedesk, \"\n                \"Parsec, Sunshine/Moonlight, virtual displays), make sure a real \"\n                \"monitor session is active, and verify the per-app GPU preference \"\n                \"for this python.exe is set to 'High performance'.\"\n            ) from exc\n\n        self.act_names = [\"Rotation\", \"Pitch\", \"Elbow\", \"Wrist_Pitch\", \"Wrist_Roll\"]\n        self.act_ids = [\n            mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, n)\n            for n in self.act_names\n        ]\n        self.mocap_id = self.model.body(\"target_mocap\").mocapid[0]\n\n        t_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, \"T_block\")\n        self.t_qpos_adr = self.model.jnt_qposadr[self.model.body_jntadr[t_body_id]]\n\n        # T_sign has no joint: its pose is a model field, so reset() can move it and\n        # mj_forward then makes the render AND the T_sign_anchor predicate follow from\n        # that one write. None = leave it exactly where the XML welded it (default\n        # protocol, byte-identical to before this argument existed).\n        self.sign_body = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, \"T_sign\")\n        self.sign_home_xy = self.model.body_pos[self.sign_body][:2].astype(np.float64).copy()\n        self.target_xy = None\n        if target_xy is not None:\n            xy = np.asarray(target_xy, dtype=np.float64).reshape(-1)\n            if xy.size != 2:\n                raise ValueError(f\"target_xy needs 2 values, got {xy.tolist()}\")\n            if np.linalg.norm(xy - self.sign_home_xy) > 0.15:\n                raise ValueError(\n                    f\"target_xy {xy.tolist()} is >150 mm from the authored pose \"\n                    f\"{self.sign_home_xy.tolist()}; refusing to invent an out-of-workspace goal\"\n                )\n            self.target_xy = xy\n\n        self.action_space = spaces.Box(\n            low=np.array([-1.0, -1.0], dtype=np.float32),\n            high=np.array([1.0, 1.0], dtype=np.float32),\n            dtype=np.float32,\n        )\n        self.observation_space = spaces.Dict(\n            {\n                \"cam_top\": spaces.Box(low=0, high=255, shape=(height, width, 3), dtype=np.uint8),\n                \"cam_side\": spaces.Box(low=0, high=255, shape=(height, width, 3), dtype=np.uint8),\n                **{\n                    name: spaces.Box(low=STATE_LOW, high=STATE_HIGH, shape=(), dtype=np.float32)\n                    for name in self.act_names\n                },\n            }\n        )\n\n        self.current_step = 0\n        self.key_id = 0\n        self._obs = None\n        self._closed = False"
+          },
+          {
+            "symbol": "PushT.get_observation",
+            "first_line": 116,
+            "last_line": 129,
+            "calls": [
+              "self.renderer.update_scene",
+              "self.renderer.render().copy",
+              "self.renderer.update_scene",
+              "self.renderer.render().copy",
+              "float",
+              "self.renderer.render",
+              "self.renderer.render",
+              "zip"
+            ],
+            "text": "    def get_observation(self):\n        self.renderer.update_scene(self.data, camera=\"top_view\")\n        img_top = self.renderer.render().copy()\n\n        self.renderer.update_scene(self.data, camera=\"side_view\")\n        img_side = self.renderer.render().copy()\n\n        state = {\n            name: float(self.data.qpos[jid])\n            for name, jid in zip(self.act_names, self.act_ids)\n        }\n\n        self._obs = {\"cam_top\": img_top, \"cam_side\": img_side, **state}\n        return self._obs"
+          },
+          {
+            "symbol": "PushT.reset",
+            "first_line": 132,
+            "last_line": 159,
+            "calls": [
+              "super().reset",
+              "mujoco.mj_resetDataKeyframe",
+              "self.np_random.uniform",
+              "mujoco.mj_forward",
+              "self.np_random.uniform",
+              "self.np_random.uniform",
+              "np.cos",
+              "np.sin",
+              "self.get_observation",
+              "super"
+            ],
+            "text": "    def reset(self, seed=None, options=None):\n        super().reset(seed=seed)\n\n        self.current_step = 0\n        mujoco.mj_resetDataKeyframe(self.model, self.data, self.key_id)\n\n        # Randomize T_block planar position (same distribution as upstream).\n        self.data.qpos[self.t_qpos_adr:self.t_qpos_adr + 2] = [\n            self.np_random.uniform(0.25 - self.pos_random_range, 0.25 + self.pos_random_range),\n            self.np_random.uniform(-self.pos_random_range, self.pos_random_range),\n        ]\n        self.data.qpos[self.t_qpos_adr + 2] = 0.01\n\n        # Randomize T_block yaw (quaternion around z).\n        rad = self.np_random.uniform(-0.5, 0.5)\n        self.data.qpos[self.t_qpos_adr + 3:self.t_qpos_adr + 7] = [\n            np.cos(rad), 0.0, 0.0, np.sin(rad)\n        ]\n\n        # Place the target sign. Writing the home xy back is a no-op, so the default\n        # protocol is untouched, and a shared env object recovers after a probe run.\n        # No np_random draw here: block randomization must stay seed-reproducible.\n        self.model.body_pos[self.sign_body][:2] = (\n            self.sign_home_xy if self.target_xy is None else self.target_xy\n        )\n\n        mujoco.mj_forward(self.model, self.data)\n        return self.get_observation(), {}"
+          },
+          {
+            "symbol": "PushT.close",
+            "first_line": 200,
+            "last_line": 211,
+            "calls": [
+              "super().close",
+              "getattr",
+              "self.renderer.close",
+              "super"
+            ],
+            "text": "    def close(self):\n        \"\"\"Release the MuJoCo GL context while the GLFW module is still alive.\"\"\"\n        if self._closed:\n            return\n        self._closed = True\n        if getattr(self, \"renderer\", None) is not None:\n            try:\n                self.renderer.close()\n            except Exception:  # noqa: BLE001 - best effort at shutdown\n                pass\n            self.renderer = None\n        return super().close()"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\mujoco\\renderer.py",
+        "sha256": "91f5bff15ea5ec7bf9939e88a64582bd4d00eee471adf386af635ea050cd0d86",
+        "methods": [
+          {
+            "symbol": "Renderer.__init__",
+            "first_line": 30,
+            "last_line": 97,
+            "calls": [
+              "_structs.MjvScene",
+              "_structs.MjvOption",
+              "_render.MjrRect",
+              "_render.MjrContext",
+              "_render.mjr_setBuffer",
+              "ValueError",
+              "ValueError",
+              "gl_context.GLContext",
+              "self._gl_context.make_current",
+              "f'\\nImage width {width} > framebuffer width {buffer_width}. Either reduce the image\\nwidth or specify a larger offscreen framebuffer in the model XML using the\\nclause:\\n<visual>\\n  <global offwidth=\"my_width\"/>\\n</visual>'.lstrip",
+              "f'\\nImage height {height} > framebuffer height {buffer_height}. Either reduce the\\nimage height or specify a larger offscreen framebuffer in the model XML using\\nthe clause:\\n<visual>\\n  <global offheight=\"my_height\"/>\\n</visual>'.lstrip"
+            ],
+            "text": "  def __init__(\n      self,\n      model: _structs.MjModel,\n      height: int = 240,\n      width: int = 320,\n      max_geom: int = 10000,\n      font_scale: _enums.mjtFontScale = _enums.mjtFontScale.mjFONTSCALE_150,\n  ) -> None:\n    \"\"\"Initializes a new `Renderer`.\n\n    Args:\n      model: an MjModel instance.\n      height: image height in pixels.\n      width: image width in pixels.\n      max_geom: Optional integer specifying the maximum number of geoms that can\n        be rendered in the same scene. If None this will be chosen automatically\n        based on the estimated maximum number of renderable geoms in the model.\n      font_scale: Optional enum specifying the font scale for text.\n\n    Raises:\n      ValueError: If `camera_id` is outside the valid range, or if `width` or\n        `height` exceed the dimensions of MuJoCo's offscreen framebuffer.\n    \"\"\"\n    buffer_width = model.vis.global_.offwidth\n    buffer_height = model.vis.global_.offheight\n    if width > buffer_width:\n      raise ValueError(f\"\"\"\nImage width {width} > framebuffer width {buffer_width}. Either reduce the image\nwidth or specify a larger offscreen framebuffer in the model XML using the\nclause:\n<visual>\n  <global offwidth=\"my_width\"/>\n</visual>\"\"\".lstrip())\n\n    if height > buffer_height:\n      raise ValueError(f\"\"\"\nImage height {height} > framebuffer height {buffer_height}. Either reduce the\nimage height or specify a larger offscreen framebuffer in the model XML using\nthe clause:\n<visual>\n  <global offheight=\"my_height\"/>\n</visual>\"\"\".lstrip())\n\n    self._width = width\n    self._height = height\n    self._model = model\n\n    self._scene = _structs.MjvScene(model=model, maxgeom=max_geom)\n    self._scene_option = _structs.MjvOption()\n\n    self._rect = _render.MjrRect(0, 0, self._width, self._height)\n\n    # Create render contexts.\n    # TODO(nimrod): Figure out why pytype doesn't like gl_context.GLContext\n    self._gl_context = None  # type: ignore\n    if gl_context.GLContext is not None:\n      self._gl_context = gl_context.GLContext(width, height)\n    if self._gl_context:\n      self._gl_context.make_current()\n    self._mjr_context = _render.MjrContext(model, font_scale.value)\n    _render.mjr_setBuffer(\n        _enums.mjtFramebuffer.mjFB_OFFSCREEN.value, self._mjr_context\n    )\n    self._mjr_context.readDepthMap = _enums.mjtDepthMap.mjDEPTH_ZEROFAR\n\n    # Default render flags.\n    self._depth_rendering = False\n    self._segmentation_rendering = False"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\mujoco\\glfw\\__init__.py",
+        "sha256": "584c79c72fd857343441cb79c8a8b32b4a39d19b0837ab59d6cb3722b31b1806",
+        "methods": [
+          {
+            "symbol": "GLContext.__init__",
+            "first_line": 23,
+            "last_line": 28,
+            "calls": [
+              "glfw.init",
+              "glfw.window_hint",
+              "glfw.create_window"
+            ],
+            "text": "  def __init__(self, max_width, max_height):\n    glfw.init()\n    glfw.window_hint(glfw.VISIBLE, 0)\n    self._context = glfw.create_window(width=max_width, height=max_height,\n                                       title='Invisible window', monitor=None,\n                                       share=None)"
+          },
+          {
+            "symbol": "GLContext.make_current",
+            "first_line": 30,
+            "last_line": 31,
+            "calls": [
+              "glfw.make_context_current"
+            ],
+            "text": "  def make_current(self):\n    glfw.make_context_current(self._context)"
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\gymnasium\\core.py",
+        "sha256": "7aab6444435e0d404adc67475a44252ec7159bde912ea656cd72c219c43d222c",
+        "methods": []
+      },
+      {
+        "path": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\envs\\so101\\Lib\\site-packages\\lerobot\\datasets\\lerobot_dataset.py",
+        "sha256": "e0930de3c1dac7aedec3458cdabc6f5838e61c020927de2f7fe41308bd639809",
+        "methods": [
+          {
+            "symbol": "LeRobotDatasetMetadata.__init__",
+            "first_line": 87,
+            "last_line": 113,
+            "calls": [
+              "Path",
+              "self.load_metadata",
+              "is_valid_version",
+              "(self.root / 'meta').mkdir",
+              "self.pull_from_repo",
+              "self.load_metadata",
+              "get_safe_version"
+            ],
+            "text": "    def __init__(\n        self,\n        repo_id: str,\n        root: str | Path | None = None,\n        revision: str | None = None,\n        force_cache_sync: bool = False,\n        metadata_buffer_size: int = 10,\n    ):\n        self.repo_id = repo_id\n        self.revision = revision if revision else CODEBASE_VERSION\n        self.root = Path(root) if root is not None else HF_LEROBOT_HOME / repo_id\n        self.writer = None\n        self.latest_episode = None\n        self.metadata_buffer: list[dict] = []\n        self.metadata_buffer_size = metadata_buffer_size\n\n        try:\n            if force_cache_sync:\n                raise FileNotFoundError\n            self.load_metadata()\n        except (FileNotFoundError, NotADirectoryError):\n            if is_valid_version(self.revision):\n                self.revision = get_safe_version(self.repo_id, self.revision)\n\n            (self.root / \"meta\").mkdir(exist_ok=True, parents=True)\n            self.pull_from_repo(allow_patterns=\"meta/\")\n            self.load_metadata()"
+          },
+          {
+            "symbol": "LeRobotDatasetMetadata.load_metadata",
+            "first_line": 163,
+            "last_line": 169,
+            "calls": [
+              "load_info",
+              "check_version_compatibility",
+              "load_tasks",
+              "load_subtasks",
+              "load_episodes",
+              "load_stats"
+            ],
+            "text": "    def load_metadata(self):\n        self.info = load_info(self.root)\n        check_version_compatibility(self.repo_id, self._version, CODEBASE_VERSION)\n        self.tasks = load_tasks(self.root)\n        self.subtasks = load_subtasks(self.root)\n        self.episodes = load_episodes(self.root)\n        self.stats = load_stats(self.root)"
+          }
+        ]
+      }
+    ],
+    "local_backbone_cache_already_present": true,
+    "local_metadata_present": true,
+    "scope": "Torch/library imports and metadata/cache byte checks are not neural model construction/loading. Runtime guards additionally forbid reset/step/mj_forward/model init/load/forward and out-of-getter renders."
+  },
+  "scope": "No motion/reset/search/neural models/new roots. Strict mismatch is diagnostic data; P must match before reused F. No C005 restart or production repair.",
+  "digest": "5a770331e3196250a296ced49b223e5672bd12e009126e635c6c2658810b31f4"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "CONDITIONAL_FEASIBILITY_ROOT_ONE_AUDITED_ROOT_TWO_DISPATCHED",
+  "observed_utc": "2026-11-20T04:15:41.484688+00:00",
+  "owner": "codex-b-resume-20261117",
+  "active_root": {
+    "path": ".runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_02",
+    "run": "near_goal_conditional_feasibility_001_r02",
+    "contract": "c500423a9bba6aca7317b0d44495465d55c27521a3eaf388046fd7aa919df15a",
+    "guard": {
+      "pid": 10016,
+      "creation_epoch": 1795148047.370491
+    }
+  },
+  "completed": [
+    "Eight root-one native rows independently audited. Both model and full reset digests valid, all earlier-than-trigger trace matches exact. Neither model changed outcome in any alternative at this root.",
+    "Root one archive hash and provider absence confirmed. Paid lease seconds 1,952.87 includes the earlier 69.39-second preworker transport failure.",
+    "One short-lived Drive access rotation was recorded on the owned endpoint, prior to the fully verified archive. No refresh capability was passed to the runtime."
+  ],
+  "remaining": [
+    "Observe exact root two start and terminal; audit each root only after the original archive and release.",
+    "Finish the eight roots in the frozen order and run the 64-cell paired feasibility, rescue, harm and uncertainty analysis."
+  ],
+  "decisions": [
+    "Maintain immutable v1 failure and all conditional source limitations. Root one contributes eight actual completed cells and leaves 56 pending.",
+    "The registered manual and technical stop conditions and original scientific caps remain controlling."
+  ],
+  "risks": [
+    "First-root outcomes alone give no cohort-level feasible or adverse conclusion.",
+    "The successor budget and renderer profile were measured on a two-CPU T4 and verified on each distinct case setup."
+  ],
+  "next_steps": [
+    "Observe native root two in near_goal_conditional_feasibility_001/root_02. Run audit_conditional_pilot.py 2 after provider release and exact archive acceptance."
+  ],
+  "verification": [
+    {
+      "command": "Colab private archive raw-trace audit, root 1",
+      "exit_code": 0,
+      "summary": "Eight rows, 4312 controls, 723 FTE calls, zero updates, exact initial/command/state lineage and full bytes",
+      "evidence": [
+        "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_ROOT_01_INDEPENDENT_AUDIT.json"
+      ]
+    },
+    {
+      "command": "Read-scope archive credential disposition",
+      "exit_code": 0,
+      "summary": "One scoped short-term credential PUT and verified archive; no refresh material",
+      "evidence": [
+        "reports/ab_b/B02b/near_goal_intervention/prospective/CONDITIONAL_ROOT_01_DRIVE_RENEWAL.json"
+      ]
+    }
+  ]
+}

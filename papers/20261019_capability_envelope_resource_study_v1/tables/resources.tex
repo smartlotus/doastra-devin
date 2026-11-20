@@ -1,0 +1,18 @@
+\begin{table}[htbp]\centering\small
+\caption{Protocol-specific resource observations. H: historical synchronized generation; A: later native ACT fresh-server profile; E: separate export/load study with uncontrolled host load. Query times are not physical-loop latency. A/R are allocator peaks, not total VRAM. No cross-protocol speedup is computed.}\label{tab:resources}
+\begin{tabular}{lcrrr}\toprule
+Instance/path & Protocol & \shortstack{Loaded parameters\\(M)} & Query p50/p95 ms & Peak A/R MiB\\\midrule
+fte 6101 & H & 11.34 & 4.95/10.82 & not recorded \\
+fte 6102 & H & 11.34 & 4.68/5.13 & not recorded \\
+teacher & H & 266.55 & 1845.21/1854.90 & not recorded \\
+ddim25 & H & 266.55 & 411.24/416.78 & not recorded \\
+ACT7101/repeat1 & A & 51.55 & 14.56/16.53 & 277.7/350.0 \\
+ACT7101/repeat2 & A & 51.55 & 15.12/17.97 & 277.7/350.0 \\
+ACT7102/repeat1 & A & 51.55 & 15.01/18.36 & 277.7/350.0 \\
+ACT7102/repeat2 & A & 51.55 & 14.49/18.06 & 277.7/350.0 \\
+FTE6101/dynamic & E & 11.34 & 71.32/100.75 & 1021.7/1042.0 \\
+FTE6102/dynamic & E & 11.34 & 14.01/26.59 & 1021.7/1042.0 \\
+FTE6101/standalone & E & 11.34 & 7.89/11.74 & 110.9/134.0 \\
+FTE6102/standalone & E & 11.34 & 96.03/127.05 & 110.9/134.0 \\
+\bottomrule\end{tabular}
+\end{table}

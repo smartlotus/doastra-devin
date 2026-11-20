@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "reviewed_utc": "2026-10-13T09:56:22.315967+00:00",
+  "pdf_sha256": "f5b376a926b34ade333e636d68bd1bc9353a3f259258c3f92515127068fe22d4",
+  "pages": 8,
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "checks": [
+    "Page8 inspected after the DDIM proceedings update; no clipping or overlap.",
+    "Pages1-7 are pixel-identical when both previous and current PDFs are rendered with the same1.3x renderer; prior visual review reused.",
+    "Original numerical evidence and figures unchanged."
+  ],
+  "numerical_audits": {
+    "EVIDENCE_AUDIT.json": "adf325308c64e065e379f7889b458a871571b34cda91727afc43b29215a08478",
+    "CORRECTION_AUDIT.json": "c32377f1098ff25c18a3e281faaaaff81407f5b7b0c5735d40bcecfbc9b32077",
+    "SAMPLER_AUDIT.json": "29f0c994d6bb3e4067279cf6337fca267d59eeaf4cd6b658599c76abc30de0c8",
+    "ROBOT_PRIOR_AUDIT.json": "d2b378df23ce394c62b272d64433da76cafc107ec432256ab76b846f2ba73d31",
+    "REVIEW_PACKAGE_AUDIT.json": "c79bf52b16cc6ddba2f62729b9612ae157da7e830fdd2a4965c2215318ef03ca"
+  },
+  "rendered_pages": {
+    "rendered/current/page_1.png": "aaa3d7ebd4f43e467f489505ee26e845ad97aa59ed082b043aee4436c7c9f81e",
+    "rendered/current/page_2.png": "2d95c20b9a716867a320f2f896ecf306e5b554dd01db8d01a3ef0256ced72c58",
+    "rendered/current/page_3.png": "55c163b7d626ebf35408501c8726ec44a04673997c2b9d490d6f3863de3a4a69",
+    "rendered/current/page_4.png": "d6263a771c96058feb16fab221ed2f09b693a88956a9d2140f1ed529e1b7665b",
+    "rendered/current/page_5.png": "6818fb46df648ed351e8f8feb52b25c3ac0bf33a78d72f166640932a8a76dee3",
+    "rendered/current/page_6.png": "74a51289fd59dadbac5fb801882fd4cda60c4fc02d87d633561e21f4c1a5a498",
+    "rendered/current/page_7.png": "490b1cfef709e8c2b5825211efecb07303d1240054f8d4630ad037c0db752266",
+    "rendered/current/page_8.png": "5d57c34e41ba27d27c8e4ff5a6ee53d1b76f12a281dbf3c274cca2dd284f496e"
+  },
+  "action_effect_raw_audit_sha256": "80dfcafdfb6b2594b8e0685aa2207f3a8fbe339c1c1b8e31b4862a82ad60c717",
+  "action_coverage_sha256": "9307ff09a241f535544e6ce496bbb3604b86917eb963d1831c2f1333f47ba73c",
+  "scientific_contribution_certified": false,
+  "human_factual_fields": "deferred by user",
+  "scope": "Manual rendered-page review and mechanical/numerical checks;not peer review or acceptance prediction",
+  "paired_effect_raw_audit_sha256": "51faaeb9dcabda9711f3ce40d6094af02f9d6cead7e4c32e66ca6713863e82cf",
+  "pages_inspected_this_revision": [
+    8
+  ],
+  "unchanged_pages_verified_by_hash": [],
+  "unchanged_pages_verified_by_pixel_comparison": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pixel_comparison_reference_pdf_sha256": "93ae1fa8217ef3df1979402920f76211c17e6ab4ab362e125a02c4c9f41e6bdb"
+}

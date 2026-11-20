@@ -1,0 +1,312 @@
+{
+  "status": "MAINLINE_CPU_AUDIT_PROGRESS_LOCAL_RAM_PRESSURE_SMOL_CLOUD_PREPARATION",
+  "observed_at_utc": "2026-10-21T01:40:16.172566+00:00",
+  "check_started_at_utc": "2026-10-21T01:39:09.245Z",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "0d668e81-07f5-48b3-81b6-12193f900c63:7",
+          "revision": 7,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bff-3990-7990-85ae-19398015abbe",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792544816,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_096775a1973ac00f016ad817926810819088ac08361aeb7674",
+          "latestAssistantMessage": {
+            "id": "msg_096775a1973ac00f016ad817926810819088ac08361aeb7674",
+            "turnId": "01a15bff-3990-7990-85ae-19398015abbe",
+            "phase": "commentary",
+            "text": "已核验是同一台云端机器、同一个 worker，审计已推进到 49/112。约 34 MB 的原生环境包及其定位索引已保存并读回核对；跨 VM 恢复尚未验证。接下来仍由后台依次完成旧数据审计、来源兼容性检查，再采集新 32 个样本；我会把 AI 检查改为每小时一次，原截止和 1 CU 上限不变。"
+          },
+          "latestToolMarkerId": "exec-9cd3ae87-f326-4510-8662-acbd9fcdd6b4",
+          "latestToolMarker": {
+            "id": "exec-9cd3ae87-f326-4510-8662-acbd9fcdd6b4",
+            "turnId": "01a15bff-3990-7990-85ae-19398015abbe",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "05376d69-6d8f-4854-a54d-ff8096ca2db4:16",
+          "revision": 16,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792541353,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad817b8e270819ebab3e145c76138c6",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad817b8e270819ebab3e145c76138c6",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "phase": "commentary",
+            "text": "刚采到的资源快照显示，本机可用内存约 369 MiB，内存占用约97.6%；这可能与采集变慢有关，但单次快照不能证明原因。我会避免额外加载本地模型，继续保留当前采集和预算记录。已完成的阶段代码备份已核对到远端。"
+          },
+          "latestToolMarkerId": "exec-d9ede1e9-c3e8-4f7a-a8bf-df1273d1a066",
+          "latestToolMarker": {
+            "id": "exec-d9ede1e9-c3e8-4f7a-a8bf-df1273d1a066",
+            "turnId": "01a15bca-659e-7973-a776-0e5eac6a1b5b",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "daa615d2-ea59-45fb-936a-27607a695e8e:6",
+          "revision": 6,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c0a-45a5-7b21-9732-50b3d7963567",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792545539,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0115aa0597853035016ad8167dc940819aa93fd26aa55d3574",
+          "latestAssistantMessage": {
+            "id": "msg_0115aa0597853035016ad8167dc940819aa93fd26aa55d3574",
+            "turnId": "01a15c0a-45a5-7b21-9732-50b3d7963567",
+            "phase": "commentary",
+            "text": "尚未收到封包或源任务终止事件，本轮等待仍在约定时限内。B2接收计数仍为0；文件到达后才会核验来源并提交诊断结果。"
+          },
+          "latestToolMarkerId": "exec-fd5fc76e-5aeb-4035-b507-c57b993556bd",
+          "latestToolMarker": {
+            "id": "exec-fd5fc76e-5aeb-4035-b507-c57b993556bd",
+            "turnId": "01a15c0a-45a5-7b21-9732-50b3d7963567",
+            "type": "mcpToolCall",
+            "name": "js",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "8dbfbeff-292f-452b-9362-9bb1fecc6bd8:6",
+          "revision": 6,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c03-2a2b-73d3-8395-fdd1becbb6c9",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792545073,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad8171953d4819d9d8284dc2e0824bd",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad8171953d4819d9d8284dc2e0824bd",
+            "turnId": "01a15c03-2a2b-73d3-8395-fdd1becbb6c9",
+            "phase": "commentary",
+            "text": "已完成两项 CPU 验证：使用锁定版本的原始函数，证明相同的 71 维状态和下一条夹爪指令，在不同 current_action 记忆下会产生不同输出；调用记账适配器的 5 项测试也已通过，覆盖超帽拒绝、异常保留 UNKNOWN 和禁止重放。这些验证尚未执行 MuJoCo 仿真。"
+          },
+          "latestToolMarkerId": "exec-b6b42e7c-d7de-4afd-86b6-88a3b9f31aae",
+          "latestToolMarker": {
+            "id": "exec-b6b42e7c-d7de-4afd-86b6-88a3b9f31aae",
+            "turnId": "01a15c03-2a2b-73d3-8395-fdd1becbb6c9",
+            "type": "webSearch",
+            "name": "webSearch",
+            "status": null
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5b3b7d49-8ea1-4a79-8aaa-6306439a3250:4",
+          "revision": 4,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c0d-0c82-78e1-b2da-b43aaf1292a1",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792545721,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0ed116e3dcf5b52e016ad8179a693481a38a92b2c18b7c5db6",
+          "latestAssistantMessage": {
+            "id": "msg_0ed116e3dcf5b52e016ad8179a693481a38a92b2c18b7c5db6",
+            "turnId": "01a15c0d-0c82-78e1-b2da-b43aaf1292a1",
+            "phase": "commentary",
+            "text": "收到，网页协作改用你刚指定的新对话。训练方案和资源上限保持不变，我会把已有结论及本次云端迁移范围交给它复核。"
+          },
+          "latestToolMarkerId": "exec-bc848045-f764-45b5-be87-88cc7b786a68",
+          "latestToolMarker": {
+            "id": "exec-bc848045-f764-45b5-be87-88cc7b786a68",
+            "turnId": "01a15c0d-0c82-78e1-b2da-b43aaf1292a1",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "endpoint": "m-s-kkb-usw1b2-2ie1gad1uck9h",
+    "session": "pusht-mainline-pool-a160-recovery-cpu-20261021",
+    "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+    "source": "Actual read-only inventory plus reports/pusht_pool_a160_20261021_v1/attempt002/RUNTIME.json"
+  },
+  "mainline": {
+    "source": "reports/pusht_pool_a160_20261021_v1/attempt002/STATE.json",
+    "state_observed_utc": "2026-10-21T01:38:49.330622+00:00",
+    "status": "RUNNING",
+    "stage": "OLD_RAW_AUDIT",
+    "old_audited": 60,
+    "registered_old": 112,
+    "new_committed": 0,
+    "registered_new": 32,
+    "formal_updates": 0,
+    "actual_identity_source": "reports/pusht_pool_a160_20261021_v1/attempt002/PROCESS_IDENTITY_OBSERVATION.json",
+    "process_receipt_scope": "PID4077/startticks70816,owner_pid_matches true; separate identity verification receipt referenced, monitor did not inject commands",
+    "new_native_environment": {
+      "source": "reports/pusht_pool_a160_20261021_v1/attempt002/NATIVE_ENVIRONMENT_ARCHIVE.json",
+      "bytes": 34088960,
+      "sha256": "6cf319965ab52bbeb48c49dd918c0f3e9496070478405921738956ec85057378",
+      "durability": "MOUNT_READBACK",
+      "fresh_vm_restore": false
+    },
+    "owner_active": true,
+    "existing_continuation": "Original owner keeps sparse hourly AI continuation; do not create another observer/controller"
+  },
+  "b1": {
+    "source": "extensions/manipulation_lab/runs/expert/b1_r2_nominal_extension_20261021_v2/STATE.json",
+    "status": "RUNNING",
+    "root": 940070,
+    "pid": 34400,
+    "created": 1792544177.4663427,
+    "identity_matches": true,
+    "owner_running": true,
+    "active_seconds": 2668.16341131401,
+    "optimizer_updates": 0,
+    "qualified_new_demo_count": "NOT_RECOMPUTED_BY_MONITOR",
+    "no_counter_budget_or_source_changes": true
+  },
+  "b2": {
+    "owner_active": true,
+    "receiver_tests_passed": 15,
+    "current_scientific_parent_count": 0,
+    "waiting": "Existing original-owner bounded event wait for B1_PARENT_DELIVERY/source terminal; do not add second poller"
+  },
+  "can": {
+    "owner_active": true,
+    "scope": "C1 contract/counter/memory-state semantics CPU preparation; owner reports5counter tests and original-function counterexample; no MuJoCo qualification or training inferred",
+    "current_can_cloud_vm_in_inventory": 0
+  },
+  "smolvla": {
+    "owner_active": true,
+    "cloud_launch_authorized": true,
+    "latest_scope": "User switched original web review to new exact conversation; original owner prepares cloud migration within retained plan/resource caps",
+    "gpu_allocation_confirmed": false,
+    "formal_updates_confirmed": false,
+    "resource_handoff_sent_once": true,
+    "resource_handoff_scope": "New actual shared RAM pressure, favor metadata/streaming pack and cloud model load; no local run start or scientific scope change"
+  },
+  "local_resource": {
+    "sample_utc": "2026-10-21T01:40:16.172566+00:00",
+    "available_ram_bytes": 488386560,
+    "ram_percent": 97,
+    "cause_of_pressure": "NOT_ESTABLISHED",
+    "action": "No process killed/paused; original owners informed only where relevant"
+  },
+  "actions": {
+    "messages": 1,
+    "worker_controls": 0,
+    "remote_kernel_commands": 0,
+    "vm_allocations": 0,
+    "new_observers": 0,
+    "source_changes": 0
+  },
+  "next": "Let original owners continue; watch actual archive/worker receipts and bounded resource state, no automatic GPU allocation or native replay.",
+  "evidence_sha256": {
+    "reports/pusht_pool_a160_20261021_v1/attempt002/STATE.json": "91e944c4285922ebc2e2b2e57759df0ad76c2611d077accf795d82197113cba5",
+    "reports/pusht_pool_a160_20261021_v1/attempt002/PROCESS_IDENTITY_OBSERVATION.json": "0fc5061cc4bc8970e2c8689d98a710ae53885df03b5f334367f8a2182faf3099",
+    "reports/pusht_pool_a160_20261021_v1/attempt002/NATIVE_ENVIRONMENT_ARCHIVE.json": "baad7f0f5a91f69029e920cab4bcee7847db7560b827d1dc65eff5e832b5727f"
+  }
+}

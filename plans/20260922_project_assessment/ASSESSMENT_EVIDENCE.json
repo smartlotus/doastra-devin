@@ -1,0 +1,600 @@
+{
+  "scope": "Read-only project assessment; only this assessment directory is written. No GPU, simulator, launch, freeze or state mutation.",
+  "recorded_at": "2026-09-22T13:10:05.608300+08:00",
+  "models": [
+    {
+      "model": "act_d24_3101",
+      "manifest": "runs\\n5_dose_response\\train_d24_3101\\manifest.json",
+      "manifest_sha256": "bd6de98d4524b51add45ca249e8bf59c034301e3232a5d0fc3847d835e840851",
+      "ids_count": 24,
+      "ordered_ids_equal_to_first": true,
+      "bundle_hash": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+      "validation_ids": [
+        "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8"
+      ]
+    },
+    {
+      "model": "act_d24_3102",
+      "manifest": "runs\\n5_dose_response\\train_d24_3102\\manifest.json",
+      "manifest_sha256": "5577b4189d6a30ef04c6f1ba4dd7d38ce549422b399b3e06fc6fd831c1b028d0",
+      "ids_count": 24,
+      "ordered_ids_equal_to_first": true,
+      "bundle_hash": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+      "validation_ids": [
+        "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8"
+      ]
+    },
+    {
+      "model": "diffusion_d24_4301",
+      "manifest": "runs\\n8b_replicate_4000u_b10\\train_b_d24_4301_r4000\\manifest.json",
+      "manifest_sha256": "0d4f43bb26f97a385782171ab4751d24cad50594e7aac80d6e33e1f6442e0595",
+      "ids_count": 24,
+      "ordered_ids_equal_to_first": true,
+      "bundle_hash": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+      "validation_ids": [
+        "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8",
+        "57b6269b9a0e0905da07f6581e5382007ec8b84345c16a4d2ae4f767ee38ae89",
+        "97b5ceb682d9990600261dfb3e55e1e9d75c769e3f54754dc9866e146bbfe35c",
+        "b4e2a9b1672e8b67712402002dfc1ab545945c4123acb31c816c11ba119417ec",
+        "c1e12d6f5aea23c259992e72b3c8b6e274fc16e948b3723b11194033fe3cc227"
+      ]
+    },
+    {
+      "model": "diffusion_d24_4302",
+      "manifest": "runs\\n8b_replicate_4000u_b10\\train_b_d24_4302_r4000\\manifest.json",
+      "manifest_sha256": "70a2c983474397459b2cd5ed480c91f836d777d1306390302ec3682b3df3c0fd",
+      "ids_count": 24,
+      "ordered_ids_equal_to_first": true,
+      "bundle_hash": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+      "validation_ids": [
+        "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8",
+        "57b6269b9a0e0905da07f6581e5382007ec8b84345c16a4d2ae4f767ee38ae89",
+        "97b5ceb682d9990600261dfb3e55e1e9d75c769e3f54754dc9866e146bbfe35c",
+        "b4e2a9b1672e8b67712402002dfc1ab545945c4123acb31c816c11ba119417ec",
+        "c1e12d6f5aea23c259992e72b3c8b6e274fc16e948b3723b11194033fe3cc227"
+      ]
+    },
+    {
+      "model": "diffusion_d24_4303",
+      "manifest": "runs\\n8b_replicate_4000u_b10\\train_b_d24_4303_r4000\\manifest.json",
+      "manifest_sha256": "4475884cffd494787ccad2b8fe48cc999bd80148eb906033eb7680fddd407c37",
+      "ids_count": 24,
+      "ordered_ids_equal_to_first": true,
+      "bundle_hash": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+      "validation_ids": [
+        "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8",
+        "57b6269b9a0e0905da07f6581e5382007ec8b84345c16a4d2ae4f767ee38ae89",
+        "97b5ceb682d9990600261dfb3e55e1e9d75c769e3f54754dc9866e146bbfe35c",
+        "b4e2a9b1672e8b67712402002dfc1ab545945c4123acb31c816c11ba119417ec",
+        "c1e12d6f5aea23c259992e72b3c8b6e274fc16e948b3723b11194033fe3cc227"
+      ]
+    },
+    {
+      "model": "diffusion_d24_4304",
+      "manifest": "runs\\n8b_replicate_4000u_b10\\train_b_d24_4304_r4000\\manifest.json",
+      "manifest_sha256": "312dfbf9a69e67b4cec0187fa520546cd0c0401aa6dcb3cc2a2a46a87a68d9e5",
+      "ids_count": 24,
+      "ordered_ids_equal_to_first": true,
+      "bundle_hash": "f32c5831d5d5717127d539346290590d4c8351785b931575ad43f60b15868667",
+      "validation_ids": [
+        "32cd29db41f86aa5f101e06b4e70c9312c3d065e23b19e91c6db4feda06c87e8",
+        "57b6269b9a0e0905da07f6581e5382007ec8b84345c16a4d2ae4f767ee38ae89",
+        "97b5ceb682d9990600261dfb3e55e1e9d75c769e3f54754dc9866e146bbfe35c",
+        "b4e2a9b1672e8b67712402002dfc1ab545945c4123acb31c816c11ba119417ec",
+        "c1e12d6f5aea23c259992e72b3c8b6e274fc16e948b3723b11194033fe3cc227"
+      ]
+    }
+  ],
+  "training_support": {
+    "source_records": 24,
+    "all_hashes_verified": true,
+    "all_selected_cells": [
+      "home"
+    ],
+    "block_xy_min_m": [
+      0.204378622205761,
+      -0.044726306868479615
+    ],
+    "block_xy_max_m": [
+      0.29684038541216134,
+      0.048015224781407684
+    ],
+    "target_xy_unique_m": [
+      [
+        0.25,
+        0.0
+      ]
+    ],
+    "note": "Empirical initial-position envelope for 24 saved demonstrations; not full train distribution or workspace reachability.",
+    "records": [
+      {
+        "id": "02246c74338b6203bc7931891fe66bba902e8ae6a1478813b30d393c64be6570",
+        "seed": 42015,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\02246c74338b6203bc7931891fe66bba902e8ae6a1478813b30d393c64be6570_217e63295c463ef2a9241335fa6be121ffcf8b298b248524bf9b9369a7a1502a.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.23708487037139148,
+          -8.793657133597532e-06
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.40929775024099296,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "0443aa5ae323cd9e1a4475545a7d3d6bf14186c2550c5c17a5f6042e7993a752",
+        "seed": 42001,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\0443aa5ae323cd9e1a4475545a7d3d6bf14186c2550c5c17a5f6042e7993a752_f533aec96e6b0603c3c86406c39dd3feaa04914af87adcc1508987a0c65d10ef.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2633577036443082,
+          -0.023643708151649748
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.6254506936561249,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "08206d0e630c4b992e4d41a3baca8838814e08e5ae4db0e832ec65f8b11202c0",
+        "seed": 42010,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\08206d0e630c4b992e4d41a3baca8838814e08e5ae4db0e832ec65f8b11202c0_1c1691efc54a81b34ea8b54f1c7f4e29dc8bd88c65a5b2e5a5395bfbc6ffcae1.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.24924410483989537,
+          0.03853687748007788
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.7495503060541365,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "132e06033bcae7d4bbe68f02b06936403874d0ab15090bd1cf1e4bea67013f46",
+        "seed": 42022,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\132e06033bcae7d4bbe68f02b06936403874d0ab15090bd1cf1e4bea67013f46_a210f1e86dc3caff34c61f56a4e697a345f5f3271496e629bbcb42058565a29b.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.25108647701064685,
+          -0.044726306868479615
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.6002910283201266,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "2b8a3ab6faa6eae1f28328519127c2318da0fd94b095e2d4d57ff2daf05e0f78",
+        "seed": 42003,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\2b8a3ab6faa6eae1f28328519127c2318da0fd94b095e2d4d57ff2daf05e0f78_91dd528ed2f6c1d70c78608ca9c4d02feecd77e66fc9fc92ade5460f28b62e9c.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.22536086431301228,
+          -0.03405136199237975
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.597251786654807,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "2e8f51a79876d2a0a7caa95fd978a4903b6b9b9472ec3a0f78ef3622472cb01e",
+        "seed": 42016,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\2e8f51a79876d2a0a7caa95fd978a4903b6b9b9472ec3a0f78ef3622472cb01e_29db79f247b17cf060e28e91f600976be1a76962933e601db0589f6fd5ff7f82.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2947272679231991,
+          0.02274147945909212
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.0055430155616234,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "3a11c2a59ad99a665d1327515b31e8445a40a74a364bb42c26fb88e9c98d581c",
+        "seed": 42008,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\3a11c2a59ad99a665d1327515b31e8445a40a74a364bb42c26fb88e9c98d581c_472bbf83c791cf7fafd20f471e57b6ff6ef8375d570e4c199bf1885435c8f1f3.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.29684038541216134,
+          -0.043068559216933214
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.3483110137438307,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "3df22a62f47b68e70f4011ec4ed6282d708bf727be999e63c3c29efcbdcec993",
+        "seed": 42013,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\3df22a62f47b68e70f4011ec4ed6282d708bf727be999e63c3c29efcbdcec993_39a2362d43efc8fac60536a1b5949b9034088b4d8f1a35c94d20458cfe3a1219.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.28673219401455496,
+          -0.03167872283387605
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.24320941918613093,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "44f2e0b411830005742cb72b1be60df7f4fb038a5bbd4954668d2b697958e81b",
+        "seed": 42018,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\44f2e0b411830005742cb72b1be60df7f4fb038a5bbd4954668d2b697958e81b_626e24e97e9bac5775dd06e0bb1e59bf337e88acdd9f576e474d0ee4559f7574.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.23547842202393235,
+          -0.04061633909335404
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.3824333881180175,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "563162a44d7fcf514e22c99dbc25d12fa05bb2dc078c56153c2f53727a6b0c8f",
+        "seed": 42005,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\563162a44d7fcf514e22c99dbc25d12fa05bb2dc078c56153c2f53727a6b0c8f_480c240247757214b2bb184fcce7816d4364351cc3aea552bef08e92f2a17391.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2199129150654084,
+          0.004717616612021393
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.3659680967900361,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "67a6a4a99b5dd198088efec7f0b8255593d93cc490305f086503153c6e310bfe",
+        "seed": 42009,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\67a6a4a99b5dd198088efec7f0b8255593d93cc490305f086503153c6e310bfe_bddbefd71503abeebc62be79aedaf83f2bc57a19fce6b56e408d73d3c8ec7760.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2604377652979301,
+          -0.030142064339711096
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.47997187260419794,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "7753e4e4d1a274d0a075c021b9c90b50e79ca706af407014f80d4a996c2be5ec",
+        "seed": 42023,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\7753e4e4d1a274d0a075c021b9c90b50e79ca706af407014f80d4a996c2be5ec_ffb67bb6875e0c8a6d1dd58901753431c4d45592a966cc6a22c8e6f9645fb3be.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2537839320564542,
+          0.048015224781407684
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.9183578883640244,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "7abfdc6855a11ff08a66878a1083446d83be57436eba4bca45340e98786c8507",
+        "seed": 42012,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\7abfdc6855a11ff08a66878a1083446d83be57436eba4bca45340e98786c8507_8a280230ada2df0a674ae676aef09fef8c07e5dd3c5b9df0ebdc2b779d845552.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2190617285566931,
+          0.029797331965224563
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.3833786107189965,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "7b81e534d4bcc06080df67ea5297fa4efa55c853a4fe157b7f5a267af85ed505",
+        "seed": 42014,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\7b81e534d4bcc06080df67ea5297fa4efa55c853a4fe157b7f5a267af85ed505_19a0fb159a9111be2b646ef679655abdcae82ac2a407357d9de3d99dfee69620.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.21549955495951842,
+          0.031419075418174
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.670829573072088,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "846f6964947f3d46c90652b21b33b0d8180ddd26b9b74e0ccc4dc59ccc9e5a2b",
+        "seed": 42020,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\846f6964947f3d46c90652b21b33b0d8180ddd26b9b74e0ccc4dc59ccc9e5a2b_e5eb2adf48881508c061800dc421ccf2b3f99b2c78a903d025895ab6ec677703.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.24548490420457902,
+          0.003693233579000664
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.7744282877947362,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "9a125ffd55e25ae281749f89ffcb4e8dac8afb79eff8c812e5bd4e331710069b",
+        "seed": 42002,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\9a125ffd55e25ae281749f89ffcb4e8dac8afb79eff8c812e5bd4e331710069b_6c69a7f9ca9a326fb8da117ea8fc698b09f0e7482824acdf3c1a37f1e1619186.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.26051874148621446,
+          0.02921199764504459
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.8751637920716405,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "9e82d23d9027160430db148e584f0b1f845d103c2ab3c736b41aeefb862510b1",
+        "seed": 42017,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\9e82d23d9027160430db148e584f0b1f845d103c2ab3c736b41aeefb862510b1_266db6bd382fd6f07493d9b65cbd1378a2da3d6bd5fc49823eabd356f8833ee1.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.204378622205761,
+          -0.04355418303608899
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.8975429622596224,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "a63c5c00c330dbb93c32df74ecfb586bd10a2cf878560deaad5135fa5fdfe7b4",
+        "seed": 42011,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\a63c5c00c330dbb93c32df74ecfb586bd10a2cf878560deaad5135fa5fdfe7b4_ddb0b60fb8decd5b93711beea1f29172a418cdb93fe0369447b7fe59d0f05445.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2899440286354701,
+          -0.01996565247912915
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.37469468541914885,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "b47e44e78e30627fda8881589d197948f6b0236d202b75399994f11f152db796",
+        "seed": 42007,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\b47e44e78e30627fda8881589d197948f6b0236d202b75399994f11f152db796_a964219f17339acb592baa3f7fbe2b01d429f238408b6c9f997be37d031160c4.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.21099300521159656,
+          0.011416027391419226
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.7725239075310399,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "b7a2aee0bc16ba001cd1aef2f3413ea7814b02be39e68f6a2d20d64362fa9ec6",
+        "seed": 42000,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\b7a2aee0bc16ba001cd1aef2f3413ea7814b02be39e68f6a2d20d64362fa9ec6_66ecb50ec111f726b3c4811c49c6146283fbdd5dd8514940cdb6d3c0475ca2de.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.23150335028688582,
+          -0.006136421021672479
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.37949012258776177,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "cc641c6e19ed5d827cc8fed1c04b687702f46240e18b2dd3e5dee95a8a0dbc4d",
+        "seed": 42019,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\cc641c6e19ed5d827cc8fed1c04b687702f46240e18b2dd3e5dee95a8a0dbc4d_2aefa78472952d4e043883d784073c77c337c5b5c80314f17eb9c5b7e84d4c6e.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.2714262235390432,
+          0.025062001534267256
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.6983759105346417,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "d251acc1f74285a25b4119ecc44598fd1cd0f480669d36e3282ab438feb61ba7",
+        "seed": 42021,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\d251acc1f74285a25b4119ecc44598fd1cd0f480669d36e3282ab438feb61ba7_d8e1f4d8ec5688871d8da9698377098fffe88618404b373f757221a87cf3ae28.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.22140809791397906,
+          0.03731005534647358
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": 0.37203381826251863,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "d84fe4f0d12a83bb4b161e33385a099f431b346abb77b39f47548d8a48c54afa",
+        "seed": 42004,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\d84fe4f0d12a83bb4b161e33385a099f431b346abb77b39f47548d8a48c54afa_894dfb0c71b0fc025a7b7277238f0336969112510806ac8f41f0e27532fa12c5.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.25452574479284135,
+          0.03983421135017967
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.9462791658419845,
+        "target_yaw_initial": 0.0
+      },
+      {
+        "id": "f3a1ee33790391809157d992d250ea88c697fbbca6b87890bc46fac1a69f2672",
+        "seed": 42006,
+        "source": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\episodes\\f3a1ee33790391809157d992d250ea88c697fbbca6b87890bc46fac1a69f2672_e5551afeb0faf2ec369c38deee6cf2a58913d9ae9b8eb55cd3a962a5aad05cd8.npz",
+        "source_hash_verified": true,
+        "block_xy_initial": [
+          0.27160644845810367,
+          -0.02106989435839155
+        ],
+        "target_xy_initial": [
+          0.25,
+          0.0
+        ],
+        "block_yaw_initial": -0.3043128542394675,
+        "target_yaw_initial": 0.0
+      }
+    ]
+  },
+  "n8_raw_record_recount": {
+    "scope": "1200 episode JSON files inspected in this turn; traces not re-audited for this recount.",
+    "per_seed": [
+      {
+        "seed": 4301,
+        "counts_1000_4000": [
+          6,
+          13
+        ],
+        "valid_each": 148,
+        "attempted_each": 150,
+        "gain": 10,
+        "loss": 3,
+        "excluded": [
+          86037,
+          86105
+        ]
+      },
+      {
+        "seed": 4302,
+        "counts_1000_4000": [
+          4,
+          21
+        ],
+        "valid_each": 148,
+        "attempted_each": 150,
+        "gain": 19,
+        "loss": 2,
+        "excluded": [
+          86037,
+          86105
+        ]
+      },
+      {
+        "seed": 4303,
+        "counts_1000_4000": [
+          4,
+          18
+        ],
+        "valid_each": 148,
+        "attempted_each": 150,
+        "gain": 16,
+        "loss": 2,
+        "excluded": [
+          86037,
+          86105
+        ]
+      },
+      {
+        "seed": 4304,
+        "counts_1000_4000": [
+          5,
+          27
+        ],
+        "valid_each": 148,
+        "attempted_each": 150,
+        "gain": 24,
+        "loss": 2,
+        "excluded": [
+          86037,
+          86105
+        ]
+      }
+    ]
+  },
+  "report_integrity_probe": {
+    "method": "In-memory patch of collect() to return 78 stale-PASS cells with claimed 100 attempts each, but empty episode maps; call report(..., final=True). No on-disk evidence changed.",
+    "accepted_as_final": true,
+    "claimed_attempts": 7800,
+    "actual_records": 0,
+    "all_paired_denominators": 0,
+    "implication": "Final report admission lacks independent record/count integrity validation; this is not a claim of corruption of real runs."
+  },
+  "source_fingerprints": {
+    "scripts/n9_spatial_eval.py": "f6f60f51f89f3cd4fb7312e601dad795c34f8252294a680611caa0fc72542d3f",
+    "scripts/n9_spatial_report.py": "6426132df961ce6c6a1fb8ea33cb66dd545e9b7c76874ad3d836702ac0de9c5b",
+    "configs/n9_spatial_response.json": "ec01e13185651f095f5ab17ca26700cb6be30a05b07035eba9fe651398f08128"
+  },
+  "runtime_snapshot": {
+    "heartbeat": {
+      "status": "RUNNING",
+      "cell": "eval9_diffusion_d24_4301_home",
+      "updated": "2026-09-22T05:06:13.973294+00:00",
+      "cells_complete": 1,
+      "cells_expected": 4,
+      "used_seconds": 173.8
+    },
+    "state": {
+      "used_seconds": 173.76,
+      "active_since": 1790053573.9492304,
+      "children": [
+        {
+          "pid": 45688,
+          "cell": "eval9_diffusion_d24_4301_home"
+        }
+      ]
+    },
+    "lock": {
+      "pid": 30500,
+      "created": 1790053399.8879378,
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\n9_recovery"
+    },
+    "formal_n9_dirs": []
+  }
+}

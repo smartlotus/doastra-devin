@@ -1,0 +1,19 @@
+{
+  "task": "smolvla_history_repair_and_qualification",
+  "authority": "User /goal and attached pasted-text-1.txt, 2026-10-18",
+  "writer": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+  "write_scope": "C:/Users/28389/Desktop/doastraforgpt",
+  "historical_workspace": "read_only",
+  "training_authorized": false,
+  "optimizer_updates": 0,
+  "policy_rollout_episodes": 0,
+  "learned_model_forwards": 0,
+  "device": "cpu",
+  "torch_threads": 2,
+  "full_load_attempt_seconds_limit": 600,
+  "scripted_control_steps_per_interface_check": 2,
+  "interface_sample_indices": [0],
+  "stop_conditions": ["input drift", "strict weight mismatch", "unknown nonpersistent buffer", "available RAM below 2 GiB", "wall budget exceeded"],
+  "completion": "repair and tests plus four requested reports and verified task-only checkpoint backup",
+  "non_claims": ["no task-performance result", "no independent scientific confirmation", "no full-training or resume qualification"]
+}

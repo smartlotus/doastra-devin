@@ -1,0 +1,71 @@
+{
+ "schema": "post-n9-selection-pilot-v1",
+ "status": "DESIGN_ONLY_NOT_LAUNCHABLE",
+ "execution_enabled": false,
+ "research_track": "L1",
+ "purpose": "P2 frozen matched-size demonstration-selection pilot per plans/20260927_post_n9/NEXT_RESEARCH_PLAN.md section 5: three independently generated expert cohorts, three selection arms on one shared candidate pool, two optimizer seeds, 18 trained ACT models. This draft is not launchable; the end-to-end coordinator follows the frozen statistical design as a separate work package.",
+ "policy_family": "act_a0",
+ "cohorts": ["cohort_a", "cohort_b", "cohort_c"],
+ "arms": ["balanced", "raw_failure", "paired_risk"],
+ "candidate_conditions": ["joint_x_m020", "joint_x_p020", "joint_y_m020", "joint_y_p020"],
+ "candidate_generation": {
+  "attempts_per_condition": 16,
+  "total_attempts": 80,
+  "minimum_qualifying_per_condition": 8,
+  "infeasibility_rule": "a cell that cannot supply eight qualifying demonstrations within sixteen attempts makes the cohort infeasible: stop the pilot data gate, report coverage and quality, revise the protocol before student training; no refill, no discard, no easier seed"
+ },
+ "candidate_view_rule": "first 8 qualifying attempts per condition in frozen (seed, id) order, never the best-looking trajectories",
+ "training": {
+  "set_size": 24,
+  "home_slots": 8,
+  "shifted_slots": 16,
+  "min_per_shifted": 1,
+  "max_per_shifted": 8,
+  "updates": 5000,
+  "same_recipe_across_arms": true,
+  "normalization": "each method's own training data only, recorded as part of the method pipeline"
+ },
+ "teachers": [
+  {"checkpoint_id": "act_d24_3101", "policy": "act", "source": "N9 frozen checkpoint"},
+  {"checkpoint_id": "act_d24_3102", "policy": "act", "source": "N9 frozen checkpoint"}
+ ],
+ "teachers_aggregation": "conservative_mean",
+ "teacher_guard": "if the two teachers or repeat realizations yield unreliable ranks, choose the documented balanced fallback; a noise-aware or shrunken score may enter only as a labelled development variant with its formula frozen before new student outcomes",
+ "optimizer_seeds": [101, 202],
+ "selection_seed": 860001,
+ "seed_windows": {
+  "collection": [130000, 130499],
+  "validation": [130500, 130999],
+  "evaluation": [140000, 140099]
+ },
+ "evaluation": {
+  "conditions": ["home", "joint_x_m020", "joint_x_p020", "joint_y_m020", "joint_y_p020"],
+  "resets_per_condition": 60,
+  "total_episodes": 5400,
+  "disjointness": "evaluation seeds are unused by N9 and by P0/P1 score selection, and are disjoint from demonstration and validation seeds; the executor audits and reserves the actual window before launch"
+ },
+ "analysis": {
+  "primary_estimand": "per-cohort paired-risk minus balanced mean success over the four shifted conditions, averaging optimizer seeds within cohort before cross-cohort summary",
+  "key_comparator": "paired-risk minus raw-failure selection",
+  "retention_endpoint": "same paired-risk minus balanced contrast on home",
+  "reporting": "all 18 models, all cohort effects, valid sets and costs",
+  "advancement_rules": {
+   "mean_shifted_gain_vs_balanced_pp": 5.0,
+   "positive_in_cohorts_min": 2,
+   "mean_home_loss_max_pp": 5.0,
+   "paired_risk_not_behind_raw_failure": true,
+   "scope": "pragmatic compute-allocation rules, not significance or deployment standards; never retrofitted after results"
+  },
+  "on_failure": "do not expand training or replace seeds automatically; close the candidate or specify a separately justified revised hypothesis"
+ },
+ "budget": {
+  "total_active_hours_cap": 40,
+  "expert_generation_share_cap": 8,
+  "candidate_attempts_total": 240,
+  "validation_allowance": "separately frozen before collection",
+  "training_estimate": "derive from existing ACT training elapsed receipts; no guessed hardware model",
+  "note": "the full 80-attempt candidate-pool cost is attributed equally to each method when comparing this shared-pool selection study"
+ },
+ "checkpoint_rule": "registered_offline_validation_rule_not_test_performance",
+ "limits": "No formal method-efficacy declaration comes from three development cohorts; positional claims stay within trained displacement support until a later held-out-offset evaluation."
+}

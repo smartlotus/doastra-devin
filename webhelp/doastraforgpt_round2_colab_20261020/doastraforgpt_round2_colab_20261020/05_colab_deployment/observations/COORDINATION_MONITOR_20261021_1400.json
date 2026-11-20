@@ -1,0 +1,160 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "five_thread_checks_completed_utc": "2026-10-21T13:57:39Z",
+  "resource_sample_epoch": 1792591023.2638824,
+  "scientific_delta": {
+    "new_qualified_demonstrations": 0,
+    "successful_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "completed_valid_reset_component_diagnostics": 0
+  },
+  "resources": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "balance_CU": 193.54079988242788,
+    "account_total_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD",
+        "owner": "UNKNOWN",
+        "worker_activity": "UNKNOWN"
+      }
+    ]
+  },
+  "thread_checks": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "cursor": "bd15461f-218b-4dc9-be33-cac62f656ee6:4",
+      "thread_status": {
+        "type": "idle"
+      },
+      "turn_status": "completed",
+      "latest_message": "本地输入准备已完成，已备份 GitHub：4507b891。 完整源码启动包：1.30 MB，不含凭据、权重或数组。 真实合格轨迹的113个动作、114个状态和228幅图像通过输入验证。 Linux CLI/SDK 离线中断恢复通过；实际导出器正确拒绝52/47条不足的数据。 详细报告已交总调度。尚缺一条合格 shifted 示范；本轮没有新建 VM、仿真或训练，旧目标仍保持受阻状态。"
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "cursor": "5664a289-6ab8-461c-a01a-dfa884ab0ba7:10",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "SmolVLA 已收尾释放，公共端已签发本次准确票据。我现在直接执行修订后的资格包，只跑首次发布和一次强制续期；通过后再把剩余数据采集包和有限预算交给总调度接续。"
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "cursor": "8191d45b-395b-41cd-b75c-a1c1c3a1d91d:1",
+      "thread_status": {
+        "type": "idle"
+      },
+      "turn_status": "completed",
+      "latest_message": "目标已重新标记为 blocked（等待外部输入），尚未完成。 B1仍为35/120条数据、0/6个新模型，学生开发/确认轨迹尚未产生。B2的34条专家诊断及备份保持完整，需实际学生工件和具名接收范围到达后才能继续。"
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "cursor": "e34785a6-b68d-4371-b8f2-6e47cc34378e:8",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "继续核对主调度是否给出 R3 的下一项执行决定，以及是否已有新资源范围。上一轮本地继任包已完成，本轮不重复资格测试。"
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "cursor": "12207473-90c3-4e02-9dc3-9382f216392b:11",
+      "thread_status": {
+        "type": "active",
+        "activeFlags": []
+      },
+      "turn_status": "inProgress",
+      "latest_message": "读取实际日志后发现新的部署阻塞：复用的 processor JSON 保存了上一台 VM 的 tokenizer 绝对路径，当前 VM 无法解析该路径。失败发生在模型构造和训练更新之前，严格加载桥还未执行。 我已保留原始日志，并将最小路径迁移修订交总调度决定。当前控制器继续按冻结规则保存失败证据并收尾，不覆盖旧结果，也不自行换机。"
+    }
+  ],
+  "lines": {
+    "mainline": {
+      "title": "主线",
+      "stage": "LOCAL_INPUT_PREPARATION_COMPLETE_DATA_DEFICIT",
+      "home_qualified": 52,
+      "shift_qualified": 47,
+      "total_qualified": 99,
+      "full_registered": 160,
+      "new32_last_NOT_RUN": 32,
+      "next": "R0 newfinite collection scope needed; no replay expiredM2"
+    },
+    "B1": {
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "stage": "T1_R2_ACTUAL_PASS_CLOSED;NEW_COLLECT_AFTER_T1_R3_IMPLEMENTATION_AUTHORIZED",
+      "SUCCESS": 35,
+      "registered": 133,
+      "NOT_RUN": 98,
+      "target": 120,
+      "new_models": 0,
+      "engineering_qualification": "Both actualcredentialevents/providerprobes/controllerconfirms/childexit0/independentGET PASS",
+      "actual_cloud_retry_branch_exercised": false,
+      "qualification_actual_lease_seconds": 56.470274686813354,
+      "next_scope": {
+        "task_id": "B1-COLLECT-AFTER-T1-R3",
+        "max_CPU": 1,
+        "max_lease_seconds": 6000,
+        "shared_stage_cap_CU": 0.3,
+        "replacement": 0,
+        "latest_request_beijing": "2026-10-21T22:15:00+08:00",
+        "hard": "min(alloc+6000,23:50)",
+        "first_root": 944035,
+        "new_ticket_issued": false,
+        "scope": "Only legalNOT_RUN data continuation,0GPU/train; actualfinalnewpackage required"
+      }
+    },
+    "B2": {
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "stage": "34_EXPERT_DIAGNOSTICS_DONE_WAIT_REAL_STUDENT_INPUTS",
+      "continuation_unique": 34,
+      "stable5": 0,
+      "old71_first1_separate": true
+    },
+    "Can": {
+      "title": "支线03",
+      "stage": "PACKAGE0_PREPARATION_COMPLETE_NO_NEW_CLOUD_AUTHORITY_OLD_SHARED_CAP_NOT_FIT",
+      "last_reset_completed": 0,
+      "last_controls": 0,
+      "last_physics": 0,
+      "last_render": 0,
+      "last_native_initialization_executed": true,
+      "old_shared_baseline": 195.77,
+      "old_shared_cap_CU": 2,
+      "account_proxy_current_above_old_cap": true,
+      "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+      "no_repeat_tests_or_wakeup_for_ready": true
+    },
+    "Smol": {
+      "title": "🧩 SmolVLA｜CLI 连接 Drive 并完成部署",
+      "stage": "STRICT_LOAD_R1_FAILED_OLD_PROCESSOR_ABSOLUTE_TOKENIZER_PATH_SAVED_RELEASED;PORTABLE_PROCESSOR_LOCAL_ONLY",
+      "current_GPU": 0,
+      "actual_model_constructions": 0,
+      "strict_bridge_executed": false,
+      "training_forward": 0,
+      "optimizer_updates": 0,
+      "formal_models": 0,
+      "closeout": "COMPLETE_55PROVIDER_OBJECTS_ERRORS0",
+      "released_confirmed_epoch": 1792590523.548534,
+      "no_replacement_L4": true,
+      "next": "R0 SMOL-PORTABLE-PROCESSOR-R1 zeroVM path portability repair, no newGPUticket"
+    }
+  },
+  "engineering_progress": [
+    "B1 actualT1twoevent chainPASS andCPUreleased, eachactiveGET firstattempt success; boundedretrybranch only localinjectiontested",
+    "Smol failure traced to oldprocessor tokenizer absoluteVMpath beforemodel/strictbridge/updates,55providerobjects persisted andL4released",
+    "R0 ended standaloneT1qualification loop andauthorized newboundedB1actualdata continuation; finalsourcepackage preparing, no idleVM"
+  ],
+  "human_action": {
+    "needed": true,
+    "item": "OriginalR0 exactUNKNOWN CPU disposal question pending; do not repeat or infer permission"
+  },
+  "account_fee_attribution": "Wholeaccount decline once; UNKNOWN_SHARED_ACCOUNT, not perVM exactfee",
+  "backup_scope": "Publictools/tickets/small evidence only, not fulltrainingrecovery",
+  "observed_at_utc": "2026-10-21T14:02:10.583581+00:00"
+}

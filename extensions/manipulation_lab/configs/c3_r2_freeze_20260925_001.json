@@ -1,0 +1,85 @@
+{
+ "coverage_gate": {
+  "status": "PASS",
+  "train_dx_moving_fraction": 0.07663551401869159
+ },
+ "dataset": "datasets/c3_x_offset_20260924_001",
+ "dataset_bundle_file_sha256": "002b80a3c7b18523b0fce0b9f7e3ce1b9cd962730a83f2efb227c031eee9a6bd",
+ "dataset_bundle_sha256": "55da9c09724a480ca7727d5e08fe4439842fb06fb7602cb1518c8ff26b1dd7aa",
+ "estimator_gate": {
+  "meaning": "documented FAIL that keeps the camera-estimated arm closed",
+  "path": "reports/r1_contract_20260924/estimator_001/ESTIMATOR_GATE.json",
+  "status": "FAIL"
+ },
+ "expected_stages": [
+  "train",
+  "baseline",
+  "evaluate",
+  "compare"
+ ],
+ "frozen_at_local": "2026-09-24",
+ "gpu": {
+  "device": "cuda",
+  "guard": "require_dedicated_gpu fails closed unless torch resolves the NVIDIA dGPU"
+ },
+ "n9_state_checked": false,
+ "plan": "configs/c3_r2_plan_20260925_001.json",
+ "purpose": "development_only",
+ "schema_version": "c3-r2-contract-freeze-v1",
+ "seed_audit": {
+  "data_seeds_reused_from": "c3_x_offset_20260924_001 (875120-875139)",
+  "home_seeds": [
+   875300,
+   875301,
+   875302,
+   875303
+  ],
+  "new_seed_count": 0,
+  "note": "seeds are deliberately reused for a single-factor contrast; not an independent confirmation",
+  "sampler_seed": 875202,
+  "training_seed": 875201
+ },
+ "sha256": {
+  "Start_C3_R2_Contract.bat": "9db13cb34abb8c4e800141ed66ba0a4100ca93584a16bf8464a105759710adac",
+  "configs/c3_r2_collect_20260925_001.json": "086f298393c220268a9f679215d45c3ad0616e89cf76a9222564b63326ef3a4f",
+  "configs/c3_r2_plan_20260925_001.json": "8182847067edb9186949f1b8ade94a69d6b3c801933602e16ddc019569bc6d65",
+  "configs/c3_r2_train_20260925_001.json": "d97a5b89308af4b1b7bab92a7bb263b744afd10f1777c65ad1425ec3f1128c8f",
+  "configs/r1_estimator_calibration_20260924.json": "4c30cb679b2419c9366ac1e765c8e0ac89fea803e1cc395e7fee4875aba57698",
+  "pyproject.toml": "a2788c2f1d374efb403ae328494061e4463a14b1ded6ad06ab033940e3d5ffa7",
+  "reports/r1_contract_20260924/estimator_001/ESTIMATOR_GATE.json": "719527f7b0fb69c89dcf60d9544a1efb04baa45144d5e61505ab84be8fd5b983",
+  "requirements.lock": "2001dc625df67bc949809a118f099e447d35971181795172e728fc001e4b670a",
+  "scripts/calibrate_r1_estimator.py": "f4f1d14d1a94b8735a03f724c84833b4346bfd7078ff556013c70ad08fa7257d",
+  "scripts/freeze_contract_identity.py": "549f5e0e449521e622ff9ac553f0f21484ef43dc4c72d99e627fe40648e9249b",
+  "scripts/run.ps1": "93a0a650be8deb30ac98e320efb68cd3655c016e07365f34e95c92fc87ff8025",
+  "scripts/worker.ps1": "4fc22b31aae3172f6a1fa17050f3aaa59d0facf691f5895c2e3ecb22250a9ff4",
+  "src/manipulation_lab/__init__.py": "4fa91cea1cd2026bba6974ba66d98803ddd46e62663120bd358bf50dc09336f7",
+  "src/manipulation_lab/__main__.py": "75ef23fe2f1775c111111313b5668c98335f030befbd905956a8133404aa901c",
+  "src/manipulation_lab/budget.py": "04d4182d68e93d52b9b6dddcc981e25a983406605ccdf79081d93f8ab52cae8b",
+  "src/manipulation_lab/c3_home_report.py": "b781cbf0bd05ed84ab8d4001cbb2f300f82ffbadd8d06746307cfa73df55cd84",
+  "src/manipulation_lab/c3_pilot.py": "560c709439cdbcc0c597049708cfc304f3276f95345be7121bf180ae3ffd67b5",
+  "src/manipulation_lab/dataset.py": "de5f89e895ad547551ebf3019cdbc0dd5ea43514d8870090a8798ca38dc56c81",
+  "src/manipulation_lab/env.py": "7d473590fa0706496b1a5e23b49a00f18f4f2497d603ce0c3e9fc26b65b4f737",
+  "src/manipulation_lab/estimates.py": "afa8f0763014aedf44f75107486b81c635184bfd6e19866298c7cfac0f2a223f",
+  "src/manipulation_lab/evaluation.py": "62b901b8b0d930a3f97850b8ac0925a4712454e35715226f8254d71f80fcdc89",
+  "src/manipulation_lab/expert.py": "86bb48544a72cd4ce76564fd9b704de6c4c51bc899b836be7832717cc1105238",
+  "src/manipulation_lab/learning.py": "335e59820384e713538ec5ba777a08c086c8d763ec0a1ec54bf7dbec72fb09c6",
+  "src/manipulation_lab/operator.py": "70324af64f848cb340d51a9314442775583a0fc983df8bc05d892a096ee2d2d9",
+  "src/manipulation_lab/preview.py": "b4f942cb849a6beaded5eaf31ae68a5b208e804d981cd5c0a74ede2b8637a16e",
+  "src/manipulation_lab/r1_estimator.py": "3bc7bef350867bb7d421d3a3895dec28aac60c1b698b38067eef104247b44dc5",
+  "src/manipulation_lab/r1_pilot.py": "305f1cc6d59b16e487fed900bd2607a170da44c33207ac54f9bddfb37e9456c0",
+  "src/manipulation_lab/r2_pilot.py": "cc015bf09c7e62e078abe77b5852614a1d32b19cfa56218fcace1362185c203d",
+  "src/manipulation_lab/runner.py": "5174835755aa4eb9ebeda4d7fecc2a30ea705e37cee3c00e87492f0eed614417",
+  "src/manipulation_lab/runtime.py": "221d2965863e72bfce3bbfe027d646c41541740ec2f014f394bead76a07133b9",
+  "src/manipulation_lab/specs.py": "2046ab26ef46c4034c7f8ad073a99faa48916fa6370cf01ae68a61e9ab993e57",
+  "src/manipulation_lab/storage.py": "2b9d76f51b2871d1215e6ea547320a3b6faef69ab0755ab3ad41aa27d7e0771d",
+  "src/manipulation_lab/telemetry.py": "7840216aa2228a8139ab9aa505d3fa1b4e9886bd62119524b97cb5a0d205fec1",
+  "src/manipulation_lab/tui.py": "ea2debdccf5c419ba1a8ab923e715236ba37a13cd393f32663545d6f2637e089"
+ },
+ "single_factor_contract": {
+  "access": "simulator_geometry",
+  "changed": "observation.task_reference (goal_position_v1) concatenated onto observation.state",
+  "unchanged": "data, split, model, optimiser, seeds, home resets"
+ },
+ "spatial_permitted": false,
+ "status": "PREPARED_NOT_LAUNCHED"
+}

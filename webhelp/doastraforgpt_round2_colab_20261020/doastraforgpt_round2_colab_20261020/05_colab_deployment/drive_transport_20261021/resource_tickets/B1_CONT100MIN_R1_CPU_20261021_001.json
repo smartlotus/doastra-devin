@@ -1,0 +1,71 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "B1_CONT100MIN_R1_CPU_20261021_001",
+  "task_id": "B1-CONT-100MIN-R1",
+  "owner_thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "hardware": "CPU",
+  "max_allocations": 1,
+  "max_lease_seconds": 6000,
+  "new_scope_shared_CU_cap": 0.5,
+  "original_continuation_CU_cap": 1,
+  "original_continuation_account_baseline": 194.90614979833947,
+  "target_successes_total": 120,
+  "GPU": 0,
+  "formal_training": false,
+  "campaign_contract_sha256": "ed8d09a858a5007bf5a56a468eaf2c3cdc1776fce7e6469843a3407425baf19c",
+  "start_state_sha256": "e8a4ac25cdcafa5dfacc3e707765fe4071d23336097d9f7ab6ff318968274d39",
+  "prior_allocations_sha256": "4b490a85ecf7e4ecae4acea35e6f86b5f6130c6602f2c842e822a9f6bacc8d38",
+  "allocation_request_before_epoch": 1792583476.0350332,
+  "T0_receipt": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json",
+    "sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5"
+  },
+  "issued_at_utc": "2026-10-21T11:36:16.035033+00:00",
+  "new_scope_account_baseline": 194.83371280745692,
+  "prior_closed_allocations": 3,
+  "prior_closed_lease_seconds": 2024.0382638,
+  "old_costs_and_attempts_preserved": true,
+  "joint_B1_B2_CU_cap": 7,
+  "global_baseline_CU": 195,
+  "global_CU_cap": 20,
+  "stop_new_global_drawdown_CU": 19,
+  "no_purchase": true,
+  "no_replacement": true,
+  "concurrency_policy": "PROVIDER_QUOTA_ONLY",
+  "actual_inventory": {
+    "observed_epoch": 1792582527.087286,
+    "balance_CU": 194.83371280745692,
+    "account_rate_CUh": 0,
+    "assignments": []
+  },
+  "full_denominator": 133,
+  "confirmed_successes_before": 35,
+  "next_registered_root": 944035,
+  "remaining_NOT_RUN": 98,
+  "source_freeze_reference": {
+    "path": "reports/branch1_cont100min_r1_20261021/FREEZE.json",
+    "sha256": "0b640b7e2183283e011b110a179161030656f59d7a173118bd72ad50cfd9cb89"
+  },
+  "full_production_prestart_regression": {
+    "path": "reports/branch1_cont100min_r1_20261021/FULL_PRESTART_REGRESSION.json",
+    "sha256": "901acd0133317c3dece1221dcdb9fd2c626646be7cda1a272922bd809a488db5"
+  },
+  "credential_boundary_test": {
+    "path": "reports/branch1_cont100min_r1_20261021/CREDENTIAL_BOUNDARY_TEST.json",
+    "sha256": "a69dab105e08445266b4a06e2aa4afa040c4cad2cf45417743cb37282afd1329",
+    "scope": "Local actualchild/file replacement only; realVM T1 beforeOPENED required"
+  },
+  "mandatory_real_T1": "Forcedmasterrefresh/privateatomicpublish/fullSHAreadback/sameShortAuth providerprobe before firstOPENED and each safety-boundary renewal; insufficient token blocks newroot",
+  "credential_required_validity_seconds": 1290,
+  "unit_lookahead_seconds": 390,
+  "closeout_seconds": 600,
+  "root_max_bytes": 67108864,
+  "stage_max_bytes": 4294967296,
+  "scratch_free_floor_bytes": 2147483648,
+  "max_unconfirmed_roots": 1,
+  "day_final_release_beijing": "2026-10-21T23:50:00+08:00",
+  "scope_note": "New R0 authorized independent bounded scope; not reopening/extending oldV2/V3; original scientific cycle and35 commits unchanged",
+  "cloud_self_release": "NOT_VERIFIED_LOCAL_WINDOWS_WSL_NETWORK_REQUIRED"
+}

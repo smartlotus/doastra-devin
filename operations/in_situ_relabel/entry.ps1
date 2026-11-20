@@ -1,0 +1,7 @@
+param([ValidateSet('Prepare','Launch','Pause','Resume','Monitor','Status')][string]$Action='Status',[switch]$Once)
+$ErrorActionPreference='Stop'; $ProjectRoot=Split-Path -Parent (Split-Path -Parent $PSScriptRoot); Set-Location -LiteralPath $ProjectRoot
+$env:PYTHONPATH="$ProjectRoot;$(Join-Path $ProjectRoot 'src')"; $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONNOUSERSITE='1'; $env:PYTHONUTF8='1'; $env:HF_HUB_OFFLINE='1'; $env:HF_HOME=(Join-Path $ProjectRoot '.runtime/cache/hf'); New-Item -ItemType Directory -Force -Path $env:HF_HOME | Out-Null
+$PythonExe='C:\Users\28389\Desktop\lerobot\so101-workspace\envs\so101\python.exe'; if(-not(Test-Path $PythonExe)){throw 'Missing read-only project Python runtime'}
+$TaskArgs=@($Action.ToLowerInvariant()); if($Action -eq 'Launch'){$TaskArgs+=@('--user-note','User authorizes autonomous PushT N13 in-situ teacher-state relabeling on the six frozen N12 student-failure reset seeds; raw[1:7] teacher labels, camera and provenance checks, 36 attempted-call cap, zero training.')}; if($Action -eq 'Resume'){$TaskArgs+=@('--user-note','User resumes the exact N13 run; preserve committed episodes and cumulative query/time budgets.')}; if($Once){$TaskArgs+='--once'}
+Write-Host 'N13: in-situ teacher-state relabeling; six fixed seeds; 36 attempted queries; zero training. Q closes monitor.'
+& $PythonExe -u -B -m research.in_situ_relabel.control @TaskArgs; exit $LASTEXITCODE

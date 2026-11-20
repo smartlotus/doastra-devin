@@ -1,0 +1,194 @@
+{
+  "scope": "Design calculations only. Hypothetical probabilities are not estimated from the two trained Student636 states. No run, pool, budget or decision rule is authorized.",
+  "test": "Per-seed exact two-sided McNemar rejection at alpha0.025 in the beneficial direction, a conservative first step for two-test Holm.",
+  "limits": [
+    "No joint two-seed power is claimed: both endpoints share initial states and their dependence is unknown.",
+    "Normal halfwidth is a worst-variance approximation for paired {-1,0,+1} outcomes, not a guaranteed interval.",
+    "Retention denominators count Control-success opportunities; a fixed number of resets does not guarantee that denominator.",
+    "Observed positive paired-bootstrap lower bounds and this exact-test power are different criteria."
+  ],
+  "paired_scenarios": [
+    {
+      "paired_resets_per_seed": 20,
+      "worst_normal_95_halfwidth_pp": 43.826932358995876,
+      "per_seed_power_scenarios": [
+        {
+          "p_candidate_only": 0.1,
+          "p_control_only": 0.0,
+          "true_difference_pp": 10.0,
+          "power_at_two_sided_alpha_0025": 0.0023860894089661262
+        },
+        {
+          "p_candidate_only": 0.2,
+          "p_control_only": 0.0,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.08669251356740046
+        },
+        {
+          "p_candidate_only": 0.25,
+          "p_control_only": 0.05,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.10748028593303213
+        },
+        {
+          "p_candidate_only": 0.3,
+          "p_control_only": 0.1,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.10696768363243764
+        }
+      ]
+    },
+    {
+      "paired_resets_per_seed": 40,
+      "worst_normal_95_halfwidth_pp": 30.99032106965012,
+      "per_seed_power_scenarios": [
+        {
+          "p_candidate_only": 0.1,
+          "p_control_only": 0.0,
+          "true_difference_pp": 10.0,
+          "power_at_two_sided_alpha_0025": 0.09951642396555012
+        },
+        {
+          "p_candidate_only": 0.2,
+          "p_control_only": 0.0,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.7141086301686848
+        },
+        {
+          "p_candidate_only": 0.25,
+          "p_control_only": 0.05,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.4646783974560283
+        },
+        {
+          "p_candidate_only": 0.3,
+          "p_control_only": 0.1,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.3273530764441545
+        }
+      ]
+    },
+    {
+      "paired_resets_per_seed": 60,
+      "worst_normal_95_halfwidth_pp": 25.30349119522179,
+      "per_seed_power_scenarios": [
+        {
+          "p_candidate_only": 0.1,
+          "p_control_only": 0.0,
+          "true_difference_pp": 10.0,
+          "power_at_two_sided_alpha_0025": 0.3935485978991552
+        },
+        {
+          "p_candidate_only": 0.2,
+          "p_control_only": 0.0,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.969162716161029
+        },
+        {
+          "p_candidate_only": 0.25,
+          "p_control_only": 0.05,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.7005677716166996
+        },
+        {
+          "p_candidate_only": 0.3,
+          "p_control_only": 0.1,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.5272334650039346
+        }
+      ]
+    },
+    {
+      "paired_resets_per_seed": 100,
+      "worst_normal_95_halfwidth_pp": 19.6,
+      "per_seed_power_scenarios": [
+        {
+          "p_candidate_only": 0.1,
+          "p_control_only": 0.0,
+          "true_difference_pp": 10.0,
+          "power_at_two_sided_alpha_0025": 0.8828443845640939
+        },
+        {
+          "p_candidate_only": 0.2,
+          "p_control_only": 0.0,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.999922036397936
+        },
+        {
+          "p_candidate_only": 0.25,
+          "p_control_only": 0.05,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.9345133302526759
+        },
+        {
+          "p_candidate_only": 0.3,
+          "p_control_only": 0.1,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.8121506335286381
+        }
+      ]
+    },
+    {
+      "paired_resets_per_seed": 200,
+      "worst_normal_95_halfwidth_pp": 13.859292911256329,
+      "per_seed_power_scenarios": [
+        {
+          "p_candidate_only": 0.1,
+          "p_control_only": 0.0,
+          "true_difference_pp": 10.0,
+          "power_at_two_sided_alpha_0025": 0.9998518875173263
+        },
+        {
+          "p_candidate_only": 0.2,
+          "p_control_only": 0.0,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.9999999999990157
+        },
+        {
+          "p_candidate_only": 0.25,
+          "p_control_only": 0.05,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.999385856773184
+        },
+        {
+          "p_candidate_only": 0.3,
+          "p_control_only": 0.1,
+          "true_difference_pp": 20.0,
+          "power_at_two_sided_alpha_0025": 0.9896276381907909
+        }
+      ]
+    }
+  ],
+  "retention_zero_loss_bounds": [
+    {
+      "control_success_opportunities": 10,
+      "zero_observed_candidate_losses": 0,
+      "one_sided_exact_95_upper_damage_probability": 0.2588655508930523
+    },
+    {
+      "control_success_opportunities": 20,
+      "zero_observed_candidate_losses": 0,
+      "one_sided_exact_95_upper_damage_probability": 0.13910834066826516
+    },
+    {
+      "control_success_opportunities": 40,
+      "zero_observed_candidate_losses": 0,
+      "one_sided_exact_95_upper_damage_probability": 0.0721575245055146
+    },
+    {
+      "control_success_opportunities": 59,
+      "zero_observed_candidate_losses": 0,
+      "one_sided_exact_95_upper_damage_probability": 0.049507609888227
+    },
+    {
+      "control_success_opportunities": 60,
+      "zero_observed_candidate_losses": 0,
+      "one_sided_exact_95_upper_damage_probability": 0.04870291331009746
+    },
+    {
+      "control_success_opportunities": 100,
+      "zero_observed_candidate_losses": 0,
+      "one_sided_exact_95_upper_damage_probability": 0.029513049607039932
+    }
+  ]
+}

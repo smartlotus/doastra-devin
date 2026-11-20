@@ -1,0 +1,30 @@
+name: ACT cloud archive transfer
+
+on:
+  push:
+    branches:
+      - 'codex/act-cloud-transfer-*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: act-cloud-transfer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    if: github.event.repository.private && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact transfer revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: research/act_cloud_first/ci_transfer.py
+          sparse-checkout-cone-mode: false
+      - name: Transfer and verify the exact archive
+        env:
+          ACT_TRANSFER_SPEC: ${{ secrets[format('ACT_TRANSFER_{0}', github.event.head_commit.message)] }}
+        run: python3 -I -B research/act_cloud_first/ci_transfer.py

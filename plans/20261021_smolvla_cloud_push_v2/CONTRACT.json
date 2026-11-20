@@ -1,0 +1,207 @@
+{
+  "id": "smolvla_cloud_push_20261021_v2",
+  "scope": "Full pretrainedBase finite PushT simulation adaptation; storage-optimized execution revision",
+  "authority": "Verified daily human message01a15cd6-1fb0-77c2-a419-3e46373c8b64; public SMOL_QUALIFICATION_QUEUE_001, not old allocation reset",
+  "execution_authorized": true,
+  "parent_contract_sha256": "77b847900486e0d52bc8ee2dfba92a7cef0b0a21438bfc4a3be257350a3c5d55",
+  "scientific_design": "Unchanged166/21/21 andtrain-onlystats; one250conditional1000recipe; Basepaired12roots; samelearningbehaviorgate",
+  "roots": [
+    18103000,
+    18103001,
+    18103002,
+    18103003,
+    18103004,
+    18103005,
+    18103006,
+    18103007,
+    18103008,
+    18103009,
+    18103010,
+    18103011
+  ],
+  "promotion": {
+    "mandatory": [
+      "allidentity/numerical/freeze/loss/savegatespass",
+      "candidatelegalproposalrate>=0.95",
+      "Baseandcandidate evaluated onallregisteredroots unless fixedsafety stop"
+    ],
+    "behavioral_OR": [
+      "candidate successes-Base successes>=2 onsharedvalidroots",
+      ">=8/12registeredroots finaltargetdistance improves>=0.010m AND >=4/12 roots blocknetdisplacement>=0.010m; requireall12validfor this denominator-boundbranch"
+    ],
+    "if_no_signal": "Close fixedpilot at250, no750updates. Offline loss alone cannot promote; provide behavior/timing diagnosis.",
+    "permission": "Existing behavioral gate authorizes cumulative1000 within this approved cloud cap."
+  },
+  "recipe": {
+    "seed": 18102030,
+    "optimizer": "Adam",
+    "batch_size": 1,
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "gradient_clip_norm": 10,
+    "warmup": 0,
+    "lr_schedule": "max(0.05,0.5*(1+cos(pi*logical_update/1000))) fixed1000-step horizon even if stopped250",
+    "precision": "Keep currently verified mixed parameter dtypes and explicit CUDA bf16 autocast/noGradScaler. No silent FP32 conversion or precision search.",
+    "frozen": "entire VLM",
+    "trainable": "action expert, state/action/time projection layers",
+    "loss": "true first2 action dimensions, action_is_pad mask, normalize by real timestep count; reject all-pad samples",
+    "chunk_size": 16,
+    "n_action_steps": 6,
+    "n_obs_steps": 1,
+    "flow_inference_steps": 10
+  },
+  "base_binding": {
+    "repo": "lerobot/smolvla_base",
+    "revision": "c83c3163b8ca9b7e67c509fffd9121e66cb96205",
+    "source_file": "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\cache\\hf\\hub\\models--lerobot--smolvla_base\\snapshots\\c83c3163b8ca9b7e67c509fffd9121e66cb96205\\model.safetensors",
+    "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "config_sha256": "650584b56c104720f7a3c91d1ec6bec9e8de8ac11e60c92ba2fa82d93eda147d",
+    "vlm_revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467"
+  },
+  "caps": {
+    "wall_total_s": 5100,
+    "first250_training_s": 1800,
+    "training_s": 7200,
+    "evaluation_s": 3600,
+    "optimizer_updates": 1000,
+    "engineering_optimizer_updates": 3,
+    "engineering_process_seconds": 300,
+    "engineering_total_seconds": 600,
+    "validation_forwards": 252,
+    "episodes": 36,
+    "controls": 36000,
+    "queries": 6012,
+    "flow_steps": 60120,
+    "output_bytes": 34359738368,
+    "free_floor_bytes": 8589934592,
+    "host_available_min_bytes": 2147483648,
+    "VRAM_free_min_MiB": 6000
+  },
+  "resource_revision": "Newcompactprospectivecapacityqualification uses>=2GiBavailableaftertorchimport; scientificstart additionally requires twofresh-processrealcapacitypasses. No oldrun3GiBgatechanged. ActualRSS/VRAM/disk recorded; stop onOOM/floor/cap. Fewer frozenweightcopies andnoextra live-modelcopy.",
+  "retention": {
+    "all_completed_generations": "retain on Drive; immutable objects, manifest and COMMITTED last after length/hash readback",
+    "recovery_interval_updates": 50,
+    "max_unconfirmed_generations": 1,
+    "max_cloud_lag_seconds": 300,
+    "cloud_level": "DRIVE_MOUNT_READBACK; no provider/freshVM claim"
+  },
+  "pause_boundary": "optimizerstep; validation block63forwards; closedloopepisode<=1000controls. Requestsdeferred withinvalidation/episode, allrecordedcontrols retained. No mid-episode restart/resample.",
+  "existing_user_STOP": false,
+  "evaluation": {
+    "endpoint_updates": [
+      0,
+      250,
+      1000
+    ],
+    "development_roots": [
+      18103000,
+      18103001,
+      18103002,
+      18103003,
+      18103004,
+      18103005,
+      18103006,
+      18103007,
+      18103008,
+      18103009,
+      18103010,
+      18103011
+    ],
+    "episodes_per_endpoint": 12,
+    "max_controls_per_episode": 1000,
+    "registered_episode_cap": 36,
+    "environment_control_cap": 36000,
+    "neural_chunk_query_cap": 6012,
+    "flow_step_cap": 60120,
+    "training_forward_cap": 1000,
+    "validation_forward_cap": 252,
+    "all_neural_policy_forward_cap": 7264,
+    "same_processor_stats_all_endpoints": true,
+    "seed_per_root": "torch seed18102032+rootid, reset per endpoint/root; save RNG and chunk receipts",
+    "success": "first native joint position error<=15mm AND absolute yaw error<=5deg; no broadened metric",
+    "primary": [
+      "success_count/actualvalidn plus12registered",
+      "final target position error meters",
+      "finalyawerror degrees",
+      "normalized paired distance gain candidatevsBase"
+    ],
+    "diagnostics": [
+      "block net displacement frominitial",
+      "legal proposals/allproposals",
+      "empiricalOODfraction",
+      "allrawnormalized/physical/proposed/servedactions withchunkid",
+      "initialfullstate andnative percontroltime/state",
+      "rawcamera audit set andper-observation SHA/mean/std/nonblack",
+      "allfailure/invalid/abortrows remain inmanifest"
+    ],
+    "camera_storage": "Lossless initial/first3/each100th/final rawRGB pair perroot+hashedframe receipts for all inputs. Not a claim of all-frame pixel reconstruction.",
+    "invalid_action": "Stop this episode beforeenv.step, record failure+admission denominator; neverclip/resample/substitute seed; stop wholepilot on nonfinite model/physics.",
+    "simulation_only_action_bounds": {
+      "low": [
+        -1.0,
+        -1.0
+      ],
+      "high": [
+        1.0,
+        1.0
+      ],
+      "basis": "env_gym_ee.PushT.action_space Box and direct absoluteXY setter. New independent simulation envelope only; not robot reachability/safety certification.",
+      "empirical_bounds_role": "OODreport only; oldsmoke retains its narrower bound and failedthirdproposal unchanged."
+    },
+    "real_robot_motion_authorized": false,
+    "physical_workspace_safety": "UNKNOWN"
+  },
+  "unknowns": [
+    "exacthistoricalcollector",
+    "causal actionlag",
+    "tasklearning effectiveness",
+    "physicalrobotworkspace"
+  ],
+  "web_review": "webhelp/chatgpt_review/c_smolvla_compact_launch_20261018_v1/LOCAL_REVIEW.md",
+  "stopping": [
+    "frozenidentitydrift",
+    "nonfinite/missinggradients",
+    "restoreinequality",
+    "diskfloor/cap",
+    "count/wallcap",
+    "STOP",
+    "250behaviorgatefail"
+  ],
+  "negative_result": "Closeexactpilotat250whenpromotefalse; noextra750/seed/recipe rescue. Completionofbudgetpathdoesnotmeanmethodsuccess.",
+  "cloud_parent_digest": "a4f1b886584f3160a8da31fa7ce1e62f667cf024de6282f46b609197ab06a8e1",
+  "cloud": {
+    "alias": "smolvla-daily-l4-20261021-v2",
+    "gpu": "L4",
+    "max_allocations": 1,
+    "max_lease_seconds": 6000,
+    "max_total_cu": 3,
+    "setup_qualification_seconds": 1800,
+    "authorization_wait_seconds": 180,
+    "stop_new_work_reserve_seconds": 900,
+    "max_unit_seconds": 300,
+    "save_seconds": 180,
+    "sync_seconds": 360,
+    "shutdown_seconds": 180,
+    "margin_seconds": 180,
+    "drive_root": "/content/drive/MyDrive/doastra_smolvla_cloud_push_20261021_v2",
+    "checkpoint_interval_updates": 50,
+    "cost_accounting": "whole-account balance decrease; shared use counts conservatively",
+    "local_controller_required": true,
+    "release": "exact owned endpoint only; stop updates on stale300s cost receipt; no replacement",
+    "environment_archive": "/content/drive/MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_461a04f0.tar",
+    "environment_sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+    "environment_bytes": 4531578880,
+    "max_environment_supplement_seconds": 300,
+    "qualification": "3 real optimizer calls in two fresh processes, full state/next loss/gradient equality; separate native reset seed18102999 excluded formal",
+    "resource_ticket": "SMOL_QUALIFICATION_QUEUE_001",
+    "daily_global_baseline": 195.0,
+    "daily_global_cap": 20
+  },
+  "prior_closed_resource_contract": "39bae5f6a2519318cb0f463f8c3010591359de552469112ba63de43f52922bf6",
+  "contract_digest": "08b1597ea4f8d45cbbdc1759ecac5e8eda8869ac0d4685ef47e0302018d84807"
+}

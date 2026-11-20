@@ -1,0 +1,24 @@
+{
+  "schema": "ddim25-demo-serving-config-v1",
+  "policy_type": "diffusion",
+  "scheduler_override": {
+    "class": "DDIMScheduler",
+    "num_inference_steps": 25,
+    "eta": 0.0,
+    "beta_schedule": "squaredcos_cap_v2 (inherited from the teacher scheduler config via from_config)",
+    "prediction_type": "epsilon (inherited)"
+  },
+  "checkpoint": {
+    "local_path": "C:/Users/28389/Desktop/lerobot/so101-workspace/work/models/so100-pusht-diffusion",
+    "exists_on_this_machine": true,
+    "sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "bundled_bytes": false,
+    "note": "the checkpoint is NOT redistributed with this package; the loader requires the local path and verifies the sha256 before serving"
+  },
+  "serving": {
+    "obs_history": 2,
+    "horizon": 16,
+    "executed_chunk_length": 6,
+    "deterministic": "eta = 0.0"
+  }
+}

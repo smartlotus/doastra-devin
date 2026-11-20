@@ -1,0 +1,20 @@
+{
+  "status": "REVOKED_PRE_ASSIGN_HISTORY_RECEIPT_PATH_ERROR_NO_VM",
+  "observed_at_utc": "2026-10-21T13:28:51.438985+00:00",
+  "original_ticket_sha256": "8ee94730a65f40210022d8bceb10060334caae5959d215bda57a0fdb8bd4298f",
+  "original_ticket_bytes_preserved": true,
+  "allocation_requests": 0,
+  "SDKassign_calls": 0,
+  "error_file": "reports/smolvla_strict_load_r1_20261021/cloud_run/ALLOCATION_FAILURE.json",
+  "error_sha256": "738649a32db9412d2080c2f0b4188a6a5d59d0ffbfaa408215faedbdecf2fe9c",
+  "failure_point": "cloud_cli.py126 legacy receipt read before allocation intent/assign",
+  "no_replacement_VM_used": true,
+  "old_guard": {
+    "pid": 36164,
+    "created": 1792589120.8982267,
+    "must_exit_or_exact_unique_continuation_before_newguard": true
+  },
+  "original_request_deadline_epoch": 1792589640,
+  "original_scope_3300_15_unchanged": true,
+  "next": "Exact independent entry path revision/freshsource after guardexit; unique newrevisionticket, no repeated oldentry"
+}

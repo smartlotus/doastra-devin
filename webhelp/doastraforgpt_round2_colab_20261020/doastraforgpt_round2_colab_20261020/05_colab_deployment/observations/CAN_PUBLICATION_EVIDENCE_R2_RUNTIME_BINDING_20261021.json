@@ -1,0 +1,65 @@
+{
+  "schema": "doastra.public.runtime_binding.v1",
+  "observed_at_utc": "2026-10-21T13:19:18.518885+00:00",
+  "actual_binding": {
+    "owner_chat": "01a15680-b37d-7193-9190-f5410765f9a7",
+    "session": "doastra-can-publication-evidence-r2-20261021",
+    "endpoint": "m-s-kkb-use4a0-17xjnqz5bdz80",
+    "hardware": "CPU_REQUESTED",
+    "allocation_epoch": 1792588674.693186,
+    "intent_nonce": "18a5b7150edd4bc98102908530683013",
+    "creation_identity_notebook_hash": "745c0a70-1758-4f7d-87b0-42702a59df83",
+    "ownership_proof": {
+      "source": "AUTHENTICATED_ASSIGN_RESPONSE",
+      "notebook_hash": "745c0a70-1758-4f7d-87b0-42702a59df83",
+      "endpoint": "m-s-kkb-use4a0-17xjnqz5bdz80",
+      "received_epoch": 1792588681.0794246,
+      "private_sdk_capture": {
+        "status": "COMPLETE_SDK_RETURN_PRIVATE_FSYNC_BEFORE_ALIAS",
+        "phase": "ASSIGN_RETURN",
+        "started_epoch": 1792588676.668931,
+        "captured_epoch": 1792588681.0755901,
+        "bytes": 476,
+        "sha256": "162efeaa6e4d9aead920c16892cd62386cbbe6eb11c7189a705ca92f04fbc7d4",
+        "private_path": ".runtime/can_publication_evidence_r2/private/1792588680748429325_af9bcb21/SDK_RETURN.json",
+        "private_protection": {
+          "kind": "WINDOWS_OWNER_SYSTEM_ACL_EQUIVALENT",
+          "verified": true,
+          "directory_inheritance_blocked": true,
+          "principals": [
+            "OWNER",
+            "SYSTEM"
+          ],
+          "files_checked": 1,
+          "posix_mode_claimed": false,
+          "backend": "Native whoami/icacls; no script policy change"
+        },
+        "serializer": "model_dump(mode=json,by_alias=True); entire returned model",
+        "raw_values_public": false
+      }
+    },
+    "contract_sha256": "5287ba91b224b832a073a54f5b8341ad226f66213a97973ad11b4033de5ae919"
+  },
+  "guard": {
+    "pid": 396,
+    "start_ticks": 24657,
+    "epoch": 1792588674.9190848,
+    "intent_nonce": "18a5b7150edd4bc98102908530683013",
+    "session": "doastra-can-publication-evidence-r2-20261021",
+    "release_at": 1792589454.693186,
+    "hard_deadline": 1792589574.693186,
+    "starts_before_assign": true
+  },
+  "source_contract_sha256": "5287ba91b224b832a073a54f5b8341ad226f66213a97973ad11b4033de5ae919",
+  "access_publication_receipt": {
+    "activation_transport": "NESTED_CLI_KERNEL_EXEC_UNCHANGED",
+    "endpoint": "m-s-kkb-use4a0-17xjnqz5bdz80",
+    "remote_sha256": "04c83b4e9910027d028d50a2f98097c0246394a3ca207c6dac581818aa8f911f",
+    "verified_readback": true,
+    "atomic_publication": true,
+    "expires_at_epoch": 1792591610.0,
+    "contains_refresh_token": false
+  },
+  "science_result": "NOT_YET_VERIFIED",
+  "unknown_old_endpoint_untouched": true
+}

@@ -1,0 +1,72 @@
+{
+  "status": "INITIAL_NON_INTRUSIVE_COORDINATION_CHECK_AND_HEARTBEAT_ENABLED",
+  "observed_at_utc": "2026-10-20T15:16:20.259588+00:00",
+  "automation": {
+    "id": "colab",
+    "name": "\u79d1\u7814\u5bf9\u8bdd\u4e0e Colab \u534f\u8c03\u76d1\u63a7",
+    "status": "ACTIVE",
+    "cadence_minutes": 15,
+    "target_thread_id": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+    "scheduler_execution": "NOT_YET_OBSERVED_FIRST_SCHEDULED_RUN",
+    "local_app_must_be_running": true
+  },
+  "thread_snapshots": {
+    "mainline": {
+      "thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "status": "active",
+      "scope": "Latestcommentary: originalwebreviewandcollectionpipelinecontinue;noexecutionintervention"
+    },
+    "b1": {
+      "thread": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "status": "active",
+      "scope": "Nativeentryrefusedmemorybelowfrozen1600MiB;originalexecutorchecksresources;noquota/rootspentreported"
+    },
+    "b2": {
+      "thread": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "status": "active",
+      "scope": "Parenttrajectoryincrementalinterface;noindependentGPUtraining"
+    },
+    "can": {
+      "thread": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "status": "active",
+      "scope": "Originalexecutorhandleswebdoforastraapplicationconnection;CPUpreparationcontinues"
+    },
+    "smolvla": {
+      "thread": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "status": "notLoaded_latestturncompleted",
+      "scope": "Manualstartrestrictionretained;nostartrequested"
+    }
+  },
+  "colab": {
+    "active_assignments": 2,
+    "cpu": 2,
+    "gpu": 0,
+    "owned_t4_released": true,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-euw4b1-4dykhbnde8j9",
+        "hardware": "CPU",
+        "owner": "MainlinePushTcollection"
+      },
+      {
+        "endpoint": "m-s-kkb-use1c2-oj3gl7d84rmc",
+        "hardware": "CPU",
+        "owner": "UNKNOWN_NOT_CONTROLLED"
+      }
+    ],
+    "verification_scope": "ActualCLIsessionsinventory;perworkerhealthnotinferredfrominventory"
+  },
+  "resource_observation": {
+    "local_free_physical_kib": 1972812,
+    "scope": "OnetimeWMIobservation;notanadmissionorpermissiontostartothersjob"
+  },
+  "actions": "Read-onlythreadsnapshotsandaccountinventory;createdonecoordinationheartbeat;nootherworkerkill,restart,VMcontrol,sourcechangeornewtaskmessage",
+  "existing_mainline_heartbeat_preserved": "pusht-24-96-gpu",
+  "notification_intent": "Quietunlessactionablechange",
+  "pending": [
+    "IdentifynewCPUownerfromactualreceiptswithoutstealingcontrol",
+    "ObserveCanoriginalapplicationconnectionresolution",
+    "ObserveB1resourceadmissionwithoutrelaxingthreshold",
+    "Nextcheckexistingmainlinecollectionprogressusingownerreceipts"
+  ]
+}

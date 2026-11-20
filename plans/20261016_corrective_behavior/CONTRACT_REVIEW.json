@@ -1,0 +1,164 @@
+{
+  "schema": "C011-frozen-B-corrective-behavior-review-v1",
+  "status": "PLANNER_SCOPED_PENDING_WEB_REVIEW",
+  "execution_enabled": false,
+  "authorization_source": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "models": [
+    {
+      "id": "parent_6102",
+      "folder": "runs/coupled_learning_20261012/training/candidate_6102",
+      "sha256": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4",
+      "optimizer_steps": 3600
+    },
+    {
+      "id": "c009_corrective_6102",
+      "folder": "runs/supplement_schedule_20261016/training/candidate_6102",
+      "sha256": "37d160425e608ee3f020c4daf4b9decbe8dbe5d45d79d6aa2b4dc445d0a8094a",
+      "optimizer_steps": 3800
+    },
+    {
+      "id": "dose_control_6102",
+      "folder": "runs/retention_replay_20261016/training/control_6102",
+      "sha256": "76564b86cd5aa629363e357b69ecf81298fa69d1f52ced388daa053475b7c4d4",
+      "optimizer_steps": 3800
+    },
+    {
+      "id": "parent_replay_6102",
+      "folder": "runs/retention_replay_20261016/training/candidate_6102",
+      "sha256": "f227eaf56d3f8f6e474072735447c7d9c7a9376e3ceb392363f05f8f4252d8f5",
+      "optimizer_steps": 3800
+    }
+  ],
+  "cases": [
+    {
+      "key": "6102|visit|2306101612",
+      "source_seed": 6102,
+      "root_seed": 2306101612,
+      "cut_step": 72,
+      "exposure_history": "C005 technical restore attempt; zero trial/live"
+    },
+    {
+      "key": "6102|visit|2306101613",
+      "source_seed": 6102,
+      "root_seed": 2306101613,
+      "cut_step": 72,
+      "exposure_history": "C005 selected but never entered"
+    },
+    {
+      "key": "6102|visit|2306101614",
+      "source_seed": 6102,
+      "root_seed": 2306101614,
+      "cut_step": 72,
+      "exposure_history": "C005 selected but never entered"
+    },
+    {
+      "key": "6102|visit|2306101615",
+      "source_seed": 6102,
+      "root_seed": 2306101615,
+      "cut_step": 72,
+      "exposure_history": "C005 selected but never entered"
+    },
+    {
+      "key": "6102|visit|2306101616",
+      "source_seed": 6102,
+      "root_seed": 2306101616,
+      "cut_step": 72,
+      "exposure_history": "C005 selected but never entered"
+    },
+    {
+      "key": "6102|visit|2306101617",
+      "source_seed": 6102,
+      "root_seed": 2306101617,
+      "cut_step": 72,
+      "exposure_history": "C005 selected but never entered"
+    }
+  ],
+  "new_roots": 0,
+  "new_training_updates": 0,
+  "new_teacher_queries": 0,
+  "caps": {
+    "live_controls": 22272,
+    "live_substeps": 1113600,
+    "student_calls": 3720,
+    "backends": 30,
+    "encoder_loads": 5,
+    "native_restores": 25,
+    "rendered_pairs": 22297,
+    "resets": 0,
+    "optimizer_attempts": 0,
+    "conditioning_windows": 0
+  },
+  "seconds_cap": 3600,
+  "start_step": 72,
+  "absolute_horizon": 1000,
+  "success_distance": 0.015,
+  "success_yaw": 5.0,
+  "logical_storage_cap_bytes": 2147483648,
+  "pairwise_comparisons": [
+    [
+      "c009_corrective_6102",
+      "parent_6102"
+    ],
+    [
+      "dose_control_6102",
+      "c009_corrective_6102"
+    ],
+    [
+      "parent_replay_6102",
+      "dose_control_6102"
+    ]
+  ],
+  "decisions": "All identical binary vectors closes completion separation; preserve rescues/losses/continuous differences. No continued model net advantage versus parent closes current incremental completion-gain claim. Local evidence only.",
+  "inputs": {
+    "plans/20261016_cohort_completion/CONTRACT_FROZEN.json": "0fa040e844c89485d34a5398a14aa01dcb8c273e5a63275f9e4a3109d88f3eac",
+    "plans/20261016_corrective_behavior/PROTOCOL.md": "8342b106535eb7e8a4a9208069c03ec14b556ae4d76a4fef3dfdd19b6158280b",
+    "plans/20261016_retention_replay/CONTRACT_FROZEN.json": "065dc49e5aa7018eb12573bed0bc7e891ab84adf6cd66736064e83b29a6cd7dc",
+    "reports/l1_coordination_20261016/C010_RESULT.md": "13bcf729c38f1c1d844ca559f8eb8035cfb60351284e6ac33cfc56a37780143f",
+    "reports/retention_replay_20261016/RESULT_RECOMPUTATION.json": "90b7a08d541ca161151aedd37e1fb626c09bff68720c28c39f1af21f5e84aba8",
+    "runs/coupled_learning_20261012/training/candidate_6102/CHECKPOINT.json": "f22ac660f0ca3d2773ab48ea64c7866f091cf50f8b859ccfe3fdff908e2aa982",
+    "runs/coupled_learning_20261012/training/candidate_6102/checkpoints/update_000200_1791784176393550500.pt": "b8e67aab5adea6d81ccdb7f2d4c0efcd35b1e83e553c44e4e584dc4b2b15a8b4",
+    "runs/multiroot_correction_20261016/units/cuts/1422572b37c490ae7fca2c879ca795a524e0566dd5a62a5a137fdd1c8766271e.json": "a92dada8f1e6beb0527d96073023b746916c7f382a5198a90f29bb0d5e4e8414",
+    "runs/multiroot_correction_20261016/units/cuts/1422572b37c490ae7fca2c879ca795a524e0566dd5a62a5a137fdd1c8766271e.npz": "fd2dda11cc46fa9e40c61047c0ddd85625b779e81fb7ff223eaf27c992bce4fc",
+    "runs/multiroot_correction_20261016/units/cuts/1621706ff83f5d1c1633c8d60983a25471354f9ee5e31c9c786354f68a2b3364.json": "084ae1921d67a5f8e7adb4591bcb7a7b9ffb1b4eac3ca3b58e686a0525de6d11",
+    "runs/multiroot_correction_20261016/units/cuts/1621706ff83f5d1c1633c8d60983a25471354f9ee5e31c9c786354f68a2b3364.npz": "b1fd726b82e08cf9604d3bf13f2ecd09686989f0242079c82cf0548259be554a",
+    "runs/multiroot_correction_20261016/units/cuts/5959ef6d6ef1ed57747c85a0e72ea196affea8c4c7843bb7f12a141d7cdd292d.json": "aebd5011073c3cee1fdba3bff7ccc553e5c78e3f94963c77486085403394d8fc",
+    "runs/multiroot_correction_20261016/units/cuts/5959ef6d6ef1ed57747c85a0e72ea196affea8c4c7843bb7f12a141d7cdd292d.npz": "75d85d54339e3e513464cf8b2cef686a402f233423538344180beae6a2beccc8",
+    "runs/multiroot_correction_20261016/units/cuts/6ae618b42d9727910ffa02ba03ec8b010a90b54c0b5cec249ac8cb8fac3f07db.json": "cdef9c13aa88ece486f9babcf627ec16952e631902d0d9a45fd6206f328a6bc3",
+    "runs/multiroot_correction_20261016/units/cuts/6ae618b42d9727910ffa02ba03ec8b010a90b54c0b5cec249ac8cb8fac3f07db.npz": "41b789694cfa98782b9f46744d48b9143c6738a8bd7bdbac78facc2fce61c1fc",
+    "runs/multiroot_correction_20261016/units/cuts/7f94acb51e730d12f3f28ed8620f9e911c445bbc52ff8b4d1613a12d35dcfc1f.json": "7aa67b321532c653b3dd5d308a6b843786b1c282d1da90e3341d8f97ed668b5f",
+    "runs/multiroot_correction_20261016/units/cuts/7f94acb51e730d12f3f28ed8620f9e911c445bbc52ff8b4d1613a12d35dcfc1f.npz": "1d8c09548e9c06b7e68d076eb337cc785ebbf34250974dad5e377407f9e75f6e",
+    "runs/multiroot_correction_20261016/units/cuts/ac2e46ba163cb3dd1159e160406704e2a250e4ce5d8162c4824c1e90ca7ad715.json": "2218c4a4910820703b1b9e34f1d67f8760bb08c98baf1ebc9d99bfe46e5df6cb",
+    "runs/multiroot_correction_20261016/units/cuts/ac2e46ba163cb3dd1159e160406704e2a250e4ce5d8162c4824c1e90ca7ad715.npz": "832142db63b2da32b424566137e59408281953595ba7d629753d6e149d360704",
+    "runs/multiroot_correction_20261016/units/queries/0d57f1c4f03e14179d29d6c68da4f6ac5020259a5b5be13bcacc60a49fec959c.json": "3bbddbf644a519c7fa39c9a99b7c7091b0cc9d2048b1a2a7c5ec82899e230d8a",
+    "runs/multiroot_correction_20261016/units/queries/0d57f1c4f03e14179d29d6c68da4f6ac5020259a5b5be13bcacc60a49fec959c.npz": "1001bcbff1200d84d83f91d71ad0f1981c371cfac351ce9f3b367aee89184b25",
+    "runs/multiroot_correction_20261016/units/queries/205e701a6089d3ff71d6377eede42b7df7b96ce171cab7cfef76ac23c98f535e.json": "89f460136a73d647e6503dceef84d250cb8ed9405bb4023f3894dde20221fbd4",
+    "runs/multiroot_correction_20261016/units/queries/205e701a6089d3ff71d6377eede42b7df7b96ce171cab7cfef76ac23c98f535e.npz": "3672a749b05faddb238d216ed123afca8452f392c8b6bd3c333155638648d546",
+    "runs/multiroot_correction_20261016/units/queries/252f5503936378ddd8b3954bdb750e066ef02a649074b29cb4d3ad23a2ff86b4.json": "c4444fcae3848574a933870a01f2bcf7ddf422783214631fef0e9cf072c5c032",
+    "runs/multiroot_correction_20261016/units/queries/252f5503936378ddd8b3954bdb750e066ef02a649074b29cb4d3ad23a2ff86b4.npz": "7758ef0df3815d4f7ba9627bf8c5a1e924fb7fe6a85af97638790feeedbc1aee",
+    "runs/multiroot_correction_20261016/units/queries/c73e1287d6abfdf12cc5fb3d15670722780fef210d061df83c12eb8c1421a9e7.json": "5f4ddf023acdc6debafdcab448d1e791ef2a80f27d6788fdcc27b3b57a482320",
+    "runs/multiroot_correction_20261016/units/queries/c73e1287d6abfdf12cc5fb3d15670722780fef210d061df83c12eb8c1421a9e7.npz": "a138922bbb103dd04396c162802c70a1956c1d65971f7bb71e2ec25103cf5a30",
+    "runs/multiroot_correction_20261016/units/queries/ca770a159fcb103928a68e3a6fde100b7b586ef266dab44af1639d8679e3ca52.json": "0f08b3e3847b5600fff91b2bdc677fb8d9476d518812637a3949377aec938de6",
+    "runs/multiroot_correction_20261016/units/queries/ca770a159fcb103928a68e3a6fde100b7b586ef266dab44af1639d8679e3ca52.npz": "73a6663b20d48e68d51d639567f7b0d38fd14a640abd0767f87415f4394149c0",
+    "runs/multiroot_correction_20261016/units/queries/f3d862775477ba3f4c7c628f81b2e03a8e19b058983563c88e7a95bac7836cd3.json": "35c1788d0a85ad408a16f75935d69c73739ce8afd8db8690b856bd1e562e2475",
+    "runs/multiroot_correction_20261016/units/queries/f3d862775477ba3f4c7c628f81b2e03a8e19b058983563c88e7a95bac7836cd3.npz": "ff30c00b385dfb754ea186cc34043d35bfce3fee8d8b3a0067bf2dcaea326a12",
+    "runs/multiroot_correction_20261016/units/sources/1422572b37c490ae7fca2c879ca795a524e0566dd5a62a5a137fdd1c8766271e.json": "2b6da8e27bd06e3b3c1c818b34e07f8873f74c7221eb124fe0574bb58d65654c",
+    "runs/multiroot_correction_20261016/units/sources/1422572b37c490ae7fca2c879ca795a524e0566dd5a62a5a137fdd1c8766271e.npz": "1c48dd56bd7c2f3412a58bf984ebe14a21f8ba330892bde9eaff67ee1ab199a4",
+    "runs/multiroot_correction_20261016/units/sources/1621706ff83f5d1c1633c8d60983a25471354f9ee5e31c9c786354f68a2b3364.json": "ca2259f8a2f554dc90679db44e6b6fe740fe75e71dcfc0fc49bffc8a55fff5ab",
+    "runs/multiroot_correction_20261016/units/sources/1621706ff83f5d1c1633c8d60983a25471354f9ee5e31c9c786354f68a2b3364.npz": "8d963953cae0ebed24bb179d400d8d33d942c4c762439ddbe07862d107409821",
+    "runs/multiroot_correction_20261016/units/sources/5959ef6d6ef1ed57747c85a0e72ea196affea8c4c7843bb7f12a141d7cdd292d.json": "fb678d38c388ca8be03ab8ba16f683b0204fb6695e466e9581e698e3c0892743",
+    "runs/multiroot_correction_20261016/units/sources/5959ef6d6ef1ed57747c85a0e72ea196affea8c4c7843bb7f12a141d7cdd292d.npz": "84e51d08abe258b6a5462b02e7f5d30cee16668206831d32d70e7a47f8ec6179",
+    "runs/multiroot_correction_20261016/units/sources/6ae618b42d9727910ffa02ba03ec8b010a90b54c0b5cec249ac8cb8fac3f07db.json": "13dcf7fabfd22f55b556f48764bb37a6b21f5ac53ae91a54903018740bbdbb4e",
+    "runs/multiroot_correction_20261016/units/sources/6ae618b42d9727910ffa02ba03ec8b010a90b54c0b5cec249ac8cb8fac3f07db.npz": "37c89910e06e28dbf65db032ff7cd7c72cb519258899aaee49fab28ff7273c6d",
+    "runs/multiroot_correction_20261016/units/sources/7f94acb51e730d12f3f28ed8620f9e911c445bbc52ff8b4d1613a12d35dcfc1f.json": "c65f07ef817ddec0bd77cb3a055d4c7c4f9f739b08c41c29d63cb19290c54c12",
+    "runs/multiroot_correction_20261016/units/sources/7f94acb51e730d12f3f28ed8620f9e911c445bbc52ff8b4d1613a12d35dcfc1f.npz": "1582d448e62ba90419881ff65e73fb51090f7c7b07bfd621d95728dc579bfb51",
+    "runs/multiroot_correction_20261016/units/sources/ac2e46ba163cb3dd1159e160406704e2a250e4ce5d8162c4824c1e90ca7ad715.json": "bd4dc6f336ec6d8f689035b122d5e5f5c9cc19c13fc8826f24d046cccb31c553",
+    "runs/multiroot_correction_20261016/units/sources/ac2e46ba163cb3dd1159e160406704e2a250e4ce5d8162c4824c1e90ca7ad715.npz": "2465b2cdf65f7be859edbdb1ab1724f732ebadf05f885c1b195b7156a35bab16",
+    "runs/retention_replay_20261016/training/candidate_6102/CHECKPOINT.json": "34580e42ba0b28b5b512e20a4d95bb625e82b024ad632967838626e8afdc6e19",
+    "runs/retention_replay_20261016/training/candidate_6102/checkpoints/update_000200_1792150698272817400.pt": "f227eaf56d3f8f6e474072735447c7d9c7a9376e3ceb392363f05f8f4252d8f5",
+    "runs/retention_replay_20261016/training/control_6102/CHECKPOINT.json": "2b15243e5865e76db1a8a400bd43221696e8db397f0b3857b62fde54c152fbbf",
+    "runs/retention_replay_20261016/training/control_6102/checkpoints/update_000200_1792150656063274100.pt": "76564b86cd5aa629363e357b69ecf81298fa69d1f52ced388daa053475b7c4d4",
+    "runs/supplement_schedule_20261016/training/candidate_6102/CHECKPOINT.json": "d09c45d1a7aced2677017f00e5721755f3a992305d98ecfffc406c2edd29c698",
+    "runs/supplement_schedule_20261016/training/candidate_6102/checkpoints/update_000200_1792149431756134200.pt": "37d160425e608ee3f020c4daf4b9decbe8dbe5d45d79d6aa2b4dc445d0a8094a"
+  },
+  "digest": "786831aec2476a72c0db02681e561b836852f994d9bb1aa0d9966bfe90828c24"
+}

@@ -1,0 +1,64 @@
+{
+  "status": "C4_TICKET_ISSUED_IDENTITY_AND_EXACT_BUDGET_PASS_NOT_ALLOCATED",
+  "observed_at_utc": "2026-10-21T11:10:58.498501+00:00",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_C4_LOCAL_PREREQUISITE_CPU_20261021_001.json",
+  "ticket_sha256": "7be3dfac22eb1ff2e00d5cdbf827b25498ef71f60703b0bdf8c7317004c6ff72",
+  "consumer_grant_exact_bytes": true,
+  "candidate_sha256": "8a4f2b425ac927691a60a711f23167b1c63272b4f25efe215551403a03f67167",
+  "source_hash_count": 23,
+  "original_C1_scientific_fields_unchanged": true,
+  "actual_cost_function_verdict": {
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.84158770278182,
+    "phase_baseline": 194.84158770278182,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.92841229721818",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "real_C4_native": "NOT_RUN",
+  "allocation_by_public": 0,
+  "official_inventory_sample": {
+    "observed_epoch": 1792581003.7632587,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-ass1c1-ag3730ih4hab",
+        "hardware": "STANDARD_CPU",
+        "owner": "mainlineM2"
+      }
+    ],
+    "account_balance_CU": 194.84158770278182,
+    "account_rate_CUh": 0.08
+  },
+  "C301_C302_scope": "Newownercontroller/7offlinecounterexamples; actualnormalallocation notyetqualified",
+  "actual_official_C4_CLI_exit_code": 0,
+  "actual_C4_guard_parser_verdict": {
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.84158770278182,
+    "phase_baseline": 194.84158770278182,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.92841229721818",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "actual_official_sample": {
+    "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+    "sample_epoch": 1792581128.8224123,
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.84158770278182,
+    "phase_baseline": 194.84158770278182,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.92841229721818",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "scope": "Live official CLI output parsed immediately by production guard using actual wall clock; not cloud/native qualification",
+  "actual_guard_checked_epoch": 1792581129.0104892,
+  "actual_sample_age_at_guard_seconds": 0.18807697296142578
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "fixed-recovery-path-fit-v1",
+  "models": [
+    "control_6101",
+    "candidate_6101",
+    "candidate_6102",
+    "control_6102"
+  ],
+  "teacher_steps": [
+    600,
+    606,
+    612,
+    618,
+    624,
+    630,
+    636,
+    642
+  ],
+  "feature_dim": 266,
+  "head": {
+    "hidden": 256
+  },
+  "sources": {
+    "research/recovery_path_fit.py": "b3a675331df93cd328c53506040c726380332e87bfe11dbfb9fe3380af475c0c",
+    "research/recovery_path_fit_gpu.py": "24d1b41471b2ef4864b1b4e6b6523640c90f840696bb2cd02cd9a49a76085b54",
+    "research/p1_closeout/pipeline.py": "64c8a161b02d80ee9c8df42f267832e13ba936cd8d5777b4ab2a53803e00602f",
+    "research/p1_closeout/runtime.py": "2c32c8a7c7cb70ebee97827c09836a69dafd2200aa2a00f2df18789206c9c61b",
+    "research/action_effect/model.py": "1f3f14a2195185c46a03c12b2a980977c2560c1d21d44ba57132c4da37a57118",
+    "research/g2_diagnostic/control.py": "ef9ee5ac928f9cdfa221989eeac18391d915e57b0d21fe169196a374fe8116b1",
+    "research/p1_closeout/contract.py": "ed0ee70825962ff64c9d54d10ccdf41fe728d582a96c74adecbdd5f465e2b389",
+    "research/followup_suite/resources.py": "1f9f0d6b6a6402b97dd23b3870cc824ee023c28f397f4b5525e72118448ee005",
+    "src/spatial/runtime.py": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+    "src/spatial/core.py": "ea1ef564059d2648794e83ce7f359583536135406715bd1975f96a8c9f91ab37",
+    "operations/recovery_path_fit/entry.ps1": "3b9c9c2287ebae6e7eb8e2ab9cba3e28915a53c723c3292d69822b30355adb74",
+    "research/recovery_learning/features.py": "f6d4e4f88ed5331e2971c9790fe3f6ab0f89722a5219ffb2fee236eb523dffab",
+    "research/recovery_learning/training.py": "2c324f86b87025d630d13dc34c1fda40ad354d598c5295130acd24502f5ab7ee",
+    "发车恢复路径拟合.bat": "dd296b9866496fee6546cc73f87bfe3f053b464b224e392a5e3934e5325e99c8",
+    "恢复恢复路径拟合.bat": "6e209cc18795f554116968a5131e8f7ddc24e1d7af2bc541688de7c5096b5ff8",
+    "暂停恢复路径拟合.bat": "aa6b1e6cd826c6595431a54c2e7bedabe41ee04c310c312d0467f9168789fd46",
+    "查看恢复路径拟合.bat": "ee49aa38d647aebcd5b9ae2bbc368819da4cce4f777f3259357591710f999c88",
+    "监控恢复路径拟合.bat": "5744703897e012a0fdb5f24640eab775151c19328c6228cf33926f5bbc9d2691",
+    "research\\skill_recovery\\__init__.py": "7561ea7c5f78c3eda3a43460352c89032939384a7c59b5f98d4ba850fbff47d1",
+    "research\\skill_recovery\\common.py": "93c6ea4f1f935dc06c5e55e6401043adfaa0fefbc70a25526b4d31ad1ec1ee91",
+    "research\\skill_recovery\\cycle_control.py": "40df78abd6c12d9ec3e2238ffe2ab5d27a3612d529723de3c66c4988b8808f88",
+    "research\\skill_recovery\\ddim25_demo.py": "fa30bab3affc2bb3dd1e65f2e72bd978a5458dec0f77c7d580da5027a75ac371",
+    "research\\skill_recovery\\deployment_fit.py": "fa0447b3e730c0635cd38ae8fe23bd3ffb20d2e19c395b64c8948c25644f6804",
+    "research\\skill_recovery\\fte_chain.py": "4fbe319cd5b60e40c425fa5e202e27742beea978406398ad65c71c617e04a2a0",
+    "research\\skill_recovery\\probe.py": "d8ec01ea957bd2318a172a2c1da8ce2d17fa7ce80db3e6b15d38fa0170de0a5a",
+    "research\\skill_recovery\\relabel.py": "66c500072f59a7d5d94b81f0d1191ff4ce4d44bba59d4c7ada42b2e8d95135f3",
+    "research\\skill_recovery\\rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "research\\skill_recovery\\spatial_student.py": "63454dea4ca8e9a0f4095970493438a03bcdab0cdb8fdf4acc26fb79cb1c67aa",
+    "research\\skill_recovery\\teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "research\\skill_recovery\\teacher_rollouts.py": "3284cf33e2d86f87384600dbebc36e2af8838fdf734434b4ec6d477ae172622b",
+    "research\\skill_recovery\\train.py": "31b297b2d85340d4315ad6e0a20803afc2f8bd89e99b0c7334f2bea69d90ab19",
+    "research\\skill_recovery\\truth_state_diagnostic.py": "c2176085e4dee4f57f2efe4b985d9a9b02d03565724609982058bc24895cad53",
+    "research\\fte_followup\\__init__.py": "5c328ee3345b50d404e83b61034eac9a721b1b1d3bc97d3e72f6030786677419",
+    "research\\fte_followup\\completion_probe.py": "c549ff403fc75e273fda85d3d4dd12f80eb8f163c47362dcfd4b756a9f6826f7",
+    "research\\fte_followup\\correction.py": "f6bdd1694af152bf268c90adb15c33eaa1ad71c767344ddb9720abb5c88eb37f",
+    "research\\fte_followup\\cycle.py": "5c7e3f5c9522bbf9a2970d7107bb2568b3fdfe089c1eb4f9e299bd8fc16a9b80",
+    "research\\fte_followup\\d_cycle.py": "2aebe2bf0041f8d9da21697d731b8b950fc43ff5e94f1c72498ee975131722f5",
+    "research\\fte_followup\\e2.py": "e41c1f2511417f0eb718ce0e07f0538b7ebacf92cd0bff70d54e8fa8cad21ee0",
+    "research\\fte_followup\\recovery_validation.py": "c2ea674cef447901229771095aa615ecac712875b23554c3729220fe3c12ac55",
+    "research\\fte_followup\\replication.py": "8fa3969e049deb39e656a4bf71e0fa51fc34a3c115f1f0765cf805e566d3df59",
+    "scripts\\run.ps1": "bd9185f4bf26bfb339d4f9e4b974c21689f585a332ad450a0660652822a6bf11",
+    "scripts\\fte_detach.ps1": "61c599ae97cac569f36f6668d86933b738574fb77f86dbaacbd601fa3d9981f7",
+    "scripts\\fte_detached_worker.ps1": "873e9a47e231cbba6bc4d657708868e0860ea9c84f5e869dd62ce906c25d31a4"
+  },
+  "inputs": {
+    "plans\\20261012_recovery_learning\\CONTRACT.json": "2703aac47fe141796c0f11b44d3fb6f4eec3f6cd2f6292f83d79543851b52138",
+    "runs\\recovery_learning_20261012\\PIPELINE_STATE.json": "fd5a35587fedd801e258a4f5bacd41dfc407f602a43c08395e1de06163a88ace",
+    "runs\\recovery_learning_20261012\\features\\FEATURES.npz": "4136870af07f4acdb4269df3ca2cc6a1c331055bf28a72a61efef9fed7252944",
+    "runs\\recovery_learning_20261012\\features\\RESULT.json": "99e2d9cd249d09836d1ba9206c9a9f92fc07b899cb702eae095c14857fcff492",
+    "runs\\fte_bridge_20261007\\ACTION_STATS.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "reports\\failure_recovery_20261012\\SUPERVISION_MANIFEST.json": "57692b1b3d1359f86799c9321bdc74916f26f94483884492e144f3154724c904",
+    "reports\\recovery_learning_20261012\\N33_RAW_AUDIT.json": "54e0f42a8c98d421958b201db2830392de82fe1b4f449999ac25cf1265031f14",
+    "reports\\n34_handoff_preparation_20261014\\PREDICTION_AVAILABILITY_AUDIT.json": "02a847d4105b69345f646b3613a66881f14903644fa37c8fc30a9f30b49dd308",
+    "webhelp\\chatgpt_review\\n34_priming_decision_20261014_v2\\LOCAL_REVIEW.md": "17a7dabf6c431016195424d8776529a0e1a7de41a4093faca20f308f73d39248",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\598e72f5a858b014ec2b92b0b53262f35b26ed3d685c7ca1afdfbda151056ccb.npz": "62feb4d8847ed8f6fd416a63346bbcd1497e6c9d9441109cf051e12de3eccb7e",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\598e72f5a858b014ec2b92b0b53262f35b26ed3d685c7ca1afdfbda151056ccb.json": "6fc26cb30e38de3dc12b61cc2007e7dccfd4748d070c12962df7d804eb75067c",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\1126430a7088cec83974ac2b03fa5c665836a9df27fb5b6dd2c9bcbbaa4c4cd5.npz": "e58cd869f1d77050f9548cd2c612c46a0037cd3ad4a6c657ad1e7d75a7e0130b",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\1126430a7088cec83974ac2b03fa5c665836a9df27fb5b6dd2c9bcbbaa4c4cd5.json": "d136693bcd9087dd75dff74880d3cb2016191b67253dbb1a980bbac9c41836af",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\f04a04ea39dcb3f60e72c0d70c4df3923b2dade4356d1e64e906a8eb99c5df3b.npz": "ec24efa64e885cd5df1e23d0c22bc7516efc50f24cf8ed96e0ab7db7cbe78300",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\f04a04ea39dcb3f60e72c0d70c4df3923b2dade4356d1e64e906a8eb99c5df3b.json": "8485e097abb75a6a8a7dfbecc045bbc850a3141d2c63123a5ac8c4bea16bc7fc",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\6352d7bd5b9e39392e0441c17e61e007023cbe47af9fe98dddeb1c14b4b8f246.npz": "c06962c51b417515b2a0d9964affbd338c6c696f906d8d41099db01b2deea24c",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\6352d7bd5b9e39392e0441c17e61e007023cbe47af9fe98dddeb1c14b4b8f246.json": "f50d9c77ee6b8377d77f91e2a8a40eab35247040739e3901ec7ccf3b409d212f",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\23f96e9169175114fd782dd8b46d35848b648ba79c70023473416fd0b39967a6.npz": "ebddb0628c17ff18bc6b1864088d4bcb0c6ae67eacbd486105da57228f8873ac",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\23f96e9169175114fd782dd8b46d35848b648ba79c70023473416fd0b39967a6.json": "0d09e402d0693c2afa3a79acf7dc07121340b0864514cef2851e645b84779422",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\84abf665ef7042515fc9856ba5c837c6f97e8507d55aedbdda858066265fb55e.npz": "4e0cbb863801188114f264b377ebe856fdd937c45996b023feceecb5eb2c82a8",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\84abf665ef7042515fc9856ba5c837c6f97e8507d55aedbdda858066265fb55e.json": "35cc5d4f05d47cc270508bfb99fb8bba99c54eff933f99089f9e142545bb7ae8",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\11b803c6173103a7eed8a15237da63041fd2cd0f6c3ed07d8a8c141939095b47.npz": "fa2bf4542abea27f3a39e18e3199452b2342959d4e847d587dfcb585edc6c7fd",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\11b803c6173103a7eed8a15237da63041fd2cd0f6c3ed07d8a8c141939095b47.json": "2d482d6301782409b771056481893c3cd744251fe03c075e04a802d632d0f627",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\4406666bf4d0196f1b0ef3836cb019be59f913eabd8ef6253e615c97611e72b6.npz": "a4269bc2e04f47bbbb323dbbf41c5d2ae9a924eac3c95fb63a0ac6b8a3f8b56e",
+    "runs\\failure_recovery_20261012\\evaluation\\units\\teacher_queries\\4406666bf4d0196f1b0ef3836cb019be59f913eabd8ef6253e615c97611e72b6.json": "d229383e8fe0bb5ea65e78effc80751832310e86d29317e66345dfaa6920e42f",
+    "runs\\recovery_learning_20261012\\training\\control_6101\\CHECKPOINT.json": "18dc7d65b186bd657decb30cf2e6ad2d778c6d2d2ba27a9f280a814a1eac8840",
+    "runs\\recovery_learning_20261012\\training\\control_6101\\checkpoints\\update_000200_1791794403282253400.pt": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11",
+    "runs\\recovery_learning_20261012\\training\\control_6101\\RESULT.json": "fdb2b8e1f726bfcc2d9ee25dd535f25d8b33cac9b61e01ca280f87ba99b5ab9a",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\aa876a0db51a25ff34632f581f250ebb5b466dc12b0d98452ea481fa7d429e03.json": "c5b0c15867efcece8c6ee397df61bc8d62ccc60d8df3cd0ed08c8723bc472a22",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\aa876a0db51a25ff34632f581f250ebb5b466dc12b0d98452ea481fa7d429e03.npz": "927335b151edc67d87e3f2b83c99a04c292c6ad6c3dce78f42085db58e287d25",
+    "runs\\recovery_learning_20261012\\training\\candidate_6101\\CHECKPOINT.json": "44fa05ac64db8126bb6541d36aa494330d265b46300f45f4b333fa74396e58a2",
+    "runs\\recovery_learning_20261012\\training\\candidate_6101\\checkpoints\\update_000200_1791794434063676100.pt": "ff80f54e47cdf0c583cc6605d32101dc20b768128043555d49669dca0c3886c6",
+    "runs\\recovery_learning_20261012\\training\\candidate_6101\\RESULT.json": "d6f1c06b0089bab80bc53ca96552a2ddd48aaecf4bf4100443b7ec8a2a189d18",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\d4741f2235915256535533df2f9f48cfb1fd21cf083eca1c8507efcea91c7c97.json": "f7ec18c5a7e37ca4cf6d77d48bdf550e71e0a4bc9e9efbd437e7d52318e45ce8",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\d4741f2235915256535533df2f9f48cfb1fd21cf083eca1c8507efcea91c7c97.npz": "aaa6a28745b88921b0a6f01529a4bfa1a7a21749d9b0922d82027f7d9bce76f1",
+    "runs\\recovery_learning_20261012\\training\\candidate_6102\\CHECKPOINT.json": "0d279707addf94d27e07b60e888ed953e3daa521285b9d9ed8269dde3a9c4366",
+    "runs\\recovery_learning_20261012\\training\\candidate_6102\\checkpoints\\update_000200_1791794460587603300.pt": "abfd7ae0cfc1af6ea501813e89df7c512917352929778ce18e48fc4d61c51b16",
+    "runs\\recovery_learning_20261012\\training\\candidate_6102\\RESULT.json": "9f46cafb84981e07e1490124a9f51628fdce4734419e8ae1b3a8a0656b47756e",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\24f70effac0886af8bb77bec0bcc3bc3cb60022b49a985fdfa46dde0fec620c2.json": "efc50fcd73605f6e1d3ec31c4abdbbae0fa3694552a3b4aed3c5122d49acbd13",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\24f70effac0886af8bb77bec0bcc3bc3cb60022b49a985fdfa46dde0fec620c2.npz": "48ecad261822d5e49cd9ca6df305cc1615fe66d1e1d417bcc583ad8a03c80a05",
+    "runs\\recovery_learning_20261012\\training\\control_6102\\CHECKPOINT.json": "b66c1ce0921a88c677b77d8330313427b2c79d114a75d1cbbf1204aaef5247ff",
+    "runs\\recovery_learning_20261012\\training\\control_6102\\checkpoints\\update_000200_1791794480494460600.pt": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f",
+    "runs\\recovery_learning_20261012\\training\\control_6102\\RESULT.json": "f97860707ec65b91b49ab4c4a12279af74da25035a9e88c8e47a2010828857b5",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\7410cfd69e4683b02ff03f8a4b1ffb4c1b26be88643bddaa039f45c80e9c15a6.json": "6ed606b7b84cf6713e59cdb2a8dbaeee23091bb464c57f9efdf332c94c6b340e",
+    "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\7410cfd69e4683b02ff03f8a4b1ffb4c1b26be88643bddaa039f45c80e9c15a6.npz": "eb75e7fc98a4bab3198c52b5cb93cf4af972f69d45880b5baf7fbf28e833006e",
+    "reports\\recovery_path_fit_20261014\\NATIVE_ACCEPTANCE_v3.json": "ef0465139805ec4c79a36e0672840d87077b2554e0408053119e76b21611a89b"
+  },
+  "checkpoints": {
+    "control_6101": {
+      "file": "runs\\recovery_learning_20261012\\training\\control_6101\\checkpoints\\update_000200_1791794403282253400.pt",
+      "sha256": "a64c48e6af18131d375969817480502444563d5d1e5df5ef329f16869393ce11",
+      "identity": "d22717cc23eed98c1bc21019e3309e791f94aee44339ebe64a1d7d32d51983ae|control|6101"
+    },
+    "candidate_6101": {
+      "file": "runs\\recovery_learning_20261012\\training\\candidate_6101\\checkpoints\\update_000200_1791794434063676100.pt",
+      "sha256": "ff80f54e47cdf0c583cc6605d32101dc20b768128043555d49669dca0c3886c6",
+      "identity": "d22717cc23eed98c1bc21019e3309e791f94aee44339ebe64a1d7d32d51983ae|candidate|6101"
+    },
+    "candidate_6102": {
+      "file": "runs\\recovery_learning_20261012\\training\\candidate_6102\\checkpoints\\update_000200_1791794460587603300.pt",
+      "sha256": "abfd7ae0cfc1af6ea501813e89df7c512917352929778ce18e48fc4d61c51b16",
+      "identity": "d22717cc23eed98c1bc21019e3309e791f94aee44339ebe64a1d7d32d51983ae|candidate|6102"
+    },
+    "control_6102": {
+      "file": "runs\\recovery_learning_20261012\\training\\control_6102\\checkpoints\\update_000200_1791794480494460600.pt",
+      "sha256": "be1dc06ad7d4d0efb125618601a93d3839c2d3a8fba88b8b2638a7bee6bd680f",
+      "identity": "d22717cc23eed98c1bc21019e3309e791f94aee44339ebe64a1d7d32d51983ae|control|6102"
+    }
+  },
+  "anchors": {
+    "control_6101": "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\aa876a0db51a25ff34632f581f250ebb5b466dc12b0d98452ea481fa7d429e03.npz",
+    "candidate_6101": "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\d4741f2235915256535533df2f9f48cfb1fd21cf083eca1c8507efcea91c7c97.npz",
+    "candidate_6102": "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\24f70effac0886af8bb77bec0bcc3bc3cb60022b49a985fdfa46dde0fec620c2.npz",
+    "control_6102": "runs\\recovery_learning_20261012\\evaluation\\units\\evaluation\\7410cfd69e4683b02ff03f8a4b1ffb4c1b26be88643bddaa039f45c80e9c15a6.npz"
+  },
+  "gpu_policy": {
+    "estimated_runtime_reserve_MiB": 1024,
+    "desktop_margin_MiB": 1024,
+    "minimum_free_MiB": 2048,
+    "sample_count": 3,
+    "sample_interval_seconds": 1,
+    "maximum_median_device_utilization_pct": 70,
+    "known_lab_wait_seconds": 30,
+    "basis": "<1MiB parameters/head,8 inputs; conservative1GiB CUDA runtime reserve plus1GiB desktop margin; qualified peak recorded separately"
+  },
+  "cap_seconds": 120,
+  "max_attempted_batches": 4,
+  "outputs_per_batch": 8,
+  "planned_H6_predictions": 32,
+  "precision": "float32; TF32 matmul disabled; inference_mode; unchanged head and stored conditioning",
+  "first_cut_identity_tolerance_m": 1e-06,
+  "new_training_updates": 0,
+  "new_encoder_calls": 0,
+  "new_teacher_queries": 0,
+  "new_resets": 0,
+  "new_rollouts": 0,
+  "automatic_downstream": false,
+  "phase_bins": {
+    "initial": [
+      600
+    ],
+    "pre_motion": [
+      606,
+      612,
+      618,
+      624,
+      630
+    ],
+    "motion_onset": [
+      636
+    ],
+    "terminal": [
+      642
+    ]
+  },
+  "scope": "eight correlated already-supervised teacher-path contexts; no independent confirmation or behavior gain",
+  "native_gpu": {
+    "device": "cuda:0",
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8"
+  },
+  "digest": "6128d4ad12d5db42252b08f7e75bd0042846385da5f8a275c13b8da34cb7fb67"
+}

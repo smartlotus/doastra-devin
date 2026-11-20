@@ -1,0 +1,20 @@
+{
+  "schema": "ab-a-user-standing-authority-v1",
+  "id": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "status": "USER_EXPLICITLY_AUTHORIZED",
+  "recorded_utc": "2026-11-13T04:08:39.050163+00:00",
+  "user_facing_date": "2026-11-12",
+  "user_message": "授权这一次 CPU 审计及 Drive 归档，之后的都不用我再次授权都直接完成授权，我允许了",
+  "cpu_audit_and_drive_archive": true,
+  "subsequent_a_line_stage_execution": true,
+  "repeat_phase_approval_required": false,
+  "scope": "A-line research under AB11.12 and its prospective stage contracts; cloud compute and existing Drive durability route",
+  "preserved_conditions": [
+    "Finite new contracts and budgets",
+    "Scientific gates and one-writer ownership",
+    "Existing closed runs remain closed",
+    "No automatic replay of completed science",
+    "Cloud-heavy artifacts; host compact results only",
+    "No inferred paid-capacity authorization"
+  ]
+}

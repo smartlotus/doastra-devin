@@ -1,0 +1,57 @@
+{
+  "schema": "b1.remaining-final-cpu006.v1",
+  "status": "PREPARED_ROOT_ONLY_AFTER_CPU005_PASS",
+  "index": 32,
+  "model": {
+    "id": "dose30_seed886103",
+    "dose": 30,
+    "seed": 886103
+  },
+  "binding": {
+    "index": 32,
+    "unit_id": "dose30_seed886103/step10000",
+    "archive": ".runtime/b1_remaining_kaggle_20261025/formal_batch001/unit032/download/files/RESULTS.tar",
+    "sha256": "1d7f64742e368189220d9ddb155488ce630caa89e47636173786ebc051af04c4",
+    "bytes": 147978240,
+    "parent_id": "1CnEC9iU0jTBs3N4kvNfa7PUC-SujCSTh",
+    "archive_manifest": ".runtime/b1_remaining_kaggle_20261025/formal_batch001/unit032/download/files/ARCHIVE.json",
+    "archive_manifest_sha256": "a661bb10825f94dc8f60381420e011a53e95884750608c84ef139a7edff2a140",
+    "source_acceptance_sha256": "0e22746cc9d402331dc83252c350fd86023a1d853806a71e3d123cb0451e969e",
+    "original_provider": {
+      "kernel_id": 140962680,
+      "version": 1,
+      "ref": "lotus30/doastra-b1-dose30-seed886103-step10000-batch001",
+      "notebook_sha256": "a083c61731d5aeb3789a8fbe1cf34ee340e671eab0fa3211fd9a3296da16cc56"
+    },
+    "release_sha256": "e7a4f9e2b16f18721c356e83df0ffb31c675b781f4936cca93a90f853a3691d9",
+    "runtime_revision_sha256": "e545dbd8bcc4da6292c9cb7319340c69d82bcdd3b124086d412e1d612a5869e1"
+  },
+  "source_sha256": "dbb52b7b062393180040f72b88e988e0c270d0e0a2ce9318c39def4cd29cb83b",
+  "notebook_sha256": "15a5709498b3128938dcaa2c24c6c6278e11e091d7f7f9436ffa4103405ad17c",
+  "worker_sha256": "c028f2e4287bafc0d80d6aaba9f24e02307e18239a64f4894590103328ce23c3",
+  "input_ref": "lotus30/b1-final032-input006",
+  "input_files": {
+    "state.pt": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\b1_remaining_kaggle_20261025\\formal_batch001\\unit032\\export\\state.pt",
+      "sha256": "04ee478c649cda9ee7048a325af2fb4b1c041c401f3ea7aa90035a73dfa96c6a",
+      "bytes": 147486001
+    },
+    "B1_PREDECESSOR_ACCEPTANCE.json": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\b1_remaining_kaggle_20261025\\formal_batch001\\unit032\\export\\B1_PREDECESSOR_ACCEPTANCE.json",
+      "sha256": "0e22746cc9d402331dc83252c350fd86023a1d853806a71e3d123cb0451e969e",
+      "bytes": 3464
+    }
+  },
+  "private": true,
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "wall_seconds": 1200,
+  "model_constructions": 1,
+  "forward_calls": 1,
+  "forward_anchors": 2,
+  "optimizer_updates": 0,
+  "native_calls": 0,
+  "automatic_replay": false,
+  "requires_successful_cpu005": true
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PREPARED_NOT_PROVIDER_SUBMITTED",
+  "model": {
+    "id": "dose30_seed886101",
+    "dose": 30,
+    "seed": 886101
+  },
+  "dataset_ref": "lotus30/b1-historical886101-input008/1",
+  "wall_seconds": 1200,
+  "gpu": false,
+  "internet": false,
+  "optimizer_updates": 0,
+  "model_constructions": 1,
+  "forward_calls": 1,
+  "forward_anchors": 2,
+  "original_training_contract": "481f218d73bb9071aa653c8ffc82954822f73d7f6f17f701ab39fc0fd4f4449c",
+  "expected_model_sha256": "48bb02e7818a340f8b4fd0dbb8b29afa1ed4ac3da5f0b02f56ad383cdde31513",
+  "automatic_replay": false,
+  "new_export_not_recovered_archive": true,
+  "notebook_sha256": "189a1382d635f14fe240159be20733e1235dd13e6b79fd2800e78f34e417fbb9",
+  "worker_sha256": "00d1f4a5f531100b556b40af756e2ece50709a3eaf88036300af4e867930b9a4",
+  "source_files": {
+    "source.py": "b3045765f8b67c563e5eaa4019ce6af38b9d5b6c431f205077d5d899a2a56fec",
+    "bridge.py": "293e6f1c7339471275a22c6ff08a833d01c4aac297deb4a5a4bece54f103c7ea",
+    "prepare.py": "3047a4fdb75a3aade1a7baaf09a68757a72b4785f8923a1fd01996d66eed5948"
+  },
+  "input_files": {
+    "historical_checkpoint.bin": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\b1_remaining_kaggle_20261025\\historical_curve001\\provider.tar",
+      "sha256": "9962f9934d167ceeb46d9df250a44ac3e3bded3dbfb339f95776138a39fede6b",
+      "bytes": 147486720
+    },
+    "historical_evidence.bin": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\b1_remaining_20261024\\integration003\\package\\evidence\\predecessor\\STUDENT_RESULT.tar",
+      "sha256": "ed807630ce127e3dcfcb5e04697d4cfb124db4fba23084ebb1f9c888d4140f7c",
+      "bytes": 18800640
+    }
+  },
+  "source_preflight": "HISTORICAL_SOURCE_FULL_SHA_AND_TRAINING_IDENTITY_PASS"
+}

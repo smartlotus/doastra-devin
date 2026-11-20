@@ -1,0 +1,28 @@
+{
+  "purpose": "AI选择示例，非运行时配置；实际选择记入当前工作包",
+  "profile": "doastraforgpt-multichat-cloud-v2",
+  "project_rules": "AGENTS.md",
+  "handoff": ".ops/PROJECT.md",
+  "modules": {
+    "research_core": "required-by-project",
+    "original_three_role_workflow": false,
+    "planner": "current-assigned-owner",
+    "web_review": false,
+    "training_backend": "colab",
+    "legacy_local_retention": false,
+    "multichat_coordination": true
+  },
+  "skills": {
+    "research_core": "../doastra-research/SKILL.md",
+    "original_three_role_workflow": "../evidence-research-workflow/SKILL.md",
+    "web_review": "../doastra-web-review/SKILL.md",
+    "colab": "../doastra-colab/SKILL.md",
+    "multichat_coordination": "../doastra-multichat/SKILL.md"
+  },
+  "missing_enabled_module": "STOP_DEPENDENT_ACTION_AND_REPORT",
+  "implicit_local_training_fallback": false,
+  "runtime_contract": null,
+  "automatic_server_allocation_from_this_profile": false,
+  "cloud_concurrency": "No project numeric concurrency cap; actual provider quota, current finite budgets and per-run ownership apply",
+  "web_restore": "Only on explicit new human instruction"
+}

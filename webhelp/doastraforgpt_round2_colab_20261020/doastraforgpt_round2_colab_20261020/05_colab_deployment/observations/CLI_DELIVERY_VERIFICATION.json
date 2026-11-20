@@ -1,0 +1,27 @@
+{
+  "status": "CLI_ACTUAL_T4_EXECUTION_AND_LOCAL_SCOPE_TESTS_PASS",
+  "observed_at_utc": "2026-10-20T14:01:07.143489+00:00",
+  "tests_passed": 3,
+  "source_sha256": {
+    "cli/claim_runtime.py": "b361a9b86f11cbf0a3e34fa8247f3c09cd89c01d18381e514e05f6442b16a1c5",
+    "cli/entry.py": "6dec248219093c32228c76dfce1cca2cd91864d0928d726bee0f11b344c1d7b3",
+    "cli/export_receipts.py": "67a596b4fd53ae55b7068a47591fb3118de1a4eb9f1afd2d9e6aa5deea5715af",
+    "cli/fetch_export.py": "7ba1b22fcad0601bd47e0e8760338fad3c4e5d580c6aa92bbbeeb2a0d517cac9",
+    "cli/monitor.py": "2010985a813b5f93ad8ef5f69a0d6c37e434d0bd92af75751058f9995cd8594e",
+    "cli/preflight.py": "e8211b8ed997e2d309dda175e5baa7b9dd71270569869869d60b88e865a2683c",
+    "cli/prepare_transfer.py": "619141a92dacdde6a0dda2dca3bf787d7a4fc4d37b02b1979e881381a70ffd87",
+    "cli/qualify_b1.py": "328dbcccd54e36f86ead2c98f04b9cc75a54f2d750e6b7556752e4feab14fec9",
+    "cli/stage_b1.py": "79412b9b65f5953f549f842a4a66c56ef053051d0eac3ec05255055c43fdd1bf",
+    "cli/stop_gzip_transport.py": "0d86b642a3c0f46f505f3579bbbec536d0dff5284cefd752d2872d743b2a8e79",
+    "cli/B1_Qualification.ps1": "63a06dea37b4ee1600197ea631373765347403116c48edcc46acca2c31da6321",
+    "cli/Colab_Round2.ps1": "5a71ce78e0f13da8d03d6a77b26f3c9d412673ffbbb8edf1a6218e1b4d17394f"
+  },
+  "powershell_parse_files": 2,
+  "python_source_parse": true,
+  "credential_git_ignored": true,
+  "shared_mainline_wrapper_modified": false,
+  "same_runtime_native_complete_state_restore": true,
+  "cloud_vm_recycling_test": false,
+  "qualification_acceptance": "observations/B1_GPU_ACCEPTANCE_20261020.json",
+  "observer": "Actual read-only --once returned QUALIFICATION_PASS via local status projection; initial directDrivefile observation timedout, retained as observation failure not worker failure"
+}

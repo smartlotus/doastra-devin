@@ -1,0 +1,207 @@
+{
+  "status": "OUTPUT_INTERFACE_FROZEN_ARTIFACTS_UNBOUND",
+  "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+  "authority": "R0 explicit four-model follow-on 2026-10-22; prerequisite data admission and exact public ticket still required",
+  "experiment": {
+    "optimization_seeds": [
+      7101,
+      7102
+    ],
+    "dose_sizes": [
+      24,
+      96
+    ],
+    "updates_per_model": 5000,
+    "micro_batch": 4,
+    "accumulation": 4,
+    "effective_batch": 16,
+    "model_order": [
+      {
+        "id": "24_7101",
+        "dose": 24,
+        "seed": 7101
+      },
+      {
+        "id": "96_7101",
+        "dose": 96,
+        "seed": 7101
+      },
+      {
+        "id": "24_7102",
+        "dose": 24,
+        "seed": 7102
+      },
+      {
+        "id": "96_7102",
+        "dose": 96,
+        "seed": 7102
+      }
+    ],
+    "evaluation_root_ids": [
+      2036103200,
+      2036103201,
+      2036103202,
+      2036103203,
+      2036103204,
+      2036103205,
+      2036103206,
+      2036103207,
+      2036103208,
+      2036103209,
+      2036103210,
+      2036103211,
+      2036103212,
+      2036103213,
+      2036103214,
+      2036103215,
+      2036103216,
+      2036103217,
+      2036103218,
+      2036103219,
+      2036103220,
+      2036103221,
+      2036103222,
+      2036103223,
+      2036103224,
+      2036103225,
+      2036103226,
+      2036103227,
+      2036103228,
+      2036103229,
+      2036103230,
+      2036103231,
+      2036103232,
+      2036103233,
+      2036103234,
+      2036103235,
+      2036103236,
+      2036103237,
+      2036103238,
+      2036103239,
+      2036103240,
+      2036103241,
+      2036103242,
+      2036103243,
+      2036103244,
+      2036103245,
+      2036103246,
+      2036103247
+    ]
+  },
+  "model_count": 4,
+  "evaluation_episodes": 384,
+  "inference": "Paired within root; cluster by48 roots, not384 independent units",
+  "data_manifest": "deliverables/pusht_dataset192_20261022/manifest.json",
+  "model_outputs": {
+    "24_7101": {
+      "manifest": "deliverables/pusht_formal_act_20261022/24_7101/MODEL_MANIFEST.json",
+      "provider_ref": "deliverables/pusht_formal_act_20261022/24_7101/CHECKPOINT_PROVIDER_REF.json",
+      "status": "UNBOUND",
+      "selected_step": 5000,
+      "final_receipt": "deliverables/pusht_formal_act_20261022/24_7101/FINAL_COMMITTED.json",
+      "run": "deliverables/pusht_formal_act_20261022/24_7101/RUN.json",
+      "terminal": "deliverables/pusht_formal_act_20261022/24_7101/TERMINAL.json"
+    },
+    "96_7101": {
+      "manifest": "deliverables/pusht_formal_act_20261022/96_7101/MODEL_MANIFEST.json",
+      "provider_ref": "deliverables/pusht_formal_act_20261022/96_7101/CHECKPOINT_PROVIDER_REF.json",
+      "status": "UNBOUND",
+      "selected_step": 5000,
+      "final_receipt": "deliverables/pusht_formal_act_20261022/96_7101/FINAL_COMMITTED.json",
+      "run": "deliverables/pusht_formal_act_20261022/96_7101/RUN.json",
+      "terminal": "deliverables/pusht_formal_act_20261022/96_7101/TERMINAL.json"
+    },
+    "24_7102": {
+      "manifest": "deliverables/pusht_formal_act_20261022/24_7102/MODEL_MANIFEST.json",
+      "provider_ref": "deliverables/pusht_formal_act_20261022/24_7102/CHECKPOINT_PROVIDER_REF.json",
+      "status": "UNBOUND",
+      "selected_step": 5000,
+      "final_receipt": "deliverables/pusht_formal_act_20261022/24_7102/FINAL_COMMITTED.json",
+      "run": "deliverables/pusht_formal_act_20261022/24_7102/RUN.json",
+      "terminal": "deliverables/pusht_formal_act_20261022/24_7102/TERMINAL.json"
+    },
+    "96_7102": {
+      "manifest": "deliverables/pusht_formal_act_20261022/96_7102/MODEL_MANIFEST.json",
+      "provider_ref": "deliverables/pusht_formal_act_20261022/96_7102/CHECKPOINT_PROVIDER_REF.json",
+      "status": "UNBOUND",
+      "selected_step": 5000,
+      "final_receipt": "deliverables/pusht_formal_act_20261022/96_7102/FINAL_COMMITTED.json",
+      "run": "deliverables/pusht_formal_act_20261022/96_7102/RUN.json",
+      "terminal": "deliverables/pusht_formal_act_20261022/96_7102/TERMINAL.json"
+    }
+  },
+  "model_manifest_fields": [
+    "schema",
+    "status",
+    "model_id",
+    "seed",
+    "dose",
+    "step",
+    "training_contract_id",
+    "source_sha256",
+    "data_manifest_sha256",
+    "normalization_sha256",
+    "selection_sha256",
+    "config_sha256",
+    "checkpoint_sha256",
+    "checkpoint_bytes",
+    "tensor_fingerprint",
+    "provider_ref_sha256",
+    "final_receipt_sha256",
+    "native_environment_reference",
+    "identity",
+    "platform",
+    "final_receipt_asset",
+    "run_asset",
+    "terminal_asset"
+  ],
+  "checkpoint_schema": {
+    "serialization": "torch.save full optimizer-boundary capsule",
+    "keys": [
+      "step",
+      "model",
+      "optimizer",
+      "scheduler",
+      "sampler",
+      "rng",
+      "identity",
+      "elapsed",
+      "platform",
+      "sampled_windows",
+      "scaler",
+      "precision"
+    ],
+    "reader": "research/pusht_act_pool_20261021/portable_unit/state.py",
+    "strict_model_loading": true,
+    "precision": "fp32",
+    "AMP": false
+  },
+  "checkpoint_selection": "Fixed5000 final, no best-checkpoint selection; engineering checkpoints forbidden",
+  "act_config_source": ".runtime/pusht_round2_20261020_v1/training_source/model_assets/config.json",
+  "act_config_sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+  "native_environment_status": "Collection WorldA qualified; neural evaluation caller qualification is model-owner prerequisite",
+  "formal_optimizer_updates": 0,
+  "formal_models_delivered": 0,
+  "model_manifest_schema": "doastra.pusht.act-final.v1",
+  "model_manifest_success_status": "FINAL_5000_PROVIDER_VERIFIED",
+  "identity_rule": {
+    "canonical_digest": "portable_unit.manifest.digest",
+    "input_keys": [
+      "training_contract_id",
+      "data_manifest_sha256",
+      "model_id",
+      "seed",
+      "dose",
+      "platform"
+    ],
+    "bindings": [
+      "capsule.identity == RUN.identity == FINAL_COMMITTED.identity == TERMINAL.identity == MODEL_MANIFEST.identity",
+      "capsule.step == FINAL_COMMITTED.step == TERMINAL.step == MODEL_MANIFEST.step == 5000",
+      "RUN.training_contract_id == TERMINAL.training_contract_id == MODEL_MANIFEST.training_contract_id",
+      "FINAL_COMMITTED.sha256/bytes match original complete capsule and provider reference"
+    ]
+  },
+  "final_receipt_schema": "doastra.round2.checkpoint.v1",
+  "final_receipt_success_status": "COMMITTED",
+  "provider_binding_note": "FINAL_COMMITTED preserves original object name and bytes; archive includes referenced object plus receipt. Provider reference gives complete archive hash and final capsule hash. Consumer verifies both, not only COMMITTED text."
+}

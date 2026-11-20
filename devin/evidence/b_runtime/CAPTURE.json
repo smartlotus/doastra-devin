@@ -1,0 +1,58 @@
+{
+  "observed_utc": "2026-11-20T04:39:44.029288+00:00",
+  "owner": "coordinator/codex-b-resume-20261117",
+  "authority": "observed history only",
+  "original_path": ".runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001",
+  "attempts": [
+    {
+      "attempt": "root_01",
+      "colab_contract_001": "devin/evidence/b_runtime/root_01/CONTRACT_PROVENANCE.json",
+      "guard_closeout": "devin/evidence/b_runtime/root_01/GUARD_CLOSEOUT.json",
+      "final": "devin/evidence/b_runtime/root_01/guard/FINAL.json",
+      "guard_dispatch": "devin/evidence/b_runtime/root_01/guard/GUARD_DISPATCH.json",
+      "controller_started": "devin/evidence/b_runtime/root_01/guard/CONTROLLER_STARTED.json",
+      "state": "CONTROLLER_CLOSED_RECONCILE_ORIGINAL"
+    },
+    {
+      "attempt": "root_01_transport_02",
+      "colab_contract_001": "devin/evidence/b_runtime/root_01_transport_02/CONTRACT_PROVENANCE.json",
+      "archive_acceptance": "devin/evidence/b_runtime/root_01_transport_02/ARCHIVE_ACCEPTANCE.json",
+      "independent_audit": "devin/evidence/b_runtime/root_01_transport_02/INDEPENDENT_AUDIT.json",
+      "guard_closeout": "devin/evidence/b_runtime/root_01_transport_02/GUARD_CLOSEOUT.json",
+      "cloud_final": "devin/evidence/b_runtime/root_01_transport_02/CLOUD_FINAL.json",
+      "final": "devin/evidence/b_runtime/root_01_transport_02/guard/FINAL.json",
+      "guard_dispatch": "devin/evidence/b_runtime/root_01_transport_02/guard/GUARD_DISPATCH.json",
+      "controller_started": "devin/evidence/b_runtime/root_01_transport_02/guard/CONTROLLER_STARTED.json",
+      "stage_verified": "devin/evidence/b_runtime/root_01_transport_02/STAGE_VERIFIED.json",
+      "worker_opened": "devin/evidence/b_runtime/root_01_transport_02/WORKER_OPENED.json",
+      "state": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED",
+      "paid_lease_seconds": 1952.871167898178
+    },
+    {
+      "attempt": "root_02",
+      "colab_contract_001": "devin/evidence/b_runtime/root_02/CONTRACT_PROVENANCE.json",
+      "archive_acceptance": "devin/evidence/b_runtime/root_02/ARCHIVE_ACCEPTANCE.json",
+      "independent_audit": "devin/evidence/b_runtime/root_02/INDEPENDENT_AUDIT.json",
+      "guard_closeout": "devin/evidence/b_runtime/root_02/GUARD_CLOSEOUT.json",
+      "cloud_final": "devin/evidence/b_runtime/root_02/CLOUD_FINAL.json",
+      "final": "devin/evidence/b_runtime/root_02/guard/FINAL.json",
+      "guard_dispatch": "devin/evidence/b_runtime/root_02/guard/GUARD_DISPATCH.json",
+      "controller_started": "devin/evidence/b_runtime/root_02/guard/CONTROLLER_STARTED.json",
+      "stage_verified": "devin/evidence/b_runtime/root_02/STAGE_VERIFIED.json",
+      "worker_opened": "devin/evidence/b_runtime/root_02/WORKER_OPENED.json",
+      "state": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED",
+      "paid_lease_seconds": 641.4433178901672
+    },
+    {
+      "attempt": "root_03",
+      "colab_contract_001": "devin/evidence/b_runtime/root_03/CONTRACT_PROVENANCE.json",
+      "guard_dispatch": "devin/evidence/b_runtime/root_03/guard/GUARD_DISPATCH.json",
+      "controller_started": "devin/evidence/b_runtime/root_03/guard/CONTROLLER_STARTED.json",
+      "stage_verified": "devin/evidence/b_runtime/root_03/STAGE_VERIFIED.json",
+      "worker_opened": "devin/evidence/b_runtime/root_03/WORKER_OPENED.json",
+      "state": "OBSERVED_DISPATCH_NO_TERMINAL_AT_CAPTURE"
+    }
+  ],
+  "source_handoff": "reports/ab_b/B02b/OPS_HANDOFF_069.json",
+  "automatic_replay": false
+}

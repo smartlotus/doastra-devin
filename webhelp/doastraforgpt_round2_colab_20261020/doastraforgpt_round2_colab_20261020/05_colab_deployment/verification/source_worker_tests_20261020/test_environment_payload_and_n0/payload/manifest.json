@@ -1,0 +1,84 @@
+{
+  "schema": "doastra.round2.portable.v1",
+  "status": "ENVIRONMENT_INPUT_ONLY_NOT_TRAINING_DATA",
+  "lerobot_wheel": "lerobot-0.4.4-1doastra565be0384b32-py3-none-any.whl",
+  "source_identity": "565be0384b323ddc7996af641ac3357b82a4f6a0543cb647015ead11bd935ae8",
+  "assets": [
+    {
+      "relative_path": "portable_unit/__init__.py",
+      "sha256": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808",
+      "size_bytes": 80
+    },
+    {
+      "relative_path": "portable_unit/bundle.py",
+      "sha256": "942fc693f8b0401c059f84755380fb0156964a096928c9dc589aacf60cfa3dac",
+      "size_bytes": 3392
+    },
+    {
+      "relative_path": "portable_unit/checkpoint_store.py",
+      "sha256": "be7e6f1309262bed0a3ac34425aab92a9085f75b2aff5b82e7c675a2c7106333",
+      "size_bytes": 3598
+    },
+    {
+      "relative_path": "portable_unit/dataset_adapter.py",
+      "sha256": "9654e424ba26155538d6c6b074f4fa58b800fcd34a12197736394e2c4a4cf1c3",
+      "size_bytes": 8180
+    },
+    {
+      "relative_path": "portable_unit/environment.py",
+      "sha256": "459818882a1976bc12825b294188c75c77b181e60eaf3741032ea3d2d7157ac2",
+      "size_bytes": 3374
+    },
+    {
+      "relative_path": "portable_unit/environment_setup.py",
+      "sha256": "83a3de31d670147593f0270e79b8898995ff796754873a5abb2b4eccf5658e5f",
+      "size_bytes": 8944
+    },
+    {
+      "relative_path": "portable_unit/manifest.py",
+      "sha256": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7",
+      "size_bytes": 5055
+    },
+    {
+      "relative_path": "portable_unit/state.py",
+      "sha256": "08b582ef2956452389e598e4e96ceab0e32bc1c1a7fd31b15ec6a974e3d6345e",
+      "size_bytes": 3392
+    },
+    {
+      "relative_path": "portable_unit/train_worker.py",
+      "sha256": "1415978788b229232a66f53b7aaad5fbaa5ebcbb448379b734edee470ee89d78",
+      "size_bytes": 13438
+    },
+    {
+      "relative_path": "portable_unit/vendor_act.py",
+      "sha256": "f7944993a62a449eda87c98c8d577eecbaa37c61fd464bab835127a26d94951d",
+      "size_bytes": 8256
+    },
+    {
+      "relative_path": "portable_unit/vendor_data.py",
+      "sha256": "1781e94ba8e35629f0afb193016b1757c25a67fbd7b5d5c5d339c789a3e43633",
+      "size_bytes": 1386
+    },
+    {
+      "relative_path": "portable_unit/verify_bundle.py",
+      "sha256": "48c98c724b68a7f49f02128d8775fb6673746f0f1d9bd5ca14f361895cf4c3d1",
+      "size_bytes": 430
+    },
+    {
+      "relative_path": "lerobot-0.4.4-1doastra565be0384b32-py3-none-any.whl",
+      "sha256": "f701eac90cb37adf47460761883a22f8244f0d1ba12d61ab2d99c42e291d3865",
+      "size_bytes": 1078901
+    },
+    {
+      "relative_path": "lerobot_source_hashes.json",
+      "sha256": "1013b2a390ae1e9bb2b84a01bf3cdd02cd994b62b2796e709f1d5b1330a12ac9",
+      "size_bytes": 33571
+    },
+    {
+      "relative_path": "EXPORT_OWNERSHIP.json",
+      "sha256": "e08cb8eb686643ffddae93fd09cf0affe7f927757a319f330dcdce0462f32db4",
+      "size_bytes": 335
+    }
+  ],
+  "contract_id": "a5c17671aff06ea20d7753740abe13dd4141d0d51cc4cfab738f45c924e12b90"
+}

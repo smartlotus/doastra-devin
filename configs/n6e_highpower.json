@@ -1,0 +1,30 @@
+{
+  "schema": "n6e-act-eval-v1",
+  "identity": "n6e-highpower-act-anchor-home-150ep",
+  "source_run": "runs/n5_dose_response",
+  "checkpoint_dir": "train_{arm}_{seed}",
+  "node_prefix": "eval_e_",
+  "policy": "act",
+  "mode": "act_a0",
+  "condition": "home",
+  "arms": ["d8", "d24"],
+  "seeds": [3101, 3102],
+  "roles": ["final"],
+  "eval_seed_base": 87000,
+  "eval_count": 150,
+  "max_steps": 1000,
+  "workers": 1,
+  "node_hours": 1,
+  "total_hours": 3,
+  "min_free_gib": 5,
+  "seconds_per_episode": 7.0,
+  "seed_audit": [
+    {"from": 82000, "to": 82099, "cell": "n3 evaluation cells (configs/n3.json base 82000)"},
+    {"from": 82040, "to": 82051, "cell": "n6 group-a cells (configs/n6.json eval_seed_base_a, 12 per condition)"},
+    {"from": 83000, "to": 83099, "cell": "n4 evaluation cells (configs/n4.json base 83000)"},
+    {"from": 84000, "to": 84039, "cell": "n5 dose-response home cells, 40 episodes (configs/n5.json base 84000)"},
+    {"from": 85000, "to": 85019, "cell": "n6b and n6c_batched_eval_b10 group-b home cells"},
+    {"from": 86000, "to": 86149, "cell": "n6d_highpower_b10 diffusion home cells (window registered in configs/n6d_highpower.json)"}
+  ],
+  "power_rationale": "N6D raises the Diffusion side to 150 episodes per final cell; the N5 ACT anchor stays at 40 (6/40 and 8/40 at 8 demos), which leaves the weaker anchor cell unseparated. This identity measures the same N5 checkpoints on the same home condition at 150 episodes each so both sides of the contrast carry equal n. ACT costs about 7 s per 1000-step episode (measured from the committed group-a summaries), so four nodes cost roughly 70 minutes against a 3 h cap. Pooling these 150 with the existing 40 is deliberately not done here: different seed windows are separate cells and are reported separately."
+}

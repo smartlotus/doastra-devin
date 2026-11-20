@@ -1,0 +1,33 @@
+{
+  "schema": "doastra.public.heartbeat.reuse.v1",
+  "observed_at_utc": "2026-10-21T13:44:14.357720+00:00",
+  "reused_full_snapshot": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/COORDINATION_MONITOR_20261021_1335.json",
+  "full_five_sample_utc": "2026-10-21T13:35:02Z",
+  "resource_sample_epoch": 1792589667.6070197,
+  "resource_age_seconds": 586.7507002353668,
+  "no_new_server_or_five_line_query": true,
+  "Smol_existing_local_observation": {
+    "observed_epoch": 1792590204.7106266,
+    "server_present": true,
+    "G1_STATUS": "NOT_PRESENT",
+    "FINAL": "NOT_PRESENT",
+    "hard_deadline": 1792592886.5471864,
+    "guard": {
+      "pid": 30572,
+      "epoch": 1792590232.0271218,
+      "consecutive_failures": 0,
+      "release": false,
+      "reason": null
+    }
+  },
+  "new_scientific_or_training_acceptance": false,
+  "automation_maintenance": {
+    "id": "colab",
+    "same_frequency": "FREQ=MINUTELY;INTERVAL=15",
+    "status": "ACTIVE",
+    "duplicate_historical_sections_removed": true,
+    "notification_intent": "Explicit human periodic reports preserved",
+    "prompt_sha256": "45fb77e5071ecb17613a77d2bdf4f65198fd8677d6e3635c707379d38bd40dd9"
+  },
+  "current_decision": "Healthy existing ownerdeployment; no newticket/replay/observer or VM control. B1ready after Smol actualterminal/provider/release under original cost order. UnknownCPUpermission remains originalR0pending."
+}

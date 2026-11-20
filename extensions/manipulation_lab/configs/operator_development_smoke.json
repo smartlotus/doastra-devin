@@ -1,0 +1,19 @@
+{
+  "name": "Development chain rehearsal: 6 demos / 4 updates",
+  "purpose": "development_only",
+  "collection_config": "configs/collect_operator_dev.json",
+  "training_config": "configs/train_operator_dev.json",
+  "dataset": "datasets/operator_chain_dev",
+  "training_run": ".runtime/training/operator_chain_dev",
+  "evaluation": {
+    "seeds": [
+      763000
+    ],
+    "baseline_run": ".runtime/evaluation/operator_chain_baseline",
+    "run": ".runtime/evaluation/operator_chain_trained",
+    "spatial_run": ".runtime/evaluation/operator_chain_spatial",
+    "max_seconds": 120,
+    "spatial_max_seconds": 120
+  },
+  "comparison": "reports/operator_chain_dev/paired.json"
+}

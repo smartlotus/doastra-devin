@@ -1,0 +1,113 @@
+{
+  "schema": "doastra.colab.coordination_monitor.v1",
+  "observed_at_utc": "2026-10-22T00:09:06.306400+00:00",
+  "beijing_time": "2026-10-22T08:09:06.306400+08:00",
+  "five_line_check": {
+    "method": "five separate one-target wait_threads(timeoutMs=0) calls",
+    "thread_check_window_beijing": "2026-10-22T08:05:00+08:00 through official resource sample at 2026-10-22T08:07:55.469114+08:00",
+    "resource_sample_epoch": 1792627675.4691143,
+    "resource_sample_beijing": "2026-10-22T08:07:55.469114+08:00",
+    "resource_sample_age_minutes": 1.18,
+    "titles": {
+      "mainline": "主线",
+      "b1": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "b2": "🧩 B2 父批次｜接收与诊断",
+      "can": "🧩 Can 原生先决包｜恢复检查与控制校准",
+      "smol": "🧩 SmolVLA CLI｜连接 Drive 并继续部署"
+    }
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "sample_epoch": 1792627675.4691143,
+    "sample_beijing": "2026-10-22T08:07:55.469114+08:00",
+    "assignment_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "assignments": [],
+    "balance_CU": 192.6217181485517,
+    "account_total_rate_CUh": 0.0,
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "inventory_after_sample": "UNKNOWN"
+  },
+  "five_lines": {
+    "mainline": {
+      "thread_status": "active/inProgress",
+      "stage": "R6 local package presented but public exact ticket withheld for contract source mismatch",
+      "reliable_counts": {
+        "new_data": 0,
+        "models": 0,
+        "optimizer_updates": 0,
+        "training_forward": 0,
+        "formal_models": 0
+      },
+      "blocker": {
+        "path": "scripts/colab_maintenance_20261021/execution/b1_windows_v1/transport.py",
+        "contract_source_sha256": "59da133708bbdc3180f2f34836ef0db3229dd6f58daae7653ea7836802f18634",
+        "actual_source_sha256": "8de18dbbb64b97af8bd6ae8b6f60464505de68a08180aef7689cc312ce67c6ef"
+      },
+      "next": "mainline/E reconcile and freeze exact source/contract/ready hashes; then public re-audits and signs one ticket"
+    },
+    "b1": {
+      "thread_status": "active/inProgress",
+      "stage": "B1 Windows consumer release package local ready; original scientific owner checking final package/binding",
+      "reliable_counts": {
+        "new_updates": 0,
+        "historical_success": 35,
+        "historical_not_run": 98,
+        "root_denominator": 133
+      },
+      "blocker": "No B1 new ticket yet; its source/control package and host binding are being frozen",
+      "next": "finish binding/source freeze and submit exact ticket request"
+    },
+    "b2": {
+      "thread_status": "idle/completed",
+      "stage": "34 expert roots closed; blocked waiting student artifact",
+      "reliable_counts": {
+        "expert_roots": 34,
+        "student_trajectories": 0
+      },
+      "blocker": "No B1 student trajectory/checkpoint",
+      "next": "consume one real student artifact; do not repeat expert calculation"
+    },
+    "can": {
+      "thread_status": "idle/completed",
+      "stage": "R0-authorized 0VM Windows host binding handoff to E",
+      "reliable_counts": {
+        "new_cloud_diagnostics": 0,
+        "new_training_updates": 0
+      },
+      "blocker": "E binding not delivered; old R4 ticket remains unallocated/do-not-reuse",
+      "next": "E freezes source binding and local boundary evidence; public then issues a new exact ticket"
+    },
+    "smol": {
+      "thread_status": "idle/completed",
+      "stage": "CPU route blocked",
+      "reliable_counts": {
+        "new_optimizer_updates": 0,
+        "new_models": 0
+      },
+      "blocker": "No verified control route",
+      "next": "wait for actual control/access event"
+    }
+  },
+  "related_models": {
+    "pi0": "BLOCKED_EXTERNAL; no token event",
+    "act_time": "host binding preparation; no VM/load/update",
+    "mx01": "host binding preparation; no VM/update"
+  },
+  "r5": {
+    "status": "CLOSED_ENTRY_GATE_FAIL_RELEASE_CONFIRMED",
+    "release_epoch": 1792626085.4557877,
+    "official_post_release_assignment_count": 0,
+    "model_loads": 0,
+    "optimizer_updates": 0,
+    "root_cause": "WebSocket dependency mismatch before payload"
+  },
+  "r6_ticket": "NOT_CREATED_SOURCE_HASH_MISMATCH",
+  "user_action": "本轮无需额外操作"
+}

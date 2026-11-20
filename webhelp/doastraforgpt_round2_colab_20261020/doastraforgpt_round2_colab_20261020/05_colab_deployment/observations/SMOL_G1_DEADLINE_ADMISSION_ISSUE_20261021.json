@@ -1,0 +1,28 @@
+{
+  "schema": "doastra.public.admission.issue.v1",
+  "status": "G1_PENDING_ONE_CONCRETE_HARD_DEADLINE_FIX_NO_TICKET_NO_VM",
+  "source": "reports/smolvla_g1_20261021/control.py",
+  "source_sha256": "da344301c9b10a599b81a97f80edd8bf1a27f45ed99c2252b2a68971802594be",
+  "static_finding": "command timeout independent of actual lease; guard can wait180 then stop90 near harddeadline",
+  "illustrative_bound_not_observed_cloud_event": {
+    "guard_start_offset_from_hard_seconds": -121,
+    "guard_timeout_seconds": 180,
+    "guard_return_offset": 59,
+    "stop_timeout_seconds": 90,
+    "possible_stop_return_offset": 149
+  },
+  "actual_G1_VM_allocations": 0,
+  "source_identity_files_verified": 29,
+  "existing_10_checks_reused": true,
+  "requested_fix": "Originalowner clamp all postallocation calls/waits to common actualhard with stop/inventory reserve and one targeted actualwrapper mockclock test; no model/data/4opt/scope changes",
+  "read_only_provider_info_methods_observed": [
+    "get_consumption_user_info"
+  ],
+  "actual_info_fields": [
+    "paid_compute_units_balance",
+    "consumption_rate_hourly",
+    "assignments_count"
+  ],
+  "L4_actual_admission": "Only provider assignment response authoritative; no read-only hardwarequota method exposed by installedClient",
+  "no_repeated_CPU_batch_qualification": true
+}

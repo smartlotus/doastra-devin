@@ -1,0 +1,59 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "M2_COLLECT_CPU_20261021_001",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "task_id": "M2_COLLECT",
+  "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "contract_id": "6e5228f4004a41b61f1b4a76f76f1435193396a8f751d2a0dcdf656652dc7b32",
+  "contract_file_sha256": "788d88d6620fff9fbd81e0007904ff3fea8a895c500b4d33ff10298da0735e6d",
+  "maximum_cpu_assignments": 1,
+  "maximum_gpu_assignments": 0,
+  "maximum_lease_seconds": 14400,
+  "maximum_shared_account_decrease_cu": 1,
+  "allocation_authorization_expires_wall": 1792581090.6612961,
+  "issued_at_utc": "2026-10-21T10:56:30.661296+00:00",
+  "provider_quota_admitted": true,
+  "provider_quota_mode": "PROVIDER_LIMIT_MINUS_USAGE",
+  "provider_quota_evidence_ref": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/M2_PROVIDER_CAPACITY_20261021.json",
+    "sha256": "d6817266bcb038e9aee5ff21435d0318051f524d5f5e333380e5adeb7d60dae2"
+  },
+  "provider_available_bytes": 5391076417477,
+  "compute_quota": "Provider allocation API decides actual admission; empty inventory is not proof of unlimited quota",
+  "actual_compute_inventory_sample": {
+    "observed_epoch": 1792580137.854022,
+    "assignments": []
+  },
+  "precise_account_sample": {
+    "balance_CU": 194.8468034875377,
+    "account_rate_CUh": 0,
+    "observed_epoch": 1792580137.854022,
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance"
+  },
+  "round_baseline_cu": 195,
+  "round_cap_cu": 20,
+  "round_stop_new_drawdown_cu": 19,
+  "mainline_slice_cap_cu": 5,
+  "old_costs_and_attempts_preserved": true,
+  "prior_M1_cost_lineage": {
+    "path": "reports/pusht_pool_a160_20261021_v1/attempt002/m1_transport_v2/FINAL_ACCEPTANCE.json",
+    "sha256": "090eb9385176c8a22ebca8844405b81212965a59737bf821b2831e01ec990e34"
+  },
+  "concurrency_policy": "PROVIDER_QUOTA_ONLY",
+  "same_run_single_writer": true,
+  "no_purchase": true,
+  "no_automatic_replacement": true,
+  "T0_sha256": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+  "bootstrap_access_minimum_seconds": 900,
+  "bootstrap_access_only": true,
+  "real_same_VM_T1_provider_probe_and_A_gate_required_before_roots": true,
+  "registered_new_roots": 32,
+  "full_denominator": 160,
+  "formal_updates": 0,
+  "array_export": false,
+  "closeout_seconds": 600,
+  "latest_full_4h_start_beijing": "2026-10-21T19:50:00+08:00",
+  "final_release_beijing": "2026-10-21T23:50:00+08:00",
+  "cloud_self_release": "NOT_VERIFIED_LOCAL_WINDOWS_WSL_NETWORK_REQUIRED"
+}

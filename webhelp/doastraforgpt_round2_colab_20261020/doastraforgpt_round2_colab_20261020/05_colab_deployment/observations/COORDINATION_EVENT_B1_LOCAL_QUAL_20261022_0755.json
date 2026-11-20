@@ -1,0 +1,74 @@
+{
+  "schema": "doastra.colab.engineering_event.v1",
+  "observed_at_utc": "2026-10-21T23:55:34.052559+00:00",
+  "observed_at_beijing": "2026-10-22T07:55:34.052559+08:00",
+  "full_five_line_poll_performed": false,
+  "resource_sample_reference": "COORDINATION_MONITOR_20261022_0750.json",
+  "allocation_transaction": {
+    "status": "PUBLIC_VERIFIED_SHORT_TRANSACTION",
+    "module_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_common_20261021/allocation_transaction.py",
+    "module_sha256": "4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0",
+    "canonical_default_lock": ".runtime/colab_account_allocation.lock",
+    "bridge_path": "scripts/colab_maintenance_20261021/runtime/wsl_short_transaction_v1.py",
+    "bridge_sha256": "f0eff9ae9dba6eeda182dcaed1c12ead3672fc88f2cd6faba873d3619274f607",
+    "bridge_verification_path": "reports/colab_maintenance_20261021/runtime/WSL_SHORT_TRANSACTION_V1_VERIFICATION_1792625954615139700.json",
+    "bridge_verification_sha256": "8c5294b072eca8da5e372011b34c6d5aeb7977ce2066fff062ad72140a1c7112",
+    "E_local_consumer_verification_path": "reports/colab_maintenance_20261021/execution/b1_windows_v1/VERIFICATION_1792626175303500700.json",
+    "E_local_consumer_verification_sha256": "208496fea44ace371d3d30cc3c415a59e50be861becccfb6006b971126f3c99a",
+    "scope": "Original Linux fcntl short allocation mutex invoked from Windows context; fixed task-local test lock only",
+    "production_default_lock_used_in_tests": false,
+    "actual_account_requests": 0,
+    "actual_VM": 0,
+    "actual_cloud_allocation_binding": "NOT_RUN",
+    "critical_section": "fresh official quota/account observation, durable UUID/intent, one SDK assign, full SDK response capture before alias, same-UUID GET only on uncertain outcome; release before deployment/compute/sync"
+  },
+  "owner_event": {
+    "observed_at_epoch": 1792626934.0525591,
+    "observed_at_beijing": "2026-10-22T07:55:34.052559+08:00",
+    "scope": "E B1 Windows consumer local qualification and public short-transaction binding",
+    "source": {
+      "consumer": {
+        "path": "scripts/colab_maintenance_20261021/execution/b1_windows_v1/consumer.py",
+        "sha256": "d7c31ff716d287724e0f8bcfe98127f6cc2000011a331447eedcaad65a82cd35"
+      },
+      "transport": {
+        "path": "scripts/colab_maintenance_20261021/execution/b1_windows_v1/transport.py",
+        "sha256": "59da133708bbdc3180f2f34836ef0db3229dd6f58daae7653ea7836802f18634"
+      },
+      "bridge": {
+        "path": "scripts/colab_maintenance_20261021/runtime/wsl_short_transaction_v1.py",
+        "sha256": "f0eff9ae9dba6eeda182dcaed1c12ead3672fc88f2cd6faba873d3619274f607"
+      },
+      "mutex": {
+        "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_common_20261021/allocation_transaction.py",
+        "sha256": "4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0"
+      },
+      "local_qualification": {
+        "path": "reports/colab_maintenance_20261021/execution/b1_windows_v1/VERIFICATION_1792626175303500700.json",
+        "sha256": "208496fea44ace371d3d30cc3c415a59e50be861becccfb6006b971126f3c99a"
+      },
+      "transport_boundary": {
+        "path": "reports/colab_maintenance_20261021/execution/b1_windows_v1/TRANSPORT_VERIFICATION_1792626463984748800.json",
+        "sha256": "1b0cdbd8789927067e1de9412676dfc2e94932f0de2857aec0ff145f2125a3b8"
+      },
+      "bridge_verification": {
+        "path": "reports/colab_maintenance_20261021/runtime/WSL_SHORT_TRANSACTION_V1_VERIFICATION_1792625954615139700.json",
+        "sha256": "8c5294b072eca8da5e372011b34c6d5aeb7977ce2066fff062ad72140a1c7112"
+      }
+    },
+    "results": {
+      "B1_native_windows_consumer": "B1_NATIVE_WINDOWS_CONSUMER_LOCAL_QUALIFICATION_PASS_CLOUD_BOUNDARY_UNTESTED",
+      "cases": 4,
+      "nested_compute_result_counter": "PASS",
+      "dispatch_reply_loss_no_reexec": "PASS",
+      "real_short_transaction": "PASS_TEST_LOCK_ONLY",
+      "Contents_WSS_boundary": "WINDOWS_SDK_CONTENTS_AND_WS_OBJECT_ROUTE_BOUNDARY_PASS",
+      "actual_WSS_connection": "NOT_RUN",
+      "actual_cloud_requests": 0,
+      "actual_VM": 0,
+      "optimizer_updates": 0,
+      "actual_cloud_allocation_binding": "NOT_RUN",
+      "closed_R5_reopened": false
+    }
+  }
+}

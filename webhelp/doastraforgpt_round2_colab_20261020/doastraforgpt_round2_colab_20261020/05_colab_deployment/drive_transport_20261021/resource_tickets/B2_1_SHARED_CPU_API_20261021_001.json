@@ -1,0 +1,43 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "B2_1_SHARED_CPU_API_20261021_001",
+  "task_id": "B2-1",
+  "status": "ADMITTED_ONE_SHARED_CPU_DIAGNOSTIC_TO_ORIGINAL_OWNER",
+  "owner_thread": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+  "VM_control_owner": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "endpoint": "m-s-kkb-usw4b2-23cxorwv5670l",
+  "issued_at_utc": "2026-10-21T08:17:20.283183+00:00",
+  "maximum_new_VM_allocations": 0,
+  "maximum_wall_seconds": 900,
+  "execution_deadline_epoch": 1792571540.283183,
+  "persistence_reserve_seconds": 240,
+  "original_stop_new_epoch": 1792571946.3087728,
+  "original_hard_deadline_epoch": 1792572546.3087728,
+  "joint_B1_B2_CU_cap": 7,
+  "existing_VM_stage_cap_cu": 0.4,
+  "new_CPU_budget": false,
+  "prior_cpu_seconds": 121.765625,
+  "total_cpu_seconds_cap": 900,
+  "remaining_cpu_seconds": 778.234375,
+  "max_new_parents": 1,
+  "only_root": 944000,
+  "preregistered_root_allowlist": "944000..944048",
+  "old_committed_parents": 71,
+  "no_purchase": true,
+  "storage_route_qualified": true,
+  "SEALED_reference": {
+    "path": "reports/branch1_b1_1_api_20261021/received/SEALED_DELIVERY.json",
+    "sha256": "1977abe5b3615fcc42c99a9912918e224589d1b4a1bc155581cea5d6f5c737e9"
+  },
+  "native_exit_reference": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/B1_API_FIRST_VM_20261021/WORKER_EXIT.json",
+    "sha256": "b1392d8536dc2ea5e9aec2e608536ed4cce6f95a09cfe5079bcf2e31d0233aa6"
+  },
+  "source_admission_reference": {
+    "path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/B1_API_FIRST_VM_20261021/SOURCE_ADMISSION.json",
+    "sha256": "f95e18e0029ff295cb7e774fd434cde260c9e52e79c6a4f5d4b3631536f875af"
+  },
+  "scope": "One B2 independent source admission->diagnosis->small committed result import; original receiver and caps, no simulator/model/training/new root; B2 must verify exact source and schema before prepare",
+  "release": "B1 original controller remains sole VM/lease owner; release after B2 result persistence and small import confirmation or original shorter deadline"
+}

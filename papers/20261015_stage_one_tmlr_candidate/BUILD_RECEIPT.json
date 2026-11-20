@@ -1,0 +1,62 @@
+{
+  "status": "COMPILED_FORMAT_CANDIDATE_PENDING_VISUAL_AND_VENUE_REVIEW",
+  "pages": 13,
+  "source_sha256": "81ed0441ae07e1243cd0b88a56045ffa20e792add0ee2b195eb6ebbb20a7a2bb",
+  "pdf_sha256": "651278a45fa2d4ea9f87e61fb599a859c10b4140dd670a8c0ebd8232076f2372",
+  "parent_pdf_sha256": "b0fdb76f64a272fa7afe9b378a42ebc25061d1c6c83161e26552cb0e4f3bea74",
+  "parent_source_sha256": "f29666fb4a1bfd2931cbe945ac7cbc9c25ac00d7f5dda92f7767b256bfb1f6d8",
+  "body_unchanged_except_explicit_intro_paragraph_and_presentation": true,
+  "reference_prose_byte_equal_by_key": true,
+  "editorial_change": {
+    "location": "final Introduction paragraph",
+    "old": "The contribution is a controlled empirical deployment comparison. Representation reuse and deterministic regression are established practices; the evidence here concerns their capability--cost tradeoff and conditional visual-weight attribution in this task.",
+    "new": "The contribution is a controlled empirical deployment comparison. Representation reuse and deterministic regression are established practices. The architecture-matched visual-weight intervention and an accelerated teacher reference answer different deployment questions. The former tests the contribution of inherited weights within the fixed conditioning graph; the latter places the compact recipe's success deficit alongside its generation savings. Matching additional demonstrations alone does not isolate pretraining effects, and faster generation does not establish better closed-loop control. These lessons concern the tested task, endpoints, and serving protocol; cross-task and representation-family conclusions remain open.",
+    "reason": "Locally bounded reader-interest synthesis from the completed venue review; no new causal or cross-task claim."
+  },
+  "reference_order": [
+    "diffusion",
+    "diffusionijrr",
+    "imagenet",
+    "robotdift",
+    "resnet",
+    "spatialsoftmax",
+    "r3m",
+    "vinn",
+    "consistency",
+    "dagger",
+    "ddim",
+    "onedp",
+    "groupnorm",
+    "lightdp",
+    "act",
+    "hcp",
+    "freeze"
+  ],
+  "reference_count": 17,
+  "official_style_unmodified": true,
+  "figure_and_table_bytes_unchanged": true,
+  "numeric_archive_unchanged": true,
+  "fonts_embedded": true,
+  "rendered_pages": {
+    "rendered/651278a45fa2/page_1.png": "a0136a866f717f33de73a7a4dc3eb59e2c8c8c6a91024b0e20e8def515ebb6ed",
+    "rendered/651278a45fa2/page_2.png": "d2c7bba89ef791ed88bae4d9e9f0736f259311991982bf2869fcd5300006d210",
+    "rendered/651278a45fa2/page_3.png": "cf9606cd202b02bb9e81c2717d95bcba59871966311c24c743a45f51da578e1c",
+    "rendered/651278a45fa2/page_4.png": "ee96012f8ca1c9d4cfe048203818d38f30ad589a6087283ea24ca3b6a86945d3",
+    "rendered/651278a45fa2/page_5.png": "318e35491de97f0ebb90258484d557da6c3a93573c166b311a9176649eea3396",
+    "rendered/651278a45fa2/page_6.png": "be7ce74a17954a18e19c3f033c5523201aea699850ea3294ed20e46c3b14933b",
+    "rendered/651278a45fa2/page_7.png": "919751ce690825911cab2002941d5feaf87fc8cc41cdea7540d61b92eaa70baa",
+    "rendered/651278a45fa2/page_8.png": "bfc5f29c84dd5bfe096bd5ec0437eceaa1ac4d3b127ab26d5fe072f9eb5313d1",
+    "rendered/651278a45fa2/page_9.png": "98cf64427ffcee6e42911a38694093a41862c5fadf618394638b666e06846750",
+    "rendered/651278a45fa2/page_10.png": "b54787393b9a9bd10bfcf9f5e2dfdbaa867a51676fd8eaf0a5443909a1b599af",
+    "rendered/651278a45fa2/page_11.png": "e46719ce3bdcea91693393f7130381d0cc1eb03d5c98471d60d73ff49b48c8fb",
+    "rendered/651278a45fa2/page_12.png": "9f35f3f0aad9697005ea2d9d10b1cd1813424762b62845deff47461d1882a348",
+    "rendered/651278a45fa2/page_13.png": "d873407d3e882cdf276dc8ad2846aba8a836e46331db3c97d754dda8a6361dda"
+  },
+  "actual_submission": false,
+  "venue_selected": false,
+  "new_experiments": 0,
+  "limits": [
+    "Official template review header is standard preparation styling; no submission or review assignment occurred.",
+    "Final venue recommendation and any substantive review edits remain pending."
+  ]
+}

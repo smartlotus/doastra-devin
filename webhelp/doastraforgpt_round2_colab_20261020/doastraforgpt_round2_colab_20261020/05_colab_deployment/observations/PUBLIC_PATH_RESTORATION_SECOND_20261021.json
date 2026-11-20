@@ -1,0 +1,21 @@
+{
+  "schema": "doastra.public.path_restoration.v1",
+  "observed_at_utc": "2026-10-21T14:59:32.810011+00:00",
+  "event": "Canonical deployment disappeared and was found under project webhelp/old again before paidadmission",
+  "move_actor_and_reason": "UNKNOWN",
+  "source": "webhelp/old/doastraforgpt_round2_colab_20261020",
+  "target": "webhelp/doastraforgpt_round2_colab_20261020",
+  "action": "Native Move-Item entire existingtopfolder back, after absolute projectwebhelp bounds and nonexistenttarget verified; no copy/merge/overwrite",
+  "before_after_five_files_sha_equal": true,
+  "source_bytes_changed": false,
+  "actual_restored_sha256": {
+    "drive_transport_20261021/drive_transport.py": "77961ab7581281f27f08dd2dbf61a9e7525c808a9e5dde5867a7f20b60eb59aa",
+    "drive_transport_20261021/controller_access.py": "9432ff7e06426d56ffb4d2eef6be6d20bf26c26b9afcc78ff2403fedd90f6633",
+    "drive_transport_20261021/qualification/t0_20261021_a1/T0_RESULT.json": "70de91beef42727c6748ceb88ffd109846349e889a8d0a12dccde90cbfc508c5",
+    "observations/CLOUD_PUSH_20261021_RESOURCE_INDEX.json": "8bfa53c2bb1412a2edeec74ebf33ce1525df864f855ff5266313fc2cafe33822",
+    "observations/HUMAN_UNCAPPED_PARALLEL_POLICY_20261021.json": "1a6ef160d2f2e3bfe789bd315e73bc6d8ce123412f7b5ee4197d19a6ec7b4ca6"
+  },
+  "VM_allocations_during_missing_dependency": 0,
+  "existing_endpoint_control": false,
+  "active_policy": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS"
+}

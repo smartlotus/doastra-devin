@@ -1,0 +1,75 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "observed_at_utc": "2026-10-21T11:30:22.016796+00:00",
+  "five_line_thread_checks_completed_utc": "2026-10-21T11:28:04Z",
+  "resource_sample_epoch": 1792582085.0081875,
+  "resources": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "balance_CU": 194.84035875208536,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usc1c1-3ikm3ua2ra0px",
+        "owner_thread": "01a15680-b37d-7193-9190-f5410765f9a7",
+        "task": "CAN_C4_ENTRY_R1",
+        "hardware": "STANDARD_CPU",
+        "phase": "SERVER_PRESENT_LAST_NATIVE_OWNER_RECEIPT_TERMINAL_UNKNOWN_PASSIVE_OBSERVER_ERROR"
+      }
+    ]
+  },
+  "lines": {
+    "mainline": {
+      "title": "主线",
+      "phase": "M2_R1_PREPARATION",
+      "old_qualified": 99,
+      "new32_NOT_RUN": 32,
+      "first_attempt_closed_lease_seconds": 492.96038866,
+      "new_ticket": false
+    },
+    "B1": {
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "phase": "NEW100MIN_T1_IMPLEMENTATION",
+      "SUCCESS": 35,
+      "NOT_RUN": 98,
+      "registered": 133,
+      "target": 120,
+      "new_ticket": false
+    },
+    "B2": {
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "phase": "34_CONTINUATION_EXPERT_DIAGNOSTICS_COMPLETE",
+      "new34": 34,
+      "stable5": 0,
+      "place_success": 34,
+      "old71_and_independent_first1_separate": true,
+      "result_ref": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/B2_CONTINUATION_34_FINAL_20261021.json",
+      "student_result": false
+    },
+    "Can": {
+      "title": "支线03",
+      "phase": "C4_NATIVE_DISPATCHED_LAST_OWNER_RECEIPT_TERMINAL_UNKNOWN_OBSERVER_DEADLINE_ERROR",
+      "environment_fullSHA_restored": true,
+      "last_passive_sample_epoch": 1792581915.088594,
+      "observer_error": "TimeoutError: C4 absolute API budget exhausted; fixed client closure deadline expires in passive loop",
+      "native_terminal": "UNKNOWN_PENDING_ORIGINAL_OWNER_PASSIVE_RECOVERY",
+      "new_assignments": 1,
+      "hard_deadline_epoch": 1792583530.0068252
+    },
+    "Smol": {
+      "title": "🧩 SmolVLA｜CLI 连接 Drive 并完成部署",
+      "phase": "G1_SOURCE_READY_PENDING_HARD_DEADLINE_CLAMP",
+      "last_true_batch_PASS": "2/2",
+      "new_GPU": 0,
+      "new_actual_optimizer": 0,
+      "ticket": false
+    }
+  },
+  "new_changes": [
+    "B2 frozen34 parents diagnostics COMPLETE; stable5 remains0",
+    "Can server still present; passive observer fixed API deadline fault identified, owner notified; native terminal not inferred"
+  ],
+  "user_action_required": false,
+  "no_new_observer": true
+}

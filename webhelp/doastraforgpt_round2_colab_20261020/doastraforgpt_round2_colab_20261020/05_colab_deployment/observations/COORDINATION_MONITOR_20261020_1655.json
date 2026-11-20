@@ -1,0 +1,91 @@
+{
+  "status": "REMOTE_PROGRESS_CONFIRMED_MAINLINE_CHAT_CAPACITY_FAILURE_HANDED_BACK",
+  "observed_at_utc": "2026-10-20T16:59:28.538066+00:00",
+  "check_started_at_utc": "2026-10-20T16:55:05.114Z",
+  "previous_successful_check": "2026-10-20T16:32:58+00:00",
+  "threads": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "cursor": "d72724a9-dff2-45bd-8322-8ae1993b6fc2:6",
+      "status": "systemError",
+      "turn_status": "failed",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "subsequent_action": "One authorized new-evidence handoff sent; no model override; no subsequent snapshot taken"
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "cursor": "ff7a324a-2b1b-4761-a09c-9e3a55a5cdd0:6",
+      "status": "active",
+      "latest": "Owner reports real 4-control qualification passed; source pretty/canonical JSON binding false refusal being repaired without budget/source qualification changes"
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "cursor": "c68f9037-e654-4c83-b1c8-895c73bc8d71:2",
+      "status": "idle",
+      "changed": false
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "cursor": "7aacefac-4bc5-48a8-b7e5-281f0ac4c59a:7",
+      "status": "active",
+      "latest": "C0 accepted and released; C1 scope pending original planner; dependency source preparation only"
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "cursor": "17b4ffdb-e587-494f-b46b-42021ad21e88:1",
+      "status": "notLoaded",
+      "changed": false,
+      "manual_only": true
+    }
+  ],
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "endpoint": "m-s-kkb-euw4b1-4dykhbnde8j9",
+    "owner_thread": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+    "source": "Actual read-only Colab_Round2.ps1 sessions inventory"
+  },
+  "mainline": {
+    "state_source": "observations/MAINLINE_REMOTE_STATE_MONITOR_20261020_1655_OFFICIAL.json",
+    "state_sha256": "d3a550e0d696d3bcffc190c6b346837367776daf57d61edbf854ea01587ee606",
+    "status": "RUNNING",
+    "contract_id": "a9136da136ec8dea2672a883b9018f76687210217d4296aca45c5e81e39530be",
+    "committed": 86,
+    "registered": 128,
+    "outcomes": {
+      "QUALIFIED": 76,
+      "LABEL_FAIL": 6,
+      "RESOURCE_CENSORED": 4
+    },
+    "qualified_by_condition": {
+      "home": 40,
+      "target_x_p030": 36
+    },
+    "active_wall_s": 9844.37290822,
+    "raw_bytes": 2574479360,
+    "previous_committed": 70,
+    "progress_observed": true,
+    "formal_training_updates": 0,
+    "health_scope": "Actual remote committed progress; PID/starttime not newly sampled this poll",
+    "transport": "Windows HTTP returned404; bounded original official CLI download succeeded; no kernel commands",
+    "handoff": "One authorized concise new evidence message sent to original owner after model-capacity turn failure; hourly pusht-24-96-gpu preserved"
+  },
+  "coordination": {
+    "B1_raw_binding_revision": "reports/branch1_colab_final10000_eval_v1/ENTRY_BINDING_REVISION.json",
+    "B1": "Engineering qualification is not completed evaluation or student efficacy; owner active handles repair",
+    "Can_source": "reports/branch3_can_r2_20261020/CURRENT_STAGE.json",
+    "Can": "C1 PROPOSAL_ONLY_NOT_STARTED; real visual qualification0; no takeover",
+    "B2": "Waiting legitimate B1 parent artifacts",
+    "SmolVLA": "Manual-only unchanged"
+  },
+  "actions": {
+    "worker_controls": 0,
+    "remote_kernel_commands": 0,
+    "vm_allocations": 0,
+    "new_observers": 0,
+    "messages": 1,
+    "scientific_source_changes": 0
+  },
+  "next": "Original owners continue; next check >=15 minutes after actual check unless actionable event; do not replace hourly continuation/reopen closed lineages"
+}

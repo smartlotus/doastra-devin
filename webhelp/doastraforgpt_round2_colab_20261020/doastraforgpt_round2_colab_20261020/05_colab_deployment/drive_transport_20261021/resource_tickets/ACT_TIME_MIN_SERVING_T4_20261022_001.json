@@ -1,0 +1,105 @@
+{
+  "schema": "doastra.public.resource.ticket.v2",
+  "ticket": "ACT_TIME_MIN_SERVING_T4_20261022_001",
+  "task_id": "ACT-TIME-MIN-SERVING",
+  "owner_thread": "01a15f00-677a-7382-b9ae-2cfbdee04592",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "status": "ACT_TIME_MIN_SERVING_ADMITTED",
+  "hardware": "GPU",
+  "accelerator": "T4",
+  "resource_policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "case_id": "a37a3156afd8bc3d1fa6832198b96b242efbe1d9af5724085df6402b29e4c8b0",
+  "case_sha256": "75f9a23192194ba6485f98beb2c96a48ad7563a5c91b8d9107c7dedd6da0592d",
+  "contract_sha256": "856c2903939b6723dc1697cea59064bf8a46db8c29babdb7f19a231cf2967c36",
+  "binding_sha256": "4a883e59b9d1b1ced6c9f73d5b932220caad13d2d0e957d59bb9ab783e856d45",
+  "user_time_cap": "NO_USER_CAP",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_request_cutoff": "NOT_APPLICABLE",
+  "max_allocations": 1,
+  "replacement": 0,
+  "no_purchase": true,
+  "attempt_dir": "reports/act_time_20261021/local_attempt001",
+  "actual_inventory": {
+    "last_successful_sample_epoch": 1792600849.7494009,
+    "balance_CU": 193.11586575928817,
+    "account_rate_CUh": 0.0,
+    "assignments": [],
+    "latest_successful_sample_description": "Official inventory/usage sample at 16:40:49Z; subsequent B1/Can/Smol events below"
+  },
+  "provider_quota": "Actual unique T4 assign response decides; no fallback hardware",
+  "provider_refs": {
+    "package": {
+      "file_id": "1h6zrkdfFpVPaCAHnbktadsDipaabR21i",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-package-e982834e5e86",
+      "bytes": 286720,
+      "sha256": "e982834e5e86cb6db85626881d9a77bd3601c9de5063c95b795f99926ed28110",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:17:17.597122+00:00"
+    },
+    "backbone": {
+      "file_id": "1VK0EWA4GQamgTryJrFIJC7TBXrdV4LvX",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-backbone-f37072fd47e8",
+      "bytes": 46830571,
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:18:34.017640+00:00"
+    },
+    "config": {
+      "file_id": "1q-pLe7p2C6_S0GQTVLDYAcUuU_w0_8wm",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-config-09249c4ddd1e",
+      "bytes": 1740,
+      "sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:19:53.466235+00:00"
+    },
+    "checkpoint": {
+      "file_id": "1684WbwMD8v_GLjLr_r80FxOR0i2EmTVc",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-checkpoint-aaa8e9de746d",
+      "bytes": 206394091,
+      "sha256": "aaa8e9de746db76e68286e078c8b12281ad43c92e63bbbf5b187f071dacb7569",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:40:07.136842+00:00"
+    },
+    "environment": {
+      "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+      "bytes": 4531578880,
+      "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+      "python_abi": "cp313",
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "torchvision": "0.25.0+cu128",
+        "lerobot": "0.4.4",
+        "numpy": "2.2.6",
+        "pillow": "11.3.0",
+        "safetensors": "0.6.2"
+      },
+      "reference_evidence": "reports/colab_cli_20261020/FINAL_VERIFICATION.json"
+    }
+  },
+  "access_expiry_epoch": 1792604444.576231,
+  "access_safety_seconds": 900,
+  "workload": {
+    "A_model_loads": 2,
+    "A_queries": 18,
+    "A_served": 24,
+    "B_model_loads": 2,
+    "B_queries": 13,
+    "B_served": 18,
+    "total_queries": 31,
+    "total_served": 42,
+    "optimizer_updates": 0,
+    "native_calls": 0
+  },
+  "own_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "old_attempts_and_costs_preserved": true,
+  "issued_at_utc": "2026-10-21T16:43:37.881336+00:00"
+}

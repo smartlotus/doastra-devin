@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ACTION_STATS_SPLIT_LEVEL_WITH_ONE_NO_LEGAL_GROUP",
+  "action_stats_path": "runs/fte_bridge_20261007/ACTION_STATS.json",
+  "action_stats_episode_count": 24,
+  "fte_train_entry_count": 24,
+  "dense_train_group_count": 23,
+  "counts_match": false,
+  "normalization_scope": "train-split teacher episodes, true executed actions (terminal pseudo label excluded)",
+  "dense_cache_code": "research/f4_learning/dense_cache.py applies one train-split ActionStats object to each FTE_SPLIT train entry",
+  "diagnostic_subset": {
+    "path": "runs/fte_bridge_20261007/FTE_TRAIN_TRAJECTORIES.npz",
+    "keys_episode_prefix_count": 4,
+    "role": "closed-loop diagnostic subset, not the full action-stats source"
+  },
+  "limits": [
+    "ACTION_STATS is a split-level aggregate and has no per-episode IDs; individual contribution mapping remains UNKNOWN.",
+    "No model, reset, simulation, forward, training, teacher query or evaluation executed.",
+    "24 train entries share the ActionStats normalization; one 10-step entry produces no legal horizon-6 dense group, so only 23 train dense groups are materialized."
+  ],
+  "missing_train_entry": {
+    "episode_id": "519b56f33f518e9e9087f8fb2a3b6ce79f96b81de44d48c36b7a0b1d9e5ee49b",
+    "reset_seed": 46015,
+    "steps": 10,
+    "reason": "no legal horizon-6 group"
+  }
+}

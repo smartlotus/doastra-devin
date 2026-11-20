@@ -1,0 +1,202 @@
+{
+  "endpoints": {
+    "control_6101": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101",
+      "endpoint_sha256": "8f27dec49fcb1d6e987e2d24caf8ff748950f4915f4cd443f5b4ab07fb0094cf",
+      "updates": 200
+    },
+    "candidate_6101": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101",
+      "endpoint_sha256": "f97277ffddf0f1d30a27e5271582e24c26f4abf1af37277835b53b37299daeaf",
+      "updates": 200
+    },
+    "control_6102": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102",
+      "endpoint_sha256": "44912b02c735e8cae3d30fb9c0ee86f72db8c71659e35bd36c25274d0a909476",
+      "updates": 200
+    },
+    "candidate_6102": {
+      "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102",
+      "endpoint_sha256": "29d685e8084b739fad8883fc0f0569d261950b4ca4d6a73ce9c5d91f03c80d44",
+      "updates": 200
+    }
+  },
+  "models": [
+    "control_6101",
+    "candidate_6101",
+    "control_6102",
+    "candidate_6102"
+  ],
+  "seeds": [
+    6101,
+    6102
+  ],
+  "source": {
+    "seed": 20287007,
+    "initial_state_sha256": "c4aa4583e3848a83470702f4f44430653bd046b8c8bc42a8a47373eeb7784a2f",
+    "source_run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel",
+    "source_key": "candidate_6101|20287007|h6",
+    "previous_failure": "endgame",
+    "late_state_sha256": "f2bd025fb579d9cd633e83ad5c49c847bd0a14b277375b6e47155a1a4843ad8a",
+    "late_camera_sha256": [
+      {
+        "cam_top": "3e2f2ab30860fba5a5d855e401dc40c49aafda4a3092ad1b578eb39d7efb908f",
+        "cam_side": "ee77d9dccfc732049fb30b2ebbe5441c5dc824cb6651ce8c4960a639b88c8f4a"
+      },
+      {
+        "cam_top": "f4bdde3554f4ac51c9a1b99027ebec2d60bb4449d054ec0cdcbe88fc1f9a8f98",
+        "cam_side": "e96a201e137ce3aff8cd4c17d01646cddd8023456ad4c8a01d51b96984744343"
+      }
+    ]
+  },
+  "initial_state_sha256": "c4aa4583e3848a83470702f4f44430653bd046b8c8bc42a8a47373eeb7784a2f",
+  "late_state_sha256": "f2bd025fb579d9cd633e83ad5c49c847bd0a14b277375b6e47155a1a4843ad8a",
+  "late_camera_sha256": [
+    {
+      "cam_top": "3e2f2ab30860fba5a5d855e401dc40c49aafda4a3092ad1b578eb39d7efb908f",
+      "cam_side": "ee77d9dccfc732049fb30b2ebbe5441c5dc824cb6651ce8c4960a639b88c8f4a"
+    },
+    {
+      "cam_top": "f4bdde3554f4ac51c9a1b99027ebec2d60bb4449d054ec0cdcbe88fc1f9a8f98",
+      "cam_side": "e96a201e137ce3aff8cd4c17d01646cddd8023456ad4c8a01d51b96984744343"
+    }
+  ],
+  "feature_dim": 266,
+  "head": {
+    "hidden": 256
+  },
+  "action_stats": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\ACTION_STATS.json",
+  "train": {
+    "updates": 200,
+    "batch": 64,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "beta": 0.02,
+    "checkpoint_every": 25,
+    "precision": "float32",
+    "selection": "fixed endpoint",
+    "rng": "seed Python, NumPy, Torch, CUDA BEFORE head construction; sampler seed=seed",
+    "total_contexts": 384,
+    "candidate_late_contexts": 192,
+    "late_rng_offset": 100000,
+    "optimizer": "clone matched original AdamW moments"
+  },
+  "camera_health": {
+    "min_std_uint8": 1.0,
+    "max_zero_fraction": 0.99
+  },
+  "prefix_steps": 600,
+  "max_steps": 1000,
+  "horizon": 6,
+  "schema": "n22-fixed-cadence-tail-v1",
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fixed_cadence_tail_20261012",
+  "sources": {
+    "research/skill_recovery/common.py": "93c6ea4f1f935dc06c5e55e6401043adfaa0fefbc70a25526b4d31ad1ec1ee91",
+    "research/skill_recovery/cycle_control.py": "40df78abd6c12d9ec3e2238ffe2ab5d27a3612d529723de3c66c4988b8808f88",
+    "research/skill_recovery/rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "research/skill_recovery/teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "research/baseline_stability/training.py": "e7231e436218b03909be82487bb8b628aacb768cbec6e8df230e349c53477256",
+    "research/baseline_stability/compute.py": "bd4ce25686f6b41c570eb9b4cb077c66a723b6200d74a69d77e2cdbffe31f1d3",
+    "research/baseline_stability/control.py": "0163e097c1efbbb19b2af0b6e3f970869fdd2a6134968fc49a277b40e3d1f7d8",
+    "research/g2_diagnostic/control.py": "ef9ee5ac928f9cdfa221989eeac18391d915e57b0d21fe169196a374fe8116b1",
+    "research/followup_suite/resources.py": "1f9f0d6b6a6402b97dd23b3870cc824ee023c28f397f4b5525e72118448ee005",
+    "research/perception_lifecycle/probe.py": "72e56e48d08ed03cc9937be174b442e353ed7c091d328e77a1f8067b1a81f459",
+    "research/fte_followup/recovery_validation.py": "c2ea674cef447901229771095aa615ecac712875b23554c3729220fe3c12ac55",
+    "research/lane_provenance.py": "26a880f431cc2efb4002eeb43d03794ccf94ff41f4977a063f34006f0edbad35",
+    "research/diagnostics_20261010/chunk_provenance.py": "0cf8893f2da57ae35144eb48e34ecd822996811c2b4697c4c911fd5612f42fed",
+    "research/p1_closeout/runtime.py": "2c32c8a7c7cb70ebee97827c09836a69dafd2200aa2a00f2df18789206c9c61b",
+    "research/p1_closeout/contract.py": "ed0ee70825962ff64c9d54d10ccdf41fe728d582a96c74adecbdd5f465e2b389",
+    "research/p1_closeout/monitor.py": "926398b20227d0dbd2ad269f3bfeaf31db4e0709954760fc6337fa84b4b99805",
+    "src\\spatial\\analysis.py": "ff01e3cc75d470ca58e7ce4b5b240f93b25bbce1e1766bfc126ea70a7384d210",
+    "src\\spatial\\backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "src\\spatial\\campaign.py": "0f291bd820b18cff3693a2aa67f870fdfa95127176d8d868721592313c994bd8",
+    "src\\spatial\\control.py": "8ef17434698f965e6a08f2e2c5f6eb95296437c4aeabc7613d37a4b505c496fe",
+    "src\\spatial\\control_worker.py": "f335b250a3e3a2873c322b4de77a5e1f58b537b9e5bf2f1782430a9e1645a416",
+    "src\\spatial\\core.py": "ea1ef564059d2648794e83ce7f359583536135406715bd1975f96a8c9f91ab37",
+    "src\\spatial\\expert.py": "e3d9a6c939afb4718739afddefc4b3afc042b1f88ed1c57fd0e88afa836b40bc",
+    "src\\spatial\\expert_cli.py": "4bc48b08cdc341f223a6625ee0f053ca2c2dc380f3ab96681507ef21724f8443",
+    "src\\spatial\\expert_data.py": "68894696db78252602240887b9e0c02d3c08541a06594e162bf9f717e4c5c928",
+    "src\\spatial\\runtime.py": "5eebf1bd0a41519a01ad5fecc8e339de2f0592cdebcb270e25fea05bda42976a",
+    "src\\spatial\\selection.py": "a0e7b62df8a21ef5f827564f88acd902c959139509b24e8b73f174400329a64a",
+    "src\\spatial\\student_data.py": "6135236c09e977ad15fb3222784a4fe7ff6b4bb0a6b6c631d6b6cb83af966777",
+    "src\\spatial\\student_eval.py": "aad369c70af0c833f6028b08797ce090df108a14c73078939327d6f5ef3d2d64",
+    "src\\spatial\\student_suite.py": "d85cf546b6e93fd9e9cae343d895415098b5ceb06075c055c98f0ffd009c5fd9",
+    "src\\spatial\\student_train.py": "3990e28b3eae8091deb16bae67ac51e0da9aa0e9e7fc0ee33224a998a921df2c",
+    "src\\spatial\\tui.py": "d15eb8c48461abbab075caadf2f36af9dd9e19b1f99d199c438dea4adf7590c3",
+    "src\\spatial\\workflow.py": "6238fd4a39d5c0fa327527ae99a19d47268ec859888234c194f89d940a5b77c4",
+    "src\\spatial\\__init__.py": "f181645d39ea5339e65124c92576bf636860d5e45c294638b9941cdbab06b484",
+    "src\\spatial\\__main__.py": "e8daa25eb7dcded83dfcbf6e6078ff548464040f01a4af6dc166d01cf920a7da",
+    "research\\fixed_cadence_tail\\config.py": "d6c20db52476fa2b31dbba3f1c2240190657dbf941749f9cd14f6c753fd8fb80",
+    "research\\fixed_cadence_tail\\control.py": "1c560d9510cecdf7af910bd5de770db0ee1988e61922b4f63607eebfe4d1853f",
+    "research\\fixed_cadence_tail\\rehearsal.py": "b13116f4d57c257f804b9432fb0f7f91f7d8285cad0cffd9a087aef1af7d8fad",
+    "research\\fixed_cadence_tail\\runner.py": "212f730f6e1fd004b04fc7d586ea7345ac66faf9105c70f587c5a1610eab2e50",
+    "research\\fixed_cadence_tail\\__init__.py": "8575d50f8aae6659459e45ac7504ad285fc0c0140273a395a1304288ad7faa43",
+    "operations\\fixed_cadence_tail\\entry.ps1": "b46b611125e172609f73071cb206fe456e4e61df89898a35c0f5077be62b29e7",
+    "准备N22固定节奏尾动作.bat": "6a249b5e6d3ae0f3da47f24abb8f737d49cad33ec0b1ce8021708a39d1b6629e",
+    "发车N22固定节奏尾动作.bat": "ecbb2231166cb0e1333b32365c5c42c9e00ef9660d2c741566bcf44f9a57d1c3",
+    "恢复N22固定节奏尾动作.bat": "63e1de7c51fc00c4cf8b3d8756fe8ad03473afca2abd353e91ff91b3b9667379",
+    "暂停N22固定节奏尾动作.bat": "7d434d379feeea393efc11af846c32a951435dc67c92eafda8d607f7250766b9",
+    "查看N22固定节奏尾动作.bat": "e5d3bc80d2e3fe5ec1f9ab53a85caf76435dcc14d2ffd62ff67dd4a24d4b755d",
+    "监控N22固定节奏尾动作.bat": "f61c2e9d536b3b5f34241a8fe7e39393a35dfb11342ad31a313c3eea348026bd"
+  },
+  "inputs": {
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261012_masked_terminal_repair\\CONTRACT.json": "368fbf3054d85df8d8a7e530be5467abab930367d625080ad7dc30a885734d3b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\RESULT.json": "016e7d3d295f6b6fb2aab8f110bbcbe4766e522879de507a4db93ce5ccc5e226",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101\\RESULT.json": "d46333ff6967ccb28f8ded58902d3c6689d1cc2ae625148e28bef36e988e929a",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101\\CHECKPOINT.json": "b889137f1ecec585b629c2f3da07c0b93549b283d8797b6eb2c71b3e95fb4be5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6101\\checkpoints\\update_000200_1791738330157658500.pt": "8f27dec49fcb1d6e987e2d24caf8ff748950f4915f4cd443f5b4ab07fb0094cf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101\\RESULT.json": "58a1b1038f49968def4957b6a93612d4221ff1bc655b0baaaedfcdd02381b19c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101\\CHECKPOINT.json": "e251d3a60917ba72529a3c802f426448faa95409413e54be1328d76cbd1d1e0b",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6101\\checkpoints\\update_000200_1791738342571944900.pt": "f97277ffddf0f1d30a27e5271582e24c26f4abf1af37277835b53b37299daeaf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102\\RESULT.json": "fdd171ec7da3612362cdfa45696bb748a212cbbb9d358a74f5fa61f4e7b98bd5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102\\CHECKPOINT.json": "d828f4aa17719696a4a2cc5756396ef7fe71fc25379bae57f8357e6aab992b02",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\control_6102\\checkpoints\\update_000200_1791738355185327900.pt": "44912b02c735e8cae3d30fb9c0ee86f72db8c71659e35bd36c25274d0a909476",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102\\RESULT.json": "7e7911cbe8f27f6e860b3246132b9bc6064e8278360afcd4a23e608c3ccf60d2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102\\CHECKPOINT.json": "4a5ba36f3be015c9cdbd34766210cfb8fb099b42a1b07f1a0f3d8ee5629cffbf",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\masked_terminal_20261012_r3\\training\\candidate_6102\\checkpoints\\update_000200_1791738369782804300.pt": "29d685e8084b739fad8883fc0f0569d261950b4ca4d6a73ce9c5d91f03c80d44",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel\\RESULT.json": "8f965b89187c985de84da7add4aae9b4b4209824179a7a23e49497d8a8eaad68",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel\\units\\relabel\\5c0fb8f353d687d1bd4e80cc39a288e00cdec2f2dd26a31207faffbb1ada81fc.json": "c5c6f7a158863a71711738e9d88fb7aad090acc9d49cd0f67fc77b5d1e599deb",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\in_situ_relabel_20261011_r4\\relabel\\units\\relabel\\5c0fb8f353d687d1bd4e80cc39a288e00cdec2f2dd26a31207faffbb1ada81fc.npz": "d8bca6cd5ca6a0e35d83c8e15c246898d3fd266ad8245e97eacb2be07bdfdbea",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\fte_bridge_20261007\\ACTION_STATS.json": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\plans\\20261012_fixed_cadence_tail\\RESEARCH_PLAN.md": "621de01b55d62c00d6b48699b7d427c4a0edc7390609c4700df2e515227dd4c5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\terminal_execution_diagnostic_20261012\\RESULT.json": "b6cbccd7da5a7cbbc73b6d780ad1e0839c9d2f579ce097e8afc4c47f74d338d8",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\fixed_cadence_tail_20261012\\NATIVE_ACCEPTANCE.json": "c3aa5af8bd0244952cf5bc7b3d398a6010b239d0d94e1e6b42256efd4eeb981c",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\deployment_direction_20261003\\G05_PROTOCOL.json": "8322ac1a2654a8feff5990233e9d78ff8e3f9491c86211e02451a3b696dd0ca5",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\deployment_efficiency\\g05_teacher_cache.py": "a8bb43a59df4ac8eb972dddf6560428e305f83ef588b91aa3dbb82e99bd0c528",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\deployment_efficiency\\g05_contract.py": "08e391f3611c641d9404a47b13efaf0dad439d485da2eac2305aed260767a9e2",
+    "C:\\Users\\28389\\Desktop\\doastraforgpt\\research\\deployment_efficiency\\g05_protocol.py": "d68b5fd4d931590d79360e34baaca9a4eedfd327803fe29d58276a5676e2eefe",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\.gitattributes": "88023d0a029a0c409b30c03b689c68605b559f5cefe06376e4a26b38ed795269",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\config.json": "65755df8e31c7d552fd849b14ec901e9c75d51b6bbb927ea4b5b131abca8f527",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\model.safetensors": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_postprocessor.json": "3efed8e9bf3bf2d77d090a4ea2d278ea806f8ec07d90922ddcd30824510e6927",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_postprocessor_step_0_unnormalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_preprocessor.json": "aaf87d7915b08ff410b12b73242c3d2a8c5dd89660deed2c6dd0b069bedc2f60",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\policy_preprocessor_step_3_normalizer_processor.safetensors": "376294edbb1b9ff15a1a18002fb9bdf40f672e3819abec6d75e0408fb709f6e4",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\models\\so100-pusht-diffusion\\README.md": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17"
+  },
+  "variants": [
+    "original",
+    "repeat_fifth"
+  ],
+  "cap_hours": 0.25,
+  "episodes": 8,
+  "teacher_action_queries": 0,
+  "new_reset_states": 0,
+  "training_updates": 0,
+  "prior_pattern": {
+    "control_6101": true,
+    "candidate_6101": false,
+    "control_6102": true,
+    "candidate_6102": true
+  },
+  "reading_rules": {
+    "fixed_cadence_tail_local_signal": "same-round H6 reference reproduces all four prior booleans; candidate_6101 is rescued and all three reference successes are retained by substitution",
+    "fixed_cadence_tail_not_established": "same-round reference reproduced; substitution does not rescue candidate_6101 without a lost reference success; close this exact intervention",
+    "same_round_reference_changed": "at least one reference outcome differs from prior H6; retain all outcomes without a stable reference attribution; no retry"
+  },
+  "scope": "one known development state, four actual fixed endpoints, counterfactual commands only; unmatched N20 controls remain unmatched; no learning, confirmation or novelty claim",
+  "automatic_downstream": false,
+  "digest": "f5dd8d849fc609ae4938743e0e82fdd1d5c7aa981e57cc703471c9f5c9482531",
+  "encoder_protocol_sha256": "8322ac1a2654a8feff5990233e9d78ff8e3f9491c86211e02451a3b696dd0ca5",
+  "encoder_weights_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14"
+}

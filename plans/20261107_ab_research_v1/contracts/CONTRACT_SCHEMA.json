@@ -1,0 +1,603 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:doastraforgpt:ab-research-contract:v1",
+  "title": "AB prospective research contract - not a runtime authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "branch",
+    "stage_id",
+    "status",
+    "execution_enabled",
+    "authority",
+    "novelty",
+    "source",
+    "inputs",
+    "design",
+    "budget",
+    "resources",
+    "validations",
+    "stopping",
+    "publication"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ab-contract-v1"
+    },
+    "branch": {
+      "enum": [
+        "AB-A",
+        "AB-B"
+      ]
+    },
+    "stage_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "FROZEN",
+        "CLOSED"
+      ]
+    },
+    "execution_enabled": {
+      "type": "boolean"
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal_request",
+        "resource_approval_record",
+        "approval_scope"
+      ],
+      "properties": {
+        "goal_request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_approval_record": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_scope": {
+          "enum": [
+            "GOAL_ONLY",
+            "BOUNDED_STAGE_APPROVED"
+          ]
+        }
+      }
+    },
+    "novelty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict",
+        "review_path",
+        "review_sha256"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "UNRESOLVED",
+            "NOT_DISTINCT",
+            "DISTINCT_TESTABLE_CANDIDATE"
+          ]
+        },
+        "review_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace",
+        "branch",
+        "observed_head",
+        "dirty",
+        "working_tree_manifest",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "workspace": {
+          "const": "doastraforgpt"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "observed_head": {
+          "type": "string"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "working_tree_manifest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "path",
+          "sha256",
+          "status"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "UNBOUND",
+              "HASH_VERIFIED",
+              "MISSING",
+              "UNREADABLE"
+            ]
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experiment_kind",
+        "arms",
+        "planned_episodes",
+        "max_controls_per_episode",
+        "action_semantics",
+        "success_predicate",
+        "split_manifest",
+        "split_manifest_sha256",
+        "root_descendants_inherit_split",
+        "confirm_sealed",
+        "primary_estimand",
+        "inference_plan",
+        "baseline_qualification_record",
+        "candidate_budget_notes"
+      ],
+      "properties": {
+        "experiment_kind": {
+          "enum": [
+            "ENGINEERING_ONLY",
+            "DEVELOPMENT_SCIENCE",
+            "CONFIRMATORY_SCIENCE"
+          ]
+        },
+        "arms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "planned_episodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_controls_per_episode": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action_semantics": {
+          "type": "string"
+        },
+        "success_predicate": {
+          "type": "string"
+        },
+        "split_manifest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "split_manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "root_descendants_inherit_split": {
+          "const": true
+        },
+        "confirm_sealed": {
+          "type": "boolean"
+        },
+        "primary_estimand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inference_plan": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseline_qualification_record": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidate_budget_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_seconds",
+        "wall_deadline_utc",
+        "controls",
+        "physics_steps",
+        "policy_queries",
+        "teacher_queries",
+        "teacher_nfe",
+        "optimizer_updates",
+        "window_presentations",
+        "output_bytes",
+        "min_free_bytes",
+        "cost_ceiling",
+        "cost_currency",
+        "limits_are_proposals"
+      ],
+      "properties": {
+        "active_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "controls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "physics_steps": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "policy_queries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "teacher_queries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "teacher_nfe": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "optimizer_updates": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "window_presentations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "min_free_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "wall_deadline_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost_ceiling": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_currency": {
+          "type": "string"
+        },
+        "limits_are_proposals": {
+          "type": "boolean"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_id",
+        "lease_id",
+        "hardware",
+        "precision",
+        "physical_storage_id",
+        "proof_path",
+        "proof_sha256",
+        "observed_at_utc",
+        "expires_at_utc",
+        "free_bytes",
+        "existing_worker_conflict",
+        "provider_release_known",
+        "max_parallel_heavy_workers"
+      ],
+      "properties": {
+        "owner_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lease_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hardware": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "physical_storage_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proof_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expires_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proof_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "free_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "existing_worker_conflict": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "provider_release_known": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "max_parallel_heavy_workers": {
+          "const": 1
+        }
+      }
+    },
+    "validations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code_qualified",
+        "restore_qualified",
+        "action_interface_qualified",
+        "truth_leakage_test_passed",
+        "qualification_receipt",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "code_qualified": {
+          "type": "boolean"
+        },
+        "restore_qualified": {
+          "type": "boolean"
+        },
+        "action_interface_qualified": {
+          "type": "boolean"
+        },
+        "truth_leakage_test_passed": {
+          "type": "boolean"
+        },
+        "qualification_receipt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "stopping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stop_file",
+        "unknown_replay_allowed",
+        "extend_after_results_allowed",
+        "budget_first_limit_stops",
+        "missing_outcome_rule",
+        "technical_revision_limit",
+        "scientific_change_requires_new_identity"
+      ],
+      "properties": {
+        "stop_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unknown_replay_allowed": {
+          "const": false
+        },
+        "extend_after_results_allowed": {
+          "const": false
+        },
+        "budget_first_limit_stops": {
+          "const": true
+        },
+        "missing_outcome_rule": {
+          "const": "retain_all_planned_and_report_worst_best_bounds"
+        },
+        "technical_revision_limit": {
+          "const": 1
+        },
+        "scientific_change_requires_new_identity": {
+          "const": true
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "submitted",
+        "public_release_allowed",
+        "human_author_facts_verified"
+      ],
+      "properties": {
+        "submitted": {
+          "const": false
+        },
+        "public_release_allowed": {
+          "const": false
+        },
+        "human_author_facts_verified": {
+          "const": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "mx.suffix011.kaggle001",
+  "authorization_source": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "automatic_replay": false,
+  "new_optimizer_updates": 0,
+  "new_evaluation_cases": 18,
+  "provider_allocated": false,
+  "provider_admission": "PROVIDER_ADMISSION_PENDING",
+  "kernel_ref": null,
+  "nonce": null,
+  "home": null,
+  "logical_base": null,
+  "host_relay_required": true,
+  "host_template_sha256": null,
+  "total_seconds": 9000,
+  "dispatch_seconds": 60,
+  "restore_seconds": 180,
+  "proposal_wall_seconds": 4800,
+  "phase_seconds": {
+    "bootstrap": 300,
+    "preparation": 1800,
+    "postsetup": 180,
+    "stage": 300,
+    "freeze": 45,
+    "validate": 120,
+    "supervisor": 6080,
+    "outer_close": 60,
+    "evidence": 20
+  },
+  "supervisor_profile": {
+    "wall_seconds": 6040,
+    "publication_seconds": 600,
+    "stop_grace_seconds": 600,
+    "close_grace_seconds": 30
+  },
+  "job_profile": {
+    "exchange_timeout_seconds": 120,
+    "save_reserve_seconds": 180,
+    "worst_case_safe_boundary_seconds": 600,
+    "next_unit_validity_seconds": {"initial": 2700, "checkpoint": 2700, "episode": 2700, "save": 2700},
+    "storage": {"max_output_bytes": null, "min_free_bytes": null, "checkpoint_reserve_bytes": null}
+  },
+  "bootstrap_path": null,
+  "bootstrap_sha256": null,
+  "source_input_receipt": null,
+  "private_input_receipt": null,
+  "quota_receipt": null
+}

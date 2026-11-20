@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Success on each protocol, with the retained lightweight anchors repeated for orientation. ACT 384-contract rows are descriptive only: two original UNKNOWNs prevent registered confirmation; no ACT interval is computed. Other protocol intervals are pointwise Wilson 95\% intervals for the fixed episode set; they are not population or spatial-generalization intervals. Rows are never pooled across protocols.}\label{tab:success}
+\begin{tabular}{llrr}\toprule
+Policy instance & Protocol & Success & Wilson 95\% (percent)\\ \midrule
+DDPM100 teacher & Retained 100 home states & 71/100 & 61.5--79.0 \\
+DDIM25 & Retained 100 home states & 74/100 & 64.6--81.6 \\
+FTE 6101 & Retained 100 home states & 50/100 & 40.4--59.6 \\
+Native ACT 7101 & Retained 100 home states & 34/100 & 25.5--43.7 \\
+\midrule
+ACT 384-contract (4 checkpoints) & 384 registered, final observed outcomes & 151/382 & --- \\
+~~~~ home condition & Frozen contract & 76/190 & --- \\
+~~~~ target X$+$30 mm & Frozen contract & 75/192 & --- \\
+\midrule
+SmolVLA base & Paired pilot & 1/12 & 1.5--35.4 \\
+SmolVLA after 250 updates & Paired pilot & 1/12 & 1.5--35.4 \\
+\midrule
+$\pi_0$ after 5000 updates & Final evaluation, home $+$ shifted & 0/12 & 0.0--24.2 \\
+~~~~ home condition & Final evaluation & 0/6 & 0.0--39.0 \\
+~~~~ target X$+$30 mm & Final evaluation & 0/6 & 0.0--39.0 \\
+\bottomrule\end{tabular}\end{table}

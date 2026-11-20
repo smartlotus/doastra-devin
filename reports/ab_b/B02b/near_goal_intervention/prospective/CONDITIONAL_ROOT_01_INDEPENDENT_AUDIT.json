@@ -1,0 +1,265 @@
+{
+  "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED",
+  "rows": [
+    {
+      "root": "feasibility-001",
+      "seed": 954111001,
+      "arm": "original",
+      "status": "SUCCESS",
+      "controls": 78,
+      "assigned_step": null,
+      "exposure": "NO_INTERVENTION",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 78,
+        "physics_steps": 3900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 13,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 13
+      },
+      "seconds": 30.817457105000017,
+      "trace": {
+        "bytes": 35399,
+        "sha256": "129443a8a20e0dcf333288e3ea137a27f0a64c0f8e9fa91f224b5608ca15c061"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111001,
+      "arm": "fixed_sibling",
+      "status": "SUCCESS",
+      "controls": 78,
+      "assigned_step": 120,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 78,
+        "physics_steps": 3900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 13,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 13
+      },
+      "seconds": 28.416348309,
+      "trace": {
+        "bytes": 35399,
+        "sha256": "129443a8a20e0dcf333288e3ea137a27f0a64c0f8e9fa91f224b5608ca15c061"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111001,
+      "arm": "random_sibling",
+      "status": "SUCCESS",
+      "controls": 78,
+      "assigned_step": 156,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 78,
+        "physics_steps": 3900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 13,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 13
+      },
+      "seconds": 28.377453755000033,
+      "trace": {
+        "bytes": 35399,
+        "sha256": "129443a8a20e0dcf333288e3ea137a27f0a64c0f8e9fa91f224b5608ca15c061"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111001,
+      "arm": "fixed_reflected",
+      "status": "SUCCESS",
+      "controls": 78,
+      "assigned_step": 120,
+      "exposure": "NOT_REACHED",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 78,
+        "physics_steps": 3900,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 13,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 13
+      },
+      "seconds": 28.904870712999923,
+      "trace": {
+        "bytes": 35399,
+        "sha256": "129443a8a20e0dcf333288e3ea137a27f0a64c0f8e9fa91f224b5608ca15c061"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111002,
+      "arm": "original",
+      "status": "TIMEOUT",
+      "controls": 1000,
+      "assigned_step": null,
+      "exposure": "NO_INTERVENTION",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 1000,
+        "physics_steps": 50000,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 167,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 167
+      },
+      "seconds": 353.5530503130001,
+      "trace": {
+        "bytes": 450094,
+        "sha256": "405058703660e2ef6b25c502348f66b7e893b1e85d3fea026ef520f2fcb0252c"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111002,
+      "arm": "fixed_sibling",
+      "status": "TIMEOUT",
+      "controls": 1000,
+      "assigned_step": 120,
+      "exposure": "DELIVERED",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 1000,
+        "physics_steps": 50000,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 168,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 168
+      },
+      "seconds": 347.76206688700006,
+      "trace": {
+        "bytes": 451254,
+        "sha256": "0d0226dad4cfa9e9403374f4f316e97ed5dbac4ecf6eebc0fbef25d1aea385ea"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111002,
+      "arm": "random_sibling",
+      "status": "TIMEOUT",
+      "controls": 1000,
+      "assigned_step": 156,
+      "exposure": "DELIVERED",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 1000,
+        "physics_steps": 50000,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 168,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 168
+      },
+      "seconds": 349.93204029799995,
+      "trace": {
+        "bytes": 451294,
+        "sha256": "9e8918fc5811ba7b6de8426d13a38a76d449ac0f139f5d9e4c695f20f25955cd"
+      }
+    },
+    {
+      "root": "feasibility-001",
+      "seed": 954111002,
+      "arm": "fixed_reflected",
+      "status": "TIMEOUT",
+      "controls": 1000,
+      "assigned_step": 120,
+      "exposure": "DELIVERED",
+      "initial_observation_sha256": "1f6e56bdee24ce45b4829d6ea8b1d108f55adbe383927bbbb94d6457d56ccd77",
+      "technical_error": null,
+      "pending": null,
+      "charges": {
+        "controls": 1000,
+        "physics_steps": 50000,
+        "teacher_queries": 0,
+        "teacher_nfe": 0,
+        "fte_queries": 168,
+        "resets": 1,
+        "optimizer_updates": 0,
+        "native_policy_queries": 168
+      },
+      "seconds": 351.222725612,
+      "trace": {
+        "bytes": 451290,
+        "sha256": "cbf6b99292aeece5c068241a844430ec3adb819d16564baa8966b83f4037c408"
+      }
+    }
+  ],
+  "missing": [],
+  "counts": {
+    "controls": 4312,
+    "physics_steps": 215600,
+    "teacher_queries": 0,
+    "teacher_nfe": 0,
+    "fte_queries": 723,
+    "resets": 8,
+    "optimizer_updates": 0,
+    "native_policy_queries": 723
+  },
+  "pending": null,
+  "full_run_completeness": "COMPLETE",
+  "root": {
+    "id": "feasibility-001",
+    "role": "REGISTERED_PROSPECTIVE_SEED",
+    "cohort": "feasibility",
+    "reset_seed": 2068111800,
+    "physical_reset_sha256": "e822c530bab1d3e5fc1339c4c9f35a0db0e5e48d2d21d2bb643f5e8f0398c0d6",
+    "native_vector_sha256": "dd9ba720085458d36f9587e97feda079643b02ec3fcc62128a87c30930531b00"
+  },
+  "status_at_provider": "COLAB_CONDITIONAL_ROOT_COMPLETE",
+  "archive": {
+    "file_id": "1lnHLCEPn1cYVlWimwOqTB2qG3B6jdcdt",
+    "bytes": 1986560,
+    "sha256": "57d73f9c435535670b8df8bcb575b8baba592b475338f292251151848a056832"
+  },
+  "release": {
+    "endpoint": "gpu-t4-s-usw1b2-18ebg64kn4bgj",
+    "notebook_uuid": "cda9c697-ccd9-4deb-98e8-28b618991337",
+    "requested_epoch": 1795148001.6868644,
+    "transport": "ACCOUNT_OAUTH_NO_KERNEL_PROXY",
+    "request_returned": true,
+    "absence_observed_epoch": 1795148004.5449395,
+    "status": "RELEASE_CONFIRMED",
+    "errors": [],
+    "observed_epoch": 1795148004.5449395,
+    "cloud_self_release_verified": false
+  },
+  "paid_lease_seconds": 1952.871167898178,
+  "active_worker_seconds": 1857.4349377155304,
+  "predecessor_transport_seconds": 69.39055800437927,
+  "time_caps_pass": true,
+  "unknown_original_g03_g04": 50
+}

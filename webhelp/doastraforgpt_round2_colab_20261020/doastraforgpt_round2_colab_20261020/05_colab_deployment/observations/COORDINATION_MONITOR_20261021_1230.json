@@ -1,0 +1,90 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "observed_at_utc": "2026-10-21T12:44:19.894682+00:00",
+  "five_thread_checks_completed_utc": "2026-10-21T12:40:39Z",
+  "resource_sample_epoch": 1792586445.8578937,
+  "resources": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "balance_CU": 194.02242806626995,
+    "account_total_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "hardware": "STANDARD_CPU",
+        "owner": "UNKNOWN",
+        "worker_activity": "UNKNOWN"
+      }
+    ]
+  },
+  "lines": {
+    "mainline": {
+      "title": "主线",
+      "stage": "M2_R3_WINDOW_REQUESTED_ASSIGNMENT_BINDING_UNKNOWN_NO_REPLAY",
+      "request_epoch": 1792584088.2252278,
+      "claim_epoch": 1792584089.6226957,
+      "report_allocation_missing": true,
+      "private_alias_store_empty": true,
+      "old_qualified": 99,
+      "new32_NOT_RUN": 32,
+      "no_known_scientific_deployment": true
+    },
+    "B1": {
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "stage": "CONT100_T1_FAILURE_RELEASED_0VM_PROTOCOL_REPAIR",
+      "SUCCESS": 35,
+      "NOT_RUN": 98,
+      "registered": 133,
+      "new_roots": 0,
+      "new_model_count": 0,
+      "target_data": 120,
+      "old_and_new_costs_preserved": true
+    },
+    "B2": {
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "stage": "34_EXPERT_DIAGNOSTICS_COMPLETE_WAIT_STUDENT_INPUTS",
+      "continuation_unique": 34,
+      "stable5": 0,
+      "place": 34,
+      "old71_first1_separate": true,
+      "new_VM": 0
+    },
+    "Can": {
+      "title": "支线03",
+      "stage": "RESET_COMPONENT_PRIVATE_PUBLICATION_FAILED_RELEASED",
+      "prior_C4": "Calibration independent-start drift after1/14; oldnegative preserved",
+      "reset_native_dispatch": false,
+      "reset_VM_seconds": 67.2663576,
+      "no_replacement": true
+    },
+    "Smol": {
+      "title": "🧩 SmolVLA｜CLI 连接 Drive 并完成部署",
+      "stage": "G1_PROCESSOR_PASS_MODEL_CONSTRUCTION_FAILED_RELEASED",
+      "full_processor_provider_native_reload": true,
+      "actual_training_forward": 0,
+      "actual_optimizer": 0,
+      "closeout": "COMPLETE",
+      "model_error_reason": "Originalowner strictload/safetensors version comparison inprogress; not rootcauseconfirmed",
+      "no_replacement": true
+    }
+  },
+  "human_action": {
+    "needed": true,
+    "item": "R0 already asked directhuman whether to release exact UNKNOWN CPU; pending reply, do not repeat same question here",
+    "not_an_extra_M2_launch_approval": true
+  },
+  "latest_source_refs": [
+    "UNKNOWN_CPU_RAW_INVENTORY_IDENTITY_20261021.json",
+    "SMOL_G1_FINAL_CLOSEOUT_20261021.json",
+    "B1_CONT100MIN_R1_CLOSEOUT_20261021.json",
+    "CAN_RESET_COMPONENT_R1_CLOSEOUT_20261021.json",
+    "B2_CONTINUATION_34_FINAL_20261021.json"
+  ],
+  "new_progress": [
+    "Smol complete processor provider/native reload PASS but model construct FAILED,0updates, L4released",
+    "B1 newT1 qualification failed beforeOPENED,35commits saved andCPUreleased",
+    "Can newreset task publication failed before native andCPUreleased"
+  ],
+  "budget_precision": "Wholeaccount raw balance/rate, not attributed exactVMfees"
+}

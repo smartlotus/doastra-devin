@@ -1,0 +1,38 @@
+[
+  {
+    "name": "torch_artifact",
+    "url": "https://download-r2.pytorch.org/whl/rocm7.1/torch-2.10.0%2Brocm7.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "kind": "artifact",
+    "required": true,
+    "expected_size": 5383622616
+  },
+  {
+    "name": "torchvision_artifact",
+    "url": "https://download-r2.pytorch.org/whl/rocm7.1/torchvision-0.25.0%2Brocm7.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "kind": "artifact",
+    "required": true,
+    "expected_size": 3520321
+  },
+  {
+    "name": "triton-rocm_artifact",
+    "url": "https://download-r2.pytorch.org/whl/triton_rocm-3.6.0-cp312-cp312-linux_x86_64.whl",
+    "kind": "artifact",
+    "required": true,
+    "expected_size": 302480643
+  },
+  {
+    "name": "modelscope_api",
+    "url": "https://www.modelscope.cn/api/v1/models/lerobot/pi0_base",
+    "required": true
+  },
+  {
+    "name": "modelscope_fixed_config",
+    "url": "https://www.modelscope.cn/models/lerobot/pi0_base/resolve/6e245399ad403ccf02b8112b73cfdc2633068f38/config.json",
+    "required": true
+  },
+  {
+    "name": "pypi_tuna",
+    "url": "https://pypi.tuna.tsinghua.edu.cn/simple/",
+    "required": false
+  }
+]

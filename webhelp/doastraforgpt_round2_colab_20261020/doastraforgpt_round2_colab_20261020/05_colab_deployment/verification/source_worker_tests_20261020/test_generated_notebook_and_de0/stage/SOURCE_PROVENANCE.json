@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "research/short01_act_model_20261017.py": "5ff096e930d5b28465814ed47723e82f6b88b2a7ecde472c8b15d0a0f0731951",
+    "research/short01_act_data_20261017.py": "4b1595f2953cfdc5bbb58fe37868c2588c70eafe5c2d974404cc1a1b3d012658",
+    "research/p3a_data_scale/data.py": "b9fee53421213f6ea0e62a987ea4f9efd3f0b9c965be83b6b6a4869d4ad7908c"
+  },
+  "changes": "vendor_act.make_model accepts bundle config/backbone; offline copy replaces Windows spatial runtime; all architecture/optimizer/update assertions retained. vendor_data copies pure preprocessing/window functions; new dataset uses mmap, N+1 observations and three-stream sampler."
+}

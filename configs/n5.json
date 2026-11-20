@@ -1,0 +1,21 @@
+{
+  "schema": "n5-dose-response-v1",
+  "source_campaign": "runs/student_campaign_20260910_095428_89133ce2",
+  "source_n3": "runs/n3_learning_calibration",
+  "source_n4": "runs/n4_cohort_crossing",
+  "arms": [2, 4, 8, 24],
+  "train_seeds": [3101, 3102],
+  "updates": 1000,
+  "eval_seed_base": 84000,
+  "eval_count": 40,
+  "mode": "act_a0",
+  "cpu_workers": 2,
+  "gpu_workers": 1,
+  "eval_workers": 2,
+  "checkpoint_every": 500,
+  "total_active_hours": 8,
+  "train_hours": 3,
+  "eval_hours": 1,
+  "max_steps": 1000,
+  "auto_n6": false
+}

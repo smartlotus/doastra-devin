@@ -1,0 +1,512 @@
+{
+  "schema": "ab-b-b02a-prospective-v1",
+  "execution_enabled": false,
+  "reason": "Requires exact B01 acceptance and independent private archive route; no provider work is authorized by this file.",
+  "authorization": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "parents": {
+    "B01_run_id": "ab-b-b01-so100-20261110-001",
+    "B01_kernel_id": 144225368,
+    "B01_version": 1
+  },
+  "task": {
+    "simulator": "original MuJoCo SO100 planar T",
+    "horizon": 1000,
+    "h6": 6,
+    "substeps_per_control": 50,
+    "termination": "native dxy<=.015 m AND abs(yaw)<=5 degrees at one control; success takes precedence if also truncated at control 1000"
+  },
+  "accelerator": "Tesla T4",
+  "fte_seed": 6101,
+  "teacher": {
+    "name": "G05 DDIM25",
+    "seed_chain": "CPU draw seeded from previous seed, per-query explicit CUDA generator",
+    "served_slice": [
+      1,
+      7
+    ],
+    "nfe_per_query": 25
+  },
+  "action_bounds_m": [
+    [
+      0.075,
+      -0.17
+    ],
+    [
+      0.39,
+      0.17
+    ]
+  ],
+  "roots": [
+    {
+      "id": "b02a-r01",
+      "reset_seed": 930021201,
+      "query_seed": 931021201,
+      "shard": 1,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031200,
+        930031201,
+        930031202,
+        930031203
+      ]
+    },
+    {
+      "id": "b02a-r02",
+      "reset_seed": 930021202,
+      "query_seed": 931021202,
+      "shard": 1,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031204,
+        930031205,
+        930031206,
+        930031207
+      ]
+    },
+    {
+      "id": "b02a-r03",
+      "reset_seed": 930021203,
+      "query_seed": 931021203,
+      "shard": 1,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031208,
+        930031209,
+        930031210,
+        930031211
+      ]
+    },
+    {
+      "id": "b02a-r04",
+      "reset_seed": 930021204,
+      "query_seed": 931021204,
+      "shard": 1,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031212,
+        930031213,
+        930031214,
+        930031215
+      ]
+    },
+    {
+      "id": "b02a-r05",
+      "reset_seed": 930021205,
+      "query_seed": 931021205,
+      "shard": 2,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031216,
+        930031217,
+        930031218,
+        930031219
+      ]
+    },
+    {
+      "id": "b02a-r06",
+      "reset_seed": 930021206,
+      "query_seed": 931021206,
+      "shard": 2,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031220,
+        930031221,
+        930031222,
+        930031223
+      ]
+    },
+    {
+      "id": "b02a-r07",
+      "reset_seed": 930021207,
+      "query_seed": 931021207,
+      "shard": 2,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031224,
+        930031225,
+        930031226,
+        930031227
+      ]
+    },
+    {
+      "id": "b02a-r08",
+      "reset_seed": 930021208,
+      "query_seed": 931021208,
+      "shard": 2,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": 120,
+      "sample_seeds": [
+        930031228,
+        930031229,
+        930031230,
+        930031231
+      ]
+    },
+    {
+      "id": "b02a-r09",
+      "reset_seed": 930021209,
+      "query_seed": 931021209,
+      "shard": 3,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r10",
+      "reset_seed": 930021210,
+      "query_seed": 931021210,
+      "shard": 3,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r11",
+      "reset_seed": 930021211,
+      "query_seed": 931021211,
+      "shard": 3,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r12",
+      "reset_seed": 930021212,
+      "query_seed": 931021212,
+      "shard": 3,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r13",
+      "reset_seed": 930021213,
+      "query_seed": 931021213,
+      "shard": 4,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r14",
+      "reset_seed": 930021214,
+      "query_seed": 931021214,
+      "shard": 4,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r15",
+      "reset_seed": 930021215,
+      "query_seed": 931021215,
+      "shard": 4,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r16",
+      "reset_seed": 930021216,
+      "query_seed": 931021216,
+      "shard": 4,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r17",
+      "reset_seed": 930021217,
+      "query_seed": 931021217,
+      "shard": 5,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r18",
+      "reset_seed": 930021218,
+      "query_seed": 931021218,
+      "shard": 5,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r19",
+      "reset_seed": 930021219,
+      "query_seed": 931021219,
+      "shard": 5,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r20",
+      "reset_seed": 930021220,
+      "query_seed": 931021220,
+      "shard": 5,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r21",
+      "reset_seed": 930021221,
+      "query_seed": 931021221,
+      "shard": 6,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r22",
+      "reset_seed": 930021222,
+      "query_seed": 931021222,
+      "shard": 6,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r23",
+      "reset_seed": 930021223,
+      "query_seed": 931021223,
+      "shard": 6,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "ddim25",
+        "fte6"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    },
+    {
+      "id": "b02a-r24",
+      "reset_seed": 930021224,
+      "query_seed": 931021224,
+      "shard": 6,
+      "partition": "train_screen_excluded_from_validation_confirm",
+      "arm_order": [
+        "fte6",
+        "ddim25"
+      ],
+      "draw_at_step": null,
+      "sample_seeds": []
+    }
+  ],
+  "shards": [
+    {
+      "id": 1,
+      "active_seconds": 1600,
+      "lease_seconds": 1800,
+      "archive_cap_bytes": 67108864,
+      "limits": {
+        "controls": 8000,
+        "physics_steps": 400000,
+        "teacher_queries": 684,
+        "teacher_nfe": 17100,
+        "fte_queries": 668,
+        "resets": 8,
+        "optimizer_updates": 0
+      }
+    },
+    {
+      "id": 2,
+      "active_seconds": 1600,
+      "lease_seconds": 1800,
+      "archive_cap_bytes": 67108864,
+      "limits": {
+        "controls": 8000,
+        "physics_steps": 400000,
+        "teacher_queries": 684,
+        "teacher_nfe": 17100,
+        "fte_queries": 668,
+        "resets": 8,
+        "optimizer_updates": 0
+      }
+    },
+    {
+      "id": 3,
+      "active_seconds": 1600,
+      "lease_seconds": 1800,
+      "archive_cap_bytes": 67108864,
+      "limits": {
+        "controls": 8000,
+        "physics_steps": 400000,
+        "teacher_queries": 668,
+        "teacher_nfe": 16700,
+        "fte_queries": 668,
+        "resets": 8,
+        "optimizer_updates": 0
+      }
+    },
+    {
+      "id": 4,
+      "active_seconds": 1600,
+      "lease_seconds": 1800,
+      "archive_cap_bytes": 67108864,
+      "limits": {
+        "controls": 8000,
+        "physics_steps": 400000,
+        "teacher_queries": 668,
+        "teacher_nfe": 16700,
+        "fte_queries": 668,
+        "resets": 8,
+        "optimizer_updates": 0
+      }
+    },
+    {
+      "id": 5,
+      "active_seconds": 1600,
+      "lease_seconds": 1800,
+      "archive_cap_bytes": 67108864,
+      "limits": {
+        "controls": 8000,
+        "physics_steps": 400000,
+        "teacher_queries": 668,
+        "teacher_nfe": 16700,
+        "fte_queries": 668,
+        "resets": 8,
+        "optimizer_updates": 0
+      }
+    },
+    {
+      "id": 6,
+      "active_seconds": 1600,
+      "lease_seconds": 1800,
+      "archive_cap_bytes": 67108864,
+      "limits": {
+        "controls": 8000,
+        "physics_steps": 400000,
+        "teacher_queries": 668,
+        "teacher_nfe": 16700,
+        "fte_queries": 668,
+        "resets": 8,
+        "optimizer_updates": 0
+      }
+    }
+  ],
+  "totals": {
+    "pairs": 24,
+    "episodes": 48,
+    "scheduled_cut_roots": 8,
+    "scheduled_draws": 32,
+    "controls": 48000,
+    "physics_steps": 2400000,
+    "teacher_queries": 4040,
+    "teacher_nfe": 101000,
+    "fte_queries": 4008,
+    "active_seconds": 9600,
+    "optimizer_updates": 0
+  },
+  "min_free_bytes": 8589934592,
+  "screen": {
+    "teacher_min_successes": 12,
+    "teacher_must_have_more_paired_wins_than_losses": true,
+    "all_24_clean_pairs_required": true,
+    "all_planned_cut_rows_accounted_for": true,
+    "admit_with_envelope_refusal": false,
+    "unknown_replay": false
+  },
+  "limits": [
+    "Kaggle staging and Drive archive kept private; local receives only compact JSON.",
+    "Preselected step 120 cut on first eight FTE trajectories; no replacement when unavailable.",
+    "No developer selection from these results except registered teacher gate and exploratory mechanism review."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "records": [
+    {
+      "file": "media/teacher_ddim25_success_46039.mp4",
+      "model": "teacher_ddim25",
+      "success": true,
+      "reset_seed": 46039,
+      "source_unit": "teacher_ddim25|86192324dc02a16024590e11c89d0956fcd753545c1897848aff402de3d796f5",
+      "sampled_frames": 9,
+      "episode_steps": 84,
+      "stride_steps": 10,
+      "max_frames": 60,
+      "playback_fps": 10,
+      "meaning": "capped strided frame video; not a complete wall-clock episode",
+      "selection": "first success/failure by reset seed within each four-state E2 arm"
+    },
+    {
+      "file": "media/teacher_ddim25_failure_46003.mp4",
+      "model": "teacher_ddim25",
+      "success": false,
+      "reset_seed": 46003,
+      "source_unit": "teacher_ddim25|1208249d007021f1c744fbbb03f3f36dfff7cab6a607b0a82c36b36e9462b19e",
+      "sampled_frames": 60,
+      "episode_steps": 1000,
+      "stride_steps": 10,
+      "max_frames": 60,
+      "playback_fps": 10,
+      "meaning": "capped strided frame video; not a complete wall-clock episode",
+      "selection": "first success/failure by reset seed within each four-state E2 arm"
+    },
+    {
+      "file": "media/fte6_short_recovery_success_46003.mp4",
+      "model": "fte6_short_recovery",
+      "success": true,
+      "reset_seed": 46003,
+      "source_unit": "fte6_short_recovery|1208249d007021f1c744fbbb03f3f36dfff7cab6a607b0a82c36b36e9462b19e",
+      "sampled_frames": 57,
+      "episode_steps": 561,
+      "stride_steps": 10,
+      "max_frames": 60,
+      "playback_fps": 10,
+      "meaning": "capped strided frame video; not a complete wall-clock episode",
+      "selection": "first success/failure by reset seed within each four-state E2 arm"
+    },
+    {
+      "file": "media/fte6_short_recovery_failure_46005.mp4",
+      "model": "fte6_short_recovery",
+      "success": false,
+      "reset_seed": 46005,
+      "source_unit": "fte6_short_recovery|391ece912689d121b5745ee8596d8ea97aa7a79cf1edd203228847aa913014c2",
+      "sampled_frames": 60,
+      "episode_steps": 1000,
+      "stride_steps": 10,
+      "max_frames": 60,
+      "playback_fps": 10,
+      "meaning": "capped strided frame video; not a complete wall-clock episode",
+      "selection": "first success/failure by reset seed within each four-state E2 arm"
+    }
+  ],
+  "E2_result_sha256": "9fdb711cb5a1687b84b1604babc3fbb7e65266b81d29442557c85804e039f19c"
+}

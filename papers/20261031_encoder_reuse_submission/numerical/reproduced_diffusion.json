@@ -1,0 +1,97 @@
+{
+  "contrasts": [
+    {
+      "seed": 4301,
+      "short_success": 6,
+      "long_success": 13,
+      "valid": 148,
+      "gain": 10,
+      "loss": 3,
+      "difference_pp": 4.72972972972973,
+      "p": 0.09228515625,
+      "batch_bootstrap_95_pp": [
+        0.0,
+        9.395973154362416
+      ],
+      "holm_p": 0.09228515625
+    },
+    {
+      "seed": 4302,
+      "short_success": 4,
+      "long_success": 21,
+      "valid": 148,
+      "gain": 19,
+      "loss": 2,
+      "difference_pp": 11.486486486486488,
+      "p": 0.00022125244140625,
+      "batch_bootstrap_95_pp": [
+        5.442176870748299,
+        18.0
+      ],
+      "holm_p": 0.00066375732421875
+    },
+    {
+      "seed": 4303,
+      "short_success": 4,
+      "long_success": 18,
+      "valid": 148,
+      "gain": 16,
+      "loss": 2,
+      "difference_pp": 9.45945945945946,
+      "p": 0.001312255859375,
+      "batch_bootstrap_95_pp": [
+        4.026845637583893,
+        15.436241610738255
+      ],
+      "holm_p": 0.00262451171875
+    },
+    {
+      "seed": 4304,
+      "short_success": 5,
+      "long_success": 27,
+      "valid": 148,
+      "gain": 24,
+      "loss": 2,
+      "difference_pp": 14.864864864864865,
+      "p": 1.049041748046875e-05,
+      "batch_bootstrap_95_pp": [
+        7.4324324324324325,
+        22.14765100671141
+      ],
+      "holm_p": 4.1961669921875e-05
+    }
+  ],
+  "behavior": [
+    {
+      "updates": 1000,
+      "valid": 592,
+      "successes": 19,
+      "categories": {
+        "position_never_reached": 480,
+        "position_and_yaw_reached_at_different_times": 64,
+        "position_reached_yaw_never_reached": 29,
+        "success": 19
+      },
+      "position_ever": 112,
+      "yaw_ever": 334,
+      "failure_timeout_count": 573
+    },
+    {
+      "updates": 4000,
+      "valid": 592,
+      "successes": 79,
+      "categories": {
+        "position_never_reached": 393,
+        "position_and_yaw_reached_at_different_times": 87,
+        "success": 79,
+        "position_reached_yaw_never_reached": 33
+      },
+      "position_ever": 199,
+      "yaw_ever": 402,
+      "failure_timeout_count": 513
+    }
+  ],
+  "mean_difference_pp": 10.135135135135135,
+  "seed_difference_sd_pp": 4.237587324825851,
+  "scope": "Supplied valid summaries and 15 original consecutive ten-reset batch groups; exact paired reference tests assume independent pairs. Batch bootstrap preserves within-batch dependence and assumes batches can be resampled. No raw trace, model, pretraining or simulator reconstruction."
+}

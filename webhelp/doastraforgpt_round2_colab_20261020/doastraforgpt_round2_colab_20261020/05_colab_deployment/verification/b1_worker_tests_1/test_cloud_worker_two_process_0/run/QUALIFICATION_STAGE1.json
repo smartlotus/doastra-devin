@@ -1,0 +1,23 @@
+{
+  "status": "AWAITING_SECOND_PROCESS",
+  "basis": "CPU_FIXTURE_BASIS",
+  "identity": "58241942723e5e38aba1e845d69c64d47cc068bb5000575a313163011818d9c9",
+  "platform": {
+    "fixture": "SYNTHETIC_CPU_NOT_ACT_OR_CLOUD"
+  },
+  "first_pid": 43196,
+  "split_receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\b1_worker_tests_1\\test_cloud_worker_two_process_0\\run\\checkpoints\\g_000001_a2e049dd85de4eb0af473e129355b64b.COMMITTED.json",
+  "expected_receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\verification\\b1_worker_tests_1\\test_cloud_worker_two_process_0\\run\\checkpoints\\g_000002_a8ac69334c294d8a9317281d9f99b048.COMMITTED.json",
+  "second_metrics": {
+    "loss": 0.4400175213813782,
+    "gradient_norm": 0.6772549152374268,
+    "elapsed_s": 0.01,
+    "sampled_windows": 4
+  },
+  "elapsed": 1.8909999999996217,
+  "actual_updates": 2,
+  "profile": {
+    "fixture": true,
+    "gpu_executed": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "schema_version": "sampling-experiment-spec-v2",
+ "frozen": true,
+ "name": "A1 placement-phase arm (20260927)",
+ "arms": [
+  {
+   "name": "a1_seed879401",
+   "run_path": "runs/training/m1_a1_seed879401_20260927_001"
+  },
+  {
+   "name": "a1_seed879411",
+   "run_path": "runs/training/m1_a1_seed879411_20260927_001"
+  },
+  {
+   "name": "a1_seed879421",
+   "run_path": "runs/training/m1_a1_seed879421_20260927_001"
+  },
+  {
+   "name": "a1_seed879431",
+   "run_path": "runs/training/m1_a1_seed879431_20260927_001"
+  },
+  {
+   "name": "a1_seed879441",
+   "run_path": "runs/training/m1_a1_seed879441_20260927_001"
+  },
+  {
+   "name": "a1_seed879451",
+   "run_path": "runs/training/m1_a1_seed879451_20260927_001"
+  }
+ ],
+ "common_train_spec": {
+  "updates": 10000,
+  "max_seconds": 2700
+ },
+ "experiment_id": "a1-placement-20260927"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "doastra.public.admission.budget.observation.v1",
+  "status": "M2_R1_FROZEN_FULL_ROOT_RESERVATION_NOT_ADMISSIBLE_AT_OBSERVED_ACCOUNT_RATE",
+  "observed_at_utc": "2026-10-21T11:41:24.100419+00:00",
+  "contract_id": "1b149cea2aefb81c2e7145cc38d3406a946a8448314e72799eac4366c61089b7",
+  "original_stage_baseline": "194.8468034875377",
+  "actual_official_sample": {
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "sample_epoch": 1792582796.1477146,
+    "balance": 194.83371280745692,
+    "account_total_rate_cu_hour": 1.62
+  },
+  "production_cost_policy_on_recorded_sample": {
+    "continue_work": true,
+    "allow_root": false,
+    "reason": "WITHIN_FROZEN_BOUNDS",
+    "balance": "194.83371280745692",
+    "account_rate": "1.62",
+    "peak_drawdown": "0.01309068008078",
+    "remaining_shared_cu": "0.98690931991922",
+    "own_exact_fee": "UNKNOWN_SHARED_ACCOUNT",
+    "sample_epoch": 1792582796.1477146,
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance"
+  },
+  "policy_checked_at_recorded_sample_plus_seconds": 0.1,
+  "not_a_new_freshness_claim": true,
+  "original_stage_cap_CU": 1,
+  "required_full_root_reserve_CU": 1.441,
+  "remaining_shared_CU": 0.98690931991922,
+  "account_rate_is_not_own_CPU_fee": true,
+  "new_ticket_issued": false,
+  "new_VM_allocated": false,
+  "latest_allocation_epoch": 1792583400.0,
+  "absolute_hard_deadline": 1792595032.5427234,
+  "next_decision_owner": "R0: exact resource disposition; do not silently change frozen cap/reservation or deadline",
+  "no_artificial_concurrency_block": true
+}

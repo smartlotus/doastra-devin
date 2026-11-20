@@ -1,0 +1,35 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "recorded_at_utc": "2026-10-22T01:40:03.694355+00:00",
+  "thread_check_utc": "2026-10-22T01:39:20+00:00",
+  "thread_check_time_precision": "minute; five individual wait_threads snapshots this turn",
+  "resource_evidence": "webhelp\\doastraforgpt_round2_colab_20261020\\doastraforgpt_round2_colab_20261020\\05_colab_deployment\\observations\\OFFICIAL_ACCOUNT_1792633175751607600.json",
+  "resource_sample_epoch": 1792633173.198245,
+  "inventory": {
+    "status": "PASS",
+    "assignment_count": 0,
+    "assignments": []
+  },
+  "usage": {
+    "status": "PASS",
+    "paid_compute_units_balance": 192.40364863629543,
+    "consumption_rate_hourly": 0.0
+  },
+  "scientific_delta": {
+    "qualified_independent_data": 0,
+    "optimizer_updates": 1,
+    "optimizer_evidence": "reports/pusht_fresh_restore_20261022/attempt001/FINAL_ACCEPTANCE.json",
+    "formal_models": 0,
+    "scientific_diagnostics": 0,
+    "note": "One previously verified fresh-VM reproduction update; no new update observed by latest poll."
+  },
+  "lines": {
+    "mainline": "Fresh VM restore PASS; formal-data preparation, no new collection",
+    "B1": "attempt003 closed preallocation SSL; zero-VM diagnosis, no attempt004",
+    "B2": "34 expert diagnostics complete; blocked on student artifacts",
+    "Can": "old attempt closed; new kernelV3 mapping preparation",
+    "Smol": "shared CPU publication/probe/release PASS; training successor preparation"
+  },
+  "shared_gate_evidence": "reports/smolvla_windows_cpu_20261022/run_001/FINAL_ACCEPTANCE.json",
+  "next": "Owner-specific new bindings then exact admission; do not consume old v2 tickets."
+}

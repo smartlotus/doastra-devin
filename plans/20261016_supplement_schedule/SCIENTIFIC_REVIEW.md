@@ -1,0 +1,42 @@
+# C009 proposal: swap only the supplementary sampling stream
+
+Status: PLANNER_ACCEPTED_PENDING_WEB_REVIEW, execution disabled. Planner accepted the four-cell design and added the outcome rules below. This is a proposed bounded diagnostic, not another development or confirmation campaign. The C007 recipe remains closed. C008 demonstrated parent6101 success/control6101 failure/corrective6101 failure, and parent6102 success/control6102 success/corrective6102 failure on one exact native870 state.
+
+## Question and single intervention
+
+Do those two patterns persist when only the96-context supplementary sampling stream is changed, while each3600 parent, its original four sampling streams, optimizer state, training RNG,384 original contexts, supplementary pool,200updates and evaluation input remain fixed?
+
+C007 confounds parent/initial optimization seed and its supplementary random stream. Repeating deterministic inference of the same endpoint would not test stochasticity. This proposal fills only the four missing off-diagonal cells: parent6101 × ordinary/corrective with supplementary RNG506102 (instead of506101), and parent6102 × ordinary/corrective with506101 (instead of506102). The alternate stream is the other already registered seed, chosen before any new outcomes. No additional seed search is allowed.
+
+Within each parent, preserve its exact inherited384-context draw sequence and Python/NumPy/Torch/CUDA RNG states. Only `SupplementSamplers.supplement` initialization changes; cursor starts0 as in C007. Candidate/control share the same alternate uniform/permutation stream. The root-balanced mapping and dataset-dependent pool remain the original intervention. This tests supplementary-schedule sensitivity; it does not isolate all sources of training randomness or prove that parent seed differences are random rather than parent-specific competence.
+
+## Assets and outputs
+
+Reuse both C008 parent results and four closed C007 child results. Reuse the12-root/1005-window corrective feature pool and original replay/late/angular/coupled features without new encoder extraction, raw data acquisition or teacher calls. New heads start from the exact3600 checkpoint bytes; never continue3800 descendants. The four new3800 checkpoints are compared with the four original diagonal3800 checkpoints, not substituted into their old reports.
+
+Each new head receives exactly200 successful semantic AdamW updates (3600→3800), mixture192dense+96late+48angular+48coupled+96supplement. Same AdamW state/lr/weight decay, masked SmoothL1, labels, masks and head. Save full sampler/optimizer/global RNG checkpoints at25-update boundaries. An attempted optimizer update that cannot be reconciled to a committed checkpoint is technical unknown, never extra budget or retried seed. Existing pause mechanism may retain a known durable update boundary; no intentional pause experiment is needed.
+
+Evaluate each new endpoint exactly once on native870 via fresh world, original real two-frame history, genuine getter and unchanged strict restoration; H6 to first simultaneous15mm/5degree success or absolute1000. No new home evaluation, root/reset, feature extraction, teacher/search, perturbation or stable-hold predicate. Existing native/encoder resources and full actual action/query/restore evidence are bound. Unknown work or mismatch closes technically; no rerun to get a preferred answer.
+
+## Fixed finite budget
+
+Four heads ×200updates=800optimizer attempts, no spare attempts; four new sentinel continuations ×130controls≤520controls/26000substeps,≤88H6calls. Total activity≤1200seconds, training≤600seconds, retention≤600seconds. Up to8strict restores,8encoder loads,16backend initializations (four evaluation worlds plus four encoder worlds, with at most one aggregate normal resume allowance). Rendered pairs≤528. No new training feature computation. Logical output ceiling512MiB plus256MiB reserved atomic write and512MiB residual disk floor; no raw data or model upload. These are proposed caps for planner review, not an extension of C007/C008.
+
+## Registered decision branches
+
+The primary estimand is the candidate-minus-control retention contrast within the same parent, supplementary stream and200updates. Report continuous terminal distance(mm) and yaw(degrees), then normalized joint terminal error `g=max(distance/15mm, yaw/5degrees)` and `delta_g=g_candidate-g_control` (positive means worse candidate goal error). Report `delta_distance_mm` and `delta_yaw_deg` alongside it so one normalized component cannot hide the other. These are distances from the original joint goal at the registered first-success-or1000 stopping boundary; successful and failed policies can stop at different times, so this is not a fixed-time state treatment effect or a broad retention score. Binary first joint success and its absolute step follow the continuous result. Also show each new head versus its original same-parent/same-data C007 endpoint, and the change in the candidate-control contrast under the swapped stream. No population p-value or independent-seed uncertainty claim is supported by these two fixed streams and one state.
+
+1. Any invalid input/unknown work, hash/identity drift or budget exhaustion: close technically, preserve all completed cells and costs. A missing cell is not a policy failure. No replacement measurement or technical resampling.
+2. Each new endpoint is paired with its same-parent/same-data original endpoint. Any success flip under the alternate supplementary schedule is evidence of sensitivity to that specific sampling intervention. Do not pick the better schedule as a new method or rerun to estimate a population rate.
+3. If6101 ordinary and corrective both fail again, the common-degradation pattern persists across the two fixed supplementary streams. This supports prioritizing ordinary continuation retention calibration on that parent, without proving a universal failure or excluding other fixed-parent causes.
+4. If6102 ordinary again succeeds and corrective again fails, the intervention-associated loss persists across two fixed supplementary streams on that known state. This supports changing the corrective mixing/retention mechanism before more data or home evaluation.
+5. If6101 recovers or6102 contrast collapses/flips, retain the sensitivity result and stop this narrow diagnostic. Do not describe the original contrast as a stable corrective-data effect. Parent identity and original four-stream randomness remain unseparated; another crossed parent/sampler matrix is not automatic.
+6. No threshold changes, extra roots, home episodes, confirmation admission, novelty or effective-method claim. A restored sentinel is known-state behavior only. Outcome-dependent next interventions require a new bounded scientific decision.
+
+Interpret once after all four new heads and their four valid continuations complete. Do not change the plan between cells or stop selectively on favorable results. If any expected pattern flips with the sampling stream, classify the narrow pattern as sampling-stream sensitive and close a stable-mechanism interpretation; continuous effects and all binary outcomes remain reported. Only if A's two-arm failure and B's ordinary-success/corrective-failure persist under both streams may that qualitative local pattern be described as repeated across the two prespecified streams. This is still a local pattern rather than a complete mechanism.
+
+The three questions are answered by paired behavioral outcomes rather than loss/gradient matrices. C009 cannot explain all three broad mechanisms conclusively; its added information is whether the C008 patterns survive a single controlled supplementary schedule swap. This is the smallest new training comparison that supplies both data arms for both already observed parent-specific patterns. An even cheaper stop option is to accept C008's local patterns and directly propose a retention-preserving intervention; that would leave schedule sensitivity unresolved.
+
+## Review and next action
+
+Planner reviews this concrete question, single-variable bindings, decision branches and finite caps. The executor has not implemented training adapters, frozen executable code or launched C009. If accepted, obtain at most one targeted webpage counterevidence review, bind actual inputs/resources/code, prepare/check/freeze and execute through the existing entry. Authority remains USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016; planner/web acceptance supplies scientific scope, not human launch permission.

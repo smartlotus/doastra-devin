@@ -1,0 +1,57 @@
+{
+  "schema": "C013-control-chain-feasibility-audit-v2",
+  "status": "FROZEN_READ_ONLY_AUDIT",
+  "execution_enabled": false,
+  "run_state_mutation": false,
+  "student_cases": 24,
+  "successes": 3,
+  "failures": 21,
+  "expected_roots": [
+    2306101612,
+    2306101613,
+    2306101614,
+    2306101615,
+    2306101616,
+    2306101617
+  ],
+  "expected_models": [
+    "parent_6102",
+    "c009_corrective_6102",
+    "dose_control_6102",
+    "parent_replay_6102"
+  ],
+  "caps": {
+    "new_training_updates": 0,
+    "new_model_forwards": 0,
+    "new_physics_steps": 0,
+    "new_environment_renders": 0,
+    "new_teacher_queries": 0,
+    "new_thresholds": 0
+  },
+  "allowed_external_inputs": [
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100_leader.xml"
+  ],
+  "inputs": {
+    "plans/20261016_control_chain_v2/PROTOCOL.md": "6b3aa1856d6df9c8fb712132e31bb4a5abf8cff3be0db64f8b3d6551677b8881",
+    "reports/control_chain_20261016_v2/analyze.py": "19dbc39805a0bc39f9b8e71737ffa1bdd09f68586d2aac15ca9faf5f5e3567ef",
+    "reports/corrective_mechanism_20261016/INPUT_ROLLOUTS.csv": "87a7f2bd0495ac4c9b2b1f8260bafa76a290a10d78f5375d50a49ad42abe74af",
+    "reports/corrective_mechanism_20261016/RESULT.json": "cd5d003f85b94a4d1025f82e081f54021987d5f24e3e233e4bd057e789f050cd",
+    "reports/corrective_mechanism_20261016/OUTPUT_VERIFICATION.json": "8cec84d4075d29f0c076adb1950c8562d1f98dc87a3d9fee404731c9c36faa07",
+    "reports/corrective_mechanism_20261016/VISUALIZATION_ERRATUM.json": "e17b72433d8682d94057681c10b7741eb47f74dca6ea8cddcc939390c1ffd3b0",
+    "src/spatial/core.py": "ea1ef564059d2648794e83ce7f359583536135406715bd1975f96a8c9f91ab37",
+    "src/spatial/backend.py": "a9d7d9ee586ec6cae47e9077cfa0e912eab4c6a5fd80699ac73e281a1de5206b",
+    "src/spatial/expert.py": "e3d9a6c939afb4718739afddefc4b3afc042b1f88ed1c57fd0e88afa836b40bc",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\work\\pushT-so100\\src\\env_gym_ee.py": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\human_env.xml": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a",
+    "C:\\Users\\28389\\Desktop\\lerobot\\so101-workspace\\reference\\pushT-so100\\chernyadev mujoco_menagerie add-so-arm100 trs_so_arm100\\so_arm100_leader.xml": "8ccdc8af86e9897f84eb89b191897428e53b8632f9ea39ef853f87e4b1223a33"
+  },
+  "source_run": "runs/corrective_behavior_20261016",
+  "contact_truth": "UNKNOWN unless explicitly stored; do not infer from proximity or RGB",
+  "authorization_source": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "expected_outputs": [
+    "reports/control_chain_20261016_v2/RESULT.json"
+  ],
+  "digest": "98e22f5e232ccb969f4b25aec4a0169b0dddc3b5b10548359f256449a49d9f10"
+}

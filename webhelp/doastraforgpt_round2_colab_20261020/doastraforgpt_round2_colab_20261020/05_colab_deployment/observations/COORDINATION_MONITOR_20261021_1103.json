@@ -1,0 +1,74 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "observed_at_utc": "2026-10-21T11:04:22.904820+00:00",
+  "five_line_thread_sample_utc": "2026-10-21T11:03:18Z",
+  "resource_sample_epoch": 1792580611.6078775,
+  "resource": {
+    "active_assignments": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "balance_CU": 194.8468034875377,
+    "account_rate_CUh": 0,
+    "assignments": []
+  },
+  "threads_active": 5,
+  "worker_active_from_inventory": 0,
+  "lines": {
+    "mainline": {
+      "title": "主线",
+      "stage": "M2_TICKET_ADMITTED_PREALLOCATION_CHECK_RETRY",
+      "contract_id": "6e5228f4004a41b61f1b4a76f76f1435193396a8f751d2a0dcdf656652dc7b32",
+      "confirmed_old_qualified": 99,
+      "new32": "NOT_DISPATCHED",
+      "ticket_expiry_epoch": 1792581090.6612961,
+      "preallocation_first_failure": "Fresh usage sample rejected; raw first sample missing/cause UNKNOWN",
+      "read_only_fresh_sample_and_actual_cost_consumer": "PASS .1485s sample age",
+      "allocation_request_present": false,
+      "new_claim_present": false
+    },
+    "B1": {
+      "title": "🧩 doastraforgpt｜支线01评测与训练推进",
+      "stage": "V3_EARLY_FAILURE_RELEASED_OFFLINE_REPAIR",
+      "confirmed_success": 35,
+      "NOT_RUN": 98,
+      "registered": 133,
+      "target": 120,
+      "consumed_allocations": 3,
+      "automatic_fourth_VM": false
+    },
+    "B2": {
+      "title": "🧩 B2 父批次｜接收与诊断",
+      "stage": "CONTINUATION_PROFILE_SOURCE_ADMISSION_IN_PROGRESS",
+      "new_source_archive": "First root944001 archive fullbytes/SHA verified by timed owner statement",
+      "new_diagnostic_result": "NOT_YET_CONFIRMED",
+      "frozen_batch_roots": 34,
+      "old_cohort": 71,
+      "independent_firstroot_cohort": 1,
+      "new_VM": 0
+    },
+    "Can": {
+      "title": "支线03",
+      "stage": "C4_DEADLINE_AND_AMBIGUOUS_ALLOCATION_REPAIR",
+      "C3_LOCAL_math_make_close": "PASS_RELEASED",
+      "C4_native": "NOT_RUN"
+    },
+    "Smol": {
+      "title": "🧩 SmolVLA｜CLI 连接 Drive 并完成部署",
+      "stage": "G1_IMPLEMENTATION_TARGETED_COUNT_AND_PERSISTENCE_VERIFICATION",
+      "last_batch_checks": "2/2_PASS",
+      "new_GPU": 0,
+      "new_optimizer_updates": 0
+    }
+  },
+  "changes": [
+    "M2 unique ticket and production preflight admitted, provider capacity verified; allocation not yet observed",
+    "B2 first continuation source fullbytes/SHA accepted, profile verification underway"
+  ],
+  "user_action_required": false,
+  "concurrency_policy": "PROVIDER_QUOTA_ONLY",
+  "evidence": {
+    "M2_admission": "M2_COLLECT_ADMISSION_20261021.json",
+    "M2_preallocation": "reports/pusht_m2_collect_20261021/PREFLIGHT_REVALIDATION.json",
+    "B1_failure": "COORDINATION_HEARTBEAT_20261021_1048.json"
+  }
+}

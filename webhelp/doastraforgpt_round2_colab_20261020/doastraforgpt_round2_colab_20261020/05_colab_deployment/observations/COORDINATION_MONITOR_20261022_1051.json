@@ -1,0 +1,50 @@
+{
+  "schema": "doastra.public.monitor.v1",
+  "recorded_at_utc": "2026-10-22T02:52:03.829174+00:00",
+  "five_line_check_utc": "2026-10-22T02:52:03.829174+00:00",
+  "resource_evidence": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/observations/OFFICIAL_ACCOUNT_1792637489097351300.json",
+  "resource_sample_epoch": 1792637486.125337,
+  "inventory": {
+    "status": "PASS",
+    "assignment_count": 2,
+    "assignments": [
+      {
+        "endpoint": "gpu-a100-s-usc1f0-g480gjzkjuor",
+        "accelerator": "A100"
+      },
+      {
+        "endpoint": "gpu-t4-s-kkb-use1c1-3c4lwwslqjiih",
+        "accelerator": "T4"
+      }
+    ]
+  },
+  "usage": {
+    "status": "PASS",
+    "paid_compute_units_balance": 190.05022233003962,
+    "consumption_rate_hourly": 6.37
+  },
+  "new_confirmed_since_previous_report": {
+    "qualified_data": 0,
+    "optimizer_main": 0,
+    "optimizer_replay": 0,
+    "formal_models": 0,
+    "scientific_diagnostics": 0
+  },
+  "engineering_optimizer_cumulative": 17,
+  "worker_evidence": {
+    "B1": {
+      "path": "reports/branch1_min_train_windows_20261022/attempt_b1_windows_sdk005/OBSERVATION_5.json",
+      "observation_epoch": 1792636953.7558866,
+      "state": "RESTORE_FIXED_ENVIRONMENT",
+      "state_epoch": 1792636834.7551105
+    },
+    "pi0": {
+      "path": "reports/pi0_min_train_20261021/run_r3_001/OBSERVATION_14.json",
+      "observation_epoch": 1792636963.9354393,
+      "state": "REAL_PI0_PREFLIGHT",
+      "state_epoch": 1792636955.8517723
+    }
+  },
+  "note": "Official assignments current; worker phase samples older. Latest chats resumed with no new model/update receipts. No failure inferred from stale phase.",
+  "user_action_required": false
+}

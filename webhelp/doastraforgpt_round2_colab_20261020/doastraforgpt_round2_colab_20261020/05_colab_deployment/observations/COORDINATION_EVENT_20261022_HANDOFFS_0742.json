@@ -1,0 +1,84 @@
+{
+  "schema": "doastra.colab.handoff_and_owner_event.v1",
+  "observed_at_epoch": 1792626123.2134743,
+  "observed_at_beijing": "2026-10-22T07:42:03.213474+08:00",
+  "access_file_checks": {
+    "pusht_r5": {
+      "path": ".runtime/pusht_min_train_20261021/private/bootstrap_access.json",
+      "bytes": 450,
+      "sha256": "b7b48c0b1d84b635c6f06bb7deb46321c96f4a07323cfefdabea179931fc22f6",
+      "expiry_epoch": 1792628835.672339,
+      "valid_at_check": true,
+      "checked_at_epoch": 1792626123.2134743,
+      "token_values_logged": false
+    },
+    "b1": {
+      "path": ".runtime/drive_transport_20261021/private/short/access-b1.json",
+      "bytes": 445,
+      "sha256": "1639f80145dc443b8d26301afba76c849b8dc37ca356630a1522d7d5a2d5cf63",
+      "expiry_epoch": 1792628835.0,
+      "valid_at_check": true,
+      "checked_at_epoch": 1792626123.2134743,
+      "token_values_logged": false
+    },
+    "mx01": {
+      "path": ".runtime/drive_transport_20261021/private/short/access-mx01.json",
+      "bytes": 445,
+      "sha256": "1639f80145dc443b8d26301afba76c849b8dc37ca356630a1522d7d5a2d5cf63",
+      "expiry_epoch": 1792628835.0,
+      "valid_at_check": true,
+      "checked_at_epoch": 1792626123.2134743,
+      "token_values_logged": false
+    }
+  },
+  "receipt_hashes": {
+    "r5_access_receipt": "6a6912d011a439038f9ec915e7286926ee7d72b5a5d9279c949a3bb4d08bd591",
+    "b1_access_receipt": "7ea5cc5e4d94aa519d407950d3d09f52402446b2af327a5ea68d95b39e0a48b9",
+    "b1_drive_abi": "ac084728ca4abb255dcdbb3c88fd2f23a2c4dd84d9281efc3b6601a40068c12b",
+    "b1_credential_audit": "81cf6a17bb5df1d4aeb5e29f01c941c1ad2a5e8b98d6ef95eb55aac86e4d6034",
+    "mx_access_receipt": "b8dd905d595846755b2a9a72718e036c1847f709809e73f100317215b6981067",
+    "auth_handoff_013": "579ba82a2e974f6102a32687f2601ee5cb42e23ceb8f7b35f988de9c4201a89d",
+    "tx_bridge": "f0eff9ae9dba6eeda182dcaed1c12ead3672fc88f2cd6faba873d3619274f607",
+    "tx_bridge_verification": "8c5294b072eca8da5e372011b34c6d5aeb7977ce2066fff062ad72140a1c7112",
+    "tx_source": "4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0",
+    "mainline_attach_result": "55ffeceb1c5c2cc8d00086d0413c96ebf9a22d3c21ebc59324047d93542399c9",
+    "mainline_kernel_reconciliation": "79a557f69ad16f91ee346989ee168dbfc3932dc924084d014e95885f6a256bba",
+    "mainline_transport_recovery": "0fb71763a80b2d60c4e9a69af14ec7dfcf6c933aa04cf9ca40db2170229b75d9"
+  },
+  "pi0_default_auth_context": {
+    "token_present": false,
+    "default_token_file_present": false,
+    "remote_requests": 0,
+    "login_attempts": 0,
+    "status": "BLOCKED_EXTERNAL_UNTIL_REAL_ASSET_OR_ACCESS_EVENT"
+  },
+  "r5_owner_event": {
+    "endpoint": "gpu-t4-s-kkb-ass1c0-1tnp6wtjut9wm",
+    "notebook_uuid": "6a3ec47b-9f31-42a7-b1dd-9a4704ac21ca",
+    "same_endpoint_attach_status": "EXISTING_KERNEL_ATTACH_FAILED",
+    "attach_error_type": "WebSocketConnectionClosedException",
+    "new_assign_calls": 0,
+    "new_kernel_POST_calls": 0,
+    "kernels_observation_epoch": 1792625708.7329917,
+    "kernels": [
+      {
+        "id": "3d3bf2d1-a0b6-44f0-b82d-833f681ed497",
+        "execution_state": "starting",
+        "connections": 0
+      },
+      {
+        "id": "08144c1f-91b1-4e48-9d98-5caf3fb41be6",
+        "execution_state": "starting",
+        "connections": 0
+      },
+      {
+        "id": "60c08bd6-fb97-4c3a-9a6e-d5a05d82eeba",
+        "execution_state": "starting",
+        "connections": 0
+      }
+    ],
+    "remote_job_root_HTTP": 404,
+    "worker_compute_receipt": false,
+    "interpretation": "existing endpoint remains owner-controlled; remote kernel start/attach is not verified; no training dispatch evidence"
+  }
+}

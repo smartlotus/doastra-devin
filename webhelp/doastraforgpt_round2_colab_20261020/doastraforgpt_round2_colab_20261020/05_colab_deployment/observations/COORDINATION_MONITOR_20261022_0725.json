@@ -1,0 +1,52 @@
+{
+  "observed_at_utc": "2026-10-21T23:25:02.449011+00:00",
+  "beijing_time": "2026-10-22T07:25:02.449011+08:00",
+  "five_line_sample_completed_at_utc": "2026-10-21T23:20:15+00:00",
+  "latest_owner_event_sampled_at_utc": "2026-10-21T23:24:26+00:00",
+  "resource_sample_epoch": 1792622391.8825226,
+  "resource_sample_beijing": "2026-10-22T06:39:51.882522+08:00",
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "assignments_at_sample": 0,
+    "balance_CU": 192.78701684262612,
+    "account_total_rate_CUh": 0.0,
+    "sample_age_at_report_minutes": 45,
+    "current_inventory": "UNKNOWN_AFTER_SAMPLE",
+    "own_fee": "UNKNOWN_SHARED_ACCOUNT"
+  },
+  "tickets": {
+    "PUSHT_MIN_TRAIN_R5_T4_20261022_001": {
+      "sha256": "36699a1af86ef39e2cbc0fcc88de3f3a4eb30f9ed39b226173e2e3342740bd99",
+      "status": "SIGNED_WAITING_FRESH_ACCESS_ONLY_NO_ASSIGNMENT",
+      "contract_id": "380922116ff1818d17fdf2db79d2c105cd5c77de501f1fc68dbf710c509c7e44"
+    },
+    "CAN_MIN_PATH_DIAG_R4_CPU_20261022_002": {
+      "status": "CONSUMER_FROZEN_PASS_PREALLOCATION_CREDENTIAL_EXPORT_TIMEOUT",
+      "allocation_request": false,
+      "assign_call": false,
+      "ticket_consumed": false
+    },
+    "B1_MIN_TRAIN_OBSERVE_V3_T4_20261022_001": {
+      "status": "SUPERSEDED_PREALLOCATION_HOST_CONTROLLER_REVISION_REQUIRED_DO_NOT_CONSUME",
+      "ticket_consumed": false,
+      "assignment": false
+    }
+  },
+  "five_lines": {
+    "mainline": "R5 local source/proof hashes verified; ticket issued; waiting fresh scope access. R5 actual Contents/WSS remains unqualified; no assignment. Closed R4 503 not replayed.",
+    "B1": "V3 source consumer passed but WSL auth refresh fallback EOFError before POST; ticket 3ff unconsumed and superseded by R0 E-WIN-B1-CONSUMER-01. No allocation/update.",
+    "B2": "blocked awaiting real B1 student trajectory.",
+    "Can": "R4-002 frozen consumer PASS, preallocation access-export timeout 125s + stderr decode error; no allocation request/POST. Ticket unconsumed.",
+    "Smol": "R2C closed/no worker. R0 authorized one CPU publication diagnostic; owner package is READY_BLOCKED_CONTROL_ROUTE after preflight; no ticket or assignment."
+  },
+  "maintenance": {
+    "L": "Windows official GET binding/local boundary only; WSL Google HTTPS request failed ConnectionError 15.4s; not a full runtime controller.",
+    "S": "Mainline scope access-only preparation in progress; no credential values written to public log.",
+    "E": "R0 authorized B1-specific Windows consumer only, local implementation; no paid runtime. No generic controller."
+  }
+}

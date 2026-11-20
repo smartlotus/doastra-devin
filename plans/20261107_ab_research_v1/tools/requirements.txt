@@ -1,0 +1,3 @@
+# Only check_contract.py needs a third-party package.
+# Use the project's already approved environment; do not upgrade a frozen runtime.
+jsonschema>=4.18,<5

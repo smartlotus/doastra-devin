@@ -1,0 +1,144 @@
+{
+  "status": "PARTIAL_RELEVANT_L1_SOURCE_CLOSURE",
+  "generated_local": "2026-10-15",
+  "sources": [
+    {
+      "path": "runs/recovery_learning_20261012/evaluation",
+      "result_status": "COMPLETE",
+      "result_rows": 12,
+      "manifest_present": false,
+      "pipeline_state_present": false,
+      "reset_seeds": [
+        "20292018",
+        "20300005",
+        "20300014"
+      ],
+      "state_ids": [
+        "candidate_6101|20300014|cut600",
+        "candidate_6102|20300005|cut600",
+        "retention_coupled"
+      ],
+      "interpretation": "Historical N33/development evaluation; reset/state usage is real evidence but source manifest is absent."
+    },
+    {
+      "path": "runs/initial_block_20261012/evaluation",
+      "result_status": "COMPLETE",
+      "result_rows": 4,
+      "manifest_present": false,
+      "pipeline_state_present": false,
+      "reset_seeds": [
+        "20292005",
+        "20292018"
+      ],
+      "state_ids": [
+        "angular_6101",
+        "angular_6102"
+      ],
+      "interpretation": "Historical retention/angular development evaluation; source manifest is absent."
+    },
+    {
+      "path": "runs/teacher_state_effect_20261014_r6",
+      "result_status": "PASS_Q1_TEACHER_REPLAY",
+      "result_rows": 0,
+      "manifest_present": true,
+      "pipeline_state_present": true,
+      "reset_seed_bound_by_contract": "20300005",
+      "interpretation": "Known-state teacher replay; no new reset IDs."
+    },
+    {
+      "path": "runs/teacher_state_effect_q2_20261014_r3",
+      "result_status": "COMPLETE",
+      "result_rows": 4,
+      "manifest_present": true,
+      "pipeline_state_present": true,
+      "reset_seed_bound_by_contract": "20300005",
+      "interpretation": "Known-state Q2 student branches; no new reset IDs."
+    },
+    {
+      "path": "runs/student636_teacher_20261015",
+      "result_status": "COMPLETE",
+      "result_rows": 2,
+      "manifest_present": true,
+      "pipeline_state_present": true,
+      "reset_seed_bound_by_state": "20300005",
+      "interpretation": "Known student636 teacher continuation; no new reset IDs."
+    },
+    {
+      "path": "runs/student636_targeted_correction_20261015",
+      "result_status": "COMPLETE",
+      "result_rows": 12,
+      "manifest_present": true,
+      "pipeline_state_present": true,
+      "reset_seeds": [
+        "20292018",
+        "20300005"
+      ],
+      "interpretation": "Known development evaluation; 20300005 inputs entered targeted training; 20292018 retention state."
+    }
+  ],
+  "source_hashes": {
+    "runs/recovery_learning_20261012/evaluation/RESULT.json": "954891f84a7c13078d251e7b88bdeb3d0399300420dc84eff01df3c35f55bfef",
+    "runs/initial_block_20261012/evaluation/RESULT.json": "6d0edaaad5df83075c9ac56fe2411d65f4ac75c7b672d2d4ade936fc91bf95fb",
+    "plans/20261015_student636_targeted_correction/CONTRACT_FROZEN.json": "6dc506eeda255cc9ce738bb9fc701fb3bc611de478f99a50b0be954708b50ffd"
+  },
+  "limits": [
+    "The two historical evaluation roots have no MANIFEST.json or PIPELINE_STATE.json, so RESULT.json alone cannot certify complete reset/state provenance.",
+    "Binary, external and runtime sources remain unresolved.",
+    "No new reset, simulation, forward, training, teacher query or evaluation was run.",
+    "Parent PIPELINE_STATE and RUNTIME_SOURCE_IDENTITY bind result/code provenance for the listed historical runs, but absence of evaluation-level MANIFEST leaves reset/state semantic and physical identity unresolved."
+  ],
+  "next_gate": "Classify the 105 observed historical identities with authoritative manifests/state mappings; do not select a confirmation pool from any observed or unresolved source.",
+  "runtime_and_pipeline_bindings": [
+    {
+      "run": "runs/recovery_learning_20261012",
+      "pipeline_state_status": "COMPLETE",
+      "pipeline_result_sha256": "954891f84a7c13078d251e7b88bdeb3d0399300420dc84eff01df3c35f55bfef",
+      "actual_result_sha256": "954891f84a7c13078d251e7b88bdeb3d0399300420dc84eff01df3c35f55bfef",
+      "result_hash_matches_pipeline": true,
+      "runtime_identity_file": "runs/recovery_learning_20261012/RUNTIME_SOURCE_IDENTITY.json",
+      "runtime_identity_entries": 25,
+      "evaluation_manifest_present": false,
+      "contract_digest": "d22717cc23eed98c1bc21019e3309e791f94aee44339ebe64a1d7d32d51983ae"
+    },
+    {
+      "run": "runs/initial_block_20261012",
+      "pipeline_state_status": "COMPLETE",
+      "pipeline_result_sha256": "6d0edaaad5df83075c9ac56fe2411d65f4ac75c7b672d2d4ade936fc91bf95fb",
+      "actual_result_sha256": "6d0edaaad5df83075c9ac56fe2411d65f4ac75c7b672d2d4ade936fc91bf95fb",
+      "result_hash_matches_pipeline": true,
+      "runtime_identity_file": "runs/initial_block_20261012/RUNTIME_SOURCE_IDENTITY.json",
+      "runtime_identity_entries": 25,
+      "evaluation_manifest_present": false,
+      "contract_digest": "355470aa127e6b795d97ced134ce22a64aeb4d8e52163c5bde71f6431b900856"
+    },
+    {
+      "run": "runs/angular_supervision_20261012",
+      "pipeline_state_status": "COMPLETE",
+      "pipeline_result_sha256": "5781db209a8354f27e61f1ec1a3e71f037b721a6c3c1de9e7da733600e4f7631",
+      "actual_result_sha256": "5781db209a8354f27e61f1ec1a3e71f037b721a6c3c1de9e7da733600e4f7631",
+      "result_hash_matches_pipeline": true,
+      "runtime_identity_file": "runs/angular_supervision_20261012/RUNTIME_SOURCE_IDENTITY.json",
+      "runtime_identity_entries": 25,
+      "evaluation_manifest_present": false,
+      "contract_digest": "b5a9c6a3a711c91c9f53f16fc46a62dfb31d2bea095046f39995a921096debeb"
+    },
+    {
+      "run": "runs/banked_rotation_20261012",
+      "pipeline_state_status": "COMPLETE",
+      "pipeline_result_sha256": "34141a0aa5029d32a8526f0722a289d7a137c6df52ff2ebb40a31dd73d3242d3",
+      "actual_result_sha256": "34141a0aa5029d32a8526f0722a289d7a137c6df52ff2ebb40a31dd73d3242d3",
+      "result_hash_matches_pipeline": true,
+      "runtime_identity_file": "runs/banked_rotation_20261012/RUNTIME_SOURCE_IDENTITY.json",
+      "runtime_identity_entries": 25,
+      "evaluation_manifest_present": false,
+      "contract_digest": "e818178f8c438575456af457655e7ee1b1d957bda002e0ac5a7dc4bc1a99b890"
+    }
+  ],
+  "historical_result_scan": {
+    "path": "plans/20261015_student636_targeted_correction/L1_20261012_RESULT_HISTORY_SCAN_20261015.json",
+    "run_count": 15,
+    "distinct_reset_seeds": 105,
+    "status": "PARTIAL_RESULT_HISTORY_EXCLUSION_SCAN",
+    "use": "all observed identities remain ineligible until semantic/source closure"
+  }
+}

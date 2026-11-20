@@ -1,0 +1,265 @@
+{
+  "thread_snapshots": {
+    "01a1425a-d16e-7612-a366-4d9ce6d6d060": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "f3823d03-86c8-4866-afc8-c87380b5747d:29",
+          "revision": 29,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d89-d393-7403-acf3-65f4e96b21f4",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792570676,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_04c9eb0d94fb4a5d016ad879c0a2d881939118ad1320181caf",
+          "latestAssistantMessage": {
+            "id": "msg_04c9eb0d94fb4a5d016ad879c0a2d881939118ad1320181caf",
+            "turnId": "01a15d89-d393-7403-acf3-65f4e96b21f4",
+            "phase": "commentary",
+            "text": "总调度已采纳 M1 结论，并派发 M2 准备。我会在 0 VM、最多 60 CPU 秒的范围内，准备与原生产读取路径一致的新资格契约和原 32 个登记 root 的有限采集合同；保留旧失败，保持教师逻辑不变，现在不采集、不训练。"
+          },
+          "latestToolMarkerId": "exec-383757e1-58ab-4565-b42e-4a548feb9147",
+          "latestToolMarker": {
+            "id": "exec-383757e1-58ab-4565-b42e-4a548feb9147",
+            "turnId": "01a15d89-d393-7403-acf3-65f4e96b21f4",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a11e67-45f2-75d1-ac54-8e365ce67942": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "d5e70565-8a8d-43c5-9fed-2d608631ae6e:43",
+          "revision": 43,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d9d-165f-78b1-8846-166655a0740a",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792571938,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad87a265ce4819e97d573bdaf75e9d9",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad87a265ce4819e97d573bdaf75e9d9",
+            "turnId": "01a15d9d-165f-78b1-8846-166655a0740a",
+            "phase": "commentary",
+            "text": "已收到 B1-2 的具体范围授权。我会完成串行采集、逐条归档读回和租期控制，再按公共端实际票据自动执行；已成功的 944000 保持封存，技术异常或预算到限就停止并释放。"
+          },
+          "latestToolMarkerId": "exec-78562ad4-ea5c-46c8-af3f-a6841a220685",
+          "latestToolMarker": {
+            "id": "exec-78562ad4-ea5c-46c8-af3f-a6841a220685",
+            "turnId": "01a15d9d-165f-78b1-8846-166655a0740a",
+            "type": "fileChange",
+            "name": "fileChange",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "a99e3568-ef36-4040-b041-a9339bac5660:19",
+          "revision": 19,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d9b-f1e1-76d3-8c71-b3130bc98986",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792571863,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0259d44b30433bbf016ad87ab14c7081909d1bbd82cd4af932",
+          "latestAssistantMessage": {
+            "id": "msg_0259d44b30433bbf016ad87ab14c7081909d1bbd82cd4af932",
+            "turnId": "01a15d9b-f1e1-76d3-8c71-b3130bc98986",
+            "phase": "commentary",
+            "text": "公共端确认目前没有可直接复用的 B2 900 秒入口；总调度已指定由本聊天负责这一次 CPU 生命周期。我会在本线目录补薄适配，复用官方 CLI 和公共存储组件，先完成必要验收，再交公共端审票排槽。"
+          },
+          "latestToolMarkerId": "exec-ded202b5-d9a5-4523-bf76-a8a63ed5eb46",
+          "latestToolMarker": {
+            "id": "exec-ded202b5-d9a5-4523-bf76-a8a63ed5eb46",
+            "turnId": "01a15d9b-f1e1-76d3-8c71-b3130bc98986",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a15680-b37d-7193-9190-f5410765f9a7": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "6cb3d297-6afa-417d-a181-37c325e2cb8e:11",
+          "revision": 11,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d91-e815-76a1-b75b-dedc301273ac",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792571205,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0a0f7f6f308b1edb016ad87ae1b9788196bddf3e20743ef9a1",
+          "latestAssistantMessage": {
+            "id": "msg_0a0f7f6f308b1edb016ad87ae1b9788196bddf3e20743ef9a1",
+            "turnId": "01a15d91-e815-76a1-b75b-dedc301273ac",
+            "phase": "commentary",
+            "text": "已确认崩溃处实际调用的是 mat2quat：函数内部会把旋转矩阵转为 float32，再求特征向量；原装饰器启用冷 JIT 和缓存。C2 将保留该函数正文、装饰器参数和固定输入，并从 /proc/self/maps 核验 OSMesa 是否真正加载，避免把“没有显式导入”误当成“没有加载”。目前尚未租用新机器。"
+          },
+          "latestToolMarkerId": "exec-f7756456-d235-4847-9d4f-a32d740232c6",
+          "latestToolMarker": {
+            "id": "exec-f7756456-d235-4847-9d4f-a32d740232c6",
+            "turnId": "01a15d91-e815-76a1-b75b-dedc301273ac",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "01a14c8a-1adb-77c2-b608-bcc0d219a0a9": {
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "54bebcc9-a81b-4570-b0e1-9af2838a1c86:8",
+          "revision": 8,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15d97-2257-70e2-821c-533f3d56f944",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792571548,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0ed116e3dcf5b52e016ad87aec0b5081a39d27a49edb95c35c",
+          "latestAssistantMessage": {
+            "id": "msg_0ed116e3dcf5b52e016ad87aec0b5081a39d27a49edb95c35c",
+            "turnId": "01a15d97-2257-70e2-821c-533f3d56f944",
+            "phase": "commentary",
+            "text": "当前正在离线恢复固定依赖，尚未开始数据 batch 检查。租期和费用控制器正常；账户余额较分配起点下降约 0.0057 CU，这只是账户级观测，暂不能作为本实例的精确费用。"
+          },
+          "latestToolMarkerId": "exec-d14078b2-8bfd-456a-bac2-5f627d7ed33e",
+          "latestToolMarker": {
+            "id": "exec-d14078b2-8bfd-456a-bac2-5f627d7ed33e",
+            "turnId": "01a15d97-2257-70e2-821c-533f3d56f944",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  },
+  "sessions": {
+    "chunk_id": "036ba7",
+    "wall_time_seconds": 6.0668031,
+    "exit_code": 0,
+    "original_token_count": 22,
+    "output": "[?] m-s-kkb-use5c2-3wegp9dr6gvh | Hardware: CPU | Shape: Standard | Variant: DEFAULT\n"
+  },
+  "usage": {
+    "chunk_id": "b9b1bb",
+    "wall_time_seconds": 6.2248565,
+    "exit_code": 0,
+    "original_token_count": 20,
+    "output": "Current balance: 194.91 compute units\nUsage rate: 0.08/hr\nActive assignments: 1\n"
+  },
+  "schema": "doastra.coordination.monitor.v1",
+  "observed_at_utc": "2026-10-21T08:44:02.690098+00:00",
+  "check_started_at_utc": "2026-10-21T08:42:28.912Z",
+  "status": "ACTUAL_OFFICIAL_ACCOUNT_FIVE_THREAD_SNAPSHOT",
+  "colab": {
+    "active_assignments": 1,
+    "cpu": 1,
+    "gpu": 0,
+    "account_balance_cu": 194.91,
+    "account_rate_cu_per_hour": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-use5c2-3wegp9dr6gvh",
+        "hardware": "CPU Standard",
+        "owner": "SmolVLA S1",
+        "phase": "Pinned dependency restore per current owner; actual batch/environment acceptance pending"
+      }
+    ]
+  },
+  "Smol_controller": {
+    "pid": 35344,
+    "expected_created_epoch": 1792571613.7410984,
+    "current_CIM_pid_and_creation_match": true,
+    "latest_guard_epoch": 1792572130.059274,
+    "consecutive_failures": 0,
+    "release": false,
+    "independent_cloud_release": false
+  },
+  "actions": "Read-only five owner snapshots, official account inventory/usage, current dispatch and exact local controller. No new ticket/allocation/messages/source edits.",
+  "next": "Current owners independently preparing M2/B1-2/B2new900/C2; none delivered final ready execution package this check. S1 active guarded deployment, no duplicate controller.",
+  "new_scientific_result": false,
+  "user_action": "NONE"
+}

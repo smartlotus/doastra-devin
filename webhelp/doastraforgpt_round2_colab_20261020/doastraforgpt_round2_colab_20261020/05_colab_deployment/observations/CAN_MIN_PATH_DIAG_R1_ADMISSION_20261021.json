@@ -1,0 +1,48 @@
+{
+  "schema": "doastra.public.admission.event.v2",
+  "observed_at_utc": "2026-10-21T15:01:39.760890+00:00",
+  "status": "EXACT_NEW_NO_USER_CAP_TICKET_ISSUED_NOT_ALLOCATION",
+  "task_id": "CAN-MIN-PATH-DIAG-R1",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_MIN_PATH_DIAG_R1_CPU_20261021_001.json",
+  "ticket_sha256": "71917a9493bf45919f1fb035ba8e4c66975533683747b5a3a56bc915166f5b73",
+  "candidate_sha256": "ba5f438649a561b44c5c846c2650471c0369b5913c6d94b3747447a480f0cac6",
+  "archive": {
+    "path": ".runtime/can_min_path_diag_v1_FINAL_CREDENTIAL_SOURCE.tar.gz",
+    "bytes": 47680,
+    "members": 19,
+    "sha256": "2e659ffa32f9527b2a7fb7e0968cd2a3596618f75d1ee3f9e074ebcbded5f5f4"
+  },
+  "actual_inventory": {
+    "sample_epoch": 1792594723.90327,
+    "balance_CU": 193.45405399384006,
+    "account_rate_CUh": 0.08,
+    "assignments": [
+      {
+        "endpoint": "m-s-kkb-usw4a2-25d5j4fmlgugh",
+        "accelerator": "Accelerator.NONE",
+        "shape": "Shape.STANDARD"
+      }
+    ]
+  },
+  "policy_mode": "NO_USER_TIME_OR_CU_CAPS_PARALLEL_MINIMAL_LOOPS",
+  "user_CU_cap": "NO_USER_CAP",
+  "user_time_cap": "NO_USER_CAP",
+  "provider_lease_expiry": "NOT_EXPOSED_BY_INSTALLED_SDK",
+  "scope": {
+    "reset_recipes": 4,
+    "controls": 1,
+    "physics": 25,
+    "render": 0,
+    "neural_optimizer": 0,
+    "signature_seed_and_callcaps_unchanged": true,
+    "scope_pass_not_training_pass": true
+  },
+  "refs_sha256": {
+    "FINAL_PREPARATION.json": "1f6fe58a6cce03553ef5303ba7511ad8492ea14926dcde76d0078b5b7d7050cf",
+    "CREDENTIAL_CONTROL_VERIFICATION.json": "5eb5c62ee9dcbcb257bb910236dfe234452d9eb01656826f950fd97e1dfd22d2",
+    "POLICY_ENTRY_VERIFICATION.json": "d8fe9be34b9c960a2372e6b352f5f8f8ddd574c5ee6811dac4bee1cbb64bdb6d",
+    "RESOURCE_TICKET_ABI.json": "842322e73b1103dc52cc18197c14435b9bd2296c7b21ded5fd49908299097725"
+  },
+  "canonical_public_dependency_restored_before_admission": true,
+  "old_UNKNOWN_endpoint_untouched": true
+}

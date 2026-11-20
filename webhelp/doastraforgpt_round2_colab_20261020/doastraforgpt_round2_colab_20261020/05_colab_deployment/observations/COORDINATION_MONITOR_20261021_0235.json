@@ -1,0 +1,291 @@
+{
+  "status": "B2_ACTUAL71_DIAGNOSTIC_COMMITTED_OTHER_OWNERS_REPAIRING_NO_VM",
+  "observed_at_utc": "2026-10-21T02:40:34+00:00",
+  "check_started_at_utc": "2026-10-21T02:35:16.535Z",
+  "thread_snapshots": [
+    {
+      "thread_id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "f4a3357d-9896-4115-bb79-df5766d0f845:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a1425a-d16e-7612-a366-4d9ce6d6d060",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c52-bbee-7080-b2a0-2ec136c6176d",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792550288,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_096775a1973ac00f016ad8259a37108190bc2842ab4c433aca",
+          "latestAssistantMessage": {
+            "id": "msg_096775a1973ac00f016ad8259a37108190bc2842ab4c433aca",
+            "turnId": "01a15c52-bbee-7080-b2a0-2ec136c6176d",
+            "phase": "commentary",
+            "text": "上一轮已完成离线机制核查和网页审议。这一轮继续把最小技术复现做成可审查的代码与有限合同；云端分配授权未增加，先完成离线准备和验证。"
+          },
+          "latestToolMarkerId": "exec-2da79027-0b5a-454f-b04b-09d83e9b12ae",
+          "latestToolMarker": {
+            "id": "exec-2da79027-0b5a-454f-b04b-09d83e9b12ae",
+            "turnId": "01a15c52-bbee-7080-b2a0-2ec136c6176d",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "27af2121-07c1-48bb-87bd-d3286fcc30c9:6",
+          "revision": 6,
+          "changed": true,
+          "thread": {
+            "id": "01a11e67-45f2-75d1-ac54-8e365ce67942",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c49-9de8-77f2-a78c-3b0956accbdc",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792549690,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_02c0b252b5372229016ad8250c5730819ebeb0c1aaf1719307",
+          "latestAssistantMessage": {
+            "id": "msg_02c0b252b5372229016ad8250c5730819ebeb0c1aaf1719307",
+            "turnId": "01a15c49-9de8-77f2-a78c-3b0956accbdc",
+            "phase": "commentary",
+            "text": "已核对到用户的新接续指令，并重新读取科研规范和新版 doastra-colab。本轮会先补上独立监督、退出记录和有限重试，再验证哪些情况能自动接续；只有资格通过后，才冻结新的缺19条采集范围，旧 V1/V2 和 UNKNOWN 尝试保持关闭。"
+          },
+          "latestToolMarkerId": "exec-af9be36b-14a6-4624-8e57-f807c68563fc",
+          "latestToolMarker": {
+            "id": "exec-af9be36b-14a6-4624-8e57-f807c68563fc",
+            "turnId": "01a15c49-9de8-77f2-a78c-3b0956accbdc",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5c5bff87-3266-44e7-8c15-6893c6a91bca:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c28-d72a-79a3-a591-266cf6e82cf6",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547542,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0115aa0597853035016ad822c9f0b0819a81544add6cc754a8",
+          "latestAssistantMessage": {
+            "id": "msg_0115aa0597853035016ad822c9f0b0819a81544add6cc754a8",
+            "turnId": "01a15c28-d72a-79a3-a591-266cf6e82cf6",
+            "phase": "commentary",
+            "text": "本地71条诊断已完成；网页复查出现“无法加载对话”，尚未返回审议结论。我会只刷新同一对话恢复读取，保留已发送记录，不重复发送任务。"
+          },
+          "latestToolMarkerId": "exec-c654bbf2-be72-4091-8811-6389f6ae26bc",
+          "latestToolMarker": {
+            "id": "exec-c654bbf2-be72-4091-8811-6389f6ae26bc",
+            "turnId": "01a15c28-d72a-79a3-a591-266cf6e82cf6",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "failed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a15680-b37d-7193-9190-f5410765f9a7",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "12d0df06-b68e-4fb1-ae3e-60183d33ddda:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a15680-b37d-7193-9190-f5410765f9a7",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c29-1716-7021-8f43-90557515a1ae",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547559,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_06135d5dd1dfa913016ad82342caf4819d85c3492c345300de",
+          "latestAssistantMessage": {
+            "id": "msg_06135d5dd1dfa913016ad82342caf4819d85c3492c345300de",
+            "turnId": "01a15c29-1716-7021-8f43-90557515a1ae",
+            "phase": "commentary",
+            "text": "14 个校准条件将采用同一套确定性重置流程：复用已有模型和数据对象，重新初始化控制器，再注入固定工程状态。代码会比较积分状态、控制器、夹爪、观察缓存、随机数及模型内容的签名；起点不一致就停止。这个方案尚待真实原生验收，不会把连续累积动作当成独立校准。"
+          },
+          "latestToolMarkerId": "exec-76a3af24-6c63-4d35-a4a5-d7f7ab219831",
+          "latestToolMarker": {
+            "id": "exec-76a3af24-6c63-4d35-a4a5-d7f7ab219831",
+            "turnId": "01a15c29-1716-7021-8f43-90557515a1ae",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "thread_id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+      "timedOut": true,
+      "wake": null,
+      "polls": [
+        {
+          "schemaVersion": 1,
+          "cursor": "5c828f7c-5b7b-4718-9259-1ed2d150fc48:2",
+          "revision": 2,
+          "changed": true,
+          "thread": {
+            "id": "01a14c8a-1adb-77c2-b608-bcc0d219a0a9",
+            "hostId": "local",
+            "status": {
+              "type": "active",
+              "activeFlags": []
+            }
+          },
+          "latestTurn": {
+            "id": "01a15c29-e0a5-72a1-b39f-ea933d77de8c",
+            "status": "inProgress",
+            "error": null,
+            "startedAt": 1792547610,
+            "completedAt": null,
+            "durationMs": null
+          },
+          "latestAssistantMessageId": "msg_0ed116e3dcf5b52e016ad821ba35f481a38c1fd1fa3bb8ec50",
+          "latestAssistantMessage": {
+            "id": "msg_0ed116e3dcf5b52e016ad821ba35f481a38c1fd1fa3bb8ec50",
+            "turnId": "01a15c29-e0a5-72a1-b39f-ea933d77de8c",
+            "phase": "commentary",
+            "text": "网页复核已完成，发现了几处具体控制缺陷：干净暂停会被误报为失败，终态文件可能早于 Drive 收尾发布，费用凭据过期时也可能挡住保存。我会先修正这些问题，并补上回合中途的轨迹分段保存；训练配方、250 次晋级门和资源上限不变。"
+          },
+          "latestToolMarkerId": "exec-98bab47e-ee96-4a00-9afc-1c15f4af1c4d",
+          "latestToolMarker": {
+            "id": "exec-98bab47e-ee96-4a00-9afc-1c15f4af1c4d",
+            "turnId": "01a15c29-e0a5-72a1-b39f-ea933d77de8c",
+            "type": "commandExecution",
+            "name": "commandExecution",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "colab": {
+    "active_assignments": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "source": "Actual read-only Colab_Round2.ps1 sessions: no active sessions"
+  },
+  "b2": {
+    "receive": "reports/branch2_parent_r2/receive_run_20261021/ACTUAL_RECEIVE_RESULT.json",
+    "summary": "reports/branch2_parent_r2/receive_run_20261021/ACTUAL_STAGE_SUMMARY.json",
+    "commit": "reports/branch2_parent_r2/processed/batch_0001/COMMITTED.json",
+    "status": "ACTUAL_71_PARENT_DIAGNOSTIC_VERIFIED",
+    "admitted": 71,
+    "full_place": 71,
+    "historical_lift": 71,
+    "stable_lift5": 0,
+    "max_lift_streak": 3,
+    "scientific_scope": "Conditional on71 complete expert demonstrations, no student evaluation; full120 not admitted; independent stable-hold pool not established",
+    "original_attempts": 100,
+    "source_UNKNOWN": 2,
+    "source_NOT_RUN": 27,
+    "training_updates": 0,
+    "owner_active_on_web_review": true,
+    "web_failure": "Owner handling same original conversation load failure without duplicate send",
+    "committed_output_hashes_readback_verified_by_monitor": true
+  },
+  "b1": {
+    "owner_active": true,
+    "current_work": "Original owner accepted direct continuation: independent supervision/exit records/bounded retry engineering before distinct missing19 acquisition contract",
+    "old_versions_closed": true,
+    "old_roots_no_replay": true,
+    "qualified_data": 101,
+    "required_data": 120,
+    "new_native_restarted_by_monitor": false
+  },
+  "mainline": {
+    "owner_active": true,
+    "current_work": "Finite technical reproduction offline source/contract preparation after compatibility failure; no new cloud allocation authorized",
+    "old_version_closed": true
+  },
+  "can": {
+    "owner_active": true,
+    "current_work": "Preparing deterministic reset/counter/image/control calibration contract; actual native qualification pending"
+  },
+  "smolvla": {
+    "owner_active": true,
+    "cloud_launch_authorized": true,
+    "scope": "Web review identified clean-pause/terminal-before-Drive/stale-fee-saving defects; original owner correcting controls and trajectory segments, training recipe/stage gates/resource cap unchanged",
+    "gpu_confirmed": false,
+    "formal_updates_confirmed": false,
+    "source_index": "reports/smolvla_colab_pilot_20261021/CURRENT_HANDOFF.md"
+  },
+  "actions": {
+    "messages": 0,
+    "vm_allocations": 0,
+    "worker_controls": 0,
+    "new_observers": 0,
+    "source_edits": 0
+  },
+  "next": "Allow active owners to finish current fixes/review; do not duplicate receive processing, replay old UNKNOWN, or allocate GPU on their behalf.",
+  "evidence_sha256": {
+    "reports/branch2_parent_r2/receive_run_20261021/ACTUAL_RECEIVE_RESULT.json": "d396c405946e684fc226d3a055f0707a385fdd3845be7f95b4f3df97307c902a",
+    "reports/branch2_parent_r2/receive_run_20261021/ACTUAL_STAGE_SUMMARY.json": "86e64d798a3d81b8dc8ebbeb9f48955487507770a528089b2bff378d75cbcb0a",
+    "reports/branch2_parent_r2/processed/batch_0001/COMMITTED.json": "cc05806ac6b3dab7a7b6cb35708b7d5d05f019f03b5d0d7b47c190843bb400f2"
+  }
+}

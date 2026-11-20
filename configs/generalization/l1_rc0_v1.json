@@ -1,0 +1,172 @@
+{
+ "schema": "l1-rc0-executable-v1",
+ "protocol": "L1_RC0_FRAME_PILOT_V1",
+ "protocol_id": "L1_RC0_FRAME_PILOT_V1",
+ "parent_protocol_id": "L1_MODEL_MASTER_20260929_V1_EVIDENCE_GATED",
+ "decision_version": "V1_EVIDENCE_GATED",
+ "status": "EXECUTABLE_BOUND_NO_LAUNCH",
+ "execution_enabled": false,
+ "research_track": "L1 long-term track; RC0 reference-frame baseline (plan \u00a75.1/\u00a76)",
+ "question": "Under equal information, data, capacity and budget, does EE-anchored relative action parameterization outperform absolute XY on the four joint-shift conditions while preserving home? It tests whether action parameterization deserves further research investment; it does not presuppose spatial equivariance.",
+ "primary_estimand": {
+  "dG_k": "per optimizer seed k: equal-weight mean over the 4 shifted conditions of (p_EE_REL,k,c - p_ABS,k,c), rates over eligible attempted resets",
+  "primary": "equal-weight mean of the two dG_k",
+  "home_guard_dH_k": "p_EE_REL,k,home - p_ABS,k,home",
+  "home_guard": "equal-weight mean of the two dH_k",
+  "pooling_rule": "per model per condition first, then equal weight; shifted pooling and full-matrix pooling must stay separate fields (r1 lesson)"
+ },
+ "success_predicate": {
+  "max_dxy_m": 0.015,
+  "max_yaw_error_deg": 5.0,
+  "max_steps": 1000,
+  "note": "registered PushT predicate, unchanged from V3"
+ },
+ "arms": [
+  "ABS",
+  "EE_REL"
+ ],
+ "data": {
+  "bundle_abs": "runs/l1_visual_shift_v3_prepare_20260929/bundle24.json",
+  "bundle_abs_sha256": "da5618fc4522308c4d43ce5e412c4dfc79589dc144979299c38edc6455ecd509",
+  "bundle_ee_rel": ".runtime/rc0_m01/bundle24_ee_rel.json",
+  "bundle_ee_rel_sha256": "1c61bd7b57e747bfa83f35342c7e7ab59f84ef85ce2eb43b2a20640fdf926cfa",
+  "twin_source_bundle": "runs/l1_visual_shift_v3_prepare_20260929/bundle24.json",
+  "training_ids_source": "bundle24 train_ids (24 home episodes, one shared pool)",
+  "statistics_scope": "train-only statistics; EE_REL twin shares the absolute per-axis std as the single physical scale (plan \u00a76.3.5)",
+  "split_exposure": "single historical pool shared by both arms and both seeds; no blind-material claim; see EXPOSURE_LEDGER.json pusht-v3-scoped-demonstration-pool"
+ },
+ "training": {
+  "contract_version": "student-contract-v3",
+  "final_step": 5000,
+  "checkpoint_selection": "final_step_005000, never validation-best",
+  "microbatch": 4,
+  "accumulate": 4,
+  "warmup": 500,
+  "lr": 0.0001,
+  "augmentation": "V3 visual shift augmentation enabled in BOTH arms as a common background recipe (plan \u00a76.2); rng derived per (protocol_digest, arm, optimizer_seed)",
+  "validation_use": "mechanics only; never checkpoint selection",
+  "pause_resume_contract": "STOP file + elapsed cap via the frozen trainer; resume replays the same sample stream (drill probe in the frozen contract)"
+ },
+ "optimizer_seeds": [
+  4411,
+  4412
+ ],
+ "evaluation": {
+  "conditions": [
+   "home",
+   "joint_x_m020",
+   "joint_x_p020",
+   "joint_y_m020",
+   "joint_y_p020"
+  ],
+  "resets_per_cell": 50,
+  "windows": [
+   {
+    "seed_pair": 1,
+    "seed_base": 150900,
+    "count": 50
+   },
+   {
+    "seed_pair": 2,
+    "seed_base": 150950,
+    "count": 50
+   }
+  ],
+  "windows_disjoint_across_pairs": true,
+  "inference_seed_rule": "1000000 + reset_seed",
+  "minimum_valid_per_cell": 40,
+  "initial_success_exclusion": "pre-policy geometric rule (dxy<=0.015 m and yaw<=5 deg at reset), identical in both arms, recorded per episode",
+  "max_steps": 1000
+ },
+ "budget": {
+  "reference_source": "V3 receipts: 9492.719 s / 6 model trainings, 17017.032 s / 3000 attempted evaluations",
+  "reference_training_hours": 1.758,
+  "reference_eval_hours": 1.576,
+  "reference_total_hours": 3.334,
+  "stress_scenario": "1.5-2.0x reference = 5.0-6.7 active hours (extrapolation, not a measurement of the new adapter)",
+  "total_active_hours_cap": 8.0,
+  "cost_counting_rule": "active seconds per job from the frozen trainer/eval ledgers; prefix inside its own 5000 updates; retries, load and save time recorded; missing records UNKNOWN",
+  "prefix": {
+   "step": 100,
+   "coverage": "first arm pair, 2 jobs",
+   "inside_own_schedule": true
+  }
+ },
+ "gate": {
+  "mean_dG_min_pp": 5.0,
+  "require_both_dG_positive": true,
+  "mean_dH_min_pp": 0.0,
+  "min_valid_per_cell": 40,
+  "cap_hours": 8.0
+ },
+ "verdicts": [
+  "ADVANCE_TO_RC1_DESIGN",
+  "CLOSE_RC0_AT_THIS_BUDGET",
+  "OBSERVED_HOME_TRADEOFF",
+  "TECHNICALLY_INADMISSIBLE"
+ ],
+ "seed_audit": {
+  "status": "REQUIRED_AT_FREEZE",
+  "windows": [
+   [
+    150900,
+    150949
+   ],
+   [
+    150950,
+    150999
+   ]
+  ],
+  "historical_occupancy": [
+   {
+    "range": [
+     4401,
+     4403
+    ],
+    "source": "configs/generalization/l1_visual_shift_v1.json optimizer_seeds"
+   },
+   {
+    "range": [
+     4407,
+     4409
+    ],
+    "source": "configs/generalization/l1_visual_shift_v3.json optimizer_seeds"
+   },
+   {
+    "range": [
+     150000,
+     150299
+    ],
+    "source": "v1 evaluation windows (observed)"
+   },
+   {
+    "range": [
+     150600,
+     150899
+    ],
+    "source": "v3 evaluation windows (observed)"
+   },
+   {
+    "range": [
+     42001,
+     42100
+    ],
+    "source": "student campaign demonstration seeds (runs/student_campaign_*)"
+   },
+   {
+    "range": [
+     150300,
+     150399
+    ],
+    "source": "N9-era evaluation window (observed drafts)"
+   }
+  ]
+ },
+ "observation_contract": "two RGB cameras (224x224) + five served joint angles; unchanged from V3",
+ "action_contract": "ABS: absolute mocap XY metres. EE_REL: the same mocap XY command re-expressed as a delta against the FK anchor of the generating observation frame; one anchor per 16-row chunk; the environment action setter, units, IK and success predicate are untouched",
+ "preprocessing_contract": "V3 corrected contract: augmentation on [0,1] pixels then the lerobot pre-processor exactly once per micro-batch; EE_REL converts the raw window to deltas inside the pre slot",
+ "authorization_reference": {
+  "marker": "reports/l1_model_master_20260929/LAUNCH_AUTHORIZATION_RC0.json",
+  "note": "absent until the user writes it; every driver refuses without it (\u00a711.3)"
+ }
+}

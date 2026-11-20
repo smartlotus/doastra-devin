@@ -1,0 +1,29 @@
+{
+  "schema": "doastra.public.interface.review.v1",
+  "observed_at_utc": "2026-10-21T12:48:49.037225+00:00",
+  "status": "CORE_HANDSHAKE_MATCHES_NEEDS_SMALL_PRE_REFRESH_REQUEST_VALIDATION",
+  "review_scope": "protocol.py/boundary.py/controller_offer.py and actual15case LOCAL_PROTOCOL_VERIFICATION; no tests repeated/no VM",
+  "sources": {
+    "protocol.py": "96923e12d8b35d45db5b7469fa4a25ac324d0724b0e0401bc09da803e677ed2e",
+    "boundary.py": "ac96ae09366db2bf557edcec7e39afb8de6d5f4f7f206b12830794406cba0aba",
+    "controller_offer.py": "ff9c548f2736ee6e35eda001ff2515cc52919e76c728005c566b350b1f98eaf5",
+    "LOCAL_PROTOCOL_VERIFICATION.json": "7809211ff9b8437ca58ff6ac87b7411ffdfc4c07aced17ab24bb519d306797cb"
+  },
+  "accepted": [
+    "Candidate-only never substitutes activepublication",
+    "Worker closed-boundary atomicactivation with original ShortAuth providerprobe",
+    "Controller active+slotSHA readback and confirm before worker opens",
+    "Corrupt/expired/busy/pending/lostreceipt keep no-new; existing exactoldslot restored",
+    "Protocol newversion, shared779943 and closeded8 unchanged"
+  ],
+  "finding": {
+    "file": "controller_offer.py",
+    "function": "from_existing_auth",
+    "actual_order": "Only endpoint/deadline/rid checked before REFRESH_INTENT+forcedmasterrefresh; later offer checks protocol/stage and doesnot recompute requesthash",
+    "required_change": "Unified request validation protocol/stage/exactendpoint/rid/required1290/encoded requestsha/finite deadline<=originalhard-300 BEFORE refreshintent/auth",
+    "focused_coverage": "Wrongprotocol/hash requires0auth/nointent; correctrequest pass. Reuse unaffected15cases"
+  },
+  "uncovered": "ActualOAuth/Contents/provider; integratedpaidqueue; wall-bound networkRPCs still future profile integration",
+  "new_resource_authority": false,
+  "scientific_worker_modified": false
+}

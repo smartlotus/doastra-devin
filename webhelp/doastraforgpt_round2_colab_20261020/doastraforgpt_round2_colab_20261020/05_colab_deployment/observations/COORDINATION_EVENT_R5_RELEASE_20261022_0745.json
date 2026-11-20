@@ -1,0 +1,94 @@
+{
+  "schema": "doastra.colab.resource_event.v1",
+  "observed_at_utc": "2026-10-21T23:48:09.525833+00:00",
+  "observed_at_beijing": "2026-10-22T07:48:09.525833+08:00",
+  "full_five_line_poll_performed": false,
+  "prior_full_snapshot": "COORDINATION_MONITOR_20261022_0732.json",
+  "owner_event": {
+    "observed_at_epoch": 1792626489.5258331,
+    "observed_at_beijing": "2026-10-22T07:48:09.525833+08:00",
+    "scope": "PUSHT R5 attempt003 closeout and post-release official inventory",
+    "ticket": "PUSHT_MIN_TRAIN_R5_T4_20261022_001",
+    "endpoint": "gpu-t4-s-kkb-ass1c0-1tnp6wtjut9wm",
+    "notebook_uuid": "6a3ec47b-9f31-42a7-b1dd-9a4704ac21ca",
+    "release": {
+      "status": "RELEASE_CONFIRMED",
+      "epoch": 1792626085.4557877,
+      "path": ".runtime/pusht_min_train_20261021/attempt003/RELEASE.json",
+      "sha256": "d9daf292109e3eab80ad77db6b9a698e8ad35fdd0d9bf63b3641fd401d4ffd82",
+      "request_to_release_seconds": 730.6555824279785
+    },
+    "closeout": {
+      "status": "CLOSED_ENTRY_GATE_FAIL_RELEASE_CONFIRMED",
+      "path": "reports/pusht_min_train_20261021/attempt003/CLOSEOUT.json",
+      "sha256": "c447284475a650c3086e66bd4511eec8de38db819a5ab76b431c1a21384c1486",
+      "model_loads": 0,
+      "optimizer_updates": 0,
+      "training_forward": 0,
+      "checkpoint_created": false,
+      "own_exact_fee": "UNKNOWN_SHARED_ACCOUNT"
+    },
+    "failure": {
+      "root_cause_scope": "Host websocket dependency ABI: Windows0.58.0 missing SDK-requiredsend_text; existingSDK package provides API; transport connection notready",
+      "contents_private_read_write": "PASS",
+      "wss_training_entry": "FAIL",
+      "kernel_start_read_timeout": true,
+      "known_kernel_attach_error": "WebSocketConnectionClosedException",
+      "remote_job_root_HTTP": 404,
+      "recovery_payload_sent": false,
+      "new_assign_calls": 0,
+      "new_kernel_POST_calls": 0,
+      "old_unknown_CPU_touched": false
+    },
+    "dependency_identity_check": {
+      "ambient_websocket_client_version": "0.58.0",
+      "ambient_WebSocketApp_has_send_text": false,
+      "ambient_WebSocketApp_has_send_bytes": false,
+      "existing_sdk_venv_version": "1.9.2",
+      "sdk_WebSocketApp_has_send_text": true,
+      "sdk_WebSocketApp_has_send_bytes": true,
+      "evidence": "local package METADATA and source inspection; no package installation"
+    },
+    "post_release_inventory": {
+      "sample_epoch": 1792626307.8995764,
+      "assignment_count": 0,
+      "balance_CU": 192.6217181485517,
+      "account_total_rate_CUh": 0.0,
+      "path": "reports/colab_maintenance_20261021/runtime/WINDOWS_OFFICIAL_SAMPLE_1792626307899576.json",
+      "sha256": "31c91bcf3364029cec5e36b26dc20531821fe86a92098303cb914d90b541b9f1"
+    },
+    "interpretation": "R5 is closed and absent in the official post-release sample. The WebSocket dependency mismatch occurred before any training payload; this is a technical entry failure, not a method result. No ticket replay or replacement."
+  },
+  "post_release_official_resource_sample": {
+    "schema": "doastra.colab.official_readonly_sample.v1",
+    "observed_at_epoch": 1792626307.8995764,
+    "observed_at_utc": "2026-10-21T23:45:07.899576+00:00",
+    "observed_at_beijing": "2026-10-22T07:45:07.899576+08:00",
+    "client": "installed official Colab SDK from Windows",
+    "SDK_sha256": "af6cb28c96ac9dc3d1d1a0a7587ad87acc8e0eed36b63de301ce4b9f026755b1",
+    "read_only_calls": [
+      "list_assignments",
+      "get_consumption_user_info"
+    ],
+    "inventory": {
+      "status": "PASS",
+      "assignment_count": 0,
+      "assignments": []
+    },
+    "usage": {
+      "status": "PASS",
+      "paid_compute_units_balance": 192.6217181485517,
+      "consumption_rate_hourly": 0.0
+    },
+    "credential_values_logged": false,
+    "VM_new_calls": 0,
+    "VM_stop_calls": 0,
+    "sample_scope": "whole-account inventory and usage; not per-VM fee"
+  },
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  }
+}

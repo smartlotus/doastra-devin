@@ -1,0 +1,129 @@
+{
+  "schema": "ab-a-next-scoped-analysis-cpu-proposal-v1",
+  "run_id": "ab_a_next_a2_scoped_analysis_20261116_001",
+  "ref": "lotus30/doastra-ab-a-a2-scoped-analysis-20261116-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "session_timeout_seconds": 1200,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s01/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s02/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s03/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s04/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s05/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s06/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s07/1",
+    "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s08/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/scoped_pilot_analysis.py",
+    "bytes": 16906,
+    "sha256": "67612828176ba3faf469fe16415b68b4186c09d7bae24e4fd5cc606417306561"
+  },
+  "code_pins": [
+    {
+      "path": "research/ab_a_next/scoped_pilot_analysis.py",
+      "bytes": 16906,
+      "sha256": "67612828176ba3faf469fe16415b68b4186c09d7bae24e4fd5cc606417306561"
+    },
+    {
+      "path": "research/ab_a_next/scoped_pilot_audit.py",
+      "bytes": 8999,
+      "sha256": "a03b6db53bc2c09b45cb671faebb71c432460ef2af7e20bdae801bc3fd5abb11"
+    },
+    {
+      "path": "research/ab_a_next/full_prefix_analysis.py",
+      "bytes": 11871,
+      "sha256": "5830c1f425eef2abd7e5dda7531ff823d583fc3826301f1b22c40222516575d4"
+    },
+    {
+      "path": "research/ab_a_next/prospective_strata.py",
+      "bytes": 5571,
+      "sha256": "b0ade67b0a0a2faaa7a62bdb126c52cef1b826bf4c07fa49222c24d2dc653717"
+    },
+    {
+      "path": "research/ab_a_next/scoped_analysis_ci_transfer.py",
+      "bytes": 5341,
+      "sha256": "db2c9d4640a7f586a29636b1135eb87959b8c367f98aa2f653cbbf71cad4af50"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/A2_SCOPED_PILOT_PROTOCOL_001.json",
+      "bytes": 31864,
+      "sha256": "8b3aff119d8c7b34182d5fc72b574dce3957d615c1fce9a527ae2012aa5d2c4f"
+    },
+    {
+      "path": "research/ab_a_next/prepare_scoped_analysis.py",
+      "bytes": 11416,
+      "sha256": "381bf560dffa3e2e9a31591c2858339f0f5238a3002f7b3e0dc1b21699c9a857"
+    },
+    {
+      "path": "reports/ab_a_next/native_reset_cloud_002/NATIVE_RESET_AUDIT.json",
+      "bytes": 14640,
+      "sha256": "1d0a07180dfcb122ac8ffc43fc7864e2ab3a5b9b6ba16684cd54dd485d194a1c"
+    },
+    {
+      "path": "reports/ab_a_next/native_reset_cloud_002/VERIFICATION.json",
+      "bytes": 2778,
+      "sha256": "be8024bf946ce718f5489f362c00b8fb237bd6e2701cedfa5e288de548f4ad0c"
+    }
+  ],
+  "inputs": {
+    "pins_sha256": "f0e095cb82aa22abc113f35c5fe3f18eb84b01798da092c5dea81545d1212c63"
+  },
+  "notebook": {
+    "bytes": 71133,
+    "sha256": "5415f35f4a659ddce6bd55de11b1f59daab7d5fb93f8be7b4d1a0c6bf8af7813"
+  },
+  "compact_result_names": [
+    "FINAL_ANALYSIS.json",
+    "COST_REPORT.json"
+  ],
+  "host_download_bytes_cap": 131072,
+  "transfer_worker": "research/ab_a_next/scoped_analysis_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3",
+      "cloud_name": "ab_a_profile_base.py"
+    },
+    {
+      "path": "research/ab_a_next/scoped_pilot_analysis.py",
+      "bytes": 16906,
+      "sha256": "67612828176ba3faf469fe16415b68b4186c09d7bae24e4fd5cc606417306561",
+      "cloud_name": "scoped_pilot_analysis.py"
+    },
+    {
+      "path": "research/ab_a_next/scoped_pilot_audit.py",
+      "bytes": 8999,
+      "sha256": "a03b6db53bc2c09b45cb671faebb71c432460ef2af7e20bdae801bc3fd5abb11",
+      "cloud_name": "scoped_pilot_audit.py"
+    },
+    {
+      "path": "research/ab_a_next/full_prefix_analysis.py",
+      "bytes": 11871,
+      "sha256": "5830c1f425eef2abd7e5dda7531ff823d583fc3826301f1b22c40222516575d4",
+      "cloud_name": "full_prefix_analysis.py"
+    },
+    {
+      "path": "research/ab_a_next/prospective_strata.py",
+      "bytes": 5571,
+      "sha256": "b0ade67b0a0a2faaa7a62bdb126c52cef1b826bf4c07fa49222c24d2dc653717",
+      "cloud_name": "prospective_strata.py"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "native_calls_cap": 0,
+  "new_Y_labels": 0,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "automatic_replay": false
+}

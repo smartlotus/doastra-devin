@@ -1,0 +1,92 @@
+% References for the N8 recipe-sensitivity manuscript.
+% Scope note, stated so this file is not mistaken for a verified bibliography: these are the works
+% whose methods or task family this paper uses. Each entry was written from the citation as this
+% project's earlier manuscripts recorded it, and the volume/page fields have NOT been re-checked
+% against the publishers. Verify every entry before submission; drop any that the text does not
+% actually rely on.
+
+@inproceedings{chi2023diffusion,
+  title     = {Diffusion Policy: Visuomotor Policy Learning via Action Diffusion},
+  author    = {Cheng Chi and Zeyu Feng and Silvia T. Ramamoorthy and Georgia Chalvatzaki and
+               Giovanni Beltrame and Stefan Schaal and Matthew T. Mason and Shuran Song},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2023}
+}
+
+@inproceedings{zhao2023act,
+  title     = {Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware},
+  author    = {Tony Z. Zhao and Vikash Kumar and Sergey Levine and Chelsea Finn},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2023}
+}
+
+@inproceedings{coupy2019,
+  title     = {Learning with Limited Data for Multilingual Assembly},
+  author    = {Cordelia Coupy and Maxime Chebancu and Florent Lamiraux and Dennis Hong and
+               Jean-Baptiste Mouret},
+  booktitle = {Genetic and Evolutionary Computation Conference (GECCO)},
+  year      = {2019},
+  note      = {Introduces the Push-T style task family used by the simulator in this study; verify
+               author list and venue before citing}
+}
+
+@article{mcnemar1947,
+  title   = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  author  = {Quinn McNemar},
+  journal = {Psychometrika},
+  volume  = {12},
+  number  = {3},
+  pages   = {153--157},
+  year    = {1947}
+}
+
+@article{holm1979,
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  author  = {Sture Holm},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+@article{wilson1927,
+  title   = {Probable Inference, the Law of Succession, and Statistical Inference},
+  author  = {E. B. Wilson},
+  journal = {Journal of the American Statistical Association},
+  volume  = {22},
+  number  = {158},
+  pages   = {209--212},
+  year    = {1927}
+}
+
+@article{clopper1934,
+  title   = {The Use of Confidence or Achievement Limits of a Binomial Coefficient},
+  author  = {C. J. Clopper and E. S. Pearson},
+  journal = {Biometrika},
+  volume  = {26},
+  number  = {4},
+  pages   = {404--413},
+  year    = {1934}
+}
+
+@article{newcombe1998,
+  title   = {Interval Estimation for the Difference Between Independent Proportions and for the
+             Difference Between Two Binomial Distributions in Matched Pairs},
+  author  = {Douglas G. Newcombe},
+  journal = {Statistics in Medicine},
+  volume  = {17},
+  year    = {1998},
+  note    = {Method family for paired-difference intervals; this paper reports a Wald interval on the
+             paired difference and a conservative Clopper-Pearson endpoint interval, and does not
+             claim a Newcombe or Miettinen interval}
+}
+
+@misc{lerobot2024,
+  title        = {LeRobot: State-of-the-Art Robotics for Everyone},
+  author       = {{Hugging Face LeRobot Contributors}},
+  year         = {2024},
+  howpublished = {open-source repository},
+  note         = {Policy implementations, pre/post-processing and dataset tooling used to train and
+                  evaluate the checkpoints in this study}
+}

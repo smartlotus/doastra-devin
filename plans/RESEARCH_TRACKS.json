@@ -1,0 +1,365 @@
+{
+ "schema": "research-tracks-v1",
+ "recorded": "2026-09-28",
+ "latest_cycle_20261012": {
+  "track": "L1",
+  "task": "PushT",
+  "status": "COMPLETE_BOUNDED_CYCLE",
+  "run": "runs/recovery_learning_20261012",
+  "contract_digest": "d22717cc23eed98c1bc21019e3309e791f94aee44339ebe64a1d7d32d51983ae",
+  "result": "reports/recovery_learning_20261012/N33_RESULT_REPORT.md",
+  "raw_audit": "reports/recovery_learning_20261012/N33_RAW_AUDIT.json",
+  "episodes": 12,
+  "training_updates": 800,
+  "reading": "recovery_local_gain_not_established",
+  "independent_confirmation_executed": false,
+  "method_effectiveness_established": false,
+  "novelty_established": false,
+  "long_term_goal_achieved": false,
+  "next_plan": "plans/20261012_recovery_learning/N34_MECHANISM_PLAN.md",
+  "next_plan_status": "UNLAUNCHED_SUCCESSOR_DESIGN",
+  "recipe_status": "STOPPED_FIXED200_UPDATE_MIXTURE"
+ },
+ "source": "User separated completed S1 from L1 and then promoted CubePlace to a first-class task alongside PushT",
+ "default_research_track": "L1",
+ "default_paper_revision_track": "S1",
+ "tracks": {
+  "S1": {
+   "label": "短程成果",
+   "status": "COMPLETE",
+   "completion_scope": "Completed empirical research manuscript, figures, source tables and numerical verification",
+   "entry": "papers/20260922_nature_structure/README.md",
+   "manuscript": "papers/20260922_nature_structure/manuscript_en.md",
+   "published": false,
+   "follow_up_administration": [
+    "author metadata",
+    "declarations",
+    "approved release links",
+    "submission and editorial revision"
+   ],
+   "must_not_wait_for": [
+    "N9 formal results",
+    "N10 cohorts",
+    "a new effective generalization method"
+   ]
+  },
+  "L1": {
+   "label": "长期成果",
+   "status": "ACTIVE_NEW_PUSHT_STATE_ROBUST_ROUTE",
+   "objective": "Develop and independently validate an effective novel generalization method",
+   "entry": "plans/20260922_long_term_generalization/RESEARCH_PROGRAM.md",
+   "code": "research/generalization/",
+   "method_effectiveness_established": false,
+   "novelty_established": false,
+   "formal_launch_authorized_by_this_index": false,
+   "stages_20261002": {
+    "authority": "user instruction 2026-10-01T08:58:49Z (run plan stages S1-S3, automatic analysis, planning and continuation) extended at 22:16Z with auto-launch enabled",
+    "stage_to_plan_section": {
+     "S1": "plan 03 section 12 (B00/B01)",
+     "S2": "plan 03 section 13 (C00/C01)",
+     "S3": "plan 03 section 14 (M00/M01)"
+    },
+    "S1": {
+     "verdict": "POSITIVE_DEV_REPLICATION",
+     "primary_mean_dG_pp": 6.25,
+     "primary_mean_dH_pp": 1.0,
+     "evaluation_gates": "40/40",
+     "ledger_hours": 7.104,
+     "cap_hours": 15.0,
+     "artifact": "runs/l1_rc0_replication_v2_ef603edb6933/ANALYSIS.json",
+     "meaning": "the EE_REL representation replicates across two newly collected cohorts at this protocol version; it is a representation result, not a method result",
+     "gate_audit_20261002": {
+      "status": "GATE_SEED_FIELD_ERRATUM_RECORDED",
+      "found": "frozen require_each_seed_dG_positive=true was never consumed by the emitted analyse() verdict branch",
+      "bound_semantics": "per_cohort_seed (the only pre-registered seed-level quantity: primary_estimand.dG_per_cohort_seed)",
+      "per_cohort_seed_dG_pp": {
+       "queue_a": [
+        10.5,
+        8.0
+       ],
+       "queue_b": [
+        -3.5,
+        10.0
+       ]
+      },
+      "seed_gate_passed": false,
+      "mean_effect_still_positive": true,
+      "emitted_label": "POSITIVE_DEV_REPLICATION preserved byte-for-byte as historical analyzer output",
+      "full_registered_gate_passed": false,
+      "reconstructed_verdict_bound_semantics": "CLOSE_REPLICATION_AT_THIS_VERSION",
+      "unregistered_aggregation_probe": "cross-cohort per-seed means (3.5, 9.0) computed as PROBE_ONLY; no pre-freeze text registers it; not usable to upgrade the verdict",
+      "evidence": [
+       "reports/deployment_direction_20261002/rev_001/RC0_GATE_AUDIT.json",
+       "reports/deployment_direction_20261002/rev_001/DECISION_ADDENDUM.json",
+       "tests/deployment_efficiency/test_rc0_gate_audit.py (13 tests)"
+      ],
+      "no_rerun_no_new_data": true
+     }
+    },
+    "S2": {
+     "verdict": "BASELINE_NOT_QUALIFIED_CLOSE_VERSION",
+     "scientific_status": "NEGATIVE_VALID",
+     "candidate_mean_pp": 0.0,
+     "control_mean_pp": 0.0,
+     "required_advantage_pp": 10.0,
+     "episodes": "200 planned / 200 eligible",
+     "pool": "48 attempted / 48 accepted, family-disjoint",
+     "gpu_active_seconds": 3618.9,
+     "cap_hours": 2.0,
+     "artifact": "extensions/manipulation_lab/reports/c_base_competence_v2_20261001/S2_DECISION.json",
+     "single_factor_verified": "PRETRAINED_INIT conv1 at step_000000 equals the torchvision reference 3b3965901bdef70e for both seeds; RANDOM_INIT differs from it and from each other",
+     "open_question": "resolved as a unit-level outcome distribution, not a pool or dose effect: reading every BC home evaluation on disk shows RC1 queue_a frozen at both seeds (ee span constant across 25 resets, 0 lifts) and S2 RANDOM seed 886102 functional on the same 30-episode split (8.19-13.28 cm, 5 lifts, 44/50 displacing the cube) yet still 0 successes, so neither the pool nor the dose explains the degenerate units. The matched-dose development_only contrast on RC1 pool could not separate the pools and its ee-span statistic was confounded by IK-abort truncation (20/20 episodes aborting at step ~154), which is recorded as a withdrawn reading. Open: lifting is common while placing is rare - across every evaluation root with at least 10 episodes the best BC unit is RC1 queue_b seed 885001 at 6/25 = 24.0% home (32/125 = 25.6% on its spatial grid), next best 2/118 = 1.7%, every other unit 0.0%.",
+     "cross_check_artifacts": [
+      "extensions/manipulation_lab/.runtime/evaluation/xcheck_s2random_on_rc1seeds_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/xcheck_s2pretrained_on_rc1seeds_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/xcheck_rc1bc_on_s2seeds_home_001"
+     ],
+     "verdict_reading": "the arithmetic stands (candidate 0.0 pp vs control 0.0 pp against a required 10.0 pp advantage) but 0-in-200 is not 200 competence measurements: one admissible unit reaches and displaces the cube without ever placing it, and three units are behaviorally degenerate (frozen base; jaw stuck open at duty 1.000; jaw 0.831 with no lift)",
+     "dose_ladder_artifacts": [
+      "extensions/manipulation_lab/.runtime/evaluation/dose_random_step_002500_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/dose_random_step_005000_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/dose_random_step_007500_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/dose_random_step_010000_home_001"
+     ],
+     "unit_level_screening": {
+      "admissible_units": [
+       "RANDOM_INIT seed886102 (5 lifts / 44 displacements / 0 successes in 50 resets)"
+      ],
+      "degenerate_units": [
+       "RANDOM_INIT seed886101 (ee 0.54 cm, invariant across 50 resets, jaw 0.004)",
+       "PRETRAINED_INIT seed886101 (jaw open in 100% of steps, object never displaced)",
+       "PRETRAINED_INIT seed886102 (jaw 0.831, 0 lifts, 8 displacements)"
+      ],
+      "historical_control": "RC1 queue_a BC at 5000 updates is frozen at both seeds, so this is not an S2-only defect",
+      "gate": "required_advantage_pp 10.0; there is no absolute threshold in the protocol"
+     },
+     "pool_contrast_artifacts": [
+      "extensions/manipulation_lab/.runtime/training/poolcontrast_rc1pool_seed886101_1000",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_s2pool_step000000_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_s2pool_step000250_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_s2pool_step001000_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_rc1pool_step_000250_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_rc1pool_step_000500_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_rc1pool_step_000750_home_001",
+      "extensions/manipulation_lab/.runtime/evaluation/poolc_rc1pool_step001000_home_001"
+     ]
+    },
+    "S3": {
+     "verdict": "METHOD_NOT_ADMITTED",
+     "decided_before_spending_collection": true,
+     "reason": "the written M00 difference review classifies the candidate as NOT_DISTINCT_CLASSIFY_AS_BASELINE, and plan 03 section 14 forbids forcing a method claim",
+     "code_delivered_and_gated": "paired collector, pair-table builder, bind, freeze, freeze-pointer ticket minting, admission, analyse, chain steps, read-only TUI, BAT entries",
+     "artifacts": [
+      "reports/l1_m00_admission_20261001/M00_LICENSING.json",
+      "reports/l1_m00_admission_20261001/M01_ADMISSION.json",
+      "reports/l1_s1_s2_s3_chain_20261001/CHAIN_FINAL.json"
+     ],
+     "reopening_condition": "review conditions 1-5 flip together on documentary and empirical evidence; thresholds are not a route"
+    },
+    "not_done": [
+     "plan 03 section 15 M02 power design",
+     "plan 03 section 15 M03 independent confirmation",
+     "plan 03 section 16 M04 final delivery"
+    ],
+    "naming_caution": "the stage labels S1/S2/S3 in this block mean plan sections 12/13/14 and are unrelated to the short-range paper track also called S1 in this file"
+   },
+   "last_stage_run_utc": "2026-10-02T02:58:03Z",
+   "goal_reset_20261002": {
+    "authority": "plans/20261002_goal_reset/02_AGENT_EXECUTION_PLAN.md (first work package G00-G02 only)",
+    "entry": "reports/deployment_direction_20261002/rev_002/INDEX.md",
+    "G00_terminal_reconciliation": "COMPLETE (RC0 seed-gate erratum adjudicated; chain terminal facts indexed; cost scope separated)",
+    "G01_model_inventory": "COMPLETE rev_002 re-verified 2026-10-02: 10/10 assets byte-identical to rev_001 (zero sha256 drift), safetensors tensor shapes inventoried, parameter semantics reconciled per model (header = parameters + buffers; TENSOR_SEMANTICS_RECONCILIATION.json); full-tree semantic index delivered (218,813 files; SEMANTIC_FILE_INDEX.jsonl)",
+    "G02_measurement_tooling": "READY_FOR_MEASUREMENT 2026-10-02: protocol P-EVAL-V2 frozen (digest 92059f43fbd06a7cea76413e34582fadb9409418de91d385d670e7c46d2ff264, prefix_licensed=false), 62 CPU/mock tests pass, CLI rehearsal green (mock latency 2x3x(20+100), 250/250 mock quality units, analyse/status); dispatch commands require a structured authorization bound to the protocol digest; G03+ not authorized",
+    "G03_and_beyond": "NOT_AUTHORIZED_BY_THIS_PACKAGE - real GPU measurement, rollouts and distillation need a new protocol identity and an explicit user launch instruction",
+    "scope_guards": "no GPU/rollout/training launched; no historical run touched; A00-A09 not redone",
+    "artifact_rev_002": "reports/deployment_direction_20261002/rev_002/",
+    "G03_measurement": "COMPLETE 2026-10-03: 250/250 episodes (run_status COMPLETE) under frozen P-EVAL-V2; hist_diffusion PASS teacher screen (home 76%, shifted macro 68%, min 64%), hist_act_a0 FAIL (72%/39%/8%, +x/+y collapse verified as model property via mechanical transform check, paired counter-evidence 17-1 on jxp, near-miss failure shape, historical 13/100 consistency); paired 125: diffusion 47 wins / act 17 / 61 ties; measured NFE 1 vs 100 (18.7ms vs 1650.7ms p50); decision DIFFUSION_QUALIFIED_TEACHER_CANDIDATE (exploratory, no product SLA registered); budget 9.04h of amended 13h (AMENDMENT_001); two desktop-session stalls recovered by watchdog/manual recovery, charged honestly",
+    "artifact_rev_003": "reports/deployment_direction_20261002/rev_003/",
+    "next_branch": "G04 few-step Diffusion control + distillation admission, gated on a new explicit user authorization (plan 02 section 6)"
+   },
+   "pause_scope": "Current direction1/direction4 PushT L1 workflow; separate SmolVLA owner unchanged",
+   "pause_record": "reports/first_outcome_campaign_20261018/USER_PAUSE_CLOSEOUT_20261018.md",
+   "current_goal_key": "current_goal_20261018_state_robust"
+  }
+ },
+ "task_programs": {
+  "PushT": {
+   "track": "L1",
+   "priority": "FIRST_CLASS",
+   "entry": "plans/20260922_long_term_generalization/RESEARCH_PROGRAM.md",
+   "historical_short_term_paper_track": "S1",
+   "formal_launch_authorized_by_this_index": false,
+   "status": "P2_RECOVERY_V3_TRAINING_ACTIVE_FIRST_ENDPOINT_COMPLETE",
+   "completed_evidence": {
+    "n9_spatial_response": "runs/n9_spatial_response_5703c375964a (78/78 cells, 7,800 episodes)",
+    "final_package": "reports/n9_spatial_response_5703c375964a/final",
+    "findings": "plans/20260927_post_n9/RESEARCH_FINDINGS.md"
+   },
+   "closed_candidates": [
+    {
+     "candidate": "paired-Wilson / two-teacher aggregate / 24-attempt allocator",
+     "verdict": "NO_MATERIAL_AGGREGATE_INTERVENTION",
+     "evidence": "reports/l1_pairing_increment/",
+     "scope": "closes this CW/aggregate/allocator version only, not all pairing information"
+    }
+   ],
+   "deferred_with_prepared_code": [
+    {
+     "item": "P1 repeat-home diagnostic (480 episodes)",
+     "code": "research/generalization/repeatability.py, scripts/p1_repeat_eval.py, P1 BAT entries",
+     "status": "DEFERRED_NOT_AUTHORIZED"
+    },
+    {
+     "item": "P2 demonstration-selection pilot (18 models)",
+     "code": "research/generalization/selection_pilot.py, configs/generalization/post_n9_selection_draft.json",
+     "status": "DEFERRED_NOT_AUTHORIZED"
+    }
+   ],
+   "entry_current": ".ops/PROJECT.md",
+   "active_run": null,
+   "pause_record": "reports/first_outcome_campaign_20261018/USER_PAUSE_CLOSEOUT_20261018.md",
+   "historical_candidate_index_before_user_pause_20261018": {
+    "name": "ACT visual-shift pilot (L1_VISUAL_SHIFT_PILOT_V1)",
+    "plan": "plans/20260928_visual_shift/LOCAL_RESEARCH_PLAN.md",
+    "status": "LAUNCHED_RUNNING_TWO_ARM_CAMPAIGN",
+    "execution_enabled": false,
+    "note": "user launched 2026-09-28; two arms (C/T) on the 24-pool, 5,000-update ACT A0 recipe; designed timing-prefix pauses at update 100 with resume through its own operations entry; frozen contract governs"
+   },
+   "current_candidate": null,
+   "current_goal_key": "current_goal_20261018_state_robust"
+  },
+  "CubePlace": {
+   "track": "L1",
+   "priority": "FIRST_CLASS",
+   "entry": "extensions/manipulation_lab/plans/20260924_cubeplace_first_class/RESEARCH_PROGRAM.md",
+   "evidence_entry": "extensions/manipulation_lab/reports/training_budget_audit_20260924/timing_001/MICROPROFILE_ANALYSIS.md",
+   "status": "D1_PREREGISTERED_AWAITING_USER_LAUNCH",
+   "method_effectiveness_established": false,
+   "formal_launch_authorized_by_this_index": false,
+   "current_candidate": {
+    "name": "D1 deep-band profile batch confirmation",
+    "plan": "extensions/manipulation_lab/plans/20260928_d1_deepline/D1_PREREGISTRATION.md",
+    "status": "PREREGISTERED_AND_CODE_READY_AWAITING_USER_LAUNCH",
+    "execution_enabled": false
+   }
+  }
+ },
+ "rules": [
+  "Do not reopen S1 research because L1 experiments are incomplete.",
+  "Do not import planned or synthetic L1 outcomes into S1 as completed results.",
+  "This index routes tasks; it does not replace run manifests, gates or authorizations.",
+  "PushT and CubePlace use separate task-specific protocols; equal priority does not authorize mirrored runs or shared budgets."
+ ],
+ "update_note": "2026-09-28 status refresh: N9 completed 78/78; the pairing-increment offline screen returned NO_MATERIAL_AGGREGATE_INTERVENTION and closed that candidate; the current PushT candidate is the ACT visual-shift pilot (prepared, awaiting user launch); the post_n9 P1 repeat-home diagnostic and P2 selection pilot remain DEFERRED with prepared code and are not authorized by preparation alone. See plans/PLAN_REGISTRY.md. | 2026-10-02 goal-reset G00: RC0 require_each_seed_dG_positive erratum recorded (seed gate FAILS at -3.5pp under the pre-registered per-cohort-seed semantics; emitted label preserved; full gate not certified); deployment-direction work package G00 complete, G01 in progress. | 2026-10-10 F1 cycle closed (facts in docs/RESEARCH_TRACKS.md header and reports/feedback_cycle_20261010/F1_RESULT_REPORT.md): runs/feedback_cycle_20261010 COMPLETE at 240/240 on 20 fresh home resets 20278001-20278025, zero technical missing, zero new training, zero teacher action queries. One-action-then-observe is worse at both fixed seeds (-55.0pp p=0.00098 [-75,-35]; -30.0pp p=0.03125 [-50,-10]) with zero discordant wins, so feedback frequency is dropped as the basis of the next method contract; the four fixed perturbation arms no longer separate from H6 on fresh states (-3.75pp [-18.75,10.0]; +1.25pp [-13.75,16.25]), while ceiling compression versus a genuinely absent effect, and observation refresh versus six-action queue truncation, both remain undistinguished. The earlier 13:35 FAILED verdict was an instrument defect (verify_child walked the contract preflight reset list; seed overlap 0), admitted by a verified append-only revision at runs/feedback_cycle_20261010/contract_runtime_revisions/001.json with contract digest, thresholds and budgets unchanged. CubePlace H01 and P02 outcomes stay in their own reports, not in this index. This note records executed results and still authorizes no launch. | 2026-10-10 F2 cycle closed (facts in docs/RESEARCH_TRACKS.md header and reports/execution_split_20261010/RESULT_REPORT.md): runs/execution_split_20261010 COMPLETE at 40/40 on 20 states deliberately reused from F1, one new arm baseline_lane0_frozen that replans every step like h1 but feeds the block-start window, anchors re-verified from F1 receipts and zero anchor episodes re-simulated, budgets 821.7 s and 581.2 s of 1800 s. Registered reading truncation_dominant: frozen-h6 -60.0pp (p=0.00049 [-80,-40]) and -35.0pp (p=0.0156 [-55,-15]) with zero discordant wins, while h1-frozen is +5.0pp at both models (p=1.0 [0,+15]). The F1 penalty comes from never executing the policy's own queued continuation, not from newer observations, so a method contract must address executed-horizon/plan progression rather than query rate. Limits: reused pool bars any fresh-state or confirmation claim and a later confirmation stage must be disjoint from both prior pools; the frozen block also returns an identical chunk, bundling no-progression with a constant in-block action. Two orchestrator defects were found and fixed with red-capable tests and a verified append-only revision (contract_runtime_revisions/001.json plus AGGREGATION_REPAIR_VERIFICATION.json): prepare() returned a digest without writing CONTRACT.json, and the parent aggregation read a field absent from the per-model block after all 40 episodes had committed. Contract digest, thresholds and budgets unchanged; no additional budget authorized.",
+ "plan_registry": "plans/PLAN_REGISTRY.md",
+ "previous_n32_cycle_20261012": {
+  "track": "L1",
+  "task": "PushT",
+  "status": "COMPLETE_BOUNDED_CYCLE",
+  "run": "runs/failure_recovery_20261012",
+  "contract_digest": "614e25d8640943f30afd33f4330629dcdc3858d69247538669e2956ffc29a3be",
+  "result": "reports/failure_recovery_20261012/N32_RESULT_REPORT.md",
+  "raw_audit": "reports/failure_recovery_20261012/N32_RAW_AUDIT.json",
+  "episodes": 4,
+  "reading": "both_losses_reference_recoverable",
+  "student_successes": 0,
+  "teacher_successes": 2,
+  "teacher_attempts": 53,
+  "supervision_contexts": 53,
+  "student_induced_cut_contexts": 2,
+  "independent_confirmation_executed": false,
+  "method_effectiveness_established": false,
+  "novelty_established": false,
+  "long_term_goal_achieved": false,
+  "next_plan": "plans/20261012_failure_recovery/N33_NEXT_RESEARCH_PLAN.md",
+  "next_plan_status": "SOURCE_QUALIFIED_DESIGN_ONLY"
+ },
+ "current_goal_20261017": {
+  "track": "L1",
+  "entry": "plans/20260922_long_term_generalization/LONG_TERM_GOAL_20261018_v3.md",
+  "route": "direction4_frozen_spatial_interface_control_after_direction1_archived",
+  "status": "PAUSED_BY_USER_AWAITING_NEW_PLAN",
+  "latest_run": "runs/first_outcome_campaign_20261018",
+  "registered_reading": "FRESH5_HELD5_BASE11_NO_GAIN_OR_RETENTION",
+  "active_priority": "WAIT_FOR_USER_PLAN",
+  "resume_condition": "Latest user must explicitly select the next plan and resume this paused L1 workflow; earlier standing authorization does not override the pause.",
+  "method_effectiveness_established": false,
+  "novelty_established": false,
+  "active_run": null,
+  "temporal_pilot_contract": "plans/20261018_temporal_memory_pilot/CONTRACT.json",
+  "temporal_extraction_audit": "reports/temporal_memory_pilot_20261018/EXTRACTION_AUDIT.json",
+  "latest_auxiliary_run": "runs/geometry_auxiliary_baseline_20261018",
+  "auxiliary_reading": "no_qualified_auxiliary_trunk_gain",
+  "auxiliary_report": "reports/geometry_auxiliary_baseline_20261018/RESULT_REPORT.md",
+  "g3_result_report": "reports/relative_geometry_pilot_20261017/G3_RESULT_REPORT_20261018.md",
+  "g3_behavior_report": "reports/g3_saved_behavior_20261018/RESULT_REPORT.md",
+  "g2_registered_reading": "INCOMPLETE_FOR_REGISTERED_COMPARISON",
+  "fixed_geometry_probe": "reports/geometry_decodability_probe_20261018/RESULT_REPORT.md",
+  "fixed_geometry_probe_reading": "POSITIVE_INCREMENTAL_GEOMETRY_SIGNAL",
+  "short01_status": "COMPLETE_VERIFIED_V2_DELIVERED",
+  "short01_pdf": "papers/20261017_fte_paper_v2_act/V2_manuscript.pdf",
+  "long_term_goal_achieved": false,
+  "temporal_result": "reports/temporal_memory_pilot_20261018/RESULT_REPORT.md",
+  "temporal_saved_audit": "reports/temporal_memory_pilot_20261018/FINAL_SAVED_AUDIT.json",
+  "next_information_source_assessment": "reports/temporal_memory_pilot_20261018/NEXT_INFORMATION_SOURCE_FEASIBILITY.md",
+  "next_plan": null,
+  "next_plan_status": "PAUSED_NO_SUCCESSOR_ADOPTED",
+  "web_decision": "webhelp/chatgpt_review/c041_goal_interface_mechanism_20261018_v1/LOCAL_REVIEW.md",
+  "same_source_data_result": "reports/same_source_demo_availability_20261018/RESULT_REPORT.md",
+  "same_source_availability_pass": true,
+  "latest_result": "reports/first_outcome_campaign_20261018/RESULT_REPORT.md",
+  "stage_close": "reports/same_source_data_learning_20261018/STAGE_CLOSURE.md",
+  "projection_saved_audit": "reports/spatial_projection_pilot_20261018/FINAL_SAVED_AUDIT.json",
+  "projection_accounting": "reports/spatial_projection_pilot_20261018/AUDIT_ACTIVITY_ACCOUNTING.json",
+  "planning_disposition": "USER_PAUSE_AFTER_TESTED_DIRECTIONS_STOPPED",
+  "pending_web_task": null,
+  "supervision_ambiguity_result": "reports/spatial_projection_pilot_20261018/supervision_ambiguity/RESULT_REPORT.md",
+  "goal_interface": "reports/spatial_projection_pilot_20261018/goal_interface/INTERFACE_TABLE.md",
+  "design_spec": "reports/research_direction_20261018/OUTCOME_REFINEMENT_DESIGN_SPEC.json",
+  "readiness": "EXECUTION_COMPLETE_EFFECTIVENESS_FAIL",
+  "outcome_archive_audit": "reports/first_outcome_campaign_20261018/FINAL_ARCHIVE_AUDIT.json",
+  "paused_at": "2026-10-18T16:17:20+08:00",
+  "pause_record": "reports/first_outcome_campaign_20261018/USER_PAUSE_CLOSEOUT_20261018.md",
+  "pause_scope": "Current direction1/direction4 PushT L1 workflow; separate SmolVLA owner unchanged"
+ },
+ "current_goal_key": "current_goal_20261018_state_robust",
+ "current_goal_20261018_state_robust": {
+  "track": "L1",
+  "task": "PushT",
+  "status": "P2_RECOVERY_V3_TRAINING_ACTIVE_FIRST_ENDPOINT_COMPLETE",
+  "entry": "plans/20261018_state_robust_visual_control/L1_LONG_TERM_DIRECTION_AI_EXECUTION_20261018.md",
+  "authority": "Direct user plan implementation and persistent-goal request, 2026-10-18",
+  "route": "state_input_ablation_state_robust_ACT",
+  "report_directory": "reports/state_robust_visual_control_20261018",
+  "active_run": "runs\\state_robust_p2_recovery_v3_20261018",
+  "pending_web_task": null,
+  "long_term_goal_achieved": false,
+  "method_effectiveness_established": false,
+  "novelty_established": false,
+  "old_direction1_direction4_recipes_remain_closed": true,
+  "separate_smolvla_owner_unchanged": true,
+  "next_action": "Reuse existingobserver; letmatchedtrainingfinish, then freeze/qualify separateevaluation800unitswithoutchangingtrainingsources",
+  "P0_contract": "reports/state_robust_visual_control_20261018/P0_CONTRACT.json",
+  "P1_report": "reports/state_robust_visual_control_20261018/P1_IMAGE_STATE_AUDIT.md",
+  "mask_tests": "reports/state_robust_visual_control_20261018/MASK_CORRECTNESS_CHECK.json",
+  "p2_blocker": null,
+  "p2_contract": "plans/20261018_state_robust_visual_control/recovery_v3/CONTRACT.json",
+  "resource_admission": "reports/state_robust_visual_control_20261018/P2_RESOURCE_ADMISSION_REVISED.json",
+  "p2_preparation": "reports/state_robust_visual_control_20261018/P2_PREPARATION_RECEIPT.json",
+  "worker_static_checks": "reports/state_robust_visual_control_20261018/P2_WORKER_STATIC_CHECKS.json",
+  "cuda_smoke": "reports/state_robust_visual_control_20261018/P2_CUDA_INPUT_SMOKE_RECEIPT.json",
+  "recovery_qualification": "reports/state_robust_visual_control_20261018/P2_RECOVERY_REAL_QUALIFICATION.json",
+  "completed_training_endpoints": 1,
+  "planned_training_endpoints": 8,
+  "worker": {
+   "pid": 34224,
+   "created": 1792322581.6641412,
+   "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018"
+  },
+  "observer": {
+   "pid": 16312,
+   "created": 1792322614.9746673,
+   "output": ".runtime/research_wait/state_robust_p2_recovery_v3_20261018"
+  }
+ }
+}

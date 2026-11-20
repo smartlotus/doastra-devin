@@ -1,0 +1,836 @@
+{
+  "schema": "l1-paper-numerical-verification-v2",
+  "paper": "papers/l1_pusht_v3_close_20260929",
+  "tables_bound_to_accepted_package": {
+    "FULL_CONDITION_TABLE.csv": "013eca848055079b750073dcc1b433c8669f09e5ee58555e196b77327ff1aa0f",
+    "CELL_COUNTS.csv": "88c6eafe01a370b0eff0da9b32978ad005fc5551eef20e1a7a02903b1b6b6afc",
+    "PAIRED_EFFECTS.csv": "6ef24df62b7b123d1c882ba0193fc63478bd38f6a54fc3af747e5ffbf5c24ae8",
+    "DECISION.json": "528070ff720ae0aeef14ec73dd518b64a24c5cc3b98fe5b2d6403b0be57d51d8",
+    "COST_LEDGER.json": "4f7d519aa698da71b0c5f92d44642d5ff389796faf4e6dd2444e1d8fb1cca794"
+  },
+  "method": "d_G, d_H, intervals, per-cell rates, the pooled contrast, the cost split and the lineage counts are rebuilt from raw counts and raw JSON without importing the frozen estimator, then compared against DECISION.json / COST_LEDGER.json / POOLED_CONTRAST.json and against the literal text of the manuscript. Printed literals are hand-copied so the comparison is not a number checked against itself.",
+  "audited_values": [
+    {
+      "label": "macro mean d_G (pp)",
+      "recomputed": 2.3552188552188555,
+      "printed_literal": "+2.3552",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "macro mean d_H (pp)",
+      "recomputed": 9.73063973063973,
+      "printed_literal": "+9.7306",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_G half-width (pp)",
+      "recomputed": 4.714420739761932,
+      "printed_literal": "4.714",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_G interval lower (pp)",
+      "recomputed": -2.359201884543076,
+      "printed_literal": "\u22122.36",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "d_G interval upper (pp)",
+      "recomputed": 7.069639594980788,
+      "printed_literal": "+7.07",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "d_H interval lower (pp)",
+      "recomputed": 5.922447438672322,
+      "printed_literal": "+5.92",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "d_H interval upper (pp)",
+      "recomputed": 13.538832022607139,
+      "printed_literal": "+13.54",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "endpoint-pooled contrast (pp)",
+      "recomputed": 2.348993288590606,
+      "printed_literal": "+2.3490",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "endpoint-pooled C rate (%)",
+      "recomputed": 21.812080536912752,
+      "printed_literal": "21.81",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "endpoint-pooled T rate (%)",
+      "recomputed": 24.161073825503355,
+      "printed_literal": "24.16",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "whole-matrix contrast (pp)",
+      "recomputed": 3.8255033557047016,
+      "printed_literal": "+3.8255",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "whole-matrix C rate (%)",
+      "recomputed": 23.825503355704697,
+      "printed_literal": "23.83",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "whole-matrix T rate (%)",
+      "recomputed": 27.651006711409394,
+      "printed_literal": "27.65",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "macro C (%)",
+      "recomputed": 21.800505050505052,
+      "printed_literal": "21.80",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "macro T (%)",
+      "recomputed": 24.155723905723907,
+      "printed_literal": "24.16",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "attempted rollouts",
+      "recomputed": 3000,
+      "printed_literal": "3,000",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "eligible rollouts",
+      "recomputed": 2980,
+      "printed_literal": "2,980",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "initial-success exclusions",
+      "recomputed": 20,
+      "printed_literal": "20",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "total successes",
+      "recomputed": 767,
+      "printed_literal": "767",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "endpoint-pooled C successes",
+      "recomputed": 260,
+      "printed_literal": "260/1,192",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "endpoint-pooled T successes",
+      "recomputed": 288,
+      "printed_literal": "288/1,192",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "whole-matrix C successes",
+      "recomputed": 355,
+      "printed_literal": "355/1,490",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "whole-matrix T successes",
+      "recomputed": 412,
+      "printed_literal": "412/1,490",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "minimum eligible per cell",
+      "recomputed": 99,
+      "printed_literal": "99",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "models complete",
+      "recomputed": 6,
+      "printed_literal": "6/6 models",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "cells complete",
+      "recomputed": 30,
+      "printed_literal": "30/30 cells",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": true
+    },
+    {
+      "label": "campaign hours",
+      "recomputed": 7.36382,
+      "printed_literal": "7.36382",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "training hours",
+      "recomputed": 2.636866,
+      "printed_literal": "2.636866",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "evaluation hours",
+      "recomputed": 4.726953,
+      "printed_literal": "4.726953",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "hours per seed pair",
+      "recomputed": 2.4546066666666664,
+      "printed_literal": "2.4546",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "six additional pairs (h)",
+      "recomputed": 14.72764,
+      "printed_literal": "14.7",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "V3 eligible rate (%)",
+      "recomputed": 25.738255033557046,
+      "printed_literal": "25.74",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "V1 successes",
+      "recomputed": 12,
+      "printed_literal": "12 of 2,980",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "V1 eligible rate (%)",
+      "recomputed": 0.40268456375838924,
+      "printed_literal": "0.40",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "frozen t multiplier",
+      "recomputed": 4.302652729911275,
+      "printed_literal": "4.3027",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_G seed 4407 (pp)",
+      "recomputed": 4.292929292929292,
+      "printed_literal": "+4.2929",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_H seed 4407 (pp)",
+      "recomputed": 11.11111111111111,
+      "printed_literal": "+11.1111",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/C/home (%)",
+      "recomputed": 28.28282828282828,
+      "printed_literal": "28.28",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/C/joint_x_m020 (%)",
+      "recomputed": 30.303030303030305,
+      "printed_literal": "30.30",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/C/joint_x_p020 (%)",
+      "recomputed": 17.17171717171717,
+      "printed_literal": "17.17",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/C/joint_y_m020 (%)",
+      "recomputed": 13.131313131313133,
+      "printed_literal": "13.13",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/C/joint_y_p020 (%)",
+      "recomputed": 21.21212121212121,
+      "printed_literal": "21.21",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/T/home (%)",
+      "recomputed": 39.39393939393939,
+      "printed_literal": "39.39",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/T/joint_x_m020 (%)",
+      "recomputed": 24.242424242424242,
+      "printed_literal": "24.24",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/T/joint_x_p020 (%)",
+      "recomputed": 22.22222222222222,
+      "printed_literal": "22.22",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/T/joint_y_m020 (%)",
+      "recomputed": 22.22222222222222,
+      "printed_literal": "22.22",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4407/T/joint_y_p020 (%)",
+      "recomputed": 30.303030303030305,
+      "printed_literal": "30.30",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_G seed 4408 (pp)",
+      "recomputed": 2.272727272727273,
+      "printed_literal": "+2.2727",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_H seed 4408 (pp)",
+      "recomputed": 8.080808080808083,
+      "printed_literal": "+8.0808",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/C/home (%)",
+      "recomputed": 35.35353535353536,
+      "printed_literal": "35.35",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/C/joint_x_m020 (%)",
+      "recomputed": 25.252525252525253,
+      "printed_literal": "25.25",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/C/joint_x_p020 (%)",
+      "recomputed": 12.121212121212121,
+      "printed_literal": "12.12",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/C/joint_y_m020 (%)",
+      "recomputed": 18.181818181818183,
+      "printed_literal": "18.18",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/C/joint_y_p020 (%)",
+      "recomputed": 23.232323232323232,
+      "printed_literal": "23.23",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/T/home (%)",
+      "recomputed": 43.43434343434344,
+      "printed_literal": "43.43",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/T/joint_x_m020 (%)",
+      "recomputed": 26.262626262626267,
+      "printed_literal": "26.26",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/T/joint_x_p020 (%)",
+      "recomputed": 17.17171717171717,
+      "printed_literal": "17.17",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/T/joint_y_m020 (%)",
+      "recomputed": 16.161616161616163,
+      "printed_literal": "16.16",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4408/T/joint_y_p020 (%)",
+      "recomputed": 28.28282828282828,
+      "printed_literal": "28.28",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_G seed 4409 (pp)",
+      "recomputed": 0.5000000000000011,
+      "printed_literal": "+0.5000",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "d_H seed 4409 (pp)",
+      "recomputed": 9.999999999999998,
+      "printed_literal": "+10.0000",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/C/home (%)",
+      "recomputed": 32.0,
+      "printed_literal": "32.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/C/joint_x_m020 (%)",
+      "recomputed": 33.0,
+      "printed_literal": "33.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/C/joint_x_p020 (%)",
+      "recomputed": 24.0,
+      "printed_literal": "24.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/C/joint_y_m020 (%)",
+      "recomputed": 15.0,
+      "printed_literal": "15.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/C/joint_y_p020 (%)",
+      "recomputed": 28.999999999999996,
+      "printed_literal": "29.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/T/home (%)",
+      "recomputed": 42.0,
+      "printed_literal": "42.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/T/joint_x_m020 (%)",
+      "recomputed": 27.0,
+      "printed_literal": "27.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/T/joint_x_p020 (%)",
+      "recomputed": 30.0,
+      "printed_literal": "30.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/T/joint_y_m020 (%)",
+      "recomputed": 19.0,
+      "printed_literal": "19.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "rate 4409/T/joint_y_p020 (%)",
+      "recomputed": 27.0,
+      "printed_literal": "27.00",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": true
+    },
+    {
+      "label": "direction macro x \u2212 20 mm (pp)",
+      "recomputed": -3.6835016835016834,
+      "printed_literal": "\u22123.684",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "direction macro x + 20 mm (pp)",
+      "recomputed": 5.367003367003367,
+      "printed_literal": "+5.367",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "direction macro y \u2212 20 mm (pp)",
+      "recomputed": 3.69023569023569,
+      "printed_literal": "+3.690",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "direction macro y + 20 mm (pp)",
+      "recomputed": 4.0471380471380485,
+      "printed_literal": "+4.047",
+      "literal_present": true,
+      "precision_ok": true,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage attempts",
+      "recomputed": 248,
+      "printed_literal": "248",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage accepted",
+      "recomputed": 243,
+      "printed_literal": "243",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage rejected",
+      "recomputed": 5,
+      "printed_literal": "5 rejected",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage source_train_ids",
+      "recomputed": 40,
+      "printed_literal": "40 candidate training IDs",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage excluded",
+      "recomputed": 16,
+      "printed_literal": "16 were excluded",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage train",
+      "recomputed": 24,
+      "printed_literal": "24 training IDs",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage validation",
+      "recomputed": 5,
+      "printed_literal": "5 validation IDs",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "lineage catalog",
+      "recomputed": 29,
+      "printed_literal": "29-episode catalog",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "direction x \u2212 20 mm per-seed row",
+      "recomputed": "\u22126.1 / +1.0 / \u22126.0",
+      "printed_literal": "\u22126.1 / +1.0 / \u22126.0",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "direction x + 20 mm per-seed row",
+      "recomputed": "+5.1 / +5.1 / +6.0",
+      "printed_literal": "+5.1 / +5.1 / +6.0",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "direction y \u2212 20 mm per-seed row",
+      "recomputed": "+9.1 / \u22122.0 / +4.0",
+      "printed_literal": "+9.1 / \u22122.0 / +4.0",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    },
+    {
+      "label": "direction y + 20 mm per-seed row",
+      "recomputed": "+9.1 / +5.1 / \u22122.0",
+      "printed_literal": "+9.1 / +5.1 / \u22122.0",
+      "literal_present": true,
+      "precision_ok": null,
+      "authority_ok": null
+    }
+  ],
+  "recomputed_summary": {
+    "macro_dG": 0.023552188552188557,
+    "macro_dH": 0.0973063973063973,
+    "per_seed_dG": {
+      "4407": 0.04292929292929292,
+      "4408": 0.022727272727272728,
+      "4409": 0.005000000000000011
+    },
+    "per_seed_dH": {
+      "4407": 0.1111111111111111,
+      "4408": 0.08080808080808083,
+      "4409": 0.09999999999999998
+    },
+    "interval_dG": [
+      -0.023592018845430763,
+      0.07069639594980788
+    ],
+    "interval_dH": [
+      0.059224474386723215,
+      0.1353883202260714
+    ],
+    "per_direction_macro_pp": {
+      "x \u2212 20 mm": -3.6835016835016834,
+      "x + 20 mm": 5.367003367003367,
+      "y \u2212 20 mm": 3.69023569023569,
+      "y + 20 mm": 4.0471380471380485
+    },
+    "per_direction_seed_values_pp": {
+      "x \u2212 20 mm": {
+        "4407": -6.0606060606060606,
+        "4408": 1.010101010101011,
+        "4409": -6.0
+      },
+      "x + 20 mm": {
+        "4407": 5.05050505050505,
+        "4408": 5.05050505050505,
+        "4409": 6.0
+      },
+      "y \u2212 20 mm": {
+        "4407": 9.090909090909088,
+        "4408": -2.0202020202020194,
+        "4409": 4.000000000000001
+      },
+      "y + 20 mm": {
+        "4407": 9.090909090909092,
+        "4408": 5.05050505050505,
+        "4409": -1.9999999999999962
+      }
+    },
+    "pooled_contrast": 0.023489932885906062,
+    "counts": {
+      "attempted": 3000,
+      "eligible": 2980,
+      "successes": 767,
+      "min_eligible": 99,
+      "pooled": {
+        "C": {
+          "successes": 260,
+          "eligible": 1192
+        },
+        "T": {
+          "successes": 288,
+          "eligible": 1192
+        }
+      }
+    },
+    "retired_v1_gate_recount": {
+      "cells": 30,
+      "attempted": 3000,
+      "eligible": 2980,
+      "successes": 12,
+      "by_arm": {
+        "C": 6,
+        "T": 6
+      }
+    },
+    "lineage": {
+      "attempts": 248,
+      "accepted": 243,
+      "rejected": 5,
+      "deficient_train_cells": 0,
+      "source_train_ids": 40,
+      "excluded": 16,
+      "train": 24,
+      "validation": 5,
+      "catalog": 29,
+      "image_cameras": 2
+    },
+    "cost": {
+      "total_hours": 7.36382,
+      "cap": 24.0,
+      "per_seed_pair_hours": 2.4546066666666664
+    }
+  },
+  "load_bearing_checks": {
+    "wrong_denominator_attempted_instead_of_eligible": {
+      "recomputed_with_attempted": 0.02333333333333334,
+      "printed_eligible_value": 0.023552188552188557,
+      "pass": true,
+      "note": "the endpoint moves if the denominator is wrong, so the eligible denominator is load-bearing rather than decorative"
+    },
+    "missing_model_seed_pair_4409": {
+      "value_with_three_pairs": 0.023552188552188557,
+      "value_if_4409_dropped": 0.032828282828282825,
+      "positive_pairs_if_dropped": 2,
+      "pass": true,
+      "note": "dropping a seed pair changes both the mean and the replication count the screens use"
+    },
+    "checkpoint_identity": {
+      "distinct_checkpoint_paths": 6,
+      "distinct_steps": [
+        "005000"
+      ],
+      "pass": true,
+      "note": "a validation-best or intermediate checkpoint would change this set; the analysis binds the checkpoint from the manifest, not from terminal.json"
+    },
+    "adapter_refusal_tests": {
+      "returncode": 0,
+      "summary": "8 passed, 11 deselected",
+      "pass": true,
+      "note": "missing cell, wrong identity, populated output dir, count/gate mismatch, and the known below and above threshold fixtures"
+    }
+  },
+  "failures": [],
+  "verdict_under_test": "NOT_WORTH_REPLICATION_AT_THIS_BUDGET",
+  "integrity_acceptance_under_test": "PASS"
+}

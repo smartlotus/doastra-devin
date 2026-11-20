@@ -1,0 +1,33 @@
+# N32: bounded reference recoverability of genuine N31 losses
+
+Question: can the original DDPM100 reference recover from two authentic candidate-induced failures where N31's matched controls succeeded from reset? N31 established no consistent transfer gain (+5pp and−5pp); the new comparison distinguishes a missing corrective capability from state-specific difficulty after earlier student actions. It does not reopen N31, test a new training recipe or demonstrate generalization.
+
+## Evidence, hypotheses and literature
+
+Before new reference outcomes, NEXT_SELECTION.json chose the first ascending candidate-only loss at each optimizer seed:6101/reset20300014 and6102/reset20300005. At fixed H6 cut600, distances/yaws are29.81mm/7.43° and19.49mm/10.56°. Both original candidates finish1000 steps without success. The two controls succeed from reset, which does not prove that they or the teacher can recover from candidate-induced cut states.
+
+H1: corrective supervision is too restricted; the reference can recover from both actual losses while the students still fail. H2: earlier actions create states outside this reference's demonstrated bounded recovery ability; at least one reference also fails within400 remaining actions. H3: re-entry/input/history sensitivity changes student outcomes; any re-entry student success invalidates an attribution to persistent student inability and must be disclosed. Neither a teacher failure nor two hand-selected failures prove physical impossibility or a population success rate.
+
+Primary literature is the2026-10-12 source review pinned at `plans/20261012_coupled_transfer/LITERATURE.md`: original DAgger motivates labeling learner visitation, DART motivates calibrated recovery coverage, RaC separates returning to familiar states from corrective completion, and Reward-DAgger2026 is recent progress-gating prior art. Their policies/benchmarks are not reproduced. Here the purpose is reference feasibility on genuine simulation states, not a novel corrective algorithm. N31's scalar geometry envelope is diagnostic only and does not certify matching image/contact distributions.
+
+## Registered experiment and work budget
+
+New run `runs/failure_recovery_20261012`, four continuations (two selected states×student/reference). Source students are unchanged N30 candidate endpoints at actual AdamW3600. Original recorded600-action prefixes are replayed; initial complete physics, all pre-cut low-dimensional dynamics and complete cut bank fingerprints must agree. Before any teacher action sampling, collect actual two-frame RGB/joint bank inputs at both cuts. Both arms serve that same first bank; later inputs are live healthy observations. Full original H6 queue, cut600+400=1000 total actions, simultaneous15mm/5° success and immediate physical termination.
+
+Teacher: original weights, DDPMScheduler100, raw16[1:7] serving. Query seed=SHA256(weights SHA|reset seed|cut step|absolute query step), first8 bytes little-endian modulo2^31−1. Hard134 attempted teacher denoising calls shared across two reference arms; no rescue repeat or seed change. Cache each genuine raw query/input/physical state before executing actions; resume reuses the original query, charges no duplicate sampling, and records whether current pixels equal its archive. Only actually executed lanes qualify as supervision. No labels are synthesized from old low-dimensional trajectories.
+
+Students: hard134 attempted conditioning/head forwards. Four scientific episodes each at most400 post-cut actions;2400 scripted-prefix actions and at most1600 continuation actions; bank additionally replays1200 actions, zero network queries. Fixed work counts are hard; elapsed estimates advisory in accordance with the existing user correction. Nominal bank120s/evaluation1200s, expected5–10min from earlier teacher throughput. No new reset, training, helper, extra horizon, mixture update or independent confirmation. All attempts and committed trajectories remain archived; unknown/failed work is not dispatched again under a new identity.
+
+Engineering budget: one already qualified N29/N30 bank from reset20292018, two12-action student continuations and one12-action reference fixture using archived DDPM100 raw outputs (no new denoising). Actual STOP after a fixture query commit, resume/cache reuse and immutable committed-unit checks. This tests serving, state bank and resume plumbing, not the reference's scientific performance or a real new DDPM100 query. Existing original teacher sampler/provenance evidence remains applicable to its unchanged code.
+
+## Decision and stopping rules
+
+Require the complete healthy four-cell matrix first. If any student re-entry succeeds, register `student_reentry_changed`; resolve that limitation before claiming a persistent reference gap. Otherwise both teacher successes register `both_losses_reference_recoverable`; one registers `reference_recovery_mixed`; zero registers `bounded_reference_recovery_not_demonstrated`. No result adds samples or launches training. All outcomes retain per-state distances, yaw, contact flags and phase trajectories.
+
+If both references succeed, the next scientifically justified design is genuine multi-state learner-visitation supervision versus an equal-query/equal-update coverage baseline, with reduced angular weighting separately controlled. If one/none succeeds, target earlier prevention or distinguish reference stochasticity with a new bounded question, rather than training unreachable terminal labels or changing the old horizon. This is result-selected development evidence: no independence, method effectiveness or novelty upgrade.
+
+## Pre-execution self-review and completion
+
+Banking after exact physical admission eliminates first-input differences between arms; it does not promise pixel equality to the original N31 live images. Prefix actions and bank cut state, not chronology guesses, define upstream identity. The same teacher seed schedule must not be reselected after a failure. A single sampled reference continuation per state only establishes demonstrated recoverability or non-demonstration under these seeds; failure is not impossibility. Student re-entry is necessary to reveal input sensitivity.
+
+Completion requires all four trajectories, true initial/cut evidence, healthy actual input archives, source endpoint/teacher/config/code hashes, raw actions and attempted-call ledgers verified; registered decision recomputed; failure explanations/capability/costs updated; next concrete selection or design retained, reproducible controls and private checkpoint backup supplied. Self-review and separate raw recomputation are not independent model review. Preserve all N31/N30 and CubePlace work.

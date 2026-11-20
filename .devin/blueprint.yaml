@@ -1,0 +1,24 @@
+runs-on: linux
+clone:
+  ref: main
+  depth: 1
+  tags: false
+  submodules: false
+  lfs: false
+initialize:
+  - name: Install Python 3.11
+    uses: github.com/actions/setup-python@v5
+    with:
+      python-version: "3.11"
+maintenance:
+  - name: Verify the lightweight handoff
+    run: |
+      set -eu
+      python3 --version
+      python3 -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
+      python3 scripts/devin/check_bundle.py
+knowledge:
+  - name: test
+    contents: Run `python3 scripts/devin/check_bundle.py` from the repository root. See `devin/SOURCE_MAP.md` for a test's scoped native dependencies.
+  - name: continuation
+    contents: Read root `AGENTS.md` and `.ops/PROJECT.md`, then `devin/CONTINUATION.md`. Confirm the exact source SHA and role. The cloud VM is a development workspace. Real compute and durable archives stay with their existing provider and owner.

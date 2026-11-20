@@ -1,0 +1,18 @@
+{
+  "schema": "n3-learning-calibration-v1",
+  "source_campaign": "runs/student_campaign_20260910_095428_89133ce2",
+  "source_n2": "runs/student_campaign_n2",
+  "train_seeds": [1101, 1102],
+  "home_demonstrations": 2,
+  "updates": 1000,
+  "eval_seed_base": 82000,
+  "eval_count": 40,
+  "mode": "act_a0",
+  "cpu_workers": 2,
+  "gpu_workers": 1,
+  "total_active_hours": 8,
+  "train_hours": 2,
+  "eval_hours": 0.5,
+  "max_steps": 1000,
+  "auto_n4": false
+}

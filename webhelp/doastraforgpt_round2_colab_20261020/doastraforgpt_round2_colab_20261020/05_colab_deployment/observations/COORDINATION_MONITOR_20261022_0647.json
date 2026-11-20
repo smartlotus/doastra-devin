@@ -1,0 +1,33 @@
+{
+  "observed_at_utc": "2026-10-21T22:48:05.398595+00:00",
+  "five_line_sample_completed_at_utc": "2026-10-21T22:43:36+00:00",
+  "actual_resource_sample_epoch": 1792622391.8825226,
+  "sample_beijing": "2026-10-22T06:39:51.882523+08:00",
+  "science_delta": {
+    "new_qualified_independent_data": 0,
+    "new_confirmed_optimizer_updates": 0,
+    "new_formal_models": 0,
+    "new_effective_scientific_diagnostics": 0
+  },
+  "resources": {
+    "assignments_at_sample": 0,
+    "balance_CU": 192.78701684262612,
+    "account_total_rate_CUh": 0.0,
+    "current_inventory": "last official sample empty; current after sample UNKNOWN",
+    "sample_source": "reports/colab_maintenance_20261021/runtime/NETWORK_PROBE_1792622420016211000.json",
+    "WSL_colab_https": "REQUEST_FAILED ConnectionError 15.397s",
+    "Windows_SDK_GET": "PASS read-only; no full lifecycle controller"
+  },
+  "five_lines": {
+    "mainline": "R4 POST503/same UUID no endpoint; owner testing task-local Windows route; no retry or confirmed training.",
+    "B1": "V3 ticket/source consumer PASS; WSL SDK credential refresh fallback reached EOFError before allocate; no request/assignment; ticket unconsumed.",
+    "B2": "blocked awaiting real B1 student trajectory; expert batch remains separate.",
+    "Can": "R4-002 consumer frozen PASS; preallocation credential export timeout 125s + decode error; no allocation request/assign; ticket unconsumed.",
+    "Smol": "R2C closed/no worker; new CPU diagnostic package reported ready but no public ticket or allocation yet."
+  },
+  "other_owners": {
+    "ACT": "endpoint absent at latest official sample; absence cause and worker result UNKNOWN.",
+    "MX": "HTTP503/no endpoint/0 confirmed model updates."
+  },
+  "maintenance": "Windows read-only SDK binding has only GET capability and HTTP-stub allocation tests; E confirms current full controller remains Linux-only. No cross-owner code changes."
+}

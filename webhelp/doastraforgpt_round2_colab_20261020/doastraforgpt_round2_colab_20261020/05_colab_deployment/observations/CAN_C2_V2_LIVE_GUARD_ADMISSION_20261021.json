@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_OFFICIAL_CLI_NUMERIC_JSON_THROUGH_FROZEN_DEADLINE_PARSER_PASS",
+  "observed_epoch": 1792573361.7162066,
+  "official_cli_exit": 0,
+  "raw_sample": {
+    "status": "EXACT_OFFICIAL_BUDGET_SAMPLE",
+    "sample_epoch": 1792573361.6606412,
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.90614979833947,
+    "phase_baseline": 194.90614979833947,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.86385020166053",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "guard_verdict": {
+    "decision": "ADMIT",
+    "reason": "ADMITTED",
+    "precision_source": "get_consumption_user_info.paid_compute_units_balance",
+    "balance": 194.90614979833947,
+    "phase_baseline": 194.90614979833947,
+    "phase_drawdown": "0E-14",
+    "historical_drawdown": "0.86385020166053",
+    "prior_attempt_costs_preserved": true,
+    "own_endpoint_fee": "UNKNOWN"
+  },
+  "VM_allocations": 0
+}

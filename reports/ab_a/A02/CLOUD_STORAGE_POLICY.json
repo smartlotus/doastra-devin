@@ -1,0 +1,52 @@
+{
+  "schema": "ab-a-cloud-storage-policy-v1",
+  "observed_utc": "2026-11-08T04:00:00Z",
+  "canonical_storage": {
+    "teacher_bundle": {
+      "google_drive": {
+        "folder_name": "doastra-ab-a-20261108",
+        "file_id": "19fEsVvJL72OqA6ZZQA4JFLkjXbnOJsiX",
+        "archive_bytes": 1066270720,
+        "archive_sha256": "d7ce78c8e2ee27311c2f34466a399eab5a60a9434bc820818cd1438f8b0963e0",
+        "provider_readback": "FULL_BYTE_SHA256_PASS"
+      },
+      "kaggle_dataset": "lotus30/doastra-ab-a-g05-teacher-input-20261107-001",
+      "kaggle_version": 2,
+      "teacher_model_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14"
+    },
+    "process_and_evidence": {
+      "google_drive": {
+        "folder_name": "doastra-ab-a-20261108",
+        "file_id": "1bGY82QRl9EOpZf6JkGhUFBA7_pbpUrUO",
+        "archive_bytes": 921600,
+        "archive_sha256": "abddb68c50c4d1037666ecff7261b7c9fd8926eec26de7901025f162ac8d0537",
+        "provider_readback": "FULL_BYTE_SHA256_PASS"
+      }
+    },
+    "native_pusht_inputs": {
+      "google_drive": {
+        "folder_name": "doastra-ab-a-20261108",
+        "file_id": "14N-w7UWie126wyzmdkj5conDLilPbhY2",
+        "archive_bytes": 5335040,
+        "archive_sha256": "a0adc50522d82fdcde2a37490ae75cae7dfd06c79657715a9704fb62ca22307a",
+        "provider_readback": "FULL_BYTE_SHA256_PASS"
+      },
+      "source_manifest": "reports/ab_a/A02/LOCAL_PUSHT_INPUTS.json"
+    }
+  },
+  "execution_route": {
+    "compute": "kaggle_gpu",
+    "large_inputs": "kaggle_dataset_or_google_drive",
+    "large_intermediates": "kaggle_working_then_direct_drive_upload",
+    "local_retention": "lightweight_receipts_manifests_and_small_json_results",
+    "direct_export_entrypoint": "research/ab_a/kaggle_drive_export.py",
+    "secret_name": "DOASTRA_GDRIVE_OAUTH_JSON",
+    "required_kaggle_setting": "internet_enabled_for_drive_export_only",
+    "notebook_policy": "Keep one private AB-A Kaggle Notebook and save new versions. Attach the Drive Secret once to that Notebook.",
+    "native_input": "Download the Drive archive into Kaggle working storage, verify SHA-256, extract, then run the bounded native probe",
+    "native_kernel": "research/ab_a/kaggle_native_continuation_kernel.py"
+  },
+  "current_state": "TEACHER_AND_PROCESS_BASELINES_CLOUD_COMMITTED",
+  "next_run_requirement": "Do not stage large Kaggle outputs through the local workstation. Export from /kaggle/working to Drive and download only JSON receipts or bounded diagnostics.",
+  "latest_process_archive_receipt": "reports/ab_a/A02/DRIVE_ARCHIVE_PROCESS_006.json"
+}

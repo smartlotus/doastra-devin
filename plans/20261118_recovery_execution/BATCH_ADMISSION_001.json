@@ -1,0 +1,94 @@
+{
+  "observed_start_utc": "2026-11-18T05:46:27.729971+00:00",
+  "actual_free_seconds": 258.677,
+  "quota": {
+    "quotaRefreshTime": "2026-11-21T00:00:00.000Z",
+    "gpuQuota": {
+      "timeUsed": "107741.323s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "108000s",
+      "minimumTimeAllowed": "108000s",
+      "hasEverRun": true
+    },
+    "tpuQuota": {
+      "timeUsed": "0s",
+      "timeReserved": "0s",
+      "totalTimeAllowed": "72000s",
+      "minimumTimeAllowed": "72000s"
+    }
+  },
+  "partition": "FULL_ORDERED_REFLECTED_PARTITION_VERIFIED",
+  "batches": [
+    {
+      "batch": 1,
+      "ref": "lotus30/doastra-ab-b-neargoal-split-20261117-01",
+      "contract": "ff4bf045af9f0a1d233ac8806210c704a28c9d06432c1bef8b811b62d5860895",
+      "lease": 1000,
+      "private_folder_read": true,
+      "stop": false,
+      "save_intent": false,
+      "save_response": false,
+      "admission": {
+        "basis": "AUTHENTICATED_FILTERED_OWN_INVENTORY_NO_MATCH",
+        "search": "doastra-ab-b-neargoal-split-20261117-01",
+        "pages": 1,
+        "returned_refs": [],
+        "absolute_absence_verified": false,
+        "save_create_only_guaranteed": false,
+        "account_witness": {
+          "ref": "lotus30/doastra-ab-b-so100-preflight-20261110-001",
+          "id": 144222635,
+          "private": true
+        },
+        "reads": {
+          "get_kernel": {
+            "http_status": 403,
+            "target_ref": "lotus30/doastra-ab-b-neargoal-split-20261117-01",
+            "interpretation": "UNKNOWN_PERMISSION_OR_ABSENCE"
+          },
+          "get_kernel_session_status": {
+            "http_status": 403,
+            "target_ref": "lotus30/doastra-ab-b-neargoal-split-20261117-01",
+            "interpretation": "UNKNOWN_PERMISSION_OR_ABSENCE"
+          }
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "ref": "lotus30/doastra-ab-b-neargoal-split-20261117-02",
+      "contract": "8b8ed90d0cc4c359787fa4cb614c2ccc914cacd692b1150947b3c0696046d15e",
+      "lease": 720,
+      "private_folder_read": true,
+      "stop": false,
+      "save_intent": false,
+      "save_response": false,
+      "admission": {
+        "basis": "AUTHENTICATED_FILTERED_OWN_INVENTORY_NO_MATCH",
+        "search": "doastra-ab-b-neargoal-split-20261117-02",
+        "pages": 1,
+        "returned_refs": [],
+        "absolute_absence_verified": false,
+        "save_create_only_guaranteed": false,
+        "account_witness": {
+          "ref": "lotus30/doastra-ab-b-so100-preflight-20261110-001",
+          "id": 144222635,
+          "private": true
+        },
+        "reads": {
+          "get_kernel": {
+            "http_status": 403,
+            "target_ref": "lotus30/doastra-ab-b-neargoal-split-20261117-02",
+            "interpretation": "UNKNOWN_PERMISSION_OR_ABSENCE"
+          },
+          "get_kernel_session_status": {
+            "http_status": 403,
+            "target_ref": "lotus30/doastra-ab-b-neargoal-split-20261117-02",
+            "interpretation": "UNKNOWN_PERMISSION_OR_ABSENCE"
+          }
+        }
+      }
+    }
+  ],
+  "observed_end_utc": "2026-11-18T05:46:47.975261+00:00"
+}

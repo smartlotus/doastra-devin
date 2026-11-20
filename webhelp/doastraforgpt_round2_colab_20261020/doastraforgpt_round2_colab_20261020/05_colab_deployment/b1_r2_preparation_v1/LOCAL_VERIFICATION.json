@@ -1,0 +1,59 @@
+{
+  "status": "CPU_ENGINEERING_EQUIVALENCE_PASS_CLOUD_WORKER_PENDING",
+  "observed_at_utc": "2026-10-20T12:20:07.687328+00:00",
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/test_cubeplace_adapter.py",
+    "passed": 15,
+    "elapsed_s": 0.48
+  },
+  "real_input_validation": {
+    "status": "CPU_ADAPTER_EQUIVALENCE_PASS_FORMAL_DATA_INCOMPLETE",
+    "cloud_execution": "NOT_RUN",
+    "model_constructions": 0,
+    "optimizer_updates": 0,
+    "physics": 0,
+    "renders": 0,
+    "actual_new_roots": 0,
+    "base30": 30,
+    "expanded_not_collected": 90,
+    "actual_feature_files_verified": 156,
+    "actual_probe_anchors": 9,
+    "equal_batch_fields": {
+      "observation.state": true,
+      "observation.images.cam_top": true,
+      "observation.images.cam_side": true,
+      "action": true,
+      "action_is_pad": true
+    },
+    "stats_fit_count": 30,
+    "input_width": 11,
+    "action_dim": 4,
+    "images": [
+      3,
+      128,
+      128
+    ],
+    "prediction_horizon": 16,
+    "execution_horizon": 4,
+    "mmap": true,
+    "elapsed_seconds": 3.9209999999998217
+  },
+  "limitations": [
+    "Not a full B1-R2-01 independent admission",
+    "Original source receipt to portable export chain still needs implementation",
+    "Cloud worker/export/restore and inference import not yet connected",
+    "90 expanded training episodes NOT_COLLECTED",
+    "No model/optimizer/native/render calls"
+  ],
+  "files_sha256": {
+    "cubeplace_unit/adapter.py": "825c427086d4ae3739604dbacd574c9c2fa84ad31fb7166d5dc4f2981f420b9e",
+    "cubeplace_unit/control_memory.py": "82e5709e8f6731009f7a9a40f470fabf555c962ea1d46966c5c743176689804c",
+    "cubeplace_unit/model_backend.py": "d2a5986c182a45c001f2158cd94ce455448f7eeab7598d301ea19f4fb287c9c0",
+    "cubeplace_unit/prepare.py": "4bd70083ae02ad3ae6daa5c13a08b3355bc00c7e1a0d9b7d1cacc81eae36c879",
+    "cubeplace_unit/SCHEMA.md": "f6aa9b82212921b27c7a57e190d5a613f1d68373629845738f29c5037cbcaaf1",
+    "cubeplace_unit/SOURCE_MANIFEST.json": "516e8aa78f0424900fe528eda7d2dd7622122465aa8d3e57ab2b15ce12774c5f",
+    "cubeplace_unit/vendor_data.py": "4219776fe1a08dccd8a142fad20dd36e93eb9884007d0e17e236c2f86a5fcb4d",
+    "cubeplace_unit/vendor_model.py": "227df683f372731eed0264fb5e5aa750386fb069bdbdbaa048edc683486f282a",
+    "cubeplace_unit/__init__.py": "c9e5c0d4af1fdc729c52eae47651c355680c76abc4a52685d8504a969939b31d"
+  }
+}

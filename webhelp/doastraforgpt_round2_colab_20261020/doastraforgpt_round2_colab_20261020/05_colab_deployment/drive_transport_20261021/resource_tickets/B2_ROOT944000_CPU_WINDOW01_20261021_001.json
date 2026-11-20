@@ -1,0 +1,66 @@
+{
+  "schema": "doastra.public.resource.ticket.v1",
+  "ticket": "B2_ROOT944000_CPU_WINDOW01_20261021_001",
+  "task_id": "B2-1_NEXT_WINDOW",
+  "status": "LAUNCH_ADMITTED_TO_ORIGINAL_OWNER",
+  "owner_thread": "01a154bd-0066-7a51-95c9-a9f2a1c1f1ee",
+  "public_owner": "01a158e1-23f9-7570-80d0-b95fceef8c86",
+  "maximum_new_CPU_allocations": 1,
+  "maximum_lease_seconds": 900,
+  "stage_CU_cap": 0.05,
+  "cumulative_single_source_CU_cap": 0.1,
+  "joint_B1_B2_CU_cap": 7,
+  "only_root": 944000,
+  "analysis_CPU_charged": 25,
+  "analysis_CPU_remaining": 35,
+  "maximum_analysis_wall_seconds": 180,
+  "output_cap_bytes": 8388608,
+  "GPU": 0,
+  "native_calls": 0,
+  "collection": 0,
+  "training": 0,
+  "no_purchase": true,
+  "resource_revision_sha256": "a1c513896a1de5180dba45102c5c7034935b0766ffbcb206ac4c4774f2a9e5f0",
+  "window_freeze_sha256": "b47dfbe78dcb9ac11ef1cac63ea6930fd559b538ce45957026bd2a8a37db6255",
+  "scientific_contract_sha256": "3a2a6015a5ac5ef0bbfb0e1d5cf9641939958470f0be66b48fa81a5b8d4bb317",
+  "allocation_request_before_epoch": 1792574774.340303,
+  "issued_at_utc": "2026-10-21T09:16:14.340302+00:00",
+  "bootstrap_sha256": "b48c5753f8742bb759288a2fac445939f589e83250b7573522f3ef79331c8c8e",
+  "provider_inputs_sha256": "7d4bca029d0f189a0425decb09e014bcff11606f9821214ebf1a83f1a57fdb7d",
+  "global_baseline_CU": 195,
+  "global_CU_cap": 20,
+  "latest_precise_account": {
+    "balance": 194.90614979833947,
+    "observed_epoch": 1792573997.6023993,
+    "assignments": [
+      {
+        "endpoint": "m-s-usc1b9-17gqd5gdocad7",
+        "hardware": "NONE",
+        "shape": "STANDARD"
+      }
+    ],
+    "scope": "OFFICIAL_READONLY_PRECISE_BALANCE_INVENTORY"
+  },
+  "maximum_concurrent_CPU": 2,
+  "prior_CU_fee": "UNKNOWN_SHARED_ACCOUNT",
+  "cumulative_CU_budget_reservation": {
+    "prior_closed_window_reserved_CU": 0.05,
+    "new_window_max_CU": 0.05,
+    "total_max_CU": 0.1,
+    "prior_observed_fullaccount_proxy_upper_CU": 0.042556307544145966,
+    "proxy_interval_basis": "Official two-decimal display lowerendpoint; sourceaccountbaseline before sharedB1 window through after B1release. Not exact B2 fee, not new global spend.",
+    "source_usage": "reports/branch3_can_r2_20261020/construction_crash_diagnostic_v1/USAGE_1792571439319044298.json"
+  },
+  "only_legal_source": "Persisted B1root944000, new independent B2 admission required; no closedjob replay",
+  "phase_offsets": {
+    "restore_ready": 300,
+    "maximum_analysis_start": 390,
+    "analysis_finish": 570,
+    "provider_finish": 810,
+    "hard_release": 900
+  },
+  "authority": "R0 exact new B2 standalone window; B2 is sole VM/analysis owner",
+  "credential_policy": "Access-only >=1200s, publicmaster remainsprivate, source/archive excludes credentials",
+  "no_automatic_replacement": true,
+  "release": "Original B2 singlecontroller; exactendpoint+boot ownership, closed result/providerreadback/import then release/serverabsence; localWindowsWSLnetwork required"
+}

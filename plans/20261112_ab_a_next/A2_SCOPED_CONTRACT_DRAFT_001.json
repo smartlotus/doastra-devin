@@ -1,0 +1,79 @@
+{
+  "schema": "ab-a-next-scoped-a2-contract-draft-v1",
+  "scope_id": "AB11.12-A2-SCOPED-001",
+  "status": "SCOPED_A2_USER_SELECTED_INPUT_ADMISSION_PENDING",
+  "recorded_utc": "2026-11-15T17:36:37.252856+00:00",
+  "scope_authority": {
+    "source": "Direct user response to A2 physical exclusion scope question",
+    "answer": "\u53e6\u5f00\u9650\u5b9a\u8303\u56f4\u7684 A2",
+    "standing_execution_authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112"
+  },
+  "baselines": {
+    "original_value_contract": {
+      "path": "plans/20261112_ab_a_next/A2_VALUE_CONTRACT_DRAFT_001.json",
+      "bytes": 7533,
+      "sha256": "07da939c77aaf7c755c4deb5b3fee1b198b5d6293332d1fb456db7b4fcac4abe"
+    },
+    "original_scope_assessment": {
+      "path": "plans/20261112_ab_a_next/A2_EXCLUSION_SCOPE_AFTER_V18.md",
+      "bytes": 4617,
+      "sha256": "5f2d2abf481cecb3503bf8a09f0c5db6e8ff9a3d17e2f756e929ffce82bffa13"
+    },
+    "catalog": {
+      "path": "reports/ab_a_next/legacy_catalog_cloud_001/VERIFICATION.json",
+      "bytes": 4877,
+      "sha256": "37bab4982a2e5f313ceea1047385acbdae41d446f408e56c101c167e986dad59"
+    },
+    "capture": {
+      "path": "reports/ab_a_next/capture_compatibility_002/ACCEPTANCE.json",
+      "bytes": 36399,
+      "sha256": "5ae29a3d055118a2757aab44b250eb657312d82f8b557bed2192408b3ffb3878"
+    }
+  },
+  "estimand": {
+    "parent": "A2_VALUE_CONTRACT_DRAFT_001",
+    "head_order_and_six_primary_strata": "prospective_strata.assign",
+    "parent_child_clocks_unchanged": true,
+    "full_native_success_unchanged": true,
+    "hold_requires_native_qualification": true,
+    "minimum_aligned_arms": [
+      "COMPLETE_OLD_TAIL",
+      "COMPLETE_NEW_PREFIX",
+      "NEW_FIRST_ACTION_ONLY"
+    ]
+  },
+  "exclusions": {
+    "claim": "Prospective holdout from recorded provenance, physical separation from directly comparable native witnesses, and conditional separation from the pinned G03/G04 reconstruction",
+    "original_native_reference_count": 104,
+    "conservative_projected_pose_count": 6730,
+    "numeric_reservation_count": 9420,
+    "conditional_capture_rows_expected": 50,
+    "preserved_UNKNOWN_ids": [
+      "2036103200/home/24_7101",
+      "2036103204/home/24_7101"
+    ],
+    "retain_all_original_numeric_reservations": true,
+    "physical_comparison_tolerances_source": "research/ab_a_next/reset_configuration_cpu.py",
+    "unresolved_registered_exposures": "Keep typed unresolved records; no claim of unconditional physical separation for those records",
+    "G03_G04_original_native_state": "UNKNOWN",
+    "teacher_pretraining_and_unregistered_exposure": "UNKNOWN_OUTSIDE_CLAIM",
+    "outcome_dependent_selection": false
+  },
+  "before_scientific_launch": [
+    "Cloud extract and durably verify 50 reconstructed veto configurations from original v18 in manifest order",
+    "Freeze candidate generation and ordered inputs before outcomes",
+    "Compare candidates to original witnesses, conservative projections, conditional reconstruction, reservations and each other, with an exact evidence inventory",
+    "Freeze whole balanced blocks, splits, heads, cut controls and failure charges after measuring full-task throughput",
+    "Freeze analysis, stopping rules and required archives before outcome access"
+  ],
+  "candidate_sources": null,
+  "planned_roots": null,
+  "exact_seeds": null,
+  "wall_seconds_cap": null,
+  "final_inference": null,
+  "inputs_pinned": false,
+  "resource_bound": false,
+  "execution_enabled": false,
+  "original_A2_execution_enabled": false,
+  "automatic_replay": false
+}

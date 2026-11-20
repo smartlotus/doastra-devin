@@ -1,0 +1,21 @@
+{
+  "status": "LOCAL_PAUSED_INTEGRATION",
+  "observed_utc": "2026-11-15T14:11:55.954838+00:00",
+  "worker_tests_passed": 15,
+  "pause_guard_tests_passed": 2,
+  "actual_pause_guard_blocks_capture_prepare": true,
+  "cloud_execution_performed": false,
+  "frozen_draft_version": 16,
+  "frozen_source_changed": false,
+  "current_local_revision": 2,
+  "next_draft_version": 17,
+  "next_editor_version": 18,
+  "revision2_prepared": false,
+  "revision2_provider_submitted": false,
+  "known_frozen_draft_issue": "Parent safe-stop callback in v16 writes evidence/STOP.json; worker checks worker/STOP.json and working/STOP. Current local cloud module corrects this path. Stage a new frozen revision after explicit resume before any compute.",
+  "independent_worker_implementation_note": "reports/ab_a_next/capture_compatibility_001/WORKER_IMPLEMENTATION.md",
+  "integration_review_status": "Parent reviewed paths and interfaces; follow-up independent integration review interrupted before start at user pause",
+  "actual_native_and_render_integration": "UNVERIFIED",
+  "formal_A2_execution_enabled": false,
+  "automatic_replay": false
+}

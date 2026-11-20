@@ -1,0 +1,38 @@
+{
+  "schema": "doastra.public.ticket.disposition.v1",
+  "status": "REVOKED_PRE_ASSIGN_ENTRY_ERROR_NO_VM",
+  "observed_at_utc": "2026-10-21T11:15:43.292547+00:00",
+  "ticket": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/resource_tickets/CAN_C4_LOCAL_PREREQUISITE_CPU_20261021_001.json",
+  "original_ticket_sha256": "7be3dfac22eb1ff2e00d5cdbf827b25498ef71f60703b0bdf8c7317004c6ff72",
+  "original_source_and_failure_files_preserved": true,
+  "owner_failure_ref": {
+    "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_v1/PREALLOCATION_FAILURE.json",
+    "sha256": "91a550094e55289df5beee70e96653aec787d940e11ec4cb9cfb238f5847e624"
+  },
+  "owner_release_ready_ref": {
+    "path": "reports/branch3_can_r2_20261020/c4_local_prerequisite_v1/RELEASE_READY.json",
+    "sha256": "376bdb6e91e9d31350f15669ff204db064008ec4d8e6de593f0b62dcb1a53a97"
+  },
+  "observed_ownership_markers": {
+    "ALLOCATION_REQUEST.json": false,
+    "ASSIGN_CALL.json": false,
+    "CPU_BINDING.json": false,
+    "DEADLINE_OWNER.json": false
+  },
+  "static_cause": "main local from import reconcile,save shadows function save; UnboundLocalError before cost/intention/assign",
+  "VM_allocations_for_this_ticket": 0,
+  "scientific_native_calls": "Owner reports0; beforeassign path corroborated",
+  "old_ticket_no_longer_admissible": true,
+  "replacement_permission": "R0 exact one R1 source/alias/production main new branch mocked SDK test; no new VM allowance; wait finalready",
+  "scope_preserved": {
+    "max_resource_allocations": 1,
+    "max_lease_seconds": 1800,
+    "package_shared_cap_CU": 0.2,
+    "package_baseline_CU": 194.84158770278182,
+    "historical_baseline": 195.77,
+    "historical_shared_cap": 2,
+    "Can_slice_cap": 2,
+    "global_cap": 20
+  },
+  "no_new_R1_ticket_yet": true
+}

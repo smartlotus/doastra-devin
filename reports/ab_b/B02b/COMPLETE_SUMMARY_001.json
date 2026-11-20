@@ -1,0 +1,369 @@
+{
+  "endpoints": {
+    "fte256-s1": {
+      "arm": "FTE256",
+      "seed": 954111001,
+      "source_contract_id": "08550fcb752071c41f3cbbdaa6442a69e098b6366d5884c354856ce900f7031c",
+      "status": {
+        "TIMEOUT": 11,
+        "SUCCESS": 9
+      },
+      "failure_threshold_classes": {
+        "position_only": 6,
+        "neither": 3,
+        "orientation_only": 2
+      },
+      "failure_plateau_at_least_120": 11,
+      "failure_plateau_median": 879,
+      "success_controls": [
+        47,
+        16,
+        53,
+        60,
+        16,
+        129,
+        60,
+        188,
+        67
+      ],
+      "train_mae_mm": 3.5541231210164503,
+      "diagnostic_mae_mm": 3.4190255352288976,
+      "train_smooth_l1": 0.015704116032603552,
+      "diagnostic_smooth_l1": 0.014822891607529518
+    },
+    "fte384-s1": {
+      "arm": "FTE384",
+      "seed": 954111001,
+      "source_contract_id": "08550fcb752071c41f3cbbdaa6442a69e098b6366d5884c354856ce900f7031c",
+      "status": {
+        "TIMEOUT": 11,
+        "SUCCESS": 8,
+        "ACTION_OUT_OF_ENVELOPE": 1
+      },
+      "failure_threshold_classes": {
+        "position_only": 6,
+        "neither": 4,
+        "both_separately": 1,
+        "orientation_only": 1
+      },
+      "failure_plateau_at_least_120": 11,
+      "failure_plateau_median": 767.0,
+      "success_controls": [
+        47,
+        17,
+        57,
+        22,
+        89,
+        57,
+        136,
+        67
+      ],
+      "train_mae_mm": 3.8078279544909797,
+      "diagnostic_mae_mm": 3.7901738661331623,
+      "train_smooth_l1": 0.01724500340519303,
+      "diagnostic_smooth_l1": 0.016928007067236937
+    },
+    "fte256_v-s1": {
+      "arm": "FTE256-V",
+      "seed": 954111001,
+      "source_contract_id": "08550fcb752071c41f3cbbdaa6442a69e098b6366d5884c354856ce900f7031c",
+      "status": {
+        "TIMEOUT": 13,
+        "SUCCESS": 7
+      },
+      "failure_threshold_classes": {
+        "position_only": 3,
+        "orientation_only": 6,
+        "neither": 3,
+        "both_separately": 1
+      },
+      "failure_plateau_at_least_120": 11,
+      "failure_plateau_median": 724,
+      "success_controls": [
+        38,
+        12,
+        59,
+        14,
+        57,
+        134,
+        64
+      ],
+      "train_mae_mm": 2.9157740426967593,
+      "diagnostic_mae_mm": 3.647132677837694,
+      "train_smooth_l1": 0.01206010898313818,
+      "diagnostic_smooth_l1": 0.01651414973625812
+    },
+    "fte256-s2": {
+      "arm": "FTE256",
+      "seed": 954111002,
+      "source_contract_id": "9470b8ca8e0943a42f60bc911c63d13fc5cca6091387c5e0f2cb5ebc250a7b5d",
+      "status": {
+        "TIMEOUT": 13,
+        "SUCCESS": 6,
+        "ACTION_OUT_OF_ENVELOPE": 1
+      },
+      "failure_threshold_classes": {
+        "position_only": 5,
+        "both_separately": 2,
+        "neither": 4,
+        "orientation_only": 3
+      },
+      "failure_plateau_at_least_120": 12,
+      "failure_plateau_median": 752.5,
+      "success_controls": [
+        46,
+        14,
+        60,
+        15,
+        55,
+        54
+      ],
+      "train_mae_mm": 3.764011849512919,
+      "diagnostic_mae_mm": 3.9038041715130145,
+      "train_smooth_l1": 0.01703711740371415,
+      "diagnostic_smooth_l1": 0.017895940102815394
+    },
+    "fte384-s2": {
+      "arm": "FTE384",
+      "seed": 954111002,
+      "source_contract_id": "9470b8ca8e0943a42f60bc911c63d13fc5cca6091387c5e0f2cb5ebc250a7b5d",
+      "status": {
+        "TIMEOUT": 14,
+        "SUCCESS": 6
+      },
+      "failure_threshold_classes": {
+        "position_only": 6,
+        "both_separately": 2,
+        "neither": 2,
+        "orientation_only": 4
+      },
+      "failure_plateau_at_least_120": 11,
+      "failure_plateau_median": 603.5,
+      "success_controls": [
+        47,
+        12,
+        63,
+        14,
+        124,
+        53
+      ],
+      "train_mae_mm": 3.527666407602805,
+      "diagnostic_mae_mm": 3.8145756841775014,
+      "train_smooth_l1": 0.015621697763582786,
+      "diagnostic_smooth_l1": 0.01737868887401934
+    },
+    "fte256_v-s2": {
+      "arm": "FTE256-V",
+      "seed": 954111002,
+      "source_contract_id": "e62b2f8c367645a6a7a68398370ab09d5c902e407c9924c9a3923b666e9e2f5a",
+      "status": {
+        "TIMEOUT": 11,
+        "SUCCESS": 8,
+        "ACTION_OUT_OF_ENVELOPE": 1
+      },
+      "failure_threshold_classes": {
+        "position_only": 3,
+        "neither": 4,
+        "both_separately": 2,
+        "orientation_only": 3
+      },
+      "failure_plateau_at_least_120": 6,
+      "failure_plateau_median": 403.5,
+      "success_controls": [
+        37,
+        14,
+        65,
+        54,
+        14,
+        369,
+        70,
+        51
+      ],
+      "train_mae_mm": 2.970845158978955,
+      "diagnostic_mae_mm": 3.8772726679284832,
+      "train_smooth_l1": 0.012175460964995815,
+      "diagnostic_smooth_l1": 0.017601170237756474
+    }
+  },
+  "comparisons": {
+    "fte384-s1": {
+      "rescue_roots": [],
+      "loss_roots": [
+        "bdiag-r06"
+      ]
+    },
+    "fte384-s2": {
+      "rescue_roots": [],
+      "loss_roots": []
+    },
+    "fte256_v-s1": {
+      "rescue_roots": [],
+      "loss_roots": [
+        "bdiag-r06",
+        "bdiag-r15"
+      ]
+    },
+    "fte256_v-s2": {
+      "rescue_roots": [
+        "bdiag-r08",
+        "bdiag-r13"
+      ],
+      "loss_roots": []
+    }
+  },
+  "analysis": {
+    "contrasts": {
+      "FTE384": {
+        "per_seed": {
+          "954111001": {
+            "planned_pairs": 20,
+            "known_pairs": 20,
+            "unknown_pairs": 0,
+            "wins": 0,
+            "losses": 1,
+            "status_cells": {
+              "TIMEOUT/TIMEOUT": 10,
+              "SUCCESS/SUCCESS": 8,
+              "TIMEOUT/SUCCESS": 1,
+              "ACTION_OUT_OF_ENVELOPE/TIMEOUT": 1
+            },
+            "known_pair_difference": -0.05,
+            "full_denominator_bounds": [
+              -0.05,
+              -0.05
+            ]
+          },
+          "954111002": {
+            "planned_pairs": 20,
+            "known_pairs": 20,
+            "unknown_pairs": 0,
+            "wins": 0,
+            "losses": 0,
+            "status_cells": {
+              "TIMEOUT/TIMEOUT": 13,
+              "SUCCESS/SUCCESS": 6,
+              "TIMEOUT/ACTION_OUT_OF_ENVELOPE": 1
+            },
+            "known_pair_difference": 0.0,
+            "full_denominator_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "equal_seed_full_denominator_bounds": [
+          -0.025,
+          -0.025
+        ],
+        "equal_seed_known_pair_difference": -0.025,
+        "both_seed_differences_positive_under_missingness": false
+      },
+      "FTE256-V": {
+        "per_seed": {
+          "954111001": {
+            "planned_pairs": 20,
+            "known_pairs": 20,
+            "unknown_pairs": 0,
+            "wins": 0,
+            "losses": 2,
+            "status_cells": {
+              "TIMEOUT/TIMEOUT": 11,
+              "SUCCESS/SUCCESS": 7,
+              "TIMEOUT/SUCCESS": 2
+            },
+            "known_pair_difference": -0.1,
+            "full_denominator_bounds": [
+              -0.1,
+              -0.1
+            ]
+          },
+          "954111002": {
+            "planned_pairs": 20,
+            "known_pairs": 20,
+            "unknown_pairs": 0,
+            "wins": 2,
+            "losses": 0,
+            "status_cells": {
+              "TIMEOUT/TIMEOUT": 10,
+              "SUCCESS/SUCCESS": 6,
+              "SUCCESS/TIMEOUT": 2,
+              "TIMEOUT/ACTION_OUT_OF_ENVELOPE": 1,
+              "ACTION_OUT_OF_ENVELOPE/TIMEOUT": 1
+            },
+            "known_pair_difference": 0.1,
+            "full_denominator_bounds": [
+              0.1,
+              0.1
+            ]
+          }
+        },
+        "equal_seed_full_denominator_bounds": [
+          0.0,
+          0.0
+        ],
+        "equal_seed_known_pair_difference": 0.0,
+        "both_seed_differences_positive_under_missingness": false
+      }
+    },
+    "endpoint_status": {
+      "fte256-s1": {
+        "TIMEOUT": 11,
+        "SUCCESS": 9
+      },
+      "fte256-s2": {
+        "TIMEOUT": 13,
+        "SUCCESS": 6,
+        "ACTION_OUT_OF_ENVELOPE": 1
+      },
+      "fte384-s1": {
+        "TIMEOUT": 11,
+        "SUCCESS": 8,
+        "ACTION_OUT_OF_ENVELOPE": 1
+      },
+      "fte384-s2": {
+        "TIMEOUT": 14,
+        "SUCCESS": 6
+      },
+      "fte256_v-s1": {
+        "TIMEOUT": 13,
+        "SUCCESS": 7
+      },
+      "fte256_v-s2": {
+        "TIMEOUT": 11,
+        "SUCCESS": 8,
+        "ACTION_OUT_OF_ENVELOPE": 1
+      }
+    },
+    "matched_physical_roots": 20,
+    "complete_outcomes": true,
+    "decision": "NO_DIRECTIONAL_DEVELOPMENT_SIGNAL",
+    "unknown_statuses": [
+      "INELIGIBLE_INITIAL",
+      "TECHNICAL_UNKNOWN",
+      "NOT_RUN"
+    ],
+    "scope": "Two-seed paired development diagnosis, with no independent confirmation or teacher re-admission."
+  },
+  "counts": {
+    "controls": 76213,
+    "physics_steps": 3810650,
+    "fte_queries": 12745,
+    "resets": 120,
+    "optimizer_updates": 6000
+  },
+  "timing": {
+    "formal_observed_active_seconds": 17099.63188755,
+    "completed_seed_group_active_seconds": 7846.037684579,
+    "qualification_003_actual_seconds": 203.44065614399995,
+    "qualification_002_conservative_upper_seconds": 1100,
+    "observed_stage_actual_seconds": 17303.072543693997,
+    "observed_stage_conservative_upper_seconds": 18403.072543693997,
+    "observed_stage_remaining_under_upper_seconds": 10396.927456306003,
+    "stage_cap_seconds": 28800,
+    "all_formal_shards_accounted": true,
+    "final_visual_active_seconds": 3033.550081598
+  },
+  "independent_physical_roots": 20,
+  "endpoint_evaluations": 120,
+  "interpretation": "Descriptive development comparison with two fixed training seeds and 20 shared physical roots."
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "n9-spatial-design-draft-v1",
+  "status": "DESIGN_ONLY_NOT_LAUNCHABLE",
+  "launch_authorized": false,
+  "created": "2026-09-21",
+  "root": "C:/Users/28389/Desktop/doastraforgpt",
+  "models": [
+    {
+      "id": "act_d24_3101",
+      "policy": "act",
+      "mode": "act_a0",
+      "optimizer_seed": 3101,
+      "updates": 1000,
+      "checkpoint": "runs/n5_dose_response/train_d24_3101/checkpoints/step_001000",
+      "batch": 1
+    },
+    {
+      "id": "act_d24_3102",
+      "policy": "act",
+      "mode": "act_a0",
+      "optimizer_seed": 3102,
+      "updates": 1000,
+      "checkpoint": "runs/n5_dose_response/train_d24_3102/checkpoints/step_001000",
+      "batch": 1
+    },
+    {
+      "id": "diffusion_d24_4301",
+      "policy": "diffusion",
+      "mode": "diffusion",
+      "optimizer_seed": 4301,
+      "updates": 4000,
+      "schedule_updates": 4000,
+      "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4301_r4000/checkpoints/step_004000",
+      "batch": 10
+    },
+    {
+      "id": "diffusion_d24_4302",
+      "policy": "diffusion",
+      "mode": "diffusion",
+      "optimizer_seed": 4302,
+      "updates": 4000,
+      "schedule_updates": 4000,
+      "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4302_r4000/checkpoints/step_004000",
+      "batch": 10
+    },
+    {
+      "id": "diffusion_d24_4303",
+      "policy": "diffusion",
+      "mode": "diffusion",
+      "optimizer_seed": 4303,
+      "updates": 4000,
+      "schedule_updates": 4000,
+      "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4303_r4000/checkpoints/step_004000",
+      "batch": 10
+    },
+    {
+      "id": "diffusion_d24_4304",
+      "policy": "diffusion",
+      "mode": "diffusion",
+      "optimizer_seed": 4304,
+      "updates": 4000,
+      "schedule_updates": 4000,
+      "checkpoint": "runs/n8b_replicate_4000u_b10/train_b_d24_4304_r4000/checkpoints/step_004000",
+      "batch": 10
+    }
+  ],
+  "conditions": [
+    {
+      "id": "home",
+      "kind": "home",
+      "delta": [
+        0,
+        0
+      ],
+      "role": "anchor"
+    },
+    {
+      "id": "joint_x_m020",
+      "kind": "joint",
+      "delta": [
+        -0.02,
+        0
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_x_m010",
+      "kind": "joint",
+      "delta": [
+        -0.01,
+        0
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_x_p010",
+      "kind": "joint",
+      "delta": [
+        0.01,
+        0
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_x_p020",
+      "kind": "joint",
+      "delta": [
+        0.02,
+        0
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_y_m020",
+      "kind": "joint",
+      "delta": [
+        0,
+        -0.02
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_y_m010",
+      "kind": "joint",
+      "delta": [
+        0,
+        -0.01
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_y_p010",
+      "kind": "joint",
+      "delta": [
+        0,
+        0.01
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "joint_y_p020",
+      "kind": "joint",
+      "delta": [
+        0,
+        0.02
+      ],
+      "role": "primary_response"
+    },
+    {
+      "id": "target_x_m020",
+      "kind": "target",
+      "delta": [
+        -0.02,
+        0
+      ],
+      "role": "secondary_geometry"
+    },
+    {
+      "id": "target_x_p020",
+      "kind": "target",
+      "delta": [
+        0.02,
+        0
+      ],
+      "role": "secondary_geometry"
+    },
+    {
+      "id": "target_y_m020",
+      "kind": "target",
+      "delta": [
+        0,
+        -0.02
+      ],
+      "role": "secondary_geometry"
+    },
+    {
+      "id": "target_y_p020",
+      "kind": "target",
+      "delta": [
+        0,
+        0.02
+      ],
+      "role": "secondary_geometry"
+    }
+  ],
+  "evaluation": {
+    "candidate_seed_base": 91000,
+    "count_per_cell": 100,
+    "repeats": 1,
+    "seed_window_status": "PENDING_EXHAUSTIVE_PROJECT_MANIFEST_AUDIT",
+    "candidate_rehearsal_seed_base": 90900,
+    "rehearsal_count": 10,
+    "max_steps": 1000,
+    "success_distance_m": 0.015,
+    "success_yaw_deg": 5,
+    "initial_success": "exclude and report; joint contrasts require matched eligibility",
+    "num_models": 6,
+    "num_conditions": 13,
+    "num_cells": 78,
+    "num_episodes": 7800
+  },
+  "budget": {
+    "estimated_active_hours": 53.062644,
+    "pessimistic_anchor_hours": 60.088889,
+    "proposed_total_active_hours_cap": 72,
+    "proposed_cell_active_hours_cap": 2,
+    "proposed_rehearsal_hours_cap": 2,
+    "gpu_workers": 1,
+    "approved": false
+  },
+  "analysis": {
+    "primary": "per-checkpoint joint-displacement response and matched absolute difference versus fresh home",
+    "primary_summary": "equal-weight directional mean at 10 mm and 20 mm; no pooling models as independent episodes",
+    "cross_architecture": "descriptive recipe comparison only",
+    "confirmatory_p_value_family": null,
+    "operational_success_threshold": null,
+    "claim_scope": "finite-grid conditional response; not a certified generalization boundary"
+  },
+  "gates": [
+    "N8 analysis closure accepted",
+    "checkpoint and demonstration support audit",
+    "candidate seed audit",
+    "geometry and reset restoration tests",
+    "batch/resume invariant tests",
+    "rehearsal acceptance",
+    "final immutable freeze",
+    "explicit launch instruction"
+  ]
+}

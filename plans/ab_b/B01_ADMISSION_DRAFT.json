@@ -1,0 +1,80 @@
+{
+  "schema": "ab-b-native-qualification-draft-v1",
+  "stage": "B01",
+  "status": "PARTIAL_OFFLINE_QUALIFICATION_NATIVE_NOT_BOUND",
+  "execution_enabled": false,
+  "authorization_source": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "authorization_boundary": "The standing experiment authorization does not replace exact task, runtime, storage, no-charge resource and STOP admission.",
+  "question": "Do relocated original SO100 FTE6 and G05-DDIM25 repeat the same continuation from a non-reset native packet, including visual input, queue and sampling state?",
+  "task": {
+    "environment": "original custom MuJoCo SO100 planar T, not Gym PushT",
+    "observation": "adjacent two frames, top and side 224x224 uint8 RGB, five joints",
+    "action": "physical absolute XY metres, DDIM25 raw16[1:7], FTE raw6",
+    "execution": "H6 fixed, 50 physics steps/control, terminal mask consumes only real controls",
+    "success": "distance <= 0.015 m and absolute wrapped yaw <= 5 degrees at the same original recorded control; absolute control horizon 1000"
+  },
+  "input_refs": {
+    "teacher_archive_receipt": "reports/ab_a/A02/DRIVE_ARCHIVE_TEACHER_001.json",
+    "teacher_model_sha256": "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14",
+    "teacher_scheduler_reference": "plans/20261012_paper_sampler/CONTRACT.json",
+    "teacher_steps": 25,
+    "teacher_eta": 0,
+    "fte_export_manifest": "reports/standalone_fte_20261017/EXPORT.json",
+    "scene_xml_sha256": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a",
+    "original_native_source": "plans/20261015_privileged_native_cut_feasibility/CONTRACT_FROZEN.json",
+    "asset_locations_and_checks": "reports/ab_b/B01/INTERFACE.md",
+    "split_and_fresh_cut_registry": null,
+    "source_manifest_for_target_runtime": null,
+    "workspace_envelope_m": null
+  },
+  "paired_design_proposal": {
+    "roots": 8,
+    "copies_per_root": 2,
+    "controls_per_copy": 32,
+    "allocation": "Prospective four DDIM25 paired cases and four FTE6 paired cases. Case-to-policy map and reset/cut order are unset.",
+    "comparison": "Within each pair, restore the same native packet on the same runtime; compare raw/served output, exact post-step state and observations, terminal record and actual action prefix. For a designated case, one replica performs a scoped STOP then resumes from a partly consumed H6 queue and is compared to its continuous partner.",
+    "capture_rule": "Designate eligible disjoint train/engineering roots before use. Extra work to acquire native cut packets requires its own bound ledger or reduction inside the stage budget; do not silently exclude capture cost or reuse retained evaluation roots.",
+    "parity_tolerance": null
+  },
+  "budget": {
+    "controls": 512,
+    "physics_steps": 25600,
+    "active_seconds": 3600,
+    "teacher_queries_proposed": 64,
+    "teacher_nfe_proposed": 1600,
+    "optimizer_updates": 0,
+    "new_scientific_samples": 0,
+    "output_bytes": 2147483648,
+    "min_free_bytes": 8589934592,
+    "additional_monetary_cost_usd": 0,
+    "absolute_wall_deadline_utc": null
+  },
+  "resource_and_control": {
+    "runtime": null,
+    "runtime_precision": null,
+    "runtime_device_and_driver": null,
+    "render_backend": null,
+    "owner_or_lease": null,
+    "durable_cloud_output_binding": null,
+    "run_id": null,
+    "stop_and_resume_entry": null,
+    "existing_provider_jobs_are_separate": true
+  },
+  "already_verified": [
+    "B01/INTERFACE.md: 8 synthetic and 2 archived original serving checks; SO100 source/scene and standalone FTE byte identity",
+    "B01/CACHED_HEAD_PARITY.json: two actual CPU heads, 223 cached windows each; no encoder, teacher, renderer or physical controls",
+    "B00/INPUT_IDENTITY.json: FTE dataset source and 28 cache members, full teacher cloud receipt versus exact historical pins"
+  ],
+  "stops": [
+    "Any first resource, work or wall-clock limit; persist counts and the terminal prefix.",
+    "Active project STOP, or a scoped request; checkpoint the unfinished H6 queue and prove resume identity.",
+    "Native restore or processor/queue/RNG parity failure; preserve the failed pair and block scientific branches.",
+    "Unknown execution or provider submission does not authorize replay."
+  ],
+  "downstream": {
+    "B02": "Only after real native B01 and resource admission; first tranche is the paired teacher and fixed-student screen.",
+    "B03_B04_v1": "CLOSED_NOT_DISTINCT",
+    "B_H_B1r": "UNFROZEN_REVISED_MECHANISM_PROPOSAL",
+    "automatic_scientific_dispatch": false
+  }
+}

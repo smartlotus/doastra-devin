@@ -1,0 +1,43 @@
+{
+  "decisions": [
+    "Report paired head-root outcomes"
+  ],
+  "risks": [
+    "Absolute yaw pairs unavailable; signed yaw errors used."
+  ],
+  "remaining": [
+    "Author decisions"
+  ],
+  "next_steps": [
+    "Author overlap and submission decision"
+  ],
+  "completed": [
+    "Manuscript, two figures, original NPZ and receipt audit, and nine-page PDF."
+  ],
+  "verification": [
+    {
+      "summary": "480 records, 129 first hits and 351 timeouts",
+      "exit_code": 0,
+      "command": "python reproduce.py",
+      "evidence": [
+        "papers/20261031_component_attainment_rss2027/revision_20261118/audit.json"
+      ]
+    },
+    {
+      "command": "python reproduce_raw.py PROJECT_ROOT",
+      "evidence": [
+        "papers/20261031_component_attainment_rss2027/revision_20261118/raw_audit.json"
+      ],
+      "summary": "480 source digests and 480 receipts, zero differences",
+      "exit_code": 0
+    },
+    {
+      "command": "PyMuPDF per-page render and visual inspection",
+      "evidence": [
+        "papers/20261031_component_attainment_rss2027/revision_20261118/manuscript.pdf"
+      ],
+      "summary": "Nine nonblank pages; both labeled plots on page 6; no detected clipping",
+      "exit_code": 0
+    }
+  ]
+}

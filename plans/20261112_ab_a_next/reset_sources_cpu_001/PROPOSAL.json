@@ -1,0 +1,79 @@
+{
+  "schema": "ab-a-next-frozen-reset-source-cpu-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_reset_sources_20261113_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-reset-sources-20261113-001",
+  "purpose": "Verify allmembers ofexisting frozen32409600-byte cloudnativepacket andreturnseven exactenvironment sources;no environment import,model,simulation,render ornewroot",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 300,
+  "audit_active_wall_seconds_cap": 120,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [],
+  "dataset_sources": [
+    "lotus30/doastra-smol-native-qual-input-20261101-028/1"
+  ],
+  "inputs": {
+    "pins_sha256": "46afeeca87fb3a4bf827c2758c20ecc54d28a8c10208c67771152b9aef0f9088",
+    "archive_count": 1,
+    "member_count": 50,
+    "input_cloud_bytes": 32409600
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/reset_sources_cpu_001/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/reset_sources_cpu_001/source/frozen_reset_source_cpu.py",
+      "bytes": 3551,
+      "sha256": "63f4e988c1ec73c44527ac77a1d3fc2f1c77427f1792272ada6cb0cfa5a84402"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/reset_sources_cpu_001/source/NATIVE_MANIFEST.json",
+      "bytes": 8065,
+      "sha256": "e617ac57f44c2df30f1897c9843d3fc0d2dbd1632e57e1bf17b327c9787b6237"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 48057,
+    "sha256": "cb9ec9176c864addc54542c9b9ebaf548ec81943717cfc614b6c69e55113d7f3"
+  },
+  "compact_result_names": [
+    "RESET_ENV_SOURCES.json"
+  ],
+  "transfer_worker": "research/ab_a_next/reset_source_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 262144,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}

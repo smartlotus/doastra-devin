@@ -1,0 +1,88 @@
+{
+  "schema": "doastra.finite_case.execution_binding.v1",
+  "owner_thread": "01a15f00-677a-7382-b9ae-2cfbdee04592",
+  "case_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/plans/act_time_20261021/EXECUTION_CASE_001.json",
+  "case_sha256": "75f9a23192194ba6485f98beb2c96a48ad7563a5c91b8d9107c7dedd6da0592d",
+  "contract_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/plans/act_time_20261021/CONTRACT.json",
+  "namespace_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/model_namespaces_v2/namespace-act_time.json",
+  "transport_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport_models_v2.py",
+  "allocation_transaction_path": "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_common_20261021/allocation_transaction.py",
+  "references": {
+    "package": {
+      "file_id": "1h6zrkdfFpVPaCAHnbktadsDipaabR21i",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-package-e982834e5e86",
+      "bytes": 286720,
+      "sha256": "e982834e5e86cb6db85626881d9a77bd3601c9de5063c95b795f99926ed28110",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:17:17.597122+00:00"
+    },
+    "backbone": {
+      "file_id": "1VK0EWA4GQamgTryJrFIJC7TBXrdV4LvX",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-backbone-f37072fd47e8",
+      "bytes": 46830571,
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:18:34.017640+00:00"
+    },
+    "config": {
+      "file_id": "1q-pLe7p2C6_S0GQTVLDYAcUuU_w0_8wm",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-config-09249c4ddd1e",
+      "bytes": 1740,
+      "sha256": "09249c4ddd1eb7fb8dc82dae588be7fffa449dfae4dbc0bb810a3a8870147a29",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:19:53.466235+00:00"
+    },
+    "checkpoint": {
+      "file_id": "1684WbwMD8v_GLjLr_r80FxOR0i2EmTVc",
+      "parent_id": "1XDCGsy9P7yiXsJpkWCkG40AdZX9qRlKO",
+      "line": "act_time",
+      "generation": "act-time-case001-checkpoint-aaa8e9de746d",
+      "bytes": 206394091,
+      "sha256": "aaa8e9de746db76e68286e078c8b12281ad43c92e63bbbf5b187f071dacb7569",
+      "tier": "PROVIDER_API_FULL_BYTE_SHA256_READBACK",
+      "committed_at_utc": "2026-10-21T16:40:07.136842+00:00"
+    },
+    "environment": {
+      "file_id": "1ZJxTRmFnhkAkw4JtKOIc4VF9VuX4G0Us",
+      "bytes": 4531578880,
+      "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+      "python_abi": "cp313",
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "torchvision": "0.25.0+cu128",
+        "lerobot": "0.4.4",
+        "numpy": "2.2.6",
+        "pillow": "11.3.0",
+        "safetensors": "0.6.2"
+      },
+      "reference_evidence": "reports/colab_cli_20261020/FINAL_VERIFICATION.json"
+    }
+  },
+  "access_path": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/drive_transport_20261021/private/short/access-act_time.json",
+  "initial_access_safety_seconds": 900,
+  "sdk_auth_seed": "/mnt/c/Users/28389/Desktop/doastraforgpt/.runtime/colab_cli_20261020/private/token.json",
+  "attempt_dir": "/mnt/c/Users/28389/Desktop/doastraforgpt/reports/act_time_20261021/local_attempt001",
+  "alias": "act_time-a37a3156afd8bc3d",
+  "remote_prefix": "/content/act_time_a37a3156afd8bc3d",
+  "remote_work": "/content/act_time_a37a3156afd8bc3d_work",
+  "source_sha256": {
+    "scripts/colab_maintenance_20261021/execution/case_binding.py": "fd4614e8110a10dada5b73624ad8051e91ae5f0dbef24bb091e942e480a68cdb",
+    "scripts/colab_maintenance_20261021/execution/cloud_case.py": "e946ca7d34357a6cf71e37d14cd7388f51977f180225d354ddf7d2b184cf4d85",
+    "scripts/colab_maintenance_20261021/execution/controller.py": "25f9d3679897ff12e841327b912e63f7faf22251d156484608a2eb86fc7a9a42",
+    "scripts/colab_maintenance_20261021/execution/build_binding.py": "ad02c3e7de3d93a42e74d7f754b2c965bb9ccaa697785190ff256070cdc47469",
+    "scripts/colab_maintenance_20261021/execution/Launch_Case.ps1": "48f4135021df6c25f125f4061dd2633971a01e52c3d497c314fab8ffe0760f48",
+    "scripts/colab_maintenance_20261021/runtime/lifecycle.py": "7f243f777408233b74b34220ed64fb90978c24233006708a41f92217ea171d8b",
+    "scripts/colab_maintenance_20261021/runtime/capture.py": "ab23c69f95159d237335b0a1a73ef2ba8aba36dbdc59c94a65485be08498186a",
+    "scripts/colab_cli_20261020/allocation_intent.py": "3419604dc32fdb5ed4cefefb2f4d9ed03557492928f36d8596b9ab9d044ef518",
+    "scripts/colab_cli_20261020/m2_v4/owner_identity.py": "7e78f9fd77269786822e0674ab5a36019907f529ab0e1e4017c38325da07ac4e",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/drive_transport_models_v2.py": "442887732886fdaa2477aee965194407ab91d961fcb87fa8c7f4e73a9e360bb1",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_transport_20261021/qualification/model_namespaces_v2/namespace-act_time.json": "b091ab4c00f1de5dc9f2d616ddfcccae608949a30f2d163e5ba0c010adf031db",
+    "webhelp/doastraforgpt_round2_colab_20261020/doastraforgpt_round2_colab_20261020/05_colab_deployment/drive_common_20261021/allocation_transaction.py": "4a1f4758d430fbe8afefc09ff39e3e95d367340d31dc227eed8f5d4a9ce58ed0"
+  }
+}

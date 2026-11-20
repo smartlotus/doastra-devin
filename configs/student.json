@@ -1,0 +1,53 @@
+{
+  "version": "student-stage-v1",
+  "dataset": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\campaign_20260906_133552_3b44e6f2\\expert_collection\\dataset.json",
+  "dataset_sha256": "786e7c7503210df15e4821220932ea91a7a79a08adcb7cf473b03d983daa178e",
+  "n": 20,
+  "groups": [
+    "current_support",
+    "random",
+    "stratified"
+  ],
+  "train_seeds": [
+    101,
+    202,
+    303
+  ],
+  "selection_seeds": [
+    901,
+    902,
+    903
+  ],
+  "training": {
+    "updates": 5000,
+    "microbatch": 4,
+    "accumulate": 4,
+    "lr": 0.0001,
+    "weight_decay": 1e-06,
+    "clip": 10.0,
+    "warmup": 500,
+    "checkpoint_every": 1000,
+    "seed": 101,
+    "hours": 8.0,
+    "initialization": "imagenet_backbone_random_policy",
+    "precision": "float32"
+  },
+  "pilot_updates": 1000,
+  "pilot_count": 20,
+  "pilot_seed_base": 70000,
+  "minimum_pilot_gain": 2,
+  "local_count": 100,
+  "local_seed_base": 34000,
+  "final_count": 100,
+  "final_seed_base": 80000,
+  "eval_hours": 24.0,
+  "local_hours": 36.0,
+  "oracle_count": 20,
+  "oracle_hours": 8.0,
+  "modes": [
+    "act_a0",
+    "act_a2"
+  ],
+  "run_diffusion_student": false,
+  "run_hardware": false
+}

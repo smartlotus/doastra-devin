@@ -1,0 +1,40 @@
+{
+  "schema": "doastra.colab.resource_event.v1",
+  "observed_at_utc": "2026-10-22T00:38:11.489668+00:00",
+  "observed_at_beijing": "2026-10-22T08:38:11.489668+08:00",
+  "full_five_line_poll_performed": false,
+  "official_sample": {
+    "schema": "doastra.colab.official_readonly_sample.v1",
+    "observed_at_epoch": 1792628232.617254,
+    "observed_at_utc": "2026-10-22T00:17:12.617254+00:00",
+    "observed_at_beijing": "2026-10-22T08:17:12.617254+08:00",
+    "client": "installed official Colab SDK from Windows",
+    "SDK_sha256": "af6cb28c96ac9dc3d1d1a0a7587ad87acc8e0eed36b63de301ce4b9f026755b1",
+    "read_only_calls": [
+      "list_assignments",
+      "get_consumption_user_info"
+    ],
+    "inventory": {
+      "status": "PASS",
+      "assignment_count": 0,
+      "assignments": []
+    },
+    "usage": {
+      "status": "PASS",
+      "paid_compute_units_balance": 192.50516470268462,
+      "consumption_rate_hourly": 0.0
+    },
+    "credential_values_logged": false,
+    "VM_new_calls": 0,
+    "VM_stop_calls": 0,
+    "sample_scope": "whole account; not per-VM fee"
+  },
+  "B1_ticket": {
+    "ticket": "B1_MIN_TRAIN_WINDOWS_V2_T4_20261022_001",
+    "sha256": "f808f1ed475362337018bce4b0266b5980a04dc9c41bc42632b157a949202b22",
+    "status": "SIGNED_WAITING_OWNER_SINGLE_ASSIGN"
+  },
+  "owner_latest": "Starting the unique ownership-v2 entry",
+  "durable_attempt_receipts_present": false,
+  "no_new_assignment_seen_in_official_sample": true
+}

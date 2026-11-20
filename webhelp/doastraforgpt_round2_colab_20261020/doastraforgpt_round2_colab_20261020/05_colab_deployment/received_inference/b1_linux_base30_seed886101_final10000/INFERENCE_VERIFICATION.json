@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_FINAL_ACT_CPU_INFERENCE_LOAD_AND_FORWARD_PASS",
+  "shape": [
+    2,
+    16,
+    4
+  ],
+  "tensor_fingerprint": "5bda81e879f1f2e5d0c489bb097ab5278679459e0bbdddf4da98f3efa33f737a",
+  "train_anchors": [
+    [
+      "c03f3e1a53d7dc230bf9",
+      0
+    ],
+    [
+      "c03f3e1a53d7dc230bf9",
+      44
+    ]
+  ],
+  "target_platform_comparison": {
+    "rtol": 1.3e-06,
+    "atol": 1e-05,
+    "scope": "FP32 compatibility only; fail without relaxing, retain actual error"
+  },
+  "optimizer_updates": 0,
+  "closed_loop_evaluation": false,
+  "student_learning": "NOT_EVALUATED"
+}

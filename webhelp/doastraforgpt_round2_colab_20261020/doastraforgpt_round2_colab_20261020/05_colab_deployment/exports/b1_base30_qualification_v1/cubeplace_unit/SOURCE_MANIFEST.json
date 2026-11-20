@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_SNAPSHOT_ONLY_NOT_GPU_QUALIFIED",
+  "sources": {
+    "extensions/manipulation_lab/src/manipulation_lab/dataset.py": "c2d7c4d5d9f983fe2ca1f99cb06de368a79df533c828820c80012a7ff126c0bb",
+    "extensions/manipulation_lab/src/manipulation_lab/control_memory.py": "82e5709e8f6731009f7a9a40f470fabf555c962ea1d46966c5c743176689804c",
+    "extensions/manipulation_lab/src/manipulation_lab/learning.py": "6d045e8461f50e03f1ba76fbbd2fc4e7aca60678e3427534e036b7b5329403b2"
+  },
+  "unchanged_functions": [
+    "ChunkDataset",
+    "normalize",
+    "task_reference_contract",
+    "model",
+    "seed_all",
+    "rng_state",
+    "restore_rng",
+    "tensor_digest",
+    "validation"
+  ],
+  "boundaries": "No runtime/runner/MuJoCo import. New portable verification replaces Windows path resolution only for the new schema; original validators are unchanged."
+}

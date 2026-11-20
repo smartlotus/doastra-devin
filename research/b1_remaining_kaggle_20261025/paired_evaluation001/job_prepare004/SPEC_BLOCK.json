@@ -1,0 +1,126 @@
+{
+  "authority": "USER_STANDING_EXPERIMENT_AUTHORIZATION_20261016",
+  "base_spec": "SPEC_PROSPECTIVE.json",
+  "block_id": "b1_devblock001",
+  "case_keys": [
+    "dose30_seed886101_root941000",
+    "dose120_seed886101_root941000",
+    "dose30_seed886102_root941000",
+    "dose120_seed886102_root941000",
+    "dose30_seed886103_root941000",
+    "dose120_seed886103_root941000"
+  ],
+  "case_order": "root_major_then_seed_then_dose",
+  "cell_budgets": {
+    "audit_seconds": 30,
+    "complete_operation_wall_seconds": 850,
+    "pack_seconds": 40,
+    "reserved_native_seconds": 250,
+    "technical_native_seconds_cap": 180
+  },
+  "created_utc": "2026-10-28",
+  "deviations": [
+    {
+      "admissible_by_code": true,
+      "code": "D1_BLOCK_MATRIX_BUDGET",
+      "consequence": "this is a block admission, not the 119-cell full-matrix admission; later blocks need fresh contracts and repeat the five offline16 diagnostics",
+      "id": "D1",
+      "severity": "contract_scope",
+      "what": "matrix budget 119 cases / 29750 s becomes 6 cases / 1500 s, producing a new contract_id",
+      "why": "validate_matrix only bounds 0<max_new_cases<=359 and max_new_native_seconds>0 (contract.py:54-62); validate_job requires max_job_seconds >= diagnostics+matrix+closeout (evaluation_job.py:59-61)"
+    },
+    {
+      "admissible_by_code": true,
+      "code": "D2_ROOT_MAJOR_ORDER",
+      "consequence": "no frozen entry or test exercised this order before; verify_block asserts the first six keys",
+      "id": "D2",
+      "severity": "ordering",
+      "what": "case insertion order changes from seed->dose->root to root_major_then_seed_then_dose",
+      "why": "validate_matrix compares case key sets and identities only (contract.py:30-37); digest() sorts keys so contract_id and job_id are order-invariant (adapter.py:15)"
+    },
+    {
+      "admissible_by_code": true,
+      "code": "D3_BLOCK_JOB_BUDGET",
+      "consequence": "job_prepare003/entry.py is untouched and still refuses a Kaggle access token; 11700 s of session life is the block requirement",
+      "id": "D3",
+      "severity": "entry_policy",
+      "what": "new entry with a 9900 s job budget instead of the frozen 33050 s access-token gate",
+      "why": "32150 is the frozen job budget plus its derived formula, not a job schema field (job_prepare003/entry.py:29,41,67)"
+    },
+    {
+      "admissible_by_code": true,
+      "code": "D4_REPEATED_DIAGNOSTICS",
+      "consequence": "about 3000 s of fixed cost per block; no cross-job diagnostic carry exists",
+      "id": "D4",
+      "severity": "cost",
+      "what": "all five offline16 diagnostics repeat inside every block job",
+      "why": "exactly five models and 80 attempted queries are mandatory (evaluation_job.py:41-43,57-58)"
+    },
+    {
+      "admissible_by_code": false,
+      "code": "D5_LOCAL_RECEIPTS_ONLY",
+      "consequence": "no receipt in this block may be cited as provider persistence, as job admission, as historical equivalence, or as evidence that a Colab T1 transaction occurred; any scientific claim must state D5 explicitly. The frozen deployment still names the original Colab task/owner, and the local binding declares that identity with no endpoint and no credential.",
+      "id": "D5",
+      "severity": "evidence_identity",
+      "what": "provider-persisted receipts are NOT implemented in this block: local filesystem receipts only",
+      "why": "the frozen verify_reservation (evaluation_job.py:21-27) accepts only the tier token PROVIDER_API_FULL_BYTE_SHA256_READBACK; no Kaggle job store or host-mediated T1 renewal exists, so the local reservation record carries that token together with tier_actual=LOCAL_FILESYSTEM_FULL_BYTE_SHA256_READBACK, provider_persisted=false and provider=null. The bytes/sha256 pair is a real readback of the local file, not of a provider object."
+    }
+  ],
+  "diagnostics": {
+    "dose120_seed886101": {
+      "inference_seed": 1941001,
+      "max_attempted_queries": 16,
+      "reserved_seconds": 300
+    },
+    "dose120_seed886102": {
+      "inference_seed": 1941001,
+      "max_attempted_queries": 16,
+      "reserved_seconds": 300
+    },
+    "dose120_seed886103": {
+      "inference_seed": 1941001,
+      "max_attempted_queries": 16,
+      "reserved_seconds": 300
+    },
+    "dose30_seed886102": {
+      "inference_seed": 1941001,
+      "max_attempted_queries": 16,
+      "reserved_seconds": 300
+    },
+    "dose30_seed886103": {
+      "inference_seed": 1941001,
+      "max_attempted_queries": 16,
+      "reserved_seconds": 300
+    }
+  },
+  "job_budget": {
+    "closeout_seconds": 900,
+    "max_attempted_queries": 80,
+    "max_job_seconds": 9900
+  },
+  "matrix_budget": {
+    "historical_native_seconds": 97.19236277499976,
+    "max_new_cases": 6,
+    "max_new_native_seconds": 1500.0,
+    "max_total_native_seconds": 1597.192362775
+  },
+  "not_claimed": [
+    "admission of the 119-cell development matrix: only six cells at one root are budgeted",
+    "any confirmation cell: phase stays development and confirmation_cells_opened is 0",
+    "provider persistence, provider receipts, or a Colab T1 transaction",
+    "historical equivalence: no byte/observation replay of the OSMesa Colab runs is claimed, and the Kaggle renderer/MuJoCo version must be frozen for the whole block before any comparison is made",
+    "a finished experiment: this module only freezes and prepares the block; no cell is executed here",
+    "inference: three within-root paired dose contrasts at one root are smoke-level only"
+  ],
+  "provider_binding": "LOCAL_DECLARATION_OF_FROZEN_TASK_OWNER_NO_ENDPOINT_NO_CREDENTIAL",
+  "root_set": [
+    941000
+  ],
+  "schema": "doastra.b1.block_freeze_spec.v1",
+  "staging_local": {
+    "max_result_archive_bytes": 536870912,
+    "max_small_archive_bytes": 67108864,
+    "min_free_bytes": 2147483648,
+    "termination_grace_seconds": 30
+  }
+}

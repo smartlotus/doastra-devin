@@ -1,0 +1,142 @@
+{
+  "status": "SCOPED_SCIENTIFIC_SHARD_AND_DURABILITY_PASS",
+  "observed_utc": "2026-11-16T11:31:41.635029+00:00",
+  "shard": 4,
+  "run_id": "ab_a_next_a2_scoped_pilot_20261116_s04",
+  "compute": {
+    "ref": "lotus30/doastra-ab-a-a2-scoped-pilot-20261116-s04",
+    "kernel_id": 145385148,
+    "version": 1,
+    "provider_status": "COMPLETE",
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s04",
+    "source_sha256": "ff12a7de07903f801b96f8cb11533a047e07d4247b06cb61aed4c3c1f62a0d62",
+    "automatic_replay": false
+  },
+  "publisher": {
+    "github_run": 43858374230,
+    "head": "529fb3df480825c3e362621e6b45ed4557d5591d",
+    "branch": "codex/ab-a-next-transfer-a1_1794828622440822700"
+  },
+  "durable": {
+    "name": "doastra_ab_a_next_a2_scoped_pilot_20261116_s04_98bf57973ccc3ab0.tar.gz",
+    "bytes": 26888985,
+    "sha256": "98bf57973ccc3ab08dcadd60d40cd068e1de70bb8a706bc377145772f783d586",
+    "file_id": "1xAUpCnRM2FWLJ3FHeGuFKCQtGkjflzb2",
+    "provider_readback": "FULL_BYTE_SHA256_PASS"
+  },
+  "independent_drive_metadata_match": true,
+  "temporary_secret_removed": true,
+  "host_compact_bytes": 41057,
+  "budget": {
+    "binding": "c24bc9efccc7c2650c333c36a8f5f9c8c649730a6882fc31f89dd76f63f04ccb",
+    "counts": {
+      "active_queries": 1737,
+      "branch_controls": 9837,
+      "capture_controls": 567,
+      "controls": 10404,
+      "optimizer_updates": 0,
+      "physics_steps": 520200,
+      "renders": 10424,
+      "resets": 8,
+      "restores": 12,
+      "shadow_queries": 0
+    },
+    "pending": null,
+    "run_id": "ab_a_next_a2_scoped_pilot_20261116_s04"
+  },
+  "scientific_plan_binding": "1d9cf2ef725fa0fea45fa4cc4e1c1d1f99f3f0ac943f08a86a66949fd4d48c54",
+  "native_journal_audit": {
+    "automatic_replay": false,
+    "branch_outcomes": [
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6102,
+        "root_id": "a2s-candidate-025",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6102,
+        "root_id": "a2s-candidate-025",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6102,
+        "root_id": "a2s-candidate-025",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6101,
+        "root_id": "a2s-candidate-025",
+        "status": "SUCCESS"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6101,
+        "root_id": "a2s-candidate-025",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6101,
+        "root_id": "a2s-candidate-025",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6102,
+        "root_id": "a2s-candidate-026",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6102,
+        "root_id": "a2s-candidate-026",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6102,
+        "root_id": "a2s-candidate-026",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_NEW_PREFIX",
+        "head": 6101,
+        "root_id": "a2s-candidate-026",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "NEW_FIRST_ACTION_ONLY",
+        "head": 6101,
+        "root_id": "a2s-candidate-026",
+        "status": "TIMEOUT"
+      },
+      {
+        "arm": "COMPLETE_OLD_TAIL",
+        "head": 6101,
+        "root_id": "a2s-candidate-026",
+        "status": "TIMEOUT"
+      }
+    ],
+    "counts": {
+      "active_queries": 1737,
+      "branch_controls": 9837,
+      "capture_controls": 567,
+      "controls": 10404,
+      "optimizer_updates": 0,
+      "physics_steps": 520200,
+      "renders": 10424,
+      "resets": 8,
+      "restores": 12,
+      "shadow_queries": 0
+    },
+    "physical_roots": 4,
+    "status": "NATIVE_FULL_TASK_JOURNALS_RECOMPUTED"
+  },
+  "automatic_replay": false,
+  "full_artifacts_downloaded_to_host": false,
+  "completed_scientific_work_must_not_replay": true
+}

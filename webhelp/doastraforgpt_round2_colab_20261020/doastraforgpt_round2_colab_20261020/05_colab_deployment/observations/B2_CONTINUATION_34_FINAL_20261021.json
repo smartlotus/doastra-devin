@@ -1,0 +1,83 @@
+{
+  "schema": "doastra.public.owner.result.observation.v1",
+  "status": "B2_CONT_01_02_COMPLETED_34_EXPERT_PARENTS",
+  "observed_at_utc": "2026-10-21T11:30:22.016796+00:00",
+  "actual_unique_parents": 34,
+  "registered_roots": [
+    944001,
+    944002,
+    944003,
+    944004,
+    944005,
+    944006,
+    944007,
+    944008,
+    944009,
+    944010,
+    944011,
+    944012,
+    944013,
+    944014,
+    944015,
+    944016,
+    944017,
+    944018,
+    944019,
+    944020,
+    944021,
+    944022,
+    944023,
+    944024,
+    944025,
+    944026,
+    944027,
+    944028,
+    944029,
+    944030,
+    944031,
+    944032,
+    944033,
+    944034
+  ],
+  "source_profile": "doastra.b1.cloud.continuation_unit.v1",
+  "counts": {
+    "contact": 34,
+    "historical_lifted": 34,
+    "stable_lift5": 0,
+    "planar_after_lift": 34,
+    "release": 34,
+    "retreat": 34,
+    "place_first_hit": 34,
+    "full_success": 34
+  },
+  "ready_streak_distribution": {
+    "3": 34
+  },
+  "unknown_units": 0,
+  "CPU_seconds": 31.9375,
+  "bounded_active_and_preparation_wall_seconds": 169.24899999999616,
+  "output_bytes": 2733139,
+  "VM": 0,
+  "new_native": 0,
+  "student_evidence": false,
+  "old71_and_independent_first1_separate": true,
+  "refs": {
+    "FINAL_STATUS.json": {
+      "path": "reports/branch2_continuation_profile_20261021/FINAL_STATUS.json",
+      "sha256": "6f3611b4ce640eaf91d6b1728879933070e9ac27003dc3c7bb3a943efb392e49"
+    },
+    "FINAL_VERIFICATION.json": {
+      "path": "reports/branch2_continuation_profile_20261021/FINAL_VERIFICATION.json",
+      "sha256": "0aed02656d37533eff72098da2e7e92ee4b14facab048fb7b6f41aa3003a9547"
+    },
+    "FINAL_BOUNDARY_CHECKS.json": {
+      "path": "reports/branch2_continuation_profile_20261021/FINAL_BOUNDARY_CHECKS.json",
+      "sha256": "0cd29fd94730d7314cc874726f8f9d5a6bd7df23c16d75566076dc882ac5eeb9"
+    },
+    "STAGE02_OUTER_EXIT.json": {
+      "path": "reports/branch2_continuation_profile_20261021/STAGE02_OUTER_EXIT.json",
+      "sha256": "682c1333e88b2fc4353356d2bd9d75dfd4b11ccc8f97d0a0c3cc473e77eaf387"
+    }
+  },
+  "public_verification_scope": "Owner final bytes/counts/unique roots/budget/exit and refs; not rerunning34 raw analyses"
+}

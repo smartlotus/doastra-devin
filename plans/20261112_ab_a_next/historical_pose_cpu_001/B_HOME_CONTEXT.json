@@ -1,0 +1,101 @@
+{
+  "status": "B_SIX_FROZEN_HOME_RESET_CALLER_VERIFIED",
+  "parents": [
+    {
+      "path": ".runtime/ops_ab_b_bottleneck/reports/ab_b/B02b/native_calibration/FORMAL_FROZEN_002.json",
+      "bytes": 56865,
+      "sha256": "7fd59cc3ad380cef6f5ccd9eb8464509936dcc72993d8c42a1950c021118ee68"
+    },
+    {
+      "path": ".runtime/ops_ab_b_bottleneck/reports/ab_b/B02b/native_calibration/formal002/shard_01/notebook.ipynb",
+      "bytes": 294529,
+      "sha256": "dc33adf756266c2cee12b548cade30e0072e3b275d39a6938b675477007afbe9"
+    }
+  ],
+  "roots": [
+    {
+      "id": "ncal-r01",
+      "reset_seed": 955113001
+    },
+    {
+      "id": "ncal-r02",
+      "reset_seed": 955113002
+    },
+    {
+      "id": "ncal-r03",
+      "reset_seed": 955113003
+    },
+    {
+      "id": "ncal-r04",
+      "reset_seed": 955113004
+    },
+    {
+      "id": "ncal-r05",
+      "reset_seed": 955113005
+    },
+    {
+      "id": "ncal-r06",
+      "reset_seed": 955113006
+    }
+  ],
+  "embedded_modules": {
+    "native_cloud.py": {
+      "sha256": "7916f0f44933a62aed7bb9eef5f6b0ef51e8baf82d58b87f8101e63eca676aee",
+      "source_lines": [
+        {
+          "line": 248,
+          "body": "env = PushT(scene, max_steps=1000)"
+        },
+        {
+          "line": 278,
+          "body": "execution = dict(id=endpoint[\"id\"]+\"__\"+root[\"id\"], reset_seed=root[\"reset_seed\"], draw_at_step=None)"
+        },
+        {
+          "line": 286,
+          "body": "row.update(endpoint_id=endpoint[\"id\"], evaluation_root_id=root[\"id\"], reset_seed=root[\"reset_seed\"],"
+        }
+      ]
+    },
+    "b02a_worker.py": {
+      "sha256": "f13ea07afaf2421df3c064c2b22d590aa54d3159aa133ca36e05a966edbd39cc",
+      "source_lines": [
+        {
+          "line": 136,
+          "body": "frame, _ = env.reset(seed=root[\"reset_seed\"])"
+        },
+        {
+          "line": 309,
+          "body": "frame, _ = env.reset(seed=root[\"reset_seed\"])"
+        }
+      ]
+    },
+    "qualification.py": {
+      "sha256": "4eff02dd09e5d6de785e8ee5fbb2a46f09b19507ce5016868bbfa4a49fbe7e61",
+      "source_lines": [
+        {
+          "line": 250,
+          "body": "env = PushT(scene, max_steps=1000)"
+        }
+      ]
+    },
+    "native_loader.py": {
+      "sha256": "e8c2fe0c5d7172d700567b56f4da191fed7d43fed5ef5b61e3fa8e161176a580",
+      "source_lines": []
+    }
+  },
+  "context": {
+    "environment": {
+      "bytes": 8993,
+      "sha256": "142a110df4dc6f30428bbe696123ead50c1c5cc2f60cfe4a4781dd9bc21a9284"
+    },
+    "scene": {
+      "bytes": 2462,
+      "sha256": "bc51a5c52f53c5544fa700af6bb14244e98c5b7596c8dbd70cba981ae5dda77a"
+    }
+  },
+  "condition": "HOME",
+  "use": "Prospective physical exclusion only; preserve all six numeric reservations.",
+  "actual_execution_inferred": false,
+  "catalog_updated": false,
+  "automatic_replay": false
+}

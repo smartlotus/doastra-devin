@@ -1,0 +1,77 @@
+"""Publish one full-lease access-only slot; never uploads refresh credentials."""
+from pathlib import Path
+import base64
+import hashlib
+import importlib.util
+import json
+import math
+import os
+import signal
+import subprocess
+import sys
+import time
+
+ROOT=Path(__file__).resolve().parents[2]
+REPORT=ROOT/'reports/branch3_can_r2_20261020/c4_local_prerequisite_entry_r1'
+SESSION='doastra-can-c4-local-prerequisite-entry-r1-20261021'
+REMOTE='/content/.doastra_private/can_c4_local_prerequisite_entry_r1/access_only.json'
+
+
+def credential(path,minimum):
+    path=Path(path)
+    if path.stat().st_size>16384:raise ValueError('Bounded access-only input required')
+    raw=path.read_bytes();v=json.loads(raw)
+    if set(v)!={'access_token','expires_at_epoch','scopes'}:raise ValueError('Master credentials must stay local')
+    if type(v['expires_at_epoch']) not in (int,float) or not math.isfinite(v['expires_at_epoch']):raise ValueError('Finite access-only expiry required')
+    required={'https://www.googleapis.com/auth/drive.readonly','https://www.googleapis.com/auth/drive.file'}
+    if not isinstance(v['access_token'],str) or not v['access_token'] or not isinstance(v['scopes'],list) or not required<=set(v['scopes']) or v['expires_at_epoch']<=minimum:raise ValueError('Full finite lease credential coverage required')
+    return raw,v['expires_at_epoch']
+
+
+def publish(contents,run_atomic,source,endpoint,hard_deadline):
+    raw,expiry=credential(source,hard_deadline+120);expected=hashlib.sha256(raw).hexdigest()
+    staged=REMOTE+'.candidate'
+    contents.upload(str(source),staged)
+    def get(path):
+        result=contents._request('GET',path,params={'content':'1'})
+        return base64.b64decode(result['content']) if result.get('format')=='base64' else str(result['content']).encode()
+    if hashlib.sha256(get(staged)).hexdigest()!=expected:raise ValueError('Candidate credential readback differs')
+    code="from pathlib import Path\nimport hashlib,os\np=Path("+repr(staged)+");q=Path("+repr(REMOTE)+")\nassert hashlib.sha256(p.read_bytes()).hexdigest()=="+repr(expected)+"\nos.chmod(p,0o600);os.replace(p,q)\nprint('PRIVATE_ACCESS_SLOT_ATOMICALLY_PUBLISHED')\n"
+    run_atomic(code)
+    if hashlib.sha256(get(REMOTE)).hexdigest()!=expected:raise ValueError('Published private credential readback differs')
+    return dict(endpoint=endpoint,remote_sha256=expected,verified_readback=True,atomic_publication=True,expires_at_epoch=expiry,contains_refresh_token=False)
+
+
+def main():
+    if sys.platform!='linux':raise RuntimeError('Use the existing WSL client')
+    source=(ROOT/sys.argv[1]).resolve();source.relative_to((ROOT/'.runtime/drive_transport_20261021/private/short').resolve())
+    binding=json.loads((REPORT/'CPU_BINDING.json').read_text());deadline=binding['allocation_epoch']+1800
+    signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('Private publication deadline')));signal.setitimer(signal.ITIMER_REAL,110)
+    sys.argv=['cli.py','--c4-entry-r1','status']
+    spec=importlib.util.spec_from_file_location('can_publication_cli',ROOT/'extensions/can_r2/c4_local_cli_r1.py');cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
+    state=cli.configure()
+    import requests
+    original=requests.sessions.Session.request
+    def bounded(self,*args,**kwargs):
+        if kwargs.get('timeout') is None:kwargs['timeout']=(5,20)
+        return original(self,*args,**kwargs)
+    requests.sessions.Session.request=bounded
+    session=state.get_session(SESSION)
+    if session.endpoint!=binding['endpoint']:raise ValueError('Wrong publisher endpoint')
+    cli.invocation=REPORT/('PUBLICATION_'+str(time.time_ns()));cli.invocation.mkdir()
+    cli.owned_dns(session,state.client.list_assignments())
+    from colab_cli.contents import ContentsClient
+    contents=ContentsClient(session)
+    def atomic(code):
+        private=ROOT/'.runtime/can_c4_local_prerequisite_entry_r1_transport/private';private.mkdir(parents=True,exist_ok=True);os.chmod(private,0o700)
+        p=private/('publish_'+str(time.time_ns())+'.py');p.open('x').write(code);os.chmod(p,0o600)
+        args=[sys.executable,'-B',str(ROOT/'extensions/can_r2/c4_local_cli_r1.py'),'--c4-entry-r1','exec','-s',SESSION,'-f',p.relative_to(ROOT).as_posix()]
+        subprocess.run(args,cwd=ROOT,capture_output=True,text=True,timeout=35,check=True)
+    receipt=publish(contents,atomic,source,binding['endpoint'],deadline)
+    print(json.dumps(receipt))
+
+
+if __name__=='__main__':
+    try:main()
+    except BaseException as error:
+        print(json.dumps(dict(status='PRIVATE_ACCESS_NOT_PUBLISHED',error_type=type(error).__name__)));sys.exit(1)

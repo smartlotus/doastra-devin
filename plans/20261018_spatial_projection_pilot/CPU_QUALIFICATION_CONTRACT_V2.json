@@ -1,0 +1,19 @@
+{
+  "question": "CPU-only qualification of fixed rank4 SpatialSoftmax weight increment; no backbone or physics",
+  "source6101": true,
+  "rank": 4,
+  "adapter_seed": 840101,
+  "head_seed": 6101,
+  "maximum_policy_windows": 8,
+  "maximum_activity_s": 120,
+  "teacher": 0,
+  "backbone": 0,
+  "physics": 0,
+  "source_sha256": {
+    "research/spatial_projection_model_20261018.py": "4dd1996299ae87649c9639380acca79532b02c3431e3bcc48d5cd9f0ffdd7408",
+    "plans/20261017_relative_geometry_pilot/CONTRACT.json": "32be3a91bd9d54a5d39eed5d0c78ca5aee9a2854b6b52718227cc1b2e1503531",
+    "plans/20261018_same_source_data_learning/INPUTS.json": "787fb661f740f46d6ded7665dd7169ec8240a78547199049579523b64264f565",
+    "plans/20261018_same_source_data_learning/FIXED_BATCH_INDICES.npz": "69d0ffae58cb4208199a51da190b3eb27aabfa66da5f4243993918b175b7ad04"
+  },
+  "pre_execution_note": "v1 superseded before any call after a conditional-expression spacing typo was corrected by static inspection; zero qualification/model windows were executed."
+}

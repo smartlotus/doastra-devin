@@ -1,0 +1,101 @@
+{
+ "schema_version": "sampling-experiment-spec-v2",
+ "frozen": false,
+ "experiment_id": "d1-deepline-20260928-r2",
+ "name": "D1 deep-band confirmation, execution revision r2 (prepared, not launched)",
+ "revision": "r2",
+ "execution_identity_suffix": "20260928_002",
+ "replaces_execution_identity": "20260928_001",
+ "dataset": "datasets/m1_research_20260925_001",
+ "note": "frozen=false because this file is a prepared monitor mapping, not a scientific freeze. Both pools train the same dataset and differ only by training seed, so they are two seed groups of one dataset, not two independent data pools.",
+ "arms": [
+  {
+   "name": "d1_pool1_881001",
+   "run_path": "runs/training/d1_pool1_seed881001_20260928_002",
+   "config_path": "configs/d1_pool1_seed881001_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool1_seed881001_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool1/TEACHER_DIAG_seed881001.json"
+  },
+  {
+   "name": "d1_pool1_881011",
+   "run_path": "runs/training/d1_pool1_seed881011_20260928_002",
+   "config_path": "configs/d1_pool1_seed881011_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool1_seed881011_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool1/TEACHER_DIAG_seed881011.json"
+  },
+  {
+   "name": "d1_pool1_881021",
+   "run_path": "runs/training/d1_pool1_seed881021_20260928_002",
+   "config_path": "configs/d1_pool1_seed881021_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool1_seed881021_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool1/TEACHER_DIAG_seed881021.json"
+  },
+  {
+   "name": "d1_pool1_881031",
+   "run_path": "runs/training/d1_pool1_seed881031_20260928_002",
+   "config_path": "configs/d1_pool1_seed881031_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool1_seed881031_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool1/TEACHER_DIAG_seed881031.json"
+  },
+  {
+   "name": "d1_pool1_881041",
+   "run_path": "runs/training/d1_pool1_seed881041_20260928_002",
+   "config_path": "configs/d1_pool1_seed881041_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool1_seed881041_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool1/TEACHER_DIAG_seed881041.json"
+  },
+  {
+   "name": "d1_pool1_881051",
+   "run_path": "runs/training/d1_pool1_seed881051_20260928_002",
+   "config_path": "configs/d1_pool1_seed881051_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool1_seed881051_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool1/TEACHER_DIAG_seed881051.json"
+  },
+  {
+   "name": "d1_pool2_882001",
+   "run_path": "runs/training/d1_pool2_seed882001_20260928_002",
+   "config_path": "configs/d1_pool2_seed882001_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool2_seed882001_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool2/TEACHER_DIAG_seed882001.json"
+  },
+  {
+   "name": "d1_pool2_882011",
+   "run_path": "runs/training/d1_pool2_seed882011_20260928_002",
+   "config_path": "configs/d1_pool2_seed882011_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool2_seed882011_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool2/TEACHER_DIAG_seed882011.json"
+  },
+  {
+   "name": "d1_pool2_882021",
+   "run_path": "runs/training/d1_pool2_seed882021_20260928_002",
+   "config_path": "configs/d1_pool2_seed882021_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool2_seed882021_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool2/TEACHER_DIAG_seed882021.json"
+  },
+  {
+   "name": "d1_pool2_882031",
+   "run_path": "runs/training/d1_pool2_seed882031_20260928_002",
+   "config_path": "configs/d1_pool2_seed882031_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool2_seed882031_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool2/TEACHER_DIAG_seed882031.json"
+  },
+  {
+   "name": "d1_pool2_882041",
+   "run_path": "runs/training/d1_pool2_seed882041_20260928_002",
+   "config_path": "configs/d1_pool2_seed882041_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool2_seed882041_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool2/TEACHER_DIAG_seed882041.json"
+  },
+  {
+   "name": "d1_pool2_882051",
+   "run_path": "runs/training/d1_pool2_seed882051_20260928_002",
+   "config_path": "configs/d1_pool2_seed882051_20260928_001.json",
+   "evaluation_path": "runs/evaluation/d1_pool2_seed882051_20260928_002_home",
+   "diagnostic_path": "reports/d1_deepline_20260928_r2/d1_pool2/TEACHER_DIAG_seed882051.json"
+  }
+ ],
+ "common_train_spec": {
+  "updates": 10000,
+  "max_seconds": 2700
+ }
+}

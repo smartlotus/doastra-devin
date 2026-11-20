@@ -1,0 +1,1334 @@
+{
+  "captured_at": "2026-09-19T18:27:57.5857635+08:00",
+  "role": "planning-only",
+  "audit_scope": "Targeted read-only review of terminal, heartbeat, manifests, committed node gates, reports and relevant code. Not a replay, full trace audit, or checkpoint rehash.",
+  "process_creation_time_verified": false,
+  "process_note": "Get-Process found the lock PID; CIM creation-time/command-line access was denied. Advancing heartbeat supports activity, but operator must verify exact process identity before runtime control.",
+  "lock": {
+    "pid": 28596,
+    "created": 1789812022.626576,
+    "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\n6f_d4000_b10"
+  },
+  "runs": [
+    {
+      "run": "student_campaign_n2",
+      "terminal": {
+        "status": "COMPLETE",
+        "episodes": 1800,
+        "contrasts": 45,
+        "nodes": 18,
+        "finished": "2026-09-17T17:30:22.794913+08:00"
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": "eval_stratified_303_final",
+        "node": null,
+        "updated": null,
+        "progress": null,
+        "used_seconds": null,
+        "cap_seconds": null
+      }
+    },
+    {
+      "run": "n3_learning_calibration",
+      "terminal": {
+        "status": "COMPLETE",
+        "scope": "n3_calibration",
+        "finished": "2026-09-17T18:55:52.372238+08:00",
+        "nodes": 9,
+        "auto_n4": false
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": "report",
+        "node": null,
+        "updated": "2026-09-17T18:55:52.375236+08:00",
+        "progress": null,
+        "used_seconds": 1723.3071775436401,
+        "cap_seconds": 28800
+      }
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "terminal": {
+        "status": "COMPLETE",
+        "scope": "n4_cohort_crossing",
+        "finished": "2026-09-17T21:07:48.425538+08:00",
+        "nodes": 25,
+        "auto_n5": false
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": "report",
+        "node": null,
+        "updated": "2026-09-17T21:07:48.428538+08:00",
+        "progress": null,
+        "used_seconds": 5359.286393165588,
+        "cap_seconds": 28800
+      }
+    },
+    {
+      "run": "n5_dose_response",
+      "terminal": {
+        "status": "COMPLETE",
+        "scope": "n5_dose_response",
+        "finished": "2026-09-18T07:17:49.484373+08:00",
+        "nodes": 33,
+        "auto_n6": false,
+        "eval_workers": 2
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": "report",
+        "node": null,
+        "updated": "2026-09-18T07:17:49.487369+08:00",
+        "progress": null,
+        "used_seconds": 5768.432055950165,
+        "cap_seconds": 28800
+      }
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "terminal": null,
+      "heartbeat": {
+        "status": "FAILED",
+        "stage": "eval_b_d8_4201_initial",
+        "node": null,
+        "updated": "2026-09-18T13:28:15.336593+08:00",
+        "progress": null,
+        "used_seconds": 9404.594663858414,
+        "cap_seconds": 28800
+      }
+    },
+    {
+      "run": "n6b_diffusion_eval",
+      "terminal": null,
+      "heartbeat": {
+        "status": "PAUSED",
+        "stage": null,
+        "node": "",
+        "updated": "2026-09-18T14:52:05.226465+08:00",
+        "progress": null,
+        "used_seconds": 3589.2,
+        "cap_seconds": 108000
+      }
+    },
+    {
+      "run": "n6c_batched_eval",
+      "terminal": null,
+      "heartbeat": {
+        "status": "FAILED",
+        "stage": null,
+        "node": "eval_b_d8_4201_final",
+        "updated": "2026-09-18T15:08:03.834901+08:00",
+        "progress": null,
+        "used_seconds": null,
+        "cap_seconds": null
+      }
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "terminal": {
+        "status": "COMPLETE",
+        "scope": "n6c_batched_eval",
+        "finished": "2026-09-18T17:31:58.503267+08:00",
+        "nodes": 8
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": null,
+        "node": "",
+        "updated": "2026-09-18T17:31:58.507266+08:00",
+        "progress": null,
+        "used_seconds": 5749.9,
+        "cap_seconds": null
+      }
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "terminal": {
+        "status": "COMPLETE",
+        "scope": "n6c_batched_eval",
+        "finished": "2026-09-19T14:06:51.986263+08:00",
+        "nodes": 4
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": null,
+        "node": "",
+        "updated": "2026-09-19T14:06:51.989264+08:00",
+        "progress": null,
+        "used_seconds": 19716.9,
+        "cap_seconds": null
+      }
+    },
+    {
+      "run": "n6e_highpower_b10",
+      "terminal": null,
+      "heartbeat": {
+        "status": "FAILED",
+        "stage": null,
+        "node": "eval_e_d8_3101_final",
+        "updated": "2026-09-19T14:37:56.097467+08:00",
+        "progress": null,
+        "used_seconds": null,
+        "cap_seconds": null
+      }
+    },
+    {
+      "run": "n6e_highpower_b11",
+      "terminal": {
+        "status": "COMPLETE",
+        "scope": "n6b_diffusion_eval",
+        "finished": "2026-09-19T15:46:44.170313+08:00",
+        "nodes": 4
+      },
+      "heartbeat": {
+        "status": "COMPLETE",
+        "stage": null,
+        "node": "",
+        "updated": "2026-09-19T15:46:44.182819+08:00",
+        "progress": null,
+        "used_seconds": 3841.8,
+        "cap_seconds": 10800
+      }
+    },
+    {
+      "run": "n6f_d4000_b10",
+      "terminal": null,
+      "heartbeat": {
+        "status": "RUNNING",
+        "stage": null,
+        "node": "eval_f_d24_4201_u4000",
+        "updated": "2026-09-19T18:27:57.129174+08:00",
+        "progress": {
+          "node": "eval_f_d24_4201_u4000",
+          "kind": "eval",
+          "arm": "d24",
+          "seed": 4201,
+          "episodes_done": 40,
+          "episodes_expected": 150,
+          "elapsed_s": 0.0,
+          "verdict": null
+        },
+        "used_seconds": 3669.9,
+        "cap_seconds": 28800
+      }
+    }
+  ],
+  "committed_evaluation_gates": [
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_current_support_101_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 31,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_current_support_101_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 19,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_current_support_202_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 24,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_current_support_202_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 27,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_current_support_303_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 33,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_current_support_303_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 28,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_random_101_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 14,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_random_101_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 7,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_random_202_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 23,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_random_202_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 26,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_random_303_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 21,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_random_303_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 18,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_stratified_101_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 15,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_stratified_101_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 26,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_stratified_202_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 13,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_stratified_202_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 12,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_stratified_303_final",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 20,
+      "valid": 99
+    },
+    {
+      "run": "student_campaign_n2",
+      "node": "eval_stratified_303_selected",
+      "verdict": "PASS",
+      "expected": 100,
+      "observed": 100,
+      "successes": 10,
+      "valid": 99
+    },
+    {
+      "run": "n3_learning_calibration",
+      "node": "eval_1101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 5,
+      "valid": 39
+    },
+    {
+      "run": "n3_learning_calibration",
+      "node": "eval_1101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 39
+    },
+    {
+      "run": "n3_learning_calibration",
+      "node": "eval_1102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 3,
+      "valid": 39
+    },
+    {
+      "run": "n3_learning_calibration",
+      "node": "eval_1102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 39
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c0_2101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 1,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c0_2101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c0_2102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 2,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c0_2102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c1_2101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 2,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c1_2101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c1_2102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c1_2102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c2_2101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 2,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c2_2101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c2_2102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "node": "eval_c2_2102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 40
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d2_3101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 2,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d2_3101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d2_3102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 3,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d2_3102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d24_3101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 6,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d24_3101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d24_3102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 4,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d24_3102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d4_3101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 3,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d4_3101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d4_3102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 3,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d4_3102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d8_3101_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 6,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d8_3101_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d8_3102_final",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 8,
+      "valid": 37
+    },
+    {
+      "run": "n5_dose_response",
+      "node": "eval_d8_3102_initial",
+      "verdict": "PASS",
+      "expected": 40,
+      "observed": 40,
+      "successes": 0,
+      "valid": 37
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_cov13_4101_final",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 18,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_cov13_4101_initial",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 0,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_cov13_4102_final",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 20,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_cov13_4102_initial",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 0,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5f_4101_final",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 11,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5f_4101_initial",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 0,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5f_4102_final",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 14,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5f_4102_initial",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 0,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5s_4101_final",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 20,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5s_4101_initial",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 0,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5s_4102_final",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 13,
+      "valid": 83
+    },
+    {
+      "run": "n6_coverage_diffusion",
+      "node": "eval_a_tgt5s_4102_initial",
+      "verdict": "PASS",
+      "expected": 84,
+      "observed": 84,
+      "successes": 0,
+      "valid": 83
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d24_4201_final",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 1,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d24_4201_initial",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 0,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d24_4202_final",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 1,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d24_4202_initial",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 0,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d8_4201_final",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 1,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d8_4201_initial",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 0,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d8_4202_final",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 0,
+      "valid": 20
+    },
+    {
+      "run": "n6c_batched_eval_b10",
+      "node": "eval_b_d8_4202_initial",
+      "verdict": "PASS",
+      "expected": 20,
+      "observed": 20,
+      "successes": 0,
+      "valid": 20
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d24_4201_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 4,
+      "valid": 148
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d24_4202_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 4,
+      "valid": 148
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d8_4201_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 8,
+      "valid": 148
+    },
+    {
+      "run": "n6d_highpower_b10",
+      "node": "eval_b_d8_4202_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 7,
+      "valid": 148
+    },
+    {
+      "run": "n6e_highpower_b11",
+      "node": "eval_e_d24_3101_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 37,
+      "valid": 149
+    },
+    {
+      "run": "n6e_highpower_b11",
+      "node": "eval_e_d24_3102_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 38,
+      "valid": 149
+    },
+    {
+      "run": "n6e_highpower_b11",
+      "node": "eval_e_d8_3101_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 19,
+      "valid": 149
+    },
+    {
+      "run": "n6e_highpower_b11",
+      "node": "eval_e_d8_3102_final",
+      "verdict": "PASS",
+      "expected": 150,
+      "observed": 150,
+      "successes": 17,
+      "valid": 149
+    }
+  ],
+  "diagnostic_report_rows": [
+    {
+      "run": "n3_learning_calibration",
+      "cohort": null,
+      "arm_size": null,
+      "seed": 1101,
+      "role": "initial",
+      "success": 0,
+      "valid": 39,
+      "train_l1": 0.782130241394043,
+      "validation_l1": 0.7442794442176819
+    },
+    {
+      "run": "n3_learning_calibration",
+      "cohort": null,
+      "arm_size": null,
+      "seed": 1101,
+      "role": "final",
+      "success": 5,
+      "valid": 39,
+      "train_l1": 0.07957392185926437,
+      "validation_l1": 0.35940325260162354
+    },
+    {
+      "run": "n3_learning_calibration",
+      "cohort": null,
+      "arm_size": null,
+      "seed": 1102,
+      "role": "initial",
+      "success": 0,
+      "valid": 39,
+      "train_l1": 0.825145959854126,
+      "validation_l1": 0.7182914018630981
+    },
+    {
+      "run": "n3_learning_calibration",
+      "cohort": null,
+      "arm_size": null,
+      "seed": 1102,
+      "role": "final",
+      "success": 3,
+      "valid": 39,
+      "train_l1": 0.07857049629092216,
+      "validation_l1": 0.3504810035228729
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 0,
+      "arm_size": null,
+      "seed": 2101,
+      "role": "initial",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.9139504432678223,
+      "validation_l1": 0.8471183180809021
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 0,
+      "arm_size": null,
+      "seed": 2101,
+      "role": "final",
+      "success": 1,
+      "valid": 40,
+      "train_l1": 0.07736776769161224,
+      "validation_l1": 0.3773353695869446
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 0,
+      "arm_size": null,
+      "seed": 2102,
+      "role": "initial",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.7026795744895935,
+      "validation_l1": 0.7411265969276428
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 0,
+      "arm_size": null,
+      "seed": 2102,
+      "role": "final",
+      "success": 2,
+      "valid": 40,
+      "train_l1": 0.07711655274033546,
+      "validation_l1": 0.3674810826778412
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 1,
+      "arm_size": null,
+      "seed": 2101,
+      "role": "initial",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 1.1674901247024536,
+      "validation_l1": 0.8471183180809021
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 1,
+      "arm_size": null,
+      "seed": 2101,
+      "role": "final",
+      "success": 2,
+      "valid": 40,
+      "train_l1": 0.0869162306189537,
+      "validation_l1": 0.3244335651397705
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 1,
+      "arm_size": null,
+      "seed": 2102,
+      "role": "initial",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.9423750042915344,
+      "validation_l1": 0.7411265969276428
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 1,
+      "arm_size": null,
+      "seed": 2102,
+      "role": "final",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.08982433006167412,
+      "validation_l1": 0.34324395656585693
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 2,
+      "arm_size": null,
+      "seed": 2101,
+      "role": "initial",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.9400257766246796,
+      "validation_l1": 0.8471183180809021
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 2,
+      "arm_size": null,
+      "seed": 2101,
+      "role": "final",
+      "success": 2,
+      "valid": 40,
+      "train_l1": 0.10447844490408897,
+      "validation_l1": 0.39806777238845825
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 2,
+      "arm_size": null,
+      "seed": 2102,
+      "role": "initial",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.7571094334125519,
+      "validation_l1": 0.7411265969276428
+    },
+    {
+      "run": "n4_cohort_crossing",
+      "cohort": 2,
+      "arm_size": null,
+      "seed": 2102,
+      "role": "final",
+      "success": 0,
+      "valid": 40,
+      "train_l1": 0.09296402335166931,
+      "validation_l1": 0.4884102940559387
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 2,
+      "seed": 3101,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.8168136179447174,
+      "validation_l1": 0.8381016254425049
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 2,
+      "seed": 3101,
+      "role": "final",
+      "success": 2,
+      "valid": 37,
+      "train_l1": 0.07192637026309967,
+      "validation_l1": 0.35000550746917725
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 2,
+      "seed": 3102,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.954223096370697,
+      "validation_l1": 0.9814951419830322
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 2,
+      "seed": 3102,
+      "role": "final",
+      "success": 3,
+      "valid": 37,
+      "train_l1": 0.07835184037685394,
+      "validation_l1": 0.36429938673973083
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 4,
+      "seed": 3101,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.8343877494335175,
+      "validation_l1": 0.8381016254425049
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 4,
+      "seed": 3101,
+      "role": "final",
+      "success": 3,
+      "valid": 37,
+      "train_l1": 0.089528763666749,
+      "validation_l1": 0.3098214268684387
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 4,
+      "seed": 3102,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.9560261070728302,
+      "validation_l1": 0.9814951419830322
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 4,
+      "seed": 3102,
+      "role": "final",
+      "success": 3,
+      "valid": 37,
+      "train_l1": 0.09150555916130543,
+      "validation_l1": 0.3069293797016144
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 8,
+      "seed": 3101,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.8190789148211479,
+      "validation_l1": 0.8381016254425049
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 8,
+      "seed": 3101,
+      "role": "final",
+      "success": 6,
+      "valid": 37,
+      "train_l1": 0.10873904079198837,
+      "validation_l1": 0.1695009022951126
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 8,
+      "seed": 3102,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.9136209636926651,
+      "validation_l1": 0.9814951419830322
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 8,
+      "seed": 3102,
+      "role": "final",
+      "success": 8,
+      "valid": 37,
+      "train_l1": 0.11228483635932207,
+      "validation_l1": 0.16948765516281128
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 24,
+      "seed": 3101,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.8063101296623548,
+      "validation_l1": 0.8381016254425049
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 24,
+      "seed": 3101,
+      "role": "final",
+      "success": 6,
+      "valid": 37,
+      "train_l1": 0.14974342472851276,
+      "validation_l1": 0.1728353351354599
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 24,
+      "seed": 3102,
+      "role": "initial",
+      "success": 0,
+      "valid": 37,
+      "train_l1": 0.8400033824145794,
+      "validation_l1": 0.9814951419830322
+    },
+    {
+      "run": "n5_dose_response",
+      "cohort": null,
+      "arm_size": 24,
+      "seed": 3102,
+      "role": "final",
+      "success": 4,
+      "valid": 37,
+      "train_l1": 0.16797594353556633,
+      "validation_l1": 0.19535644352436066
+    }
+  ],
+  "n2_model_discordances": [
+    {
+      "model": "current_support_101",
+      "final_only": 14.0,
+      "selected_only": 2.0,
+      "paired": 99.0
+    },
+    {
+      "model": "current_support_202",
+      "final_only": 8.0,
+      "selected_only": 11.0,
+      "paired": 99.0
+    },
+    {
+      "model": "current_support_303",
+      "final_only": 13.0,
+      "selected_only": 8.0,
+      "paired": 99.0
+    },
+    {
+      "model": "random_101",
+      "final_only": 12.0,
+      "selected_only": 5.0,
+      "paired": 99.0
+    },
+    {
+      "model": "random_202",
+      "final_only": 13.0,
+      "selected_only": 16.0,
+      "paired": 99.0
+    },
+    {
+      "model": "random_303",
+      "final_only": 8.0,
+      "selected_only": 5.0,
+      "paired": 99.0
+    },
+    {
+      "model": "stratified_101",
+      "final_only": 4.0,
+      "selected_only": 15.0,
+      "paired": 99.0
+    },
+    {
+      "model": "stratified_202",
+      "final_only": 11.0,
+      "selected_only": 10.0,
+      "paired": 99.0
+    },
+    {
+      "model": "stratified_303",
+      "final_only": 12.0,
+      "selected_only": 2.0,
+      "paired": 99.0
+    }
+  ],
+  "n2_45_cell_holm_recheck": "Minimum raw p 0.03125; all 45 Holm-adjusted values equal 1.0. Exploratory family recheck, not equivalence."
+}

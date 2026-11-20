@@ -1,0 +1,66 @@
+{
+  "schema": "pool-confirmation-v1",
+  "phase": "P7_INDEPENDENT_POOL_CONFIRMATION",
+  "run": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\pool_confirmation_20261011",
+  "question": "does the F3 arm pattern survive on a state pool disjoint from G2, F1, F2, F3 and F4",
+  "arms": [
+    "baseline_h6",
+    "baseline_h1",
+    "baseline_te"
+  ],
+  "modes": {
+    "baseline_h6": "h6",
+    "baseline_h1": "h1",
+    "baseline_te": "h1_te"
+  },
+  "models": [
+    6101,
+    6102
+  ],
+  "states": 40,
+  "base_seed": 20289001,
+  "max_probe": 900,
+  "max_steps": 1000,
+  "inference_seed_rule": "1000000 + reset_seed, as F3 used",
+  "condition": "home",
+  "episodes": 240,
+  "success_rule": "unchanged 15 mm / 5 degree criterion inherited from the rollout layer",
+  "noise": "none. F3 baseline arms ran through a Probe whose noise term is exact zeros for arms named baseline*, so the raw serving path is the same action sequence",
+  "chunk_instrument": "attached for every arm, so lane accounting and ensemble replay are verifiable",
+  "caps_per_model_hours": 1.5,
+  "hashes": {
+    "f3_contract": "1a946a7cc9bc8dad5eb1576dd0b5bda1dcd0ab6bfc2d3e22fabb8f0270606014",
+    "f3_resets": "5934313be28b351eadfc15cdc732d1f00ba51fa1d936c0f9455e2a6f91b6c22a",
+    "rollout_py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "rollout_py_as_run_by_f3": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "lane_provenance_py": "26a880f431cc2efb4002eeb43d03794ccf94ff41f4977a063f34006f0edbad35",
+    "fte_endpoints": {
+      "6101": {
+        "endpoint_sha256": "c3b8a13456a867e0cac6d238c8f517cbfa511a44f07944e633030b890b410a6b",
+        "bridge_config": "1b2416716a90eb21ced64a5866a87ade744befb740ddbca9bc256f4726814b62",
+        "action_stats": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9"
+      },
+      "6102": {
+        "endpoint_sha256": "4c5d13d4b419b4b9336a2b931088465716bd15c18b1442515598556966cd400f",
+        "bridge_config": "a09f70d35a2df3dfd4e9e874f9fb3f15015ba0c4f81ad4336302dbaef35c2fa6",
+        "action_stats": "86421d9bb2e9f2e1b153cbe35d9aa653b951f12a2411d95e3f2d5ee81f3fa8f9"
+      }
+    },
+    "prior_pool_sha256": {
+      "F1": "7134e61d228a79e53f5c94e6240aaeeb9dc6c16bbc101efc70ee2c2605c22fec",
+      "F2 contract": "643251fd8b5e3273e74a5fb56184c82ea3bbf38569d1909669d3dbc5fbccfc6e",
+      "F3": "5934313be28b351eadfc15cdc732d1f00ba51fa1d936c0f9455e2a6f91b6c22a",
+      "F4": "79a94542b2f21dfc31832182859f76e47580117dd51b390b61e0c398d8440080"
+    }
+  },
+  "reading_rule": {
+    "confirmed": "te minus h6 within +/-5 pp AND te minus h1 at or above +10 pp at both fixed models on the disjoint pool -> the F3 reading replicates outside its own pool",
+    "not_confirmed": "either threshold fails on the disjoint pool -> the F3 reading is pool-bound and must be reported as such",
+    "pool_at_floor": "h6 scores at most 1 of 40 at both models -> this pool cannot express the contrast, so nothing is confirmed either way; report it and spend no further budget chasing a pool that works"
+  },
+  "independent_confirmation_target": "F3 ensembling_recovers",
+  "teacher_action_queries": 0,
+  "new_training_updates": 0,
+  "scientific_scope": "first disjoint-pool replication attempt on the mainline; still a development simulator, no robot, no novelty claim",
+  "digest": "c9701b3adb480d6c138ba093c6709bdc243e2f278322fb469b69eed4bc008b4a"
+}

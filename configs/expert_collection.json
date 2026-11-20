@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "expert": {
+    "version": "push-primitive-v2-f32",
+    "max_steps": 500,
+    "hold_steps": 10,
+    "max_action_delta": 0.012,
+    "action_low": [
+      0.075,
+      -0.17
+    ],
+    "action_high": [
+      0.39,
+      0.17
+    ],
+    "max_candidates": 48,
+    "max_primitives": 25,
+    "max_seconds": 240.0,
+    "approach_clearance": 0.016,
+    "route_radius": 0.09,
+    "stroke_lengths": [
+      0.018,
+      0.035,
+      0.055
+    ],
+    "pos_tol": 0.015,
+    "yaw_tol_deg": 5.0,
+    "replay_tol": 1E-06,
+    "max_idle_fraction": 0.8
+  },
+  "train_per_condition": 4,
+  "home_train_count": 24,
+  "validation_per_condition": 1,
+  "test_per_condition": 1,
+  "hours": 24.0,
+  "minimum_train_per_cell": 1
+}

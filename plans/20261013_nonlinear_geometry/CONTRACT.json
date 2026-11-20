@@ -1,0 +1,770 @@
+{
+  "schema": "nonlinear-geometry-probe-v1",
+  "material": {
+    "dataset": "C:\\Users\\28389\\Desktop\\doastraforgpt\\.runtime\\nonlinear_geometry_material_20261013\\DATA.npz",
+    "dataset_sha256": "4da2fb02112a01d826ce39913fd3ecb05f45f5211dca86fa7a8de871c4122bd4",
+    "inputs": {
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\chunk_mixture_20261013\\RAW_AUDIT.json": "c0848e7df4d37d6c5aeaf270d35f4800236e09121b06601e083c4a01707375f4",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\8c6ed3b82537a1ac357d178c334216201fdd70f6b9318d0915af1931c1dd4447.npz": "f0f725eaa23863abb63b834298754585d08c3de69dea9b4487b35029286b9070",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\8c6ed3b82537a1ac357d178c334216201fdd70f6b9318d0915af1931c1dd4447.json": "ac14ba919e0c3bbdb61bac43b59ae1095ddc6aafabd29b0cccf329f35ed1d000",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\f3d1c92fe1c41133668279cd2cf65a68c10c8f9ddd38cbe466b7b8ad1b158600.npz": "99efc6f7f93ce3b4438774f3e5e4a4dc62c1e7a5a0cdd210bc05f927a584e59f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\f3d1c92fe1c41133668279cd2cf65a68c10c8f9ddd38cbe466b7b8ad1b158600.json": "92fa0c81a42eba7e160fcb3be9adffde596d6717d8a33fe98c07c84288ee2711",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\2b8489a028507b47647a4e5368d42c6de63a51324b92da089c34c1c480365767.npz": "f4a3910e3058d10aa392376d71c0c87ac6e9638f19fe597c4a244e9f673621c0",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\2b8489a028507b47647a4e5368d42c6de63a51324b92da089c34c1c480365767.json": "e80d6550a8c87dddb98a7ff2febb1b0877f4255cdd31f6ecb567bb831155de51",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\1ff78063e484963fc7dc152b81cc87bad68013a20609a0ce81785f29da15cbad.npz": "e29d9be16eb51be4434246f08fea3b387a3c18c77cf4adae58b14cd3272f1987",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\1ff78063e484963fc7dc152b81cc87bad68013a20609a0ce81785f29da15cbad.json": "4f1d1c520b0479b3a5caa4b06fe76d5aa1d87804132e44084a5e993bfb9bbea8",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\80c8318f4f141d316895d6f8647acc2a80ccae935b7a99dc3748d8a6d43e07ac.npz": "b02b1e8494cb466df1b6946d527f5edf1e098cc2642422e880aa70f43970a101",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\80c8318f4f141d316895d6f8647acc2a80ccae935b7a99dc3748d8a6d43e07ac.json": "1329b8362edcc301417990e72bcfa9082a0258e5352f0da895e8a80d9eee8050",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\fbf01ca9e094d647e48b93f68e578dca0d39adba504ae2072c561645d298332b.npz": "d376687211295030ae2ce4e639c2de2b71bddfb5c397444416de925817fe3daf",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\fbf01ca9e094d647e48b93f68e578dca0d39adba504ae2072c561645d298332b.json": "b3166a4fad62796487f602e9111fe823f0a8153b552837e619788b39a50aac1e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\c83509211a02266f6eaa3ca43a9bcf27cd799ac6ed56a9039d1563568bb81312.npz": "5afbc5e094b83d670b55c3b8420a2f410e2dc6554d9ecb9b7386216e83c23dab",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\c83509211a02266f6eaa3ca43a9bcf27cd799ac6ed56a9039d1563568bb81312.json": "7f87ddb2db3eb08cb5d667a4ad28ed0c7973863172b36fd9935c811c2fdc1ce2",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\6d20927e002a1cfe07c4116a5fa78f4c95aa113623caa3af1dcc216ab6053800.npz": "380123bbfffd42ebc7ca312262223b1c5cc5ee14d3a61f0253fe868c6f9e72f6",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\6d20927e002a1cfe07c4116a5fa78f4c95aa113623caa3af1dcc216ab6053800.json": "d45a2b563e22e6831421b9a779a535a2c6f9113b06626becece9eb24914e3819",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\a25f9821c5401762fcab32741a6d1af24336ed0727d0cdc0d3b383e1512bcf67.npz": "80c41318a68e805bac191438dc817c630bd704bc82797e5f9116591ef53f9c5b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\a25f9821c5401762fcab32741a6d1af24336ed0727d0cdc0d3b383e1512bcf67.json": "83b85e9f700c8025b968900fc1ff1a435e4c10fc3ed1bafcec5888d32d644f63",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\a8c5b3ee3afd5c45b8c7a9be27d75bcbe6d771a454965f71ad8f6a552488a0b4.npz": "d0bae304aa1e168bf3d526666b0d37a73c658156cc2f8ac2d2a952b1f269800e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\a8c5b3ee3afd5c45b8c7a9be27d75bcbe6d771a454965f71ad8f6a552488a0b4.json": "861312e4b926b3e08902e58b28c7cb5e5b522e2c5509b8b41aacaf8e1c9f567d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\67817ee44cb9a4db493e9658a659471bd7012c92f7c2aeb5d795a4ef09c7aae8.npz": "4dfb50cdcb82ff0272fa5f6db345304117626fdae51b027ca70be9f4def4e327",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\67817ee44cb9a4db493e9658a659471bd7012c92f7c2aeb5d795a4ef09c7aae8.json": "517866821855a0cb44e5aad02a75f498b91df8818ccb36a20ae429a2174b147a",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\77e13d0309479c79781f086f9af43d1462428186e817af0a94ed3a98f9870515.npz": "ebf8a19fba7e670419614371703ef836ae2f44ace10c712484fe82e9a8d08f65",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\77e13d0309479c79781f086f9af43d1462428186e817af0a94ed3a98f9870515.json": "4d2317bfb14a35f61358f0f94915412a78a4bd908ea7f49c8a8cc0698dbf99e2",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\4a5434e028c740c8d32ba1a9a1dc08f4eaa93d4740603689841348d3edeb4532.npz": "bcd928b2698bf6c2b0dcacdbe9219e021d6f0f5af92abbc27bff3155a302620c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\4a5434e028c740c8d32ba1a9a1dc08f4eaa93d4740603689841348d3edeb4532.json": "1870e7afcffa737c229fb9083698553e022432dc0deb2aef18a40cdd768be53d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\49978b7791c5353d85ce1ddfeee586dd674678efd890f463e7539c775eb5b1e7.npz": "3a0dc5d193d1010c386c4d396e645c2cc0fcaa8824f3b43f023b8aff30ac18bd",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\49978b7791c5353d85ce1ddfeee586dd674678efd890f463e7539c775eb5b1e7.json": "2035b6d7eb96e36599395a6809c32f6bf0ce1422f91f74c37f962032fc29696e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\790a3d41f8d3619b60558798625517bc44f46c9891ef899a5210235a06d44fcc.npz": "5e70cfdfc5503626be388f2cb4af00051937fc1df0f6b46e6472dd418d623752",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\790a3d41f8d3619b60558798625517bc44f46c9891ef899a5210235a06d44fcc.json": "005affe2db837a9dbd767f68da03037db7ed3c0df4059be0da8c7a19e6f3c71f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\31114a9536e5890543fc82b561cc744d1aa9bc25c30030c25bbdff881cfe65e7.npz": "fc5d6cce0dde301688019398acef98f4dddb26f6b49e9c8c743f0092ec35428b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\31114a9536e5890543fc82b561cc744d1aa9bc25c30030c25bbdff881cfe65e7.json": "f534108d422314542d8e4b8692d0c1646edb746c04dc2d56119a0dcdf5697189",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\07567d70f5437979ad06a48ff88a047cd4db2ecc582f9fe9740d76ecc61c74f3.npz": "ef7e3e395409f24c46ea77f419760b757fbe5f2dd72026684436375fe1d65af9",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\07567d70f5437979ad06a48ff88a047cd4db2ecc582f9fe9740d76ecc61c74f3.json": "cc94d872dc41c012ca69be6d463a97b0094601e29d50d65fc5f927df1a1bd657",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\70e618f5aeba652a0025415dd2841419dcbdcf6aa1d3b6b9d2cec73c53f94acd.npz": "83bccd4373f95c5d3a80294e70c097f81cf313351d590b67182d6b1417e8287a",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\70e618f5aeba652a0025415dd2841419dcbdcf6aa1d3b6b9d2cec73c53f94acd.json": "254f9cab84714f1f3e3993d2a100b5e7472ce0b72a7e564726830582da8230fa",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\331cf0c8746c6ffab6f7398c2c85f12826d2e08710923da953156df2305c1840.npz": "3bd175390451b61956e6225ee807d5baaf3354a3ecec6257decbb3ab516ee015",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\331cf0c8746c6ffab6f7398c2c85f12826d2e08710923da953156df2305c1840.json": "493727d07352e05e76e5b697ce93f3b745f5bdd9b44f9e42f2288b2007d86df0",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\2bda9bbd920f14f1e27277f177f60f48d25e587428f54955d55866decf933798.npz": "4e6affc16f1de9b6476df80497c3561a03505ad96101da6ac1407795f3fc3d01",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\2bda9bbd920f14f1e27277f177f60f48d25e587428f54955d55866decf933798.json": "efdf979719889643fbcec0138b31230c0a042faed7446f783b4d555a2f9ab972",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\48e603032fb8f2a27190ca9c38a4fc61d93505b58fa70d80c7d3dd1afff5282b.npz": "6b821d4a19ea4e7e74db3c21132e1f1f966b14b14a3656d3510a164f30043dde",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\48e603032fb8f2a27190ca9c38a4fc61d93505b58fa70d80c7d3dd1afff5282b.json": "7d86f5204734f73ac59f72ecce8b747105a948d317effe9e6974bac049a628db",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\1f8686c30bd1f791ad62526fb90f9ed56eae58adb590c272855d84a6362d9f88.npz": "769afb524f41c535132915c803c1d68ab7e3884b7e158567d58eb486c78ba278",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\1f8686c30bd1f791ad62526fb90f9ed56eae58adb590c272855d84a6362d9f88.json": "b7586796824955413d3c170d4c39f2c200b8d7a59d56d82ff6d8815605ed9148",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\e3a511e27e913980b93530f8be6ddce77dbb0e0c5f6e8749eb40f1dc37c482cd.npz": "9f420e0d54f5f91bab01e829ca7cec90f64b54d8cbbf7e638adbf28816a71cbf",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\e3a511e27e913980b93530f8be6ddce77dbb0e0c5f6e8749eb40f1dc37c482cd.json": "bf1d14a52054aa8192a607bd5e9d3776f9ddaf000490e100824c51ff5bc8901b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\33feeb930d0f9ff0aea1daed7b6427ef8122d229f59c5afe27e0552d98cb51cc.npz": "0c8f0d8ff7b1d76355dd03b96d4826b2a342a3ee866e6b879c88570d917ddd8f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\33feeb930d0f9ff0aea1daed7b6427ef8122d229f59c5afe27e0552d98cb51cc.json": "17db7877f9ea95545464cc11a48667777e4472e37164765335f93a3e8b6d48d8",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\c3379984df32c10686227d1e0bf90a6c19c4d3c5c699d811b527a33834b93e5c.npz": "775b2ad8270ec69e13cb2a296d745f857dce19ddab4dcc27bd3eacf2de2513fc",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\c3379984df32c10686227d1e0bf90a6c19c4d3c5c699d811b527a33834b93e5c.json": "dd0bd20e672d34a7a4f20692d0a52d2946d2b8edee8f9bc1ca4fe1784a4a1a6b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\f1ebf07d2703679b5ff7f04bfdf942c6744c9bf5c905b00606c9f8c7389035cc.npz": "535825ac823394952c3fcd106e3882cbcd1547af387627a83020b8b189bf25fa",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\f1ebf07d2703679b5ff7f04bfdf942c6744c9bf5c905b00606c9f8c7389035cc.json": "e46370473b9cc708d9562b7ab1bb5f95f9c62be2488a071ec6aeb89ede72224c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\86ab8e0d45622edaacc48551824af239599ded86e4a35d7b9a1aa29a4ce814b4.npz": "69be9b936a9ae7a5e3d8e8d25375a09e8627196c908c0621609f873ce7b64d6b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\86ab8e0d45622edaacc48551824af239599ded86e4a35d7b9a1aa29a4ce814b4.json": "637621fc461e5c9a42f3d48c2216f32f189a08a955b8ca2b06d38cec79f74661",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\bb08d7cc5ce00dcb8858e35ad2904a4ac4761467752bafdb7748384292ae468b.npz": "1db51ad87b04a877476c06a32da84127aa351b042651989d3e427ed1566d4033",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\bb08d7cc5ce00dcb8858e35ad2904a4ac4761467752bafdb7748384292ae468b.json": "85ae5d2b82e30756d5c1c6a880918342ab50c9de5e3f5399ad587435ff291664",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\fcd833ebc8e807cab3ec021cb3b8cf2c11bf5341b1a87580512d3f8ec89b0907.npz": "bdacc65378de967e2cf0a3e13bfbaba2f1ca66bb6ab6fbf0681013d0d0663d83",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\fcd833ebc8e807cab3ec021cb3b8cf2c11bf5341b1a87580512d3f8ec89b0907.json": "65b30d4a9d2ce0a70086713cdee44a3efa74213e6a10f48f2443d010b23121c2",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\527bb5d0dfa98d2ef3cc61cb866702036697052a9420625cbd2d15a267fa7ab3.npz": "1bd85a5c833474147e36f888aafa75405043ef276b7772dad39be5332c8d53d1",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\527bb5d0dfa98d2ef3cc61cb866702036697052a9420625cbd2d15a267fa7ab3.json": "f4b1177e854db560d8f204537ec28cf8872b88b20b52d28dcadec77568933f2c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\38ba009ff099cdbd25e70c0443d3820faf903c4b2ead7f5bfd159a1064039b90.npz": "8bc16fe92b60c5718a03c5d6e549c305033b55399864713ed928da494b946397",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\38ba009ff099cdbd25e70c0443d3820faf903c4b2ead7f5bfd159a1064039b90.json": "ed6c7f8325bfd6a300b0e3168ca4ef03ed9846dd7ed29406c0d845db6e79231f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\93fa8bc9b7fb621f572d68ff47c9da7c505e4b0b6eaa6777acfaab930fd2a571.npz": "55ad0f71ca866afd8cf007e600843a427659a49fb0d090d03a8523c2eebfd01f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\93fa8bc9b7fb621f572d68ff47c9da7c505e4b0b6eaa6777acfaab930fd2a571.json": "1829ec2cc1e442c0f6ecaf9602d222f0dec068d3d5b5b743b1e4d087fc1e18ba",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\d71354c78db509b37d7f9949315f82aea6f30cf03b758c929a449f7d31c6617f.npz": "e30d71d446295af500d85078231da677032b1aba814220bdb7544b175955d9c0",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\d71354c78db509b37d7f9949315f82aea6f30cf03b758c929a449f7d31c6617f.json": "e70a664fb1676950e584ee57ff060ee4354bb9974dedd56671ef94b8eb915a47",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\d5d49a437beb8faceebc7d2afc309ecdcb82100b2962491d5df5619cbd811528.npz": "fc2dc15b1e8b5f13388bb52d252da9c5308939e35d856ef8b55a282c4f6aed78",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\d5d49a437beb8faceebc7d2afc309ecdcb82100b2962491d5df5619cbd811528.json": "1e2f1bf4350409aca9a4bd6b2831ee83e62a4462803421fea95de22f63e407a6",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\8567abb6c4a593820a0fe857080c3e62681875df01b103ac33914ab84892dda3.npz": "6f29c1e59f64d5c1a5467e3c43260f63b96e678330d4ce86ff00b389f59ae07f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\8567abb6c4a593820a0fe857080c3e62681875df01b103ac33914ab84892dda3.json": "276fb68e4d8f56911f876c143d905a2eb246d7db76b2a75c172f2fba64abc4c1",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\41492f96e1f9894e18caf5fcc0e34986a968f1be58cf7979aeb5fec4aaf2f12a.npz": "a6408ea4f389683b1a95b12073d359c138b343a03da362ea94002d46bf3deef7",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\41492f96e1f9894e18caf5fcc0e34986a968f1be58cf7979aeb5fec4aaf2f12a.json": "dfc1c85be4fdecebf303e65d75b36c9261a17ac037fc408352ac510f1e7d09cf",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\1a7da7df86c3314615f76835d2b1227f1b8aa79bde2bfc1b528505d9428bc308.npz": "47edd8f8995f28dfa6015358ea719fb1fca34b6052ec9e3562104ec4ccd0100d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\1a7da7df86c3314615f76835d2b1227f1b8aa79bde2bfc1b528505d9428bc308.json": "e22d79ae674a731cf2c346eec8f60dc23e0595e54f547177b2d254e71ae3e699",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\770fafff132d2ae600fce85f5b5e1aa9641e8c95bdd1da27ef6f6c0d54543bc6.npz": "1e04181187bb0697da2301fded786518bd5af15d3672be8e874868fb87925d1f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\770fafff132d2ae600fce85f5b5e1aa9641e8c95bdd1da27ef6f6c0d54543bc6.json": "5ae2a6be73ecbddbbca783807191dbee357da04e7c2401be40a625da86f918ef",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\a0fece1dfb99dde6901a5c240b1b3e7a6fb819eb57f0e37a20b2d8ea35120eea.npz": "72a457620bdaaa5946ffe7139e68136ecd23982a35bc6965bc1d373c1e855ec3",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\a0fece1dfb99dde6901a5c240b1b3e7a6fb819eb57f0e37a20b2d8ea35120eea.json": "0c940a9262195c7eaf0e6c14879447bff618e817d86118984c51773d55762473",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\fe399c270e02435b63373e2a95d7d950dd0791df55ce9c904a2eda4ef8879ec9.npz": "0a46053bb19316dc1849cd624b89ec9d47ea9ce49f3a594087d8fb02e5b3de2b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_noise_removal_20261013\\evaluation\\units\\evaluation\\fe399c270e02435b63373e2a95d7d950dd0791df55ce9c904a2eda4ef8879ec9.json": "38e61ef73315ba81b951bde2fbfc011892dac017a0f3d6bd315ce2bd904a3df3",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\g1_fte_reference_20261013\\RAW_AUDIT.json": "67bbae284dd8468389010b71785773fdbd5c2bece5c2ba910722a8c4279a98b8",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\623afaaec167652b88be7dfafe263608bd6b436fc793e6618ed96e398e3088a7.npz": "a5c6409b55458ed1ef0a9c66408ea8e3022672973451c6f7b7940850a128583a",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\623afaaec167652b88be7dfafe263608bd6b436fc793e6618ed96e398e3088a7.json": "80beaceb5907d8ca6e7511d251ffc9fe8b7bd344521d434d4bd1fcd4d88c3939",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\ce28a7e869adea203870a354ec1b7afe3c2e2d5774e10b3b30572bf5aafffd9c.npz": "5f232b768fa40a1d9c4f6b79d303d39cf230a1e4a1a3fa08fcf0dbc9a48d9e25",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\ce28a7e869adea203870a354ec1b7afe3c2e2d5774e10b3b30572bf5aafffd9c.json": "ea8e6ece91e0131f1f58c20fab2a79abd433afca6e938e665998cfb16cbc8b22",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\41ecb77e9d4353e73a2d06d878b8a6deac0260ff0a458c9c961559dff777f698.npz": "e3b37fd35e24b963f511e765d57ddbd4125d085d5f2b3f6f6e2a7acc2a75d9dc",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\41ecb77e9d4353e73a2d06d878b8a6deac0260ff0a458c9c961559dff777f698.json": "3ebf7354bbb1899584530f8149921e0c2bafc7541cf36b38ce9679dc71d7f8af",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\12d53c046edfe4e2abfe45cbd7df05d5d9faa3700e1a2d26059cd40395e00464.npz": "09d8a60495064b54f5d2d21e57ac878610ce920598e5e9798cbb1a546c9df3e3",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\12d53c046edfe4e2abfe45cbd7df05d5d9faa3700e1a2d26059cd40395e00464.json": "e9092ff21d6f09542cf924f26454d3bb5ff93d2bd7093a384664318d560242ab",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\fbc589ed13fc4c8f6a70b0db7b820c87aeeef2042f7d109dd179fd0508aac7d0.npz": "9945413ab7a275537ce12625c434f711441c0fe42a468055f933eb5f0a39e62f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\fbc589ed13fc4c8f6a70b0db7b820c87aeeef2042f7d109dd179fd0508aac7d0.json": "5442c733c28b60680fa0f8a6c2d434401a5e7b60bf136981b51e4e1bc78083f8",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\2dcc97c97714c3fe8841b2d487cca4b97323e5917000241a0f026bdc4d293e86.npz": "6254911567228cd45076ddc2af4a42ee1ebe325feb0d7546969ed6fc33003b2b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\2dcc97c97714c3fe8841b2d487cca4b97323e5917000241a0f026bdc4d293e86.json": "a1578c794d89bec55cdeebf7a93bfc93d688a3b7ff4e5e21f2b94ba8297d1084",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\26cf0abc9f4b0176d28a219b436c4091e71a374f8131e5a22f1a120ebc06f2db.npz": "dc9d7a284278b6df8e1ac8af91b63b40ce533fe25252ae38291738916c4768cc",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\26cf0abc9f4b0176d28a219b436c4091e71a374f8131e5a22f1a120ebc06f2db.json": "b437d39bbdd9935f4a084a24736b58fb86f9ed54729e4c12ae300af305d9b88d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\014efd90d37e6e69043a1ac2311fb81bc9fe4d3e0249bf84d729be2b5e21f246.npz": "9552a4dde3b8e29d0a2aaee30fd13be4be9bc2c0a4057d5c2b971fdc6249f1bc",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\014efd90d37e6e69043a1ac2311fb81bc9fe4d3e0249bf84d729be2b5e21f246.json": "38618b803400493609e76f3da7ac1a2dcd836e852a5249c5797e60aaacf4a362",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\dd6ffcfd53923e9da19fc6ef416878d2f401da5005adaa98f222adcb207c39f0.npz": "e94fb80e3f70ab8610a7b14ba06d1825cf59d61f1b2f3713b69d83ba11c36923",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\dd6ffcfd53923e9da19fc6ef416878d2f401da5005adaa98f222adcb207c39f0.json": "626cb8853d1398cf495543bcdf6319c6c79dfa8cf867eeb1dac2a0957662e78f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\d4b65264bd0c1add801fc9c8e031028c6a5766bc0f58504b5664116395d760c2.npz": "f8ba89729e46211c73f823e239c8c5a38662213c3317e3bbbc7b038192efb32e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\d4b65264bd0c1add801fc9c8e031028c6a5766bc0f58504b5664116395d760c2.json": "6772e6aaf8ee55730fe2603a0e5fb080a407bb173ac04d0efb9b04733339a5a4",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\11e0bee4f9ba0e2025f2bae94fb2ae1aaa540661bec0194a1f5181b3dae671a2.npz": "77a58fd8e15d47d613ace43746cb9118fe10409211216047123c3689bc928f75",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\11e0bee4f9ba0e2025f2bae94fb2ae1aaa540661bec0194a1f5181b3dae671a2.json": "aea282421a3e9c05bcc80ddcb1a9fe5e3f2932832605a3439b778491c94cd92f",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\2659ea9818e81e65a70a0166e4af49913e8ce0e89a25eedf7b0508f41f2e9c37.npz": "47aecaee22fdfd27c8b69f59fcf5536023390d9b8ac02e76fd716879ec34e7a3",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\2659ea9818e81e65a70a0166e4af49913e8ce0e89a25eedf7b0508f41f2e9c37.json": "b0a3e3ddbebfe1a2c6ca05e2d0fffeaf02b677eb334bd1353ef7fbfa1fdd9f34",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\df90cd4e1ea292637dc75c6620bf58f5212bc35ee487133b5f65ab7b74bb8949.npz": "a5cbd280f736c19d66ce88c7d908a832f3accf0d17eec88b0093243e21d98ef2",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\df90cd4e1ea292637dc75c6620bf58f5212bc35ee487133b5f65ab7b74bb8949.json": "7a155026c694f57579843dd7815ccf6db300548c7e91634c3d8c39955bcc8e49",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\45de9f94671ff7b750f6037bea3d321bb6f2f1a10212d9ff94eb5b92c4c06e86.npz": "5dba23b305594fad4e1ac9e1b610b897ec195321904fed492a6896c52abef69c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\45de9f94671ff7b750f6037bea3d321bb6f2f1a10212d9ff94eb5b92c4c06e86.json": "db7c509165f2b1591286f882577829ee80558b7843a0d8e6f8047e85790001a9",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\4671d08b9469420a00a4f2e370f5190daf873c21f93803e1d448561d1ffa6773.npz": "31d18050e6ca46ca7340e4de0a8c8ed4c0604e60c381af990173baffab0d936d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\4671d08b9469420a00a4f2e370f5190daf873c21f93803e1d448561d1ffa6773.json": "5ef81c2685e7abb4f4f6f467f975819765337b30b276dd6887bde5d18790d247",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\410629c07759e55d7237f6ee73d7a3f264d5c613c4ea8ee56f1a9afc20512c90.npz": "865614dda6eb4aacc812ac6bb1a5fdf94ccdf4bfeaa44fd343d0f2baa7e9d10c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\410629c07759e55d7237f6ee73d7a3f264d5c613c4ea8ee56f1a9afc20512c90.json": "d6a22274de4f4596e4996d322b1e2a9b63b660b3354c653195c824d772b1f091",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\5592313439bf7c7179568b93b079ac488323d65e9740fad1323ec739b3f14c68.npz": "50af8be295aed6ba34e413556b12fe8e93da5b85ea0d76b438a07ab1421d2299",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\5592313439bf7c7179568b93b079ac488323d65e9740fad1323ec739b3f14c68.json": "54ab4266a16269ec247ccc7c08ac44d351e917dbdf72be24358fe274f6c28b9c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\f4089a731fa5b47d0c14a965b860ff1d3485882da579b5d0706c33c65d73eef3.npz": "18fdee861b06d6902421c04144b081dcdabe970f2f15dfeb8a4e16c5b230ca55",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\f4089a731fa5b47d0c14a965b860ff1d3485882da579b5d0706c33c65d73eef3.json": "d199b7d84968c0831cd2942f5514fdac0e7e8ec838c8ede4a6f41e63de95e358",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\a61bc0ad2b4732c516129b4b6d9c40b16e93c1afa5d9ad3d178b4bbd48a6d631.npz": "5d58063898b13bc9461545e8e0aac89c3bb9fb4fad5eef71c2f6a03df2713cca",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\a61bc0ad2b4732c516129b4b6d9c40b16e93c1afa5d9ad3d178b4bbd48a6d631.json": "47fb3edac875f86ed1a779040d7e452a46439f64907ed40ff11d2a0f79298e35",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\0625a6f6be85f7c737f0f758638f6961f785111a52b77567297d31835a0f3d8f.npz": "398adeaf4cbba7ed86619b713cfaa2a7658ea849f09730e6a0037f02068076aa",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\0625a6f6be85f7c737f0f758638f6961f785111a52b77567297d31835a0f3d8f.json": "9cf8b16f55944c236aced495148b2a641d6499c8e311a248b122f077a0f4e332",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\2846499c0e27bac4503bff94d25512a609459380ba07c51a523422521eaa1255.npz": "2bce5357e81a04398fa47358a8eb15f9dd2f879eea7a3e0164d3544015f87806",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\2846499c0e27bac4503bff94d25512a609459380ba07c51a523422521eaa1255.json": "bd4dc4485522b8a6496c9b801ba65e64f9a9380d143b294f3d40398d5f047419",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\92d1d37f07a4bd81ddefa5de7cbc84093df4fcf3b9f9c9a9f43206c8b7dde5fe.npz": "6b0a010789f46884e9c868b1f9b666a39a38fc41fb0b3f90b689852bdd51ccfc",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\92d1d37f07a4bd81ddefa5de7cbc84093df4fcf3b9f9c9a9f43206c8b7dde5fe.json": "0f7c46d65f96dc912363f1c92d43e135590bc7fb6ddc24fed42644631db45324",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\c0db6f996b22c43f55a933949f87832777ae07b800fbe96fe0d1744a7565b111.npz": "e03cc7bfe0d40eea924edf47139789c806d78bee87131987ccc5fff510d1425d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\c0db6f996b22c43f55a933949f87832777ae07b800fbe96fe0d1744a7565b111.json": "e5da46f0d407a38d4a7063b298d66d1ade5d723a05b143fe575dc6246e3bc5cb",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\530f4c881b6432942938865e5d69451be063b44facdc04ab316d17cd08cf321e.npz": "d7672369705304df2ad950c8ce1d13c38802ebe275da5175fd1ea253dd0e5f5c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\530f4c881b6432942938865e5d69451be063b44facdc04ab316d17cd08cf321e.json": "e41f40e74caa074192717c7ea83db14836313682a4a69636d82389773f5ab7d5",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\fdd9d2aa42686188f5b942530fe40d1fd07d03233d050b5fa2730362b99c5f87.npz": "61eaf48d5ff6c1633f4ed1288fedec873c9c61d72314fc082154b3833101c86d",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\fdd9d2aa42686188f5b942530fe40d1fd07d03233d050b5fa2730362b99c5f87.json": "8540ee44cc4b7325958f1d9fab0ae31473be7cc065dab5ddadc12701a816d5e6",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\f4acf57e3c8ba5ff779717337c8415dde184d41a1a139cba41ff71869efd7704.npz": "4b8b6d6b4777c264d5c00b9176b6cefccb3e35575d5182adc5d03be96fff6e8b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\f4acf57e3c8ba5ff779717337c8415dde184d41a1a139cba41ff71869efd7704.json": "ed0e7c1d2e19cd02300ff92ba6403da298d39191920236cec00af18f0a097d47",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\e309b121330407f3dd5a9c416990a892a000a100c6d77fb20131417d9101426a.npz": "a64987ed63ab3f1a40e9a1095a12d169df9c2f30387b9b307a9694e5970bcad1",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\e309b121330407f3dd5a9c416990a892a000a100c6d77fb20131417d9101426a.json": "8fb1bff7b87559f5866a609f30e78dff733a094859b956ab861c694324d7ed0e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\9cfa6954f53a05496df459792e81624616c8ec9a350b93798e2a6628f5f23fc7.npz": "2a6e0376961c054ef49b1a410a141c543d91abab5d4d021053bc1cef60e5adf7",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\9cfa6954f53a05496df459792e81624616c8ec9a350b93798e2a6628f5f23fc7.json": "f9439a1f5b3ecafd90c4868c6769a964d514e9344c1dc167149d66048e85c30b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\6d53f1defce5b9d8a3b72a0f0140c7d2f2deb47f804a7db3c2b83d6b3ec31422.npz": "a59b2cc6cb046a610c019593ad06ab60c242c7728679d9420bf399620a24cd63",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\6d53f1defce5b9d8a3b72a0f0140c7d2f2deb47f804a7db3c2b83d6b3ec31422.json": "da8a32aa18ca1a1acecbe295746e833a46ecdd4366909979e09b90228031720e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\ae012c76accfccf732f19e3546cba9a908c3be2a01dcdef9b209ceaa6eca6848.npz": "30cbf1bd8211949ec08dc2eb1c6e38c6f3d27f3262ad8df8313f88ea78ca28e7",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\ae012c76accfccf732f19e3546cba9a908c3be2a01dcdef9b209ceaa6eca6848.json": "eb3c994ca505518f51700f9a7d85a7b0bf78a431e11344f7af98a4ae18fe9e8c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\685a7f913e093580bae3bc0e4b974b93e224fba0b9d132d7945932dc5f704309.npz": "24b48fc5d5a1cff21635f4191704b1acfaaf52dea0995f3e54bfc69a5d65dcb1",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\685a7f913e093580bae3bc0e4b974b93e224fba0b9d132d7945932dc5f704309.json": "2e84dc88899ce4b4b56261787ecc9e1468a7995bbdb493edc401a14adf1e261e",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\de9856b8cc0e6d49e3431f9379e94f1a77edd799107c6c054bcd31f2c429d9aa.npz": "061a96263271d9a697c0be18494ee801b6d4f9b2fba5572fe4ae6c4abb76bc0b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\de9856b8cc0e6d49e3431f9379e94f1a77edd799107c6c054bcd31f2c429d9aa.json": "8830e95d1b2a591f13944bc7e561c1d569c025bbd511bbb9c47e0dc1b1d5efb8",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\402310b803bcfd88a40b4c13942104171fdc8425cb43ff175119579fb31f8fc8.npz": "1308aa58fc283e4eff1048c5122e2744fa3da5b24d1b59c149506c677fb175e5",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\402310b803bcfd88a40b4c13942104171fdc8425cb43ff175119579fb31f8fc8.json": "a32241bfeae77797362e6d0881e6d34b06549e9b2dcfff536e0775692cbfcff9",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\1148b4970bd488c02e7efa6aa6c19c718debabd587e5584644d728242b84bdfb.npz": "5e3f504760089c4564231d0e073140166ee9a2fd782f9f343882f90fee708257",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\1148b4970bd488c02e7efa6aa6c19c718debabd587e5584644d728242b84bdfb.json": "44193b50eca21ccaed453a1bc6e0139cf5e5fcf0473d8547280cc188cf2939a8",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\845a139a9b53ccbbcf2c39359194c09a6c55679cd286557c2c06c6924d57c066.npz": "44157eb65c321f5b8af59fddc34f47a49a2d231a3cb6f0eac12c46d23e1be904",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\845a139a9b53ccbbcf2c39359194c09a6c55679cd286557c2c06c6924d57c066.json": "8ead4cf4d2441ad8e6da7f475451e6133d8c0284849c3ab65b598c8309089c9c",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\8a0285b2737d7f2f41e4849bc8ed08ff57683277b4d0b0e24577ed44804e033b.npz": "da15c461135ae60a0fa6f44681c55bcd74ed5a70ceb1af0b46d46f16cf7b87fe",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\8a0285b2737d7f2f41e4849bc8ed08ff57683277b4d0b0e24577ed44804e033b.json": "a73f44f1c918c810716c2bd43ecef6f98673cfd8e9ca2666d97b0e7a655d8499",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\39f46d26528603417cff8adf3372b87e286d5ced900f35baf6d5cc1632e19ca6.npz": "69f4778d94511ff2c6efaf4990dbffbec1a9b9130a44b54842e695e79049f3ac",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\39f46d26528603417cff8adf3372b87e286d5ced900f35baf6d5cc1632e19ca6.json": "d22d7e4f06b8b09d0210626fa4f060eb50325793a95568303bf6483da6452902",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\5fce277b5bcaf2ae2cfa184b8c8863a2fe2a6cfdc6ddc44d8841ea5f462cae27.npz": "902b6c6074dc4727f73d7bae6fe8ac1586693190a6de35e23eeb3c47513e3254",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\5fce277b5bcaf2ae2cfa184b8c8863a2fe2a6cfdc6ddc44d8841ea5f462cae27.json": "92963981e40cf78ce0e273e3f1dd97d4d0ec454fa698b14f122dfcbb74d2c053",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\f013a4cbde334716ab666eb1f9ecf9bc62a582826f27098321bc2aaceeac1d39.npz": "0199b75375cbe4105d92f52f851ea25bafb76be2551e61107988118cf1025b80",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\f013a4cbde334716ab666eb1f9ecf9bc62a582826f27098321bc2aaceeac1d39.json": "f1e79ada988c02914fbe623c287b6b05c7d1752342d849abeb37b6d158cf5655",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\78f8037726c5389a55af445a9201e1b9d44deb2d14240f58d4a59d5c776dbe5a.npz": "4a2511870182e13820a9f5c30f24894172889793a76829ff3bec2c27b068f541",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\g1_fte_reference_20261013\\evaluation\\units\\evaluation\\78f8037726c5389a55af445a9201e1b9d44deb2d14240f58d4a59d5c776dbe5a.json": "bd7a690032bf3d3440e7833a0a70f7049070593507a19de12eae0937d7273b5b",
+      "C:\\Users\\28389\\Desktop\\doastraforgpt\\reports\\g1_fte_reference_20261013\\GEOMETRY_PROBE_CALIBRATED.json": "e17f1577269884285749f92d118774d7dde5aafb3037660e1f403c572517d22e"
+    },
+    "units": [
+      {
+        "identity": "component_center_6101|home|20320001",
+        "model": "component_center_6101",
+        "reset_seed": 20320001,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320003",
+        "model": "component_center_6101",
+        "reset_seed": 20320003,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320004",
+        "model": "component_center_6101",
+        "reset_seed": 20320004,
+        "contexts": 14
+      },
+      {
+        "identity": "component_center_6101|home|20320005",
+        "model": "component_center_6101",
+        "reset_seed": 20320005,
+        "contexts": 61
+      },
+      {
+        "identity": "component_center_6101|home|20320009",
+        "model": "component_center_6101",
+        "reset_seed": 20320009,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320010",
+        "model": "component_center_6101",
+        "reset_seed": 20320010,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320011",
+        "model": "component_center_6101",
+        "reset_seed": 20320011,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320012",
+        "model": "component_center_6101",
+        "reset_seed": 20320012,
+        "contexts": 9
+      },
+      {
+        "identity": "component_center_6101|home|20320013",
+        "model": "component_center_6101",
+        "reset_seed": 20320013,
+        "contexts": 157
+      },
+      {
+        "identity": "component_center_6101|home|20320015",
+        "model": "component_center_6101",
+        "reset_seed": 20320015,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320016",
+        "model": "component_center_6101",
+        "reset_seed": 20320016,
+        "contexts": 14
+      },
+      {
+        "identity": "component_center_6101|home|20320017",
+        "model": "component_center_6101",
+        "reset_seed": 20320017,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320019",
+        "model": "component_center_6101",
+        "reset_seed": 20320019,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320020",
+        "model": "component_center_6101",
+        "reset_seed": 20320020,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320021",
+        "model": "component_center_6101",
+        "reset_seed": 20320021,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320022",
+        "model": "component_center_6101",
+        "reset_seed": 20320022,
+        "contexts": 29
+      },
+      {
+        "identity": "component_center_6101|home|20320025",
+        "model": "component_center_6101",
+        "reset_seed": 20320025,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320026",
+        "model": "component_center_6101",
+        "reset_seed": 20320026,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320027",
+        "model": "component_center_6101",
+        "reset_seed": 20320027,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6101|home|20320029",
+        "model": "component_center_6101",
+        "reset_seed": 20320029,
+        "contexts": 11
+      },
+      {
+        "identity": "component_center_6102|home|20320001",
+        "model": "component_center_6102",
+        "reset_seed": 20320001,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320003",
+        "model": "component_center_6102",
+        "reset_seed": 20320003,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320004",
+        "model": "component_center_6102",
+        "reset_seed": 20320004,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320005",
+        "model": "component_center_6102",
+        "reset_seed": 20320005,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320009",
+        "model": "component_center_6102",
+        "reset_seed": 20320009,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320010",
+        "model": "component_center_6102",
+        "reset_seed": 20320010,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320011",
+        "model": "component_center_6102",
+        "reset_seed": 20320011,
+        "contexts": 16
+      },
+      {
+        "identity": "component_center_6102|home|20320012",
+        "model": "component_center_6102",
+        "reset_seed": 20320012,
+        "contexts": 8
+      },
+      {
+        "identity": "component_center_6102|home|20320013",
+        "model": "component_center_6102",
+        "reset_seed": 20320013,
+        "contexts": 31
+      },
+      {
+        "identity": "component_center_6102|home|20320015",
+        "model": "component_center_6102",
+        "reset_seed": 20320015,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320016",
+        "model": "component_center_6102",
+        "reset_seed": 20320016,
+        "contexts": 13
+      },
+      {
+        "identity": "component_center_6102|home|20320017",
+        "model": "component_center_6102",
+        "reset_seed": 20320017,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320019",
+        "model": "component_center_6102",
+        "reset_seed": 20320019,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320020",
+        "model": "component_center_6102",
+        "reset_seed": 20320020,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320021",
+        "model": "component_center_6102",
+        "reset_seed": 20320021,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320022",
+        "model": "component_center_6102",
+        "reset_seed": 20320022,
+        "contexts": 167
+      },
+      {
+        "identity": "component_center_6102|home|20320025",
+        "model": "component_center_6102",
+        "reset_seed": 20320025,
+        "contexts": 14
+      },
+      {
+        "identity": "component_center_6102|home|20320026",
+        "model": "component_center_6102",
+        "reset_seed": 20320026,
+        "contexts": 11
+      },
+      {
+        "identity": "component_center_6102|home|20320027",
+        "model": "component_center_6102",
+        "reset_seed": 20320027,
+        "contexts": 35
+      },
+      {
+        "identity": "component_center_6102|home|20320029",
+        "model": "component_center_6102",
+        "reset_seed": 20320029,
+        "contexts": 14
+      },
+      {
+        "identity": "fte_6101|home|20320001",
+        "model": "fte_6101",
+        "reset_seed": 20320001,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320003",
+        "model": "fte_6101",
+        "reset_seed": 20320003,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320004",
+        "model": "fte_6101",
+        "reset_seed": 20320004,
+        "contexts": 13
+      },
+      {
+        "identity": "fte_6101|home|20320005",
+        "model": "fte_6101",
+        "reset_seed": 20320005,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320009",
+        "model": "fte_6101",
+        "reset_seed": 20320009,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320010",
+        "model": "fte_6101",
+        "reset_seed": 20320010,
+        "contexts": 57
+      },
+      {
+        "identity": "fte_6101|home|20320011",
+        "model": "fte_6101",
+        "reset_seed": 20320011,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320012",
+        "model": "fte_6101",
+        "reset_seed": 20320012,
+        "contexts": 9
+      },
+      {
+        "identity": "fte_6101|home|20320013",
+        "model": "fte_6101",
+        "reset_seed": 20320013,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320015",
+        "model": "fte_6101",
+        "reset_seed": 20320015,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320016",
+        "model": "fte_6101",
+        "reset_seed": 20320016,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320017",
+        "model": "fte_6101",
+        "reset_seed": 20320017,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320019",
+        "model": "fte_6101",
+        "reset_seed": 20320019,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320020",
+        "model": "fte_6101",
+        "reset_seed": 20320020,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320021",
+        "model": "fte_6101",
+        "reset_seed": 20320021,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320022",
+        "model": "fte_6101",
+        "reset_seed": 20320022,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320025",
+        "model": "fte_6101",
+        "reset_seed": 20320025,
+        "contexts": 12
+      },
+      {
+        "identity": "fte_6101|home|20320026",
+        "model": "fte_6101",
+        "reset_seed": 20320026,
+        "contexts": 13
+      },
+      {
+        "identity": "fte_6101|home|20320027",
+        "model": "fte_6101",
+        "reset_seed": 20320027,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6101|home|20320029",
+        "model": "fte_6101",
+        "reset_seed": 20320029,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320001",
+        "model": "fte_6102",
+        "reset_seed": 20320001,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320003",
+        "model": "fte_6102",
+        "reset_seed": 20320003,
+        "contexts": 47
+      },
+      {
+        "identity": "fte_6102|home|20320004",
+        "model": "fte_6102",
+        "reset_seed": 20320004,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320005",
+        "model": "fte_6102",
+        "reset_seed": 20320005,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320009",
+        "model": "fte_6102",
+        "reset_seed": 20320009,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320010",
+        "model": "fte_6102",
+        "reset_seed": 20320010,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320011",
+        "model": "fte_6102",
+        "reset_seed": 20320011,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320012",
+        "model": "fte_6102",
+        "reset_seed": 20320012,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320013",
+        "model": "fte_6102",
+        "reset_seed": 20320013,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320015",
+        "model": "fte_6102",
+        "reset_seed": 20320015,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320016",
+        "model": "fte_6102",
+        "reset_seed": 20320016,
+        "contexts": 13
+      },
+      {
+        "identity": "fte_6102|home|20320017",
+        "model": "fte_6102",
+        "reset_seed": 20320017,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320019",
+        "model": "fte_6102",
+        "reset_seed": 20320019,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320020",
+        "model": "fte_6102",
+        "reset_seed": 20320020,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320021",
+        "model": "fte_6102",
+        "reset_seed": 20320021,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320022",
+        "model": "fte_6102",
+        "reset_seed": 20320022,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320025",
+        "model": "fte_6102",
+        "reset_seed": 20320025,
+        "contexts": 13
+      },
+      {
+        "identity": "fte_6102|home|20320026",
+        "model": "fte_6102",
+        "reset_seed": 20320026,
+        "contexts": 13
+      },
+      {
+        "identity": "fte_6102|home|20320027",
+        "model": "fte_6102",
+        "reset_seed": 20320027,
+        "contexts": 167
+      },
+      {
+        "identity": "fte_6102|home|20320029",
+        "model": "fte_6102",
+        "reset_seed": 20320029,
+        "contexts": 167
+      }
+    ],
+    "contexts": 9979,
+    "train_contexts": 7840,
+    "validation_contexts": 2139,
+    "train_resets": [
+      20320009,
+      20320010,
+      20320011,
+      20320012,
+      20320013,
+      20320015,
+      20320016,
+      20320017,
+      20320019,
+      20320020,
+      20320021,
+      20320022,
+      20320025,
+      20320026,
+      20320027,
+      20320029
+    ],
+    "validation_resets": [
+      20320001,
+      20320003,
+      20320004,
+      20320005
+    ],
+    "baseline_macro": {
+      "ridge": {
+        "block_goal_coordinate_rmse_mm": 12.5193086487742,
+        "ee_block_coordinate_rmse_mm": 12.932196079935895,
+        "yaw_sincos_rmse": 0.39063577381363285,
+        "block_observed_per_control_displacement_rmse_mm": 0.5731748033076208,
+        "yaw_observed_per_control_delta_rmse_deg": 0.4836876011939266
+      },
+      "constant_training_baseline": {
+        "block_goal_coordinate_rmse_mm": 30.855108902659037,
+        "ee_block_coordinate_rmse_mm": 37.493675284875415,
+        "yaw_sincos_rmse": 0.39862339847992706,
+        "block_observed_per_control_displacement_rmse_mm": 0.45898943095532374,
+        "yaw_observed_per_control_delta_rmse_deg": 0.3391528041876912
+      }
+    },
+    "label_order": [
+      "block_goal_dx_m",
+      "block_goal_dy_m",
+      "ee_block_dx_m",
+      "ee_block_dy_m",
+      "yaw_error_sin",
+      "yaw_error_cos",
+      "observed_previous_control_block_dx_m",
+      "observed_previous_control_block_dy_m",
+      "observed_previous_control_yaw_delta_deg"
+    ],
+    "normalization": "training contexts only; sampling weights equal reset groups",
+    "scope": "inspected calibrated development corpus;not independent confirmation or actor supervision"
+  },
+  "sources": {
+    "research/nonlinear_geometry/config.py": "f0d3078ce55a0d021fb103b137807d67450ae5699bc74fb9f0967c14b4a4c89b",
+    "research/nonlinear_geometry/control.py": "4eb1ff0ab5fabc2f5fd43e8f75959048c680baed211296e99165d199b34b59ad",
+    "research/nonlinear_geometry/data.py": "5d713aac960c0a6a452257f73dacc49ec78f2df1b70f355456bcf3abe971d282",
+    "research/nonlinear_geometry/model.py": "253cf2729ea25cc191672e6b3ac219c918446459e1c2b3ec24ba17cb7b36b20e",
+    "research/nonlinear_geometry/train.py": "05ae6eb4180ee59ec2869d95f23a6b44fa82b6723bd5d623076498535e078954",
+    "research/nonlinear_geometry/__init__.py": "3ce2e4e5ca2e0a21d36db1acb29ad8fb2776597b20f310b8e78a248444bc2003",
+    "research/action_effect/model.py": "1f3f14a2195185c46a03c12b2a980977c2560c1d21d44ba57132c4da37a57118",
+    "research/baseline_stability/training.py": "e7231e436218b03909be82487bb8b628aacb768cbec6e8df230e349c53477256",
+    "research/angular_supervision/runtime.py": "0b6309435aa6c03fa5174de6f6e36aff09ab6e1c59c5ba0058da6b7c5636b0bf",
+    "research/p1_closeout/runtime.py": "2c32c8a7c7cb70ebee97827c09836a69dafd2200aa2a00f2df18789206c9c61b",
+    "research/p1_closeout/pipeline.py": "7c4580cad93b58f2c04a34a631963da66afb95fb3fba67825dccd70ebbcc297d",
+    "research\\skill_recovery\\__init__.py": "7561ea7c5f78c3eda3a43460352c89032939384a7c59b5f98d4ba850fbff47d1",
+    "research\\skill_recovery\\common.py": "93c6ea4f1f935dc06c5e55e6401043adfaa0fefbc70a25526b4d31ad1ec1ee91",
+    "research\\skill_recovery\\cycle_control.py": "40df78abd6c12d9ec3e2238ffe2ab5d27a3612d529723de3c66c4988b8808f88",
+    "research\\skill_recovery\\ddim25_demo.py": "fa30bab3affc2bb3dd1e65f2e72bd978a5458dec0f77c7d580da5027a75ac371",
+    "research\\skill_recovery\\deployment_fit.py": "fa0447b3e730c0635cd38ae8fe23bd3ffb20d2e19c395b64c8948c25644f6804",
+    "research\\skill_recovery\\fte_chain.py": "4fbe319cd5b60e40c425fa5e202e27742beea978406398ad65c71c617e04a2a0",
+    "research\\skill_recovery\\probe.py": "d8ec01ea957bd2318a172a2c1da8ce2d17fa7ce80db3e6b15d38fa0170de0a5a",
+    "research\\skill_recovery\\relabel.py": "66c500072f59a7d5d94b81f0d1191ff4ce4d44bba59d4c7ada42b2e8d95135f3",
+    "research\\skill_recovery\\rollout.py": "a64d6889a08c41a1933efdd97726507b8d9dbd6771d362d883ae36d65efbca81",
+    "research\\skill_recovery\\spatial_student.py": "63454dea4ca8e9a0f4095970493438a03bcdab0cdb8fdf4acc26fb79cb1c67aa",
+    "research\\skill_recovery\\teacher_feature_bridge.py": "082cb0543a34b39b49fcb12b6c8c37656ff537bf3b2f2b401fffebad4bef09ec",
+    "research\\skill_recovery\\teacher_rollouts.py": "3284cf33e2d86f87384600dbebc36e2af8838fdf734434b4ec6d477ae172622b",
+    "research\\skill_recovery\\train.py": "31b297b2d85340d4315ad6e0a20803afc2f8bd89e99b0c7334f2bea69d90ab19",
+    "research\\skill_recovery\\truth_state_diagnostic.py": "c2176085e4dee4f57f2efe4b985d9a9b02d03565724609982058bc24895cad53",
+    "research\\fte_followup\\__init__.py": "5c328ee3345b50d404e83b61034eac9a721b1b1d3bc97d3e72f6030786677419",
+    "research\\fte_followup\\completion_probe.py": "c549ff403fc75e273fda85d3d4dd12f80eb8f163c47362dcfd4b756a9f6826f7",
+    "research\\fte_followup\\correction.py": "f6bdd1694af152bf268c90adb15c33eaa1ad71c767344ddb9720abb5c88eb37f",
+    "research\\fte_followup\\cycle.py": "5c7e3f5c9522bbf9a2970d7107bb2568b3fdfe089c1eb4f9e299bd8fc16a9b80",
+    "research\\fte_followup\\d_cycle.py": "2aebe2bf0041f8d9da21697d731b8b950fc43ff5e94f1c72498ee975131722f5",
+    "research\\fte_followup\\e2.py": "e41c1f2511417f0eb718ce0e07f0538b7ebacf92cd0bff70d54e8fa8cad21ee0",
+    "research\\fte_followup\\recovery_validation.py": "c2ea674cef447901229771095aa615ecac712875b23554c3729220fe3c12ac55",
+    "research\\fte_followup\\replication.py": "8fa3969e049deb39e656a4bf71e0fa51fc34a3c115f1f0765cf805e566d3df59",
+    "scripts\\run.ps1": "bd9185f4bf26bfb339d4f9e4b974c21689f585a332ad450a0660652822a6bf11",
+    "scripts\\fte_detach.ps1": "61c599ae97cac569f36f6668d86933b738574fb77f86dbaacbd601fa3d9981f7",
+    "scripts\\fte_detached_worker.ps1": "873e9a47e231cbba6bc4d657708868e0860ea9c84f5e869dd62ce906c25d31a4"
+  },
+  "seed": 6101,
+  "updates": 2000,
+  "max_attempted_updates": 2020,
+  "checkpoint_every": 20,
+  "batch": 256,
+  "lr": 0.0003,
+  "weight_decay": 0,
+  "loss": "MSE over nine training-only standardized targets",
+  "architecture": [
+    266,
+    128,
+    128,
+    9
+  ],
+  "activations": "LayerNorm/GELU",
+  "dtype": "float32",
+  "tf32": false,
+  "cuda_deterministic": true,
+  "primary": "equal-reset yaw sin/cos RMSE below fixed ridge and constant;descriptive development signal only",
+  "scope": "zero actor/encoder updates,rollouts or teacher queries;stage-one paper stays closed",
+  "authorization": "User continuation after stage-one completion on 2026-10-13;bounded saved-data method diagnosis under the publication/research Goal",
+  "digest": "666d18912f74cd2af6f5f616f5d4d487293495a55b0e2998d92aba293fbb7a08"
+}

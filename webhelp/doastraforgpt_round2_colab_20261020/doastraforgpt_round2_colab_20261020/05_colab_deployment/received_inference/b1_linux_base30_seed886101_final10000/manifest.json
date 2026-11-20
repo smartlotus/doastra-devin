@@ -1,0 +1,95 @@
+{
+  "schema": "doastra.round2.portable.v1",
+  "status": "TRAINED_FINAL_INFERENCE_ONLY_NOT_RECOVERY_CAPSULE",
+  "bundle_kind": "cubeplace_inference",
+  "line_id": "branch1_cubeplace",
+  "training_contract": "fd806a8c3721d5150a71d45ad638cb7a6ad4a6b311d3e077815f58a737833a60",
+  "step": 10000,
+  "model_fingerprint": "5bda81e879f1f2e5d0c489bb097ab5278679459e0bbdddf4da98f3efa33f737a",
+  "source_checkpoint_sha256": "2964f2dc0ed3b7eb7c2febde8b004a5ae143834786606f356c344f964b8825a5",
+  "stats_sha256": "32a0c31f3d0607fc16159e2645bf25b34b3b3fdd24cfd183a48fa78f2142fb0d",
+  "recipe_sha256": "3dc3586108545bc66fc2dabf3d258c181aefe8c59d43a7f1aa3f020a9344d350",
+  "assets": [
+    {
+      "relative_path": "INFERENCE_VERIFICATION.json",
+      "size_bytes": 592,
+      "sha256": "f7ac6854778fcc2e7b4d114ed4b3997b36d422a5e97956c3ab4fb6d454089d8a"
+    },
+    {
+      "relative_path": "PROBE_EXPECTED.npy",
+      "size_bytes": 640,
+      "sha256": "028471a2021a32c474c7ce8287c008a9957cbed2d4ef4800260fa77e82935c3b"
+    },
+    {
+      "relative_path": "PROBE_INPUT.npz",
+      "size_bytes": 787378,
+      "sha256": "579506e278e9eac3a16dfb3fada583416e85d43669c3abdc2c49051fec66654d"
+    },
+    {
+      "relative_path": "RECIPE.json",
+      "size_bytes": 665,
+      "sha256": "c853a451372e85161746df259fd4aee82b6f407a66e0a67c35486fe6bc11fb66"
+    },
+    {
+      "relative_path": "SOURCE_CHECKPOINT.json",
+      "size_bytes": 1139,
+      "sha256": "243acf38a4b6f2e6b5782073b760823c189ec64041e14200c196daad2193ddbd"
+    },
+    {
+      "relative_path": "STATS.json",
+      "size_bytes": 663,
+      "sha256": "36115b02266130f0d520a636a5f98da1bab4cbe142a0c80cfd1d32685eb8b069"
+    },
+    {
+      "relative_path": "TASK_CONTRACT.json",
+      "size_bytes": 478,
+      "sha256": "88fe86c97bc369be2e07ffb86fe4d3daa0cb292ab85574ce610e13a7d5187d4e"
+    },
+    {
+      "relative_path": "TRAINING_CONTRACT.json",
+      "size_bytes": 2790,
+      "sha256": "5e51c8b350f022ca8d4591904e85d0bfd54a67fb61015a17a27f17e61f2b2277"
+    },
+    {
+      "relative_path": "TRAINING_RESULT.json",
+      "size_bytes": 498,
+      "sha256": "7a7abce79109c3bf355c784d243f382494612b7867c9a4ec60098659e1ca4af5"
+    },
+    {
+      "relative_path": "frozen_model/__init__.py",
+      "size_bytes": 64,
+      "sha256": "c9e5c0d4af1fdc729c52eae47651c355680c76abc4a52685d8504a969939b31d"
+    },
+    {
+      "relative_path": "frozen_model/control_memory.py",
+      "size_bytes": 3447,
+      "sha256": "82e5709e8f6731009f7a9a40f470fabf555c962ea1d46966c5c743176689804c"
+    },
+    {
+      "relative_path": "frozen_model/vendor_data.py",
+      "size_bytes": 14686,
+      "sha256": "4219776fe1a08dccd8a142fad20dd36e93eb9884007d0e17e236c2f86a5fcb4d"
+    },
+    {
+      "relative_path": "frozen_model/vendor_model.py",
+      "size_bytes": 3611,
+      "sha256": "5340626fae51db9e4a87b8e528289b5280e8eae0db99ce58844fab321fb2daf6"
+    },
+    {
+      "relative_path": "model.safetensors",
+      "size_bytes": 48525176,
+      "sha256": "52bbb34fb8b7b6fc6fb7b04207bd9e73ebed9d2416eab8562703693c473515ee"
+    },
+    {
+      "relative_path": "portable_unit/__init__.py",
+      "size_bytes": 80,
+      "sha256": "7e1f28b4826d9a246e5a84c13aaf62438b2522654acc765c4c9a5c932e382808"
+    },
+    {
+      "relative_path": "portable_unit/manifest.py",
+      "size_bytes": 5055,
+      "sha256": "5d2f36c4a9a34d80da415616683dcbdeaf21925b89f1082cc3d3fc050dd9a7c7"
+    }
+  ],
+  "contract_id": "0a9c21e4f249e763e6db363c757666ca825139d9dbf69645cd8346717b22d9fd"
+}

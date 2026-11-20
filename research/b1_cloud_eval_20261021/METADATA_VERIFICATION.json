@@ -1,0 +1,24 @@
+{
+  "status": "PASS_THREE_METADATA_ASSET_TESTS_NOT_INFERENCE_QUALIFICATION",
+  "command": "python -B research/b1_cloud_eval_20261021/test_package.py",
+  "exit_code": 0,
+  "tests_run": 3,
+  "elapsed_seconds": 0.503,
+  "parameterized_fixture_doses": [30, 120],
+  "parameterized_fixture_seeds": [886101, 886102, 886103],
+  "verified": [
+    "All six parameterized metadata bindings use the expected dose, seed and final10000",
+    "Old source, wrong dataset/outer contract/fit IDs/dose/seed and corrupted asset are rejected",
+    "A self-consistently rehashed manifest still cannot substitute different recovery checkpoint provenance"
+  ],
+  "fixtures_are_trained_models": false,
+  "actual_models_loaded": 0,
+  "native_calls": 0,
+  "VM_allocations": 0,
+  "training_updates": 0,
+  "remaining": [
+    "Actual fresh120 dataset and six fixed-final model exports",
+    "Actual inference compatibility, native cloud qualification and rollout execution",
+    "New evaluation registry linked to merged R0 941000/942000 split decision; old unused945000/946000 registry remains immutable"
+  ]
+}

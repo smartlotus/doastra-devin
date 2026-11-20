@@ -1,0 +1,84 @@
+{
+  "schema": "ab-a-next-scoped-a2-throughput-draft-v1",
+  "status": "DRAFT_GPU_RUNTIME_NOT_ADMITTED",
+  "scope_id": "AB11.12-A2-SCOPED-001",
+  "source": {
+    "compute": {
+      "ref": "lotus30/doastra-ab-a-a2-scoped-candidates-20261116-001",
+      "kernel_id": 145297491,
+      "version": 1,
+      "provider_status": "COMPLETE",
+      "run_id": "ab_a_next_a2_scoped_candidates_20261116_001",
+      "source_sha256": "0be073eb9c71d687e43c87705dbac1fdf1a64c49f436370ca8ae48e977f4889c",
+      "automatic_replay": false
+    },
+    "archive": {
+      "name": "doastra_ab_a_next_a2_scoped_candidates_20261116_001_b5ab2ca87b9c90f4.tar.gz",
+      "bytes": 110142,
+      "sha256": "b5ab2ca87b9c90f4a9744c085ec41e4038cd55f4f7ce1325a7eff9c7abb6cceb",
+      "file_id": "1khZOQbGMXL60-Gai57iLKrGc_thokLSJ",
+      "provider_readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "precheck": {
+      "name": "PRECHECK.jsonl",
+      "bytes": 119496,
+      "sha256": "cf790022a6fb59e9d6989b4fd979d3e3659df86f4202ce369f378892dc69b6ea"
+    }
+  },
+  "selection_rule": "Take only fixed index 319 from the predeclared pool as a separate engineering reservation, with no access to scientific outcomes; retain reservation if incomplete.",
+  "engineering_root": {
+    "id": "a2s-candidate-319",
+    "order": 319,
+    "reset_seed": 1530066551,
+    "native_vector_sha256": "ab7a0993bb45193017f86af57fa66743d95038f252f0f8c0673fc3ef5876049a"
+  },
+  "exclude_engineering_root_from_scientific_root_pool": true,
+  "preferred_device": "NVIDIA Tesla T4 on Kaggle",
+  "head_order": [
+    6101,
+    6102
+  ],
+  "late_primary_stratum": {
+    "epoch": 120,
+    "old_age": 1,
+    "cut_control": 121
+  },
+  "arm_order": [
+    "COMPLETE_OLD_TAIL",
+    "COMPLETE_NEW_PREFIX",
+    "NEW_FIRST_ACTION_ONLY"
+  ],
+  "native_horizon": 1000,
+  "one_attempt_operation_envelope": {
+    "absolute_controls": 5516,
+    "parent_controls": 242,
+    "branch_controls": 5274,
+    "policy_queries": 920,
+    "physics_steps": 275800,
+    "reset_poses": 2,
+    "first_restores": 6
+  },
+  "measured_targets": [
+    "setup and model loading",
+    "parent capture",
+    "query and control throughput",
+    "branch restore",
+    "evidence rate and cloud publish time",
+    "safe stop costs"
+  ],
+  "terminal_policy": "Retain every early success, technical unknown or refusal at original semantics. Engineering outcomes do not enter the formal labels, root selection, or predictor.",
+  "latest_gpu_observation": {
+    "observed_utc": "2026-11-16T01:23:02.103297+00:00",
+    "total_seconds": 108000,
+    "used_seconds": 87539.9123826,
+    "reserved_seconds": 42279.0868087,
+    "available_after_reservations_seconds": 0,
+    "prior_wait_reason": "Current provider reservations"
+  },
+  "active_cap_seconds": null,
+  "lease_cap_seconds": null,
+  "resource_bound": false,
+  "engineering_submission_allowed": false,
+  "formal_A2_execution_enabled": false,
+  "automatic_replay": false
+}

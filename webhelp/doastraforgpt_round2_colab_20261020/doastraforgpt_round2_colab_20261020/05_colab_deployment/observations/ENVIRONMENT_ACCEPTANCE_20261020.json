@@ -1,0 +1,46 @@
+{
+  "status": "USER_RETURNED_CUDA_ACT_IMPORT_AND_DRIVE_COMMIT_PASS_NOT_TRAINING_QUALIFIED",
+  "observed_at_utc": "2026-10-20T13:21:42.335161+00:00",
+  "reports": [
+    {
+      "source": "ENVIRONMENT_RESULT.json",
+      "copied_to": "observations/colab_environment_result_20261020_0.json",
+      "sha256": "1ca20eb34babe4a58b9440e442ed57da17629beca907ed9cf04930f5906a3993"
+    },
+    {
+      "source": "ENVIRONMENT_RESULT (1).json",
+      "copied_to": "observations/colab_environment_result_20261020_1.json",
+      "sha256": "967f212d3d1912ad97b0af004e07a5c01a90ee95923334798dfae05a7bf3c5f1"
+    },
+    {
+      "source": "ENVIRONMENT_RESULT (2).json",
+      "copied_to": "observations/colab_environment_result_20261020_2.json",
+      "sha256": "47c228268c9b8c8ceb480889837764ca8dc415ca2bd2d1ec7c2a65987f3c201a"
+    }
+  ],
+  "selected_full_report": "observations/colab_environment_result_20261020_1.json",
+  "full_reports_count": 2,
+  "kernel_import_only_reports_count": 1,
+  "identical_environment_archive_content": true,
+  "saved_environment": {
+    "archive": "/content/drive/MyDrive/doastra_round2/environment/linux_cp313_33fd64f0cedd5373_461a04f0.tar",
+    "sha256": "2827b64e9e1a98e5fdc84c198ede4e617e2e61e396893cbbdcaa98a3b20b8b7f",
+    "bytes": 4531578880,
+    "contract_id": "33fd64f0cedd5373a166366f9cc96e1e1f38085cbc528697da515fbc31783440",
+    "status": "COMMITTED_READ_BACK_THROUGH_DRIVE_MOUNT"
+  },
+  "dependency_versions": {
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "lerobot": "0.4.4",
+    "numpy": "2.2.6",
+    "pillow": "11.3.0",
+    "safetensors": "0.6.2"
+  },
+  "lerobot_python_sources": 316,
+  "evidence_scope": "User returned execution receipts; Drive bytes not independently downloaded by this local task",
+  "actual_ACT_forward": "NOT_RUN",
+  "actual_ACT_optimizer_update": "NOT_RUN",
+  "actual_ACT_full_state_restore": "NOT_RUN",
+  "formal_training": "NOT_RUN"
+}

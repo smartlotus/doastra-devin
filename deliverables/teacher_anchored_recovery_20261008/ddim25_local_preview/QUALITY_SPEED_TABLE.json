@@ -1,0 +1,88 @@
+{
+  "schema": "ddim25-demo-quality-speed-v1",
+  "generated_utc": "2026-10-06T05:08:21Z",
+  "provenance": {
+    "analysis": "runs\\g04_fewstep_9efc1be07c05\\ANALYSIS.json",
+    "gate_report": "reports\\deployment_direction_20261002\\rev_004\\G04_GATE_REPORT_DDIM25.json",
+    "protocol": "reports\\deployment_direction_20261002\\rev_004\\G04_FEWSTEP_V2.json",
+    "measurement": "G04 V2B: same 5 conditions x 25 fresh resets, paired teacher baseline; one attempt per reset; success = dxy <= 15 mm and |yaw error| <= 5 deg"
+  },
+  "per_condition": {
+    "fewstep_ddim25": {
+      "home": {
+        "n": 25,
+        "s": 21,
+        "rate": 0.84
+      },
+      "joint_x_m020": {
+        "n": 25,
+        "s": 15,
+        "rate": 0.6
+      },
+      "joint_x_p020": {
+        "n": 25,
+        "s": 13,
+        "rate": 0.52
+      },
+      "joint_y_m020": {
+        "n": 25,
+        "s": 12,
+        "rate": 0.48
+      },
+      "joint_y_p020": {
+        "n": 25,
+        "s": 16,
+        "rate": 0.64
+      }
+    },
+    "teacher_ddpm100": {
+      "home": {
+        "n": 25,
+        "s": 21,
+        "rate": 0.84
+      },
+      "joint_x_m020": {
+        "n": 25,
+        "s": 13,
+        "rate": 0.52
+      },
+      "joint_x_p020": {
+        "n": 25,
+        "s": 16,
+        "rate": 0.64
+      },
+      "joint_y_m020": {
+        "n": 25,
+        "s": 14,
+        "rate": 0.56
+      },
+      "joint_y_p020": {
+        "n": 25,
+        "s": 19,
+        "rate": 0.76
+      }
+    }
+  },
+  "summary": {
+    "ddim25": {
+      "home": 0.84,
+      "shifted_macro": 0.56
+    },
+    "teacher_ddpm100_same_resets": {
+      "home": 0.84,
+      "shifted_macro": 0.6200000000000001
+    }
+  },
+  "speed": {
+    "speedup_vs_ddpm100": 3.89,
+    "nfe": 25,
+    "source": "G04 latency measurement; teacher mean wall 137.2 s/episode vs DDIM-25 ~35.3 s/episode (same device)"
+  },
+  "gate_verdict": "FEWSTEP_GATE_MISS",
+  "claims_not_made": [
+    "the registered 5pp quality gate was NOT passed (shifted macro -6.0pp vs teacher)",
+    "this is NOT parameter compression: weights are the full teacher",
+    "nothing here is a real-robot or real-time-control certificate",
+    "quality is measured on the G04 development window only"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "ab-a-next-legacy-exclusion-cpu-proposal-v1",
+  "run_id": "ab_a_next_a2_catalog_legacy_20261114_001",
+  "ref": "lotus30/doastra-ab-a-next-a2-catalog-legacy-20261114-001",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "purpose": "Add2007source-supported conservative legacy projections and382numeric reservations;preserve104actual references,all4723prior virtual rows andbothUNKNOWNs;retain unverified original early execution contexts;no fresh roots or model work",
+  "execution_enabled": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 360,
+  "audit_active_wall_seconds_cap": 240,
+  "isolated_worker_seconds_cap": 180,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "dataset_sources": [
+    "lotus30/doastra-original-cp313-environment-20261024-v2/1"
+  ],
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-next-a2-catalog-extend-20261114-001/1",
+    "lotus30/doastra-ab-a-next-a2-native-reset-20261113-002/1",
+    "lotus30/doastra-ab-a-next-a2-rng-source-20261113-001/1"
+  ],
+  "parser": {
+    "path": "research/ab_a_next/catalog_legacy_cpu.py",
+    "bytes": 12641,
+    "sha256": "3b436fba843f1437928b81222051755334b2268b21d32cbfa00d77982c3831bb"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/catalog_legacy_cpu_001/source/catalog_legacy_cpu.py",
+      "bytes": 12641,
+      "sha256": "3b436fba843f1437928b81222051755334b2268b21d32cbfa00d77982c3831bb"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/catalog_legacy_cpu_001/source/prospective_admission.py",
+      "bytes": 18239,
+      "sha256": "4f80063e34796b712bcd8c4090266853f96d5d704cfad5ff420e1cc5a0316e47"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/catalog_legacy_cpu_001/source/reset_configuration_cpu.py",
+      "bytes": 9971,
+      "sha256": "d1597e355d3916cde7e3f684887f4598156feb14eaecda9413314d26869075e2"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/catalog_legacy_cpu_001/source/frozen_rng_cpu.py",
+      "bytes": 9366,
+      "sha256": "78ba623109900771098ca26850a91d1b021e23fefc212079c3ddae615d9b2480"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/catalog_legacy_cpu_001/source/LEGACY_SOURCES.xz",
+      "bytes": 213996,
+      "sha256": "3f00d133096b673ab370833939e006189ad433c94c5b0d8147e7a00489e233f1"
+    }
+  ],
+  "inputs": {
+    "pins_sha256": "4976a0f355a113286edc4cd70dd9e9c17f8763e053e3b32f3543c3a2ff6349ef"
+  },
+  "compact_result_names": [
+    "ADMISSION_AUDIT.json"
+  ],
+  "notebook": {
+    "bytes": 488577,
+    "sha256": "b8e457d4f0f5d606578e75f4c61c5a08e7313c89f84ecffa5bc7d4807d6def8d"
+  },
+  "inputs_pinned": false,
+  "new_roots_selected": false,
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "host_download_bytes_cap": 262144,
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "automatic_replay": false
+}

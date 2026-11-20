@@ -1,0 +1,455 @@
+{
+  "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+  "status": "PAUSED",
+  "spent_s": {
+    "preparation": 609.2810000000027,
+    "training": 14575.671999999999,
+    "evaluation": 688.5310000000027,
+    "audit": 30.0
+  },
+  "actual": {
+    "updates": 41002,
+    "sampled_windows": 656032,
+    "diagnostic_windows": 34705,
+    "queries": 13580,
+    "attempts": 89,
+    "controls": 81287,
+    "physics": 4064350,
+    "renders": 162930,
+    "constructors": 17
+  },
+  "completed": {
+    "A_DDPM100_FTE__FULL__7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\A_DDPM100_FTE__FULL__7101\\final.pt",
+      "step": 5000,
+      "sha256": "a04b9f3decb85c50527459c970ffff1d8c8207318095a87c157bbc960271c0b4",
+      "state_identity": "90720b591abf4e5c9b43b2842d82c2612b9e191fb25d704784093d6e586205d2",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932753
+    },
+    "A_DDPM100_FTE__MASK__7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\A_DDPM100_FTE__MASK__7101\\final.pt",
+      "step": 5000,
+      "sha256": "6360e9f48e5bcbd35423e7f3aea58d8a9935da2f9b9b44fb6c585cac3a57babd",
+      "state_identity": "da5e03d3028c7c0734babd684409bcd03d2e986295c3a60b6fbea2973b9f3310",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932305
+    },
+    "A_DDPM100_FTE__FULL__7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\A_DDPM100_FTE__FULL__7102\\final.pt",
+      "step": 5000,
+      "sha256": "3992377e4781bf91fe96c17082196597011678d036a6a72928260598bb1cd373",
+      "state_identity": "b927c624a6622a59f83b2fba2812768fea1c1a3f4f23d94f621ab8acc209f1a5",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932369
+    },
+    "A_DDPM100_FTE__MASK__7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\A_DDPM100_FTE__MASK__7102\\final.pt",
+      "step": 5000,
+      "sha256": "d610a4e29b3cfd6f38cdaec4501acff4b16cc9338de59ae181b41eb180002ede",
+      "state_identity": "8c9c5be96bd6af935d0c96015f5d4b8cc289cdaab3f15fd9b53160a964d17030",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932369
+    },
+    "B_SIMULATION_EXPERT__FULL__7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\B_SIMULATION_EXPERT__FULL__7101\\final.pt",
+      "step": 5000,
+      "sha256": "567e4c9ccf534965586a284a9ce4c7fe0293a47fd0fb83e3cbd6e90455321438",
+      "state_identity": "ea6e3029809c21ba3eabde9fe4ddb6057c81819d8956d809b848e8f362ae0f3c",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932305
+    },
+    "B_SIMULATION_EXPERT__MASK__7101": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\B_SIMULATION_EXPERT__MASK__7101\\final.pt",
+      "step": 5000,
+      "sha256": "209b7c8e52ace5634d0dba4ece9d0540a1dadb77885b19791a021e75b371d65d",
+      "state_identity": "2cce0d98fced913710a4baef38a55d7826fb830be70d837aa47a7d60cca77f9e",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932305
+    },
+    "B_SIMULATION_EXPERT__FULL__7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\B_SIMULATION_EXPERT__FULL__7102\\final.pt",
+      "step": 5000,
+      "sha256": "e8eec2f6e665417d63d2d876aa9c150626f8d1584607f783af250277f48f2bfa",
+      "state_identity": "7c7627e5e9c2e1d69f36739dada4a0dae5029043b210948ed6fd94d21a4c349d",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932369
+    },
+    "B_SIMULATION_EXPERT__MASK__7102": {
+      "path": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\models\\B_SIMULATION_EXPERT__MASK__7102\\final.pt",
+      "step": 5000,
+      "sha256": "e4abdfae9fc78208c8cb724c525849aad038662ca0e5d03ce118e4ee4bbb5267",
+      "state_identity": "3c54d6aecd6158a371f42691f1cb06aeff29a55fe3fb89b1e8559ff9b584ba7f",
+      "contract_digest": "2d01466b47f9432dc381cd6ca02a829c74246cea5d55c28424b8f10fa09c03e1",
+      "bytes": 618932369
+    }
+  },
+  "pending": null,
+  "session_open": null,
+  "runtime_revision_sha256": "a78b043aaddd3bbcd4144eb3c0bc49c4b1418c323bfecd3b2e5c07ce8124d4d3",
+  "cursor": {
+    "key": "B_SIMULATION_EXPERT__MASK__7102",
+    "step": 5000
+  },
+  "evaluation_started": true,
+  "evaluation_protocol_digest": "ffb01c506bbf4298e231d917e2b23c8299d0114c52d4abc7ed2bbab97bd93f67",
+  "evaluation_completed": {
+    "qualification|A_DDPM100_FTE|FULL|7101|20271003|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_qualification\\a1889a4d596852a6662abe3fae545b588303719578eb33284bfd7ca99affc1de.json",
+      "sha256": "9419ea6f06b426baec6d845267aa5e7a86e040b3a63be449d2a883f9146a0dc1"
+    },
+    "qualification|A_DDPM100_FTE|MASK|7101|20271003|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_qualification\\4ae9f308a9750ec2afb54e1d02e807c2f9d853df14090b071e4c873f81c2319a.json",
+      "sha256": "123cfa4d252d8324c44b9194b29754468f6d41e8de79dbb6adcf65f2164e0985"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271003|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\2826927cb4b148387523c2eedc632054a508a537a71ac81b84676d451190966e.json",
+      "sha256": "9f1a4a304cb160062cec8eeea0da1d72ea600e8fb50c6b6f329630305d974cdc"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271003|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\9904364292af8f7128bec112e6c5c11db505af583454c10a7184446bc06968c2.json",
+      "sha256": "cd9f820a0d3f2d7a787afd826cf761aaf337da3426364c88be035d5e42a21143"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271003|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\4aec3ae295e28c925d064411f45fe725c19b5c5cde3c6a4cd7a3523bb34832da.json",
+      "sha256": "92b4b97b7ad820ed690308ff824fa333d9c3d2b5b7f7b3634f4f377c3deb3367"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271003|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\0bdd8441a54bb03dfd6c04a71217e9ae08f1aa8a0ffb0bb8ec00ccff5646ae92.json",
+      "sha256": "d35ca768b35e4b1d0fe8ced3c7f0c9b173e1b4db220f3e0374ebaca496fc25bc"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271003|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\bc0c8ed206cd92d7769c51bf66c0bd8e2d7d526c25cac06f9f33f545688bb044.json",
+      "sha256": "4e39386c0ad71d5c4b5e0e93b32194465576f23977049f1a17c456cf2206bb32"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271004|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\1bd874c0856da9c1baee107cfb5ee70851910dd3fb8bafe41d00e86cc863fd0d.json",
+      "sha256": "4444f6f2c441aa6aae15d72a1d095b173c8b1ab0b31f067b75390916f2d05830"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271004|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\04285de901e6a9133990ef82062a8b2ac753c68d62d9362e635e3aa6ec8a4d85.json",
+      "sha256": "fd297eced3bfccb42a4d37674d1df1d5f7dd9b9896e85444e68b350c03a3e414"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271004|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\5fc274e00e19c9bb11f6d6ae83ac9780b38b253b4666548e6eacfd26c431bac6.json",
+      "sha256": "71be855e86a12f78d6d82fa1219716e42c8accad13b28cbea12d269efbd58cfa"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271004|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\3dd85e77806ad61f518e49142ec818531b36c63d4e52aa14a47b5bb677a17119.json",
+      "sha256": "26d5717623b159bced63e562f2b1ff03d3addac79c208f6a7c6712971e8603c3"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271004|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\78495cda0f47e91d70ece8b164468d2b05a20e5fe9d1666a729b1d37804395d5.json",
+      "sha256": "979f586762874c17421b6d8f948f8194e4a90ec7b8750afd6f910b09dfb5368f"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271006|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\9f0da6534c1540725b25c3c8692744e976c3eb8798d34d1e6393e1086483a30f.json",
+      "sha256": "67220cdb30a0cae7383742ab14f5765c70e8836b02beb5b2e3f67b6a4b7de3cd"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271006|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\ee12d1856eaa346a3ae59d3176648540900b04cb735beea9f7666fac11d2a050.json",
+      "sha256": "f0f9485cbbc5ed4a054370607b0569b4bb009cef084e19168466b1e83c628aa5"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271006|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\23fa149d69605baa0211c808e9ad69959aeeaf906d4035c2ad83077d467ab4d1.json",
+      "sha256": "38c3d2d1c0377738245e540877ddbfab602c87db43740f7fd7be530098ec2460"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271006|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\8851122273b9112ad6308fbdbdb2615fead79b08936f0e1be837ba3edd9fbb7a.json",
+      "sha256": "90003245f339129bb9c94f71b4610c0c587c2bac95ffd06f08e037980b3cdf7c"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271006|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\608be6e0d06d421abcd60e8ad2ac83a42fef5492ca846d45d9e1591c2136f6c5.json",
+      "sha256": "f8969ea13468a4ef8425f905eb063ce3a3a2847444a2acff27c3ef349648e191"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271007|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\cd62ce36299b2367611a81482870ba7bb2638c89b4ce187d1ddcec329ce36234.json",
+      "sha256": "70d1e631a65709d0d03f3904f81c2962707f0efa27142f2836d455c78b1f44f6"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271007|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\d0141d4c209e6bbd959b22cb85e38207f6c1128a2e14b4f8ebd8dc32d5d89b64.json",
+      "sha256": "6d22b30dd5bd2580f5294c50ebd4503d29f553969fb761a536013dc7ca470660"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271007|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\61b6e4dff4184649be4afae525888bdeccf8f4e19a3515e8e13b65afd50efd6e.json",
+      "sha256": "d2e8d53fb6a4206f59968d8cd50b129a9dc3b7af93502addd6574dea385c21b9"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271007|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\aea09b3a772487804b9ab9f76a4b255f74ccc245378bad593762535f24d237ac.json",
+      "sha256": "1d2d86b4877c6bd2bccae534f20b418b0f28955d3d5c70666334b74a1484f399"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271007|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\6def487c4df14a8047814d22ef60bf16a97cc4b38f499aa56b3382d02dd803aa.json",
+      "sha256": "31939e938cbd3b05d097a80fab6e0aa9f750efe1f4d87be8027fa10f9d489880"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271008|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\2cb669ac7fa7177134738b44ca442c4453d9f9796bec7b4defbf88e809f2337f.json",
+      "sha256": "aa23033234fb980c446451dc9ba37e58d0909e2eb85bddd9a6e6e0364969d608"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271008|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\f7eab8420d22810f1822e73509e8bd4b0c89c41b806994974cad7143cce13b8d.json",
+      "sha256": "2251f892d479afa04f8fbdad7be3dcde302b535cc43104d4775567cc53e50766"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271008|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\419f5156e676e653c85e878c6a47048183398d3440a6c2e0250e6436fc2bda3e.json",
+      "sha256": "49f3dd012024f8b5ec01c192220480ef249e571c4d77301bc982dc40af79809c"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271008|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\86845da14c045b35b83172e8d73109ead8ab4000912f496fe946ffc0b58aefb8.json",
+      "sha256": "b5a6e73153bcb492cf73a562e58473d0fc3b5f28a2a03757d3a5180b61bb481b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271008|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\2147e965b86d9a9ad6b08db1106bcb747fe5ee3f48ba36172676b9c22bd6ff45.json",
+      "sha256": "08ed24ae125501de49f6f1b617f762687a7856f3919d57f908554b115e34ed6f"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271009|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\0c0f934c65ffeb5daa30dfc3f6eebcfb4bd0d8fb3992b5ccb5330382cb5a8958.json",
+      "sha256": "ce12d0ce3b90bcd984bd9f01709f4265bf6396c79226dd47c3dbcef719fbc6ed"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271009|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\4f5b101ffbe90cf16293c2697625adb928ccee0c0ea8c8f27a6efad733152250.json",
+      "sha256": "a324365a9282a3d7071d5e5cc92d15c4bed12f8ab5452dd18bf73e3350af2af2"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271009|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\27a168ffcdb1b0d7ace7a13f2676ded5a0edecd4bb195d601e593e0098c16a1b.json",
+      "sha256": "8d80d8fd8668d7e4a7788f62a9f94c76bad2c06f2d3042c424d9612ed1929892"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271009|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\3a174903b20341b9f22c8d32b9a569fe412bcf97d0ec7865700b486efd5e854d.json",
+      "sha256": "01ae3bb0c0b50b38661bc7ad381b784a77a22532795333217769ad268efd347b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271009|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\8edcab49f20a956699943fe6b2a2e65e9e32d7a1aa9c4e225925d2a7e33c5aa3.json",
+      "sha256": "c1b4c4498610ef0814b09e3f802aa464f64529669035eac0e8a07933b372a9d2"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271010|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\e3ae8b83ce42363c3a39e704fb35cdc189150b9dd57ae75f99a1f22dc5e00449.json",
+      "sha256": "bf83b200807cf4a6d7be3c35b74bd42ab0ea3d8ff097d2c133ecfd029fdf2e46"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271010|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\306e4dadec09970fd112710fb9aae32750d10a144e0130b16bea4d4d0085783d.json",
+      "sha256": "d2a922c31473b9c3f497eb80edb5ff920f03c2d624a5c3abc529bd76f5ef4b1b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271010|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\3d11029dd4ddea50ecf702f7b8cd8ba9115cca5d9f7d121a5b0eed9df69427c0.json",
+      "sha256": "036c33cc8c0e874d4ccf00c581913d993664c77925a10b98e72fbcd5f2d0b6e3"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271010|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\7ac23bfcf8a2df1bb6ea9ac7c9f6ce3462a36b4912c7f7643a6a923305410d85.json",
+      "sha256": "a193e28ce33d355ebdc42a2524c5cb72abeffc27b38dbd4b1d7fc721339213c8"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271010|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\e91ec30d5463a17483bfe12e3fac9902bda48cabed705e01458f61ebc8719ab8.json",
+      "sha256": "b377f41a2294daa25106d400d81eb852e64265b5a02076f7f32f3c0839ea6c6b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271011|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\f800ebbd2d843e3110077792186888938ecd5591e1b03b465c1c5f18836e3475.json",
+      "sha256": "e00828dc2d41506359210d9b7e6746edbf1656bb8ec9de438e5a5313055e5d77"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271011|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\59fde9ad47b3451813c40bf44eed897900c6b0a53765a7e3b92f4e41e2204e9a.json",
+      "sha256": "705cc7095d251092330aafa7cd62699d44a48d28293f47934d608d31ecabb683"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271011|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\c4cd4da3d42c87c770569d190ad3b41511b9a9c27a6b98c0a061edcbb5e2ca11.json",
+      "sha256": "ebad4baac018a69c4f64abce681523d47bdea6d13951e9036c88023a65a40c91"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271011|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\a971db204c5634d76bb9e5f8a3197e98a8429a1aa28a061a63e7fc1a137d0fa0.json",
+      "sha256": "734f661b02895da56a6a897a6f638af61177503e55c451569d45adddd5b9b7ce"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271011|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\5d14c30b61f374bd94a4b236c22b8a52dd3faba65af2cf90225bcf2d8f57bee9.json",
+      "sha256": "db743189dd025857067a97f2b3f441db2c3d14bab23e078b165f132e5c37f4bc"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271012|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\e90c4eac049b492a95ed14f10b6e93c7c76955db57650a4a4a3dc2f6e983a816.json",
+      "sha256": "a78f808a98ddec91fa60440d5df6e485806606c64dbb29ea61b8710c42db5e76"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271012|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\bf7cc9caf457dd1f8525c00ffeea5928133716641301133a5fcc1deb91418b98.json",
+      "sha256": "14911217f06e460f32c3b7f969cb2e43f1791ed82a430d2c5771e001b6d163a8"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271012|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\dfb49c043b21af47daa8e53d4d9a44f02390358c95a8ee2a88c1f386c66c5772.json",
+      "sha256": "6530325825849edc27abf982c0cdaf123b38e77a7dbe817a004b7f76784b4a53"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271012|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\5b6974e1f7300b02457f8efafd6370a37371103078970d756cb145107d1027ed.json",
+      "sha256": "0d9d9571b0d49d936d1a1c3f4307b6f5448c2392b067203833dee142157b0727"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271012|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\70ca4e495f10c363aaf42a99c56fca0337f7c88d3923d597c49bbd375873f960.json",
+      "sha256": "513d4e773314ef81fc86d380c29e7eae1914541c607fddf4b5d9cdb9ebac9f11"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271013|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\21f66116aae19c6878e8498080748115b13eb62a0495e9ce12e1eaff6bd0fef4.json",
+      "sha256": "85859743ed42160b0939316785e99bba11260147dd7f0450267a7210e8bd6b4b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271013|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\964eb121ca3bc87d14b737d3b7670de35e8b785836ce6fd51a45f2fbe9083fc7.json",
+      "sha256": "a9d8db3dbb170c1698151ab458922ecaf03764d48e06929bcb192bf37a0f2b5d"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271013|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\8acd07828981f0df826ed6b20e20baef7a471808cb7e2b6ce161bea86c189606.json",
+      "sha256": "3e22b70573bbd4b9955c8129e1d7f58ba3386e442adfe8e9cd6c6fc2f5e4dbaa"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271013|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\078575ccbad21ea0ca10921b794efbc7af2802049fcca85f1dc3df52f7d4e8a5.json",
+      "sha256": "6ca4732aa0935b827d51464b36f99a3b139894a54dfc00747b81cf2aad5e4281"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271013|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\1c1b65d75e6a2c839ca19c674800b576eef6122bb161ddf0a7e5774a646a9708.json",
+      "sha256": "0788ae7d7b837d0fb4e1a06a0dd37adb4dddfdd83d4b99edbefaa8d0770a4352"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271015|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\359ae137881296323c0826387386c9830f5767d3b79ee214a03dbccd22673dd8.json",
+      "sha256": "96831cd9b76e696f22e4c47c10dda4cf59cad7e66f4cc390c898f38c9bbeef19"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271015|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\c45049c162ba32f24239c906dda5ede68479f8cc0a7d69044be4f27a141164db.json",
+      "sha256": "ec005913ac52cd6916c793d527f1601970a44a0456e0e3e7d062d1c3f0d88f66"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271015|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\c57c9f62748604cb51e4fa34ec80388dfa8aa6354b81792f54881d77d6c5a8ce.json",
+      "sha256": "7cf325dfd1299c31647342070859b0d9409c684c4980b1ccab26963d12f014d5"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271015|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\1be9be0716caec8bf25c7e0e5e58eeb3b028678a2877c23729dd57fb0ffd7fc5.json",
+      "sha256": "19d818505da1ebc7df22add26e78e95230bfde486371e57aac7905d4d584fc2c"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271015|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\f257491e1131a613c5c3ebb24b49be08f5fa8acf42c8c2ac27c4d31d152b65ec.json",
+      "sha256": "0c950ea1b9be9350d1312e1afceee58eba758a51e03c21ea1a4b39ddaaebc4ec"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271016|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\0e0a5f2268428a23400c5b3e2a11c2867c59770350aa7e228c0afa0d1ee512d6.json",
+      "sha256": "d8da98de8c5cae41e5e65e3ce144e991c2d1c2b480d2504f6165d90ff750c861"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271016|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\11013362086f2aa8650a3241c05cc3beb1ff891e80383819ba0a88da98694fe3.json",
+      "sha256": "a3a343552d07059d09fd2b5d49a94ddfccb059b22a8d799734e1c896768616b3"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271016|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\2d2bf64116f56eb1ac534b3c0cded91c45e3d0b5ea09cb41a2dd1c294e6f01a6.json",
+      "sha256": "5e7fc7b74c18350add74e0bffb8f941776958155b5f95657a2b1327545b83909"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271016|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\4007c46b61d96f812e174e2a642e2e1f27949092877faca3311f3220bee68e58.json",
+      "sha256": "d0d8597f7b5cd4ad3092cdf67c39b71011aea1a798743410500a924aa2e82676"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271016|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\61698448f625f43ac9543d95abc15c0df06622b97aa8179d9015e8e2bf827761.json",
+      "sha256": "79e17d810add81822e0d18f359ee739c127e1b68b0723a90d7c42390924e3c7e"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271017|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\7ccee01acb89b09630c3510e6092ccf6ddf78e106ca604ff18de98309e572a60.json",
+      "sha256": "12d51835077d853f2ba3edb21a3066f8c910dedc008c6bedbf9546eacee9b5ff"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271017|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\5a9ef04307c9090c8f5b9fad4276b9818900f274f7f23cf9c982128b1fe77691.json",
+      "sha256": "8b9711aa9a49ffdf9a3ed2d265d615e7671ce447b459ba40cd9a751505f496cc"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271017|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\e7ba364d177f9c75c1f99c33ba05594632912689d8d32516a79cbcd1b35892b0.json",
+      "sha256": "3a9b5e44227ba5a3825c252e92cfd1cec75e55e7947f629aa6cc529bae9b3dab"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271017|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\d7aedca561fa6f9bdacdb3d4f1745c3b2ad131214fa78dbfb2027a477b0e9bc6.json",
+      "sha256": "0e973f47669fec6a84c2b040f790302fc834b913d25c39208dc2373e069146a3"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271017|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\b7fc036ac73c810ed165134e7990dc2da80c361d41e0b562ea4f0ec53d506dc2.json",
+      "sha256": "4272f20558ea01bf59b6b7c6286b2a5be96214f8bb60b1e65ed40e6da7e723c8"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271018|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\a1a1f4ca1d4e78930b5976b6875880ef521e0ae6ca7ae9e7bc7f79875db44a5c.json",
+      "sha256": "93b8789c578a73b4998288317abfca34ed833f81da4d7c39e10ee4c4592d6a92"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271018|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\b1e12ca51085f79c09a7610c663a83fad1fff1503854dfc91c36936a57759da5.json",
+      "sha256": "574b26399ce975dc33812949bd86fffdbb17405d809eaf61802de76e18b49fa9"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271018|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\1ca83d7a0a760f9e984da18414f50b51db5f8c04ab5ca74b40adb4fdc44119c2.json",
+      "sha256": "05cb8967438cb7db290f3cf6c6bd6ef05035171d6507eeaac0ad18e4d3bcbf90"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271018|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\c4d8139943dcc3c6b51146170692504f5082ae7020820d5240e9fdde65356572.json",
+      "sha256": "69f0e2fd3f1098d3779870cca6b2e64acbef53c836dfe5b1eb12b98a395ccf72"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271018|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\1812735fdf12d68f70273eab760e443d8f98c1cfa6d17bce42464f7a489af685.json",
+      "sha256": "9c7d6ab24b39fd538f904bbc8a45adf03eeefb73225596a7726d86a6e137cf38"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271019|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\9b03362449132ad7d5d165366d6c21b604158e942e2629baa87b42cfbf3c32b9.json",
+      "sha256": "f660b948217584b6aa5db6f03aa76990f1dd8188d097c4b1de74c6b7dff55e34"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271019|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\650f58e060facce564c3500a26c3e95df6d03192c08e06403a64bb3a04ac3bd8.json",
+      "sha256": "eaa40730e3c66e6b91fbd1fab83b62064490f957d23257263ff42244c6046603"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271019|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\ad97792552a019f02ca79ccdc50925a73fbe9d79ab9854fc567cfc31c6855339.json",
+      "sha256": "88611b0d4587e49945fd4ffa333fa8a8a90bebfd50b2d8ddc3ed297095d536b8"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271019|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\1dc6334c34a56955cc8687aac07d4eb42efb70cb90e5029dd6518673754887ae.json",
+      "sha256": "99bc6c0a22daad118481c17b85f069b26fdb7e81702f1833a5137044b7c6bf19"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271019|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\c81c990fc8fe306d91083b871fadcfa7b45e10c54a78a69c75f759673de2921f.json",
+      "sha256": "e300931468419ba84b0d3bfabf801db5fc5e5af9adb3c5405f60d71355570e1c"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271020|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\32843f66acb3f9ac718ff7a832e29976e769684db8e31d230adfef3766a3266d.json",
+      "sha256": "f3b66b510271b28c3f8034b3aac45bd422a6d85c942be1fe5f0178cb34b4ab92"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271020|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\75bd1084609784defdc99357757ee43709e1089742f8136d9f728f1f543ce54f.json",
+      "sha256": "3c6ed7f52661db031bf57e8435422e3925fbcd78a39c4463a581c3456bb6d8c1"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271020|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\24d0ffbcd9b03f4d2001efc121b07de32886e055dd20be8dcc315cd2eae3565a.json",
+      "sha256": "897a3044b7b6c1d6f428eb81a0ac6c86650fd1fe0dcda679380d3bdf3558f6ae"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271020|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\4cb828092a2e33b6b13246c670eecdf053db7f50fc2656ba37aa16e98f2cb5b4.json",
+      "sha256": "668f8b932116679d77c63e51d6708b907ed3afc998b63057bad07d6140b4daa6"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271020|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\2131cb5f74482b5d3d1734a4ee10a3cca0329d584406899fa8a61373933f7b99.json",
+      "sha256": "cb2587cadd40c0733d63a976a6787b19de9eb94fa528569cb15d1cc7d47b736b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271021|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\ecadfe25b92960569b7a931668a487906b361360307e02cd646e06a6752a908f.json",
+      "sha256": "ad0d51d6d77c68894e9933f9eb8e3b7c98aac784bc3b2e8553f4e60946232423"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271021|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\a50bcacbba6efb72286a28abc4e5411090ff457fe77a4b0316b680628ea61a98.json",
+      "sha256": "b47b49beb22d620823aabe0f1dcddb716ad6f8e9385c246fb32aad2c8faff06b"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271021|target_x_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\3c721bd2932c1be1c685d3597e1b19c75709180e63741ac954070684103961ed.json",
+      "sha256": "f1ba078eda273c5714045137e653564898e27d454be4eb00075793a46841b09e"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271021|target_y_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\c08f9317bf810ba9a58069a4f04ed45e6f776e52ebffb200d18a6c853a4a09f0.json",
+      "sha256": "fe3ec05bcb690bd9f7ab9fb4b003cd273ed916e4292a9a93bd6f14e3900104dd"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271021|target_y_p030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\8ac1465b162b3d5d18e4368dfc5e89df186b25034389e2caa74eea5dae65681d.json",
+      "sha256": "de203856ff76a149e7c5d437d030a3f36cf9b77681ffa89a07ae96a7b0691ae1"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271022|home": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\e78370897c7fc6c225654aabd5f87b170f5f49f891d6e015b3e5131832f9d155.json",
+      "sha256": "682f26df3318e4f578bc14f4723221f6374740666499968e33c7fa0d13b25f93"
+    },
+    "A_DDPM100_FTE|FULL|7101|20271022|target_x_m030": {
+      "receipt": "C:\\Users\\28389\\Desktop\\doastraforgpt\\runs\\state_robust_p2_recovery_v3_20261018\\evaluation_units\\18c05485098a14ebdfc092f34ac6794bf550809516f382d9a97b3af15349e66d.json",
+      "sha256": "2da29f3f4e79d75c4113e5c201c252fac8e34bfd4d1a77310e157ccbd99e627f"
+    }
+  },
+  "error": "Pause('STOP at complete evaluation-unit boundary')"
+}

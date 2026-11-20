@@ -1,0 +1,15 @@
+{
+  "status": "RELEASED_CONFIRMED_BY_SERVER_ASSIGNMENT_INVENTORY",
+  "endpoint": "gpu-t4-s-kkb-ass1a1-33vskq9dz5vln",
+  "session": "doastra-r2-b1-cubeplace-t4-20261020",
+  "observed_at_utc": "2026-10-20T14:26:53.083648+00:00",
+  "training_run": "own-run",
+  "finalization_sha256": "f64c6eae0eeb3b018b197969783a9580d8c254a99899081f189489bb901b3f61",
+  "checkpoint_durability": "FIXTURE_READBACK",
+  "reason": "Fixed training and immediate inference export finished; verified Drive closeout before release",
+  "other_endpoints_controlled": false,
+  "remaining_endpoints": [
+    "OTHER_OWNER_CPU"
+  ],
+  "verified_at_utc": "2026-10-20T14:26:53.083648+00:00"
+}

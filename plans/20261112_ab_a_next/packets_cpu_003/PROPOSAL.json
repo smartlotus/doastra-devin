@@ -1,0 +1,74 @@
+{
+  "schema": "ab-a-next-cpu-packets-proposal-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "execution_enabled": false,
+  "run_id": "ab_a_next_a2_packets_20261113_003",
+  "ref": "lotus30/doastra-ab-a-next-a2-packets-20261113-003",
+  "purpose": "Inspect every30archived NPZ packets and preserve2missing slots; produce2original-source admissions without native restore or inference",
+  "supersedes": "packets_cpu_002 closed failed Save144754789v1 after4.254s and0decoded packets; native byte blobs now stream-hashed without allocating them. No native/model/scientific work repeated.",
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "is_private": true,
+  "session_timeout_seconds": 420,
+  "audit_active_wall_seconds_cap": 240,
+  "finalization_wall_seconds_cap": 60,
+  "cap_is_measured_completion_estimate": false,
+  "kernel_sources": [
+    "lotus30/doastra-ab-a-pair-20261111-002/1"
+  ],
+  "inputs": {
+    "pins_sha256": "4dee86982b368b53c46a3e02a5620f08b78856fe815aac88e1d21f9abba171ae",
+    "archive_count": 1,
+    "member_count": 171
+  },
+  "parser": {
+    "path": "research/ab_a_next/cloud_journal_audit.py",
+    "bytes": 19634,
+    "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+  },
+  "code_pins": [
+    {
+      "path": "plans/20261112_ab_a_next/packets_cpu_003/source/cloud_journal_audit.py",
+      "bytes": 19634,
+      "sha256": "1f0d1eaef271496d2235f878162679919ef3417125466a76954860f43f7f33e1"
+    },
+    {
+      "path": "plans/20261112_ab_a_next/packets_cpu_003/source/native_cut_archive_check.py",
+      "bytes": 11718,
+      "sha256": "4b5291e1a250e07f6b508581a9810fc28288d3957ede929dc3f4b056b94b7df3"
+    }
+  ],
+  "notebook": {
+    "name": "notebook.ipynb",
+    "bytes": 97496,
+    "sha256": "3726a64f6751f700933aa9adea1f32fd6d8467300c1e2077ffd3ec923949223e"
+  },
+  "compact_result_names": [
+    "PACKET_CHECK.json",
+    "SOURCE_ADMISSION.json"
+  ],
+  "transfer_worker": "research/ab_a_next/packets_ci_transfer.py",
+  "transfer_support_files": [
+    {
+      "path": "research/ab_a_next/a1_ci_transfer.py",
+      "cloud_name": "ab_a_profile_base.py",
+      "bytes": 8761,
+      "sha256": "229a853561dd8489bcfecaf03d64beaefbe3c971193a429f9b329d8291accea3"
+    }
+  ],
+  "durable_destination": {
+    "provider": "Google Drive",
+    "folder_id": "1XWBGBjWPqo_SyZlBAwtydT64SkxUn4am",
+    "full_byte_readback_required": true
+  },
+  "authority": "USER_A_LINE_AUTONOMOUS_CLOUD_AUTHORIZATION_20261112",
+  "new_native_calls_cap": 0,
+  "new_model_loads_cap": 0,
+  "new_policy_queries_cap": 0,
+  "new_optimizer_updates_cap": 0,
+  "host_download_bytes_cap": 393216,
+  "new_task_outcomes_created": false,
+  "native_qualified": false,
+  "automatic_replay": false
+}
