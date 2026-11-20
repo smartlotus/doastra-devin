@@ -16,8 +16,8 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 596173226,
-  "group_bytes": 596173226,
+  "logical_bytes": 596491442,
+  "group_bytes": 596491442,
   "files": [
     {
       "path": "act_runtime/recovery_npz/RECOVERY_NPZ.tar.gz",
@@ -391,6 +391,13 @@
       "group": "shared",
       "bytes": 8672,
       "sha256": "5fc5830055f520e7776243358123e272847686421bc186ff0e7bc99b700eb5e0"
+    },
+    {
+      "path": "paper20261105_extras/EVIDENCE.tar.xz",
+      "group": "papers",
+      "bytes": 318216,
+      "sha256": "4a9daf5127754a19777298e0d663beecf7e8400ec4e5ff1d4a3d5200102f16e0",
+      "note": "443 files from paper-evidence snapshot closing ACT-flagged gaps: smol internals, pi0 CHECKPOINT_INDEX, root collection receipts, recovery351 docs"
     },
     {
       "path": "paper20261105_provenance/EVIDENCE.tar.xz",
