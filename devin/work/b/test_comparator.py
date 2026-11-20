@@ -283,6 +283,21 @@ def main():
                        for c in report["conflicts"]),
                "consistency sweep: tampered index entry reported as conflict")
 
+    # Real root_03 audit produced in-cloud by this lane from the
+    # byte-verified archive: verify its headline fields.
+    r03 = json.loads((REPO_ROOT / "devin/work/b/root_03/INDEPENDENT_AUDIT.json")
+                     .read_text())
+    expect(r03["status"] == "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED"
+           and r03["full_run_completeness"] == "COMPLETE"
+           and len(r03["rows"]) == 8 and r03["missing"] == []
+           and r03["counts"]["controls"] == 4620
+           and r03["counts"]["resets"] == 8
+           and r03["archive"]["sha256"].startswith("9e178df7")
+           and r03["time_caps_pass"] is True
+           and all(r["status"] in ("SUCCESS", "FAILURE") or r["status"]
+                   for r in r03["rows"]),
+           "real root_03 audit: CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

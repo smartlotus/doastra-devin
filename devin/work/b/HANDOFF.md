@@ -80,6 +80,12 @@ Proven by `test_comparator.py` (now 28 assertions, ALL PASS): both packaged audi
 
 `devin/work/b/ROOT03_AUDIT_RUNBOOK.md` — drop-in instructions: audit lands at `devin/evidence/b_runtime/root_03/INDEPENDENT_AUDIT.json`; gate via `audit_ledger.py --gate`; regenerate `AUDIT_LEDGER.json` → 24/64 on PASS.
 
+## Package 9: real root_03 independent audit — CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED
+
+R0 vendored the byte-verified archive (2,119,680 B, sha256 `9e178df7…`, copied to `devin/work/b/root_03/ARCHIVE.tar`). `devin/work/b/root_03/produce_root03_audit.py` runs the real audit core — `audit_conditional_pilot.verified_rows` exec'd in isolation (its import chain needs live-runtime transport modules; the function's own source executes identically) — over `raw` = tar member→bytes, with packet runtime rebuilt from the frozen plan (contract `3afc1f0b…`, root feasibility-003, plan endpoints/per-root caps, action_bounds `[[0.075,-0.17],[0.39,0.17]]`) and context = plan timing (active 4080 / lease 4320 / render_threads 2 / cpu 2).
+
+Result: **CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED**, COMPLETE, 8/8 rows trace-verified (per-row trace sha256, prefix identity to the original arm up to the intervention boundary, proposed-m recomputation per arm, count reconciliation ledger↔dossier↔terminal). Row outcomes: 5 SUCCESS, 3 TIMEOUT-at-1000-control-horizon (seed 954111002 intervention arms; deadline respected, not an audit fault). Counts 4620 controls / 231,000 physics / 779+779 queries / 8 resets — within per-root caps; paid lease 4,115.1 s (vendored GUARD_DISPATCH→WORKER_OPENED window) ≤ 4,320, active 1,933.9 s ≤ 4,080. Gate: `audit_ledger.py --gate devin/work/b/root_03` → PASS at OBSERVATION level; `AUDIT_LEDGER.json` now **24 audited + 40 unopened = 64**. Awaiting R0's official vendoring into devin/evidence/.
+
 ## Next decisive question
 
-Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.
+~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.

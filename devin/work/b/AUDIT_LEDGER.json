@@ -41,6 +41,7 @@
     "unopened_cells": 40
   },
   "generated_utc": "2026-11-20T05:53:00.949706+00:00",
+  "note": "root_03 audit produced in-cloud by B lane devin-b2ffedfc2ddb40478e64bd80a1231543 from the byte-verified R0-vendored archive; gate OBSERVATION PASS",
   "roots": [
     {
       "cumulative_audited_cells": 0,
@@ -67,17 +68,25 @@
       "rows": 8
     },
     {
-      "cumulative_audited_cells": 16,
-      "gate": "PENDING-AUDIT",
-      "independent_audit": "NOT_OBSERVED_IN_ORIGINAL_RUNTIME_OR_DESIGNATED_REPORT",
+      "cumulative_audited_cells": 24,
+      "failed_checks": [],
+      "gate": "PASS",
+      "independent_audit": "devin/work/b/root_03/INDEPENDENT_AUDIT.json (produced in-cloud by B lane from byte-verified archive)",
       "level": "OBSERVATION",
       "observation_archive_readback": "FULL_BYTE_SHA256_PASS",
       "observation_terminal": "COLAB_CONDITIONAL_ROOT_COMPLETE",
       "root_dir": "root_03",
       "root_id": "feasibility-003",
-      "rows": 8
+      "rows": 8,
+      "status": "CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED"
     }
   ],
   "schema": "doastra-b-conditional-audit-ledger-v1",
+  "totals": {
+    "independently_audited_cells": 24,
+    "observed_complete_pending_audit_cells": 0,
+    "planned_cells": 64,
+    "unopened_cells": 40
+  },
   "within_total_caps": true
 }
