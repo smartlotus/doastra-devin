@@ -1,0 +1,1410 @@
+{
+  "audit": "offline_recovery_measurement_reproduction",
+  "checks": [
+    {
+      "name": "primary rows",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "audit records",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "raw trajectories",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "raw receipts",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "physical roots",
+      "expected": 80,
+      "actual": 80,
+      "ok": true
+    },
+    {
+      "name": "physical roots == 80",
+      "expected": 80,
+      "actual": 80,
+      "ok": true
+    },
+    {
+      "name": "head-root pairs",
+      "expected": 160,
+      "actual": 160,
+      "ok": true
+    },
+    {
+      "name": "head-root pairs == 160",
+      "expected": 160,
+      "actual": 160,
+      "ok": true
+    },
+    {
+      "name": "unique receipts",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "unique trajectories",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "unique episode cells",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "cell grid",
+      "expected": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "actual": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "ok": true
+    },
+    {
+      "name": "study grid",
+      "expected": {
+        "F3": 240,
+        "Step4": 240
+      },
+      "actual": {
+        "F3": 240,
+        "Step4": 240
+      },
+      "ok": true
+    },
+    {
+      "name": "arm set",
+      "expected": [
+        "baseline_h1",
+        "baseline_h6",
+        "baseline_te"
+      ],
+      "actual": [
+        "baseline_h1",
+        "baseline_h6",
+        "baseline_te"
+      ],
+      "ok": true
+    },
+    {
+      "name": "model set",
+      "expected": [
+        "6101",
+        "6102"
+      ],
+      "actual": [
+        "6101",
+        "6102"
+      ],
+      "ok": true
+    },
+    {
+      "name": "recovery entries in EXTERNAL_INPUTS",
+      "expected": 480,
+      "actual": 480,
+      "ok": true,
+      "detail": "count binding only; sha256 chain is covered by devin/evidence/verify.py --group recovery"
+    },
+    {
+      "name": "all primary valid",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "all primary non-initial",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "12-cell outcome table",
+      "expected": {
+        "F3 6101 baseline_h1": {
+          "neither_reached": 24,
+          "yaw_only": 9,
+          "joint_success": 3,
+          "both_unsynchronized": 1,
+          "position_only": 3
+        },
+        "F3 6101 baseline_te": {
+          "neither_reached": 13,
+          "position_only": 5,
+          "joint_success": 18,
+          "yaw_only": 4
+        },
+        "F3 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 18,
+          "yaw_only": 5,
+          "position_only": 5,
+          "both_unsynchronized": 2
+        },
+        "F3 6102 baseline_h6": {
+          "yaw_only": 8,
+          "joint_success": 21,
+          "position_only": 3,
+          "neither_reached": 7,
+          "both_unsynchronized": 1
+        },
+        "F3 6102 baseline_te": {
+          "joint_success": 21,
+          "neither_reached": 9,
+          "both_unsynchronized": 2,
+          "yaw_only": 5,
+          "position_only": 3
+        },
+        "F3 6102 baseline_h1": {
+          "neither_reached": 26,
+          "position_only": 4,
+          "joint_success": 6,
+          "yaw_only": 4
+        },
+        "Step4 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 20,
+          "yaw_only": 3,
+          "both_unsynchronized": 4,
+          "position_only": 3
+        },
+        "Step4 6101 baseline_h1": {
+          "joint_success": 5,
+          "neither_reached": 27,
+          "position_only": 3,
+          "yaw_only": 4,
+          "both_unsynchronized": 1
+        },
+        "Step4 6101 baseline_te": {
+          "joint_success": 17,
+          "position_only": 4,
+          "neither_reached": 11,
+          "yaw_only": 7,
+          "both_unsynchronized": 1
+        },
+        "Step4 6102 baseline_h1": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_te": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_h6": {
+          "neither_reached": 40
+        }
+      },
+      "actual": {
+        "F3 6101 baseline_h1": {
+          "neither_reached": 24,
+          "yaw_only": 9,
+          "joint_success": 3,
+          "both_unsynchronized": 1,
+          "position_only": 3
+        },
+        "F3 6101 baseline_te": {
+          "neither_reached": 13,
+          "position_only": 5,
+          "joint_success": 18,
+          "yaw_only": 4
+        },
+        "F3 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 18,
+          "yaw_only": 5,
+          "position_only": 5,
+          "both_unsynchronized": 2
+        },
+        "F3 6102 baseline_h6": {
+          "yaw_only": 8,
+          "joint_success": 21,
+          "position_only": 3,
+          "neither_reached": 7,
+          "both_unsynchronized": 1
+        },
+        "F3 6102 baseline_te": {
+          "joint_success": 21,
+          "neither_reached": 9,
+          "both_unsynchronized": 2,
+          "yaw_only": 5,
+          "position_only": 3
+        },
+        "F3 6102 baseline_h1": {
+          "neither_reached": 26,
+          "position_only": 4,
+          "joint_success": 6,
+          "yaw_only": 4
+        },
+        "Step4 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 20,
+          "yaw_only": 3,
+          "both_unsynchronized": 4,
+          "position_only": 3
+        },
+        "Step4 6101 baseline_h1": {
+          "joint_success": 5,
+          "neither_reached": 27,
+          "position_only": 3,
+          "yaw_only": 4,
+          "both_unsynchronized": 1
+        },
+        "Step4 6101 baseline_te": {
+          "joint_success": 17,
+          "position_only": 4,
+          "neither_reached": 11,
+          "yaw_only": 7,
+          "both_unsynchronized": 1
+        },
+        "Step4 6102 baseline_h1": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_te": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_h6": {
+          "neither_reached": 40
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "audit outcomes == raw outcomes",
+      "expected": {
+        "F3 6101 baseline_h1": {
+          "neither_reached": 24,
+          "yaw_only": 9,
+          "joint_success": 3,
+          "both_unsynchronized": 1,
+          "position_only": 3
+        },
+        "F3 6101 baseline_te": {
+          "neither_reached": 13,
+          "position_only": 5,
+          "joint_success": 18,
+          "yaw_only": 4
+        },
+        "F3 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 18,
+          "yaw_only": 5,
+          "position_only": 5,
+          "both_unsynchronized": 2
+        },
+        "F3 6102 baseline_h6": {
+          "yaw_only": 8,
+          "joint_success": 21,
+          "position_only": 3,
+          "neither_reached": 7,
+          "both_unsynchronized": 1
+        },
+        "F3 6102 baseline_te": {
+          "joint_success": 21,
+          "neither_reached": 9,
+          "both_unsynchronized": 2,
+          "yaw_only": 5,
+          "position_only": 3
+        },
+        "F3 6102 baseline_h1": {
+          "neither_reached": 26,
+          "position_only": 4,
+          "joint_success": 6,
+          "yaw_only": 4
+        },
+        "Step4 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 20,
+          "yaw_only": 3,
+          "both_unsynchronized": 4,
+          "position_only": 3
+        },
+        "Step4 6101 baseline_h1": {
+          "joint_success": 5,
+          "neither_reached": 27,
+          "position_only": 3,
+          "yaw_only": 4,
+          "both_unsynchronized": 1
+        },
+        "Step4 6101 baseline_te": {
+          "joint_success": 17,
+          "position_only": 4,
+          "neither_reached": 11,
+          "yaw_only": 7,
+          "both_unsynchronized": 1
+        },
+        "Step4 6102 baseline_h1": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_te": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_h6": {
+          "neither_reached": 40
+        }
+      },
+      "actual": {
+        "F3 6101 baseline_h1": {
+          "neither_reached": 24,
+          "yaw_only": 9,
+          "joint_success": 3,
+          "both_unsynchronized": 1,
+          "position_only": 3
+        },
+        "F3 6101 baseline_te": {
+          "neither_reached": 13,
+          "position_only": 5,
+          "joint_success": 18,
+          "yaw_only": 4
+        },
+        "F3 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 18,
+          "yaw_only": 5,
+          "position_only": 5,
+          "both_unsynchronized": 2
+        },
+        "F3 6102 baseline_h6": {
+          "yaw_only": 8,
+          "joint_success": 21,
+          "position_only": 3,
+          "neither_reached": 7,
+          "both_unsynchronized": 1
+        },
+        "F3 6102 baseline_te": {
+          "joint_success": 21,
+          "neither_reached": 9,
+          "both_unsynchronized": 2,
+          "yaw_only": 5,
+          "position_only": 3
+        },
+        "F3 6102 baseline_h1": {
+          "neither_reached": 26,
+          "position_only": 4,
+          "joint_success": 6,
+          "yaw_only": 4
+        },
+        "Step4 6101 baseline_h6": {
+          "neither_reached": 10,
+          "joint_success": 20,
+          "yaw_only": 3,
+          "both_unsynchronized": 4,
+          "position_only": 3
+        },
+        "Step4 6101 baseline_h1": {
+          "joint_success": 5,
+          "neither_reached": 27,
+          "position_only": 3,
+          "yaw_only": 4,
+          "both_unsynchronized": 1
+        },
+        "Step4 6101 baseline_te": {
+          "joint_success": 17,
+          "position_only": 4,
+          "neither_reached": 11,
+          "yaw_only": 7,
+          "both_unsynchronized": 1
+        },
+        "Step4 6102 baseline_h1": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_te": {
+          "neither_reached": 40
+        },
+        "Step4 6102 baseline_h6": {
+          "neither_reached": 40
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "category name set",
+      "expected": [
+        "both_unsynchronized",
+        "joint_success",
+        "neither_reached",
+        "position_only",
+        "yaw_only"
+      ],
+      "actual": [
+        "both_unsynchronized",
+        "joint_success",
+        "neither_reached",
+        "position_only",
+        "yaw_only"
+      ],
+      "ok": true
+    },
+    {
+      "name": "totals arithmetic",
+      "expected": {
+        "neither_reached": 257,
+        "yaw_only": 49,
+        "position_only": 33,
+        "both_unsynchronized": 12,
+        "joint_success": 129
+      },
+      "actual": {
+        "neither_reached": 257,
+        "yaw_only": 49,
+        "joint_success": 129,
+        "both_unsynchronized": 12,
+        "position_only": 33
+      },
+      "ok": true
+    },
+    {
+      "name": "initially_met",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "all rows initially unmet",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "stops recomputed",
+      "expected": {
+        "horizon": 351,
+        "first_joint_hit": 129
+      },
+      "actual": {
+        "first_joint_hit": 129,
+        "horizon": 351
+      },
+      "ok": true
+    },
+    {
+      "name": "non-joint rows reach horizon 1000",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "max distance discrepancy",
+      "expected": 2.7755575615628914e-17,
+      "actual": 2.7755575615628914e-17,
+      "ok": true
+    },
+    {
+      "name": "raw yaw pairs",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "discrepancies empty",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "name": "raw verifier flags",
+      "expected": {
+        "sample": true,
+        "initial_fields_match": true,
+        "twelve_cells": true,
+        "paired_transitions": true,
+        "stopping_counts": true
+      },
+      "actual": {
+        "sample": true,
+        "initial_fields_match": true,
+        "twelve_cells": true,
+        "paired_transitions": true,
+        "stopping_counts": true
+      },
+      "ok": true
+    },
+    {
+      "name": "h6_success_to_h1 recomputed",
+      "expected": {
+        "F3 6101": {
+          "yaw_only": 4,
+          "position_only": 2,
+          "neither_reached": 10,
+          "joint_success": 2
+        },
+        "F3 6102": {
+          "joint_success": 4,
+          "neither_reached": 12,
+          "yaw_only": 3,
+          "position_only": 2
+        },
+        "Step4 6101": {
+          "joint_success": 2,
+          "neither_reached": 13,
+          "yaw_only": 2,
+          "both_unsynchronized": 1,
+          "position_only": 2
+        },
+        "Step4 6102": {}
+      },
+      "actual": {
+        "F3 6101": {
+          "yaw_only": 4,
+          "neither_reached": 10,
+          "position_only": 2,
+          "joint_success": 2
+        },
+        "F3 6102": {
+          "neither_reached": 12,
+          "position_only": 2,
+          "joint_success": 4,
+          "yaw_only": 3
+        },
+        "Step4 6101": {
+          "joint_success": 2,
+          "neither_reached": 13,
+          "position_only": 2,
+          "yaw_only": 2,
+          "both_unsynchronized": 1
+        },
+        "Step4 6102": {}
+      },
+      "ok": true
+    },
+    {
+      "name": "h6->h1 losses per cell",
+      "expected": {
+        "F3 6101": 16,
+        "F3 6102": 17,
+        "Step4 6101": 18,
+        "Step4 6102": 0
+      },
+      "actual": {
+        "F3 6101": 16,
+        "F3 6102": 17,
+        "Step4 6101": 18,
+        "Step4 6102": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "lost neither per cell",
+      "expected": {
+        "F3 6101": 10,
+        "F3 6102": 12,
+        "Step4 6101": 13,
+        "Step4 6102": 0
+      },
+      "actual": {
+        "F3 6101": 10,
+        "F3 6102": 12,
+        "Step4 6101": 13,
+        "Step4 6102": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "total lost successes",
+      "expected": 51,
+      "actual": 51,
+      "ok": true
+    },
+    {
+      "name": "lost reaching neither",
+      "expected": 35,
+      "actual": 35,
+      "ok": true
+    },
+    {
+      "name": "losses attaining both separately (both_unsync)",
+      "expected": {
+        "F3 6101": 0,
+        "F3 6102": 0,
+        "Step4 6101": 1,
+        "Step4 6102": 0
+      },
+      "actual": {
+        "F3 6101": 0,
+        "F3 6102": 0,
+        "Step4 6101": 1,
+        "Step4 6102": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "h6->h1 gains",
+      "expected": {
+        "F3 6101": 1,
+        "F3 6102": 2,
+        "Step4 6101": 3,
+        "Step4 6102": 0
+      },
+      "actual": {
+        "F3 6101": 1,
+        "F3 6102": 2,
+        "Step4 6101": 3,
+        "Step4 6102": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "total gains",
+      "expected": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "name": "lost_successes.csv rows",
+      "expected": 12,
+      "actual": 12,
+      "ok": true,
+      "detail": "all transition rows recomputed from temporal_events.csv"
+    },
+    {
+      "name": "paired interval difference_pp",
+      "expected": true,
+      "actual": true,
+      "ok": true,
+      "detail": "ci bounds and draws are bootstrap artifacts; point differences recomputed"
+    },
+    {
+      "name": "interval root_clusters all 40",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "interval bounds bracket point estimates",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "H1-H6 pp",
+      "expected": [
+        -37.5,
+        -37.5,
+        -37.5
+      ],
+      "actual": [
+        -37.5,
+        -37.5,
+        -37.5
+      ],
+      "ok": true
+    },
+    {
+      "name": "Step4 6102 floor",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "missing-component increase pp",
+      "expected": [
+        40.0,
+        40.0,
+        45.0
+      ],
+      "actual": [
+        40.0,
+        40.0,
+        45.0
+      ],
+      "ok": true
+    },
+    {
+      "name": "async failure decrease pp",
+      "expected": [
+        -2.5,
+        -2.5,
+        -7.5
+      ],
+      "actual": [
+        -2.5,
+        -2.5,
+        -7.5
+      ],
+      "ok": true
+    },
+    {
+      "name": "async counts h6->h1",
+      "expected": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "name": "TE-H1 pp",
+      "expected": [
+        37.5,
+        37.5,
+        30.0
+      ],
+      "actual": [
+        37.5,
+        37.5,
+        30.0
+      ],
+      "ok": true
+    },
+    {
+      "name": "TE missing-component decrease pp",
+      "expected": [
+        35.0,
+        42.5,
+        30.0
+      ],
+      "actual": [
+        35.0,
+        42.5,
+        30.0
+      ],
+      "ok": true
+    },
+    {
+      "name": "Step4 6101 TE 17/40 vs H6 20/40",
+      "expected": [
+        17,
+        20
+      ],
+      "actual": [
+        17,
+        20
+      ],
+      "ok": true
+    },
+    {
+      "name": "global 59 h6 successes",
+      "expected": 59,
+      "actual": 59,
+      "ok": true
+    },
+    {
+      "name": "002 rows",
+      "expected": 9,
+      "actual": 9,
+      "ok": true
+    },
+    {
+      "name": "002 roots x arms",
+      "expected": [
+        [
+          "mr-r06",
+          "OPPOSITE_DELTA"
+        ],
+        [
+          "mr-r06",
+          "ORIGINAL"
+        ],
+        [
+          "mr-r06",
+          "SIBLING_BLOCK"
+        ],
+        [
+          "mr-r07",
+          "OPPOSITE_DELTA"
+        ],
+        [
+          "mr-r07",
+          "ORIGINAL"
+        ],
+        [
+          "mr-r07",
+          "SIBLING_BLOCK"
+        ],
+        [
+          "mr-r08",
+          "OPPOSITE_DELTA"
+        ],
+        [
+          "mr-r08",
+          "ORIGINAL"
+        ],
+        [
+          "mr-r08",
+          "SIBLING_BLOCK"
+        ]
+      ],
+      "actual": [
+        [
+          "mr-r06",
+          "OPPOSITE_DELTA"
+        ],
+        [
+          "mr-r06",
+          "ORIGINAL"
+        ],
+        [
+          "mr-r06",
+          "SIBLING_BLOCK"
+        ],
+        [
+          "mr-r07",
+          "OPPOSITE_DELTA"
+        ],
+        [
+          "mr-r07",
+          "ORIGINAL"
+        ],
+        [
+          "mr-r07",
+          "SIBLING_BLOCK"
+        ],
+        [
+          "mr-r08",
+          "OPPOSITE_DELTA"
+        ],
+        [
+          "mr-r08",
+          "ORIGINAL"
+        ],
+        [
+          "mr-r08",
+          "SIBLING_BLOCK"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "name": "ORIGINAL all TIMEOUT@1000",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "SIBLING all SUCCESS",
+      "expected": [
+        "412",
+        "258",
+        "294"
+      ],
+      "actual": [
+        "412",
+        "258",
+        "294"
+      ],
+      "ok": true
+    },
+    {
+      "name": "OPPOSITE endpoints",
+      "expected": [
+        [
+          "TIMEOUT",
+          "1000"
+        ],
+        [
+          "TIMEOUT",
+          "1000"
+        ],
+        [
+          "SUCCESS",
+          "169"
+        ]
+      ],
+      "actual": [
+        [
+          "TIMEOUT",
+          "1000"
+        ],
+        [
+          "TIMEOUT",
+          "1000"
+        ],
+        [
+          "SUCCESS",
+          "169"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "name": "cut+6 == handback",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "remaining == 1000 - handback",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "remaining values",
+      "expected": [
+        "838",
+        "862",
+        "868"
+      ],
+      "actual": [
+        "838",
+        "862",
+        "868"
+      ],
+      "ok": true
+    },
+    {
+      "name": "001 prefix fields identical in all 9 of 002",
+      "expected": 9,
+      "actual": 9,
+      "ok": true
+    },
+    {
+      "name": "001 non-reflected rows fully identical",
+      "expected": 6,
+      "actual": 6,
+      "ok": true,
+      "detail": "OPPOSITE_DELTA rows gain endpoint/terminal_control/archive_sha256 in 002"
+    },
+    {
+      "name": "001 reflected arm awaiting",
+      "expected": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "name": "same-state success counts text",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "suffix handback values in SAME_STATE_MEASUREMENT.md",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "temporal total rows",
+      "expected": 2220,
+      "actual": 2220,
+      "ok": true
+    },
+    {
+      "name": "study census",
+      "expected": {
+        "spatial_scan": 1520,
+        "F3": 240,
+        "Step4": 240,
+        "F4": 200,
+        "D1a": 20
+      },
+      "actual": {
+        "spatial_scan": 1520,
+        "D1a": 20,
+        "F3": 240,
+        "Step4": 240,
+        "F4": 200
+      },
+      "ok": true
+    },
+    {
+      "name": "scan grid 2x38x20",
+      "expected": [
+        2,
+        38,
+        20
+      ],
+      "actual": [
+        2,
+        38,
+        20
+      ],
+      "ok": true
+    },
+    {
+      "name": "scan 4 initial excluded",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "name": "D1a rows",
+      "expected": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "name": "D1a categories",
+      "expected": {
+        "yaw_only": 8,
+        "joint_success": 6,
+        "both_unsynchronized": 6
+      },
+      "actual": {
+        "joint_success": 6,
+        "yaw_only": 8,
+        "both_unsynchronized": 6
+      },
+      "ok": true
+    },
+    {
+      "name": "D1a yaw/position attainment",
+      "expected": [
+        20,
+        12
+      ],
+      "actual": [
+        20,
+        12
+      ],
+      "ok": true
+    },
+    {
+      "name": "retained grid",
+      "expected": [
+        1000,
+        10
+      ],
+      "actual": [
+        1000,
+        10
+      ],
+      "ok": true
+    },
+    {
+      "name": "retained async/failures",
+      "expected": {
+        "fte_6101": [
+          2,
+          50
+        ],
+        "fte_6102": [
+          3,
+          59
+        ],
+        "act_7101": [
+          8,
+          66
+        ],
+        "act_7102": [
+          3,
+          67
+        ],
+        "teacher": [
+          4,
+          29
+        ]
+      },
+      "actual": {
+        "fte_6101": [
+          2,
+          50
+        ],
+        "fte_6102": [
+          3,
+          59
+        ],
+        "act_7101": [
+          8,
+          66
+        ],
+        "act_7102": [
+          3,
+          67
+        ],
+        "teacher": [
+          4,
+          29
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "retained all initially unmet",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "diffusion per-recipe valid",
+      "expected": {
+        "1000": 592,
+        "4000": 592
+      },
+      "actual": {
+        "1000": 592,
+        "4000": 592
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion initial strata per recipe",
+      "expected": {
+        "1000": [
+          40,
+          64,
+          488
+        ],
+        "4000": [
+          40,
+          64,
+          488
+        ]
+      },
+      "actual": {
+        "1000": [
+          40,
+          64,
+          488
+        ],
+        "4000": [
+          40,
+          64,
+          488
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "diffusion short recipe",
+      "expected": [
+        573,
+        64,
+        479,
+        22,
+        457
+      ],
+      "actual": [
+        573,
+        64,
+        479,
+        22,
+        457
+      ],
+      "ok": true
+    },
+    {
+      "name": "diffusion long recipe",
+      "expected": [
+        513,
+        87,
+        442,
+        57,
+        385
+      ],
+      "actual": [
+        513,
+        87,
+        442,
+        57,
+        385
+      ],
+      "ok": true
+    },
+    {
+      "name": "REPRODUCED valid_records",
+      "expected": 4200,
+      "actual": 4200,
+      "ok": true
+    },
+    {
+      "name": "REPRODUCED valid_records == 4200",
+      "expected": 4200,
+      "actual": 4200,
+      "ok": true
+    },
+    {
+      "name": "REPRODUCED primary",
+      "expected": 480,
+      "actual": 480,
+      "ok": true
+    },
+    {
+      "name": "REPRODUCED lost/neither",
+      "expected": [
+        51,
+        35
+      ],
+      "actual": [
+        51,
+        35
+      ],
+      "ok": true
+    },
+    {
+      "name": "REPRODUCED contrasts",
+      "expected": [
+        {
+          "study": "F3",
+          "model": "6101",
+          "h6_success": 18,
+          "h1_success": 3,
+          "difference_pp": -37.5,
+          "lost": 16,
+          "lost_categories": {
+            "neither_reached": 10,
+            "position_only": 2,
+            "yaw_only": 4
+          }
+        },
+        {
+          "study": "F3",
+          "model": "6102",
+          "h6_success": 21,
+          "h1_success": 6,
+          "difference_pp": -37.5,
+          "lost": 17,
+          "lost_categories": {
+            "neither_reached": 12,
+            "position_only": 2,
+            "yaw_only": 3
+          }
+        },
+        {
+          "study": "Step4",
+          "model": "6101",
+          "h6_success": 20,
+          "h1_success": 5,
+          "difference_pp": -37.5,
+          "lost": 18,
+          "lost_categories": {
+            "neither_reached": 13,
+            "yaw_only": 2,
+            "both_unsynchronized": 1,
+            "position_only": 2
+          }
+        },
+        {
+          "study": "Step4",
+          "model": "6102",
+          "h6_success": 0,
+          "h1_success": 0,
+          "difference_pp": 0.0,
+          "lost": 0,
+          "lost_categories": {}
+        }
+      ],
+      "actual": [
+        {
+          "study": "F3",
+          "model": "6101",
+          "h6_success": 18,
+          "h1_success": 3,
+          "difference_pp": -37.5,
+          "lost": 16,
+          "lost_categories": {
+            "yaw_only": 4,
+            "neither_reached": 10,
+            "position_only": 2
+          }
+        },
+        {
+          "study": "F3",
+          "model": "6102",
+          "h6_success": 21,
+          "h1_success": 6,
+          "difference_pp": -37.5,
+          "lost": 17,
+          "lost_categories": {
+            "neither_reached": 12,
+            "position_only": 2,
+            "yaw_only": 3
+          }
+        },
+        {
+          "study": "Step4",
+          "model": "6101",
+          "h6_success": 20,
+          "h1_success": 5,
+          "difference_pp": -37.5,
+          "lost": 18,
+          "lost_categories": {
+            "neither_reached": 13,
+            "position_only": 2,
+            "yaw_only": 2,
+            "both_unsynchronized": 1
+          }
+        },
+        {
+          "study": "Step4",
+          "model": "6102",
+          "h6_success": 0,
+          "h1_success": 0,
+          "difference_pp": 0.0,
+          "lost": 0,
+          "lost_categories": {}
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "manuscript text claims present",
+      "expected": [],
+      "actual": [],
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "primary_rows": 480,
+    "outcome_cells": 12,
+    "checks": 84,
+    "failures": 0
+  }
+}
