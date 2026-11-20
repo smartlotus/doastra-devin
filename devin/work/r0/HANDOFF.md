@@ -39,3 +39,7 @@ Operator provided `drive.metadata.readonly` access token. Ran `devin/evidence/ch
 - act: first package delivered before the api child was terminated — `codex/devin-act` @ 2b6261a, offline ACT ledger audit PASS (384 rows, 382 accepted, 2 original UNKNOWN confined to 24_7101/home, confirmation correctly withheld). Next package on that lane needs a user-opened session.
 - a, b: awaiting user-opened sessions (spawn prompts in `devin/work/r0/lane_prompts/`).
 - Drive readback: 24/24 objects metadata PASS (receipt `DRIVE_READBACK_20261120.json`).
+
+## Manuscript correction applied (2026-11-20, operator-authorized)
+
+Applied the act lane's proposed correction to `papers/20261105_strong_model_comparison/manuscript.tex` (UNKNOWN roots 2036103200/2036103204, home/dose-24/seed-7101 cell 46/48; all other cells complete). `verify_manuscript.py` cannot run in this clone — pre-existing gap: 134 unvendored Windows-path provenance receipts; fails identically on the pristine base. Fact-level check: act lane ledger audit (46/48 cell) PASS. PDF rebuild pending — requires the original provenance environment or vendored receipts.
