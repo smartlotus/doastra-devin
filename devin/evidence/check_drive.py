@@ -65,9 +65,12 @@ def check(entry, token, *, folder=False, small=False):
             if entry["bytes"] > SMALL_LIMIT:
                 raise ValueError("Small readback exceeds 64 KiB")
             media = fetch(entry["file_id"], {"alt": "media", "supportsAllDrives": "true"}, token, entry["bytes"])
-            if len(media) != entry["bytes"] or (entry.get("sha256") is not None and hashlib.sha256(media).hexdigest() != entry["sha256"]):
-                raise ValueError("Provider SHA-256 or byte count differs")
-            result["status"] = "SMALL_FULL_BYTE_SHA256_PASS"
+            if len(media) != entry["bytes"]:
+                raise ValueError("Provider byte count differs")
+            expected = entry.get("sha256") or sha256
+            if expected is not None and hashlib.sha256(media).hexdigest() != expected:
+                raise ValueError("Provider SHA-256 differs")
+            result["status"] = "SMALL_FULL_BYTE_SHA256_PASS" if expected is not None else "SMALL_BYTE_SIZE_PASS"
         return result
     except HTTPError as exc:
         return result | {"status": "PROVIDER_READ_FAILED", "http_status": exc.code}
