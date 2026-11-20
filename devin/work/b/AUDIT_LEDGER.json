@@ -173,7 +173,7 @@
   ]
  },
  "pkg17_execution": {
-  "status": "STAGED_AWAITING_CREDENTIALS",
+  "status": "BLOCKED_PLATFORM_AND_STATE",
   "note": "roots 04-08 staged with verified sealed pins; blocked on drive.write OAuth + colab endpoint credential (R0 option A); contract_id DERIVES_ON_EXECUTION",
   "roots": {
    "feasibility-004": {
@@ -206,6 +206,14 @@
     "status": "STAGED",
     "cells": 8
    }
-  }
+  },
+  "credentials": {
+   "colab_token": "VERIFIED (7 scopes, refresh OK, /tun/m GETs OK, balance 197.47 CU, 0 assignments)",
+   "drive_write": "covered by colab token drive.file scope"
+  },
+  "blockers": [
+   "render_profile runtime state not vendored (.runtime/ab_b_local_20261110/near_goal_colab_render_profile_001: RENDER_PROFILE_PACKET_001.json, COLAB_CONTRACT_001.json, INDEPENDENT_AUDIT.json)",
+   "operator stack Windows-only: load_sdk/windows_guard_v1/wsl_short_transaction win32 guards, transport.route local-proxy requirement, drive_relay APPDATA rclone + loopback proxy, SDK venv path pin"
+  ]
  }
 }
