@@ -16,15 +16,16 @@
       "head": "886e26ccbc4195d401a87f5be38727d8edaecf6d"
     }
   },
-  "logical_bytes": 35436266,
+  "logical_bytes": 37195915,
   "group_bytes": {
     "act": 14290106,
-    "shared": 231649,
+    "shared": 268676,
     "b": 391650,
     "papers": 547956,
     "s1": 15528661,
-    "recovery": 4048247,
-    "a": 397997
+    "recovery": 4053232,
+    "a": 397997,
+    "evidence": 1717637
   },
   "files": [
     {
@@ -48,8 +49,8 @@
     {
       "path": "devin/evidence/DRIVE_INDEX.json",
       "group": "shared",
-      "bytes": 12989,
-      "sha256": "d334a0bb3424526ae726ff8da684ce4e0574fb5271382813547af624f2ead80c"
+      "bytes": 49791,
+      "sha256": "9ecdc189db49ba84444a499152c23c357d7de3abd49cd1de25a9d3f00e9ba71f"
     },
     {
       "path": "devin/evidence/EXTERNAL_INPUTS.json",
@@ -322,8 +323,8 @@
     {
       "path": "devin/evidence/check_drive.py",
       "group": "shared",
-      "bytes": 5402,
-      "sha256": "7f93f9c4ae7a8e708c7fb5a651b93b4b9275bf044886d52b86b77cb1396597f4"
+      "bytes": 5627,
+      "sha256": "95b3bd0e9dc2f28bbd44eaceb810a0fbb8cdcf49c534ef16f7b2e0e91a8708af"
     },
     {
       "path": "devin/evidence/pack_recovery_npz.py",
@@ -852,8 +853,8 @@
     {
       "path": "plans/20261118_recovery_execution/SAME_STATE_MEASUREMENT.md",
       "group": "recovery",
-      "bytes": 8876,
-      "sha256": "e6001b40549c65b696acd81bebaa144371aa5433f8a3ec32cff57a4b531ebb63"
+      "bytes": 13861,
+      "sha256": "36399e59c9af201902355ccbd4d9d9baffe08b96e7731d263fbe030a65d24113"
     },
     {
       "path": "plans/20261118_recovery_execution/prospective_pilot_v1/DEVELOPMENT_AUDIT.json",
@@ -5204,6 +5205,12 @@
       "group": "s1",
       "bytes": 4484,
       "sha256": "0adeb0b898267734ede7cd75b10a7eca4942e90620eaf3af2e60a7c0db489e9b"
+    },
+    {
+      "path": "devin/evidence/DRIVE_SURVEY_20261120.json",
+      "group": "evidence",
+      "bytes": 1717637,
+      "sha256": "c26befdb4e3d693280d2408e360bf5cba53bb160bac1fccab34f134d6385dd4e"
     }
   ],
   "remote_blobs": {

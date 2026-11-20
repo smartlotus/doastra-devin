@@ -60,3 +60,14 @@ All lane work complete and independently re-verified by R0:
 ## Open item — permanent Drive access
 
 Operator has access-token → temporary full-drive access worked (all archives pulled). Permanent path: OAuth client `504350426432-np6fh2i6ka4stff95kkdf5slm9k5ol3k.apps.googleusercontent.com` ("Doastra Drive CLI", project voltaic-tooling-512306-g1). Token exchange requires its `client_secret` — pending operator paste of the secret value (Credentials → Doastra Drive CLI → right panel "Client secrets" or DOWNLOAD JSON). Once received: store client_id+secret+refresh_token as session secret → fully automatic refresh, zero manual steps.
+
+## Migration closeout and post-merge status (2026-11-20, latest)
+
+- PR #1 (four-lane closeout) MERGED @ c345757; PR #2 (root_03 lease/cumulative errata + corrected PDF receipt) MERGED; PR #3 (SAME_STATE_MEASUREMENT prospective pilot + early stop) MERGED.
+- A lane: 51 REPRODUCED / 4 PROVENANCE / 0 gaps; Drive objects outside its reproduction scope ruled external-provenance.
+- B lane: ledger 24/64 audited (roots 001-003); 10 Colab deliveries + 383-file ops tree reconciled; integrity gate PASS across the tree.
+- ACT lane: 7,041 checks, 0 failures across 10 packages; verify_manuscript_portable ran the real verify_manuscript end-to-end (214/214 PASS); pkg12 flag-resolution pass in progress (39 cumulative flags).
+- R0: Drive access permanent via saved DOASTRA_DRIVE_OAUTH_BUNDLE (auto-refresh verified); full Drive census recorded in `devin/evidence/DRIVE_SURVEY_20261120.json` — 18,860 objects, 18,452 previously unindexed, 4,858 evidence-class files (~10.8 GB) classified; 84 doastra_ab_* lane archives registered as external-provenance with live sha256Checksum.
+- Conditional pilot closed: CLOSE_FEASIBILITY_RECIPE — 24/64 rows audited, 40 cells early-stopped, roots 004-008 sealed unexecuted; validation and confirmation sets untouched.
+- Pending: PR #4 (Drive census + lane archive registration) under review; ACT pkg12 flag disposition.
+- ACT pkg12 verified: audit_flag_sweep.py re-run independently on codex/devin-act @ 0e1957b — 86 checks, 0 failures, byte-identical to lane output. 19/39 cumulative flags resolved across pkg10–12 (EVENTS/NEURAL semantics decoded, qualification chain closed at 188, 480/480 temporal_events columns re-derived exactly, SMOL_RUN internals verified, recovery351 scope-bound). 7 clone-limited flags remain (unrecorded ms timings, bootstrap draws, figure pixels, prose numbers, PyMuPDF render, ambiguous npz columns, dev-pool manifests). Lane totals: 7,127 checks, 0 failures.
