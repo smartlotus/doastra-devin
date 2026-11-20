@@ -1,6 +1,6 @@
 {
  "schema": "sprint-state-v1",
- "updated_utc": "2026-11-21T04:30:00Z",
+ "updated_utc": "2026-11-21T07:47:00Z",
  "sessions": {
   "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
   "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
@@ -12,14 +12,14 @@
   "E2",
   "P2",
   "E3",
-  "E4"
+  "E4",
+  "S1"
  ],
  "in_flight": {
-  "P3": "pub"
+  "P3": "pub",
+  "S2": "arm"
  },
- "blocked": {
-  "S1": "arm"
- },
+ "blocked": {},
  "revise_counts": {
   "E1": 1,
   "P1": 1
@@ -32,9 +32,7 @@
    "evid": 0.0
   }
  },
- "escalations": [
-  24
- ],
+ "escalations": [],
  "last_pr": {
   "evid": 20,
   "pub": 13
@@ -58,9 +56,9 @@
    "verdict": "ACCEPT"
   },
   "S1": {
-   "sha": null,
-   "verdict": "ESCALATE",
-   "reason": "colab_units_used 5.86 > cap 5"
+   "sha": "merged via architect release",
+   "verdict": "ACCEPT",
+   "note": "cap exceeded 5.86/5, manually released (Issue #24)"
   }
  }
 }
