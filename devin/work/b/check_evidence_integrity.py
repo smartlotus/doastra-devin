@@ -228,7 +228,9 @@ def check_integrity(ref=None):
     report["split_blobs"] = {"count": len(blobs), "failures": blob_failures}
 
     # (d) DRIVE_READBACK receipts -> DRIVE_INDEX
-    index = {f["file_id"]: f for f in drive_index["files"]} \
+    index = {f["file_id"]: f
+             for f in (drive_index["files"]
+                       + drive_index.get("known_folders", []))} \
         if drive_index else {}
     readbacks = ([p for p in list_ref_files(ref) if "READBACK" in p]
                  if ref else
