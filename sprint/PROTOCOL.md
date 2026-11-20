@@ -23,7 +23,7 @@
 1. 读任务书里当前工作包，开工前用三句话写明：要回答的问题、要跑的东西、预计额度。
 2. 执行。遇到任务书没写的选择，取最简单且不影响结论的做法，并在报告的“偏离”里写明。
 3. 写报告和结果文件。交付前自检：`python3 -B sprint/tools/accept.py --package <包号> --tree .`，结果是 `REVISE` 就先改好。
-4. 提交并推送自己的分支，开一个指向 `main` 的 PR，标题必须是 `[sprint/<线>] <包号>: <一句话>`，一个工作包一个 PR，不要开成草稿。然后在控制 PR（标题 `[sprint/control] coordinator thread`）评论 `[LANE <线>] <包号> delivered, PR #<号>`。
+4. 提交并推送自己的分支，开一个指向 `main` 的 PR，标题必须是 `[sprint/<线>] <包号>: <一句话>`，一个工作包一个 PR，不要开成草稿。然后触发验收：在一份干净的 `origin/main` 检出里（不是你的工作分支）运行 `python3 -B sprint/tools/coordinate.py --pr <PR号>`。它按固定规则裁决并执行，谁运行结果都一样，重复运行无害。命令不可用或报错时，改为在控制 PR（标题 `[sprint/control] coordinator thread`）评论 `[LANE <线>] <包号> delivered, PR #<号>`，由协调员运行。
 5. **等裁决。** PR 里会出现 `[COORDINATOR] ACCEPT`（已合入，评论里写明下一个工作包）、`REVISE`（按列出的检查项修改后推送到同一个 PR，会自动重新验收）、`WAIT`（依赖的包还没验收）、或 `ESCALATE`（等待人工，不要自行改设计）。`[ARCHITECT]` 或用户的评论优先于协调员。
 6. **不要空等。** 交付后结束本轮工作，不轮询、不定时自检。协调员的评论或消息会唤醒你；`ACCEPT` 评论里会写明下一个工作包，开工前先把最新 `main` 合并进自己的分支。
 
