@@ -22,7 +22,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -39,13 +41,15 @@ SUCCESS_THRESHOLD = 0.95
 
 
 def patched_policy_dir(repo_id: str) -> str:
-    path = snapshot_download(repo_id)
-    cfg_path = Path(path) / "config.json"
+    src = Path(snapshot_download(repo_id))
+    dst = Path(tempfile.mkdtemp(prefix="pusht_policy_"))
+    shutil.copytree(src, dst, symlinks=True)
+    cfg_path = dst / "config.json"
     cfg = json.loads(cfg_path.read_text())
     for k in ("device", "use_amp"):
         cfg.pop(k, None)
     cfg_path.write_text(json.dumps(cfg, indent=2))
-    return path
+    return str(dst)
 
 
 def make_probe_env(env_cfg):
@@ -71,6 +75,9 @@ def run(policy_id: str, n_episodes: int, batch_size: int, seed_start: int,
     probe = make_probe_env(env_cfg)
     policy = policy_cls.from_pretrained(patched_policy_dir(policy_id))
     policy.eval().to(device)
+    # deterministic action sampling: policies draw torch/numpy noise per step
+    torch.manual_seed(seed_start)
+    np.random.seed(seed_start)
     n_batches = -(-n_episodes // batch_size)
     records = []
     t_run = time.time()
@@ -100,7 +107,7 @@ def run(policy_id: str, n_episodes: int, batch_size: int, seed_start: int,
             observation, reward, terminated, truncated, info = env.step(action)
             finals = info.get("final_info") if "final_info" in info else [None] * env.num_envs
             for i in np.where(~done)[0]:
-                if terminated[i] and finals is not None and finals[i] is not None:
+                if (terminated[i] or truncated[i]) and finals is not None and finals[i] is not None:
                     cov_seq[i].append(float(finals[i]["coverage"]))
                     pose_seq[i].append([float(x) for x in finals[i]["block_pose"]])
                 else:

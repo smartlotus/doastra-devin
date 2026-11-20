@@ -49,7 +49,18 @@
   },
   "unavailable": {"lerobot/act_pusht": "HTTP 401"},
   "gate": {"stop_if_delta_gt_pp": 10, "triggered": false},
-  "cost_cu": {"before": 197.467, "after_diffusion": 196.193, "after_vqbet": 195.467, "total": 2.0},
+  "cost": {"colab_units_used": 2.0, "gpu_hours": 0.39, "wall_hours": 0.39,
+           "colab_units_before": 197.467, "colab_units_after": 195.467,
+           "detail": "197.467 -> 196.193 (diffusion 18.4 min) -> 195.467 (vqbet 4.8 min); both sessions released"},
+  "deviations": [
+    "lerobot 固定为 0.1.0 @ 3c0a209f9fac4d2a57617e686a7f2a2309144ba2（模型卡 eval_info 记录的评测提交），非最新版；最新版 eval 路径无法加载旧 checkpoint",
+    "权重 config.json 自带 device/use_amp 键被 draccus 拒收，快照复制到临时目录后剥掉再加载，不改 HF 缓存与权重",
+    "lerobot/act_pusht 下载返回 HTTP 401，三权重只跑了两个",
+    "VectorEnv 禁止读取私有方法，复位覆盖率用同种子单环境探针测得",
+    "评测种子区间改为 2000-2199（任务书未指定种子；与模型卡 1000+ 不相交，同分布）",
+    "run_p1.py 第一版在截断回合误读了 autoreset 后的 info：已交付 JSONL 中 152 个超时回合的 final_coverage=0、block_pose_end/endpoint 为复位姿态而非终态；结论（成功率/first-hit 均取自 final_info）不受影响，run_p1.py 已修复（truncated 同样取 final_info），P2 起新数据正确；按 2 CU 包预算不重跑",
+    "已交付 JSONL 的策略采样未设 torch 种子，逐回合不可逐比特复现；run_p1.py 已补 manual_seed，P2 起确定性"
+  ],
   "files": {
     "runner": "sprint/lanes/pub/run_p1.py",
     "analysis": "sprint/lanes/pub/analyze_p1.py",
