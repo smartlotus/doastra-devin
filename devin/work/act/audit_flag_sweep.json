@@ -1,0 +1,705 @@
+{
+ "checks": 86,
+ "passed": 73,
+ "failures": 0,
+ "flags": 7,
+ "flag_items": [
+  {
+   "check": "table_loading.tex retained-model load timings",
+   "why": "ms timings are not recorded in any vendored artifact (BATCH_TIMING carries batch elapsed only)"
+  },
+  {
+   "check": "bootstrap CI draws (10k redraws)",
+   "why": "numpy draws not serialized; seeds/method recorded only"
+  },
+  {
+   "check": "figure pixel content",
+   "why": "rendered pixels not vendored"
+  },
+  {
+   "check": "manuscript prose numbers beyond derived.json/tables",
+   "why": "no machine-readable source to recompute against"
+  },
+  {
+   "check": "PyMuPDF nine-page visual check",
+   "why": "rendering engine not vendored"
+  },
+  {
+   "check": "npz columns with ambiguous semantics",
+   "why": "yaw_after_first_position / position_after_first_yaw / *_new_entry_after_t0 / minimum_threshold_gap_controls decode partially (see INFO) \u2014 remaining semantics not evident from bytes"
+  },
+  {
+   "check": "development-pool 25-manifest registration audit",
+   "why": "manifests for the development pool are not vendored"
+  }
+ ],
+ "results": [
+  {
+   "check": "EVENTS episode files",
+   "actual": 122,
+   "expected": 122,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "EVENTS event-kind counts == running tally",
+   "actual": 0,
+   "expected": 0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "EVENTS served_action == RESULT.steps",
+   "actual": 0,
+   "expected": 0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "EVENTS entered/returned pairs balanced",
+   "actual": 0,
+   "expected": 0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "EVENTS native_reservation charged monotone",
+   "actual": 0,
+   "expected": 0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION_BUDGET files",
+   "actual": 8,
+   "expected": 8,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "c5f994855b24b2f7623effda3eca46f005b1a4d9f6902b0c8ac949fd8cbaf5f8",
+   "expected": "c5f994855b24b2f7623effda3eca46f005b1a4d9f6902b0c8ac949fd8cbaf5f8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "7609ebbd7dad42a1bfd79806aa84b5b1153783d6ef4c8605c9b7c4177ac4605b",
+   "expected": "7609ebbd7dad42a1bfd79806aa84b5b1153783d6ef4c8605c9b7c4177ac4605b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "0e57286ac7ef20daad4ba49373393492d5443db477aa28b7f4e00b9e86192424",
+   "expected": "0e57286ac7ef20daad4ba49373393492d5443db477aa28b7f4e00b9e86192424",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "e636f6272e33b3de982196f69fee2625d535dbae189fb39fb7647afc566617c0",
+   "expected": "e636f6272e33b3de982196f69fee2625d535dbae189fb39fb7647afc566617c0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "30ff53b436d709facea2777235a3d7a56f26eb2b6ce6cbcefd6a8b14373cb526",
+   "expected": "30ff53b436d709facea2777235a3d7a56f26eb2b6ce6cbcefd6a8b14373cb526",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "e05f479e6efb6740e7354289a6735a9adc8a375c6a9f4466b67e120a43909d75",
+   "expected": "e05f479e6efb6740e7354289a6735a9adc8a375c6a9f4466b67e120a43909d75",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "73788af0e6259210b3558f10b5cbde8f250d5e740bbfa7955a4fe461221baff9",
+   "expected": "73788af0e6259210b3558f10b5cbde8f250d5e740bbfa7955a4fe461221baff9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "a27791af03ed20449519158f94b4b7b6c6b1c27ca1545effb9d2c379bd7418f6",
+   "expected": "a27791af03ed20449519158f94b4b7b6c6b1c27ca1545effb9d2c379bd7418f6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "852d0277049f701575ff391c5561cfa5abc41c2c4148b1fd8752f91ad515ad85",
+   "expected": "852d0277049f701575ff391c5561cfa5abc41c2c4148b1fd8752f91ad515ad85",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "fbf9207a2743715261c83fbce30496ada051d068db8531e159d4a127c068bdd3",
+   "expected": "fbf9207a2743715261c83fbce30496ada051d068db8531e159d4a127c068bdd3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "71c754c00459588958ad6131c0fa4a249e9822ebd25049e79c267e1f18d08072",
+   "expected": "71c754c00459588958ad6131c0fa4a249e9822ebd25049e79c267e1f18d08072",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "28a39b00dd859b1efebe207ee4f8952e53a30eda12d87939f3b294951667b9b8",
+   "expected": "28a39b00dd859b1efebe207ee4f8952e53a30eda12d87939f3b294951667b9b8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "4b946c05dd144d65775e5007faf11960bcd8e01a8ebc5f8a9801d1dcac22759b",
+   "expected": "4b946c05dd144d65775e5007faf11960bcd8e01a8ebc5f8a9801d1dcac22759b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "ed00a4dadc6ba80c64d9f4c9dd718de81c2b147383662318e8643269884d18a4",
+   "expected": "ed00a4dadc6ba80c64d9f4c9dd718de81c2b147383662318e8643269884d18a4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS kinds formal_work",
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS sha bound formal_work",
+   "actual": "b1054c4c294c3f1aecd2bee303bc0ae456b7a8495c35fbfec7627503d2f06471",
+   "expected": "b1054c4c294c3f1aecd2bee303bc0ae456b7a8495c35fbfec7627503d2f06471",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "QUALIFICATION contract sha formal_work",
+   "actual": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "expected": "eb8a581f884ffc46fd17104bb66052d80c517e24bbf8c0a4d0c7a9513eb91af0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 scope==budget scope formal_work",
+   "actual": "e02919c51bd676dbd213b0eda18f9459590c2c0d1db201d67f2f731c770e85d2",
+   "expected": "e02919c51bd676dbd213b0eda18f9459590c2c0d1db201d67f2f731c770e85d2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "qualification cumulative_before arithmetic chain",
+   "actual": [
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184
+   ],
+   "expected": [
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "qualification chain terminates at claim 188",
+   "actual": 188,
+   "expected": 188,
+   "ok": true,
+   "detail": "8 archives x 4 queries over base 156; == ActQualificationQueries"
+  },
+  {
+   "check": "scope_sha256 distinct per archive",
+   "actual": 8,
+   "expected": 8,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "RECOVERY351 inheritance_sha256 uniform",
+   "actual": 1,
+   "expected": 1,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "already_spent_queries uniform 12",
+   "actual": [
+    12
+   ],
+   "expected": [
+    12
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "NEURAL_EVENTS chunk/valid/sha/inference checks",
+   "actual": true,
+   "expected": true,
+   "ok": true,
+   "detail": "all query_returned lines: chunk len 16, valid all true, 64-hex observation sha, inference_s>0"
+  },
+  {
+   "check": "RECOVERY_NPZ members",
+   "actual": 480,
+   "expected": 480,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "temporal columns fully re-derived from arrays",
+   "actual": 40,
+   "expected": 40,
+   "ok": true,
+   "detail": "40/40 columns match on all 480 episodes"
+  },
+  {
+   "check": "npz member census (F3=24, Step4=12)",
+   "actual": {
+    "ensemble_split_20261010:24": 240,
+    "pool_confirmation_20261011:12": 240
+   },
+   "expected": {
+    "ensemble_split_20261010:24": 240,
+    "pool_confirmation_20261011:12": 240
+   },
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "npz dxy/yaw shape census",
+   "info": "shapes == saved_states per episode (len varies by episode); all <f8 C-order"
+  },
+  {
+   "check": "npz dxy/yaw dtype all <f8 C-order",
+   "actual": true,
+   "expected": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "npz dxy/yaw present in all 480",
+   "actual": 480,
+   "expected": 480,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "episode npz files",
+   "actual": 244,
+   "expected": 244,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "episode npy header census uniform",
+   "actual": 1,
+   "expected": 1,
+   "ok": true,
+   "detail": "{('|u1', (224, 224, 3), False): 732}"
+  },
+  {
+   "check": "all 244 npz parse cleanly",
+   "actual": 244,
+   "expected": 244,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol eval episodes 0/250",
+   "actual": [
+    12,
+    12
+   ],
+   "expected": [
+    12,
+    12
+   ],
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol promote gate false",
+   "actual": false,
+   "expected": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol paired_valid 12",
+   "actual": 12,
+   "expected": 12,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol legal_rate 1.0",
+   "actual": 1.0,
+   "expected": 1.0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol net_success_gain 0",
+   "actual": 0,
+   "expected": 0,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol step-250 eval controls",
+   "actual": {
+    "1000": 11,
+    "20": 1
+   },
+   "expected": {
+    "1000": 11,
+    "20": 1
+   },
+   "ok": true,
+   "detail": "the 20-control episode is the single success (early stop)"
+  },
+  {
+   "check": "smol step-250 successes == claim 1/12",
+   "actual": 1,
+   "expected": 1,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol step-0 successes == claim 1/12",
+   "actual": 1,
+   "expected": 1,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol validation step",
+   "actual": 250,
+   "expected": 250,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol validation rows == claim 126",
+   "actual": 126,
+   "expected": 126,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "smol BUDGET closed250 phase",
+   "actual": "closed250",
+   "expected": "closed250",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance digest SmolVLA promotion",
+   "actual": "b7386c71125fc19124d187dcba2e7cd4dc1c2963733b2cce149b5611cdec13b2",
+   "expected": "b7386c71125fc19124d187dcba2e7cd4dc1c2963733b2cce149b5611cdec13b2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance digest SmolVLA budget snapshot",
+   "actual": "5cd1d4493111e003ecb1e321b574af92ebf53e11b30e0b3839ccdf87a9e0a703",
+   "expected": "5cd1d4493111e003ecb1e321b574af92ebf53e11b30e0b3839ccdf87a9e0a703",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance digest SmolVLA validation step 0",
+   "actual": "7a3ab6ecdaeeaaa72dcd07a3d82d1ed0032965a90eaadd9a526c6d6edaff3e62",
+   "expected": "7a3ab6ecdaeeaaa72dcd07a3d82d1ed0032965a90eaadd9a526c6d6edaff3e62",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance digest SmolVLA validation step 250",
+   "actual": "becbe7ea8b67a19813beaa7031228c44c8dfefe6bc3db034aeea86e98b7e1033",
+   "expected": "becbe7ea8b67a19813beaa7031228c44c8dfefe6bc3db034aeea86e98b7e1033",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "SmolVLA base evaluations member dir resolves 12 files",
+   "actual": 12,
+   "expected": 12,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "SmolVLA base evaluations directory digest",
+   "info": "recorded digest 81116a78e9085096 \u2014 composition not evident; member files verified instead"
+  },
+  {
+   "check": "SmolVLA candidate evaluations member dir resolves 12 files",
+   "actual": 12,
+   "expected": 12,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "SmolVLA candidate evaluations directory digest",
+   "info": "recorded digest 6046b4e5579b38df \u2014 composition not evident; member files verified instead"
+  },
+  {
+   "check": "provenance digest SmolVLA terminal acceptance",
+   "actual": "32abb6a2e5fb62800b73f5994b689bc1dd2ef9092cbeac12642012a0a3c51099",
+   "expected": "32abb6a2e5fb62800b73f5994b689bc1dd2ef9092cbeac12642012a0a3c51099",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "provenance digest SmolVLA paired analysis",
+   "actual": "ba276e922e7246de8f15858cb759847da6367e5ced257f8269ddb927c2288fca",
+   "expected": "ba276e922e7246de8f15858cb759847da6367e5ced257f8269ddb927c2288fca",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "recovery351 docs inventory",
+   "actual": 295,
+   "expected": 295,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "recovery351 json parse rate",
+   "info": "223 json parsed; 65 distinct key shapes"
+  },
+  {
+   "check": "recovery351 docs semantics: scope binding via RECOVERY351.json",
+   "actual": true,
+   "expected": true,
+   "ok": true,
+   "detail": "inheritance_sha256 uniform + scope==budget scope (B)"
+  },
+  {
+   "check": "development_fresh.json",
+   "info": "keys=['contract_digest', 'outcomes', 'coverage']"
+  },
+  {
+   "check": "development_shared_cut.json",
+   "info": "keys=['outcomes', 'common_first_input_sha256', 'common_cut_physical_sha256']"
+  },
+  {
+   "check": "development_factor_pilot.json",
+   "info": "keys=['status', 'episodes', 'reading', 'behavior', 'actual_calls', 'committed_calls']"
+  },
+  {
+   "check": "development_local_pilot.json",
+   "info": "keys=['status', 'episodes', 'reading', 'behavior', 'actual_calls', 'committed_calls']"
+  },
+  {
+   "check": "diffusion_training_curve.csv",
+   "info": "200 rows, cols=['updates', 'seed', 'start', 'end', 'mean_loss', 'mean_lr']"
+  },
+  {
+   "check": "diffusion_behavior.csv",
+   "info": "1184 rows, cols=['updates', 'seed', 'reset', 'success', 'failure_category', 'position_ever', 'yaw_ever', 'min_dxy']"
+  },
+  {
+   "check": "diffusion_summary",
+   "info": "{\"schema\": \"doastra.diffusion_endpoint_analysis.v1\", \"scope\": \"Four new optimizer seeds, two separately trained final recipes; reused home development window only.\", \"comparable\": {\"code\": true, \"orde"
+  },
+  {
+   "check": "correction_prediction_provenance",
+   "info": "{\"predictions_sha256\": \"3d8abde43d51851080e0bd9f98da7c7d4ad908e4d2c60678377373e45eb4b1f7\", \"original_model_audit_sha256\": \"c32377f1098ff25c18a3e281faaaaff81407f5b7b0c5735d40bcecfbc9b32077\", \"helper_ev"
+  },
+  {
+   "check": "ledger no-revision accounting",
+   "info": "documented in AUDIT_RECEIPTS: 50 no-native-revision rows; 11 covered by batch-29 re-commits; 39 never-executed rows have no receipt by construction (registered but unexecuted \u2014 no evidence can exist)"
+  }
+ ]
+}

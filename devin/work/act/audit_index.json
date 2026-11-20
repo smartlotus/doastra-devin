@@ -130,23 +130,34 @@
    "not_recomputable": 2,
    "status": "PASS",
    "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
+  },
+  {
+   "id": "pkg12",
+   "claim_family": "cumulative flag sweep: EVENTS/NEURAL semantics, qualification chain, npz array re-derivation, SMOL_RUN internals, recovery351 docs, no-revision accounting",
+   "script": "devin/work/act/audit_flag_sweep.py",
+   "report": "devin/work/act/AUDIT_PKG12.md",
+   "json": "devin/work/act/audit_flag_sweep.json",
+   "checks": 86,
+   "not_recomputable": 7,
+   "status": "PASS",
+   "delivered_by": "devin-4e5e14f5aefe41fe92528a8b0de2a861"
   }
  ],
  "totals": {
-  "packages": 9,
-  "numeric_checks": 7041,
+  "packages": 10,
+  "numeric_checks": 7127,
   "failures": 0,
   "cosmetic_findings": 1,
-  "cumulative_not_recomputable": 39
+  "cumulative_not_recomputable": 7,
+  "flags_resolved": "19 of 39 recorded flag entries resolved across pkg10-pkg12 evidence rounds; remainder consolidated to 7 clone-limited flags"
  },
  "remaining_unaudited_scope": [
-  "manuscript prose numbers outside derived.json/tables (spot-checked only)",
-  "verify_manuscript.py provenance pass (134 unvendored receipts)",
-  "identity act_bytes CONTRACT source, SMOL_RUN internals, pi0 CHECKPOINT_INDEX",
-  "ACT historical counters: 48 no-revision COMMIT.json sources (39 uncovered rows + 11 batch-29 re-commits); receipt coverage now 345/384",
-  "table_loading.tex retained-model loading timings (MODEL_LOAD_EVENTS loaded-model sets verified; ms timings unrecorded)",
-  "bootstrap redraws (numpy), diffusion curve reduction, dev internals, figure pixels; npz-payload gap closed in pkg10",
-  "EVENTS.jsonl / NEURAL_EVENTS.jsonl / qualification per-event semantics (digests verified; FORMAL_TERMINAL members verified in pkg10)",
-  "ROOT_COLLECTION locator, RECOVERY351 referenced docs"
+  "table_loading.tex retained-model ms timings (not recorded in any vendored artifact)",
+  "bootstrap CI redraws (numpy draws not serialized)",
+  "figure pixel content / PyMuPDF page-count visual (rendered content not vendored)",
+  "manuscript prose numbers beyond derived.json/tables (no machine source)",
+  "npz columns with ambiguous semantics (partially decoded; *_new_entry_after_t0, minimum_threshold_gap_controls, yaw_after_first_position, position_after_first_yaw)",
+  "development-pool internals: 25-manifest registration, dev_fresh/shared_cut/diffusion reduction, correction_mae npz, ROOT_COLLECTION locator (not vendored)",
+  "39 never-executed ledger rows (registered but unexecuted — no receipt can exist; documented in pkg12, not a flag)"
  ]
 }

@@ -20,8 +20,21 @@
 | Papers-group claims sweep (this session) | `python3 -B devin/work/act/audit_sweep_claims.py` | 225 checks, 1 finding, 8 NOT_RECOMPUTABLE; see `AUDIT_SWEEP.md` |
 | ACT runtime archive receipts (this session) | `python3 -B devin/work/act/audit_receipts_claims.py` | PASS — 4,304 checks, 10 flags; see `AUDIT_RECEIPTS.md` |
 | NPZ payloads + terminal/meta content (this session) | `python3 -B devin/work/act/audit_npz_terminal.py` | PASS — 1,949 checks, 3 flags; see `AUDIT_NPZ.md` |
+| Portable verify_manuscript + RECOVERY_NPZ (this session) | `python3 -B devin/work/act/verify_manuscript_portable.py` + `audit_recovery_npz.py` | VERDICT PASS 214/214 + 24/24 PASS, 2 flags; see `AUDIT_PKG11.md` |
+| Cumulative flag sweep (this session) | `python3 -B devin/work/act/audit_flag_sweep.py` | PASS — 86 checks, 0 failures, 7 flags; see `AUDIT_PKG12.md` |
 
-## Deliverables this package (pkg10)
+## Deliverables this package (pkg12)
+
+- `devin/work/act/audit_flag_sweep.py` — flag-sweep audit (stdlib only, exit 0 = PASS).
+- `devin/work/act/audit_flag_sweep.json` — machine-readable output.
+- `devin/work/act/AUDIT_PKG12.md` — report + flag disposition.
+- `devin/work/act/AUDIT_INDEX.md` + `audit_index.json` — pkg12 row; remaining scope = 7 clone-limited flags.
+
+pkg12: 86 checks, 0 failures. EVENTS.jsonl decoded (counts = merged event-kind + resource tally; served_action == RESULT.steps; entered/returned balanced; native_reservation charged monotone). 8-archive qualification chain terminates at 188 == ActQualificationQueries; scope/inheritance/spent binding verified; NEURAL_EVENTS per-line checked (chunk 16, valid all-true, 64-hex obs sha, inference_s>0). All ~40 testable temporal_events columns re-derived exactly from vendored dxy/yaw arrays on 480/480 episodes (thresholds dxy<=15mm, |yaw|<=5deg). 244 episode npz parse, uniform uint8 224x224x3. SMOL_RUN internals verified (promote=false, paired 12, successes 1/12+1/12, validation 126 rows, closed250); all 6 SMOL_RUN provenance rows resolved (4 file digests exact; 2 dir members verified, digest composition not evident). ACCEPTANCE054 + ANALYSIS shas verified. recovery351 docs: 295 files, scope-bound. 39 no-revision rows documented as unexecutable-by-construction.
+
+Flag disposition: 19 of the 39 recorded flag entries resolved (pkg10–pkg12 evidence rounds); remainder consolidated to 7 clone-limited flags (table_loading ms timings, bootstrap draws, figure pixels, prose numbers, PyMuPDF visual, ambiguous npz columns, dev-pool internals/manifests/correction_mae/ROOT_COLLECTION).
+
+Prior package (pkg11), (pkg10) details below.
 
 - `devin/work/act/audit_npz_terminal.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
 - `devin/work/act/audit_npz_terminal.json` — machine-readable output.
@@ -50,6 +63,7 @@ Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized
 4. ~~pkg9: consume vendored act_055-062 evidence~~ — delivered (4,304 checks PASS). Receipt-level coverage now 345/384 ledger rows.
 5. ~~pkg10: consume NPZ.tar.gz + FORMAL_TERMINAL/BOOTSTRAP/MODEL_LOAD_EVENTS content audit~~ — delivered (1,949 checks PASS, 0 failures, 3 flags). npz gap closed; FORMAL_TERMINAL member-verified; loaded-model sets bound to episode models. Lane totals: 8 packages, 6,803 checks, 0 failures, 1 cosmetic finding, 37 cumulative flags. Remaining gaps (all clone-limited): 39 no-revision rows, 48 Windows-path COMMIT.json sources, SMOL_RUN internals, pi0 CHECKPOINT_INDEX, table_loading ms timings, dev/diffusion internals, ROOT_COLLECTION, RECOVERY351 docs.
 6. ~~pkg11: portable verify_manuscript + RECOVERY_NPZ + extras bundle~~ — delivered (238 checks, 0 failures, 2 flags). `verify_manuscript_portable.py`: staged tree + derived.json/Path indirection → the byte-identical verifier runs **VERDICT PASS, 214/214, rc 0**; all 134 Windows-path provenance receipts + 48 historical-counter sources resolve with zero content mismatches. `audit_recovery_npz.py`: 24/24 PASS — all 480 RECOVERY_NPZ members byte+sha-bound to EXTERNAL_INPUTS recovery pins and temporal_events rows; extras bundle (pi0 CHECKPOINT_INDEX, smol054 internals, recovery351 docs) inventoried. Lane totals: 9 packages + verifier run, 7,041 checks, 0 failures, 1 cosmetic finding, 39 cumulative flags.
+7. ~~pkg12: cumulative flag sweep~~ — delivered (86 checks, 0 failures). Flag disposition: 19/39 entries resolved; 7 clone-limited flags remain (see AUDIT_PKG12.md). Lane totals: 10 packages + verifier run, 7,127 checks, 0 failures, 1 cosmetic finding.
 
 ## Deliverables this package (pkg11)
 
