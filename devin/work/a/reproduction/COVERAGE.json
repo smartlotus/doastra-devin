@@ -1,7 +1,7 @@
 {
  "schema": "devin-a-coverage-v1",
  "generated_by": "devin/work/a (session devin-09dc039f462341178ef4976e373a5d0f)",
- "asserted_by": "devin/work/a/reproduce_a2_stats.py (156 checks, REPRODUCTION_PASS)",
+ "asserted_by": "devin/work/a/reproduce_a2_stats.py (156 checks) + devin/work/a/reproduce_a2_journals.py (30 checks, JOURNAL_REPRODUCTION_PASS over devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz)",
  "status_legend": {
   "REPRODUCED": "recomputed bit-exact or count-exact from vendored inputs and asserted",
   "PARTIALLY_REPRODUCED": "aggregate derivable from vendored inputs; per-item identity not vendored",
@@ -48,8 +48,8 @@
   {
    "claim": "cut_dispositions {ELIGIBLE:43, CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS:19, INVALID_INITIAL:2}",
    "source": "MECHANISM_RESULT",
-   "status": "PARTIALLY_REPRODUCED",
-   "detail": "ELIGIBLE=43 == complete-coverage proxy asserted; the 19/2 split needs per-head cut rows"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py cut dispositions reproduce + CUT_DISPOSITIONS.json per-head table"
   },
   {
    "claim": "per-arm normalized cells = 43/43/43",
@@ -85,14 +85,14 @@
   {
    "claim": "all_strata aligned_counts 12/24 = 42h/22r, 48 = 37h/20r",
    "source": "MECHANISM_RESULT",
-   "status": "NOT_VENDORED",
-   "detail": "needs per-head shared_controls_up_to_48"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata mechanism block identical"
   },
   {
    "claim": "short_before_six_pairs {SUCCESS/SUCCESS:1}",
    "source": "MECHANISM_RESULT",
-   "status": "PARTIALLY_REPRODUCED",
-   "detail": "count reproduced via identity; which pair is short needs per-head shared-control counts"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py SHORT_BEFORE_SIX_PAIRS.json: a2s-candidate-027/h6101 (4 shared controls, both comparators)"
   },
   {
    "claim": "roots_with_opposite_head_outcomes = 2 per comparator",
@@ -103,37 +103,38 @@
   {
    "claim": "equal_first_action_pose_or_hash_disagreements = 0",
    "source": "MECHANISM_RESULT",
-   "status": "NOT_VENDORED",
-   "detail": "needs journal first-action pose/hash fields"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata mechanism block identical"
   },
   {
    "claim": "equal_schedule_pair_count = 8, equal_schedule_divergences_up_to_48 = 0",
    "source": "MECHANISM_RESULT",
-   "status": "NOT_VENDORED",
-   "detail": "needs planned schedule data per matched pair"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata mechanism block identical"
   },
   {
    "claim": "six_control_median_max_command_gap_mm = 5.071664622844828",
    "source": "MECHANISM_RESULT",
-   "status": "NOT_VENDORED",
-   "detail": "needs per-pair delivered command gaps"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata mechanism block identical"
   },
   {
    "claim": "six_control_median_peak_pose_gap = [0.02085359, 0.01189009]",
    "source": "MECHANISM_RESULT",
-   "status": "NOT_VENDORED",
-   "detail": "needs per-control pose qpos rows"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata mechanism block identical"
   },
   {
    "claim": "end_of_block_median_pose_gap = [0.01544178, 0.01189009]",
    "source": "MECHANISM_RESULT",
-   "status": "NOT_VENDORED"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata mechanism block identical"
   },
   {
    "claim": "resolutions tables (eps in {0.25,1.0,2.0}, 7 sub-counts each)",
    "source": "MECHANISM_RESULT.all_strata+primary",
-   "status": "NOT_VENDORED",
-   "detail": "needs per-control pose gaps + shared-control counts"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py all_strata+primary+per-stratum mechanism blocks identical"
   },
   {
    "claim": "primary matched 35 heads / 18 roots per comparator",
@@ -162,7 +163,8 @@
   {
    "claim": "primary aligned_counts 12/24/48 + aligned['6'] provenance (which pair short)",
    "source": "MECHANISM_RESULT.primary",
-   "status": "NOT_VENDORED"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py primary mechanism block identical + SHORT_BEFORE_SIX_PAIRS.json"
   },
   {
    "claim": "strata matched tables, 6 primary strata x 2 comparators (matched, outcome_pairs, opposite heads)",
@@ -239,8 +241,8 @@
   {
    "claim": "strata label_support / cut_dispositions / branch_dispositions per stratum",
    "source": "FINAL_ANALYSIS.statistics.strata",
-   "status": "PARTIALLY_REPRODUCED",
-   "detail": "label_support (exact_root_labels, head_labels, opposite_head_signs) now asserted for all 8 strata; cut/branch disposition per-status splits still need cut rows"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_stats.py label_support (8 strata) + reproduce_a2_journals.py per-stratum cut/branch dispositions (16 checks)"
   },
   {
    "claim": "COST_REPORT counts (9 counters)",
@@ -257,14 +259,14 @@
   {
    "claim": "COST_REPORT active_seconds total 3794.8817776230007 + per-shard seconds",
    "source": "COST_REPORT",
-   "status": "NOT_VENDORED",
-   "detail": "per-shard active_seconds absent from vendored VERIFICATION budget"
+   "status": "PROVENANCE",
+   "asserted_by": "ACTIVE_SECONDS_LEDGER.json: BUDGET.json counts reconcile to COST_REPORT totals; per-shard registered values cited, journal head-op seconds (1809.17) emitted as derived lower bound; THROUGHPUT_RESULT.json member not in vendored PROCESS set"
   },
   {
    "claim": "archive byte integrity FULL_BYTE_SHA256_PASS (8 archives)",
    "source": "shard VERIFICATION.durable + COST_REPORT",
-   "status": "NOT_VENDORED",
-   "detail": "receipts mutually consistent; byte equality requires the archives themselves"
+   "status": "PROVENANCE",
+   "asserted_by": "BYTE_RECEIPT_NOTE.json cites devin/work/r0/DRIVE_A2_READBACK.json on codex/devin-r0 (verified by R0 at download; not independently recomputable offline)"
   },
   {
    "claim": "pose_diagnostics: branches_with_controls 129",
@@ -276,7 +278,8 @@
   {
    "claim": "pose_diagnostics band counts 73/67/52 + native_flag_disagreements 2",
    "source": "FINAL_ANALYSIS.pose_diagnostics",
-   "status": "NOT_VENDORED"
+   "status": "REPRODUCED",
+   "asserted_by": "reproduce_a2_journals.py pose_diagnostics reproduce (pose_endpoints over 129 journals)"
   },
   {
    "claim": "clustered_unit, no_new_native_controls_queries_or_updates, independent_unit, interval_kind",
@@ -309,42 +312,34 @@
    "asserted_by": "no replay/training flags"
   }
  ],
- "missing_inputs": [
-  {
-   "claim": "identity of the 63 non-normalized branch cells + the 21 uncovered heads' cut statuses (19 CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS vs 2 INVALID_INITIAL) + per-stratum cut/branch dispositions",
-   "needed_artifact": "per-head cut disposition table (root_id, head -> cut status) or the raw cut journals",
-   "where_it_lives": "s01-s08 Drive archives, file_ids in each shard VERIFICATION.durable; a small derived table suffices",
-   "why": "vendored journals carry only the 129 normalized rows; the 19/2 split and stratum attribution cannot be recomputed, only their aggregate"
-  },
-  {
-   "claim": "short_before_six pair identity + all_strata/primary aligned_counts at horizons 12/24/48",
-   "needed_artifact": "per-head shared_controls_up_to_48 counts (or raw shared-control rows)",
-   "where_it_lives": "s01-s08 archive journals",
-   "why": "only the 1-control match is derivable; later horizons need per-head control counts"
-  },
-  {
-   "claim": "command/pose gap medians, equal_schedule + equal_first_action counts, resolutions tables, and the sustained-divergence prospective-signal baseline",
-   "needed_artifact": "per-pair delivered_command_gaps_mm + per-control pose qpos block-gap table",
-   "where_it_lives": "s01-s08 archive journals or a derived per-head block-gap table",
-   "why": "every gap statistic needs per-control journal data not vendored"
-  },
-  {
-   "claim": "COST_REPORT active_seconds (total + per-shard)",
-   "needed_artifact": "per-shard active_seconds ledger entries",
-   "where_it_lives": "archive budgets or a derived ledger",
-   "why": "VERIFICATION budget carries counts/binding only, no seconds"
-  },
-  {
-   "claim": "FULL_BYTE_SHA256_PASS archive byte equality",
-   "needed_artifact": "the eight .tar.gz archives",
-   "where_it_lives": "Drive file_ids recorded in VERIFICATION.durable",
-   "why": "offline work verifies receipt consistency only, never bytes"
-  },
-  {
-   "claim": "pose_diagnostics band counts (73 first-position, 67 first-yaw, 52 simultaneous) + 2 native flag disagreements",
-   "needed_artifact": "per-branch first-position/yaw band flags + native cached site/body fields",
-   "where_it_lives": "s01-s08 archive journals",
-   "why": "post-step qpos projection rows are not vendored"
-  }
- ]
+ "missing_inputs_resolved_pkg8": {
+  "evidence": "devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz sha256:675f9b81bd8c3d3d69b189cb5b191e863ad48b71a265ae831d76453ea0905ecb (vendored by R0 on codex/devin-r0)",
+  "resolved": [
+   {
+    "claim": "identity of the 63 non-normalized branch cells + the 21 uncovered heads' cut statuses (19 CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS vs 2 INVALID_INITIAL) + per-stratum cut/branch dispositions",
+    "resolution": "REPRODUCED by reproduce_a2_journals.py"
+   },
+   {
+    "claim": "short_before_six pair identity + all_strata/primary aligned_counts at horizons 12/24/48",
+    "resolution": "REPRODUCED by reproduce_a2_journals.py"
+   },
+   {
+    "claim": "command/pose gap medians, equal_schedule + equal_first_action counts, resolutions tables, and the sustained-divergence prospective-signal baseline",
+    "resolution": "REPRODUCED by reproduce_a2_journals.py"
+   },
+   {
+    "claim": "pose_diagnostics band counts (73 first-position, 67 first-yaw, 52 simultaneous) + 2 native flag disagreements",
+    "resolution": "REPRODUCED by reproduce_a2_journals.py"
+   },
+   {
+    "claim": "COST_REPORT active_seconds (total + per-shard)",
+    "resolution": "PROVENANCE \u2014 BUDGET ledger + journal head-op seconds emitted; THROUGHPUT_RESULT.json member not vendored"
+   },
+   {
+    "claim": "FULL_BYTE_SHA256_PASS archive byte equality",
+    "resolution": "PROVENANCE \u2014 cites devin/work/r0/DRIVE_A2_READBACK.json on codex/devin-r0"
+   }
+  ]
+ },
+ "missing_inputs": []
 }

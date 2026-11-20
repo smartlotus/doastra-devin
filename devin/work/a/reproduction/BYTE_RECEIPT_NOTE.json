@@ -1,0 +1,6 @@
+{
+ "claim": "FULL_BYTE_SHA256_PASS for the eight A2 shard archives",
+ "receipt": "devin/work/r0/DRIVE_A2_READBACK.json on branch codex/devin-r0",
+ "note": "Archive bytes were verified by R0 at download time against DRIVE_INDEX; the outer archive members (INPUTS.json/THROUGHPUT_RESULT.json/PROCESS_MANIFEST.json) are not vendored, so byte-level verification is PROVENANCE-verified, not independently recomputable in this lane.",
+ "in_lane_evidence": "devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz"
+}

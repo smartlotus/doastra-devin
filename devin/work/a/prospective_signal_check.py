@@ -39,9 +39,14 @@ def classify(rec):
     """Return divergence class for one matched head record."""
     if rec["shared_controls_up_to_48"] < MIN_SHARED:
         return "excluded_short"
-    n = min(len(rec["poses_first"]), len(rec["poses_new"]))
-    gaps = [max(gap(rec["poses_first"][i], rec["poses_new"][i]))
-            for i in range(min(n, rec["shared_controls_up_to_48"]))]
+    if "gaps" in rec:
+        # Real-data path: precomputed [mm xy, |deg yaw|] per shared control
+        # in the frozen diagnostic's gap() convention.
+        gaps = [max(g) for g in rec["gaps"][:rec["shared_controls_up_to_48"]]]
+    else:
+        n = min(len(rec["poses_first"]), len(rec["poses_new"]))
+        gaps = [max(gap(rec["poses_first"][i], rec["poses_new"][i]))
+                for i in range(min(n, rec["shared_controls_up_to_48"]))]
     peak6 = max(gaps[:DIVERGENCE_WINDOW])
     if peak6 <= EPS:
         return "non_divergent"
@@ -175,10 +180,10 @@ def run_journals(path):
     p = Path(path)
     if not p.exists():
         print("INPUT_REQUIRED: per-head shared-control pose journals are not vendored.")
-        print("Needed artifact: per-head poses_first/poses_new + shared_controls_up_to_48")
-        print("(missing-input manifest item 3 in reproduction/COVERAGE.json).")
+        print("Produce them with reproduce_a2_journals.py -> reproduction/A2S_SIGNAL_JOURNALS.json")
         return 3
-    records = json.loads(p.read_text())
+    payload = json.loads(p.read_text())
+    records = payload["records"] if isinstance(payload, dict) else payload
     report = analyze(records)
     report["envelope_sustained_minus_transient"] = bootstrap_class_contrast(records)
     print(json.dumps(report, indent=1))

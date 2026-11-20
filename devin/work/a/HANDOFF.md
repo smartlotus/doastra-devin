@@ -1,4 +1,4 @@
-# Lane A handoff — package 7: coverage sweep (all-8-strata derivation)
+# Lane A handoff — package 8: full journal reproduction (all missing inputs closed)
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -77,6 +77,25 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 - Additional claims closed: all_strata aligned[6] identity (43−1=42), observed_normalized_cuts 64 accounting, statistics metadata, pose_diagnostics branches_with_controls, no-replay/no-training flags.
 - Coverage upgraded: **34 REPRODUCED / 3 PARTIALLY / 11 NOT_VENDORED / 2 PROVENANCE**. Everything derivable from vendored evidence is now asserted; all remaining gaps trace to raw journal rows or archive bytes (Drive — R0's path).
 
+## Package 8 — raw journal reproduction (R0-vendored EVIDENCE.tar.gz)
+
+R0 vendored `devin/evidence/a_runtime/a2s_journals/EVIDENCE.tar.gz` (36.4MB, sha256 `675f9b81…5ecb`) — the PROCESS.tar.gz members of all 8 closed shards. `reproduce_a2_journals.py` streams it once, rebuilds the diagnostic's exact findings pipeline through the *frozen* functions (`a2_commitment_diagnostic.compare/summarize`, `scoped_pilot_analysis.pose_endpoints`), and asserts identity with every registered mechanism block — **30/30 checks PASS** (`reproduction/JOURNAL_RESULT.json`).
+
+All six missing-inputs closed:
+
+| Item | Result |
+|---|---|
+| 1. cut dispositions | per-head table `CUT_DISPOSITIONS.json` (64 heads); 43 ELIGIBLE / 19 CAPTURE_ORIGINAL_NATIVE_FULL_SUCCESS / 2 INVALID_INITIAL; per-stratum cut+branch dispositions asserted vs FINAL_ANALYSIS strata; 63 non-normalized cell identities enumerated |
+| 2. shared-control counts | aligned_counts at 12/24/48 reproduced; short pair identified: `a2s-candidate-027/h6101` (4 shared controls, SUCCESS/SUCCESS, both comparators) → `SHORT_BEFORE_SIX_PAIRS.json` |
+| 3. gap tables | all_strata/primary/per-stratum mechanism blocks byte-identical: 5.0717mm median command gap, pose medians, equal_schedule 8 / divergences 0, equal_first_action 0, resolutions 3ε×7 counts |
+| 4. active_seconds | `ACTIVE_SECONDS_LEDGER.json`: per-shard BUDGET.json counts reconcile to COST_REPORT; journal head-op seconds 1809.17s emitted as derived lower bound; registered per-shard values are PROVENANCE (THROUGHPUT_RESULT.json member not vendored) |
+| 5. byte integrity | PROVENANCE — cites `devin/work/r0/DRIVE_A2_READBACK.json` on `codex/devin-r0` (`BYTE_RECEIPT_NOTE.json`); not independently recomputable offline |
+| 6. pose bands | `pose_diagnostics` fully reproduced: 129 branches, bands 73/67/52, 2 native-flag disagreements |
+
+**Coverage final: 46 REPRODUCED / 4 PROVENANCE / 0 NOT_VENDORED / 0 PARTIALLY** (`COVERAGE.md` + `reproduction/COVERAGE.json`).
+
+**Prospective scaffold real-data path now live:** `prospective_signal_check.py --journals reproduction/A2S_SIGNAL_JOURNALS.json` (derived table of 43 FIRST-vs-NEW matched heads: shared counts, per-control [mm,deg] gaps, statuses, stratum/split/primary). Executes the pre-registered spec on real A2 data: classes {non_divergent 31, transient 7, sustained 4, excluded_short 1} — matching the registered baseline (11 divergent, 7 transient, 4 sustained); sustained-vs-transient contrast 0.25 vs −0.143, bootstrap envelope over root-clustered draws n=4998 [0.0, 0.9].
+
 ## Prospective falsifiable signal (distinct follow-up mechanism)
 
 **Mechanism:** residual-sequence commitment — the new prefix's post-first-action lanes carry outcome value beyond the replaced first action (H1 vs H2 in `a-line.md`). The diagnostic shows FIRST-vs-NEW delivered poses stay close over the shared first 6 controls (median peak gap 20.9 mm xy / 11.9° yaw, vs OLD-vs-NEW 319.3 mm / 263.8°) yet NEW still beats FIRST on 6 and loses on 3 of 43 matched heads; divergence that later develops must mediate that difference.
@@ -94,4 +113,4 @@ Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (all
 - Checks: `continuation_check.py --lane a --verify-evidence` PASS; reproduction PASS (all assertions incl. bit-exact bootstrap: `empty_conditional_draws_by_primary_stratum = [0,20,0,314,28,1551]` identical).
 - Compute: none requested; stdlib JSON reads only. Cumulative experimental cost: 0.
 - Remote verification: `git ls-remote origin refs/heads/codex/devin-a` matches pushed tip.
-- Queue (R0, continuous): pkg5 seal the prospective signal as a versioned pre-registration spec (`PROSPECTIVE_SIGNAL.md` + json twin); pkg6 offline scaffold for the sustained-divergence test on synthetic fixtures; pkg7+ extend reproduction coverage to remaining derivable claims. R0 owns the Drive-owner path; do not request artifacts.
+- Queue (R0, continuous): pkg5 ✓ signal spec sealed; pkg6 ✓ scaffold + fixtures; pkg7 ✓ coverage sweep; pkg8 ✓ full journal reproduction (this package). Reproduction coverage is exhausted — every derivable A2 claim is asserted. Next: await R0 direction; candidates: seal the real-data signal result as registered baseline confirmation, or consolidate.
