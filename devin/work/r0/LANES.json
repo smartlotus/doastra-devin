@@ -8,21 +8,21 @@
    "session_id": "92ec94674119467aba5aaf2220382ff3",
    "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
    "mode": "normal",
-   "status": "all 23 DRIVE_INDEX objects pulled byte-verified; vendored: root_03 ARCHIVE, a2s journals, native/process inputs, act_cli 9-part xz; teacher weights held off-repo; Drive permanence via DOASTRA_DRIVE_OAUTH_BUNDLE (save pending)"
+   "status": "INVENTORY fixed for manuscript.tex drift (B finding); all lanes redispatched on new vendored evidence"
   },
   "a": {
    "branch": "codex/devin-a",
    "session_id": "09dc039f462341178ef4976e373a5d0f",
    "session_url": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f",
    "mode": "lite",
-   "status": "pkg8 verified @344661f: 30/30 JOURNAL_REPRODUCTION_PASS independently rerun; coverage final 46 REPRODUCED/4 PROVENANCE/0 NOT_VENDORED. COMPLETE"
+   "status": "pkg9 verified @d6f6f0d: 16/16 inputs reproduction; coverage 51 REPRODUCED/4 PROVENANCE/0 gaps"
   },
   "b": {
    "branch": "codex/devin-b",
    "session_id": "b2ffedfc2ddb40478e64bd80a1231543",
    "session_url": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
    "mode": "lite",
-   "status": "pkg10+11 verified @67faf8f: consistency sweep binds vendored root_03 audit (sha-identical), 0 conflicts; feasibility-004..008 genuinely unopened; ALL CHECKS PASS. idle"
+   "status": "pkg12+13 verified @354525f: whole-evidence gate PASS 856 entries; found manuscript.tex INVENTORY drift -> R0 fixed; a-runtime sweep 0 conflicts. idle"
   },
   "act": {
    "branch": "codex/devin-act",
