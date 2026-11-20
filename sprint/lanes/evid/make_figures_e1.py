@@ -251,6 +251,12 @@ def main():
     rows = [r for r in load() if r["stage"] in STAGES]
     report = {"pack_sha256": PACK_SHA256, "stages": list(STAGES),
               "criterion": "legacy first-hit; hit_home from terminal pose",
+              "cost": {"colab_units_used": 0, "gpu_hours": 0, "wall_hours": 0.01},
+              "deviations": [
+                  "fig_c slope pools all target magnitudes 10-52 mm; the precheck reports per-magnitude values",
+                  "52 mm group included in fig_c scatter (n=20/policy) but not in fig_a/fig_b (brief axis is 0/10/20/40)",
+                  "one valid=false target episode per policy excluded as in the precheck, giving n=559 in fig_c",
+              ],
               "fig_a": [], "fig_b": [], "fig_c": [], "fig_s": []}
     fig_a(rows, report)
     fig_b(rows, report)
