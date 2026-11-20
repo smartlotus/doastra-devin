@@ -123,6 +123,10 @@ AUDIT_LEDGER.json gains `deliveries_20261120`. Note: the delivery file_ids are t
 
 Integrity gate hardened for the new INVENTORY revision on r0 @ d75eec2 (evidence-relative paths, scalar group_bytes, dict split_blobs with basename/count part lists) — full PASS now, including the previously-drifted manuscript.tex (fixed on r0) and both split blobs. Test suite: 49 assertions ALL PASS.
 
+## Package 16: root_03 lease correction re-derived
+
+`devin/work/b/root_03/produce_lease_correction.py` + `LEASE_CORRECTION.json`: paid_lease_seconds = WORKER_OPENED.processing_stop_epoch (1795152888.2906876) − GUARD_DISPATCH.epoch (1795148773.2072437) = **4115.0834439 ≤ 4320** ✓; active_worker_seconds = ARCHIVE.tar TERMINAL.elapsed_seconds = **1933.9460437 ≤ 4080** ✓. Evidencing receipts: `root_03/guard/GUARD_DISPATCH.json`, `root_03/WORKER_OPENED.json`, `root_03/ARCHIVE.tar#TERMINAL.json` (shas in the report). Values agree with the vendored audit exactly — **no ledger correction required**. Test suite: 51 assertions ALL PASS.
+
 ## Next decisive question
 
 ~~root_03 audit~~ — answered in pkg9 (CONDITIONAL_ROOT_INDEPENDENTLY_AUDITED). Next: with all 3 completed roots audited (24/64), do the remaining 5 roots (feasibility-004..008) still have budget headroom under the 8-root lease total (34,560 s) and what is their unopened-cell readiness? Receipt needed: the operator's go/no-go and any further vendored archives; exact files: none outstanding on this lane.

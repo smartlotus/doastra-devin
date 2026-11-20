@@ -328,6 +328,12 @@ def main():
             cwd=REPO_ROOT, check=False)
         expect(proc.returncode == 0 and '"pass": true' in proc.stdout,
                "ab_b_local_20261110: 383 members verified, no conflicts")
+        lease = REPO_ROOT / "devin/work/b/root_03/produce_lease_correction.py"
+        proc = subprocess.run([runner, str(lease)],
+                              capture_output=True, text=True,
+                              cwd=REPO_ROOT, check=False)
+        expect(proc.returncode == 0 and '"pass": true' in proc.stdout,
+               "root_03 lease re-derived from receipts, caps hold")
 
     print("ALL COMPARATOR CHECKS PASS")
     return 0

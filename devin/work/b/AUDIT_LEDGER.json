@@ -163,5 +163,13 @@
    "top_level_artifacts": 129,
    "unopened_roots_with_evidence": []
   }
+ },
+ "root_03_lease": {
+  "note": "lease bounds re-derived from vendored receipts (produce_lease_correction.py); paid_lease_seconds=4115.0834439<=4320, active_worker_seconds=1933.9460437<=4080; agrees with vendored audit exactly \u2014 no correction required",
+  "receipts": [
+   "devin/evidence/b_runtime/root_03/guard/GUARD_DISPATCH.json",
+   "devin/evidence/b_runtime/root_03/WORKER_OPENED.json",
+   "devin/evidence/b_runtime/root_03/ARCHIVE.tar#TERMINAL.json"
+  ]
  }
 }
