@@ -1,0 +1,45 @@
+# DoAstra B lane handoff — package 1
+
+- Session: `devin-b2ffedfc2ddb40478e64bd80a1231543` — https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543
+- Branch: `codex/devin-b` (write scope: `devin/work/b/` only)
+- Source SHA: branched at verified main `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
+- Authority: offline development and read-only reconciliation only. No replay, new root, lease, checkpoint, release, or worker control. Issued STOPs and sealed validation/confirmation preserved.
+
+## Rules applied
+
+AGENTS.md, .ops/PROJECT.md, .ops/PROTOCOL.md: one writer per run; lane owns `devin/work/b/`; push only `codex/devin-b`; verify remote SHA; record this handoff. doastra-research + science-first, project-map, runtime-capabilities: evidence over narrative, bounded package, checkpoints only via scoped git push. doastra-scientific-discovery + b-line: evidence ranks above summaries; report denominators and missingness; keep sealed cohorts sealed. cloud-direct-write and doastra-colab lifecycle (read for observation): full-byte readback identity, frozen lease/active/closeout budgets, UNKNOWN on unverifiable live state; CONTINUATION.md: original owner `coordinator/codex-b-resume-20261117` retains the live job, STOP and next root.
+
+## Checks executed (Python 3.11 via `uv python find 3.11`)
+
+- `python3 devin/continuation_check.py --lane b --verify-evidence` → PASS (groups b, recovery).
+- `python3 -B scripts/devin/check_bundle.py` → PASS (7 tests, cpu_core_smoke PASS).
+- `python3 devin/work/b/test_comparator.py` → ALL PASS (14 assertions).
+
+## Package: read-only root comparator
+
+`devin/work/b/compare_root.py` compares a packaged root evidence directory against frozen `CONDITIONAL_PLAN_001.json`: exactly 8 head-by-arm rows (seeds 954111001/954111002 × arms original, fixed_sibling, random_sibling, fixed_reflected); 1,000-control absolute horizon per row; per-root caps (controls ≤ 8,000, physics_steps ≤ 400,000, fte/native_policy_queries ≤ 1,342, resets ≤ 8, teacher/optimizer = 0); audit counts = summed row charges = acceptance terminal counts; archive file_id/bytes/sha256 identical across audit and ARCHIVE_ACCEPTANCE with `FULL_BYTE_SHA256_PASS`; release `RELEASE_CONFIRMED` with matching endpoint and notebook UUID; paid lease ≤ contract lease, active ≤ 4,080 s; root bound to the sealed prospective roster. Read-only; no provider calls.
+
+### Results on packaged accepted audited roots
+
+| Root | Rows | Missing/dup | Horizon | Budgets | Archive/receipt identity | Release |
+|---|---|---|---|---|---|---|
+| root_01_transport_02 (feasibility-001) | 8/8 | none | all ≤ 1,000 | within caps; counts reconcile | matched, `FULL_BYTE_SHA256_PASS` | `RELEASE_CONFIRMED`, paid 1,952.9 ≤ 4,250 lease |
+| root_02 (feasibility-002) | 8/8 | none | all ≤ 1,000 | within caps; counts reconcile | matched, `FULL_BYTE_SHA256_PASS` | `RELEASE_CONFIRMED`, paid 641.4 ≤ 4,320 lease |
+
+Tamper cases (temp-dir copies) correctly surface a missing row, a duplicate row, and a horizon breach. Full report: `devin/work/b/comparison_root_02.json`.
+
+### root_03 live status: UNKNOWN
+
+Original-owner endpoint and live STOP are unreachable from this VM (no `colab` CLI or credentials; owner is a Windows/Colab runtime). Per CONTINUATION.md the snapshot is the offline basis: `ROOT_03_CLOSEOUT_OBSERVATION.json` records terminal `COLAB_CONDITIONAL_ROOT_COMPLETE`, archive `1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK` 2,119,680 bytes with `FULL_BYTE_SHA256_PASS`, guard closeout 2026-11-20T04:59:55Z, `RELEASE_CONFIRMED`, `automatic_replay: false` — but `root_03_independent_audit: NOT_OBSERVED`; only 16/64 rows are independently audited at handoff. Comparator returns `AUDIT_NOT_OBSERVED` (exit 3) for root_03: out of scope until its audit is packaged.
+
+## Scope limitations
+
+Comparator sees packaged compact receipts only; archive bytes remain in private Drive. It cannot judge unaudited roots, sealed cohorts (32 validation + 128 confirmation roots), or live worker state. Row `SUCCESS` means the frozen cell executed within budgets — not a rescue/harm/net-effect claim; the 50 G03/G04 reconstructions stay conditional vetoes, original states unresolved; both ACT UNKNOWNs reserved.
+
+## Remaining work / next bounded action
+
+Extend the comparator to the root_03 independent audit once the original owner publishes it, and to each later audited root; keep per-root and cumulative (64-cell) denominators. Any actual handoff candidate returns to R0 / the original B owner — none taken here.
+
+## Next decisive question
+
+Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.
