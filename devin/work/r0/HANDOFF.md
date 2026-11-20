@@ -21,10 +21,11 @@ python3.11 -B -m unittest devin.tests.test_r0_reentry devin.tests.test_r0_schedu
 python3.11 devin/reentry_check.py --lane r0
 ```
 
-## Remaining work / next bounded action
+## Coordination state (2026-11-20)
 
-- A, B and ACT lanes are unassigned; each needs its own named session and `codex/devin-<lane>` branch per `devin/FIRST_MESSAGES.md`.
-- Drive metadata readback still needs a scoped `DOASTRA_DRIVE_READ_ACCESS_TOKEN` (drive.metadata.readonly) or per-object sharing to this account — not yet authorized.
+- `main` advanced to `6fb1dc2` (recovery archive + B root-3 closeout bound). Lanes a/b/act assigned to three lite sessions — see `LANES.json`; each runs its FIRST_MESSAGES first package.
+- `reentry_check.py` on this checkout correctly surfaces `STALE_EVIDENCE_INVENTORY` vs new `main` — the tool works on real drift, not only fixtures.
+- Drive metadata readback still needs a scoped `DOASTRA_DRIVE_READ_ACCESS_TOKEN` (drive.metadata.readonly) or per-object sharing to this account — requested from operator.
 - Live B run control remains with the original owner; no delegation received.
 
 Cost: offline development only; zero provider compute.

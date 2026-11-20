@@ -1,0 +1,12 @@
+{
+  "schema": "doastra-devin-r0-lane-registry-v1",
+  "coordinator_session": "devin-92ec94674119467aba5aaf2220382ff3",
+  "verified_base_sha": "6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad",
+  "lanes": {
+    "r0":  {"branch": "codex/devin-r0",  "session_id": "92ec94674119467aba5aaf2220382ff3", "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3", "mode": "normal", "status": "package1-pushed@55a08eb524cfe62730acfb11d5d044cd9b728a79"},
+    "a":   {"branch": "codex/devin-a",   "session_id": "944ce120985841cda78a65104f9f8879", "session_url": "https://app.devin.ai/sessions/944ce120985841cda78a65104f9f8879", "mode": "lite", "status": "package1-assigned"},
+    "b":   {"branch": "codex/devin-b",   "session_id": "09936721c67746478d8526009eb9cdb7", "session_url": "https://app.devin.ai/sessions/09936721c67746478d8526009eb9cdb7", "mode": "lite", "status": "package1-assigned"},
+    "act": {"branch": "codex/devin-act", "session_id": "2c6a7da21aa34f1fb7c152e56d6765f2", "session_url": "https://app.devin.ai/sessions/2c6a7da21aa34f1fb7c152e56d6765f2", "mode": "lite", "status": "package1-assigned"}
+  },
+  "notes": "Lanes a/b/act branched from verified main 6fb1dc2 (Bind verified private recovery archive and B closeout). codex/devin-r0 branched from ca11bd3; no history rewrite per protocol."
+}
