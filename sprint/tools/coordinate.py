@@ -3,10 +3,11 @@
     python3 -B sprint/tools/coordinate.py --pr 13 [--dry-run]
 
 Reads the delivery from the pull-request head without executing it, runs the acceptance tool,
-then comments, merges, dispatches the next packages, opens needs-human issues and commits
-sprint/state.json and sprint/STATUS.md to main. `decide` is pure and unit-tested; `main` is I/O.
+then claims the step by updating sprint/state.json on main, and only then comments, merges,
+dispatches the next packages and opens needs-human issues. Safe to run from several places. `decide` is pure and unit-tested; `main` is I/O.
 """
 import argparse
+import base64
 import datetime
 import json
 import os
@@ -150,6 +151,36 @@ def sh(*cmd, check=True):
     return subprocess.run(cmd, cwd=ROOT, check=check, capture_output=True, text=True)
 
 
+def remote_file(repo, path):
+    """Current text and blob id of a file on main."""
+    data = json.loads(sh("gh", "api", f"repos/{repo}/contents/{path}?ref=main").stdout)
+    return base64.b64decode(data["content"]).decode(), data["sha"]
+
+
+def put_file(repo, path, text, message, blob):
+    """Write a file on main only if it still has blob id `blob` (compare-and-swap)."""
+    content = base64.b64encode(text.encode()).decode()
+    return sh("gh", "api", "-X", "PUT", f"repos/{repo}/contents/{path}", "-f", f"message={message}",
+              "-f", f"content={content}", "-f", "branch=main", "-f", f"sha={blob}", check=False).returncode == 0
+
+
+def rollback(fresh, before, after, package_id, pipeline, units):
+    """Withdraw an acceptance whose merge failed, keeping unrelated updates in `fresh`."""
+    package = {p["id"]: p for p in pipeline["packages"]}[package_id]
+    lane, executor = package["lane"], package.get("executor", package["lane"])
+    if package_id in fresh.get("accepted", []):
+        fresh["accepted"].remove(package_id)
+    fresh.get("last_verdict", {}).pop(package_id, None)
+    for dispatched in set(after.get("in_flight", {})) - set(before.get("in_flight", {})):
+        fresh.get("in_flight", {}).pop(dispatched, None)
+        fresh.get("pending_dispatch", {}).pop(dispatched, None)
+    fresh.setdefault("in_flight", {})[package_id] = executor
+    used = fresh.get("colab", {}).get("used", {})
+    if lane in used:
+        used[lane] = round(used[lane] - float(units or 0), 3)
+    return fresh
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--pr", required=True, type=int)
@@ -175,38 +206,44 @@ def main():
     except Exception:  # noqa: BLE001 - a missing cost is already a failed check
         pass
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    state = json.loads((ROOT / "sprint/state.json").read_text())
     pr = {"number": args.pr, "package": match.group(1), "sha": info["headRefOid"]}
-    new_state, actions = decide(state, pipeline, pr, result, units, now)
-    print(json.dumps({"verdict": result["verdict"], "gate": result.get("gate"), "actions": actions},
-                     ensure_ascii=False, indent=1))
-    if args.dry_run or (not actions and new_state == state):
-        return
+    # Claim first: the state file on main is updated with a compare-and-swap on its blob id, so
+    # when several runners see the same delivery exactly one of them goes on to act.
+    for _ in range(5):
+        text, blob = remote_file(repo, "sprint/state.json")
+        state = json.loads(text)
+        new_state, actions = decide(state, pipeline, pr, result, units, now)
+        print(json.dumps({"verdict": result["verdict"], "gate": result.get("gate"), "actions": actions},
+                         ensure_ascii=False, indent=1))
+        if args.dry_run or (not actions and new_state == state):
+            return
+        new_state["updated_utc"] = now
+        message = f"coordinator: {pr['package']} {result['verdict']}"
+        if put_file(repo, "sprint/state.json", json.dumps(new_state, ensure_ascii=False, indent=1) + "\n", message, blob):
+            break
+    else:
+        raise SystemExit("could not claim the sprint state on main")
+    put_file(repo, "sprint/STATUS.md", status_markdown(new_state, pipeline), message,
+             remote_file(repo, "sprint/STATUS.md")[1])
     owner = repo.split("/")[0]
     for action in actions:
         if action["type"] == "comment":
             sh("gh", "pr", "comment", str(action["pr"]), "--repo", repo, "--body", action["body"])
-        elif action["type"] == "merge":
-            merged = sh("gh", "pr", "merge", str(action["pr"]), "--repo", repo, "--merge", check=False)
-            if merged.returncode:
-                sh("gh", "pr", "comment", str(action["pr"]), "--repo", repo, "--body",
-                   "[COORDINATOR] 合入失败（多半是与 `main` 冲突）。请把最新 `main` 合并进分支后重新推送。\n\n```\n"
-                   + merged.stderr[-600:] + "\n```")
-                raise SystemExit("merge failed; state not updated")
         elif action["type"] == "issue":
             sh("gh", "issue", "create", "--repo", repo, "--title", action["title"], "--body", action["body"],
                "--assignee", owner)
-    new_state["updated_utc"] = now
-    for attempt in range(3):
-        sh("git", "pull", "--no-rebase", "--no-edit", "origin", "main")
-        (ROOT / "sprint/state.json").write_text(json.dumps(new_state, ensure_ascii=False, indent=1) + "\n")
-        (ROOT / "sprint/STATUS.md").write_text(status_markdown(new_state, pipeline))
-        sh("git", "add", "sprint/state.json", "sprint/STATUS.md")
-        sh("git", "-c", "user.name=sprint-coordinator", "-c", "user.email=sprint-coordinator@users.noreply.github.com",
-           "commit", "-m", f"coordinator: {pr['package']} {result['verdict']}", check=False)
-        if sh("git", "push", "origin", "HEAD:main", check=False).returncode == 0:
-            return
-    raise SystemExit("could not push sprint state to main")
+        elif action["type"] == "merge":
+            merged = sh("gh", "pr", "merge", str(action["pr"]), "--repo", repo, "--merge", check=False)
+            if merged.returncode and json.loads(sh("gh", "pr", "view", str(action["pr"]), "--repo", repo,
+                                                   "--json", "state").stdout)["state"] != "MERGED":
+                fresh, blob = remote_file(repo, "sprint/state.json")
+                undone = rollback(json.loads(fresh), state, new_state, pr["package"], pipeline, units)
+                put_file(repo, "sprint/state.json", json.dumps(undone, ensure_ascii=False, indent=1) + "\n",
+                         f"coordinator: {pr['package']} merge failed, acceptance withdrawn", blob)
+                sh("gh", "pr", "comment", str(action["pr"]), "--repo", repo, "--body",
+                   "[COORDINATOR] 合入失败，验收已撤回（多半是与 `main` 冲突）。请把最新 `main` 合并进分支后重新推送，"
+                   "会重新验收。\n\n```\n" + merged.stderr[-600:] + "\n```")
+                raise SystemExit("merge failed; acceptance withdrawn")
 
 
 if __name__ == "__main__":
