@@ -17,8 +17,9 @@ claims whose inputs the portable clone does not vendor.
 | pkg5 | SmolVLA pilot + pi0 comparison line (derived.json, identity_table.py, tables/*.tex) | `audit_smol_claims.py` | `AUDIT_SMOL.md` | 102 | 6 | PASS |
 | pkg6 | Consolidated audit index | — | `AUDIT_INDEX.md` | — | — | index |
 | pkg7 | Papers-group claims sweep (provenance.tex digests, all encoder-reuse tables, reproduced_* consistency) | `audit_sweep_claims.py` | `AUDIT_SWEEP.md` | 225 | 8 | 1 finding: `numerical/README.md` manifest-digest drift (cosmetic) |
+| pkg9 | Vendored ACT runtime archives act_055–062 (122 episode receipts, NATIVE_COMMIT chains, TRAJECTORY→SCIENCE re-derivation, ACT_HISTORY pack 029–058) | `audit_receipts_claims.py` | `AUDIT_RECEIPTS.md` | 4,304 | 10 | PASS |
 
-**Totals: 6 audit packages, 550 numeric checks + ledger partition/group table, 1 cosmetic finding, 24 NOT_RECOMPUTABLE flags.**
+**Totals: 7 audit packages, 4,854 numeric checks + ledger partition/group table, 1 cosmetic finding, 34 NOT_RECOMPUTABLE flags.**
 
 ## Coverage map (what each family covers)
 
@@ -27,7 +28,11 @@ claims whose inputs the portable clone does not vendor.
 - **Component-attainment manuscript** (`papers/20261031_component_attainment_rss2027`) — recovery receipts, paired lost/gained, paired intervals, OPENED_CASES, secondary strata, F4 learning-intervention stratum, sensitivity grid, checkpoint chain (pkg3, pkg4).
 - **Strong-model-comparison manuscript** (`papers/20261105_strong_model_comparison`) — every `derived.json` block, all `tables/*.tex` cells incl. 61 `numbers.tex` macros, Wilson bounds, per-checkpoint evals (pkg5).
 
-## Remaining un-audited scope in the act/papers lane (post-pkg7)
+## Remaining un-audited scope in the act/papers lane (post-pkg9)
+
+Receipt-level evidence now covers **345/384 ledger rows** (287 history-worker
+units 029–058 + 58 archive episodes 059–062); the 39 uncovered are the
+no-revision rows outside the 11 batch-29 re-commits.
 
 1. Manuscript prose numbers not flowing through `derived.json`/tables —
    spot-checked only; full prose extraction not attempted.
@@ -35,9 +40,12 @@ claims whose inputs the portable clone does not vendor.
    receipts (pre-existing gap; fails on pristine clone).
 3. `identity.act_bytes` CONTRACT source; `SMOL_RUN` internals; pi0
    `CHECKPOINT_INDEX.json`.
-4. `ACT historical counters` — 48 rows + series digest (Windows paths).
-5. `table_loading.tex` retained-model loading timings.
-6. Bootstrap redraws (rng-seeded resampling, numpy), npz payloads
-   (`correction_predictions.npz`, `development_shared_cut_traces.npz`),
-   diffusion training-curve reduction, development_fresh/shared_cut
-   internals, figure pixel content, NPZ raw passes.
+4. `ACT historical counters` — 48 `C:\Users\…COMMIT.json` sources remain
+   unvendored (worker packs carry newer-format commits for revised units).
+5. `table_loading.tex` retained-model loading timings — MODEL_LOAD_EVENTS
+   carry kind/counts only.
+6. Bootstrap redraws (numpy), npz payloads (digests recorded, bytes
+   excluded), diffusion curve reduction, development internals, figure
+   pixel content.
+7. FORMAL_TERMINAL.tar / BOOTSTRAP.log / EVENTS.jsonl member-level content
+   (digests verified vs raw_files).

@@ -18,12 +18,15 @@
 | SmolVLA/pi0 comparison package (this session) | `python3 -B devin/work/act/audit_smol_claims.py` | PASS — 102/102 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_SMOL.md` |
 | Consolidated audit index (this session) | `devin/work/act/AUDIT_INDEX.md` + `audit_index.json` | done — 5 packages, 325 numeric checks + ledger table, 0 failures, 16 flags |
 | Papers-group claims sweep (this session) | `python3 -B devin/work/act/audit_sweep_claims.py` | 225 checks, 1 finding, 8 NOT_RECOMPUTABLE; see `AUDIT_SWEEP.md` |
+| ACT runtime archive receipts (this session) | `python3 -B devin/work/act/audit_receipts_claims.py` | PASS — 4,304 checks, 10 flags; see `AUDIT_RECEIPTS.md` |
 
-## Deliverables this package (pkg7)
+## Deliverables this package (pkg9)
 
-- `devin/work/act/audit_sweep_claims.py` — reproducible offline sweep (stdlib only, exit 0 = PASS).
-- `devin/work/act/audit_sweep_claims.json` — machine-readable output.
-- `devin/work/act/AUDIT_SWEEP.md` — report.
+- `devin/work/act/audit_receipts_claims.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
+- `devin/work/act/audit_receipts_claims.json` — machine-readable output.
+- `devin/work/act/AUDIT_RECEIPTS.md` — report.
+
+pkg9: EVIDENCE.tar.xz reassembled (sha256 verified vs INVENTORY.split_blobs); 8 archives map 1:1 to ACCEPTANCE055–062; all non-npz raw_files bytes+digests match (npz excluded by design, flagged). 122 episodes: NATIVE_COMMIT chains, RESULT_NATIVE↔RESULT binding, ledger outcome/success/counters equality, and full TRAJECTORY→SCIENCE re-derivation (min/final dxy+yaw, position_ever ≤15mm, orientation_ever ≤5°, sustained first_joint_hit, success=joint, steps==hit). ACT_HISTORY pack: 120 payload digests verified, 30 acceptance payloads byte-identical to vendored, scope qualification cursor 52+4(n−29), worker commit-chain semantics reproduced (287 units, first-seen == native_revision).
 
 Finding (real discrepancy, cosmetic): `numerical/README.md` sha256 drifted from `MANIFEST.json`'s recorded digest — README edited after manifest generation; all data/code file digests match.
 
@@ -39,5 +42,6 @@ Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized
 1. ~~pkg6: consolidated AUDIT_INDEX~~ — delivered.
 2. ~~pkg7: papers-group claims sweep~~ — delivered (provenance digests + all encoder-reuse tables + reproduced_* consistency).
 3. ~~pkg8: final coverage summary~~ — AUDIT_INDEX updated; lane coverage exhausted (see index remaining-scope list).
+4. ~~pkg9: consume vendored act_055-062 evidence~~ — delivered (4,304 checks PASS). Receipt-level coverage now 345/384 ledger rows; remaining gaps are npz payloads + 39 no-revision rows + non-ACT families (SMOL_RUN, pi0 CHECKPOINT_INDEX, table_loading, dev internals).
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).
