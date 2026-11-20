@@ -1,6 +1,6 @@
 # HANDOFF — lane act (Devin ACT/S1 reproduction worker)
 
-- Session: https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861 (devin-4e5e14f5aefe41fe92528a8b0de2a861) — current writer, F4/sensitivity/checkpoint package (third package; also delivered the S1 claims and recovery packages).
+- Session: https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861 (devin-4e5e14f5aefe41fe92528a8b0de2a861) — current writer, SmolVLA/pi0 comparison package (fifth package; also delivered the S1 claims, recovery, and F4 packages).
 - Prior package: session https://app.devin.ai/sessions/2c6a7da21aa34f1fb7c152e56d6765f2 delivered the ACT ledger audit at `2b6261a`.
 - Branch: `codex/devin-act`; source SHA `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad` (main HEAD, verified).
 - Lane scope: `devin/work/act/` only. Runtime authority READ_ONLY; live worker NOT_QUERIED; no resubmission, replay, training, GPU, Drive write or external messaging.
@@ -15,22 +15,21 @@
 | S1 source-audit claims (this session) | `python3 -B devin/work/act/audit_s1_claims.py` | PASS — 81/81 checks; see `AUDIT_S1.md` |
 | Recovery measurement package (this session) | `python3 -B devin/work/act/audit_recovery_claims.py` | PASS — 84/84 checks; see `AUDIT_RECOVERY.md` |
 | F4 / sensitivity / checkpoint package (this session) | `python3 -B devin/work/act/audit_f4_claims.py` | PASS — 58/58 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_F4.md` |
+| SmolVLA/pi0 comparison package (this session) | `python3 -B devin/work/act/audit_smol_claims.py` | PASS — 102/102 checks, 6 NOT_RECOMPUTABLE; see `AUDIT_SMOL.md` |
 
 ## Deliverables this package
 
-- `devin/work/act/audit_f4_claims.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
-- `devin/work/act/audit_f4_claims.json` — machine-readable output.
-- `devin/work/act/AUDIT_F4.md` — report.
+- `devin/work/act/audit_smol_claims.py` — reproducible offline audit (stdlib only, exit 0 = PASS).
+- `devin/work/act/audit_smol_claims.json` — machine-readable output.
+- `devin/work/act/AUDIT_SMOL.md` — report.
 
-Key facts reproduced: F4 stratum (200 rows = 20 roots × 10 learning-intervention arms; H6 9→1 at 6101 = −40pp, 0→0 at 6102, all four new-head TE 0/20 — matching companion supplement.tex S5); twelve primary success counts identical across both manuscripts; scan 683-per-model unmet stratum with async 63/65; D1a teacher screen (4 roots × 5 conds, yaw 20 / position 12 / joint 6); full sensitivity-grid arithmetic (72 rows, missing-component ranges +7.5–40/+7.5–52.5/+17.5–45, floor cell zero, direction persists in unmet stratum); checkpoint chain (evidence files present, revision pdf 9 page objects, pdf_sha256 and source_sha256 match VERIFICATION_SUMMARY).
-
-Prior packages (same session): `audit_s1_claims.py`/`AUDIT_S1.md` (81/81) and `audit_recovery_claims.py`/`AUDIT_RECOVERY.md` (84/84).
+Key facts reproduced: every `derived.json` block — ACT (382/151, home 190/76, shift 192/75, dose split 26/96+49/96, costs 249,940/12,497,000/41,799, native spend 217,772/10,888,600/36,420, legacy48 19/48); act_trace 375 traces rebuilt from RAW48 + SCIENCE029–062 (234 reaches, 83 position-only, per-checkpoint medians 14.8/14.5/12.7/12.7); SmolVLA pilot (12 paired seeds, 1/1 success, controls 22,044, queries 3,682, 250 updates, 126 val forwards, medians 89.5/169.8 mm, stall 262–830, promotion gate promote=false re-derived from csv_rows, checkpoint bytes 1,198,949,927); pi0 (12 episodes 0 k, refusal 8/timeout 4, never-pos 11, min 8.648 mm, 7,188/1,206/5,000, per-checkpoint 0/12 evals with step-4000 NOT_RUN, bytes 2,439,062,161); all 15 retained models + Wilson bounds; every tables/*.tex cell including all 61 numbers.tex macros.
 
 ## Remaining work / next bounded action
 
-Proposed next task (one of, per R0 direction):
-1. ~~Apply the manuscript correction~~ — done by R0 on `codex/devin-r0` @ 9f54211 (operator-authorized; `verify_manuscript.py` cannot run in this clone — pre-existing gap, 134 unvendored provenance receipts).
-2. Cross-check remaining secondary claims of `papers/20261031_encoder_reuse_submission` against the same vendored tables (S5/S6 sections beyond the twelve counts), or another bounded package per R0.
-3. New bounded task per R0.
+Queue per R0 (stop-and-wait lifted 2026-11-19, continuous advancement authorized):
+1. pkg6: consolidated `AUDIT_INDEX.md` + json mapping every audited claim family → script, check count, PASS/NOT_RECOMPUTABLE status, remaining un-audited scope.
+2. pkg7: sweep both papers groups for quantitative claims not yet covered (identity tables, derived aggregates); audit what the clone allows, flag the rest.
+3. pkg8+: final ACT-lane coverage summary when exhausted.
 
 S1, later ACT comparison and L1 claims remain distinct; source drafts preserved unchanged. Experimental cost this package: none (offline arithmetic only).
