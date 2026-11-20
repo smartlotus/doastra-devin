@@ -1,8 +1,8 @@
-"""S1 eval child (runs inside restored venv): build final_model, run 20 full-horizon episodes.
+"""S1 eval child (runs inside restored venv): verify registered final_model, run 20 full-horizon episodes.
 
 Args: ckpt_zip act_config.json SOURCE_ROOT PROJ_ROOT OUT_DIR
 """
-import json, os, random, shutil, sys, time, zipfile
+import hashlib, json, os, random, shutil, sys, time, zipfile
 from pathlib import Path
 
 ckpt_zip, cfg_path, SRC, PROJ, OUT = map(Path, sys.argv[1:6])
@@ -26,16 +26,19 @@ OUT.mkdir(parents=True, exist_ok=True)
 import numpy as np
 import torch
 
-# ---- final_model assembly: torch checkpoint -> safetensors + config ----
+# ---- final_model: require the registered 7-file artifact, never the .pt ----
+# act_ckpt.zip's .pt (ENGINEERING_SERVING_ONLY_NOT_FORMAL96) converts to a
+# degenerate policy (0/18, block never moves). s1_job.py restores the
+# registered final_model before launching this child; refuse to run otherwise.
 final = SRC / "work/outputs/01-new-stage/training/act/checkpoints_2026-08-27_23-14/final_model"
-if not (final / "model.safetensors").is_file():
-    final.mkdir(parents=True, exist_ok=True)
-    ck = torch.load(ckpt_zip, map_location="cpu", weights_only=True)
-    sd = ck["model"] if isinstance(ck, dict) and "model" in ck else ck
-    print(f"[s1_eval] ckpt keys: {list(ck) if isinstance(ck, dict) else type(ck)}", flush=True)
-    from safetensors.torch import save_file
-    save_file({k: v.contiguous() for k, v in sd.items()}, str(final / "model.safetensors"))
-    shutil.copy2(cfg_path, final / "config.json")
+FINAL_SHA = "3a8218ade8800edaf03f92be53caaaa8d7e653ef202f7acaf6a89a1323d9ab3d"
+_want = (final / "model.safetensors")
+if not _want.is_file() or hashlib.sha256(_want.read_bytes()).hexdigest() != FINAL_SHA:
+    raise SystemExit("registered final_model missing or sha256 mismatch; "
+                     "run s1_job.py restore step (INPUTS/final_model or Drive token)")
+for proc in ("policy_preprocessor.json", "policy_postprocessor.json"):
+    if not (final / proc).is_file():
+        raise SystemExit(f"final_model missing {proc}; RealBackend.load needs it")
 
 import spatial.core as core
 core.SOURCE = SRC
@@ -93,12 +96,12 @@ def run():
             terms.append(bool(term))
             tf.write(json.dumps({"ep": i, "t": t, **th}, default=js) + "\n")
         wall = time.perf_counter() - t0
-        t_first = next((t for t, h in enumerate(hits) if h), None)
+        t_first = next((t for t, h in enumerate(hits, 1) if h), None)
         streak = hold = 0
         for h in hits:
             streak = streak + 1 if h else 0
             hold = max(hold, streak)
-        t_first_legacy = next((t for t, x in enumerate(terms) if x), None)
+        t_first_legacy = next((t for t, x in enumerate(terms, 1) if x), None)
         th_last = th  # last truth of loop
         tgt0 = np.asarray(ep0["target_xy"])
         blk_last = np.asarray(th_last["block_xy"])
@@ -140,18 +143,25 @@ def run():
               f"hold={hold} wall={wall:.1f}s", flush=True)
     tf.close()
     n = len(episodes)
-    succ = sum(1 for e in episodes if e["hit_current_first"])
-    legacy = sum(1 for e in episodes if e["legacy_first_hit"])
+    valid_eps = [e for e in episodes if e["valid"]]
+    succ = sum(1 for e in valid_eps if e["hit_current_first"])
+    legacy = sum(1 for e in valid_eps if e["legacy_first_hit"])
+    # shared sprint metrics (vendored copy of sprint/lib/goalmetrics.py)
+    sys.path.insert(0, str(Path(__file__).parent / "lib"))
+    import goalmetrics as gm
+    standard = gm.standard_summary(episodes)
     summary = {
         "platform": "so100_mujoco", "run_id": "s1_home_act_a0", "git_sha": GIT_SHA,
         "policy_id": "ACT_LEGACY", "n_episodes": n, "horizon": HORIZON,
         "seeds": list(SEEDS), "criterion": "dxy<=0.015 and yaw_error_deg<=5",
-        "hit_first_count": succ, "hit_first_rate": succ / n,
-        "legacy_first_hit_count": legacy, "legacy_first_hit_rate": legacy / n,
+        "hit_first_count": succ, "hit_first_rate": succ / max(1, len(valid_eps)),
+        "legacy_first_hit_count": legacy, "legacy_first_hit_rate": legacy / max(1, len(valid_eps)),
         "wall_s_total": sum(e["wall_s"] for e in episodes),
         "wall_s_per_episode_mean": float(np.mean([e["wall_s"] for e in episodes])),
         "wall_s_per_episode_p95": float(np.percentile([e["wall_s"] for e in episodes], 95)),
-        "control_step_ms_mean": float(np.mean([e["latency_ms_p50"] for e in episodes])),
+        "control_step_ms_mean": 1000.0 * float(np.mean([e["wall_s"] for e in episodes])) / HORIZON,
+        "policy_latency_ms_p50_mean": float(np.mean([e["latency_ms_p50"] for e in episodes])),
+        "standard": standard,
         "env": {
             "python": sys.version.split()[0],
             "torch": torch.__version__,
