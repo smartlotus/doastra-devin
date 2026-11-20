@@ -5,6 +5,18 @@
   "confirmation",
   "local_confirmation"
  ],
+ "run": {
+  "git_ref": "sprint/evid",
+  "analysis_script": "sprint/lanes/evid/analyze_e2.py",
+  "seeds": {
+   "min": 32000,
+   "max": 34099,
+   "distinct": 220,
+   "repeat_values": [
+    0
+   ]
+  }
+ },
  "criterion": "legacy first-hit; hit_home from terminal pose (same as E1/precheck)",
  "tolerance_mm": 15.0,
  "geometry_overlap_fraction": {
@@ -474,7 +486,121 @@
     "pct": 11.39
    }
   ],
-  "object_shift_success_drop": true
+  "object_shift_success_drop": [
+   {
+    "policy": "act_a2",
+    "kind": "object",
+    "mm": 10,
+    "n": 180,
+    "success_pct": 81.67,
+    "drop_vs_home_pp": -1.21
+   },
+   {
+    "policy": "act_a2",
+    "kind": "object",
+    "mm": 20,
+    "n": 180,
+    "success_pct": 76.67,
+    "drop_vs_home_pp": 3.79
+   },
+   {
+    "policy": "act_a2",
+    "kind": "object",
+    "mm": 40,
+    "n": 79,
+    "success_pct": 67.09,
+    "drop_vs_home_pp": 13.37
+   },
+   {
+    "policy": "diffusion",
+    "kind": "object",
+    "mm": 10,
+    "n": 180,
+    "success_pct": 75.0,
+    "drop_vs_home_pp": 7.27
+   },
+   {
+    "policy": "diffusion",
+    "kind": "object",
+    "mm": 20,
+    "n": 180,
+    "success_pct": 71.67,
+    "drop_vs_home_pp": 10.61
+   },
+   {
+    "policy": "diffusion",
+    "kind": "object",
+    "mm": 40,
+    "n": 79,
+    "success_pct": 68.35,
+    "drop_vs_home_pp": 13.92
+   }
+  ],
+  "tracking_gain_target": [
+   {
+    "policy": "act_a2",
+    "kind": "target",
+    "mm": 10,
+    "n": 280,
+    "tracking_gain": 0.3085
+   },
+   {
+    "policy": "act_a2",
+    "kind": "target",
+    "mm": 20,
+    "n": 180,
+    "tracking_gain": 0.2446
+   },
+   {
+    "policy": "act_a2",
+    "kind": "target",
+    "mm": 40,
+    "n": 79,
+    "tracking_gain": -0.0515
+   },
+   {
+    "policy": "act_a2",
+    "kind": "target",
+    "mm": 52,
+    "n": 20,
+    "tracking_gain": -0.2134
+   },
+   {
+    "policy": "diffusion",
+    "kind": "target",
+    "mm": 10,
+    "n": 280,
+    "tracking_gain": 0.1742
+   },
+   {
+    "policy": "diffusion",
+    "kind": "target",
+    "mm": 20,
+    "n": 180,
+    "tracking_gain": 0.5248
+   },
+   {
+    "policy": "diffusion",
+    "kind": "target",
+    "mm": 40,
+    "n": 79,
+    "tracking_gain": 0.1929
+   },
+   {
+    "policy": "diffusion",
+    "kind": "target",
+    "mm": 52,
+    "n": 20,
+    "tracking_gain": -0.0595
+   },
+   {
+    "policy": "act_a0",
+    "kind": "target",
+    "mm": 20,
+    "n": 100,
+    "tracking_gain": 0.1227
+   }
+  ]
  },
  "cost": {
   "colab_units_used": 0,

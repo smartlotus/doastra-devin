@@ -81,6 +81,56 @@ def cells(rows):
     return out
 
 
+def tracking_gain_by_cell(rows):
+    """Per (policy, mm) tracking gain for kind=target, baseline = mean home endpoint.
+
+    Same construction as E1 fig_c / the precheck: endpoint relative to the home goal
+    comes from the so100_legacy adapter; the slope is gm.tracking_gain through origin.
+    """
+    out = []
+    for policy in MAIN_POLICIES + SUPP_POLICIES:
+        home_pts = [gm.so100_legacy_flags(r)[3] for r in rows
+                    if r["variant"] == policy and r["kind"] == "home"
+                    and r.get("valid") is not False]
+        base = (sum(e[0] for e in home_pts) / len(home_pts),
+                sum(e[1] for e in home_pts) / len(home_pts)) if home_pts else (0.0, 0.0)
+        for dist in sorted({mm(r) for r in rows
+                            if r["variant"] == policy and r["kind"] == "target"}):
+            samples = [gm.so100_legacy_flags(r)[2:4] for r in rows
+                       if r["variant"] == policy and r["kind"] == "target"
+                       and mm(r) == dist and r.get("valid") is not False]
+            if samples:
+                out.append({"policy": policy, "kind": "target", "mm": dist,
+                            "n": len(samples),
+                            "tracking_gain": round(gm.tracking_gain(samples, base), 4)})
+    return out
+
+
+def object_shift_drop(rows):
+    """Success-rate drop under object-only displacement (goal not moved) vs home."""
+    table = gm.decompose(rows, gm.so100_legacy_flags,
+                         lambda r: (r["variant"], r["kind"], mm(r)))
+    out = []
+    for policy in MAIN_POLICIES + SUPP_POLICIES:
+        home = table.get((policy, "home", 0))
+        if not home:
+            continue
+        home_rate = home["follow"] / home["n"]
+        for dist in sorted({k[2] for k in table if k[0] == policy and k[1] == "object"}):
+            c = table[(policy, "object", dist)]
+            rate = (c["follow"] + c["both"]) / c["n"]
+            out.append({"policy": policy, "kind": "object", "mm": dist, "n": c["n"],
+                        "success_pct": round(100 * rate, 2),
+                        "drop_vs_home_pp": round(100 * (home_rate - rate), 2)})
+    return out
+
+
+def seed_range(rows):
+    seeds = sorted({r["seed"] for r in rows if r["kind"] in KINDS or r["kind"] == "home"})
+    return {"min": seeds[0], "max": seeds[-1], "distinct": len(seeds),
+            "repeat_values": sorted({r["repeat"] for r in rows})}
+
+
 def success_check(rows):
     """decompose's follow+both must equal the raw `success` flag on valid rows."""
     bad = 0
@@ -118,12 +168,15 @@ def main():
             {"policy": c["policy"], "kind": c["kind"], "count": c["follow"], "n": c["n"],
              "pct": round(100 * c["follow"] / c["n"], 2)}
             for c in table if c["mm"] == 40 and c["follow"]],
-        "object_shift_success_drop": True,   # goal not displaced; narrative in report
+        "object_shift_success_drop": object_shift_drop(rows),
+        "tracking_gain_target": tracking_gain_by_cell(rows),
     }
 
     report = {
         "pack_sha256": PACK_SHA256,
         "stages": list(STAGES),
+        "run": {"git_ref": "sprint/evid", "analysis_script": "sprint/lanes/evid/analyze_e2.py",
+                "seeds": seed_range(rows)},
         "criterion": "legacy first-hit; hit_home from terminal pose (same as E1/precheck)",
         "tolerance_mm": TOL_MM,
         "geometry_overlap_fraction": {str(d): round(overlap_fraction(d), 4)
