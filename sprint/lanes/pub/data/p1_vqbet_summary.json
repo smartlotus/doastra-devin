@@ -1,0 +1,15 @@
+{
+  "policy_id": "lerobot/vqbet_pusht",
+  "platform": "colab-t4",
+  "device": "cuda",
+  "n_episodes": 200,
+  "n_valid": 200,
+  "n_invalid": 0,
+  "seed_start": 2000,
+  "success": 123,
+  "success_rate": 0.615,
+  "wall_s_total": 288.3,
+  "setup_s": 2.3,
+  "success_threshold": 0.95,
+  "max_episode_steps": 300
+}

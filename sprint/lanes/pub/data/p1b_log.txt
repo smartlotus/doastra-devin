@@ -1,0 +1,26 @@
+/content/lerobot-old/lerobot/common/policies/vqbet/vqbet_utils.py:1385: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled=False)
+/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1171.78it/s]
+number of parameters: 26.00M
+Loading weights from local directory
+batch 1/4 done in 76s
+batch 2/4 done in 69s
+batch 3/4 done in 71s
+batch 4/4 done in 71s
+{
+  "policy_id": "lerobot/vqbet_pusht",
+  "platform": "colab-t4",
+  "device": "cuda",
+  "n_episodes": 200,
+  "n_valid": 200,
+  "n_invalid": 0,
+  "seed_start": 2000,
+  "success": 123,
+  "success_rate": 0.615,
+  "wall_s_total": 288.3,
+  "setup_s": 2.3,
+  "success_threshold": 0.95,
+  "max_episode_steps": 300
+}

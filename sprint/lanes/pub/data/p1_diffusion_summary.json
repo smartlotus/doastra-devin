@@ -1,0 +1,15 @@
+{
+  "policy_id": "lerobot/diffusion_pusht",
+  "platform": "colab-t4",
+  "device": "cuda",
+  "n_episodes": 200,
+  "n_valid": 200,
+  "n_invalid": 0,
+  "seed_start": 2000,
+  "success": 125,
+  "success_rate": 0.625,
+  "wall_s_total": 1102.7,
+  "setup_s": 4.4,
+  "success_threshold": 0.95,
+  "max_episode_steps": 300
+}
