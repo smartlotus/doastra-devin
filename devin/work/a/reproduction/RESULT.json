@@ -1,0 +1,129 @@
+{
+  "status": "REPRODUCTION_PASS",
+  "reproduced": {
+    "observed_normalized_branch_cells": 129,
+    "branch_dispositions": {
+      "SUCCESS": 52,
+      "TIMEOUT": 71,
+      "ENVELOPE_REFUSAL": 6
+    },
+    "normalized_cells_per_arm": {
+      "COMPLETE_OLD_TAIL": 43,
+      "COMPLETE_NEW_PREFIX": 43,
+      "NEW_FIRST_ACTION_ONLY": 43
+    },
+    "matched_vs_COMPLETE_NEW_PREFIX": {
+      "NEW_FIRST_ACTION_ONLY": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "TIMEOUT/TIMEOUT": 19,
+          "SUCCESS/TIMEOUT": 6,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "SUCCESS/SUCCESS": 13,
+          "TIMEOUT/SUCCESS": 3
+        }
+      },
+      "COMPLETE_OLD_TAIL": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "TIMEOUT/TIMEOUT": 20,
+          "SUCCESS/TIMEOUT": 4,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "SUCCESS/SUCCESS": 15,
+          "TIMEOUT/SUCCESS": 2
+        }
+      }
+    }
+  },
+  "registered": {
+    "observed_normalized_branch_cells": 129,
+    "branch_dispositions": {
+      "SUCCESS": 52,
+      "TIMEOUT": 71,
+      "ENVELOPE_REFUSAL": 6
+    },
+    "matched_vs_COMPLETE_NEW_PREFIX": {
+      "NEW_FIRST_ACTION_ONLY": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "SUCCESS/TIMEOUT": 6,
+          "SUCCESS/SUCCESS": 13,
+          "TIMEOUT/TIMEOUT": 19,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "TIMEOUT/SUCCESS": 3
+        }
+      },
+      "COMPLETE_OLD_TAIL": {
+        "matched_heads": 43,
+        "matched_roots": 22,
+        "outcome_pairs": {
+          "SUCCESS/SUCCESS": 15,
+          "TIMEOUT/TIMEOUT": 20,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+          "TIMEOUT/SUCCESS": 2,
+          "SUCCESS/TIMEOUT": 4
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "shard journals present",
+      "pass": true,
+      "detail": "8/8"
+    },
+    {
+      "check": "planned roots",
+      "pass": true,
+      "detail": 32
+    },
+    {
+      "check": "planned branch cells",
+      "pass": true,
+      "detail": 192
+    },
+    {
+      "check": "normalized denominator == 129",
+      "pass": true,
+      "detail": 129
+    },
+    {
+      "check": "dispositions match registered",
+      "pass": true,
+      "detail": "{'SUCCESS': 52, 'TIMEOUT': 71, 'ENVELOPE_REFUSAL': 6} vs {'SUCCESS': 52, 'TIMEOUT': 71, 'ENVELOPE_REFUSAL': 6}"
+    },
+    {
+      "check": "normalized cells are 43 per arm",
+      "pass": true,
+      "detail": {
+        "COMPLETE_OLD_TAIL": 43,
+        "COMPLETE_NEW_PREFIX": 43,
+        "NEW_FIRST_ACTION_ONLY": 43
+      }
+    },
+    {
+      "check": "NEW_FIRST_ACTION_ONLY matched heads/roots",
+      "pass": true,
+      "detail": "43h/22r"
+    },
+    {
+      "check": "NEW_FIRST_ACTION_ONLY outcome_pairs match diagnostic",
+      "pass": true,
+      "detail": "{'TIMEOUT/TIMEOUT': 19, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/SUCCESS': 3} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+    },
+    {
+      "check": "COMPLETE_OLD_TAIL matched heads/roots",
+      "pass": true,
+      "detail": "43h/22r"
+    },
+    {
+      "check": "COMPLETE_OLD_TAIL outcome_pairs match diagnostic",
+      "pass": true,
+      "detail": "{'TIMEOUT/TIMEOUT': 20, 'SUCCESS/TIMEOUT': 4, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/SUCCESS': 15, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+    }
+  ],
+  "scope": "Offline recomputation from bundled accepted compact evidence only. PARENT_SUCCESS/INVALID_INITIAL cells (63 of 192 planned) are not vendored as journal rows; raw command/pose journals remain in the authorized Drive archives. No provider queries."
+}
