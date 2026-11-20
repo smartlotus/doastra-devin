@@ -108,7 +108,7 @@ def main():
         log("extract NATIVE.tar")
         with tarfile.open(NATIVE) as t:
             t.extractall(ext)
-        inner = next(ext.rglob("env_gym_ee.py")).parents[2]  # .../source/work/pushT-so100/src
+        inner = next(ext.rglob("env_gym_ee.py")).parents[3]  # <ext>/.../source containing work/, reference/, data/
         log(f"native source root = {inner}")
         shutil.copytree(inner, SRC, dirs_exist_ok=True)
     for rel in ("work/pushT-so100/src/env_gym_ee.py",
@@ -134,6 +134,26 @@ def main():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pth, dst)
     log(f"resnet18 sha256 {sha256(SRC / 'cache/torch/hub/checkpoints/resnet18-f37072fd.pth')}")
+
+    # 5b. registered final_model (the real policy artifact; act_ckpt.zip .pt is NOT)
+    final = SRC / "work/outputs/01-new-stage/training/act/checkpoints_2026-08-27_23-14/final_model"
+    FINAL_SHA = "3a8218ade8800edaf03f92be53caaaa8d7e653ef202f7acaf6a89a1323d9ab3d"
+    if not (final / "model.safetensors").is_file() or sha256(final / "model.safetensors") != FINAL_SHA:
+        staged = INPUTS / "final_model"
+        if (staged / "model.safetensors").is_file():
+            shutil.copytree(staged, final, dirs_exist_ok=True)
+        else:
+            tok_file = ARM / "private/token.json"
+            if not tok_file.is_file():
+                raise SystemExit("final_model missing: stage INPUTS/final_model (7 files) "
+                                 "or upload a Drive token to sprint_arm/private/token.json")
+            log("download registered final_model from Drive")
+            sys.path.insert(0, str(BUNDLE))
+            import dl_model_files  # small downloader, file ids + sha pins inside
+            dl_model_files.fetch(str(tok_file), final)
+    if sha256(final / "model.safetensors") != FINAL_SHA:
+        raise SystemExit("final_model/model.safetensors sha256 mismatch vs registered artifact")
+    log("final_model verified (registered safetensors)")
 
     # 6. project ROOT with the frozen src/spatial package
     PROJ = ARM / "proj"
