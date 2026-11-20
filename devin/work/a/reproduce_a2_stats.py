@@ -12,7 +12,14 @@ then recomputes and asserts:
     ({SUCCESS: 52, TIMEOUT: 71, ENVELOPE_REFUSAL: 6});
   * the matched diagnostic counts: 43 matched heads / 22 matched roots per
     arm paired against COMPLETE_NEW_PREFIX, with the exact registered
-    outcome_pairs tables (pair order: NEW_PREFIX_status/other_arm_status).
+    outcome_pairs tables (pair order: NEW_PREFIX_status/other_arm_status);
+  * the primary-stratum restriction: 35 matched heads / 18 matched roots per
+    comparator, primary outcome_pairs, 2 opposite-head roots per comparator,
+    and the predictor-admission denominators (17 eligible primary roots,
+    {tie:16, positive:1}, tie_fraction, strata_with_nonzero, split_support);
+  * the six-observation denominator as a consistency identity
+    (matched 35 - short_before_six 1 = 34); the identity of the single short
+    pair requires raw shared-control journals that are not vendored.
 
 No provider calls, no simulation, standard library only.
 
@@ -95,6 +102,52 @@ def main() -> int:
             "outcome_pairs": dict(Counter(f"{new[k]}/{other[k]}" for k in keys)),
         }
 
+    # --- primary-stratum restriction -------------------------------------------
+    # A head's cut was ELIGIBLE iff all three arms have normalized outcome rows
+    # (every vendored head has complete coverage; registered ELIGIBLE cuts = 43).
+    # Predictor-gate eligibility: protocol primary_eligible root with both heads
+    # fully covered. Root label = label_class(mean(NEW_y - OLD_y) over heads),
+    # BRANCH_Y = SUCCESS:1 else 0, per research/ab_a_next/full_prefix_analysis.py.
+    HEADS = (6101, 6102)
+    BRANCH_Y = {"SUCCESS": 1, "TIMEOUT": 0, "ENVELOPE_REFUSAL": 0}
+    coverage = Counter((r["root_id"], r["head"]) for r in normalized)
+    eligible_heads = sum(1 for v in coverage.values() if v == len(protocol["arms"]))
+
+    primary_roots = [r for r in protocol["roots"] if r["primary_eligible"]]
+    new_y = {(r["root_id"], r["head"]): BRANCH_Y[r["status"]]
+             for r in normalized if r["arm"] == REFERENCE_ARM}
+    old_y = {(r["root_id"], r["head"]): BRANCH_Y[r["status"]]
+             for r in normalized if r["arm"] == "COMPLETE_OLD_TAIL"}
+
+    label_counts, split_support, nonzero_strata = Counter(), Counter(), set()
+    for r in primary_roots:
+        if not all((r["root_id"], h) in new_y and (r["root_id"], h) in old_y for h in HEADS):
+            continue
+        delta = sum(new_y[(r["root_id"], h)] - old_y[(r["root_id"], h)] for h in HEADS) / 2
+        cat = "positive" if delta > 0 else "negative" if delta < 0 else "tie"
+        label_counts[cat] += 1
+        split_support.setdefault(r["split"], Counter())[cat] += 1
+        if cat in ("positive", "negative"):
+            nonzero_strata.add((r["nominal_time_epoch"], r["old_age"]))
+    eligible_primary = sum(label_counts.values())
+
+    prim_ids = {r["root_id"] for r in primary_roots}
+    new_p = {k: v for k, v in new.items() if k[0] in prim_ids}
+    primary = {}
+    for arm in COMPARED_ARMS:
+        other = {k: v for k, v in by_arm[arm].items() if k[0] in prim_ids}
+        keys = set(other) & set(new_p)
+        signs = {}
+        for k in keys:
+            signs.setdefault(k[0], []).append(int(new_p[k] == "SUCCESS") - int(other[k] == "SUCCESS"))
+        primary[arm] = {
+            "matched_heads": len(keys),
+            "matched_roots": len({k[0] for k in keys}),
+            "outcome_pairs": dict(Counter(f"{new_p[k]}/{other[k]}" for k in keys)),
+            "roots_with_opposite_head_outcomes": sum(
+                -1 in s and 1 in s for s in signs.values()),
+        }
+
     # --- expected registered values -------------------------------------------
     expected_dispositions = final["branch_dispositions"]
     expected_denominator = final["observed_normalized_branch_cells"]
@@ -124,6 +177,53 @@ def main() -> int:
              got["outcome_pairs"] == reg["outcome_pairs"],
              f"{got['outcome_pairs']} vs {reg['outcome_pairs']}"))
 
+    # Primary-stratum restricted statistics (MECHANISM_RESULT 'primary' block
+    # and FINAL_ANALYSIS 'predictor_admission').
+    reg_primary = diag["primary"]
+    reg_gate = final["predictor_admission"]
+    checks += [
+        ("complete-coverage heads == 43 ELIGIBLE cuts",
+         eligible_heads == 43, eligible_heads),
+        ("eligible primary roots == 17", eligible_primary == reg_gate["eligible_primary_roots"] == 17,
+         eligible_primary),
+        ("excluded primary roots == 7",
+         len(primary_roots) - eligible_primary == reg_gate["excluded_primary_roots"] == 7,
+         len(primary_roots) - eligible_primary),
+        ("root label counts {tie:16, positive:1}",
+         dict(label_counts) == reg_gate["root_label_counts"], dict(label_counts)),
+        ("tie fraction", abs(label_counts["tie"] / eligible_primary - reg_gate["tie_fraction"]) < 1e-12,
+         label_counts["tie"] / eligible_primary),
+        ("strata with nonzero labels == 1", len(nonzero_strata) == reg_gate["strata_with_nonzero"] == 1,
+         sorted(nonzero_strata)),
+        ("split support", {k: dict(v) for k, v in split_support.items()} == reg_gate["split_support"],
+         {k: dict(v) for k, v in split_support.items()}),
+    ]
+    for arm in COMPARED_ARMS:
+        reg = reg_primary[arm]
+        got = primary[arm]
+        checks.append(
+            (f"primary {arm} matched heads/roots",
+             got["matched_heads"] == reg["matched_heads"] == 35
+             and got["matched_roots"] == reg["matched_roots"] == 18,
+             f"{got['matched_heads']}h/{got['matched_roots']}r"))
+        checks.append(
+            (f"primary {arm} outcome_pairs",
+             got["outcome_pairs"] == reg["outcome_pairs"],
+             f"{got['outcome_pairs']} vs {reg['outcome_pairs']}"))
+        checks.append(
+            (f"primary {arm} opposite-head roots",
+             got["roots_with_opposite_head_outcomes"] == reg["roots_with_opposite_head_outcomes"] == 2,
+             got["roots_with_opposite_head_outcomes"]))
+        # Six-observation denominator as a consistency identity: the diagnostic's
+        # aligned_counts['6'] = matched - short_before_six. Which pair is short
+        # needs raw shared-control journals (not vendored).
+        short = sum(reg["short_before_six_pairs"].values())
+        checks.append(
+            (f"primary {arm} six-observation identity 35-1=34",
+             got["matched_heads"] - short == reg["aligned_counts"]["6"]["heads"] == 34
+             and reg["aligned_counts"]["6"]["roots"] == 18,
+             f"{got['matched_heads']}-{short}={got['matched_heads']-short}"))
+
     ok = all(c[1] for c in checks)
     result = {
         "status": "REPRODUCTION_PASS" if ok else "REPRODUCTION_FAIL",
@@ -132,6 +232,15 @@ def main() -> int:
             "branch_dispositions": dispositions,
             "normalized_cells_per_arm": {a: len(v) for a, v in by_arm.items()},
             "matched_vs_COMPLETE_NEW_PREFIX": matched,
+            "primary": {
+                "matched_vs_COMPLETE_NEW_PREFIX": primary,
+                "eligible_primary_roots": eligible_primary,
+                "excluded_primary_roots": len(primary_roots) - eligible_primary,
+                "root_label_counts": dict(label_counts),
+                "tie_fraction": label_counts["tie"] / eligible_primary,
+                "strata_with_nonzero": len(nonzero_strata),
+                "split_support": {k: dict(v) for k, v in split_support.items()},
+            },
         },
         "registered": {
             "observed_normalized_branch_cells": expected_denominator,
@@ -139,6 +248,20 @@ def main() -> int:
             "matched_vs_COMPLETE_NEW_PREFIX": {
                 a: {k: registered[a][k] for k in ("matched_heads", "matched_roots", "outcome_pairs")}
                 for a in COMPARED_ARMS
+            },
+            "primary": {
+                "matched_vs_COMPLETE_NEW_PREFIX": {
+                    a: {k: reg_primary[a][k] for k in (
+                        "matched_heads", "matched_roots", "outcome_pairs",
+                        "roots_with_opposite_head_outcomes")}
+                    for a in COMPARED_ARMS
+                },
+                "eligible_primary_roots": reg_gate["eligible_primary_roots"],
+                "excluded_primary_roots": reg_gate["excluded_primary_roots"],
+                "root_label_counts": reg_gate["root_label_counts"],
+                "tie_fraction": reg_gate["tie_fraction"],
+                "strata_with_nonzero": reg_gate["strata_with_nonzero"],
+                "split_support": reg_gate["split_support"],
             },
         },
         "checks": [{"check": c[0], "pass": c[1], "detail": c[2]} for c in checks],

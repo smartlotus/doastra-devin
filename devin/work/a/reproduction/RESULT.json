@@ -8,31 +8,79 @@
       "ENVELOPE_REFUSAL": 6
     },
     "normalized_cells_per_arm": {
-      "COMPLETE_OLD_TAIL": 43,
       "COMPLETE_NEW_PREFIX": 43,
-      "NEW_FIRST_ACTION_ONLY": 43
+      "NEW_FIRST_ACTION_ONLY": 43,
+      "COMPLETE_OLD_TAIL": 43
     },
     "matched_vs_COMPLETE_NEW_PREFIX": {
       "NEW_FIRST_ACTION_ONLY": {
         "matched_heads": 43,
         "matched_roots": 22,
         "outcome_pairs": {
-          "TIMEOUT/TIMEOUT": 19,
-          "SUCCESS/TIMEOUT": 6,
-          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
           "SUCCESS/SUCCESS": 13,
-          "TIMEOUT/SUCCESS": 3
+          "TIMEOUT/TIMEOUT": 19,
+          "TIMEOUT/SUCCESS": 3,
+          "SUCCESS/TIMEOUT": 6,
+          "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
         }
       },
       "COMPLETE_OLD_TAIL": {
         "matched_heads": 43,
         "matched_roots": 22,
         "outcome_pairs": {
+          "SUCCESS/SUCCESS": 15,
           "TIMEOUT/TIMEOUT": 20,
           "SUCCESS/TIMEOUT": 4,
           "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
-          "SUCCESS/SUCCESS": 15,
           "TIMEOUT/SUCCESS": 2
+        }
+      }
+    },
+    "primary": {
+      "matched_vs_COMPLETE_NEW_PREFIX": {
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 8,
+            "TIMEOUT/TIMEOUT": 16,
+            "TIMEOUT/SUCCESS": 3,
+            "SUCCESS/TIMEOUT": 6,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2
+          },
+          "roots_with_opposite_head_outcomes": 2
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 10,
+            "TIMEOUT/TIMEOUT": 17,
+            "SUCCESS/TIMEOUT": 4,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/SUCCESS": 2
+          },
+          "roots_with_opposite_head_outcomes": 2
+        }
+      },
+      "eligible_primary_roots": 17,
+      "excluded_primary_roots": 7,
+      "root_label_counts": {
+        "tie": 16,
+        "positive": 1
+      },
+      "tie_fraction": 0.9411764705882353,
+      "strata_with_nonzero": 1,
+      "split_support": {
+        "fit": {
+          "tie": 9,
+          "positive": 1
+        },
+        "validation": {
+          "tie": 3
+        },
+        "held_out": {
+          "tie": 4
         }
       }
     }
@@ -67,6 +115,54 @@
           "SUCCESS/TIMEOUT": 4
         }
       }
+    },
+    "primary": {
+      "matched_vs_COMPLETE_NEW_PREFIX": {
+        "NEW_FIRST_ACTION_ONLY": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/TIMEOUT": 6,
+            "SUCCESS/SUCCESS": 8,
+            "TIMEOUT/TIMEOUT": 16,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/SUCCESS": 3
+          },
+          "roots_with_opposite_head_outcomes": 2
+        },
+        "COMPLETE_OLD_TAIL": {
+          "matched_heads": 35,
+          "matched_roots": 18,
+          "outcome_pairs": {
+            "SUCCESS/SUCCESS": 10,
+            "TIMEOUT/TIMEOUT": 17,
+            "ENVELOPE_REFUSAL/ENVELOPE_REFUSAL": 2,
+            "TIMEOUT/SUCCESS": 2,
+            "SUCCESS/TIMEOUT": 4
+          },
+          "roots_with_opposite_head_outcomes": 2
+        }
+      },
+      "eligible_primary_roots": 17,
+      "excluded_primary_roots": 7,
+      "root_label_counts": {
+        "tie": 16,
+        "positive": 1
+      },
+      "tie_fraction": 0.9411764705882353,
+      "strata_with_nonzero": 1,
+      "split_support": {
+        "fit": {
+          "tie": 9,
+          "positive": 1
+        },
+        "validation": {
+          "tie": 3
+        },
+        "held_out": {
+          "tie": 4
+        }
+      }
     }
   },
   "checks": [
@@ -99,9 +195,9 @@
       "check": "normalized cells are 43 per arm",
       "pass": true,
       "detail": {
-        "COMPLETE_OLD_TAIL": 43,
         "COMPLETE_NEW_PREFIX": 43,
-        "NEW_FIRST_ACTION_ONLY": 43
+        "NEW_FIRST_ACTION_ONLY": 43,
+        "COMPLETE_OLD_TAIL": 43
       }
     },
     {
@@ -112,7 +208,7 @@
     {
       "check": "NEW_FIRST_ACTION_ONLY outcome_pairs match diagnostic",
       "pass": true,
-      "detail": "{'TIMEOUT/TIMEOUT': 19, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/SUCCESS': 3} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+      "detail": "{'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 13, 'TIMEOUT/TIMEOUT': 19, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
     },
     {
       "check": "COMPLETE_OLD_TAIL matched heads/roots",
@@ -122,7 +218,101 @@
     {
       "check": "COMPLETE_OLD_TAIL outcome_pairs match diagnostic",
       "pass": true,
-      "detail": "{'TIMEOUT/TIMEOUT': 20, 'SUCCESS/TIMEOUT': 4, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'SUCCESS/SUCCESS': 15, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+      "detail": "{'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'SUCCESS/TIMEOUT': 4, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 15, 'TIMEOUT/TIMEOUT': 20, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+    },
+    {
+      "check": "complete-coverage heads == 43 ELIGIBLE cuts",
+      "pass": true,
+      "detail": 43
+    },
+    {
+      "check": "eligible primary roots == 17",
+      "pass": true,
+      "detail": 17
+    },
+    {
+      "check": "excluded primary roots == 7",
+      "pass": true,
+      "detail": 7
+    },
+    {
+      "check": "root label counts {tie:16, positive:1}",
+      "pass": true,
+      "detail": {
+        "tie": 16,
+        "positive": 1
+      }
+    },
+    {
+      "check": "tie fraction",
+      "pass": true,
+      "detail": 0.9411764705882353
+    },
+    {
+      "check": "strata with nonzero labels == 1",
+      "pass": true,
+      "detail": [
+        [
+          120,
+          1
+        ]
+      ]
+    },
+    {
+      "check": "split support",
+      "pass": true,
+      "detail": {
+        "fit": {
+          "tie": 9,
+          "positive": 1
+        },
+        "validation": {
+          "tie": 3
+        },
+        "held_out": {
+          "tie": 4
+        }
+      }
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY matched heads/roots",
+      "pass": true,
+      "detail": "35h/18r"
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY outcome_pairs",
+      "pass": true,
+      "detail": "{'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'TIMEOUT/SUCCESS': 3, 'SUCCESS/TIMEOUT': 6, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2} vs {'SUCCESS/TIMEOUT': 6, 'SUCCESS/SUCCESS': 8, 'TIMEOUT/TIMEOUT': 16, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 3}"
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY opposite-head roots",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "primary NEW_FIRST_ACTION_ONLY six-observation identity 35-1=34",
+      "pass": true,
+      "detail": "35-1=34"
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL matched heads/roots",
+      "pass": true,
+      "detail": "35h/18r"
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL outcome_pairs",
+      "pass": true,
+      "detail": "{'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'SUCCESS/TIMEOUT': 4, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2} vs {'SUCCESS/SUCCESS': 10, 'TIMEOUT/TIMEOUT': 17, 'ENVELOPE_REFUSAL/ENVELOPE_REFUSAL': 2, 'TIMEOUT/SUCCESS': 2, 'SUCCESS/TIMEOUT': 4}"
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL opposite-head roots",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "primary COMPLETE_OLD_TAIL six-observation identity 35-1=34",
+      "pass": true,
+      "detail": "35-1=34"
     }
   ],
   "scope": "Offline recomputation from bundled accepted compact evidence only. PARENT_SUCCESS/INVALID_INITIAL cells (63 of 192 planned) are not vendored as journal rows; raw command/pose journals remain in the authorized Drive archives. No provider queries."

@@ -1,4 +1,4 @@
-# Lane A handoff — package 1: offline A2 statistic reproduction
+# Lane A handoff — package 2: primary-stratum restricted reproduction
 
 - Session: `devin-09dc039f462341178ef4976e373a5d0f` — https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f
 - Branch: `codex/devin-a` branched from verified base `6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad`
@@ -25,7 +25,7 @@ python3 devin/work/a/reproduce_a2_stats.py   # exit 0 on PASS
 
 Inputs (11 files, hashes recorded in `reproduction/INPUT_MANIFEST.json`): frozen protocol `A2_SCOPED_PILOT_PROTOCOL_001.json`, registered `FINAL_ANALYSIS.json`, registered `MECHANISM_RESULT.json`, and the eight accepted shard journals `reports/ab_a_next/scoped_pilot_s0{1..8}/VERIFICATION.json`.
 
-Reproduced registered statistics (all asserted, `reproduction/RESULT.json` → `REPRODUCTION_PASS`):
+Reproduced registered statistics (all asserted, `reproduction/RESULT.json` → `REPRODUCTION_PASS`, 26 checks):
 
 | Statistic | Registered | Reproduced |
 |---|---|---|
@@ -34,6 +34,24 @@ Reproduced registered statistics (all asserted, `reproduction/RESULT.json` → `
 | matched heads/roots per arm vs COMPLETE_NEW_PREFIX | 43 / 22 | identical for both compared arms |
 | outcome_pairs NEW_FIRST_ACTION_ONLY | S/T 6, S/S 13, T/T 19, E/E 2, T/S 3 | identical (pair order NEW_PREFIX/other) |
 | outcome_pairs COMPLETE_OLD_TAIL | S/S 15, T/T 20, E/E 2, T/S 2, S/T 4 | identical |
+
+Package 2 (R0-approved extension) — primary-stratum restriction via protocol `primary_eligible` flags:
+
+| Statistic | Registered | Reproduced |
+|---|---|---|
+| complete-coverage heads (proxy for ELIGIBLE cuts) | 43 ELIGIBLE | 43 heads with all-3-arm normalized rows |
+| primary matched heads/roots per comparator | 35 / 18 | identical for FIRST and OLD |
+| primary outcome_pairs FIRST | S/T 6, S/S 8, T/T 16, E/E 2, T/S 3 | identical |
+| primary outcome_pairs OLD | S/S 10, T/T 17, E/E 2, T/S 2, S/T 4 | identical |
+| roots_with_opposite_head_outcomes | 2 per comparator | identical (sign = NEW_SUCCESS − other_SUCCESS) |
+| six-observation heads | 34 | identity matched 35 − short_before_six 1 = 34; which pair is short needs raw shared-control journals |
+| eligible primary roots | 17 | 17 of 24 primary roots fully covered on both heads |
+| excluded primary roots | 7 | 24 − 17 |
+| root label counts | {tie: 16, positive: 1} | identical; positive root in stratum 120/1, fit split |
+| tie_fraction / strata_with_nonzero | 0.9411764705882353 / 1 | identical |
+| split_support | fit {tie:9,pos:1}, validation {tie:3}, held_out {tie:4} | identical |
+
+Derivation notes: head ELIGIBLE-cut ⇔ all three arms have normalized rows (every vendored head has complete coverage); root label = `label_class(mean over heads of BRANCH_Y[NEW] − BRANCH_Y[OLD])` with SUCCESS=1 else 0, matching `scoped_pilot_analysis.py`/`full_prefix_analysis.py`.
 
 ## Prospective falsifiable signal (distinct follow-up mechanism)
 
@@ -49,7 +67,7 @@ Reproduced registered statistics (all asserted, `reproduction/RESULT.json` → `
 
 ## Checks, cost, next action
 
-- Checks: `continuation_check.py --lane a --verify-evidence` PASS; reproduction PASS (10/10 assertions); `scripts/devin/check_bundle.py` not run (optional smoke; scoped edits only under `devin/work/a/`).
+- Checks: `continuation_check.py --lane a --verify-evidence` PASS (pkg 1); reproduction PASS (26/26 assertions).
 - Compute: none requested; stdlib JSON reads only. Cumulative experimental cost: 0.
-- Remote verification: `git ls-remote origin refs/heads/codex/devin-a` matches the pushed tip recorded by R0 via remote branch watch.
-- Next bounded action: extend the reproduction to primary-stratum restricted matched counts (34 six-observation heads) by joining `MECHANISM_RESULT.json` `primary` block against protocol `primary_eligible` flags; or, if raw journals are wanted, request the s01–s08 archive subset or a per-head block-gap table from the authorized Drive owner (`doastra-ab-a-20261108`).
+- Remote verification: `git ls-remote origin refs/heads/codex/devin-a` matches the pushed tip.
+- Next bounded action: reproduce the bootstrap interval endpoints (seed 2611161401, 5000 stratified root draws over the 24 independent planned roots, percentile envelope) from the same vendored inputs — needs the exact resampling rule from `full_prefix_analysis.py`; or reproduce per-stratum matched tables from `MECHANISM_RESULT.json` `strata` block. R0 owns the Drive-owner path; do not request artifacts.
