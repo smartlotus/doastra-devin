@@ -19,19 +19,21 @@
   "seed_screening": {
     "candidate_base": 3000,
     "selected": 100,
-    "rejected": 283,
-    "pass_rate": 0.261,
-    "criteria": "all 48 conditions: displaced block & goal inside [7,505]^2, no agent (r=15) overlap, reset coverage < 0.95 vs both goals"
+    "rejected": 284,
+    "pass_rate": 0.26,
+    "seed_range": [3000, 3383],
+    "criteria": "all 48 conditions: displaced block & goal inside [7,504]^2, no agent (r=15) overlap, reset coverage < 0.95 vs both goals"
   },
   "unit_tests": {
-    "total": 9,
-    "passed": 9,
+    "total": 11,
+    "passed": 11,
     "names": [
       "test_zero_delta_identical", "test_object_shift_moves_block_only",
       "test_goal_shift_moves_goal_only", "test_joint_shift_moves_both",
       "test_never_terminates", "test_coverage_oracle_matches_env",
       "test_goal_shift_visible_in_render", "test_seed_screening",
-      "test_record_smoke"
+      "test_record_smoke", "test_shift_is_exact",
+      "test_unscreened_seed_marks_invalid"
     ]
   },
   "results": {
@@ -44,6 +46,7 @@
   "deviations": [
     "validity screening adds reset-coverage<0.95 vs both goals (brief only specified bounds/overlap; instantly-solved seeds are meaningless for displaced criteria, matching P1 'valid' semantics)",
     "trajectory npz artifacts will live on Drive per protocol, not committed",
-    "no Colab used; all verification on local CPU"
+    "no Colab used; all verification on local CPU",
+    "review fixes: inner bound corrected 505->504 (wall inner face), seed 3330 dropped on rescreen; post-displacement space.step removed (collision response perturbed the shift) in favor of reindex_shapes_for_body; per-episode 'valid' now re-verifies feasibility via an identically displaced probe env; JSONL policy_id records the short gate name"
   ]
 }

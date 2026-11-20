@@ -31,8 +31,8 @@ from gym_pusht.envs.pusht import PushTEnv, pymunk_to_shapely
 SUCCESS_THRESHOLD = 0.95
 EPISODE_LENGTH = 300
 
-# arena inner face: walls are segments at 5/506 with radius 2
-INNER_BOUNDS = sg.box(7.0, 7.0, 505.0, 505.0)
+# arena inner face: wall segments at 5/506 with radius 2 -> inner faces 7/504
+INNER_BOUNDS = sg.box(7.0, 7.0, 504.0, 504.0)
 AGENT_RADIUS = 15.0
 
 # P3 amplitude grid: 10/20/40/60% of the 120 px T bar, integer px
@@ -96,7 +96,9 @@ class DisplacedPushTEnv(PushTEnv):
                 p = self.block.position
                 self.block.position = (float(p.x + self.delta[0]),
                                        float(p.y + self.delta[1]))
-                self.space.step(self.dt)
+                # exact translation: no physics step (collision response
+                # would perturb the shift); refresh the spatial index instead
+                self.space.reindex_shapes_for_body(self.block)
             if self.displace_kind in ("goal", "joint"):
                 self.goal_pose = self.goal_pose + np.array(
                     [self.delta[0], self.delta[1], 0.0])
@@ -118,6 +120,21 @@ def make_displaced_env(env_cfg, kind=None, delta=(0.0, 0.0)):
     return DisplacedPushTEnv(kind=kind, delta=delta, **kw)
 
 
+def _geoms_ok(block_geom, goal_geom, home_goal_geom, agent) -> bool:
+    """Feasibility of ONE displaced configuration."""
+    if not (INNER_BOUNDS.covers(block_geom) and INNER_BOUNDS.covers(goal_geom)):
+        return False
+    if block_geom.intersects(agent) or goal_geom.intersects(agent):
+        return False
+    if block_geom.intersection(goal_geom).area / goal_geom.area \
+            >= SUCCESS_THRESHOLD:
+        return False
+    if block_geom.intersection(home_goal_geom).area / home_goal_geom.area \
+            >= SUCCESS_THRESHOLD:
+        return False
+    return True
+
+
 def feasible_conditions(env):
     """For the CURRENT reset state of `env`, return the list of CONDITIONS
     under which the displaced config is feasible (in bounds, no agent
@@ -131,17 +148,20 @@ def feasible_conditions(env):
         dx, dy = c["dir"][0] * c["amp"], c["dir"][1] * c["amp"]
         bg = affinity.translate(block0, dx, dy) if c["kind"] in ("object", "joint") else block0
         gg = affinity.translate(goal0, dx, dy) if c["kind"] in ("goal", "joint") else goal0
-        if not (INNER_BOUNDS.covers(bg) and INNER_BOUNDS.covers(gg)):
-            continue
-        if bg.intersects(agent) or gg.intersects(agent):
-            continue
-        g_area = gg.area
-        if bg.intersection(gg).area / g_area >= SUCCESS_THRESHOLD:
-            continue
-        if bg.intersection(goal0).area / goal0.area >= SUCCESS_THRESHOLD:
-            continue
-        ok.append(c)
+        if _geoms_ok(bg, gg, goal0, agent):
+            ok.append(c)
     return ok
+
+
+def displaced_state_feasible(env, home_goal_pose) -> bool:
+    """Whether the env's CURRENT (already displaced) reset state is feasible:
+    block/goal in bounds, no agent overlap, coverage < threshold vs the
+    current and the home goal."""
+    u = env.unwrapped
+    bg = pymunk_to_shapely(u.block, u.block.shapes)
+    gg = goal_geom_at(env, u.goal_pose)
+    hg = goal_geom_at(env, home_goal_pose)
+    return _geoms_ok(bg, gg, hg, agent_geom(env))
 
 
 def screen_seeds(env, n_needed=100, base=SEED_CANDIDATE_BASE,

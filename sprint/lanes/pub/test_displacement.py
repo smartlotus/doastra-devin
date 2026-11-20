@@ -78,6 +78,37 @@ def test_joint_shift_moves_both():
                        ref.unwrapped.goal_pose[:2] + DELTA)
 
 
+def test_shift_is_exact():
+    # finding: a physics settle step after displacement perturbed the shift
+    env = DisplacedPushTEnv(kind="object", delta=[24.0, 0.0], **GYM_KW)
+    _, info = env.reset(seed=SEED)
+    ref = DisplacedPushTEnv(kind="home", **GYM_KW)
+    _, rinfo = ref.reset(seed=SEED)
+    moved = np.asarray(info["block_pose"][:2]) - np.asarray(rinfo["block_pose"][:2])
+    assert np.allclose(moved, [24.0, 0.0], atol=1e-6)
+
+
+def test_unscreened_seed_marks_invalid(tmp_path=None):
+    # a seed/condition outside the screened set must land valid=False
+    import tempfile
+    from run_displacement import run
+
+    class Stub:
+        def reset(self):
+            pass
+
+        def select_action(self, obs):
+            import torch
+            n = next(iter(obs.values())).shape[0]
+            return torch.rand(n, 2) * 512
+
+    out = Path(tempfile.mkdtemp()) / "rows.jsonl"
+    recs = run("stub", [3001], "object", np.array([0.0, 72.0]),
+               1, "cpu", str(out), None, "gym_pusht", "test", "t",
+               "PUBLIC", None, horizon=5, policy=Stub())
+    assert recs[0]["valid"] is False
+
+
 def test_never_terminates():
     env = DisplacedPushTEnv(kind="home", **GYM_KW)
     env.reset(seed=SEED)

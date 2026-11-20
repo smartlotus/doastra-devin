@@ -30,11 +30,19 @@ if os.path.isdir(LEROBOT_SRC) and LEROBOT_SRC not in sys.path:
 from huggingface_hub import snapshot_download  # noqa: E402
 
 from displacement import (  # noqa: E402
-    DisplacedPushTEnv, SUCCESS_THRESHOLD, coverage, screen_seeds,
+    DisplacedPushTEnv, SUCCESS_THRESHOLD, coverage,
+    displaced_state_feasible, screen_seeds,
 )
 from run_p1 import patched_policy_dir  # noqa: E402
 
 HOME_GOAL = np.array([256.0, 256.0, np.pi / 4])
+
+
+def _probe_state(probe, seed):
+    """Reset the probe to `seed` (same kind/delta as the workers, so it lands
+    in the identical displaced start state) and return it for checks."""
+    probe.reset(seed=seed)
+    return probe
 
 
 def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
@@ -70,6 +78,9 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
             seed=batch + [None] * (env.num_envs - len(batch)))
         block0 = np.array([tuple(p) for p in reset_info["block_pose"]])
         goal_pose = np.array([tuple(p) for p in reset_info["goal_pose"]])
+        feasible = [displaced_state_feasible(
+            _probe_state(probe, int(batch[i])), HOME_GOAL)
+            for i in range(len(batch))]
         bp_seq = [[] for _ in range(env.num_envs)]
         ap_seq = [[] for _ in range(env.num_envs)]
         t_b0 = time.time()
@@ -105,7 +116,7 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
                 "platform": platform,
                 "run_id": run_id,
                 "git_sha": git_sha,
-                "policy_id": policy_id,
+                "policy_id": policy_id.split("/")[-1],
                 "arm": arm,
                 "train_seed": train_seed,
                 "kind": kind or "home",
@@ -114,8 +125,7 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
                 "object_shift": [float(delta[0]), float(delta[1])]
                      if kind in ("object", "joint") else [0.0, 0.0],
                 "reset_seed": int(batch[i]),
-                "valid": bool(cov_cur[0] <= SUCCESS_THRESHOLD
-                              and cov_home[0] <= SUCCESS_THRESHOLD),
+                "valid": bool(feasible[i]),
                 "horizon": int(horizon),
                 "hit_current_first": bool(hit_cur),
                 "hit_current_hold10": hold(cov_cur),
