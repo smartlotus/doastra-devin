@@ -1,0 +1,49 @@
+{
+  "package": "P2",
+  "question": "gym_pusht 的 object/goal/joint 像素位移封装、不提前终止记录、双目标覆盖率事后计算与固定种子预筛",
+  "deliverables": {
+    "wrapper": "sprint/lanes/pub/displacement.py",
+    "runner": "sprint/lanes/pub/run_displacement.py",
+    "tests": "sprint/lanes/pub/test_displacement.py",
+    "eval_seeds": "sprint/lanes/pub/eval_seeds.json",
+    "render_check": "sprint/lanes/pub/reports/P2_goal_shift.png"
+  },
+  "conditions": {
+    "kinds": ["object", "goal", "joint"],
+    "directions": [[1,0],[-1,0],[0,1],[0,-1]],
+    "amplitudes_px": [12, 24, 48, 72],
+    "amplitude_basis": "T bar length 120px x 10/20/40/60%",
+    "n_conditions": 48
+  },
+  "goal_zone_overlap_fraction": {"12": 0.6996, "24": 0.4449, "48": 0.1429, "72": 0.1147},
+  "seed_screening": {
+    "candidate_base": 3000,
+    "selected": 100,
+    "rejected": 283,
+    "pass_rate": 0.261,
+    "criteria": "all 48 conditions: displaced block & goal inside [7,505]^2, no agent (r=15) overlap, reset coverage < 0.95 vs both goals"
+  },
+  "unit_tests": {
+    "total": 9,
+    "passed": 9,
+    "names": [
+      "test_zero_delta_identical", "test_object_shift_moves_block_only",
+      "test_goal_shift_moves_goal_only", "test_joint_shift_moves_both",
+      "test_never_terminates", "test_coverage_oracle_matches_env",
+      "test_goal_shift_visible_in_render", "test_seed_screening",
+      "test_record_smoke"
+    ]
+  },
+  "results": {
+    "wrapper_semantics_verified": true,
+    "non_terminating": true,
+    "delta_zero_identical": true,
+    "render_check": "goal shifted +72px visible, diff pixels in right half"
+  },
+  "cost": {"colab_units_used": 0.0, "gpu_hours": 0.0, "wall_hours": 0.08},
+  "deviations": [
+    "validity screening adds reset-coverage<0.95 vs both goals (brief only specified bounds/overlap; instantly-solved seeds are meaningless for displaced criteria, matching P1 'valid' semantics)",
+    "trajectory npz artifacts will live on Drive per protocol, not committed",
+    "no Colab used; all verification on local CPU"
+  ]
+}
