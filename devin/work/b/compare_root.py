@@ -58,14 +58,20 @@ def check_rows(audit, plan):
     missing_rows = [list(c) for c in expected if c not in seen]
     unexpected = [list(c) for c in seen if c not in expected]
     duplicates = [list(c) for c in sorted({tuple(c) for c in seen if seen.count(c) > 1})]
+    technical_unknown = [
+        [r.get("seed"), r.get("arm"), r.get("status")]
+        for r in rows
+        if r.get("technical_error") or r.get("status") in (None, "TECHNICAL_UNKNOWN")
+    ]
     return {
         "expected": len(expected),
         "present": len(rows),
         "missing": missing_rows,
         "unexpected": unexpected,
         "duplicates": duplicates,
+        "technical_unknown": technical_unknown,
         "audit_declared_missing": missing,
-        "pass": not missing_rows and not unexpected and not duplicates and missing == [],
+        "pass": not missing_rows and not unexpected and not duplicates and not technical_unknown and missing == [],
     }
 
 
