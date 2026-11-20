@@ -40,6 +40,20 @@ Comparator sees packaged compact receipts only; archive bytes remain in private 
 
 Extend the comparator to the root_03 independent audit once the original owner publishes it, and to each later audited root; keep per-root and cumulative (64-cell) denominators. Any actual handoff candidate returns to R0 / the original B owner — none taken here.
 
+## Package 2: root_03 observation-level check + cumulative denominator
+
+`devin/work/b/check_root03_observation.py` (read-only) validates the vendored `ROOT_03_CLOSEOUT_OBSERVATION.json` against the frozen plan. Report: `devin/work/b/root03_observation_check.json`. `python3 devin/work/b/test_comparator.py` → ALL PASS (21 assertions).
+
+**Verifiable at observation level** (all PASS):
+- terminal `COLAB_CONDITIONAL_ROOT_COMPLETE`; `automatic_replay: false`; four source-receipt digests recorded.
+- aggregate counts within per-root caps: controls 4,620 ≤ 8,000; physics 231,000 ≤ 400,000; fte/native 779 ≤ 1,342; resets 8 ≤ 8; teacher/optimizer = 0.
+- release `RELEASE_CONFIRMED` with endpoint `gpu-t4-s-usw1b3-10ovlmr96rwuh` and notebook UUID present.
+- archive declared: `1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK`, 2,119,680 bytes, sha256 `9e178df7…`, `FULL_BYTE_SHA256_PASS`.
+
+**NOT verifiable at observation level** (AUDIT_NOT_OBSERVED): per-row (seed, arm) coverage of the 8 cells; per-row 1,000-control horizon; audit-vs-row-charge reconciliation; trace/initial-observation identities; paid-lease and 4,080 s active cap; audit-level release fields. **DRIVE_INDEX has no root_03 entry** — the index predates the closeout, so archive identity is observation-declared only, not cross-validated.
+
+**Cumulative 64-cell denominator**: 16 independently audited (roots 01t02, 02) + 8 observed-complete pending audit (root_03) + 40 unopened (roots 04–08) = 64. Cumulative observed charges within total caps (controls 9,744 ≤ 64,000; resets 24 ≤ 64).
+
 ## Next decisive question
 
 Did root_03's eight head-by-arm rows complete within the frozen budgets, and what does its independent audit record? Exact receipt needed: root_03 `INDEPENDENT_AUDIT.json` (the `audit_conditional_pilot.py 3` output, i.e. `CONDITIONAL_ROOT_03_INDEPENDENT_AUDIT.json` and `.runtime/ab_b_local_20261110/near_goal_conditional_feasibility_001/root_03/output/PILOT_ROOT_RESULT.json` + `LEDGER.json`) from original owner `coordinator/codex-b-resume-20261117` — or its packaged copy under `devin/evidence/b_runtime/root_03/`.

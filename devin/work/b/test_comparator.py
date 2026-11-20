@@ -84,6 +84,34 @@ def main():
         expect(code == 2 and report["checks"]["budgets"]["rows_over_horizon"],
                "tamper: horizon breach reported")
 
+    # root_03 observation-level check and cumulative denominator.
+    obs_proc = subprocess.run(
+        [PY, str(REPO_ROOT / "devin/work/b/check_root03_observation.py")],
+        capture_output=True, text=True, cwd=REPO_ROOT, check=False,
+    )
+    obs_report = json.loads(obs_proc.stdout)
+    obs = obs_report["root_03_observation"]
+    expect(obs_proc.returncode == 0 and obs["pass"], "root_03 observation check PASS")
+    expect(obs["aggregate_budgets"]["pass"], "root_03 aggregate counts within per-root caps")
+    expect(obs["archive"]["pass"] and obs["archive"]["drive_index_match"] is False,
+           "root_03 archive: observation-declared identity, no DRIVE_INDEX entry")
+    expect(obs["audit_gap"]["pass"] and obs["audit_gap"]["independently_audited_rows_at_handoff"] == 16,
+           "root_03 audit gap declared, 16/64 audited")
+    expect(len(obs["not_verifiable_at_observation_level"]) == 7,
+           "row-level items stay AUDIT_NOT_OBSERVED")
+    totals = obs_report["cumulative_denominator"]["totals"]
+    expect(
+        totals == {
+            "independently_audited_cells": 16,
+            "observed_complete_pending_audit_cells": 8,
+            "unopened_cells": 40,
+            "planned_cells": 64,
+        },
+        "cumulative denominator 16 audited + 8 pending + 40 unopened = 64",
+    )
+    expect(obs_report["cumulative_denominator"]["within_total_caps"],
+           "cumulative charges within total caps")
+
     print("ALL COMPARATOR CHECKS PASS")
     return 0
 

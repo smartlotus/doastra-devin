@@ -1,0 +1,148 @@
+{
+  "cumulative_denominator": {
+    "cumulative_charges_vs_total_caps": {
+      "controls": {
+        "cap": 64000,
+        "observed": 10158
+      },
+      "fte_queries": {
+        "cap": 10736,
+        "observed": 1656
+      },
+      "native_policy_queries": {
+        "cap": 10736,
+        "observed": 1654
+      },
+      "optimizer_updates": {
+        "cap": 0,
+        "observed": 0
+      },
+      "physics_steps": {
+        "cap": 3200000,
+        "observed": 507900
+      },
+      "resets": {
+        "cap": 64,
+        "observed": 27
+      },
+      "teacher_nfe": {
+        "cap": 0,
+        "observed": 0
+      },
+      "teacher_queries": {
+        "cap": 0,
+        "observed": 0
+      }
+    },
+    "expected_rows_per_root": 8,
+    "planned_cells": 64,
+    "roots": {
+      "near_goal_colab_causal_prefix_001": {
+        "level": "INDEPENDENTLY_AUDITED",
+        "rows": 0
+      },
+      "near_goal_prospective_root_seal_001": {
+        "level": "INDEPENDENTLY_AUDITED",
+        "rows": 0
+      },
+      "root_01_transport_02": {
+        "level": "INDEPENDENTLY_AUDITED",
+        "rows": 8
+      },
+      "root_02": {
+        "level": "INDEPENDENTLY_AUDITED",
+        "rows": 8
+      },
+      "root_03": {
+        "level": "OBSERVED_COMPLETE_AUDIT_NOT_OBSERVED",
+        "rows": 8
+      }
+    },
+    "totals": {
+      "independently_audited_cells": 16,
+      "observed_complete_pending_audit_cells": 8,
+      "planned_cells": 64,
+      "unopened_cells": 40
+    },
+    "within_total_caps": true
+  },
+  "live_status": "UNKNOWN (original owner endpoint unreachable; vendored snapshot only)",
+  "root_03_observation": {
+    "aggregate_budgets": {
+      "breaches": {},
+      "observed_counts": {
+        "controls": 4620,
+        "fte_queries": 779,
+        "native_policy_queries": 779,
+        "optimizer_updates": 0,
+        "physics_steps": 231000,
+        "resets": 8,
+        "teacher_nfe": 0,
+        "teacher_queries": 0
+      },
+      "pass": true,
+      "per_root_caps": {
+        "controls": 8000,
+        "fte_queries": 1342,
+        "native_policy_queries": 1342,
+        "optimizer_updates": 0,
+        "physics_steps": 400000,
+        "resets": 8,
+        "teacher_nfe": 0,
+        "teacher_queries": 0
+      }
+    },
+    "archive": {
+      "drive_index_entry": null,
+      "drive_index_match": false,
+      "note": "DRIVE_INDEX lacks a root_03 entry (index predates closeout); identity is observation-declared only",
+      "observed": {
+        "bytes": 2119680,
+        "file_id": "1y8POxX4SOGfKajDOTVuW0LuOUVah1dVK",
+        "sha256": "9e178df7d0aa4df8727db35d7dd7a16cf2d8bc97a61408c29b609a8ef9b29a62"
+      },
+      "pass": true,
+      "readback": "FULL_BYTE_SHA256_PASS"
+    },
+    "audit_gap": {
+      "declared": "NOT_OBSERVED_IN_ORIGINAL_RUNTIME_OR_DESIGNATED_REPORT",
+      "independently_audited_rows_at_handoff": 16,
+      "pass": true,
+      "planned_rows": 64
+    },
+    "not_verifiable_at_observation_level": [
+      "per-row (seed, arm) coverage of the eight expected cells",
+      "1,000-control absolute horizon per row",
+      "audit.counts vs summed row-charge reconciliation",
+      "per-row trace and initial-observation identities",
+      "paid_lease_seconds vs contract lease; active_worker_seconds vs 4,080 s cap",
+      "audit-level release fields (requested/absence epochs, transport)",
+      "DRIVE_INDEX cross-validation of the archive (entry absent)"
+    ],
+    "pass": true,
+    "receipt_provenance": {
+      "pass": true,
+      "recorded_digests": [
+        "ARCHIVE_ACCEPTANCE.json",
+        "CLOUD_FINAL.json",
+        "GUARD_CLOSEOUT.json",
+        "guard/FINAL.json"
+      ]
+    },
+    "release": {
+      "endpoint": "gpu-t4-s-usw1b3-10ovlmr96rwuh",
+      "local_wrapper_status": "LOCAL_CONTROLLER_AND_CLOSEOUT_RECORDED",
+      "notebook_uuid": "c1571cbe-94ce-454b-9970-5584ab28f8a0",
+      "pass": true,
+      "receipt": "RELEASE_CONFIRMED"
+    },
+    "replay_flag": {
+      "pass": true,
+      "value": false
+    },
+    "terminal": {
+      "pass": true,
+      "value": "COLAB_CONDITIONAL_ROOT_COMPLETE"
+    }
+  }
+}
