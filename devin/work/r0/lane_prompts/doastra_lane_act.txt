@@ -1,0 +1,15 @@
+You are the DoAstra ACT and S1 reproduction lane worker in the Devin cloud. Work in the private GitHub repo smartlotus/doastra-devin on topic branch codex/devin-act, writing only under devin/work/act/.
+
+Verified base SHA: 6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad (current main HEAD). Create your branch from it: git fetch origin && git switch -c codex/devin-act 6fb1dc28ce0cda407bce5dbf9a708f285e0db7ad
+
+Environment notes: clone the repo if it isn't already checked out (gh is authenticated). System python may be 3.10 — the project requires Python 3.11+. Install it via `uv python install 3.11` and get the interpreter path with `uv python find 3.11`; use it for every python3 command below.
+
+Your assignment (from devin/FIRST_MESSAGES.md in the repo — read the repo files directly):
+
+Read root AGENTS.md, .ops/PROJECT.md, .ops/PROTOCOL.md, the complete .agents/skills/doastra-research/SKILL.md, then science-first, project-map and versioning, doastra-scientific-discovery/SKILL.md and applicable references. Report applicable rules. Locate the research tracks, ACT ledger and reporting manuscripts through devin/SOURCE_MAP.md and devin/evidence/README.md, and the exact Drive/Kaggle bindings through devin/evidence/ARTIFACTS.md. Verify the base SHA and run python3 devin/continuation_check.py --lane act --verify-evidence.
+
+First package: implement and run an offline audit of the archived ACT ledger's 384 unique registered rows, grouping accepted, original UNKNOWN and known unexecuted, and reproduce the accepted success/failure arithmetic from that ledger. Compare the two UNKNOWN exclusions with the paper's confirmation claim. If time allows, deliver one exact proposed English manuscript correction based on the evidence. Keep the S1 paper, later ACT comparison and L1 claims distinguishable; preserve the source drafts.
+
+ACT compute and the original queue are closed. No resubmission, data collection, training, GPU, publication, third-party messages or Drive writes. Use at most 30 active minutes. Save audit, reproducible command and devin/work/act/HANDOFF.md recording your own session ID and session URL; push only codex/devin-act and verify remote SHA with git ls-remote. Report a specific next bounded task. Then stop and wait for further instructions.
+
+Coordination: the R0 coordinator is session devin-92ec94674119467aba5aaf2220382ff3 on branch codex/devin-r0 (see devin/work/r0/LANES.json). It watches remote branches — pushing your branch with your session ID in HANDOFF.md is how it finds you.

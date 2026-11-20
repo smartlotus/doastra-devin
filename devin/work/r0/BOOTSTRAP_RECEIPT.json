@@ -1,0 +1,19 @@
+{
+  "schema": "doastra-devin-r0-bootstrap-v1",
+  "session": "devin-92ec94674119467aba5aaf2220382ff3",
+  "session_url": "https://app.devin.ai/sessions/92ec94674119467aba5aaf2220382ff3",
+  "repository": "smartlotus/doastra-devin",
+  "base_sha": "ca11bd3c8c98aa4340eb307b0c90b41fd00773b1",
+  "branch": "codex/devin-r0",
+  "shallow": "false",
+  "remote_fetch": "+refs/heads/*:refs/remotes/origin/*",
+  "python": "3.11.18",
+  "python_path": "/home/ubuntu/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11",
+  "free_disk_bytes": 100427173888,
+  "checks": {
+    "check_bundle": "PASS (7 tests, cpu_core_smoke PASS, payload 144531043 bytes / 9572 files)",
+    "continuation_check_lane_r0": "PASS (evidence groups a,b,act,papers,recovery,s1,shared; runtime_authority READ_ONLY)",
+    "test_r0_schedule": "PASS",
+    "test_r0_reentry": "PASS (2 tests: stale copy surfaces DUPLICATE_LANE_WRITER/STALE_CHECKOUT/STALE_EVIDENCE_INVENTORY; owned lane tip clear)"
+  }
+}
