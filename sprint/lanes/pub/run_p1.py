@@ -41,7 +41,9 @@ SUCCESS_THRESHOLD = 0.95
 
 
 def patched_policy_dir(repo_id: str, cfg_patch: dict | None = None) -> str:
-    src = Path(snapshot_download(repo_id))
+    # a local checkpoint directory (e.g. a P4 fine-tune output) is used as-is;
+    # anything else is treated as a HF hub id and snapshot-downloaded
+    src = Path(repo_id) if Path(repo_id).is_dir() else Path(snapshot_download(repo_id))
     dst = Path(tempfile.mkdtemp(prefix="pusht_policy_")) / "model"
     # dereference: HF snapshot files are relative symlinks into blobs/, which
     # would break after copying into /tmp
