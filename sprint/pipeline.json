@@ -3,28 +3,28 @@
  "limits": {
   "max_file_bytes": 2000000,
   "max_lane_bytes": 8000000,
-  "colab_reserve_units": 40
+  "colab_reserve_units": null
  },
  "lanes": {
   "evid": {
    "dir": "sprint/lanes/evid",
    "branch": "sprint/evid",
-   "colab_cap": 0
+   "colab_cap": null
   },
   "pub": {
    "dir": "sprint/lanes/pub",
    "branch": "sprint/pub",
-   "colab_cap": 45
+   "colab_cap": null
   },
   "arm": {
    "dir": "sprint/lanes/arm",
    "branch": "sprint/arm",
-   "colab_cap": 110
+   "colab_cap": null
   },
   "paper": {
    "dir": "sprint/lanes/paper",
    "branch": "sprint/paper-<package>",
-   "colab_cap": 0
+   "colab_cap": null
   }
  },
  "packages": [
@@ -62,8 +62,7 @@
    "id": "P1",
    "lane": "pub",
    "deps": [],
-   "type": "doc",
-   "colab_cap": 2
+   "type": "doc"
   },
   {
    "id": "P2",
@@ -71,8 +70,7 @@
    "deps": [
     "P1"
    ],
-   "type": "doc",
-   "colab_cap": 2
+   "type": "doc"
   },
   {
    "id": "P3",
@@ -81,7 +79,6 @@
     "P2"
    ],
    "type": "rows",
-   "colab_cap": 20,
    "min_valid": 80,
    "gate": {
     "name": "G1",
@@ -98,7 +95,6 @@
     "P3"
    ],
    "type": "doc",
-   "colab_cap": 10,
    "required_files": [
     "reports/P4.checkpoints.json"
    ]
@@ -110,7 +106,6 @@
     "P4"
    ],
    "type": "rows",
-   "colab_cap": 20,
    "min_valid": 80,
    "gate": {
     "name": "G3-pub",
@@ -125,11 +120,19 @@
    }
   },
   {
+   "id": "P3b",
+   "lane": "pub",
+   "deps": [
+    "P3"
+   ],
+   "type": "rows",
+   "min_valid": 80
+  },
+  {
    "id": "S1",
    "lane": "arm",
    "deps": [],
-   "type": "doc",
-   "colab_cap": 5
+   "type": "doc"
   },
   {
    "id": "S2",
@@ -137,8 +140,7 @@
    "deps": [
     "S1"
    ],
-   "type": "doc",
-   "colab_cap": 3
+   "type": "doc"
   },
   {
    "id": "S3",
@@ -147,7 +149,6 @@
     "S2"
    ],
    "type": "doc",
-   "colab_cap": 7,
    "optional_rows": true
   },
   {
@@ -157,7 +158,6 @@
     "S3"
    ],
    "type": "doc",
-   "colab_cap": 10,
    "required_files": [
     "reports/S4.datasets.json"
    ]
@@ -169,7 +169,6 @@
     "S4"
    ],
    "type": "rows",
-   "colab_cap": 35,
    "min_valid": 40,
    "gate": {
     "name": "G2",
@@ -188,7 +187,6 @@
     "S5"
    ],
    "type": "rows",
-   "colab_cap": 50,
    "min_valid": 40,
    "gate": {
     "name": "G3-arm",
@@ -201,6 +199,24 @@
      "ACT-REL-HOME"
     ]
    }
+  },
+  {
+   "id": "S3b",
+   "lane": "arm",
+   "deps": [
+    "S3"
+   ],
+   "type": "rows",
+   "min_valid": 40
+  },
+  {
+   "id": "S7",
+   "lane": "arm",
+   "deps": [
+    "S6"
+   ],
+   "type": "doc",
+   "optional_rows": true
   },
   {
    "id": "W1",
@@ -225,7 +241,10 @@
    "deps": [
     "W1",
     "P5",
-    "S6"
+    "S6",
+    "P3b",
+    "S3b",
+    "S7"
    ],
    "type": "doc",
    "executor": "evid",
