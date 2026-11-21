@@ -98,7 +98,10 @@
     "P3"
    ],
    "type": "doc",
-   "colab_cap": 10
+   "colab_cap": 10,
+   "required_files": [
+    "reports/P4.checkpoints.json"
+   ]
   },
   {
    "id": "P5",
@@ -154,7 +157,10 @@
     "S3"
    ],
    "type": "doc",
-   "colab_cap": 10
+   "colab_cap": 10,
+   "required_files": [
+    "reports/S4.datasets.json"
+   ]
   },
   {
    "id": "S5",
@@ -170,7 +176,10 @@
     "type": "baseline",
     "policy_id": "ACT",
     "arm": "ACT-ABS-HOME"
-   }
+   },
+   "required_files": [
+    "reports/S5.checkpoints.json"
+   ]
   },
   {
    "id": "S6",
@@ -202,7 +211,13 @@
     "S3"
    ],
    "type": "doc",
-   "executor": "evid"
+   "executor": "evid",
+   "required_files": [
+    "manuscript/main.tex",
+    "manuscript/main.pdf",
+    "build/build_all.py",
+    "claims.csv"
+   ]
   },
   {
    "id": "W2",
@@ -213,7 +228,13 @@
     "S6"
    ],
    "type": "doc",
-   "executor": "evid"
+   "executor": "evid",
+   "required_files": [
+    "manuscript/main.tex",
+    "manuscript/main.pdf",
+    "build/build_all.py",
+    "claims.csv"
+   ]
   },
   {
    "id": "RT1",
@@ -222,7 +243,10 @@
     "W2"
    ],
    "type": "doc",
-   "executor": "pub"
+   "executor": "pub",
+   "required_files": [
+    "review/RT1.md"
+   ]
   },
   {
    "id": "W3",
@@ -232,7 +256,13 @@
    ],
    "type": "doc",
    "executor": "evid",
-   "final": true
+   "final": true,
+   "required_files": [
+    "manuscript/main.pdf",
+    "review/RESPONSE.md",
+    "REPRODUCE.md",
+    "HUMAN_TODO.md"
+   ]
   }
  ],
  "gate_pass": {

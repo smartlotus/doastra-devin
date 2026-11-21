@@ -63,6 +63,13 @@ class AcceptTests(unittest.TestCase):
         tracking = self.run_accept("P3", "pub", rows=public_rows(follow_every=2))
         self.assertEqual((tracking["verdict"], tracking["gate"]["overall"]), ("ESCALATE", "FAIL"))
 
+    def test_extra_arm_and_required_files(self):
+        ddim = [r for r in blind_policy_rows("PUBLIC_DDIM10", None, 0, n=100, policy="diffusion_pusht")
+                if r["kind"] == "home"]
+        mixed = self.run_accept("P3", "pub", rows=public_rows() + ddim)
+        self.assertEqual((mixed["verdict"], mixed["gate"]["overall"]), ("ACCEPT", "PASS"))
+        self.assertEqual(self.run_accept("W1", "paper")["verdict"], "REVISE")
+
     def test_rows_must_be_complete_and_summarised(self):
         self.assertEqual(self.run_accept("P3", "pub", rows=public_rows(n=20))["verdict"], "REVISE")
         self.assertEqual(self.run_accept("P3", "pub", rows=public_rows(), summary=None)["verdict"], "REVISE")
