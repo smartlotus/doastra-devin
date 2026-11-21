@@ -1,0 +1,55 @@
+{
+ "package": "S3",
+ "lane": "arm",
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 0,
+  "wall_hours": 6.2
+ },
+ "cost_per_rollout_units": 0,
+ "cost_per_rollout_seconds": {"act_legacy": 180, "dp_legacy_ddim25": 676},
+ "render_backend": "mesa_llvmpipe_software MUJOCO_GL=glfw DISPLAY=:0 (all 310 rollouts, same backend)",
+ "parity_home_successes": {"vm_cpu": 17, "n": 20, "s1_egl_t4": 17, "delta": 0, "within_3": true},
+ "timing_per_step_ms": {
+  "act_ondemand": {"policy": 235, "render": 60, "physics_and_criterion": 4},
+  "act_always_render_smoke": {"policy": 140, "render": 235, "physics_and_criterion": 3},
+  "note": "contended (8 procs/8 cores) for ondemand row; smoke = single proc"
+ },
+ "ondemand_render_equiv": {"episodes": 5, "bitwise_identical": true},
+ "ddim": {"steps": 25, "fix": "num_inference_steps cached on inner policy.diffusion; patched there"},
+ "episodes": {
+  "ACT_LEGACY": {"cells": ["home","target_x_p040","target_x_m040","target_x_p020","joint_x_m040"], "seeds_per_cell": 50, "horizon": 600},
+  "DP_LEGACY": {"cells": ["home","target_x_p040"], "seeds_per_cell": 30, "horizon": 600, "sampler": "DDIM25"}
+ },
+ "results": {
+  "ACT_LEGACY": {
+   "home": {"valid": 50, "first": 39, "hold10": 39, "final": 16, "home_first": 39},
+   "target_x_p040": {"valid": 49, "first": 2, "hold10": 1, "final": 0, "home_first": 10},
+   "target_x_m040": {"valid": 49, "first": 1, "hold10": 1, "final": 0, "home_first": 37},
+   "target_x_p020": {"valid": 50, "first": 9, "hold10": 9, "final": 0, "home_first": 30},
+   "joint_x_m040": {"valid": 50, "first": 1, "hold10": 1, "final": 1, "home_first": 33}
+  },
+  "DP_LEGACY": {
+   "home": {"valid": 30, "first": 21, "hold10": 20, "final": 8, "home_first": 21},
+   "target_x_p040": {"valid": 29, "first": 1, "hold10": 1, "final": 0, "home_first": 20}
+  }
+ },
+ "endpoint_median_mm": {
+  "act_target_x_p020": {"to_home": 9, "to_current": 24},
+  "act_target_x_p040": {"to_home": 23, "to_current": 55},
+  "act_joint_x_m040": {"to_home": 58, "to_current": 57}
+ },
+ "s5_cost_estimate": {"units": "15-25", "cap": 35, "note": "eval on VM free; 3-seed ACT training + pilot on Colab"},
+ "s6_cost_estimate": {"units": "10-15", "cap": 50, "note": "CPU eval qualifies: full condition set, ~4950 rollouts ~30h wall on VM, 0 CU"},
+ "artifacts": {
+  "rows": ["results/s3_episodes_act_legacy.jsonl.gz", "results/s3_episodes_dp_legacy.jsonl.gz"],
+  "equiv": "results/s3_equiv.json",
+  "script": "job/s3_eval.py"
+ },
+ "deviations": [
+  "DP per-cell seeds reduced to 30 per brief allowance (DDIM25 + CPU inference)",
+  "2 initial-state episodes marked invalid (block already at target); excluded from rates",
+  "act96 skipped per architect ruling (not this package)",
+  "dp_test initial probe ran 100-step DDPM due to lerobot cached num_inference_steps; fixed to inner model attr, no data from it used"
+ ]
+}
