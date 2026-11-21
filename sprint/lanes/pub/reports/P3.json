@@ -1,0 +1,46 @@
+{
+  "package": "P3",
+  "question": "两个公开权重在 object/goal/joint 位移下是否跟随新目标；10 步 DDIM 快采样与原位默认采样是否相差 ≤10pp",
+  "deliverables": {
+    "rows": "sprint/lanes/pub/rows/P3.*.jsonl.gz",
+    "summary": "sprint/lanes/pub/reports/P3.summary.json",
+    "analysis": "sprint/lanes/pub/reports/P3.analysis.json",
+    "runner": "sprint/lanes/pub/run_p3.py",
+    "analyzer": "sprint/lanes/pub/analyze_p3.py",
+    "report": "sprint/lanes/pub/reports/P3.md"
+  },
+  "grid": {
+    "vqbet_pusht": "全部 48 位移格 + 原位（arm PUBLIC）",
+    "diffusion_pusht": "原位 + goal@72px×4dirs + joint@72px×4dirs（arm PUBLIC）",
+    "diffusion_pusht_ddim10": "原位 100 种子，num_inference_steps=10 DDIM（arm PUBLIC_DDIM10）"
+  },
+  "episodes": 5900,
+  "seeds": "eval_seeds.json 固定 100 种子（3000–3383），300 步满回合",
+  "results": {
+    "home_success": {
+      "diffusion_pusht.PUBLIC": {"first": 0.67, "hold10": 0.43, "final": 0.26},
+      "diffusion_pusht.PUBLIC_DDIM10": {"first": 0.70, "hold10": 0.54, "final": 0.29},
+      "vqbet_pusht.PUBLIC": {"first": 0.60, "hold10": 0.32, "final": 0.11}
+    },
+    "displaced_success": "diffusion goal/joint@72px 0/400；vqbet goal 12px first 6.2% → 24px ≤1% → 48/72px 0；joint 同型；object 全 0",
+    "decomposition": "所有位移格 stale=0、both=0；失败一律记 other（两个目标都未达标），vqbet goal@12 follow 仅 1.75%",
+    "tracking_gain": {
+      "diffusion_pusht@72": 0.264,
+      "vqbet_pusht@12": 0.722,
+      "vqbet_pusht@24": 0.538,
+      "vqbet_pusht@48": 0.362,
+      "vqbet_pusht@72": 0.388
+    },
+    "gate_G1": {"verdict": "PASS_NEAR_THRESHOLD", "primary_criterion": "first", "diffusion_home_first": 0.67, "follow": 0.0, "tracking_gain": 0.264},
+    "interpretation": "两公开权重均不跟随位移目标；端点分布仍随位移显著移动但从不落到新目标区（stale=0）"
+  },
+  "ddim10_qualified": false,
+  "ddim10_qualifier_detail": "三判据保守口径：first +3.0pp、hold10 +11.0pp、final +3.0pp（DDIM-10 更高）；hold10 超 ±10pp → false。按 WORKORDERS，P5 开工前停下上报。",
+  "cost": {"colab_units_used": 12.36, "gpu_hours": 5.0, "wall_hours": 5.0, "balance_after": 183.11},
+  "deviations": [
+    "网格按架构师裁决缩减（diffusion 9 格无 object 族；vqbet 全 48 格）；DDIM-10 资格测试为新增 arm PUBLIC_DDIM10",
+    "Colab 运行时三次被回收/一次换卡重建，计 ~3 CU 损失；行文件按格落盘 + 本地镜像，无数据丢失",
+    "ddim10_qualified 判据任务书未指明，取三判据全部 ≤10pp 的保守口径（仅 hold10 超标）",
+    "主判据 primary_criterion=first（diffusion 原位 hold10/first=0.64<0.75 触发规则）"
+  ]
+}

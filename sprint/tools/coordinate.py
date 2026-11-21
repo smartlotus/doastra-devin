@@ -100,7 +100,8 @@ def decide(state, pipeline, pr, result, units=0.0, now=""):
     if cap and used[lane] > cap:
         hold = True
         escalate(f"{lane} 线 Colab 累计 {used[lane]} 超过上限 {cap}", "已暂停派发需要 Colab 的工作包，请决定是否追加额度。")
-    elif remaining is not None and remaining < pipeline["limits"]["colab_reserve_units"]:
+    elif (remaining is not None and pipeline["limits"].get("colab_reserve_units") is not None
+          and remaining < pipeline["limits"]["colab_reserve_units"]):
         hold = True
         escalate(f"Colab 余额估计只剩 {remaining:.1f}", "低于保留线，已暂停派发需要 Colab 的工作包。")
     plan = nxt.plan(state["accepted"], state["in_flight"], state["blocked"], pipeline)

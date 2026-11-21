@@ -1,6 +1,6 @@
 {
  "schema": "sprint-state-v1",
- "updated_utc": "2026-11-20T23:59:09Z",
+ "updated_utc": "2026-11-21T08:01:49Z",
  "sessions": {
   "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
   "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
@@ -14,11 +14,15 @@
   "E3",
   "E4",
   "S1",
-  "S2"
+  "S2",
+  "S3",
+  "S4",
+  "P3"
  ],
  "in_flight": {
-  "P3": "pub",
-  "S3": "arm"
+  "S5": "arm",
+  "P4": "pub",
+  "W1": "evid"
  },
  "blocked": {},
  "revise_counts": {
@@ -28,7 +32,7 @@
  "colab": {
   "balance_last": 191.61,
   "used": {
-   "pub": 2.0,
+   "pub": 14.36,
    "arm": 5.86,
    "evid": 0.0
   }
@@ -39,10 +43,15 @@
  ],
  "last_pr": {
   "evid": 20,
-  "pub": 13,
-  "arm": 25
+  "pub": 35,
+  "arm": 34
  },
- "pending_dispatch": {},
+ "pending_dispatch": {
+  "W1": {
+   "executor": "evid",
+   "since_utc": "2026-11-21T08:01:49Z"
+  }
+ },
  "last_verdict": {
   "E2": {
    "sha": "fcdb564b9534dc542800bf950ffb14a5ab333da3",
@@ -67,6 +76,18 @@
   },
   "S2": {
    "sha": "4f158d609c74c86eac7f19f704657e9306bc7217",
+   "verdict": "ACCEPT"
+  },
+  "S3": {
+   "sha": "8a18c76b3a52d9aaaf94c216c3d2204ed0ce3fef",
+   "verdict": "ACCEPT"
+  },
+  "S4": {
+   "sha": "bf93ba0d6b4563f3f01f645c3bf1852d6a8b51ab",
+   "verdict": "ACCEPT"
+  },
+  "P3": {
+   "sha": "1c73de9149c6d192117db0b10d7edfcad9258db6",
    "verdict": "ACCEPT"
   }
  }

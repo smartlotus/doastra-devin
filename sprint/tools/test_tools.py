@@ -50,7 +50,7 @@ class AcceptTests(unittest.TestCase):
     def test_doc_package(self):
         self.assertEqual(self.run_accept("P1", "pub")["verdict"], "ACCEPT")
         self.assertEqual(self.run_accept("P1", "pub", report="# 只有标题")["verdict"], "REVISE")
-        self.assertEqual(self.run_accept("P1", "pub", cost=9.0)["verdict"], "ESCALATE")
+        self.assertEqual(self.run_accept("P1", "pub", cost=9.0)["verdict"], "ACCEPT")  # caps lifted
 
     def test_scope_violation(self):
         with tempfile.TemporaryDirectory() as root:
@@ -203,9 +203,16 @@ class CoordinateTests(unittest.TestCase):
 
     def test_budget_hold_stops_colab_packages(self):
         state = dict(self.state, colab={"balance_last": 42.0, "used": {"pub": 2.0}})  # 39 left, reserve 40
-        state, actions = self.co.decide(state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.0, "t")
+        limited = json.loads(json.dumps(self.pipeline))
+        limited["limits"]["colab_reserve_units"] = 40
+        for p in limited["packages"]:
+            if p["id"] == "P3":
+                p["colab_cap"] = 20
+        held, actions = self.co.decide(state, limited, self.pr("P2"), self.result("ACCEPT"), 1.0, "t")
         self.assertTrue(any(a["type"] == "issue" for a in actions))
-        self.assertNotIn("P3", state["in_flight"])
+        self.assertNotIn("P3", held["in_flight"])
+        free, _ = self.co.decide(state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.0, "t")
+        self.assertIn("P3", free["in_flight"])  # no reserve configured: nothing is held
 
 
 if __name__ == "__main__":
