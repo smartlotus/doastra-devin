@@ -306,11 +306,11 @@ def max_shift(summary, platform, kind="goal"):
     return max(shifts) if shifts else None
 
 
-def gate_diagnosis(summary, platform, shift, criterion, gate="G1", primary=None):
+def gate_diagnosis(summary, platform, shift, criterion, gate="G1", primary=None, arm=None):
     """Does an untreated policy ignore a displaced goal? Judged at the largest goal-only shift."""
     verdicts = {}
     models = sorted({(c["policy_id"], c["arm"], c["train_seed"]) for c in summary["cells"]
-                     if c["platform"] == platform}, key=repr)
+                     if c["platform"] == platform and (arm is None or c["arm"] == arm)}, key=repr)
     for policy_id, arm, train_seed in models:
         pick = dict(platform=platform, policy_id=policy_id, arm=arm, train_seed=train_seed)
         home = _select(summary, kind="home", **pick)

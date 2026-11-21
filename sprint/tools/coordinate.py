@@ -146,7 +146,11 @@ def status_markdown(state, pipeline):
              f"Colab：上次实测余额 {state['colab'].get('balance_last')}，冲刺已用 "
              + "、".join(f"{k} {v}" for k, v in sorted(used.items())) + "。", "",
              "人工事项：" + ("无" if not state["escalations"] else "")]
-    lines += [f"- {e['utc']} {e['package']}：{e['title']}" for e in state["escalations"]]
+    for e in state["escalations"]:  # entries written by hand may be bare issue numbers
+        if isinstance(e, dict):
+            lines.append(f"- {e.get('utc', '')} {e.get('package', '')}：{e.get('title', '')}")
+        else:
+            lines.append(f"- 事项 #{e}")
     return "\n".join(lines) + "\n"
 
 
@@ -213,6 +217,21 @@ def main():
         pass
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     pr = {"number": args.pr, "package": match.group(1), "sha": info["headRefOid"]}
+    # Recovery: the package is already recorded as accepted but its pull request is still open
+    # (an earlier run claimed the state and then failed, or the lane pushed fixes afterwards).
+    if pr["package"] in json.loads(remote_file(repo, "sprint/state.json")[0]).get("accepted", []):
+        print(json.dumps({"verdict": result["verdict"], "recovery": True}, ensure_ascii=False))
+        if args.dry_run:
+            return
+        if result["verdict"] == "ACCEPT":
+            sh("gh", "pr", "comment", str(args.pr), "--repo", repo, "--body",
+               f"[COORDINATOR] ACCEPT：{pr['package']} 已验收，补做合入。", check=False)
+            sh("gh", "pr", "merge", str(args.pr), "--repo", repo, "--merge")
+        else:
+            failed = "\n".join(f"- `{c['check']}`：{c['detail']}" for c in result["checks"] if not c["ok"])
+            sh("gh", "pr", "comment", str(args.pr), "--repo", repo, "--body",
+               f"[COORDINATOR] REVISE：{pr['package']} 验收后的新提交未通过检查，修好后重新推送。\n{failed}", check=False)
+        return
     # Claim first: the state file on main is updated with a compare-and-swap on its blob id, so
     # when several runners see the same delivery exactly one of them goes on to act.
     for _ in range(5):
@@ -221,7 +240,16 @@ def main():
         new_state, actions = decide(state, pipeline, pr, result, units, now)
         print(json.dumps({"verdict": result["verdict"], "gate": result.get("gate"), "actions": actions},
                          ensure_ascii=False, indent=1))
-        if args.dry_run or (not actions and new_state == state):
+        if not actions and new_state == state:
+            # Someone else (usually the workflow) already handled this commit. Tell the caller
+            # what to do next, so a lane running this step itself is never left without an answer.
+            package = packages[pr["package"]]
+            executor = package.get("executor", package["lane"])
+            mine = sorted(k for k, v in state.get("in_flight", {}).items() if v == executor)
+            print(json.dumps({"already_handled": True, "accepted": pr["package"] in state.get("accepted", []),
+                              "your_next_packages": mine}, ensure_ascii=False))
+            return
+        if args.dry_run:
             return
         new_state["updated_utc"] = now
         message = f"coordinator: {pr['package']} {result['verdict']}"
@@ -229,15 +257,18 @@ def main():
             break
     else:
         raise SystemExit("could not claim the sprint state on main")
-    put_file(repo, "sprint/STATUS.md", status_markdown(new_state, pipeline), message,
-             remote_file(repo, "sprint/STATUS.md")[1])
+    try:  # the status board is a convenience; it must never stop the comment and the merge
+        put_file(repo, "sprint/STATUS.md", status_markdown(new_state, pipeline), message,
+                 remote_file(repo, "sprint/STATUS.md")[1])
+    except Exception as exc:  # noqa: BLE001
+        print(f"status board not updated: {exc}")
     owner = repo.split("/")[0]
     for action in actions:
-        if action["type"] == "comment":
-            sh("gh", "pr", "comment", str(action["pr"]), "--repo", repo, "--body", action["body"])
+        if action["type"] == "comment":  # a failed comment must not prevent the merge
+            sh("gh", "pr", "comment", str(action["pr"]), "--repo", repo, "--body", action["body"], check=False)
         elif action["type"] == "issue":
             sh("gh", "issue", "create", "--repo", repo, "--title", action["title"], "--body", action["body"],
-               "--assignee", owner)
+               "--assignee", owner, check=False)
         elif action["type"] == "merge":
             merged = sh("gh", "pr", "merge", str(action["pr"]), "--repo", repo, "--merge", check=False)
             if merged.returncode and json.loads(sh("gh", "pr", "view", str(action["pr"]), "--repo", repo,

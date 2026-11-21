@@ -133,7 +133,7 @@ def evaluate_gate(gate, summary):
         if shift is None:
             return {"gate": gate["name"], "overall": "MISSING"}
         return gm.gate_diagnosis(summary, platform, shift, criterion, gate=gate["name"],
-                                 primary=gate["primary_policy"])
+                                 primary=gate["primary_policy"], arm=gate["arm"])
     if kind == "baseline":
         return dict(gm.gate_g2(summary, gate["policy_id"], gate["arm"]), gate=gate["name"])
     if kind == "remedy":
@@ -188,6 +188,10 @@ def accept(package_id, source, changed, pipeline=None):
         record("result_json", level == "ACCEPT", detail, level if level != "ACCEPT" else "REVISE")
     else:
         record("result_json", False, f"{result} missing")
+
+    delivered = set(source.list(lane_dir))
+    absent = [f for f in package.get("required_files", []) if f"{lane_dir}/{f}" not in delivered]
+    record("required_files", not absent, "all present" if not absent else f"missing: {absent}")
 
     if package["type"] == "rows":
         paths, rows = load_rows(source, lane_dir, package_id)

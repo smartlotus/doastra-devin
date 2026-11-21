@@ -10,10 +10,11 @@
 | E4 | evid |  | 已验收 |
 | P1 | PUB | 已验收合入（PR #9）：公开权重复现过 ±10pp 门 |
 | P2 | pub |  | 已验收 |
-| P3 | PUB | 进行中 |
+| P3 | PUB | 进行中（已按吞吐重定预算上限） |
 | P4 | pub |  | 未开始 |
 | P5 | pub | G3-pub | 未开始 |
-| S1 | ARM | [COORDINATOR] ESCALATE：实测 5.86 CU > cap 5（Issue #24 等人工），结果合格（原位 85%） |
+| S1 | ARM | 已放行合入（PR #23，架构师解除超额升级）：ACT_LEGACY 原位 20 回合 85%，注册 final_model 权重 |
+| S2 | ARM | 已派发（上限 3 CU） |
 | S2 | arm |  | 未开始 |
 | S3 | arm |  | 未开始 |
 | S4 | arm |  | 未开始 |
