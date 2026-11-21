@@ -1,0 +1,19 @@
+{
+ "package": "W1",
+ "lane": "paper",
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 0,
+  "wall_hours": 2.0
+ },
+ "build_ok": true,
+ "deviations": [
+  "branch named sprint/paper-w1 (lowercase) instead of sprint/paper-W1; functionally equivalent",
+  "pub 'object' cells are grouped by object_shift magnitude (g is [0,0]), matching P3.summary 'shift' semantics",
+  "arm=PUBLIC_DDIM10 qualification rows excluded from the manuscript (P5 precondition, not a result)"
+ ],
+ "sections_written": ["1", "2", "3", "4"],
+ "section5": "title only",
+ "numbers_json": "manuscript/numbers.json",
+ "accept_selfcheck": "python3 -B sprint/tools/accept.py --package W1 --tree . -> ACCEPT"
+}
