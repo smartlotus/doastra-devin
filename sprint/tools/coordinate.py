@@ -240,7 +240,16 @@ def main():
         new_state, actions = decide(state, pipeline, pr, result, units, now)
         print(json.dumps({"verdict": result["verdict"], "gate": result.get("gate"), "actions": actions},
                          ensure_ascii=False, indent=1))
-        if args.dry_run or (not actions and new_state == state):
+        if not actions and new_state == state:
+            # Someone else (usually the workflow) already handled this commit. Tell the caller
+            # what to do next, so a lane running this step itself is never left without an answer.
+            package = packages[pr["package"]]
+            executor = package.get("executor", package["lane"])
+            mine = sorted(k for k, v in state.get("in_flight", {}).items() if v == executor)
+            print(json.dumps({"already_handled": True, "accepted": pr["package"] in state.get("accepted", []),
+                              "your_next_packages": mine}, ensure_ascii=False))
+            return
+        if args.dry_run:
             return
         new_state["updated_utc"] = now
         message = f"coordinator: {pr['package']} {result['verdict']}"
