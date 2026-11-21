@@ -63,6 +63,13 @@ class AcceptTests(unittest.TestCase):
         tracking = self.run_accept("P3", "pub", rows=public_rows(follow_every=2))
         self.assertEqual((tracking["verdict"], tracking["gate"]["overall"]), ("ESCALATE", "FAIL"))
 
+    def test_extra_arm_and_required_files(self):
+        ddim = [r for r in blind_policy_rows("PUBLIC_DDIM10", None, 0, n=100, policy="diffusion_pusht")
+                if r["kind"] == "home"]
+        mixed = self.run_accept("P3", "pub", rows=public_rows() + ddim)
+        self.assertEqual((mixed["verdict"], mixed["gate"]["overall"]), ("ACCEPT", "PASS"))
+        self.assertEqual(self.run_accept("W1", "paper")["verdict"], "REVISE")
+
     def test_rows_must_be_complete_and_summarised(self):
         self.assertEqual(self.run_accept("P3", "pub", rows=public_rows(n=20))["verdict"], "REVISE")
         self.assertEqual(self.run_accept("P3", "pub", rows=public_rows(), summary=None)["verdict"], "REVISE")
@@ -187,6 +194,12 @@ class CoordinateTests(unittest.TestCase):
         self.assertEqual(undone["accepted"], ["E1", "P1", "E2"])
         self.assertEqual(undone["in_flight"], {"E2": "evid", "S1": "arm", "P2": "pub"})
         self.assertEqual((undone["colab"]["used"]["pub"], "P2" in undone["last_verdict"]), (2.0, False))
+
+    def test_status_board_tolerates_hand_edited_state(self):
+        state, _ = self.co.decide(dict(self.state, escalations=[16, 11]), self.pipeline, self.pr("P2"),
+                                  self.result("ACCEPT"), 1.0, "t")
+        board = self.co.status_markdown(dict(state, updated_utc="t"), self.pipeline)
+        self.assertIn("事项 #16", board)
 
     def test_budget_hold_stops_colab_packages(self):
         state = dict(self.state, colab={"balance_last": 42.0, "used": {"pub": 2.0}})  # 39 left, reserve 40

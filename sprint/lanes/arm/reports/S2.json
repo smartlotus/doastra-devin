@@ -1,0 +1,221 @@
+{
+ "package": "S2",
+ "lane": "arm",
+ "type": "doc",
+ "n_episodes": 170,
+ "seeds_per_cell": 10,
+ "seed_range": [
+  51000,
+  51009
+ ],
+ "cells": {
+  "home": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_x_m020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_x_m040": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_x_p020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_x_p040": {
+   "n": 10,
+   "success": 6,
+   "rate": 0.6,
+   "pass_90pct": false,
+   "reasons": {
+    "stable_success": 6,
+    "max_primitives": 3,
+    "step_budget": 1
+   }
+  },
+  "joint_y_m020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_y_m040": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_y_p020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "joint_y_p040": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_x_m020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_x_m040": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_x_p020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_x_p040": {
+   "n": 10,
+   "success": 9,
+   "rate": 0.9,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 9,
+    "max_primitives": 1
+   }
+  },
+  "target_y_m020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_y_m040": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_y_p020": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  },
+  "target_y_p040": {
+   "n": 10,
+   "success": 10,
+   "rate": 1.0,
+   "pass_90pct": true,
+   "reasons": {
+    "stable_success": 10
+   }
+  }
+ },
+ "dropped_cells": [
+  "joint_x_p040"
+ ],
+ "kept_boundary_cells": [
+  "target_x_p040"
+ ],
+ "initial_success_count": 0,
+ "timing": {
+  "cpu_s_total": 1604.6,
+  "s_per_episode_mean": 9.44,
+  "s_per_episode_p95": 25.32,
+  "parallel_workers": 8,
+  "wall_hours": 0.1
+ },
+ "env": {
+  "python": "3.11.18",
+  "mujoco": "3.3.7",
+  "numpy": "2.4.6",
+  "host": "devin-session-vm",
+  "gpu": "none"
+ },
+ "cost": {
+  "colab_units_used": 0.0,
+  "gpu_hours": 0.0,
+  "wall_hours": 0.1,
+  "colab_balance_before": 191.61,
+  "colab_balance_after": 191.61
+ },
+ "cumulative": {
+  "s1_s2_colab_used": 5.86,
+  "cap_s1_s3": 15
+ },
+ "s3_cost_warning": {
+  "episodes_est": 1350,
+  "cu_est_at_s1_rate": 90,
+  "s3_cap": 7
+ },
+ "deviations": [
+  "Ran on session VM (CPU-only), not Colab: expert is physics+planning, no GPU/render/weights needed; mujoco==3.3.7 same as wheelhouse pin; env files from same NATIVE.tar sha a0adc505",
+  "numpy 2.4.6 (wheelhouse lock not restored locally; mj_step physics lives in mujoco binary, numpy used for arrays/rng only)",
+  "capture_rgb=False (feasibility audit needs no images)",
+  "Paired seeds 51000-51009 across all cells",
+  "target_x_p040 kept at exactly 90% (rule: drop only below 90%)",
+  "No early-termination recorder used: expert episodes end at stable_success/step budget per its own protocol (500 max_steps)",
+  "Review-driven resync: rows now carry full sprint schema (goal kind, hit flags, endpoint, horizon) and per-step traces persisted; identical outcomes on deterministic re-run"
+ ],
+ "files": {
+  "episodes": "results/s2_episodes.jsonl.gz",
+  "summary": "results/s2_summary.json",
+  "script": "job/s2_audit.py",
+  "traces": "results/s2_traces.jsonl.gz"
+ }
+}
