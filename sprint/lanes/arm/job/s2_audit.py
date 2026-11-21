@@ -52,6 +52,8 @@ from spatial.core import conditions
 from spatial.expert import expert_config
 from spatial.expert_data import generate_episode
 from spatial.expert import ExpertWorld
+sys.path.insert(0, str(Path(__file__).parent / "lib"))
+import goalmetrics as gm
 
 GIT_SHA = "74363c3e2e69ff2e43dbcb2d9aa88a88f5adf4b0"
 SEEDS_PER_CELL = 10
@@ -72,6 +74,21 @@ def js(o):
     raise TypeError(str(type(o)))
 
 
+KIND_MAP = {"home": "home", "target": "goal", "object": "object", "joint": "joint"}
+
+
+def goal_metrics(mask):
+    """hit flags over post-reset steps; mask[i] is the in-tolerance flag at step i."""
+    h = mask[1:]
+    streak = hold = 0
+    for x in h:
+        streak = streak + 1 if x else 0
+        hold = max(hold, streak)
+    t_first = int(np.argmax(h)) + 1 if h.any() else None
+    return {"first": bool(h.any()), "hold10": hold >= 10,
+            "final": bool(h[-1]) if len(h) else False, "t_first": t_first}
+
+
 def main():
     lookup = {c["id"]: c for c in conditions()}
     missing = [c for c in AUDIT_CELLS if c not in lookup]
@@ -84,17 +101,37 @@ def main():
         jobs = jobs[:PILOT]
     c = expert_config()
     world = ExpertWorld()
+    home_tgt = np.asarray(world.home, dtype=float)
     rows = []
     suffix = f"_p{SHARD[0]}of{SHARD[1]}" + ("_pilot" if PILOT is not None else "")
     ef = open(OUT / f"s2_episodes{suffix}.jsonl", "w")
+    tf = open(OUT / f"s2_traces{suffix}.jsonl", "w")
     try:
         for n, job in enumerate(jobs):
             t0 = time.perf_counter()
             trace, meta, gate = generate_episode(world, job, c, capture_rgb=False)
             wall = time.perf_counter() - t0
+            for t, s_dxy in enumerate(trace["dxy"]):
+                tf.write(json.dumps({
+                    "cell": job["condition"]["id"], "seed": job["seed"], "t": t,
+                    "block_xy": trace["block_xy"][t], "block_yaw": trace["block_yaw"][t],
+                    "target_xy": trace["target_xy"][t], "ee_xy": trace["ee_xy"][t],
+                    "dxy": s_dxy, "yaw_error_deg": trace["yaw_error_deg"][t],
+                    "mocap_xy": trace["mocap_xy"][t]}, default=js) + "\n")
             dxy = np.asarray(trace["dxy"])
             yaw = np.asarray(trace["yaw_error_deg"])
+            blk = np.asarray(trace["block_xy"])
+            byaw = np.asarray(trace["block_yaw"])
+            home_yaw = float(trace["target_yaw"][0])  # translation leaves goal yaw unchanged
             in_tol = (dxy <= c["pos_tol"]) & (yaw <= c["yaw_tol_deg"])
+            home_err = np.abs(np.degrees(np.arctan2(np.sin(byaw - home_yaw),
+                                                    np.cos(byaw - home_yaw))))
+            in_home = (np.linalg.norm(blk - home_tgt, axis=1) <= c["pos_tol"]) & \
+                      (home_err <= c["yaw_tol_deg"])
+            mc, mh = goal_metrics(in_tol), goal_metrics(in_home)
+            delta = list(job["condition"]["delta"])
+            is_goal = job["condition"]["kind"] in ("target", "joint")
+            is_obj = job["condition"]["kind"] in ("object", "joint")
             row = {
                 "platform": "so100_mujoco",
                 "run_id": "s2_expert_audit",
@@ -103,11 +140,21 @@ def main():
                 "arm": "EXPERT",
                 "train_seed": None,
                 "cell": job["condition"]["id"],
-                "kind": job["condition"]["kind"],
-                "g": list(job["condition"]["delta"]) if job["condition"]["kind"] in ("target", "joint") else [0.0, 0.0],
-                "object_shift": list(job["condition"]["delta"]) if job["condition"]["kind"] in ("object", "joint") else [0.0, 0.0],
+                "kind": KIND_MAP[job["condition"]["kind"]],
+                "g": delta if is_goal else [0.0, 0.0],
+                "object_shift": delta if is_obj else [0.0, 0.0],
                 "reset_seed": job["seed"],
                 "valid": not meta["initial_success"],
+                "horizon": int(len(trace["action_xy"])),
+                "hit_current_first": mc["first"],
+                "hit_current_hold10": mc["hold10"],
+                "hit_current_final": mc["final"],
+                "hit_home_first": mh["first"],
+                "hit_home_hold10": mh["hold10"],
+                "hit_home_final": mh["final"],
+                "t_first_current": mc["t_first"],
+                "t_first_home": mh["t_first"],
+                "endpoint": [round(float(x), 5) for x in (blk[-1] - home_tgt)],
                 "termination_reason": meta["termination_reason"],
                 "success": meta["termination_reason"] == "stable_success",
                 "steps": int(len(trace["action_xy"])),
@@ -116,7 +163,7 @@ def main():
                 "n_plans": len(meta["plans"]),
                 "initial_success": bool(meta["initial_success"]),
                 "hit_ever": bool(in_tol.any()),
-                "t_first": int(np.argmax(in_tol)) if in_tol.any() else None,
+                "t_first": int(np.argmax(in_tol[1:])) + 1 if in_tol[1:].any() else None,
                 "final_dxy": float(dxy[-1]),
                 "final_yaw_error_deg": float(yaw[-1]),
                 "min_dxy": float(dxy.min()),
@@ -124,6 +171,9 @@ def main():
                 "gate_reasons": [r for r in gate["reasons"]
                                  if r not in ("rgb_not_captured", "replay_unverified")],
             }
+            errs = gm.row_errors(row)
+            if errs:
+                raise ValueError(f"row schema errors {errs} for {row['cell']} seed {job['seed']}")
             rows.append(row)
             ef.write(json.dumps(row, default=js) + "\n")
             ef.flush()
@@ -133,6 +183,7 @@ def main():
     finally:
         world.close()
         ef.close()
+        tf.close()
     # per-cell rollup for this shard (full merge happens in the driver)
     cells = {}
     for r in rows:
@@ -142,6 +193,7 @@ def main():
         cset["wall_s"] += r["wall_s"]
     summ = {"shard": list(SHARD), "pilot": PILOT, "episodes": len(rows),
             "wall_s_total": sum(r["wall_s"] for r in rows), "cells": cells,
+            "standard": gm.standard_summary(rows),
             "env": {"python": sys.version.split()[0],
                     "mujoco": __import__("mujoco").__version__,
                     "numpy": np.__version__}}
