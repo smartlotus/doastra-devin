@@ -16,15 +16,14 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 LEROBOT_SRC = os.environ.get("LEROBOT_SRC", "/content/lerobot-old")
 sys.path.insert(0, LEROBOT_SRC)
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
-from sprint.lanes.pub.p4_data import build_windows, load_pusht, sample_batch  # noqa: E402
+from p4_data import build_windows, load_pusht, sample_batch  # noqa: E402
 
 
 def main():
@@ -39,14 +38,16 @@ def main():
     a = p.parse_args()
 
     from lerobot.common.policies.diffusion.modeling_diffusion import DiffusionPolicy
-    from huggingface_hub import snapshot_download
+
+    from run_p1 import patched_policy_dir  # strips device/use_amp from config
 
     rng = np.random.default_rng(a.train_seed)
     torch.manual_seed(a.train_seed)
 
     data = load_pusht()
     windows = build_windows(data)
-    policy = DiffusionPolicy.from_pretrained(snapshot_download("lerobot/diffusion_pusht"))
+    policy = DiffusionPolicy.from_pretrained(
+        patched_policy_dir("lerobot/diffusion_pusht"))
     policy.train().to(a.device)
 
     opt = torch.optim.AdamW(policy.parameters(), lr=1e-4,
