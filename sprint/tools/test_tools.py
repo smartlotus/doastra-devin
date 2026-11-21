@@ -188,6 +188,12 @@ class CoordinateTests(unittest.TestCase):
         self.assertEqual(undone["in_flight"], {"E2": "evid", "S1": "arm", "P2": "pub"})
         self.assertEqual((undone["colab"]["used"]["pub"], "P2" in undone["last_verdict"]), (2.0, False))
 
+    def test_status_board_tolerates_hand_edited_state(self):
+        state, _ = self.co.decide(dict(self.state, escalations=[16, 11]), self.pipeline, self.pr("P2"),
+                                  self.result("ACCEPT"), 1.0, "t")
+        board = self.co.status_markdown(dict(state, updated_utc="t"), self.pipeline)
+        self.assertIn("事项 #16", board)
+
     def test_budget_hold_stops_colab_packages(self):
         state = dict(self.state, colab={"balance_last": 42.0, "used": {"pub": 2.0}})  # 39 left, reserve 40
         state, actions = self.co.decide(state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.0, "t")
