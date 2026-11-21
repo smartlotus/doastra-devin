@@ -146,7 +146,11 @@ def status_markdown(state, pipeline):
              f"Colab：上次实测余额 {state['colab'].get('balance_last')}，冲刺已用 "
              + "、".join(f"{k} {v}" for k, v in sorted(used.items())) + "。", "",
              "人工事项：" + ("无" if not state["escalations"] else "")]
-    lines += [f"- {e['utc']} {e['package']}：{e['title']}" for e in state["escalations"]]
+    for e in state["escalations"]:  # entries written by hand may be bare issue numbers
+        if isinstance(e, dict):
+            lines.append(f"- {e.get('utc', '')} {e.get('package', '')}：{e.get('title', '')}")
+        else:
+            lines.append(f"- 事项 #{e}")
     return "\n".join(lines) + "\n"
 
 
@@ -244,8 +248,11 @@ def main():
             break
     else:
         raise SystemExit("could not claim the sprint state on main")
-    put_file(repo, "sprint/STATUS.md", status_markdown(new_state, pipeline), message,
-             remote_file(repo, "sprint/STATUS.md")[1])
+    try:  # the status board is a convenience; it must never stop the comment and the merge
+        put_file(repo, "sprint/STATUS.md", status_markdown(new_state, pipeline), message,
+                 remote_file(repo, "sprint/STATUS.md")[1])
+    except Exception as exc:  # noqa: BLE001
+        print(f"status board not updated: {exc}")
     owner = repo.split("/")[0]
     for action in actions:
         if action["type"] == "comment":  # a failed comment must not prevent the merge
