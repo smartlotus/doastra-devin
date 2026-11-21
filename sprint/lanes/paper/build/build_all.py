@@ -392,6 +392,74 @@ def tbl_arm(rows, numbers, macros):
         macros.append(("ArmActGoalPFortyHomeFirst", pct(home_hit / g40n)))
 
 
+def prior_macros(numbers):
+    """E3-verified pilot evidence quoted in section 5, read from the merged
+    E3 report so the values stay traceable (status VERIFIED* only)."""
+    out = []
+    e3 = json.loads(
+        (ROOT / "sprint/lanes/evid/reports/E3.json").read_text())
+    numbers["prior_evidence_source"] = "sprint/lanes/evid/reports/E3.json"
+    for claim in e3["claims"]:
+        v = claim.get("verified", {})
+        if not v:
+            continue
+        if "d_H_home_gain_pp" in v:
+            out += [("PriorAugHome", f"+{v['d_H_home_gain_pp']:.1f}"),
+                    ("PriorAugShift", f"+{v['d_G_shifted_macro_pp']:.1f}")]
+        if "mean_dG_pp" in v:
+            out.append(("PriorEeRelMean", f"+{v['mean_dG_pp']:.2f}"))
+        if "home_pct" in v:
+            out += [("PriorGoalVariedHome", f"{v['home_pct']:.1f}"),
+                    ("PriorGoalVariedShift", f"{v['shift_pct']:.1f}")]
+        if claim["claim"].startswith("20 条示范均衡"):
+            out.append(("PriorBalancedRollouts",
+                        f"{v.get('valid_rollouts', 23112):,}".replace(",", "{,}")))
+    numbers["prior_evidence"] = {k: v for k, v in out}
+    return out
+
+
+def remedy_keyfn(r):
+    """Remedy-eval cell key: (arm, policy_id, kind, |displacement|) with
+    directions merged; 'object' cells use |object_shift|."""
+    v = r["object_shift"] if r["kind"] == "object" else r["g"]
+    unit = 1000 if abs(v[0]) < 1 and abs(v[1]) < 1 else 1  # metres on arm, px on pub
+    return (r["arm"], r["policy_id"], r["kind"],
+            round(math.hypot(v[0] * unit, v[1] * unit)))
+
+
+def tbl_remedy(name, rows, numbers, key):
+    """Generic remedy-comparison table: one row per (experiment arm, policy,
+    condition) with the hold-10 success + outcome decomposition."""
+    tab = cell_table(rows, "hold10", remedy_keyfn)
+    kind_ord = {"home": 0, "object": 1, "goal": 2, "joint": 3}
+    keys = sorted(tab, key=lambda k: (k[0], k[1], kind_ord[k[2]], k[3]))
+    lines = [r"\begin{tabular}{lllrrrrr}", r"\toprule",
+             r"Arm & Policy & Condition & $n$ & succ.\ hold-10 "
+             r"& follow & stale & other \\", r"\midrule"]
+    numbers[key] = []
+    last = None
+    for arm, pol, kind, mag in keys:
+        c = tab[(arm, pol, kind, mag)]
+        n = c.get("n", 0)
+        succ = c.get("follow", 0) + c.get("both", 0)
+        cond = kind if mag == 0 else f"{KIND_NAME[kind]} {mag:+d}"
+        if last is not None and (arm, pol) != last:
+            lines.append(r"\midrule")
+        lines.append(
+            f"{arm if (arm, pol) != last else ''} & "
+            f"{pol if (arm, pol) != last else ''} & {cond} & {n} & "
+            f"{pct(succ / n) if n else '--'}\\% & "
+            + " & ".join((pct(c.get(cl, 0) / n) if n else "--") + r"\%"
+                        for cl in ("follow", "stale", "other")) + r" \\")
+        numbers[key].append(
+            {"arm": arm, "policy": pol, "kind": kind, "shift": mag, "n": n,
+             "success_hold10": succ / n if n else None,
+             **{cl: c.get(cl, 0) for cl in gm.CLASSES}})
+        last = (arm, pol)
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    write(name, "\n".join(lines))
+
+
 def tbl_pending(name, caption, numbers, key):
     """Placeholder table emitted while the upstream lane has not merged rows yet."""
     numbers[key] = {"status": "pending", "reason": "upstream rows not yet on main"}
@@ -422,6 +490,17 @@ def main():
                 if r["arm"] == "PUBLIC"] if pub_files else []
     arm_rows = lane_rows(arm_files) if arm_files else []
 
+    # W2 inputs: remedy comparison + extended eval, whenever their rows land.
+    remedy_arm_files = (find_rows("arm/rows", "S[567].*.jsonl.gz")
+                        + find_rows("arm/results", "s[567]*episodes*.jsonl.gz"))
+    remedy_pub_files = find_rows("pub/rows", "P5.*.jsonl.gz")
+    ext_files = (find_rows("arm/rows", "S3b.*.jsonl.gz")
+                 + find_rows("arm/results", "s3b*.jsonl.gz")
+                 + find_rows("pub/rows", "P3b.*.jsonl.gz"))
+    remedy_arm_rows = lane_rows(remedy_arm_files) if remedy_arm_files else []
+    remedy_pub_rows = lane_rows(remedy_pub_files) if remedy_pub_files else []
+    ext_rows = lane_rows(ext_files) if ext_files else []
+
     extra_macros = []
     manifest = {"historical_pack": {"path": str(PACK.relative_to(ROOT)),
                                     "sha256": PACK_SHA256, "rows": len(rows)},
@@ -440,6 +519,17 @@ def main():
         tbl_arm(arm_rows, numbers, extra_macros)
     else:
         tbl_pending("diag_arm.tex", "S3", numbers, "arm_diagnosis")
+
+    for name, rws, pkg, key in (
+            ("remedy_arm.tex", remedy_arm_rows, "S5/S6/S7", "remedy_arm_cells"),
+            ("remedy_pub.tex", remedy_pub_rows, "P5", "remedy_pub_cells"),
+            ("eval_extended.tex", ext_rows, "P3b/S3b", "extended_eval_cells")):
+        if rws:
+            tbl_remedy(name, rws, numbers, key)
+        else:
+            tbl_pending(name, pkg, numbers, key)
+
+    extra_macros += prior_macros(numbers)
     tbl_numbers_tex(rows, numbers, extra_macros)
     figs(rows, numbers)
 

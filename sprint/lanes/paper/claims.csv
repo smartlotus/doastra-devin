@@ -12,4 +12,7 @@ C-10,5,"Image-translation augmentation: +9.7pp home / +2.4pp displaced (3 seed p
 C-11,5,"EE-relative actions: +6.25pp mean at 20mm joint (3pos/1neg seeds; descriptive)",plans/20261002_goal_reset/ARITHMETIC_RECHECK.json via E3 C2 VERIFIED_TRANSCRIPTION,verified-in-repo
 C-12,5,"ACT trained on home+30mm goals: 40.0% home / 39.1% shifted (no loss at trained offset)",deliverables/pusht_dataset192_20261022/manifest.json via E3 C3 VERIFIED,verified-in-repo
 C-13,5,"Balanced five-position allocation shows no stable gain over random (9 students, 23112 valid)",papers/20260917_complete_student_study via E3 C4 VERIFIED,verified-in-repo
-C-14,5,"Countermeasure gate G3 results (effective/partial/none) on both platforms",pending P5+S6 rows,pending-P5-S6
+C-14,5,"Countermeasure gate G3 results (effective/partial/none) on both platforms",pending P5+S6 rows -> remedy_pub.tex/remedy_arm.tex,pending-P5-S6
+C-15,5,"Arm-platform controlled comparison (baseline vs countermeasures) incl. home-goal cost",pending S5/S6 rows -> remedy_arm.tex,pending-S5-S6
+C-16,5,"Policy-structure ablation at equal data (DP-ABS-HOME vs DP-ABS-DIV)",pending S7 rows -> remedy_arm.tex,pending-S7
+C-17,5,"Extended evaluation on uncovered cells",pending P3b/S3b rows -> eval_extended.tex,pending-P3b-S3b

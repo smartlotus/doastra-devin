@@ -24,7 +24,21 @@
 \input{tables/numbers} % generated macros: every prose number comes from here
 
 \begin{abstract}
-% Written last, in W2.
+Re-fixturing a low-cost manipulation setup displaces the task's goal relative
+to what an imitation policy saw during training. We ask whether such policies
+\emph{see} the displaced goal or push the object back to the memorised home
+position. Scoring every rollout twice --- against the goal as placed and
+against the undisplaced goal --- yields a four-way outcome decomposition that
+separates the two failure modes; a least-squares \emph{tracking gain}
+quantifies partial following. On an arm platform and on a public benchmark,
+off-the-shelf checkpoints almost never follow a displaced goal: they either
+complete the task at the memorised position (arm platform) or fail at both
+locations while still tracking the displacement in their endpoints (public
+benchmark). A first-hit success criterion systematically overstates success
+wherever the old and new tolerance regions overlap. \Pending\ \emph{(remedy
+verdict pending W2 experiments: image augmentation, goal-varied
+demonstrations, end-effector-relative actions, and a policy-structure
+ablation, on both platforms at equal demonstration budget.)}
 \end{abstract}
 
 \section{Introduction}
@@ -225,15 +239,67 @@ not sustained task completion.
 \end{table}
 
 \section{Remedies}
-% W2: controlled comparison (control, image augmentation, goal-varied demos,
-% EE-relative actions) with home-goal cost. Title only per brief.
+Three low-cost countermeasures target the memorised-goal failure at equal
+demonstration budget: \emph{image-space translation augmentation},
+\emph{goal-varied demonstrations} (the goal also moves during training), and
+an \emph{end-effector-relative action} representation; a fourth arm varies the
+policy \emph{structure} at equal data.
+
+\subsection{Pilot evidence on this platform}
+Earlier studies on this platform measured pieces of the comparison without
+controlling for the memorised-goal confound; we report them as motivation,
+not verdicts:
+\begin{itemize}
+  \item image-translation augmentation raised undisplaced success by
+    \PriorAugHome\,pp but displaced success by only \PriorAugShift\,pp
+    (3 seed pairs, 3,000 rollouts);
+  \item end-effector-relative actions improved joint-shift success by
+    \PriorEeRelMean\,pp on average at 20\,mm (3 of 4 seed cohorts positive);
+  \item an ACT trained with goals at the home pose and at $+30$\,mm scored
+    \PriorGoalVariedHome\% at home and \PriorGoalVariedShift\% at the trained
+    offset --- goal-varied demonstrations teach the trained locations, not
+    goal following in general;
+  \item balanced allocation of 20 demonstrations over five goal positions
+    gave no stable improvement over random allocation (9 students,
+    23,112 valid rollouts).
+\end{itemize}
+
+\subsection{Controlled comparison on the arm platform}
+\input{tables/remedy_arm}
+% S5 (baseline) + S6 (countermeasures) + S7 (structure) rows land under
+% sprint/lanes/arm/{rows,results}/; build_all.py emits this table.
+
+\subsection{On the public benchmark}
+\input{tables/remedy_pub}
+% P5 rows land under sprint/lanes/pub/rows/; build_all.py emits this table.
+
+\subsection{Extended evaluation and home-goal cost}
+\input{tables/eval_extended}
+% P3b/S3b rows; also where the undisplaced-goal cost of each remedy is
+% reported once those rows land.
 
 \section{Limitations}
-% W2: single task family, custom success criterion, privileged-information
-% expert, few training seeds, un-unified provenance of historical checkpoints.
+Our study covers a single task family --- planar pushing --- on two platforms
+(a MuJoCo-based low-cost arm and a public benchmark), so the diagnosis may not
+transfer to tasks with richer dynamics or to non-pushing skills. Success is a
+geometric pose criterion (15\,mm and $5^\circ$) rather than a semantic
+judgement of task completion, and the demonstrations come from a
+privileged-information scripted expert rather than teleoperation. Replication
+is three training seeds per arm in the controlled comparison, and the
+historical checkpoints' training provenance (demonstration counts and the
+object-pose distribution they saw) is only partially recoverable, so their
+diagnosis is observational, not causal. Finally, all results are in
+simulation; we do not claim hardware behaviour.
 
 \section{Conclusion}
-% W2.
+Scoring each rollout against both the placed and the undisplaced goal shows
+that off-the-shelf imitation checkpoints on two platforms do not follow a
+displaced goal: they finish the task at the memorised position or fail at
+both, and the standard first-hit metric hides this wherever tolerance regions
+overlap. \Pending\ \emph{(which countermeasure restores goal following at
+equal demonstration budget, and at what home-goal cost, is answered once the
+controlled-comparison rows land; the conclusion then states the gate verdict
+verbatim.)}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

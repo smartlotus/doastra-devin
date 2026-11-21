@@ -601,6 +601,26 @@
    "stale_hold10": 19
   }
  ],
+ "remedy_arm_cells": {
+  "status": "pending",
+  "reason": "upstream rows not yet on main"
+ },
+ "remedy_pub_cells": {
+  "status": "pending",
+  "reason": "upstream rows not yet on main"
+ },
+ "extended_eval_cells": {
+  "status": "pending",
+  "reason": "upstream rows not yet on main"
+ },
+ "prior_evidence_source": "sprint/lanes/evid/reports/E3.json",
+ "prior_evidence": {
+  "PriorAugHome": "+9.7",
+  "PriorAugShift": "+2.4",
+  "PriorEeRelMean": "+6.25",
+  "PriorGoalVariedHome": "40.0",
+  "PriorGoalVariedShift": "39.1"
+ },
  "prose_macros": {
   "FollowActGoalForty": 0.11392405063291139,
   "FollowActJointForty": 0.125,
@@ -623,6 +643,11 @@
   "ArmActGoalMFortySuccHold": "2.0",
   "ArmActGoalPFortySuccFirst": "2.0",
   "ArmActGoalPFortyHomeFirst": "20.4",
+  "PriorAugHome": "+9.7",
+  "PriorAugShift": "+2.4",
+  "PriorEeRelMean": "+6.25",
+  "PriorGoalVariedHome": "40.0",
+  "PriorGoalVariedShift": "39.1",
   "OverlapShareTen": 0.5835828115818577,
   "OverlapShareTwenty": 0.21910203741704806,
   "OverlapShareForty": 0.0
