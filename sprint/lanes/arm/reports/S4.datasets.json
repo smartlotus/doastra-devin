@@ -1,0 +1,67 @@
+{
+ "package": "S4",
+ "generated_by": "sprint/lanes/arm/job/s4_demos.py + s4_merge.py",
+ "git_sha": "8a18c76",
+ "env": "session VM, mujoco 3.3.7, llvmpipe software render, CPU-only, 0 Colab units",
+ "expert": "privileged_primitive_shooting (push-primitive-v2-f32), capture_rgb=True, stable_success + quality_gate + replay-verified",
+ "seeds_disjoint_from_eval": {
+  "demo_seed_base": 81000,
+  "eval_seeds": "61000-61049",
+  "intersect": false
+ },
+ "object_init": "seed-driven jitter identical across sets (same seed sequence 81000+): block x U(.2,.3), y U(-.05,.05), yaw U(-.5,.5) rad",
+ "datasets": {
+  "home": {
+   "qualified": 100,
+   "attempts": 200,
+   "yield": 1.0,
+   "seed_range": [
+    81000,
+    81099
+   ],
+   "target_offset_mm": {
+    "min": 0,
+    "max": 0,
+    "mean": 0
+   },
+   "drive": {
+    "file_id": "1gPoFr2cfv-bA4Nb12E7A80UmZNJsyvqu",
+    "name": "s4_demos_home.tar.gz",
+    "bytes": 161474407,
+    "sha256": "a9d94d211409da3b0bd3943766ecc9033a0fc9911cb954991f41980e99cde2b2",
+    "md5": "2ffa69dab4fc2f1551dd444e88edf42d"
+   },
+   "manifest": "results/home_dataset.json"
+  },
+  "div": {
+   "qualified": 100,
+   "attempts": 200,
+   "yield": 0.945,
+   "seed_range": [
+    81000,
+    81103
+   ],
+   "target_offset_mm": {
+    "min": 4.65,
+    "max": 39.81,
+    "mean": 27.93
+   },
+   "drive": {
+    "file_id": "1FTfc9mhhoZdZG3wm-U3q9aUu64Qqu9OW",
+    "name": "s4_demos_div.tar.gz",
+    "bytes": 161316431,
+    "sha256": "97d2e1ada8288c11c016034b4319b76866f908b6d244ebf42fb2a5537a7db6f4",
+    "md5": "01492cee7f28d9816a41fd31d0be6c08"
+   },
+   "manifest": "results/div_dataset.json"
+  }
+ },
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 0,
+  "wall_hours": 3.2
+ },
+ "deviations": [
+  "drive.file scope cannot see non-app-created folders \u2014 tarballs uploaded at Drive root, identified by file_id+sha256"
+ ]
+}
