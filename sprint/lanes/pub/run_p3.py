@@ -6,7 +6,7 @@ Sets (see BRIEF P3):
 - diffusion_max: lerobot/diffusion_pusht (default sampling) over home +
   goal-only and joint at the max amplitude (72 px) x 4 directions = 9 cells.
 - diffusion_ddim10_home: same weights patched to DDIM/10 inference steps,
-  home only (fast-sampler qualification; arm="DDIM10").
+  home only (fast-sampler qualification; arm="PUBLIC_DDIM10").
 
 Each condition writes rows/P3.<policy>.<arm>.c<NN>.<label>.jsonl.gz right
 after finishing (crash-resumable: existing files are skipped).
@@ -62,7 +62,7 @@ SETS = {
     "diffusion_max": {"policy": "lerobot/diffusion_pusht", "arm": "PUBLIC",
                       "conds": [HOME] + MAX_CELLS},
     "diffusion_ddim10_home": {"policy": "lerobot/diffusion_pusht",
-                              "arm": "DDIM10", "conds": [HOME],
+                              "arm": "PUBLIC_DDIM10", "conds": [HOME],
                               "cfg_patch": DDIM10},
 }
 
