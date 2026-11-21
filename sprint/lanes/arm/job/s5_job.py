@@ -187,23 +187,54 @@ def main():
     env.update({k: os.environ[k] for k in ("S5_UPDATES", "S5_SEED", "S5_CKPT_EVERY", "S5_NAME")
                 if k in os.environ})
     t0 = time.time()
-    run(str(venv / "bin/python"), "-B", str(BUNDLE_DIR / "s5_runner.py"),
-        str(PROJ), str(PROJ / "research/generalization"), cwd=PROJ, env=env)
-    wall = round(time.time() - t0, 1)
-    log(f"training done wall={wall}s")
-
-    # upload checkpoints
-    uploads = []
     want = os.environ.get("S5_UPLOAD_STEPS", "")
     want_steps = {int(s) for s in want.split(",") if s} if want else None
-    cps = sorted((rdir / "checkpoints").glob("step_*"))
-    for cp in cps:
-        if want_steps and int(cp.name.split("_")[1]) not in want_steps:
-            continue
+    uploads = []
+    seen = set()
+    tlog = open(ARM / f"{name}_train.log", "w")
+    proc = subprocess.Popen([str(venv / "bin/python"), "-B", str(BUNDLE_DIR / "s5_runner.py"),
+                             str(PROJ), str(PROJ / "research/generalization")],
+                            cwd=PROJ, env=env, stdout=tlog, stderr=subprocess.STDOUT)
+    ckdir = rdir / "checkpoints"
+
+    def upload_ckpt(cp):
         tar = ARM / f"{name}_{cp.name}.tar.gz"
-        run("tar", "-czf", str(tar), "-C", str(rdir / "checkpoints"), cp.name)
+        run("tar", "-czf", str(tar), "-C", str(ckdir), cp.name)
         uploads.append({**upload(tar, tar.name), "step": int(cp.name.split("_")[1])})
         log(f"uploaded {cp.name}")
+
+    # incremental upload: a step_* dir is settled when nothing inside changed for 90s
+    while proc.poll() is None:
+        for cp in sorted(ckdir.glob("step_*")):
+            if cp.name in seen:
+                continue
+            try:
+                step = int(cp.name.split("_")[1])
+            except ValueError:
+                continue
+            if want_steps and step not in want_steps:
+                seen.add(cp.name)
+                continue
+            newest = max((f.stat().st_mtime for f in cp.rglob("*") if f.is_file()), default=0)
+            if newest and time.time() - newest > 90:
+                upload_ckpt(cp)
+                seen.add(cp.name)
+        time.sleep(30)
+    if proc.returncode != 0:
+        raise SystemExit(f"s5_runner exited {proc.returncode}; see {tlog.name}")
+    wall = round(time.time() - t0, 1)
+    log(f"training done wall={wall}s")
+    for cp in sorted(ckdir.glob("step_*")):
+        if cp.name in seen:
+            continue
+        try:
+            step = int(cp.name.split("_")[1])
+        except ValueError:
+            continue
+        if want_steps and step not in want_steps:
+            continue
+        upload_ckpt(cp)
+        seen.add(cp.name)
     term = json.loads((rdir / "terminal.json").read_text()) if (rdir / "terminal.json").exists() else {}
     meta = {"name": name, "updates": int(os.environ.get("S5_UPDATES", "5000")),
             "seed": int(os.environ.get("S5_SEED", "101")),
