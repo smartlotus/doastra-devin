@@ -209,11 +209,13 @@
   "capture_rgb=False (feasibility audit needs no images)",
   "Paired seeds 51000-51009 across all cells",
   "target_x_p040 kept at exactly 90% (rule: drop only below 90%)",
-  "No early-termination recorder used: expert episodes end at stable_success/step budget per its own protocol (500 max_steps)"
+  "No early-termination recorder used: expert episodes end at stable_success/step budget per its own protocol (500 max_steps)",
+  "Review-driven resync: rows now carry full sprint schema (goal kind, hit flags, endpoint, horizon) and per-step traces persisted; identical outcomes on deterministic re-run"
  ],
  "files": {
   "episodes": "results/s2_episodes.jsonl.gz",
   "summary": "results/s2_summary.json",
-  "script": "job/s2_audit.py"
+  "script": "job/s2_audit.py",
+  "traces": "results/s2_traces.jsonl.gz"
  }
 }
