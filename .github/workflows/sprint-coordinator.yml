@@ -1,0 +1,49 @@
+name: sprint-coordinator
+
+# Routine acceptance for sprint pull requests, by the fixed rules in sprint/tools.
+# pull_request_target runs this file and the tools from main; the delivery is only read, never run.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+      dry_run:
+        description: Print the decision without acting
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sprint-coordinator
+  cancel-in-progress: false
+
+jobs:
+  step:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.pull_request.title, '[sprint/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # SPRINT_TOKEN (optional repository secret): a token of the owner, so that comments come
+      # from an account the lane sessions respond to. Falls back to the built-in token.
+      GH_TOKEN: ${{ secrets.SPRINT_TOKEN || github.token }}
+      PR: ${{ github.event.pull_request.number || inputs.pr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.SPRINT_TOKEN || github.token }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: sprint
+      - name: Accept, merge, dispatch
+        run: python3 -B sprint/tools/coordinate.py --pr "$PR" ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Report a coordinator failure
+        if: failure()
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "[COORDINATOR] ERROR：自动验收运行失败，见 Actions 运行 $GITHUB_RUN_ID。协调员 R0 请按手册手动裁决本 PR。"
