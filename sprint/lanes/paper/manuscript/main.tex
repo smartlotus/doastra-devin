@@ -21,6 +21,7 @@
 % Rows for packages still in flight are marked \Pending.
 % ============================================================================
 \newcommand{\Pending}{\textbf{[PENDING: upstream package not yet merged]}}
+\input{tables/numbers} % generated macros: every prose number comes from here
 
 \begin{abstract}
 % Written last, in W2.
@@ -135,7 +136,8 @@ curves with Wilson intervals.
 
 Under goal-only shifts at 40\,mm --- where the tolerance discs are disjoint and
 success is unambiguous --- both policies follow the displaced goal in only
-about 11\% of rollouts (Table~\ref{tab:cls40}). ACT completes the task at the
+\FollowActGoalForty\% (ACT) and \FollowDiffGoalForty\% (Diffusion) of rollouts
+(Table~\ref{tab:cls40}). ACT completes the task at the
 \emph{home} goal far more often than Diffusion (stale class);
 Figure~\ref{fig:classes} decomposes all magnitudes. The tracking gain under
 goal-only shifts confirms weak-to-no goal following
@@ -164,8 +166,8 @@ goal-only shifts confirms weak-to-no goal following
 \end{figure}
 
 \subsection{First-hit criterion bias}
-At 20\,mm displacement the 15\,mm tolerance discs still overlap by 22\% of the
-new disc's area (at 10\,mm, 58\%). Table~\ref{tab:overlap} shows that a majority
+At 20\,mm displacement the 15\,mm tolerance discs still overlap by
+\OverlapShareTwenty\% of the new disc's area (at 10\,mm, \OverlapShareTen\%). Table~\ref{tab:overlap} shows that a majority
 of nominal ``successes'' at 20\,mm land in that overlap and therefore cannot
 distinguish goal following from passing near the home goal. This explains the
 characteristic shape of the success curves: at 10\,mm the home goal remains
