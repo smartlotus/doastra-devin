@@ -5,8 +5,8 @@ C-03,4.1,"ACT completes the task at the home goal more often than Diffusion (sta
 C-04,4.1,"Tracking gain under goal-only shifts is ~0 for ACT and ~+0.2 for Diffusion (weak following)",build_all.py fig_c_tracking_gain / numbers.json.figures.fig_c,generated
 C-05,4.2,"At 20mm displacement a majority (58-78%) of nominal successes land in the tolerance overlap",build_all.py tbl_overlap_bias / numbers.json.overlap_20mm,generated
 C-06,4.2,"10mm no-drop / 20mm partial-drop / 40mm full-drop pattern is explained by 15mm tolerance plus non-following",sprint/lanes/evid/reports/E2.md + analytic disc-overlap 58.4%/21.9%/0%,verified-in-repo
-C-07,4.3,"Public PushT benchmark: off-the-shelf policies show the same non-following pattern",sprint/lanes/pub/rows/P3.*.jsonl.gz (pending P3 merge),pending-P3
-C-08,4.4,"Hold-10 and final criteria confirm the first-hit diagnosis on the arm platform",sprint/lanes/arm/rows/S3.*.jsonl.gz (pending S3),pending-S3
+C-07,4.3,"Public PushT benchmark: off-the-shelf policies never succeed at a displaced goal (failures are 'other', not 'stale'); tracking gain >0",sprint/lanes/pub/rows/P3.*.jsonl.gz -> build_all.py tbl_pub / numbers.json.pub_cells,generated
+C-08,4.4,"Non-terminating re-evaluation of arm checkpoints: hold-10 and final criteria confirm the first-hit diagnosis; home-first stays 20-74% under goal shifts",sprint/lanes/arm/results/s3_episodes_*.jsonl.gz -> build_all.py tbl_arm / numbers.json.arm_cells,generated
 C-09,2,"No prior work does the four-class outcome diagnosis or the same countermeasure comparison",sprint/lanes/evid/related_work.md overlap flag (45 verified entries 2026-11-20),verified-in-repo
 C-10,5,"Image-translation augmentation: +9.7pp home / +2.4pp displaced (3 seed pairs, 3000 rollouts)",papers/l1_pusht_v3_close_20260929 via E3 C1 VERIFIED,verified-in-repo
 C-11,5,"EE-relative actions: +6.25pp mean at 20mm joint (3pos/1neg seeds; descriptive)",plans/20261002_goal_reset/ARITHMETIC_RECHECK.json via E3 C2 VERIFIED_TRANSCRIPTION,verified-in-repo

@@ -284,6 +284,323 @@
    "other": 56
   }
  ],
+ "pub_cells": [
+  {
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0.0,
+   "n": 100,
+   "success_first": 0.67,
+   "success_hold10": 0.43,
+   "tracking_gain": null,
+   "follow_hold10": 43,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 57
+  },
+  {
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "tracking_gain": 0.2640807252972878,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  },
+  {
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "tracking_gain": null,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "home",
+   "shift": 0.0,
+   "n": 100,
+   "success_first": 0.6,
+   "success_hold10": 0.32,
+   "tracking_gain": null,
+   "follow_hold10": 32,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 68
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "object",
+   "shift": 12.0,
+   "n": 400,
+   "success_first": 0.5675,
+   "success_hold10": 0.3,
+   "tracking_gain": null,
+   "follow_hold10": 120,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 280
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "object",
+   "shift": 24.0,
+   "n": 400,
+   "success_first": 0.5725,
+   "success_hold10": 0.335,
+   "tracking_gain": null,
+   "follow_hold10": 134,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 266
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "object",
+   "shift": 48.0,
+   "n": 400,
+   "success_first": 0.6125,
+   "success_hold10": 0.335,
+   "tracking_gain": null,
+   "follow_hold10": 134,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 266
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "object",
+   "shift": 72.0,
+   "n": 400,
+   "success_first": 0.5625,
+   "success_hold10": 0.3075,
+   "tracking_gain": null,
+   "follow_hold10": 123,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 277
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "goal",
+   "shift": 12.0,
+   "n": 400,
+   "success_first": 0.0625,
+   "success_hold10": 0.0175,
+   "tracking_gain": 0.7220295310627762,
+   "follow_hold10": 7,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 393
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "goal",
+   "shift": 24.0,
+   "n": 400,
+   "success_first": 0.0075,
+   "success_hold10": 0.0,
+   "tracking_gain": 0.5380293159430805,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "goal",
+   "shift": 48.0,
+   "n": 400,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "tracking_gain": 0.36244043563049594,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "tracking_gain": 0.38827634355334323,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "joint",
+   "shift": 12.0,
+   "n": 400,
+   "success_first": 0.0675,
+   "success_hold10": 0.0125,
+   "tracking_gain": null,
+   "follow_hold10": 5,
+   "both_hold10": 0,
+   "stale_hold10": 2,
+   "other_hold10": 393
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "joint",
+   "shift": 24.0,
+   "n": 400,
+   "success_first": 0.01,
+   "success_hold10": 0.0025,
+   "tracking_gain": null,
+   "follow_hold10": 1,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 399
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "joint",
+   "shift": 48.0,
+   "n": 400,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "tracking_gain": null,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  },
+  {
+   "policy": "vqbet_pusht",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "tracking_gain": null,
+   "follow_hold10": 0,
+   "both_hold10": 0,
+   "stale_hold10": 0,
+   "other_hold10": 400
+  }
+ ],
+ "arm_cells": [
+  {
+   "policy": "ACT_LEGACY",
+   "kind": "home",
+   "g_mm": [
+    0,
+    0
+   ],
+   "n": 50,
+   "success_first": 0.78,
+   "success_hold10": 0.78,
+   "success_final": 0.32,
+   "home_first_share": 0.78,
+   "follow_hold10": 39,
+   "stale_hold10": 0
+  },
+  {
+   "policy": "ACT_LEGACY",
+   "kind": "goal",
+   "g_mm": [
+    20,
+    0
+   ],
+   "n": 50,
+   "success_first": 0.18,
+   "success_hold10": 0.18,
+   "success_final": 0.0,
+   "home_first_share": 0.6,
+   "follow_hold10": 2,
+   "stale_hold10": 22
+  },
+  {
+   "policy": "ACT_LEGACY",
+   "kind": "goal",
+   "g_mm": [
+    -40,
+    0
+   ],
+   "n": 49,
+   "success_first": 0.02040816326530612,
+   "success_hold10": 0.02040816326530612,
+   "success_final": 0.0,
+   "home_first_share": 0.7346938775510204,
+   "follow_hold10": 1,
+   "stale_hold10": 34
+  },
+  {
+   "policy": "ACT_LEGACY",
+   "kind": "goal",
+   "g_mm": [
+    40,
+    0
+   ],
+   "n": 49,
+   "success_first": 0.02040816326530612,
+   "success_hold10": 0.0,
+   "success_final": 0.0,
+   "home_first_share": 0.20408163265306123,
+   "follow_hold10": 0,
+   "stale_hold10": 5
+  },
+  {
+   "policy": "ACT_LEGACY",
+   "kind": "joint",
+   "g_mm": [
+    -40,
+    0
+   ],
+   "n": 50,
+   "success_first": 0.02,
+   "success_hold10": 0.02,
+   "success_final": 0.02,
+   "home_first_share": 0.66,
+   "follow_hold10": 1,
+   "stale_hold10": 26
+  },
+  {
+   "policy": "DP_LEGACY",
+   "kind": "home",
+   "g_mm": [
+    0,
+    0
+   ],
+   "n": 30,
+   "success_first": 0.7,
+   "success_hold10": 0.6666666666666666,
+   "success_final": 0.26666666666666666,
+   "home_first_share": 0.7,
+   "follow_hold10": 20,
+   "stale_hold10": 0
+  },
+  {
+   "policy": "DP_LEGACY",
+   "kind": "goal",
+   "g_mm": [
+    40,
+    0
+   ],
+   "n": 29,
+   "success_first": 0.0,
+   "success_hold10": 0.0,
+   "success_final": 0.0,
+   "home_first_share": 0.6551724137931034,
+   "follow_hold10": 0,
+   "stale_hold10": 19
+  }
+ ],
  "prose_macros": {
   "FollowActGoalForty": 0.11392405063291139,
   "FollowActJointForty": 0.125,
@@ -295,6 +612,17 @@
   "BothShareDiffJointTwenty": 0.7350427350427351,
   "BothShareActChunksGoalTwenty": 0.5909090909090909,
   "BothShareActChunksJointTwenty": 0.5384615384615384,
+  "PubVqbetGoalTwelveFirst": "1.8",
+  "PubVqbetGoalTwelveFollow": "1.8",
+  "PubDiffGoalSucc": "0/400",
+  "PubDiffJointSucc": "0/400",
+  "PubDiffGainSvtwo": "0.26",
+  "PubVqbetGainTwelve": "0.72",
+  "ArmActHomeSuccFirst": "78.0",
+  "ArmActGoalPFortySuccHold": "0.0",
+  "ArmActGoalMFortySuccHold": "2.0",
+  "ArmActGoalPFortySuccFirst": "2.0",
+  "ArmActGoalPFortyHomeFirst": "20.4",
   "OverlapShareTen": 0.5835828115818577,
   "OverlapShareTwenty": 0.21910203741704806,
   "OverlapShareForty": 0.0
@@ -1130,14 +1458,6 @@
     "pct": 36.0
    }
   ]
- },
- "pub_diagnosis": {
-  "status": "pending",
-  "reason": "upstream rows not yet on main"
- },
- "arm_diagnosis": {
-  "status": "pending",
-  "reason": "upstream rows not yet on main"
  },
  "build_ok": true
 }

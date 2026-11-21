@@ -182,12 +182,47 @@ no-drop / partial-drop / full-drop pattern.
 \end{table}
 
 \subsection{Public-benchmark reproduction}
+The same diagnosis holds on the public PushT benchmark with two off-the-shelf
+checkpoints --- a diffusion policy and a vector-quantised transformer
+(Table~\ref{tab:pub}). Neither policy completes the task at a displaced goal:
+the diffusion policy scores \PubDiffGoalSucc\ under every criterion at 72\,px
+for both goal and joint shifts, and VQ-BeT's goal-shift success decays from
+\PubVqbetGoalTwelveFollow\% at 12\,px to zero by 48\,px. Unlike the arm
+platform, displaced failures land almost entirely in \emph{other} rather than
+\emph{stale}: the policies register the shift (tracking gain
+\PubVqbetGainTwelve\ for VQ-BeT at 12\,px, \PubDiffGainSvtwo\ for Diffusion at
+72\,px) but cannot push the block to either goal location. Object shifts alone
+leave VQ-BeT's success essentially unchanged, so the collapse is specifically a
+failure to re-aim, not a generic robustness gap.
+
+\begin{table}[t]\centering\small
+\caption{Public benchmark, off-the-shelf checkpoints. Success under the
+  first-hit and hold-10 criteria plus the hold-10 outcome decomposition;
+  the four displacement directions are pooled per cell.}
+\label{tab:pub}
 \input{tables/diag_pub}
-% P3 rows land under sprint/lanes/pub/rows/; build_all.py emits this table.
+\end{table}
 
 \subsection{Arm-platform re-evaluation without early termination}
+Re-evaluating the arm-platform checkpoints on 600-step rollouts with no early
+termination leaves the diagnosis unchanged under all three criteria
+(Table~\ref{tab:arm}). The ACT checkpoint succeeds at home in
+\ArmActHomeSuccFirst\% of rollouts (first-hit) yet reaches the displaced goal
+in \ArmActGoalPFortySuccHold\% under hold-10 at a $+40$\,mm goal shift, while
+still completing the task at the memorised home position in
+\ArmActGoalPFortyHomeFirst\% of those rollouts; the legacy diffusion checkpoint
+behaves the same way. Under the strictest criterion --- still in tolerance at
+the final frame --- success off home is essentially zero: the successes counted
+by the original first-hit evaluation were transient passes through tolerance,
+not sustained task completion.
+
+\begin{table}[t]\centering\small
+\caption{Arm-platform legacy checkpoints, non-terminating 600-step rollouts.
+  \emph{home-first} is the share of rollouts that first reached tolerance of
+  the undisplaced goal; \emph{follow/stale} is the hold-10 decomposition.}
+\label{tab:arm}
 \input{tables/diag_arm}
-% S3 rows land under sprint/lanes/arm/rows/; build_all.py emits this table.
+\end{table}
 
 \section{Remedies}
 % W2: controlled comparison (control, image augmentation, goal-varied demos,
