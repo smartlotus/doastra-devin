@@ -1,0 +1,16 @@
+{
+ "package": "S4",
+ "verdict": "delivered",
+ "colab_units_used": 0,
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 0,
+  "wall_hours": 3.2
+ },
+ "summary": "HOME+DIV expert demo sets, 100 qualified each, seeds 81000+ (disjoint from eval 61000-61049), identical object-init distribution; uploaded to Drive with sha256+bytes; 0 Colab units.",
+ "datasets": "reports/S4.datasets.json",
+ "deviations": [
+  "Drive tarballs at root via file_id (drive.file scope cannot see non-app-created folders)",
+  "HOME picked first 100 slots (all qualified); DIV used all 200 slots for first 100 qualified"
+ ]
+}
