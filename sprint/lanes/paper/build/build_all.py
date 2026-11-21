@@ -229,6 +229,7 @@ def main():
             # via gm.sprint_flags + gm.decompose once files land.
         else:
             tbl_pending(f"diag_{lane}.tex", pkg, numbers, f"{lane}_diagnosis")
+    numbers["build_ok"] = True
     MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
     OUT_JSON.write_text(json.dumps(numbers, indent=1) + "\n")
     print("wrote", OUT_JSON.relative_to(ROOT))
