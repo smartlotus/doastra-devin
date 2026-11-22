@@ -13,6 +13,12 @@ or on Colab. Controlled by env vars:
                  block trajectories bit-exact, print verdict, exit
   S3_TIME        "N": timing decomposition on first N episodes only, exit
   S3_DEVICE      cpu | cuda                     (default cpu)
+  S3_CKPT_ACT    path to a trained ACT checkpoint dir (lerobot save_pretrained):
+                 redirects backend.paths['act']; skips the registered-final sha gate
+  S3_POLICY_ID   row field override (default ACT_LEGACY/DP_LEGACY)
+  S3_TRAIN_SEED  int, row field override (default null)
+  S3_ARM         arm name, row field override (default LEGACY)
+  S3_RUN_ID      run_id override
 
 Args: SOURCE_ROOT PROJ_ROOT OUT_DIR
 """
@@ -39,16 +45,19 @@ OUT.mkdir(parents=True, exist_ok=True)
 import numpy as np
 import torch
 
-# registered ACT final_model sha gate (same as S1)
+CKPT_ACT = os.environ.get("S3_CKPT_ACT")
+# registered ACT final_model sha gate (same as S1); bypassed when a trained
+# checkpoint is supplied via S3_CKPT_ACT
 final = SRC / "work/outputs/01-new-stage/training/act/checkpoints_2026-08-27_23-14/final_model"
 FINAL_SHA = "3a8218ade8800edaf03f92be53caaaa8d7e653ef202f7acaf6a89a1323d9ab3d"
-if not (final / "model.safetensors").is_file() or \
-        hashlib.sha256((final / "model.safetensors").read_bytes()).hexdigest() != FINAL_SHA:
+if not CKPT_ACT and (not (final / "model.safetensors").is_file() or \
+        hashlib.sha256((final / "model.safetensors").read_bytes()).hexdigest() != FINAL_SHA):
     raise SystemExit("registered final_model missing or sha256 mismatch")
-DP_SHA = "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14"
-_dp = SRC / "work/models/so100-pusht-diffusion/model.safetensors"
-if not _dp.is_file() or hashlib.sha256(_dp.read_bytes()).hexdigest() != DP_SHA:
-    raise SystemExit("registered DP_LEGACY weights missing or sha256 mismatch")
+if os.environ.get("S3_POLICY", "act_a0") == "diffusion":
+    DP_SHA = "db77f7246d85489a0c47b699c0926f8bc0855b3b60faa68bbf4ff8a884bc6a14"
+    _dp = SRC / "work/models/so100-pusht-diffusion/model.safetensors"
+    if not _dp.is_file() or hashlib.sha256(_dp.read_bytes()).hexdigest() != DP_SHA:
+        raise SystemExit("registered DP_LEGACY weights missing or sha256 mismatch")
 
 import spatial.core as core
 core.SOURCE = SRC
@@ -61,6 +70,10 @@ KIND_MAP = {"home": "home", "target": "goal", "object": "object", "joint": "join
 POLICY_ID = {"act_a0": "ACT_LEGACY", "diffusion": "DP_LEGACY"}
 
 POLICY = os.environ.get("S3_POLICY", "act_a0")
+ROW_POLICY_ID = os.environ.get("S3_POLICY_ID", POLICY_ID[POLICY])
+_ts = os.environ.get("S3_TRAIN_SEED", "")
+ROW_TRAIN_SEED = int(_ts) if _ts else None
+ROW_ARM = os.environ.get("S3_ARM", "LEGACY")
 HORIZON = int(os.environ.get("S3_HORIZON", "600"))
 RENDER = os.environ.get("S3_RENDER", "always")
 DEVICE = os.environ.get("S3_DEVICE", "cpu")
@@ -69,7 +82,8 @@ DDIM_STEPS = int(_dd) if _dd else None
 CELL_IDS = os.environ.get("S3_CELLS", "home").split(",")
 _sr = os.environ.get("S3_SEEDS", "31000-31020").split("-")
 SEEDS = list(range(int(_sr[0]), int(_sr[1])))
-RUN_ID = f"s3_{POLICY}_{RENDER}{'_ddim'+str(DDIM_STEPS) if DDIM_STEPS else ''}"
+RUN_ID = os.environ.get("S3_RUN_ID") or \
+    f"s3_{POLICY}_{RENDER}{'_ddim'+str(DDIM_STEPS) if DDIM_STEPS else ''}"
 
 ALL_CONDS = {c["id"]: c for c in core.conditions()}
 
@@ -117,6 +131,8 @@ def make_backend(variant):
                 return torch.device("cpu")
         _dp_mod.get_safe_torch_device = _dev
     backend = RealBackend(device=DEVICE)
+    if CKPT_ACT:
+        backend.paths["act"] = Path(CKPT_ACT).resolve()
     backend.load(variant)
     policy = backend.bundle[0]
     if DDIM_STEPS and backend.bundle[3] == "diffusion":
@@ -205,7 +221,7 @@ def run_episode(backend, cond, seed, capture_trace=None):
     obj_shift = delta.tolist() if cond["kind"] in ("object", "joint") else [0, 0]
     row = {
         "platform": "so100_mujoco", "run_id": RUN_ID, "git_sha": GIT_SHA,
-        "policy_id": POLICY_ID[POLICY], "arm": "LEGACY", "train_seed": None,
+        "policy_id": ROW_POLICY_ID, "arm": ROW_ARM, "train_seed": ROW_TRAIN_SEED,
         "kind": KIND_MAP[cond["kind"]], "cell_id": cond["id"],
         "g": delta.tolist(), "object_shift": obj_shift,
         "reset_seed": seed, "inference_seed": inference_seed,
@@ -290,7 +306,7 @@ def main():
     valid = [r for r in rows if r["valid"]]
     summary = {
         "platform": "so100_mujoco", "run_id": RUN_ID, "git_sha": GIT_SHA,
-        "policy_id": POLICY_ID[POLICY], "n_episodes": len(rows), "horizon": HORIZON,
+        "policy_id": ROW_POLICY_ID, "n_episodes": len(rows), "horizon": HORIZON,
         "cells": CELL_IDS, "seeds": SEEDS, "render": RENDER, "device": DEVICE,
         "ddim_steps": DDIM_STEPS,
         "per_cell": {
