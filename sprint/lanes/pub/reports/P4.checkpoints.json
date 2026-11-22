@@ -1,0 +1,398 @@
+{
+ "package": "P4",
+ "base_policy": "public diffusion_pusht weights (lerobot diffusion policy, pusht checkpoint)",
+ "dataset": "lerobot/pusht demonstration images + state + action (anchor windows: obs t-1..t, action t..t+15)",
+ "optimizer": "AdamW + cosine schedule, 500 warmup steps, batch_size 256",
+ "runtime": "Colab T4/L4",
+ "models": [
+  {
+   "arm": "CTRL",
+   "train_seed": 0,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/CTRL_0/",
+   "drive_folder_id": "15dng1s2l1-ii3XgNRTpqDq5TTiOYHZZs",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/CTRL_0/model__model.safetensors",
+     "drive_file_id": "1M1RahEsczYg9dEsslbLINpTGAmXQn7Sz",
+     "bytes": 1050862408,
+     "sha256": "e1af136633d1dd861ccc36c2ee7d78ac871b495ccf316830cc7c223307a307f7"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/CTRL_0/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/CTRL_0/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "CTRL",
+   "train_seed": 1,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/CTRL_1/",
+   "drive_folder_id": "1XRmL5tXw1oKnup7UYB2F9d9yFLKQCrOM",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/CTRL_1/model__model.safetensors",
+     "drive_file_id": "15W4fjR87K3whs2-txu0txzYvAJUro8Lv",
+     "bytes": 1050862408,
+     "sha256": "4bb5e975c15fae1250b21c2127e55352e5123e89c28c7f6fb4c1d0042571130c"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/CTRL_1/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/CTRL_1/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "CTRL",
+   "train_seed": 2,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/CTRL_2/",
+   "drive_folder_id": "1PKrtFUgbfKIlJ7a9FwvMMXiM7gHmlwQT",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/CTRL_2/model__model.safetensors",
+     "drive_file_id": "1tQhX-3aKjm7LcKLCKrUNaQfuvCosj04F",
+     "bytes": 1050862408,
+     "sha256": "04e95645f3aadeb87e7f1687903902e79c3f39187bf1bd4a2e1005f4869f2b73"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/CTRL_2/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/CTRL_2/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "EQ",
+   "train_seed": 0,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/EQ_0/",
+   "drive_folder_id": "15yUGn9gtNmYDEMfntj_eKeJAU6UHCgBb",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/EQ_0/model__model.safetensors",
+     "drive_file_id": "1K1gD83j6rgQv-9fo_c9ise9LhufIdomX",
+     "bytes": 1050862408,
+     "sha256": "fd2687a4e68e2ca43b804b21f417c29c1d206ab975ed7bb14d2ffc2953806312"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/EQ_0/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/EQ_0/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "EQ",
+   "train_seed": 1,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/EQ_1/",
+   "drive_folder_id": "1IGGix1pus1VjFPnjEIvpsyHdYZyaNWPA",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/EQ_1/model__model.safetensors",
+     "drive_file_id": "1snKhi382Ujn6BMD0kdN9SRwaM7qP0i9q",
+     "bytes": 1050862408,
+     "sha256": "495920c17dc81aaedb21cea8146bf2678add2bee469c9921cb57ef65007be157"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/EQ_1/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/EQ_1/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "EQ",
+   "train_seed": 2,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/EQ_2/",
+   "drive_folder_id": "1rxmyqyL4q-nX3SagOXRbpVxjtb7hIkQb",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/EQ_2/model__model.safetensors",
+     "drive_file_id": "1hNNOUhBVIWhn408uGBN1snRhAPuoc7i4",
+     "bytes": 1050862408,
+     "sha256": "49987cb9362dd8dd72a71acbeb2b49e09cb891aed54d45b0e8e7d0fa58fa00d7"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/EQ_2/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/EQ_2/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "INV",
+   "train_seed": 0,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/INV_0/",
+   "drive_folder_id": "1VT2k8MLckYqC5_NCsK1bGRMYcHV_f_jL",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/INV_0/model__model.safetensors",
+     "drive_file_id": "1-MxEdCJiiQZWAi69lWJeGaqr_M8NZu55",
+     "bytes": 1050862408,
+     "sha256": "ca94dbe884f606e85d9b31e105a74e57c2bd61e8b6c413242d91dd4b4fd43c57"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/INV_0/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/INV_0/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "INV",
+   "train_seed": 1,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/INV_1/",
+   "drive_folder_id": "1D1Z1VAgzKHyqX-ig9MDIrOV1OTZ8HH8_",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/INV_1/model__model.safetensors",
+     "drive_file_id": "1epShyv5rnJgP1MEY4yCFZC0Gl6_lxExA",
+     "bytes": 1050862408,
+     "sha256": "03ff4ba6ad71592a960e416c3a2e49071ed11ea02f7a18776db1baabbfc8785f"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/INV_1/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/INV_1/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "INV",
+   "train_seed": 2,
+   "steps": 20000,
+   "drive_path": "doastra-pub-p4/INV_2/",
+   "drive_folder_id": "1Pji-iCj_T7_9RblUTfwguvz6DST39uj9",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/INV_2/model__model.safetensors",
+     "drive_file_id": "1lWL0K2Qe4Tyy5hMPoCnH3ULNe8WRGK__",
+     "bytes": 1050862408,
+     "sha256": "b1f0a252f81e8120e46cc197ae862620c56ba0ed7f112653bb73815a1572beaf"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/INV_2/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/INV_2/train_log.json"
+    }
+   }
+  }
+ ],
+ "aux_models_s500": [
+  {
+   "arm": "CTRL_S500",
+   "train_seed": 0,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/CTRL_S500_0/",
+   "drive_folder_id": "1tBeIWL6tzyoFDlhr54hGAxn197W8Qyif",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_0/model__model.safetensors",
+     "drive_file_id": "1AKQvujkMrseOHCmyS2z2bs1a7G3LUcbB",
+     "bytes": 1050862408,
+     "sha256": "c7ee73764b34e1deebf1ba99355e59dc1b812c60ec2dac9f7c6e87eb321959f2"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_0/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_0/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "CTRL_S500",
+   "train_seed": 1,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/CTRL_S500_1/",
+   "drive_folder_id": "1Li3h4IvTf1kZI7Vs_vGEkRBXIG0Gpyz7",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_1/model__model.safetensors",
+     "drive_file_id": "1Ji0VVC6Li6nhfhKkFTJnFB6aNcP_gMi3",
+     "bytes": 1050862408,
+     "sha256": "2df2826af30ce1ac26d10ea71230cd270be5eaf37e29874608b9b7d58fb595ba"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_1/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_1/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "CTRL_S500",
+   "train_seed": 2,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/CTRL_S500_2/",
+   "drive_folder_id": "1UJAFLCvO77pzBMD2SDFvFtw7SD9D4vAg",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_2/model__model.safetensors",
+     "drive_file_id": "1BBDlhesCHoaI0PSxE0a-50shtG84sdEy",
+     "bytes": 1050862408,
+     "sha256": "20811baba042e2ada89caf30c351f9e21809b4e5a241c709dae87b166d9df83d"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_2/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/CTRL_S500_2/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "EQ_S500",
+   "train_seed": 0,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/EQ_S500_0/",
+   "drive_folder_id": "1eY_3zzJIaUcKX4SrGXuIlCy_L-9V1vb2",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/EQ_S500_0/model__model.safetensors",
+     "drive_file_id": "1yLe58r42QodBGYSfCzYmkEyo6U2PndoB",
+     "bytes": 1050862408,
+     "sha256": "a268df2b83b0c34dba30de4526cfdad37a1c2dcdcc593743296b8014752eff9d"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/EQ_S500_0/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/EQ_S500_0/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "EQ_S500",
+   "train_seed": 1,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/EQ_S500_1/",
+   "drive_folder_id": "11X8vbXmUR7cCdwyXYOOcxLzWdFmYEK17",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/EQ_S500_1/model__model.safetensors",
+     "drive_file_id": "1na706mzPmk9m2A4Clv1zFQqT7bWmfiKn",
+     "bytes": 1050862408,
+     "sha256": "5233285a9d01a0113f2693d1532aafa85bbb5b72647595ec26ba2a81245333dc"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/EQ_S500_1/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/EQ_S500_1/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "EQ_S500",
+   "train_seed": 2,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/EQ_S500_2/",
+   "drive_folder_id": "1VQGXi6dztwPzJ_lYErmcLeS1IwC6-bhN",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/EQ_S500_2/model__model.safetensors",
+     "drive_file_id": "1lzuRLW6X4pXDal6gKoHZiF5W0fKw676v",
+     "bytes": 1050862408,
+     "sha256": "d210106a36dddf2ca7b9177eedb69357868e8ef4cbb35a0381546be904fbfcf3"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/EQ_S500_2/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/EQ_S500_2/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "INV_S500",
+   "train_seed": 0,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/INV_S500_0/",
+   "drive_folder_id": "1CkP6HqKRyhKmpX8-mBXy_nFUkMDqo6yf",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/INV_S500_0/model__model.safetensors",
+     "drive_file_id": "11efV8IWmET73vs5qSuaPe66flgk4UJT8",
+     "bytes": 1050862408,
+     "sha256": "dc48ce2a22e812cdb8c616508c0c0f5daa550ba61bdf2f058630d02f4e930d09"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/INV_S500_0/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/INV_S500_0/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "INV_S500",
+   "train_seed": 1,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/INV_S500_1/",
+   "drive_folder_id": "1tjfn-d_aIEiSvvSW8QlCAzp2WwXPvI9u",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/INV_S500_1/model__model.safetensors",
+     "drive_file_id": "1ttbM1F8tCOC2QfrPtm50-CJho1X9lShR",
+     "bytes": 1050862408,
+     "sha256": "8cf91d11c2f30578a30af3509af464ff771831b9ec7ddbfd7b2a9e16f0f6bb5c"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/INV_S500_1/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/INV_S500_1/train_log.json"
+    }
+   }
+  },
+  {
+   "arm": "INV_S500",
+   "train_seed": 2,
+   "steps": 500,
+   "drive_path": "doastra-pub-p4/INV_S500_2/",
+   "drive_folder_id": "1DL0ZfvZ1-MhDlYnemN4kVhpwl6vZmzL6",
+   "files": {
+    "model.safetensors": {
+     "drive_file": "doastra-pub-p4/INV_S500_2/model__model.safetensors",
+     "drive_file_id": "1IqomrbsUOw2fbWKJbU-Jg_UaWrrUGQyD",
+     "bytes": 1050862408,
+     "sha256": "6e019ea1c9eabeaeada78899a899f3ccaac541cf7568e59bd794c1fc1b804cb7"
+    },
+    "config.json": {
+     "drive_file": "doastra-pub-p4/INV_S500_2/model__config.json"
+    },
+    "train_log.json": {
+     "drive_file": "doastra-pub-p4/INV_S500_2/train_log.json"
+    }
+   }
+  }
+ ],
+ "eq_symmetry_max_abs_px": 0.0,
+ "eq_symmetry_check": "reports/P4.eq_check.json (15-step replay, max abs image-space delta 0.0 px; render mean abs diff 1.3765 <= bound)",
+ "arm_data_handling": {
+  "CTRL": "no augmentation; image, state and action used as recorded",
+  "INV": "per-window random image translation dx,dy in [-72,72] px (background fill from corner pixel); low-dim state and actions left unchanged",
+  "EQ": "same random image translation as INV plus consistent sim-space shift on state and action (+/-72 px * 512/96), i.e. image, state and action all transformed together",
+  "common": "the whole scene is shifted for INV/EQ: goal, object and agent move together; no training sample moves the goal alone"
+ },
+ "no_goal_only_samples": true
+}

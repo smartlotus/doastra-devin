@@ -100,6 +100,9 @@ def main():
     p.add_argument("--traj_dir", default=None)
     p.add_argument("--episodes", type=int, default=0)
     p.add_argument("--conditions", type=int, default=0)
+    p.add_argument("--policy_override", default=None,
+                   help="eval a local checkpoint dir (P4 pilot) instead of "
+                        "the set's hub id")
     a = p.parse_args()
 
     seeds = json.loads(Path(a.seeds_file).read_text())
@@ -115,7 +118,7 @@ def main():
         conds = spec["conds"]
         if a.conditions:
             conds = conds[: a.conditions]
-        policy = load_policy(spec["policy"], a.device,
+        policy = load_policy(a.policy_override or spec["policy"], a.device,
                              spec.get("cfg_patch"))
         for ix, cond in enumerate(conds):
             f = cond_file(out_dir, spec["policy"], spec["arm"], ix,

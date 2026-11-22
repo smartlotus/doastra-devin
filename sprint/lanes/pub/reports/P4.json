@@ -1,0 +1,25 @@
+{
+ "package": "P4",
+ "question": "从公开 diffusion_pusht 权重微调出 CTRL、INV、EQ 各 3 个种子（20,000 步），三臂只在训练数据处理上不同，供 P5 检验目标跟随对策。",
+ "deliverables": {
+  "checkpoints": "reports/P4.checkpoints.json（9 个 20k 模型 + 9 个 S500 辅助模型：臂/种子/步数/Drive 路径/字节数/SHA-256）",
+  "eq_check": "reports/P4.eq_check.json",
+  "train_code": "p4_data.py, p4_train.py, p4_run.py, p4_eq_check.py, colab/p4_setup.py"
+ },
+ "models": "CTRL/INV/EQ × seeds 0,1,2 @20000 steps；辅助臂 CTRL_S500/INV_S500/EQ_S500 × 3 @500 steps（P5 一并评测，不进判定门）",
+ "eq_symmetry_max_abs_px": 0.0,
+ "no_goal_only_samples": true,
+ "steps": 20000,
+ "results": {
+  "models_delivered": 18,
+  "all_uploaded_to_drive": true,
+  "train_log_complete": "每个 20k 模型 train_log.json 含 201 条记录至 step 19999"
+ },
+ "cost": {"colab_units_used": 124.8, "note": "含 3 次运行时回收的重训损失与无法寻址的孤儿会话开销（估算：余额 191.2→66.36）"},
+ "deviations": [
+  "微调步数按架构师 2026-11-21 裁决固定为 20,000；500 步模型保留为 *_S500 辅助臂",
+  "3 次运行时回收 + 1 次会话名册丢失造成约 4 段在训进度损失，已通过原子 colab run 任务重训补齐",
+  "JOB_DONE 流式标记不可靠；完成判据改用 Drive 文件清单 + train_log 完整性校验",
+  "SHA-256 与字节数由 Drive 下载读回计算（而非上传端记录）"
+ ]
+}
