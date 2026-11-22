@@ -182,6 +182,21 @@ def main():
     # train
     name = os.environ.get("S5_NAME", "s5")
     rdir = PROJ / "runs" / name
+    # resume: fetch a prior step_*.tar.gz + write train_state.json so the
+    # contract's restore path continues from that step
+    resume_id = os.environ.get("S5_RESUME_CKPT_ID")
+    if resume_id:
+        rstep = int(os.environ["S5_RESUME_STEP"])
+        tgz = dl(resume_id, INPUTS / "resume_ckpt.tar.gz")
+        ck0 = rdir / "checkpoints"
+        ck0.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(tgz) as t:
+            t.extractall(ck0)
+        stepdir = ck0 / f"step_{rstep:06d}"
+        assert stepdir.is_dir(), f"missing {stepdir} in resume tar"
+        (rdir / "train_state.json").write_text(json.dumps(
+            {"checkpoint": str(stepdir), "step": rstep, "elapsed": 0}))
+        log(f"resuming from step {rstep}")
     env = dict(os.environ, S5_BUNDLE=str(bdir / "bundle.json"), S5_RUNDIR=str(rdir),
                S5_SRC=str(SRC))
     env.update({k: os.environ[k] for k in ("S5_UPDATES", "S5_SEED", "S5_CKPT_EVERY", "S5_NAME")
