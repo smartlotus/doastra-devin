@@ -35,10 +35,7 @@ off-the-shelf checkpoints almost never follow a displaced goal: they either
 complete the task at the memorised position (arm platform) or fail at both
 locations while still tracking the displacement in their endpoints (public
 benchmark). A first-hit success criterion systematically overstates success
-wherever the old and new tolerance regions overlap. \Pending\ \emph{(remedy
-verdict pending W2 experiments: image augmentation, goal-varied
-demonstrations, end-effector-relative actions, and a policy-structure
-ablation, on both platforms at equal demonstration budget.)}
+wherever the old and new tolerance regions overlap. \RemedyVerdict
 \end{abstract}
 
 \section{Introduction}
@@ -265,11 +262,13 @@ not verdicts:
 \end{itemize}
 
 \subsection{Controlled comparison on the arm platform}
+The registered gate returns: \ArmVerdict.
 \input{tables/remedy_arm}
 % S5 (baseline) + S6 (countermeasures) + S7 (structure) rows land under
 % sprint/lanes/arm/{rows,results}/; build_all.py emits this table.
 
 \subsection{On the public benchmark}
+The registered gate returns: \PubVerdict.
 \input{tables/remedy_pub}
 % P5 rows land under sprint/lanes/pub/rows/; build_all.py emits this table.
 
@@ -296,10 +295,7 @@ Scoring each rollout against both the placed and the undisplaced goal shows
 that off-the-shelf imitation checkpoints on two platforms do not follow a
 displaced goal: they finish the task at the memorised position or fail at
 both, and the standard first-hit metric hides this wherever tolerance regions
-overlap. \Pending\ \emph{(which countermeasure restores goal following at
-equal demonstration budget, and at what home-goal cost, is answered once the
-controlled-comparison rows land; the conclusion then states the gate verdict
-verbatim.)}
+overlap. \RemedyVerdict
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

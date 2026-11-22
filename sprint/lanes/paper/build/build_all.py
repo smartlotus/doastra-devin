@@ -25,6 +25,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -418,6 +419,76 @@ def prior_macros(numbers):
     return out
 
 
+VERDICT_WORDS = {
+    "effective": "effective", "有效": "effective",
+    "partially effective": "partially effective",
+    "partial": "partially effective", "部分有效": "partially effective",
+    "ineffective": "ineffective", "none": "ineffective",
+    "no effect": "ineffective", "未见效": "ineffective",
+}
+
+
+def _verdicts(obj, prefix=""):
+    """Yield (keypath, normalized gate verdict) from a summary JSON tree.
+
+    Only string values under keys that look like a gate verdict are read;
+    anything unrecognized is ignored so the macro stays \\Pending."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            key = f"{prefix}.{k}" if prefix else str(k)
+            if isinstance(v, str) and re.search(r"verdict|gate|g[23]",
+                                                str(k), re.I):
+                w = VERDICT_WORDS.get(v.strip().lower())
+                if w:
+                    yield key, w
+                    continue
+            yield from _verdicts(v, key)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _verdicts(v, f"{prefix}[{i}]")
+
+
+def verdict_macros(numbers):
+    """Gate verdicts (G3) from upstream summary JSONs -> verdict macros.
+
+    PubVerdict/ArmVerdict carry the single normalized word when the summary
+    states exactly one; RemedyVerdict composes the per-platform words into
+    the abstract/conclusion sentence. Ambiguous or missing -> \\Pending."""
+    out = []
+    words = {}
+    sources = {}
+    for tag, rel in (("Pub", "sprint/lanes/pub/reports/P5.summary.json"),
+                     ("Arm", "sprint/lanes/arm/reports/S6.summary.json")):
+        p = ROOT / rel
+        found = {}
+        if p.exists():
+            found = dict(_verdicts(json.loads(p.read_text())))
+            sources[tag.lower()] = {"path": rel, "fields": found}
+        uniq = sorted(set(found.values()))
+        words[tag] = uniq[0] if len(uniq) == 1 else None
+        out.append((f"{tag}Verdict", words[tag] or r"\Pending"))
+    numbers["verdicts"] = {"sources": sources,
+                           "pub": words["Pub"], "arm": words["Arm"]}
+    have = [(t, words[t]) for t in ("Pub", "Arm") if words[t]]
+    if len(have) == 2:
+        verdict = (f"Under the registered gates, the countermeasures are "
+                   f"\\emph{{{words['Pub']}}} on the public benchmark and "
+                   f"\\emph{{{words['Arm']}}} on the arm platform.")
+    elif have:
+        tag, w = have[0]
+        other = "public benchmark" if tag == "Arm" else "arm platform"
+        plat = "arm platform" if tag == "Arm" else "public benchmark"
+        verdict = (f"Under the registered gates, the countermeasures are "
+                   f"\\emph{{{w}}} on the {plat}; the {other} arm is still "
+                   f"pending and reported separately.")
+    else:
+        verdict = (r"\Pending\ \emph{(which countermeasure restores goal "
+                   r"following at equal demonstration budget is stated here "
+                   r"verbatim from the gate verdicts once P5/S6 land)}")
+    out.append(("RemedyVerdict", verdict))
+    return out
+
+
 def remedy_keyfn(r):
     """Remedy-eval cell key: (arm, policy_id, kind, |displacement|) with
     directions merged; 'object' cells use |object_shift|."""
@@ -530,6 +601,7 @@ def main():
             tbl_pending(name, pkg, numbers, key)
 
     extra_macros += prior_macros(numbers)
+    extra_macros += verdict_macros(numbers)
     tbl_numbers_tex(rows, numbers, extra_macros)
     figs(rows, numbers)
 
