@@ -1,6 +1,6 @@
 {
  "schema": "sprint-state-v1",
- "updated_utc": "2026-11-22T16:37:53Z",
+ "updated_utc": "2026-11-22T22:06:04Z",
  "sessions": {
   "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
   "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
@@ -19,11 +19,12 @@
   "S4",
   "P3",
   "W1",
-  "P4"
+  "P4",
+  "S5"
  ],
  "in_flight": {
-  "S5": "arm",
-  "P5": "pub"
+  "P5": "pub",
+  "S6": "arm"
  },
  "blocked": {},
  "revise_counts": {
@@ -46,7 +47,7 @@
  "last_pr": {
   "evid": 39,
   "pub": 40,
-  "arm": 34
+  "arm": 41
  },
  "pending_dispatch": {},
  "last_verdict": {
@@ -93,6 +94,10 @@
   },
   "P4": {
    "sha": "1bf9bd091272c7242a93240072ee374fb6fdc60c",
+   "verdict": "ACCEPT"
+  },
+  "S5": {
+   "sha": "a6cc46f82e7c133b96ae5fa2579b7fa7464e2458",
    "verdict": "ACCEPT"
   }
  }
