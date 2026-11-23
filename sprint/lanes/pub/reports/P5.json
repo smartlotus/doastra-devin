@@ -1,0 +1,35 @@
+{
+ "package": "P5",
+ "question": "P4 微调的 9 个 20k 模型（CTRL/INV/EQ ×3 种子）与 9 个 S500 辅助模型在 9 个评测格上的目标跟随检验：位移感知微调能否教会策略跟随平移后的目标。",
+ "deliverables": {
+  "rows": "rows/P5.*.jsonl.gz —— 162 个文件（18 模型 × 9 格），16,200 回合，每格 100 个固定种子",
+  "summary": "reports/P5.summary.json（与 goalmetrics.standard_summary 重算一致）",
+  "analysis": "reports/P5.analysis.json（每臂每种子 follow/原位成功率/对 CTRL 差值 + 判定门明细）",
+  "eval_code": "run_p5.py, colab/p5_job.py（原子 colab run 任务，行文件逐格传 Drive）"
+ },
+ "eval": {
+  "sampling": "DDPM-100 默认采样（架构师 2026-11-21 裁决：取消 DDIM-10 与检验 A/B）",
+  "cells": "home ×1 + 目标单独平移最大幅度(72px)×4方向 + 同移最大幅度×4方向 = 9 格",
+  "seeds": "eval_seeds.json 固定 100 种子，臂间配对",
+  "gate": "G3-pub（platform gym_pusht, policy diffusion_pusht, control CTRL, remedies INV/EQ）",
+  "criterion": "first（primary_criterion 自动降级：CTRL 在 hold10 下的原位成功率 < 0.75×first）"
+ },
+ "results": {
+  "gate_g3_overall": "PARTIAL",
+  "contrasts": [
+   {"remedy": "INV", "kind": "goal", "overall": "NONE", "mean_follow_diff": 0.0, "mean_home_diff": -0.21},
+   {"remedy": "EQ", "kind": "goal", "overall": "PARTIAL", "mean_follow_diff": 0.1775, "mean_home_diff": -0.36},
+   {"remedy": "INV", "kind": "joint", "overall": "NONE", "mean_follow_diff": 0.0, "mean_home_diff": -0.21},
+   {"remedy": "EQ", "kind": "joint", "overall": "PARTIAL", "mean_follow_diff": 0.175, "mean_home_diff": -0.36}
+  ],
+  "headline": "INV 未见效（follow=0）；EQ 部分有效（跟随率提升 ~0.18/种子但远低于 0.20 有效阈值），代价是原位成功率再降 0.36；三臂微调均显著低于 P1 公开权重水平"
+ },
+ "cost": {"colab_units_used": 50.4, "note": "余额 66.36→16.00；含孤儿 session 占位与重复分配重试损耗；已完成的格在 Drive 上免重算"},
+ "deviations": [
+  "L4 session 每 ~2h 被 Colab 回收（P4 时为 4-5h），任务改为原子 colab run + 行文件逐格传 Drive + 预取续跑，每次回收至多损失在算的一格",
+  "Colab 反复出现无名 [?] 孤儿 session 占用配额，经 unassign 释放共 7 个；末期 L4/T4 分配均 503，靠重试完成最后 17 格",
+  "Drive rows 目录存在 ~28 个同名重复文件（预取后被上传器再次上传），按文件名去重后收集，pairing_errors = 0",
+  "S500 臂随行评测但不进判定门（架构师裁决）；P3 的 DDIM-10 资格结果仅作描述性记录（原位 +3pp、hold10 +11pp）",
+  "判定门主判据自动降为 first（CTRL 在 hold10 下 < 0.75×first）；hold10 口径下 EQ follow 仅 0.02-0.03，主要差距在跟随后的保持"
+ ]
+}
