@@ -149,6 +149,9 @@ def run(policy_id, seeds, kind, delta, batch_size, device, out_jsonl,
                 "goal_pose": [float(x) for x in goal_cur],
                 "final_coverage_current": cov_cur[-1],
                 "final_coverage_home": cov_home[-1],
+                "max_coverage_current": float(max(cov_cur)),
+                "steps_in_tolerance_current": int(
+                    sum(1 for c in cov_cur if c > SUCCESS_THRESHOLD)),
                 "wall_s": None,
             }
             records.append(rec)
