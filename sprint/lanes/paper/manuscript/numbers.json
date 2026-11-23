@@ -615,10 +615,224 @@
    "other": 37
   }
  ],
- "remedy_pub_cells": {
-  "status": "pending",
-  "reason": "upstream rows not yet on main"
- },
+ "remedy_pub_cells": [
+  {
+   "arm": "CTRL",
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0,
+   "n": 300,
+   "success_hold10": 0.5633333333333334,
+   "follow": 169,
+   "both": 0,
+   "stale": 0,
+   "other": 131
+  },
+  {
+   "arm": "CTRL",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 4,
+   "other": 1196
+  },
+  {
+   "arm": "CTRL",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 1,
+   "other": 1199
+  },
+  {
+   "arm": "CTRL_S500",
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0,
+   "n": 300,
+   "success_hold10": 0.61,
+   "follow": 183,
+   "both": 0,
+   "stale": 0,
+   "other": 117
+  },
+  {
+   "arm": "CTRL_S500",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 1,
+   "other": 1199
+  },
+  {
+   "arm": "CTRL_S500",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0008333333333333334,
+   "follow": 1,
+   "both": 0,
+   "stale": 2,
+   "other": 1197
+  },
+  {
+   "arm": "EQ",
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0,
+   "n": 300,
+   "success_hold10": 0.20333333333333334,
+   "follow": 61,
+   "both": 0,
+   "stale": 0,
+   "other": 239
+  },
+  {
+   "arm": "EQ",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.1775,
+   "follow": 213,
+   "both": 0,
+   "stale": 1,
+   "other": 986
+  },
+  {
+   "arm": "EQ",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.175,
+   "follow": 210,
+   "both": 0,
+   "stale": 0,
+   "other": 990
+  },
+  {
+   "arm": "EQ_S500",
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0,
+   "n": 300,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 0,
+   "other": 300
+  },
+  {
+   "arm": "EQ_S500",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 0,
+   "other": 1200
+  },
+  {
+   "arm": "EQ_S500",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0008333333333333334,
+   "follow": 1,
+   "both": 0,
+   "stale": 0,
+   "other": 1199
+  },
+  {
+   "arm": "INV",
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0,
+   "n": 300,
+   "success_hold10": 0.35333333333333333,
+   "follow": 106,
+   "both": 0,
+   "stale": 0,
+   "other": 194
+  },
+  {
+   "arm": "INV",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 0,
+   "other": 1200
+  },
+  {
+   "arm": "INV",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 1,
+   "other": 1199
+  },
+  {
+   "arm": "INV_S500",
+   "policy": "diffusion_pusht",
+   "kind": "home",
+   "shift": 0,
+   "n": 300,
+   "success_hold10": 0.013333333333333334,
+   "follow": 4,
+   "both": 0,
+   "stale": 0,
+   "other": 296
+  },
+  {
+   "arm": "INV_S500",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 1,
+   "other": 1199
+  },
+  {
+   "arm": "INV_S500",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 72,
+   "n": 1200,
+   "success_hold10": 0.0008333333333333334,
+   "follow": 1,
+   "both": 0,
+   "stale": 0,
+   "other": 1199
+  }
+ ],
  "extended_eval_cells": {
   "status": "pending",
   "reason": "upstream rows not yet on main"
@@ -632,8 +846,16 @@
   "PriorGoalVariedShift": "39.1"
  },
  "verdicts": {
-  "sources": {},
-  "pub": null,
+  "sources": {
+   "pub": {
+    "path": "sprint/lanes/pub/reports/P5.json",
+    "fields": {
+     "results.gate_g3_overall": "partially effective"
+    },
+    "contrast": "INV ineffective, EQ partially effective"
+   }
+  },
+  "pub": "partially effective",
   "arm": null
  },
  "prose_macros": {
@@ -663,9 +885,11 @@
   "PriorEeRelMean": "+6.25",
   "PriorGoalVariedHome": "40.0",
   "PriorGoalVariedShift": "39.1",
-  "PubVerdict": "\\Pending",
+  "PubVerdict": "partially effective",
+  "PubContrast": "INV ineffective, EQ partially effective",
   "ArmVerdict": "\\Pending",
-  "RemedyVerdict": "\\Pending\\ \\emph{(which countermeasure restores goal following at equal demonstration budget is stated here verbatim from the gate verdicts once P5/S6 land)}",
+  "ArmContrast": "\\Pending",
+  "RemedyVerdict": "Under the registered gates, the countermeasures are \\emph{partially effective} on the public benchmark; the arm-platform comparison is still pending and reported separately.",
   "OverlapShareTen": 0.5835828115818577,
   "OverlapShareTwenty": 0.21910203741704806,
   "OverlapShareForty": 0.0

@@ -448,25 +448,47 @@ def _verdicts(obj, prefix=""):
             yield from _verdicts(v, f"{prefix}[{i}]")
 
 
-def verdict_macros(numbers):
-    """Gate verdicts (G3) from upstream summary JSONs -> verdict macros.
+def _contrast_text(data):
+    """Per-remedy gate contrasts -> 'EQ partially effective, INV ineffective'.
 
-    PubVerdict/ArmVerdict carry the single normalized word when the summary
-    states exactly one; RemedyVerdict composes the per-platform words into
-    the abstract/conclusion sentence. Ambiguous or missing -> \\Pending."""
+    Reads report JSONs of the P5/S6 shape: results.contrasts is a list of
+    {remedy|arm, kind, overall} dicts; the 'goal' kind rows are primary."""
+    contrasts = (data.get("results") or {}).get("contrasts") or []
+    by_kind = {}
+    for c in contrasts:
+        w = VERDICT_WORDS.get(str(c.get("overall", "")).strip().lower())
+        arm = c.get("remedy") or c.get("arm")
+        if w and arm:
+            by_kind.setdefault(c.get("kind"), []).append((arm, w))
+    rows = by_kind.get("goal") or next(iter(by_kind.values()), [])
+    return ", ".join(f"{a} {w}" for a, w in rows) if rows else None
+
+
+def verdict_macros(numbers):
+    """Gate verdicts (G3) from upstream report JSONs -> verdict macros.
+
+    PubVerdict/ArmVerdict carry the normalized overall word; PubContrast/
+    ArmContrast the per-remedy split; RemedyVerdict composes the per-platform
+    words into the abstract/conclusion sentence. Missing -> \\Pending."""
     out = []
     words = {}
     sources = {}
-    for tag, rel in (("Pub", "sprint/lanes/pub/reports/P5.summary.json"),
-                     ("Arm", "sprint/lanes/arm/reports/S6.summary.json")):
+    for tag, rel in (("Pub", "sprint/lanes/pub/reports/P5.json"),
+                     ("Arm", "sprint/lanes/arm/reports/S6.json")):
         p = ROOT / rel
         found = {}
+        contrast = None
         if p.exists():
-            found = dict(_verdicts(json.loads(p.read_text())))
-            sources[tag.lower()] = {"path": rel, "fields": found}
+            data = json.loads(p.read_text())
+            found = dict(_verdicts(data))
+            contrast = _contrast_text(data)
+            sources[tag.lower()] = {"path": rel, "fields": found,
+                                    "contrast": contrast}
         uniq = sorted(set(found.values()))
         words[tag] = uniq[0] if len(uniq) == 1 else None
         out.append((f"{tag}Verdict", words[tag] or r"\Pending"))
+        out.append((f"{tag}Contrast",
+                    contrast if contrast else r"\Pending"))
     numbers["verdicts"] = {"sources": sources,
                            "pub": words["Pub"], "arm": words["Arm"]}
     have = [(t, words[t]) for t in ("Pub", "Arm") if words[t]]
@@ -476,11 +498,11 @@ def verdict_macros(numbers):
                    f"\\emph{{{words['Arm']}}} on the arm platform.")
     elif have:
         tag, w = have[0]
-        other = "public benchmark" if tag == "Arm" else "arm platform"
         plat = "arm platform" if tag == "Arm" else "public benchmark"
+        other = "public-benchmark" if tag == "Arm" else "arm-platform"
         verdict = (f"Under the registered gates, the countermeasures are "
-                   f"\\emph{{{w}}} on the {plat}; the {other} arm is still "
-                   f"pending and reported separately.")
+                   f"\\emph{{{w}}} on the {plat}; the {other} comparison is "
+                   f"still pending and reported separately.")
     else:
         verdict = (r"\Pending\ \emph{(which countermeasure restores goal "
                    r"following at equal demonstration budget is stated here "
@@ -498,14 +520,14 @@ def remedy_keyfn(r):
             round(math.hypot(v[0] * unit, v[1] * unit)))
 
 
-def tbl_remedy(name, rows, numbers, key):
+def tbl_remedy(name, rows, numbers, key, crit="hold10"):
     """Generic remedy-comparison table: one row per (experiment arm, policy,
-    condition) with the hold-10 success + outcome decomposition."""
-    tab = cell_table(rows, "hold10", remedy_keyfn)
+    condition) with success under `crit` + outcome decomposition."""
+    tab = cell_table(rows, crit, remedy_keyfn)
     kind_ord = {"home": 0, "object": 1, "goal": 2, "joint": 3}
     keys = sorted(tab, key=lambda k: (k[0], k[1], kind_ord[k[2]], k[3]))
     lines = [r"\begin{tabular}{lllrrrrr}", r"\toprule",
-             r"Arm & Policy & Condition & $n$ & succ.\ hold-10 "
+             rf"Arm & Policy & Condition & $n$ & succ.\ {crit} "
              r"& follow & stale & other \\", r"\midrule"]
     numbers[key] = []
     last = None
@@ -591,12 +613,16 @@ def main():
     else:
         tbl_pending("diag_arm.tex", "S3", numbers, "arm_diagnosis")
 
-    for name, rws, pkg, key in (
-            ("remedy_arm.tex", remedy_arm_rows, "S5/S6/S7", "remedy_arm_cells"),
-            ("remedy_pub.tex", remedy_pub_rows, "P5", "remedy_pub_cells"),
-            ("eval_extended.tex", ext_rows, "P3b/S3b", "extended_eval_cells")):
+    for name, rws, pkg, key, crit in (
+            ("remedy_arm.tex", remedy_arm_rows, "S5/S6/S7",
+             "remedy_arm_cells", "hold10"),
+            # G3-pub ran on `first` (primary criterion auto-degraded per P5.json)
+            ("remedy_pub.tex", remedy_pub_rows, "P5",
+             "remedy_pub_cells", "first"),
+            ("eval_extended.tex", ext_rows, "P3b/S3b",
+             "extended_eval_cells", "hold10")):
         if rws:
-            tbl_remedy(name, rws, numbers, key)
+            tbl_remedy(name, rws, numbers, key, crit)
         else:
             tbl_pending(name, pkg, numbers, key)
 
