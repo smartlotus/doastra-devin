@@ -151,6 +151,9 @@ def main():
     (PROJ / "research/generalization").mkdir(parents=True, exist_ok=True)
     shutil.copy2(BUNDLE_DIR / "student_contract_v3.py",
                  PROJ / "research/generalization/student_contract_v3.py")
+    rel_mod = BUNDLE_DIR / "research/generalization/ee_reference_rc0.py"
+    if rel_mod.exists():
+        shutil.copy2(rel_mod, PROJ / "research/generalization/ee_reference_rc0.py")
     bb = PROJ / ".runtime/cache/torch/hub/checkpoints/resnet18-f37072fd.pth"
     bb.parent.mkdir(parents=True, exist_ok=True)
     if not bb.exists():
