@@ -43,7 +43,12 @@
 
 ## 2026-11-23 投稿目标与写作安排（架构师，优先于上文）
 
-- **目标期刊**：首选 Robotics and Autonomous Systems（Elsevier）。备选 Journal of Intelligent & Robotic Systems（Springer）。保底 IEEE Access。是否属于用户学校认可的 SCI 名单、分区和预警情况由用户核对后确认；确认前按首选写。
+- **目标期刊**（2026-11-23 查询；影响因子为 2026 年 6 月发布的版本，中科院分区和预警信息来自第三方汇总站，以用户学校的认定为准）：
+  - 首选 Robotics and Autonomous Systems（Elsevier，SCIE）：影响因子 6.0，JCR Q1，中科院 2 区。混合出版，走订阅模式不收费。期刊主页给出的中位数：32 天出首次决定，244 天从投稿到录用。
+  - 备选 Robotica（Cambridge，SCIE）：影响因子 2.9，机器人类别 48 本中排第 30。混合出版。
+  - 保底 IEEE Access（SCIE）：影响因子 4.2，中科院 3 区，全开放获取，版面费 2,160 美元，期刊自述 4–6 周发表。第三方站点显示它在中科院 2020 版预警名单上。
+  - 不再考虑 Journal of Intelligent & Robotic Systems：已转为全开放获取，版面费约 3,090 美元，影响因子约 3，中科院 4 区。
+  - 投稿指南页面没能打开，摘要字数、亮点是否必交、参考文献格式等细节在 W3 对照期刊官方指南核对，不得凭印象填写。
 - **模板**：`elsarticle`（`preprint,review` 选项，单栏），参考文献用 `elsarticle-num`。W2 起从通用 `article` 切换过来。
 - **作者信息留空**：作者、单位、通讯邮箱、基金、致谢一律用占位符 `[AUTHORS]`、`[AFFILIATION]` 等，不得填写任何姓名或机构。
 - **随稿文件**（W3 交付）：`highlights.txt`（3–5 条，每条不超过 85 个字符）；利益冲突声明、数据可得性声明、生成式 AI 使用声明各留一段占位并注明由用户定稿；`cover_letter.md` 草稿。
