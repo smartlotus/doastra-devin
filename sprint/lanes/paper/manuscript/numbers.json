@@ -601,10 +601,20 @@
    "stale_hold10": 19
   }
  ],
- "remedy_arm_cells": {
-  "status": "pending",
-  "reason": "upstream rows not yet on main"
- },
+ "remedy_arm_cells": [
+  {
+   "arm": "ACT-ABS-HOME",
+   "policy": "ACT",
+   "kind": "home",
+   "shift": 0,
+   "n": 150,
+   "success_hold10": 0.7533333333333333,
+   "follow": 113,
+   "both": 0,
+   "stale": 0,
+   "other": 37
+  }
+ ],
  "remedy_pub_cells": {
   "status": "pending",
   "reason": "upstream rows not yet on main"
