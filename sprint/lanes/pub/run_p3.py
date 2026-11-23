@@ -56,11 +56,22 @@ MAX_CELLS = [
 
 DDIM10 = {"num_inference_steps": 10, "noise_scheduler_type": "DDIM"}
 
+# P3b: every displaced cell diffusion_max did not run — all object cells
+# (incl. max amplitude) plus goal/joint at the non-max amplitudes.
+P3B_CELLS = [
+    {"kind": c["kind"], "delta": (c["dir"][0] * c["amp"], c["dir"][1] * c["amp"]),
+     "label": cond_label(c["kind"], c["dir"], c["amp"])}
+    for c in CONDITIONS
+    if not (c["kind"] in ("goal", "joint") and c["amp"] == MAX_AMP)
+]
+
 SETS = {
     "vqbet_full": {"policy": "lerobot/vqbet_pusht", "arm": "PUBLIC",
                    "conds": ALL},
     "diffusion_max": {"policy": "lerobot/diffusion_pusht", "arm": "PUBLIC",
                       "conds": [HOME] + MAX_CELLS},
+    "diffusion_p3b": {"policy": "lerobot/diffusion_pusht", "arm": "PUBLIC",
+                      "conds": P3B_CELLS},
     "diffusion_ddim10_home": {"policy": "lerobot/diffusion_pusht",
                               "arm": "PUBLIC_DDIM10", "conds": [HOME],
                               "cfg_patch": DDIM10},
@@ -81,10 +92,10 @@ def load_policy(policy_id: str, device: str, cfg_patch=None):
 
 
 def cond_file(out_dir: Path, policy_id: str, arm: str, ix: int,
-              label: str) -> Path:
+              label: str, package: str = "P3") -> Path:
     short = policy_id.split("/")[-1]
     return (out_dir / "rows"
-            / f"P3.{short}.{arm}.c{ix:02d}.{label}.jsonl.gz")
+            / f"{package}.{short}.{arm}.c{ix:02d}.{label}.jsonl.gz")
 
 
 def main():
@@ -99,6 +110,7 @@ def main():
     p.add_argument("--out_dir", default=".")
     p.add_argument("--traj_dir", default=None)
     p.add_argument("--episodes", type=int, default=0)
+    p.add_argument("--package", default="P3")
     p.add_argument("--conditions", type=int, default=0)
     p.add_argument("--policy_override", default=None,
                    help="eval a local checkpoint dir (P4 pilot) instead of "
@@ -122,7 +134,7 @@ def main():
                              spec.get("cfg_patch"))
         for ix, cond in enumerate(conds):
             f = cond_file(out_dir, spec["policy"], spec["arm"], ix,
-                          cond["label"])
+                          cond["label"], a.package)
             if f.exists():
                 print(f"skip {f.name} (exists)", flush=True)
                 continue
