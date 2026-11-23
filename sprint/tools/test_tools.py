@@ -114,6 +114,16 @@ class AcceptTests(unittest.TestCase):
         self.assertEqual(self.run_accept("S5", "arm", rows=strong)["gate"]["overall"], "PASS")
 
 
+class CostTests(unittest.TestCase):
+    def test_vultr_spend_is_required_and_capped(self):
+        paid = {"cost": {"colab_units_used": 0, "vultr_usd": 12.5}, "deviations": []}
+        free = {"cost": {"colab_units_used": 0}, "deviations": []}
+        self.assertEqual(accept.check_result_json(paid, None, 45)[0], "ACCEPT")
+        self.assertEqual(accept.check_result_json(paid, None, 10)[0], "ESCALATE")
+        self.assertEqual(accept.check_result_json(free, None, 45)[0], "REVISE")
+        self.assertEqual(accept.check_result_json(free, None)[0], "ACCEPT")  # packages without a dollar cap
+
+
 class NextTests(unittest.TestCase):
     def test_order_and_completion(self):
         first = nxt.plan([])
@@ -126,8 +136,12 @@ class NextTests(unittest.TestCase):
         self.assertTrue(nxt.plan(everything)["done"])
         with self.assertRaises(SystemExit):
             nxt.plan(["ZZ"])
-        idle = nxt.plan(["P1", "P2", "P3", "P4", "P5", "P6"])
-        self.assertNotIn("P3b", [r["id"] for r in idle["ready"]])  # deferred until credits return
+        done = ["P1", "P2", "P3", "P4", "P5", "P6"]
+        self.assertEqual([r["id"] for r in nxt.plan(done)["ready"] if r["executor"] == "pub"], ["P7"])
+        paused = json.loads((nxt.ROOT / "sprint/pipeline.json").read_text())
+        next(p for p in paused["packages"] if p["id"] == "P7")["deferred"] = True
+        self.assertEqual([r["id"] for r in nxt.plan(done, pipeline=paused)["ready"] if r["executor"] == "pub"],
+                         ["P3b"])  # a deferred package is skipped, the next one for that session is offered
 
 
 class CoordinateTests(unittest.TestCase):
@@ -208,6 +222,20 @@ class CoordinateTests(unittest.TestCase):
                                   self.result("ACCEPT"), 1.0, "t")
         board = self.co.status_markdown(dict(state, updated_utc="t"), self.pipeline)
         self.assertIn("事项 #16", board)
+
+    def test_vultr_spend_is_tallied_and_the_stop_line_holds_paid_packages(self):
+        paid = json.loads(json.dumps(self.pipeline))
+        next(p for p in paid["packages"] if p["id"] == "P3")["usd_cap"] = 10
+        paid["limits"]["vultr"] = {"stop_usd": 240}
+        state, _ = self.co.decide(self.state, paid, self.pr("P2"), self.result("ACCEPT"), now="t", usd=30.0)
+        self.assertEqual(state["vultr"]["used"], {"pub": 30.0})
+        self.assertIn("P3", state["in_flight"])
+        near = dict(self.state, vultr={"used": {"arm": 215.0}})
+        held, actions = self.co.decide(near, paid, self.pr("P2"), self.result("ACCEPT"), now="t", usd=25.0)
+        self.assertTrue(any(a["type"] == "issue" and "Vultr" in a["title"] for a in actions))
+        self.assertNotIn("P3", held["in_flight"])
+        undone = self.co.rollback(json.loads(json.dumps(held)), near, held, "P2", paid, 0.0, 25.0)
+        self.assertEqual(undone["vultr"]["used"], {"arm": 215.0, "pub": 0.0})
 
     def test_budget_hold_stops_colab_packages(self):
         state = dict(self.state, colab={"balance_last": 42.0, "used": {"pub": 2.0}})  # 39 left, reserve 40

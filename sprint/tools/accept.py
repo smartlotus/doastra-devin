@@ -95,11 +95,13 @@ def check_report(text):
     return not missing, "six sections present" if not missing else f"missing sections: {missing}"
 
 
-def check_result_json(record, cap):
+def check_result_json(record, cap, usd_cap=None):
     problems = []
     cost = record.get("cost") if isinstance(record, dict) else None
     if not isinstance(cost, dict) or not isinstance(cost.get("colab_units_used"), (int, float)):
         problems.append("cost.colab_units_used missing")
+    if usd_cap is not None and not (isinstance(cost, dict) and isinstance(cost.get("vultr_usd"), (int, float))):
+        problems.append("cost.vultr_usd missing")
     if not isinstance(record, dict) or not isinstance(record.get("deviations"), list):
         problems.append("deviations list missing")
     if problems:
@@ -107,7 +109,10 @@ def check_result_json(record, cap):
     used = cost["colab_units_used"]
     if cap is not None and used > cap:
         return "ESCALATE", f"used {used} Colab units, cap {cap}"
-    return "ACCEPT", f"used {used} Colab units" + (f", cap {cap}" if cap is not None else "")
+    if usd_cap is not None and cost["vultr_usd"] > usd_cap:
+        return "ESCALATE", f"spent {cost['vultr_usd']} USD on Vultr, cap {usd_cap}"
+    return "ACCEPT", (f"used {used} Colab units" + (f", cap {cap}" if cap is not None else "")
+                      + (f"; spent {cost['vultr_usd']} USD on Vultr, cap {usd_cap}" if usd_cap is not None else ""))
 
 
 def check_rows(rows, min_valid):
@@ -182,7 +187,8 @@ def accept(package_id, source, changed, pipeline=None):
         record("report", False, f"{report} missing")
     if result in present:
         try:
-            level, detail = check_result_json(json.loads(source.read(result)), package.get("colab_cap"))
+            level, detail = check_result_json(json.loads(source.read(result)), package.get("colab_cap"),
+                                                  package.get("usd_cap"))
         except ValueError as exc:
             level, detail = "REVISE", f"invalid JSON: {exc}"
         record("result_json", level == "ACCEPT", detail, level if level != "ACCEPT" else "REVISE")
