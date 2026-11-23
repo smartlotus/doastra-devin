@@ -134,7 +134,8 @@
     "P3"
    ],
    "type": "rows",
-   "min_valid": 80
+   "min_valid": 80,
+   "deferred": true
   },
   {
    "id": "S1",
@@ -224,7 +225,8 @@
     "S6"
    ],
    "type": "doc",
-   "optional_rows": true
+   "optional_rows": true,
+   "deferred": true
   },
   {
    "id": "W1",

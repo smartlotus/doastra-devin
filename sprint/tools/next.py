@@ -24,7 +24,7 @@ def plan(accepted, in_flight=(), blocked=(), pipeline=None):
     ready = []
     for p in packages:
         executor = p.get("executor", p["lane"])
-        if p["id"] in accepted or p["id"] in busy or executor in busy_executors:
+        if p.get("deferred") or p["id"] in accepted or p["id"] in busy or executor in busy_executors:
             continue
         if all(dep in accepted for dep in p["deps"]):
             ready.append({"id": p["id"], "lane": p["lane"], "executor": executor,
