@@ -538,9 +538,10 @@ def tbl_remedy(name, rows, numbers, key, crit="hold10"):
         cond = kind if mag == 0 else f"{KIND_NAME[kind]} {mag:+d}"
         if last is not None and (arm, pol) != last:
             lines.append(r"\midrule")
+        esc = lambda s: s.replace("_", r"\_")
         lines.append(
-            f"{arm if (arm, pol) != last else ''} & "
-            f"{pol if (arm, pol) != last else ''} & {cond} & {n} & "
+            f"{esc(arm) if (arm, pol) != last else ''} & "
+            f"{esc(pol) if (arm, pol) != last else ''} & {esc(cond)} & {n} & "
             f"{pct(succ / n) if n else '--'}\\% & "
             + " & ".join((pct(c.get(cl, 0) / n) if n else "--") + r"\%"
                         for cl in ("follow", "stale", "other")) + r" \\")
