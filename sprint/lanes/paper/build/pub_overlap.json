@@ -1,0 +1,46 @@
+{
+ "method": "max over (dx,dy,yaw) grid of min(coverage vs home goal, coverage vs displaced goal); overlap possible iff >=0.95",
+ "threshold": 0.95,
+ "tolerance_profile": {
+  "pos_px_at_threshold": 2.7,
+  "yaw_rad_at_threshold": 0.03
+ },
+ "amplitudes": {
+  "12": {
+   "max_min_coverage": 0.8857,
+   "argmax": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "overlap_possible": false
+  },
+  "24": {
+   "max_min_coverage": 0.7714,
+   "argmax": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "overlap_possible": false
+  },
+  "48": {
+   "max_min_coverage": 0.5429,
+   "argmax": [
+    24.0,
+    0.0,
+    0.0
+   ],
+   "overlap_possible": false
+  },
+  "72": {
+   "max_min_coverage": 0.3884,
+   "argmax": [
+    40.8,
+    -2.5,
+    0.2
+   ],
+   "overlap_possible": false
+  }
+ }
+}

@@ -25,3 +25,42 @@
 \newcommand{\ArmActGoalMFortySuccHold}{2.0}
 \newcommand{\ArmActGoalPFortySuccFirst}{2.0}
 \newcommand{\ArmActGoalPFortyHomeFirst}{20.4}
+\newcommand{\PubOverlapMaxCoverage}{0.886}
+\newcommand{\PubEqGainRange}{0.98--1.03}
+\newcommand{\PubCtrlGainRange}{0.20--0.33}
+\newcommand{\PubEqEndpointMedian}{15.6}
+\newcommand{\PubCtrlEndpointMedian}{82.7}
+\newcommand{\PubEqFollowFirstRange}{15.2--21.0}
+\newcommand{\PubEqHomeDrop}{36.0}
+\newcommand{\PubInvHomeDrop}{21.0}
+\newcommand{\PubEqFollowHoldRange}{1.8--3.0}
+\newcommand{\PubEqFirstHitN}{423/2400}
+\newcommand{\PubEqHoldShare}{13.7}
+\newcommand{\PubEqCheckDiff}{1.3765}
+\newcommand{\PubEqCheckSym}{0.0}
+\newcommand{\PubTrainSteps}{20{,}000}
+\newcommand{\PubEvalInits}{100}
+\newcommand{\PubEvalDirs}{4}
+\newcommand{\PubShiftPx}{72}
+\newcommand{\PubTrainSeeds}{3}
+\newcommand{\PubSampling}{DDPM-100}
+\newcommand{\ArmBaselineMean}{78.7}
+\newcommand{\ArmBaselineMin}{76.0}
+\newcommand{\ArmCurveFirstFiveK}{48.0}
+\newcommand{\ArmCurveHoldFiveK}{34.0}
+\newcommand{\ArmCurveFinalFiveK}{16.0}
+\newcommand{\ArmCurveFirstFortyK}{78.0}
+\newcommand{\ArmCurveHoldFortyK}{76.0}
+\newcommand{\ArmCurveFinalFortyK}{62.0}
+\newcommand{\PriorAugHome}{+9.7}
+\newcommand{\PriorAugShift}{+2.4}
+\newcommand{\PriorEeRelMean}{+6.25}
+\newcommand{\PriorGoalVariedHome}{40.0}
+\newcommand{\PriorGoalVariedShift}{39.1}
+\newcommand{\PubVerdict}{partially effective}
+\newcommand{\PubContrast}{image-shift ineffective, label-consistent shift partially effective}
+\newcommand{\PubTradeoff}{image-shift does not follow and loses 21.0 percentage points on the home goal; label-consistent shift lifts the mean per-seed follow rate by 17.8 percentage points but lowers home-goal success by 36.0 percentage points.}
+\newcommand{\ArmVerdict}{\Pending}
+\newcommand{\ArmContrast}{\Pending}
+\newcommand{\ArmTradeoff}{\Pending}
+\newcommand{\RemedyVerdict}{The countermeasures do not remove the failure: on the public benchmark they expose a follow--precision trade-off (\emph{partially effective}); the arm-platform comparison is still pending and reported separately.}

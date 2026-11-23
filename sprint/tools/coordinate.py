@@ -21,14 +21,14 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from sprint.tools import accept as acc, next as nxt  # noqa: E402
 
-TITLE = re.compile(r"^\[sprint/[a-z0-9_-]+\]\s+([A-Z]+[0-9]+)\b")
+TITLE = re.compile(r"^\[sprint/[A-Za-z0-9_-]+\]\s+([A-Z]+[0-9]+[a-z]?)\b")
 
 
 def brief_path(package, pipeline):
     return f"{pipeline['lanes'][package['lane']]['dir']}/BRIEF.md"
 
 
-def decide(state, pipeline, pr, result, units=0.0, now=""):
+def decide(state, pipeline, pr, result, units=0.0, now="", usd=0.0):
     """Return (new_state, actions) for one acceptance result. Pure."""
     packages = {p["id"]: p for p in pipeline["packages"]}
     state = json.loads(json.dumps(state))
@@ -104,8 +104,15 @@ def decide(state, pipeline, pr, result, units=0.0, now=""):
           and remaining < pipeline["limits"]["colab_reserve_units"]):
         hold = True
         escalate(f"Colab 余额估计只剩 {remaining:.1f}", "低于保留线，已暂停派发需要 Colab 的工作包。")
+    spent = state.setdefault("vultr", {}).setdefault("used", {})
+    spent[lane] = round(spent.get(lane, 0) + float(usd or 0), 2)
+    stop_usd = (pipeline["limits"].get("vultr") or {}).get("stop_usd")
+    usd_hold = stop_usd is not None and sum(spent.values()) >= stop_usd
+    if usd_hold:
+        escalate(f"Vultr 累计 {sum(spent.values()):.2f} 美元，达到停派线 {stop_usd}",
+                 "已暂停派发需要 Vultr 的工作包。请确认所有实例已删除，再决定是否继续。")
     plan = nxt.plan(state["accepted"], state["in_flight"], state["blocked"], pipeline)
-    ready = [r for r in plan["ready"] if not (hold and r["colab_cap"])]
+    ready = [r for r in plan["ready"] if not (hold and r["colab_cap"]) and not (usd_hold and r["usd_cap"])]
     mine = [r for r in ready if r["executor"] == executor]
     line = "暂无，等待派发"
     if mine:
@@ -146,6 +153,9 @@ def status_markdown(state, pipeline):
              "| 工作包 | 执行 | 判定门 | 状态 |", "|---|---|---|---|", *rows, "",
              f"Colab：上次实测余额 {state['colab'].get('balance_last')}，冲刺已用 "
              + "、".join(f"{k} {v}" for k, v in sorted(used.items())) + "。", "",
+             "Vultr：已验收工作包累计 "
+             + ("、".join(f"{k} {v}" for k, v in sorted(state.get("vultr", {}).get("used", {}).items())) or "0")
+             + f" 美元，停派线 {(pipeline['limits'].get('vultr') or {}).get('stop_usd')}。", "",
              "人工事项：" + ("无" if not state["escalations"] else "")]
     for e in state["escalations"]:  # entries written by hand may be bare issue numbers
         if isinstance(e, dict):
@@ -172,7 +182,7 @@ def put_file(repo, path, text, message, blob):
               "-f", f"content={content}", "-f", "branch=main", "-f", f"sha={blob}", check=False).returncode == 0
 
 
-def rollback(fresh, before, after, package_id, pipeline, units):
+def rollback(fresh, before, after, package_id, pipeline, units, usd=0.0):
     """Withdraw an acceptance whose merge failed, keeping unrelated updates in `fresh`."""
     package = {p["id"]: p for p in pipeline["packages"]}[package_id]
     lane, executor = package["lane"], package.get("executor", package["lane"])
@@ -186,6 +196,9 @@ def rollback(fresh, before, after, package_id, pipeline, units):
     used = fresh.get("colab", {}).get("used", {})
     if lane in used:
         used[lane] = round(used[lane] - float(units or 0), 3)
+    spent = fresh.get("vultr", {}).get("used", {})
+    if lane in spent:
+        spent[lane] = round(spent[lane] - float(usd or 0), 2)
     return fresh
 
 
@@ -211,9 +224,10 @@ def main():
     source = acc.Source(head=ref)
     result = acc.accept(match.group(1), source, changed, pipeline=(pipeline, packages))
     lane_dir = pipeline["lanes"][packages[match.group(1)]["lane"]]["dir"]
-    units = 0.0
+    units = usd = 0.0
     try:
-        units = json.loads(source.read(f"{lane_dir}/reports/{match.group(1)}.json"))["cost"]["colab_units_used"]
+        cost = json.loads(source.read(f"{lane_dir}/reports/{match.group(1)}.json"))["cost"]
+        units, usd = cost["colab_units_used"], cost.get("vultr_usd", 0.0)
     except Exception:  # noqa: BLE001 - a missing cost is already a failed check
         pass
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -238,7 +252,7 @@ def main():
     for _ in range(5):
         text, blob = remote_file(repo, "sprint/state.json")
         state = json.loads(text)
-        new_state, actions = decide(state, pipeline, pr, result, units, now)
+        new_state, actions = decide(state, pipeline, pr, result, units, now, usd)
         print(json.dumps({"verdict": result["verdict"], "gate": result.get("gate"), "actions": actions},
                          ensure_ascii=False, indent=1))
         if not actions and new_state == state:
@@ -275,7 +289,7 @@ def main():
             if merged.returncode and json.loads(sh("gh", "pr", "view", str(action["pr"]), "--repo", repo,
                                                    "--json", "state").stdout)["state"] != "MERGED":
                 fresh, blob = remote_file(repo, "sprint/state.json")
-                undone = rollback(json.loads(fresh), state, new_state, pr["package"], pipeline, units)
+                undone = rollback(json.loads(fresh), state, new_state, pr["package"], pipeline, units, usd)
                 put_file(repo, "sprint/state.json", json.dumps(undone, ensure_ascii=False, indent=1) + "\n",
                          f"coordinator: {pr['package']} merge failed, acceptance withdrawn", blob)
                 sh("gh", "pr", "comment", str(action["pr"]), "--repo", repo, "--body",
