@@ -120,6 +120,14 @@
    }
   },
   {
+   "id": "P6",
+   "lane": "pub",
+   "deps": [
+    "P5"
+   ],
+   "type": "doc"
+  },
+  {
    "id": "P3b",
    "lane": "pub",
    "deps": [
@@ -241,10 +249,9 @@
    "deps": [
     "W1",
     "P5",
+    "P6",
     "S6",
-    "P3b",
-    "S3b",
-    "S7"
+    "S3b"
    ],
    "type": "doc",
    "executor": "evid",
