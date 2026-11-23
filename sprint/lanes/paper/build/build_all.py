@@ -523,16 +523,18 @@ def verdict_macros(numbers):
                            "pub": words["Pub"], "arm": words["Arm"]}
     have = [(t, words[t]) for t in ("Pub", "Arm") if words[t]]
     if len(have) == 2:
-        verdict = (f"The countermeasures do not remove the failure: they "
-                   f"expose a follow--precision trade-off and are "
+        verdict = (f"The countermeasures do not remove the failure: under "
+                   f"the wide-range shift schedule they expose a "
+                   f"follow--precision trade-off and are "
                    f"\\emph{{{words['Pub']}}} on the public benchmark and "
                    f"\\emph{{{words['Arm']}}} on the arm platform.")
     elif have:
         tag, w = have[0]
         plat = "arm platform" if tag == "Arm" else "public benchmark"
+        scope = "" if tag == "Arm" else " under the wide-range shift schedule"
         other = "public-benchmark" if tag == "Arm" else "arm-platform"
         verdict = (f"The countermeasures do not remove the failure: on the "
-                   f"{plat} they expose a follow--precision trade-off "
+                   f"{plat}{scope} they expose a follow--precision trade-off "
                    f"(\\emph{{{w}}}); the {other} comparison is still "
                    f"pending and reported separately.")
     else:
@@ -843,7 +845,25 @@ def tbl_pub_main(numbers, macros):
                        f"{eq.get('eq_symmetry_max_abs_px', 0):.1f}"))
     macros += [("PubTrainSteps", "20{,}000"), ("PubEvalInits", "100"),
                ("PubEvalDirs", "4"), ("PubShiftPx", "72"),
-               ("PubTrainSeeds", "3"), ("PubSampling", "DDPM-100")]
+               ("PubTrainSeeds", "3"), ("PubSampling", "DDPM-100"),
+               ("PubWideShiftImgPx", "72"), ("PubWideShiftEnv", "384"),
+               ("PubMatchedShiftImgPx", "14"),
+               ("PubMatchedShiftEnv", "74.7")]
+
+    # `stale` IS geometrically possible on the public benchmark (only `both`
+    # is ruled out): fine-tuned arms produce it at nonzero first-hit rates
+    # (pooled over seeds per arm x condition).
+    pooled = {}
+    for c in cells:
+        if c["kind"] in ("goal", "joint") and c.get("n"):
+            k = (c["arm"], c["kind"])
+            pooled.setdefault(k, [0, 0])
+            pooled[k][0] += c.get("stale_first", 0)
+            pooled[k][1] += c["n"]
+    nz = [s / n for s, n in pooled.values() if s]
+    if nz:
+        macros.append(("PubStaleFtRange",
+                       f"{pct(min(nz))}--{pct(max(nz))}"))
 
 
 def tbl_baseline_arm(numbers, macros):
@@ -881,19 +901,81 @@ def tbl_baseline_arm(numbers, macros):
                                pct(pc[crit][i])))
 
 
-def copy_pub_figures(numbers):
-    """Reuse the accepted P6 figures in the manuscript."""
-    import shutil
-    FIGS.mkdir(exist_ok=True)
-    copied = []
-    for src_name, dst_name in (
-            ("P6_a_dgoal_cdf.png", "fig_endpoint_cdf.png"),
-            ("P6_c_eq_hold.png", "fig_eq_hold.png")):
-        src = PUB_FIG_DIR / src_name
-        if src.exists():
-            shutil.copyfile(src, FIGS / dst_name)
-            copied.append(dst_name)
-    numbers["pub_figures_reused"] = copied
+def fig_endpoint_cdf(numbers):
+    """Vector ECDF of endpoint distance to the displaced goal.
+
+    Regenerates the P6 raster figure from committed P3/P5 rows:
+    dist(block_pose_end[:2], goal_pose[:2]) over displaced (goal+joint)
+    valid rollouts, one curve per arm, reader-facing names."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    series = {}
+    for files in (find_rows("pub/rows", "P3.diffusion_pusht.*.jsonl.gz"),
+                  find_rows("pub/rows", "P5.*.jsonl.gz")):
+        for r in lane_rows(files):
+            if r["kind"] not in ("goal", "joint") or not r.get("valid", True):
+                continue
+            name = ("off-the-shelf Diffusion Policy"
+                    if r["arm"] == "PUBLIC" else disp_arm(r["arm"]))
+            series.setdefault(name, []).append(
+                math.dist(r["block_pose_end"][:2], r["goal_pose"][:2]))
+    if not series:
+        return
+    fig, ax = plt.subplots(figsize=(4.2, 3.0))
+    for name, ds in series.items():
+        ds.sort()
+        ax.plot(ds, [(i + 1) / len(ds) for i in range(len(ds))],
+                lw=1.2, label=name)
+    ax.set_xlabel("endpoint distance to displaced goal (sim px)")
+    ax.set_ylabel("CDF")
+    ax.set_xlim(0, 250)
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=6, loc="best")
+    fig.tight_layout()
+    fig.savefig(FIGS / "fig_endpoint_cdf.pdf")
+    fig.savefig(FIGS / "fig_endpoint_cdf.png", dpi=150)
+    plt.close(fig)
+    numbers["fig_endpoint_cdf"] = {k: len(v) for k, v in series.items()}
+
+
+def fig_eq_hold(numbers):
+    """Two-panel vector figure for label-consistent first-hit rollouts.
+
+    Rebuilds the P6 raster: (a) histogram of stored final coverage vs the
+    displaced goal for rollouts that reached it under first-hit, (b) signed
+    overshoot along the displacement direction."""
+    files = find_rows("pub/rows", "P5.*.jsonl.gz")
+    rows = [r for r in lane_rows(files)
+            if r["arm"] == "EQ" and r["kind"] in ("goal", "joint")
+            and r.get("hit_current_first")]
+    if not rows:
+        return
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    cov = [r["final_coverage_current"] for r in rows]
+    over = []
+    for r in rows:
+        n = math.hypot(*r["g"])
+        if n:
+            over.append(sum((r["block_pose_end"][i] - r["goal_pose"][i])
+                            * r["g"][i] for i in range(2)) / n)
+    fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.6))
+    axes[0].hist(cov, bins=30, color="C2")
+    axes[0].axvline(0.95, color="k", lw=0.8, ls="--")
+    axes[0].set_xlabel("final coverage vs displaced goal")
+    axes[0].set_title(f"label-consistent first hits (n={len(cov)})",
+                      fontsize=8)
+    axes[1].hist(over, bins=40, color="C2")
+    axes[1].axvline(0, color="k", lw=0.8)
+    axes[1].set_xlabel("signed overshoot along $g$ (sim px)")
+    axes[1].set_title("block end relative to displaced goal", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(FIGS / "fig_eq_hold.pdf")
+    fig.savefig(FIGS / "fig_eq_hold.png", dpi=150)
+    plt.close(fig)
+    numbers["fig_eq_hold"] = {"n_first_hit": len(rows)}
 
 
 def fig_pub_home_gain(numbers):
@@ -1091,7 +1173,8 @@ def main():
     tbl_platforms(numbers, extra_macros)
     tbl_pub_main(numbers, extra_macros)
     tbl_baseline_arm(numbers, extra_macros)
-    copy_pub_figures(numbers)
+    fig_endpoint_cdf(numbers)
+    fig_eq_hold(numbers)
     fig_pub_home_gain(numbers)
     fig_criteria_sensitivity(pub_rows, arm_rows, numbers)
     fig_s5_curve(numbers)

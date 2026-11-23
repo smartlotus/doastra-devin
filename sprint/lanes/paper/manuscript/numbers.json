@@ -1669,10 +1669,18 @@
    "choice_rule": "first volume reaching >=0.70 first-hit"
   }
  },
- "pub_figures_reused": [
-  "fig_endpoint_cdf.png",
-  "fig_eq_hold.png"
- ],
+ "fig_endpoint_cdf": {
+  "off-the-shelf Diffusion Policy": 800,
+  "fine-tune only": 2400,
+  "fine-tune only (500 steps)": 2400,
+  "label-consistent shift": 2400,
+  "label-consistent shift (500 steps)": 2400,
+  "image-shift": 2400,
+  "image-shift (500 steps)": 2400
+ },
+ "fig_eq_hold": {
+  "n_first_hit": 423
+ },
  "fig_home_gain_scatter": true,
  "fig_criteria": [
   "public benchmark (fine-tune only)",
@@ -1771,6 +1779,11 @@
   "PubShiftPx": "72",
   "PubTrainSeeds": "3",
   "PubSampling": "DDPM-100",
+  "PubWideShiftImgPx": "72",
+  "PubWideShiftEnv": "384",
+  "PubMatchedShiftImgPx": "14",
+  "PubMatchedShiftEnv": "74.7",
+  "PubStaleFtRange": "0.1--0.3",
   "ArmBaselineMean": "78.7",
   "ArmBaselineMin": "76.0",
   "ArmCurveFirstFiveK": "48.0",
@@ -1790,7 +1803,7 @@
   "ArmVerdict": "\\Pending",
   "ArmContrast": "\\Pending",
   "ArmTradeoff": "\\Pending",
-  "RemedyVerdict": "The countermeasures do not remove the failure: on the public benchmark they expose a follow--precision trade-off (\\emph{partially effective}); the arm-platform comparison is still pending and reported separately.",
+  "RemedyVerdict": "The countermeasures do not remove the failure: on the public benchmark under the wide-range shift schedule they expose a follow--precision trade-off (\\emph{partially effective}); the arm-platform comparison is still pending and reported separately.",
   "OverlapShareTen": 0.5835828115818577,
   "OverlapShareTwenty": 0.21910203741704806,
   "OverlapShareForty": 0.0
