@@ -390,8 +390,9 @@ are drawn uniformly from $\pm\PubWideShiftImgPx$ image pixels per axis on the
 96-pixel observation, equivalent to $\pm\PubWideShiftEnv$ environment units;
 a matched-range replication ($\pm\PubMatchedShiftImgPx$ image pixels,
 $\approx\pm\PubMatchedShiftEnv$ units, just covering the 72-unit evaluation
-displacement) is evaluated in the same protocol and reported separately
-\Pending. Label consistency was verified by a paired
+displacement) is evaluated in the same protocol and reported beside the
+wide-range arms in Table~\ref{tab:pubmatched} \Pending. Label consistency
+was verified by a paired
 rendering check (mean absolute pixel difference \PubEqCheckDiff\ between
 shifted-image renders and re-simulated states; per-step symmetry residual
 \PubEqCheckSym\,px). Each arm uses \PubTrainSeeds\ training seeds; evaluation
@@ -427,6 +428,15 @@ for completeness only --- they are far too short to interpret.
   mean [range]).}
 \label{tab:pubclasses}
 \input{tables/remedy_pub_classes}
+\end{table}
+
+\begin{table}[t]\centering\scriptsize
+\caption{Public benchmark, matched-range replication beside the wide-range
+  arms: per-training-seed mean [range] of undisplaced-goal success under the
+  three criteria, tracking gain under goal shifts, and displaced-goal
+  success under first-hit and hold-10.}
+\label{tab:pubmatched}
+\input{tables/remedy_pub_matched}
 \end{table}
 
 \begin{figure}[t]

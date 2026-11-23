@@ -227,6 +227,8 @@ ARM_DISPLAY = {
     "CTRL_S500": "fine-tune only (500 steps)",
     "INV_S500": "image-shift (500 steps)",
     "EQ_S500": "label-consistent shift (500 steps)",
+    "EQ14": "label-consistent shift (matched-range)",
+    "INV14": "image-shift (matched-range)",
     "ACT-ABS-HOME": "ACT, absolute actions, home demos",
     "ACT-ABS-DIV": "ACT, absolute actions, varied-goal demos",
     "ACT-REL-HOME": "ACT, EE-relative actions, home demos",
@@ -502,7 +504,8 @@ def verdict_macros(numbers):
     words = {}
     sources = {}
     for tag, rel in (("Pub", "sprint/lanes/pub/reports/P5.json"),
-                     ("Arm", "sprint/lanes/arm/reports/S6.json")):
+                     ("Arm", "sprint/lanes/arm/reports/S6.json"),
+                     ("PubMatched", "sprint/lanes/pub/reports/P7.json")):
         p = ROOT / rel
         found = {}
         contrast = None
@@ -520,7 +523,8 @@ def verdict_macros(numbers):
         tr = _tradeoff_text(data, tag) if p.exists() else None
         out.append((f"{tag}Tradeoff", tr if tr else r"\Pending"))
     numbers["verdicts"] = {"sources": sources,
-                           "pub": words["Pub"], "arm": words["Arm"]}
+                           "pub": words["Pub"], "arm": words["Arm"],
+                           "pub_matched": words.get("PubMatched")}
     have = [(t, words[t]) for t in ("Pub", "Arm") if words[t]]
     if len(have) == 2:
         verdict = (f"The countermeasures do not remove the failure: under "
@@ -540,6 +544,9 @@ def verdict_macros(numbers):
     else:
         verdict = (r"\Pending\ \emph{(the countermeasure verdict is stated "
                    r"here verbatim from the gate verdicts once P5/S6 land)}")
+    if have and words.get("PubMatched"):
+        verdict += (f" Under the matched-range schedule the replication "
+                    f"is \\emph{{{words['PubMatched']}}}.")
     out.append(("RemedyVerdict", verdict))
     return out
 
@@ -633,6 +640,7 @@ P6_ANALYSIS = ROOT / "sprint/lanes/pub/reports/P6.analysis.json"
 S5_REPORT = ROOT / "sprint/lanes/arm/reports/S5.json"
 PUB_OVERLAP = PACK_DIR / "pub_overlap.json" if (PACK_DIR := Path(__file__).parent) else None
 PUB_FIG_DIR = ROOT / "sprint/lanes/pub/reports"
+P7_SUMMARY = ROOT / "sprint/lanes/pub/reports/P7.summary.json"
 
 
 def mean_rng(vals, nd=2):
@@ -864,6 +872,73 @@ def tbl_pub_main(numbers, macros):
     if nz:
         macros.append(("PubStaleFtRange",
                        f"{pct(min(nz))}--{pct(max(nz))}"))
+
+
+def tbl_pub_matched(numbers, macros):
+    """P7 matched-range replication beside the P5 wide-range arms.
+
+    remedy_pub_matched.tex: one side-by-side table --- matched-range rows
+    (CTRL re-evaluated under the P7 protocol, EQ14, INV14) after the
+    wide-range rows (CTRL, INV, EQ) from P5. Columns: undisplaced-goal
+    success under the three criteria, tracking gain under goal shifts, and
+    displaced-goal success under first-hit and hold-10; every cell is the
+    per-seed mean [range]. Pending while P7.summary.json is absent."""
+    if not P7_SUMMARY.exists():
+        tbl_pending("remedy_pub_matched.tex", "P7", numbers,
+                    "pub_matched_cells")
+        return
+    p7 = json.loads(P7_SUMMARY.read_text())
+    p5 = json.loads(P5_SUMMARY.read_text()) if P5_SUMMARY.exists() else {}
+    groups = (("matched", p7.get("cells", []), p7.get("gains", []),
+               ("CTRL", "INV14", "EQ14")),
+              ("wide", p5.get("cells", []), p5.get("gains", []),
+               ("CTRL", "INV", "EQ")))
+
+    def cell(cells, arm, kind, shift, seed):
+        for c in cells:
+            if (c.get("arm"), c.get("kind"), c.get("shift"),
+                    c.get("train_seed")) == (arm, kind, shift, seed):
+                return c
+        return {}
+
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+             r"Schedule & arm & home first & home hold-10 & home final "
+             r"& gain & goal first & goal hold-10 \\", r"\midrule"]
+    numbers["pub_matched_cells"] = []
+    base = {"EQ14": "label-consistent shift",
+            "INV14": "image-shift"}
+    for sched, cells, gains, arm_order in groups:
+        arms = [a for a in arm_order if any(c["arm"] == a for c in cells)]
+        if not arms:
+            continue
+        if sched == "wide":
+            lines.append(r"\midrule")
+        for arm in arms:
+            ss = sorted({c["train_seed"] for c in cells if c["arm"] == arm})
+
+            def rate(kind, shift, crit):
+                out = []
+                for s in ss:
+                    c = cell(cells, arm, kind, shift, s)
+                    n = c.get("n") or 1
+                    if c.get(crit) is not None:
+                        out.append(c[crit] / n)
+                return out
+
+            gn = [g["tracking_gain"] for g in gains
+                  if g.get("arm") == arm and g.get("kind") == "goal"]
+            name = base.get(arm, disp_arm(arm))
+            lines.append(
+                f"{sched} & {name} & {mean_rng(rate('home', 0.0, 'success_first'))} & "
+                f"{mean_rng(rate('home', 0.0, 'success_hold10'))} & "
+                f"{mean_rng(rate('home', 0.0, 'success_final'))} & "
+                f"{mean_rng(gn)} & "
+                f"{mean_rng(rate('goal', 72.0, 'success_first'))} & "
+                f"{mean_rng(rate('goal', 72.0, 'success_hold10'))} \\\\")
+            numbers["pub_matched_cells"].append(
+                {"schedule": sched, "arm": arm, "seeds": ss})
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    write("remedy_pub_matched.tex", "\n".join(lines))
 
 
 def tbl_baseline_arm(numbers, macros):
@@ -1172,6 +1247,7 @@ def main():
     # W2a additions.
     tbl_platforms(numbers, extra_macros)
     tbl_pub_main(numbers, extra_macros)
+    tbl_pub_matched(numbers, extra_macros)
     tbl_baseline_arm(numbers, extra_macros)
     fig_endpoint_cdf(numbers)
     fig_eq_hold(numbers)

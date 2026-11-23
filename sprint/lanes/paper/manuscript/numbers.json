@@ -1626,6 +1626,10 @@
    ]
   }
  ],
+ "pub_matched_cells": {
+  "status": "pending",
+  "reason": "upstream rows not yet on main"
+ },
  "baseline_arm": {
   "per_seed_first_hit": {
    "101": 0.78,
@@ -1736,7 +1740,8 @@
    }
   },
   "pub": "partially effective",
-  "arm": null
+  "arm": null,
+  "pub_matched": null
  },
  "prose_macros": {
   "FollowActGoalForty": 0.11392405063291139,
@@ -1803,6 +1808,9 @@
   "ArmVerdict": "\\Pending",
   "ArmContrast": "\\Pending",
   "ArmTradeoff": "\\Pending",
+  "PubMatchedVerdict": "\\Pending",
+  "PubMatchedContrast": "\\Pending",
+  "PubMatchedTradeoff": "\\Pending",
   "RemedyVerdict": "The countermeasures do not remove the failure: on the public benchmark under the wide-range shift schedule they expose a follow--precision trade-off (\\emph{partially effective}); the arm-platform comparison is still pending and reported separately.",
   "OverlapShareTen": 0.5835828115818577,
   "OverlapShareTwenty": 0.21910203741704806,
