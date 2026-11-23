@@ -28,7 +28,8 @@ def plan(accepted, in_flight=(), blocked=(), pipeline=None):
             continue
         if all(dep in accepted for dep in p["deps"]):
             ready.append({"id": p["id"], "lane": p["lane"], "executor": executor,
-                          "colab_cap": p.get("colab_cap", 0), "gate": (p.get("gate") or {}).get("name")})
+                          "colab_cap": p.get("colab_cap", 0), "usd_cap": p.get("usd_cap", 0),
+                          "gate": (p.get("gate") or {}).get("name")})
             busy_executors.add(executor)  # one package per session at a time
     final = [p["id"] for p in packages if p.get("final")]
     done = bool(final) and all(f in accepted for f in final)

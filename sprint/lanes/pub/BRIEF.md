@@ -4,7 +4,7 @@
 
 目的：在审稿人熟悉、任何人都能重复的环境里，检验“策略不跟随被挪动的目标”是否成立，再用便宜的微调实验比较对策。
 
-回合记录里的固定命名（判定门按这些名字取数）：`platform` 为 `gym_pusht`；公开权重的 `policy_id` 为 `diffusion_pusht` 或 `vqbet_pusht`，`arm` 为 `PUBLIC`，`train_seed` 为 `null`；微调模型的 `policy_id` 为 `diffusion_pusht`，`arm` 为 `CTRL`、`INV` 或 `EQ`，`train_seed` 为整数。位移与终点的单位是像素。
+回合记录里的固定命名（判定门按这些名字取数）：`platform` 为 `gym_pusht`；公开权重的 `policy_id` 为 `diffusion_pusht` 或 `vqbet_pusht`，`arm` 为 `PUBLIC`，`train_seed` 为 `null`；微调模型的 `policy_id` 为 `diffusion_pusht`，`arm` 为 `CTRL`、`INV` 或 `EQ`，`train_seed` 为整数。位移与终点的单位是环境坐标的像素（512 像素的坐标系），不是 96 像素图像的像素；两者相差 512/96 倍。
 
 ## P1 环境与基线复现
 

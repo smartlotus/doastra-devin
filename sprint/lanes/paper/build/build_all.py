@@ -642,7 +642,7 @@ def mean_rng(vals, nd=2):
     return f"{m:.{nd}f} [{min(vals):.{nd}f}, {max(vals):.{nd}f}]"
 
 
-def tbl_platforms(numbers):
+def tbl_platforms(numbers, macros):
     """Two-platform comparison: observations, actions, success criterion,
     episode length, displacement units/magnitudes, and whether the success
     regions of home and displaced goals can overlap (computed geometrically)."""
@@ -664,13 +664,16 @@ def tbl_platforms(numbers):
              + f"{pct(overlap_share(10))}\\% at 10\\,mm, "
              + f"{pct(overlap_share(20))}\\% at 20\\,mm, 0\\% at 40\\,mm"
              r" & impossible at every tested amplitude (max "
-             + f"{pub_ov.get('12.0', {}).get('max_min_coverage', 0):.3f}"
+             + f"{(pub_ov.get('amplitudes', {}).get('12') or {}).get('max_min_coverage', 0):.3f}"
              r" coverage at 12\,px) \\",
              r"\bottomrule", r"\end{tabular}", ""]
     write("platforms.tex", "\n".join(lines))
     numbers["platform_overlap"] = {
         "arm_pct": {m: overlap_share(m) for m in (10, 20, 40)},
         "pub": pub_ov}
+    best = (pub_ov.get("amplitudes", {}).get("12") or {}).get("max_min_coverage")
+    if best is not None:
+        macros.append(("PubOverlapMaxCoverage", f"{best:.3f}"))
 
 
 def tbl_pub_main(numbers, macros):
@@ -1085,7 +1088,7 @@ def main():
             tbl_pending(name, pkg, numbers, key)
 
     # W2a additions.
-    tbl_platforms(numbers)
+    tbl_platforms(numbers, extra_macros)
     tbl_pub_main(numbers, extra_macros)
     tbl_baseline_arm(numbers, extra_macros)
     copy_pub_figures(numbers)
