@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from sprint.tools import accept as acc, next as nxt  # noqa: E402
 
-TITLE = re.compile(r"^\[sprint/[a-z0-9_-]+\]\s+([A-Z]+[0-9]+)\b")
+TITLE = re.compile(r"^\[sprint/[A-Za-z0-9_-]+\]\s+([A-Z]+[0-9]+[a-z]?)\b")
 
 
 def brief_path(package, pipeline):

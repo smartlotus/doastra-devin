@@ -147,6 +147,12 @@ class CoordinateTests(unittest.TestCase):
     def pr(self, package, number=13, sha="a"):
         return {"number": number, "package": package, "sha": sha}
 
+    def test_delivery_title_names_the_package(self):
+        for title, package in (("[sprint/arm] S3b: 完整重评", "S3b"), ("[sprint/paper-w2a] W2a 现有结果完整稿", "W2a"),
+                               ("[sprint/pub] P5: 对策评测", "P5"), ("[sprint/paper-W2] W2: full draft", "W2")):
+            self.assertEqual(self.co.TITLE.match(title).group(1), package)
+        self.assertIsNone(self.co.TITLE.match("Replan after the remedy result"))
+
     def test_accept_merges_and_dispatches_own_lane(self):
         state, actions = self.co.decide(self.state, self.pipeline, self.pr("P2"), self.result("ACCEPT"), 1.5, "t")
         self.assertEqual([a["type"] for a in actions], ["comment", "merge"])

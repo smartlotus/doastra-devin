@@ -246,12 +246,27 @@
    ]
   },
   {
-   "id": "W2",
+   "id": "W2a",
    "lane": "paper",
    "deps": [
     "W1",
     "P5",
-    "P6",
+    "P6"
+   ],
+   "type": "doc",
+   "executor": "evid",
+   "required_files": [
+    "manuscript/main.tex",
+    "manuscript/main.pdf",
+    "build/build_all.py",
+    "claims.csv"
+   ]
+  },
+  {
+   "id": "W2",
+   "lane": "paper",
+   "deps": [
+    "W2a",
     "S6",
     "S3b"
    ],
