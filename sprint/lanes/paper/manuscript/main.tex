@@ -1,19 +1,11 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{graphicx}
+\documentclass[preprint,review]{elsarticle}
 \usepackage{booktabs}
 \usepackage{amsmath}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amssymb}
 \usepackage{caption}
 \usepackage{hyperref}
 
-\title{Do Visuomotor Imitation Policies Follow a Moved Goal?\\
-  Diagnosing Memorized-Target Failures and Low-Cost Remedies}
-\author{Anonymous}
-\date{}
-
-\begin{document}
-\maketitle
+\journal{Robotics and Autonomous Systems}
 
 % ============================================================================
 % W1 SKELETON — sections 1-4 drafted. Every number/table/figure in section 4 is
@@ -22,6 +14,21 @@
 % ============================================================================
 \newcommand{\Pending}{\textbf{[PENDING: upstream package not yet merged]}}
 \input{tables/numbers} % generated macros: every prose number comes from here
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Do Visuomotor Imitation Policies Follow a Moved Goal?
+  Diagnosing Memorized-Target Failures and Low-Cost Remedies}
+
+\author{[AUTHORS]}
+\ead{[CORRESPONDING-EMAIL]}
+\affiliation{organization={[AFFILIATION]},
+             addressline={[ADDRESSLINE]},
+             city={[CITY]},
+             postcode={[POSTCODE]},
+             state={[STATE]},
+             country={[COUNTRY]}}
 
 \begin{abstract}
 Re-fixturing a low-cost manipulation setup displaces the task's goal relative
@@ -37,6 +44,13 @@ locations while still tracking the displacement in their endpoints (public
 benchmark). A first-hit success criterion systematically overstates success
 wherever the old and new tolerance regions overlap. \RemedyVerdict
 \end{abstract}
+
+\begin{keyword}
+imitation learning \sep visual-motor policies \sep spatial generalisation
+\sep goal displacement \sep outcome decomposition \sep low-cost robot arms
+\end{keyword}
+
+\end{frontmatter}
 
 \section{Introduction}
 Low-cost robot arms are routinely re-fixtured: the camera, the base, or the
@@ -63,8 +77,8 @@ contributions:
 \end{itemize}
 
 \section{Related Work}
-% Populated from sprint/lanes/evid/related_work.md (45 verified entries).
-% TODO(W2): compress the verified entries into 3-4 paragraphs; all keys in refs.bib.
+% Compressed from sprint/lanes/evid/related_work.md (45 verified entries);
+% all keys in refs.bib.
 The evaluation of imitation policies is dominated by aggregate success at the
 canonical task pose~\cite{chi2023diffusion,zhao2023act,brohan2022rt1}.
 Generalization work decomposes robustness along factors such as dynamics and
@@ -297,7 +311,7 @@ displaced goal: they finish the task at the memorised position or fail at
 both, and the standard first-hit metric hides this wherever tolerance regions
 overlap. \RemedyVerdict
 
-\bibliographystyle{plainnat}
+\bibliographystyle{elsarticle-num}
 \bibliography{refs}
 
 \end{document}
