@@ -3,7 +3,19 @@
  "limits": {
   "max_file_bytes": 2000000,
   "max_lane_bytes": 8000000,
-  "colab_reserve_units": null
+  "colab_reserve_units": null,
+  "vultr": {
+   "credit_usd": 300,
+   "stop_usd": 240,
+   "credit_expires": "2026-12-24",
+   "no_instance_after_utc": "2026-12-21T00:00:00Z",
+   "plan": "vcg-a16-6c-60g-16vram",
+   "usd_per_hour": 0.471,
+   "max_instances": {
+    "pub": 3,
+    "arm": 2
+   }
+  }
  },
  "lanes": {
   "evid": {
@@ -128,6 +140,30 @@
    "type": "doc"
   },
   {
+   "id": "P7",
+   "lane": "pub",
+   "deps": [
+    "P5"
+   ],
+   "type": "rows",
+   "min_valid": 80,
+   "usd_cap": 45,
+   "gate": {
+    "name": "G3-pub-matched",
+    "type": "remedy",
+    "platform": "gym_pusht",
+    "policy_id": "diffusion_pusht",
+    "control": "CTRL",
+    "remedies": [
+     "INV14",
+     "EQ14"
+    ]
+   },
+   "required_files": [
+    "reports/P7.checkpoints.json"
+   ]
+  },
+  {
    "id": "P3b",
    "lane": "pub",
    "deps": [
@@ -135,7 +171,17 @@
    ],
    "type": "rows",
    "min_valid": 80,
-   "deferred": true
+   "usd_cap": 12
+  },
+  {
+   "id": "P8",
+   "lane": "pub",
+   "deps": [
+    "P7"
+   ],
+   "type": "rows",
+   "min_valid": 80,
+   "usd_cap": 30
   },
   {
    "id": "S1",
@@ -207,7 +253,8 @@
      "ACT-ABS-DIV",
      "ACT-REL-HOME"
     ]
-   }
+   },
+   "usd_cap": 20
   },
   {
    "id": "S3b",
@@ -216,7 +263,8 @@
     "S3"
    ],
    "type": "rows",
-   "min_valid": 40
+   "min_valid": 40,
+   "usd_cap": 10
   },
   {
    "id": "S7",
@@ -226,7 +274,7 @@
    ],
    "type": "doc",
    "optional_rows": true,
-   "deferred": true
+   "usd_cap": 50
   },
   {
    "id": "W1",
@@ -268,7 +316,9 @@
    "deps": [
     "W2a",
     "S6",
-    "S3b"
+    "S3b",
+    "P7",
+    "P3b"
    ],
    "type": "doc",
    "executor": "evid",
@@ -295,7 +345,9 @@
    "id": "W3",
    "lane": "paper",
    "deps": [
-    "RT1"
+    "RT1",
+    "P8",
+    "S7"
    ],
    "type": "doc",
    "executor": "evid",
