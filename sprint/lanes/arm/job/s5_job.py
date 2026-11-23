@@ -11,7 +11,7 @@ All Drive inputs pulled inside the VM via sprint_arm/private/token.json
 import hashlib, json, os, shutil, socket, subprocess, sys, tarfile, time, urllib.request
 from pathlib import Path
 
-ARM = Path("/content/sprint_arm")
+ARM = Path(os.environ.get("S5_ARM_ROOT", "/content/sprint_arm"))
 INPUTS = ARM / "inputs"
 BUNDLE_DIR = ARM / "code"          # uploaded code bundle tar contents
 LOG = []
