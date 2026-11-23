@@ -1,0 +1,12 @@
+\begin{tabular}{p{30mm}p{52mm}p{52mm}}
+\toprule
+ & Arm platform & Public benchmark \\
+\midrule
+Observation & two $224{\times}224$ RGB views + 5 joint angles & one $96{\times}96$ RGB view + agent position \\
+Action & absolute planar end-effector position, 10\,Hz & end-effector position targets, 16-step window \\
+Success criterion & within 15\,mm and $5^\circ$ of the goal & block--goal coverage $\geq 0.95$ (orientation-aware) \\
+Episode length & 600 steps, non-terminating & 300 steps \\
+Displacement & mm; goal/joint/object, $10$--$40$ & px; goal/object/joint $12,24,48,72$ \\
+Home--displaced overlap & possible: 58.4\% at 10\,mm, 21.9\% at 20\,mm, 0\% at 40\,mm & impossible at every tested amplitude (max 0.000 coverage at 12\,px) \\
+\bottomrule
+\end{tabular}

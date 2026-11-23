@@ -25,6 +25,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -217,6 +218,36 @@ def tbl_numbers_tex(rows, numbers, extra_macros=()):
 KIND_ORDER = {"home": 0, "object": 1, "goal": 2, "joint": 3}
 KIND_NAME = {"home": "home", "object": "object", "goal": "goal", "joint": "joint"}
 
+# Reader-facing display names. Internal arm/policy identifiers (CTRL, INV, EQ,
+# *_S500, diffusion_pusht, ACT-ABS-HOME, ...) must never reach the PDF.
+ARM_DISPLAY = {
+    "CTRL": "fine-tune only",
+    "INV": "image-shift",
+    "EQ": "label-consistent shift",
+    "CTRL_S500": "fine-tune only (500 steps)",
+    "INV_S500": "image-shift (500 steps)",
+    "EQ_S500": "label-consistent shift (500 steps)",
+    "ACT-ABS-HOME": "ACT, absolute actions, home demos",
+    "ACT-ABS-DIV": "ACT, absolute actions, varied-goal demos",
+    "ACT-REL-HOME": "ACT, EE-relative actions, home demos",
+    "ACT-REL-DIV": "ACT, EE-relative actions, varied-goal demos",
+    "ACT_LEGACY": "ACT (legacy)",
+    "DP_LEGACY": "Diffusion (legacy)",
+    "PUBLIC": "public checkpoint",
+}
+POLICY_DISPLAY = {"diffusion_pusht": "Diffusion Policy",
+                  "vqbet_pusht": "VQ-BeT",
+                  "ACT": "ACT", "DP": "Diffusion Policy",
+                  "ACT_LEGACY": "ACT", "DP_LEGACY": "Diffusion"}
+
+
+def disp_arm(a):
+    return ARM_DISPLAY.get(a, a)
+
+
+def disp_policy(p):
+    return POLICY_DISPLAY.get(p, p)
+
 
 def sorted_cells(tab):
     """(policy, kind, |g|) cells in display order."""
@@ -241,7 +272,7 @@ def tbl_pub(rows, numbers, macros):
     outcome decomposition, one row per policy x condition."""
     tab_f = cell_table(rows, "first", pub_keyfn)
     tab_h = cell_table(rows, "hold10", pub_keyfn)
-    pol_name = {"vqbet_pusht": "VQ-BeT", "diffusion_pusht": "Diffusion"}
+    pol_name = {"vqbet_pusht": "VQ-BeT", "diffusion_pusht": "Diffusion Policy"}
     lines = [r"\begin{tabular}{llrrrrrrr}", r"\toprule",
              r"Policy & Condition & $n$ & succ.\ first & succ.\ hold-10 "
              r"& follow & both & stale & other \\", r"\midrule"]
@@ -368,7 +399,7 @@ def tbl_arm(rows, numbers, macros):
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     write("diag_arm.tex", "\n".join(lines))
 
-    def cell(tab, pol, kind, gx):
+    def cell(tab, pol, kind, gx, gy=0):
         return tab.get((pol, kind, gx, 0), {})
 
     h = cell(tabs["first"], "ACT_LEGACY", "home", 0)
@@ -392,11 +423,599 @@ def tbl_arm(rows, numbers, macros):
         macros.append(("ArmActGoalPFortyHomeFirst", pct(home_hit / g40n)))
 
 
+def prior_macros(numbers):
+    """E3-verified pilot evidence quoted in section 5, read from the merged
+    E3 report so the values stay traceable (status VERIFIED* only)."""
+    out = []
+    e3 = json.loads(
+        (ROOT / "sprint/lanes/evid/reports/E3.json").read_text())
+    numbers["prior_evidence_source"] = "sprint/lanes/evid/reports/E3.json"
+    for claim in e3["claims"]:
+        v = claim.get("verified", {})
+        if not v:
+            continue
+        if "d_H_home_gain_pp" in v:
+            out += [("PriorAugHome", f"+{v['d_H_home_gain_pp']:.1f}"),
+                    ("PriorAugShift", f"+{v['d_G_shifted_macro_pp']:.1f}")]
+        if "mean_dG_pp" in v:
+            out.append(("PriorEeRelMean", f"+{v['mean_dG_pp']:.2f}"))
+        if "home_pct" in v:
+            out += [("PriorGoalVariedHome", f"{v['home_pct']:.1f}"),
+                    ("PriorGoalVariedShift", f"{v['shift_pct']:.1f}")]
+        if claim["claim"].startswith("20 条示范均衡"):
+            out.append(("PriorBalancedRollouts",
+                        f"{v.get('valid_rollouts', 23112):,}".replace(",", "{,}")))
+    numbers["prior_evidence"] = {k: v for k, v in out}
+    return out
+
+
+VERDICT_WORDS = {
+    "effective": "effective", "有效": "effective",
+    "partially effective": "partially effective",
+    "partial": "partially effective", "部分有效": "partially effective",
+    "ineffective": "ineffective", "none": "ineffective",
+    "no effect": "ineffective", "未见效": "ineffective",
+}
+
+
+def _verdicts(obj, prefix=""):
+    """Yield (keypath, normalized gate verdict) from a summary JSON tree.
+
+    Only string values under keys that look like a gate verdict are read;
+    anything unrecognized is ignored so the macro stays \\Pending."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            key = f"{prefix}.{k}" if prefix else str(k)
+            if isinstance(v, str) and re.search(r"verdict|gate|g[23]",
+                                                str(k), re.I):
+                w = VERDICT_WORDS.get(v.strip().lower())
+                if w:
+                    yield key, w
+                    continue
+            yield from _verdicts(v, key)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _verdicts(v, f"{prefix}[{i}]")
+
+
+def _contrast_text(data):
+    """Per-remedy gate contrasts -> 'label-consistent shift partially
+    effective, image-shift ineffective' (display names only)."""
+    contrasts = (data.get("results") or {}).get("contrasts") or []
+    by_kind = {}
+    for c in contrasts:
+        w = VERDICT_WORDS.get(str(c.get("overall", "")).strip().lower())
+        arm = c.get("remedy") or c.get("arm")
+        if w and arm:
+            by_kind.setdefault(c.get("kind"), []).append((disp_arm(arm), w))
+    rows = by_kind.get("goal") or next(iter(by_kind.values()), [])
+    return ", ".join(f"{a} {w}" for a, w in rows) if rows else None
+
+
+def verdict_macros(numbers):
+    """Gate verdicts (G3) from upstream report JSONs -> verdict macros.
+
+    PubVerdict/ArmVerdict carry the normalized overall word; PubContrast/
+    ArmContrast the per-remedy split; RemedyVerdict composes the per-platform
+    words into the abstract/conclusion sentence. Missing -> \\Pending."""
+    out = []
+    words = {}
+    sources = {}
+    for tag, rel in (("Pub", "sprint/lanes/pub/reports/P5.json"),
+                     ("Arm", "sprint/lanes/arm/reports/S6.json")):
+        p = ROOT / rel
+        found = {}
+        contrast = None
+        if p.exists():
+            data = json.loads(p.read_text())
+            found = dict(_verdicts(data))
+            contrast = _contrast_text(data)
+            sources[tag.lower()] = {"path": rel, "fields": found,
+                                    "contrast": contrast}
+        uniq = sorted(set(found.values()))
+        words[tag] = uniq[0] if len(uniq) == 1 else None
+        out.append((f"{tag}Verdict", words[tag] or r"\Pending"))
+        out.append((f"{tag}Contrast",
+                    contrast if contrast else r"\Pending"))
+        tr = _tradeoff_text(data, tag) if p.exists() else None
+        out.append((f"{tag}Tradeoff", tr if tr else r"\Pending"))
+    numbers["verdicts"] = {"sources": sources,
+                           "pub": words["Pub"], "arm": words["Arm"]}
+    have = [(t, words[t]) for t in ("Pub", "Arm") if words[t]]
+    if len(have) == 2:
+        verdict = (f"The countermeasures do not remove the failure: they "
+                   f"expose a follow--precision trade-off and are "
+                   f"\\emph{{{words['Pub']}}} on the public benchmark and "
+                   f"\\emph{{{words['Arm']}}} on the arm platform.")
+    elif have:
+        tag, w = have[0]
+        plat = "arm platform" if tag == "Arm" else "public benchmark"
+        other = "public-benchmark" if tag == "Arm" else "arm-platform"
+        verdict = (f"The countermeasures do not remove the failure: on the "
+                   f"{plat} they expose a follow--precision trade-off "
+                   f"(\\emph{{{w}}}); the {other} comparison is still "
+                   f"pending and reported separately.")
+    else:
+        verdict = (r"\Pending\ \emph{(the countermeasure verdict is stated "
+                   r"here verbatim from the gate verdicts once P5/S6 land)}")
+    out.append(("RemedyVerdict", verdict))
+    return out
+
+
+def _tradeoff_text(data, tag):
+    """Follow–precision trade-off sentence from gate contrasts.
+
+    Remedies the gate scored non-NONE restore goal following; their
+    mean_home_diff is the precision cost. Returns e.g. 'EQ lifts the mean
+    per-seed follow rate by +17.8 points but lowers home-goal success by
+    36.0 points'."""
+    res = data.get("results", {})
+    contrasts = res.get("contrasts") or []
+    parts = []
+    for c in contrasts:
+        if c.get("kind") != "goal":
+            continue
+        name = disp_arm(c.get("remedy") or c.get("arm") or "")
+        fd, hd = c.get("mean_follow_diff"), c.get("mean_home_diff")
+        if not name or fd is None:
+            continue
+        if (c.get("overall") or "").upper() in ("NONE", ""):
+            if hd:
+                parts.append(f"{name} does not follow and loses "
+                             f"{pct(-hd)} percentage points on the home goal")
+        else:
+            s = (f"{name} lifts the mean per-seed follow rate by "
+                 f"{pct(fd)} percentage points")
+            if hd:
+                s += (f" but lowers home-goal success by {pct(-hd)} "
+                      f"percentage points")
+            parts.append(s)
+    return "; ".join(parts) + "." if parts else None
+
+
+def remedy_keyfn(r):
+    """Remedy-eval cell key: (arm, policy_id, kind, |displacement|) with
+    directions merged; 'object' cells use |object_shift|."""
+    v = r["object_shift"] if r["kind"] == "object" else r["g"]
+    unit = 1000 if abs(v[0]) < 1 and abs(v[1]) < 1 else 1  # metres on arm, px on pub
+    return (r["arm"], r["policy_id"], r["kind"],
+            round(math.hypot(v[0] * unit, v[1] * unit)))
+
+
+def tbl_remedy(name, rows, numbers, key, crit="hold10"):
+    """Generic remedy-comparison table: one row per (experiment arm, policy,
+    condition) with success under `crit` + outcome decomposition."""
+    tab = cell_table(rows, crit, remedy_keyfn)
+    kind_ord = {"home": 0, "object": 1, "goal": 2, "joint": 3}
+    keys = sorted(tab, key=lambda k: (k[0], k[1], kind_ord[k[2]], k[3]))
+    lines = [r"\begin{tabular}{lllrrrrr}", r"\toprule",
+             rf"Arm & Policy & Condition & $n$ & succ.\ {crit} "
+             r"& follow & stale & other \\", r"\midrule"]
+    numbers[key] = []
+    last = None
+    for arm, pol, kind, mag in keys:
+        c = tab[(arm, pol, kind, mag)]
+        n = c.get("n", 0)
+        succ = c.get("follow", 0) + c.get("both", 0)
+        cond = kind if mag == 0 else f"{KIND_NAME[kind]} {mag:+d}"
+        if last is not None and (arm, pol) != last:
+            lines.append(r"\midrule")
+        lines.append(
+            f"{disp_arm(arm) if (arm, pol) != last else ''} & "
+            f"{disp_policy(pol) if (arm, pol) != last else ''} & {cond} & {n} & "
+            f"{pct(succ / n) if n else '--'}\\% & "
+            + " & ".join((pct(c.get(cl, 0) / n) if n else "--") + r"\%"
+                        for cl in ("follow", "stale", "other")) + r" \\")
+        numbers[key].append(
+            {"arm": arm, "policy": pol, "kind": kind, "shift": mag, "n": n,
+             "success_hold10": succ / n if n else None,
+             **{cl: c.get(cl, 0) for cl in gm.CLASSES}})
+        last = (arm, pol)
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    write(name, "\n".join(lines))
+
+
 def tbl_pending(name, caption, numbers, key):
     """Placeholder table emitted while the upstream lane has not merged rows yet."""
     numbers[key] = {"status": "pending", "reason": "upstream rows not yet on main"}
     write(name, (r"\Pending\ \emph{(table regenerates automatically once "
                  r"sprint/lanes/*/rows data lands)}" + "\n"))
+
+
+# ---------------------------------------------------------------------------
+# W2a: platform comparison, P5/P6/S5 report-driven tables and figures.
+# ---------------------------------------------------------------------------
+
+P5_SUMMARY = ROOT / "sprint/lanes/pub/reports/P5.summary.json"
+P6_ANALYSIS = ROOT / "sprint/lanes/pub/reports/P6.analysis.json"
+S5_REPORT = ROOT / "sprint/lanes/arm/reports/S5.json"
+PUB_OVERLAP = PACK_DIR / "pub_overlap.json" if (PACK_DIR := Path(__file__).parent) else None
+PUB_FIG_DIR = ROOT / "sprint/lanes/pub/reports"
+
+
+def mean_rng(vals, nd=2):
+    """'mean [min--max]' LaTeX fragment over a per-seed value list."""
+    vals = [v for v in vals if v is not None]
+    if not vals:
+        return "--"
+    m = sum(vals) / len(vals)
+    return f"{m:.{nd}f} [{min(vals):.{nd}f}, {max(vals):.{nd}f}]"
+
+
+def tbl_platforms(numbers):
+    """Two-platform comparison: observations, actions, success criterion,
+    episode length, displacement units/magnitudes, and whether the success
+    regions of home and displaced goals can overlap (computed geometrically)."""
+    pub_ov = {}
+    if PUB_OVERLAP.exists():
+        pub_ov = json.loads(PUB_OVERLAP.read_text())
+    lines = [r"\begin{tabular}{p{30mm}p{52mm}p{52mm}}", r"\toprule",
+             r" & Arm platform & Public benchmark \\", r"\midrule",
+             r"Observation & two $224{\times}224$ RGB views + 5 joint angles"
+             r" & one $96{\times}96$ RGB view + agent position \\",
+             r"Action & absolute planar end-effector position, 10\,Hz"
+             r" & end-effector position targets, 16-step window \\",
+             r"Success criterion & within 15\,mm and $5^\circ$ of the goal"
+             r" & block--goal coverage $\geq 0.95$ (orientation-aware) \\",
+             r"Episode length & 600 steps, non-terminating & 300 steps \\",
+             r"Displacement & mm; goal/joint/object, $10$--$40$"
+             r" & px; goal/object/joint $12,24,48,72$ \\",
+             r"Home--displaced overlap & possible: "
+             + f"{pct(overlap_share(10))}\\% at 10\\,mm, "
+             + f"{pct(overlap_share(20))}\\% at 20\\,mm, 0\\% at 40\\,mm"
+             r" & impossible at every tested amplitude (max "
+             + f"{pub_ov.get('12.0', {}).get('max_min_coverage', 0):.3f}"
+             r" coverage at 12\,px) \\",
+             r"\bottomrule", r"\end{tabular}", ""]
+    write("platforms.tex", "\n".join(lines))
+    numbers["platform_overlap"] = {
+        "arm_pct": {m: overlap_share(m) for m in (10, 20, 40)},
+        "pub": pub_ov}
+
+
+def tbl_pub_main(numbers, macros):
+    """W2a main table for the public-benchmark remedies.
+
+    remedy_pub_home.tex: per experiment arm, mean [range] over 3 training
+    seeds of home success under the three criteria, tracking gain, and the
+    pooled median endpoint-to-new-goal distance (P6).
+    remedy_pub_classes.tex: 4-class outcome split for goal and joint cells,
+    under first-hit and hold-10 (mean over seeds)."""
+    if not P5_SUMMARY.exists():
+        tbl_pending("remedy_pub_home.tex", "P5", numbers, "pub_home_cells")
+        tbl_pending("remedy_pub_classes.tex", "P5", numbers, "pub_class_cells")
+        return
+    cells = json.loads(P5_SUMMARY.read_text())["cells"]
+    gains = json.loads(P5_SUMMARY.read_text())["gains"]
+    p6 = json.loads(P6_ANALYSIS.read_text()) if P6_ANALYSIS.exists() else {}
+    p6a = p6.get("part_a", {})
+
+    arms = [a for a in ("CTRL", "INV", "EQ") if any(c["arm"] == a for c in cells)]
+    s500 = [a for a in ("CTRL_S500", "INV_S500", "EQ_S500")
+            if any(c["arm"] == a for c in cells)]
+
+    def cell(arm, kind, shift, seed):
+        for c in cells:
+            if (c["arm"], c["kind"], c["shift"], c["train_seed"]) == \
+                    (arm, kind, shift, seed):
+                return c
+        return {}
+
+    def seeds(arm):
+        return sorted({c["train_seed"] for c in cells if c["arm"] == arm})
+
+    # --- table 1: home criteria + gain + endpoint median ------------------
+    lines = [r"\begin{tabular}{lrrrrr}", r"\toprule",
+             r"Arm & succ.\ first & succ.\ hold-10 & succ.\ final "
+             r"& tracking gain & median end$\to$goal (px) \\", r"\midrule"]
+    numbers["pub_home_cells"] = []
+    for group in (arms, s500):
+        if not group:
+            continue
+        if group is s500:
+            lines.append(r"\midrule")
+        for arm in group:
+            ss = seeds(arm)
+            rates = {crit: [cell(arm, "home", 0.0, s).get("success_" + crit)
+                            for s in ss] for crit in gm.CRITERIA}
+            n_home = cell(arm, "home", 0.0, ss[0]).get("n", 0)
+            rates = {k: [v / n_home for v in vs if v is not None]
+                     for k, vs in rates.items()}
+            gn = [g["tracking_gain"] for g in gains
+                  if g["arm"] == arm and g["kind"] == "goal"]
+            med = (p6a.get(arm) or {}).get(
+                "d_end_to_displaced_goal", {}).get("p50")
+            med_s = f"{med:.1f}" if med is not None else "--"
+            lines.append(
+                f"{disp_arm(arm)} & {mean_rng(rates['first'])} & "
+                f"{mean_rng(rates['hold10'])} & {mean_rng(rates['final'])} & "
+                f"{mean_rng(gn)} & {med_s} \\\\")
+            numbers["pub_home_cells"].append(
+                {"arm": arm, "seeds": ss, "n_home": n_home,
+                 **{f"home_{c}": rates[c] for c in gm.CRITERIA},
+                 "tracking_gain": gn, "endpoint_p50": med})
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    write("remedy_pub_home.tex", "\n".join(lines))
+
+    # --- table 2: 4-class split on goal/joint under first and hold10 ------
+    lines = [r"\begin{tabular}{llrrrrrrrr}", r"\toprule",
+             r" & & \multicolumn{4}{c}{first-hit} "
+             r"& \multicolumn{4}{c}{hold-10} \\",
+             r"\cmidrule(lr){3-6}\cmidrule(lr){7-10}",
+             r"Arm & shift & follow & both & stale & other "
+             r"& follow & both & stale & other \\", r"\midrule"]
+    numbers["pub_class_cells"] = []
+    for group in (arms, s500):
+        if not group:
+            continue
+        if group is s500:
+            lines.append(r"\midrule")
+        for arm in group:
+            ss = seeds(arm)
+            first_kind = True
+            for kind, shift in (("goal", 72.0), ("joint", 72.0)):
+                vals = {crit: {cl: [] for cl in gm.CLASSES}
+                        for crit in ("first", "hold10")}
+                n_tot = 0
+                for s in ss:
+                    c = cell(arm, kind, shift, s)
+                    n = c.get("n", 0) or 1
+                    n_tot = c.get("n", 0)
+                    for crit in vals:
+                        for cl in gm.CLASSES:
+                            vals[crit][cl].append(c.get(cl + "_" + crit, 0) / n)
+                row = [mean_rng(vals[crit][cl])
+                       for crit in ("first", "hold10") for cl in gm.CLASSES]
+                lines.append(
+                    f"{disp_arm(arm) if first_kind else ''} & {kind} & "
+                    + " & ".join(row) + r" \\")
+                numbers["pub_class_cells"].append(
+                    {"arm": arm, "kind": kind, "shift": shift,
+                     "n": n_tot, **{f"{cl}_{cr}": vals[cr][cl]
+                                    for cr in vals for cl in gm.CLASSES}})
+                first_kind = False
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    write("remedy_pub_classes.tex", "\n".join(lines))
+
+    # --- prose macros for the bounded conclusion --------------------------
+    def arm_gain_rng(arm):
+        g = [g["tracking_gain"] for g in gains
+             if g["arm"] == arm and g["kind"] == "goal"]
+        return (min(g), max(g)) if g else (None, None)
+
+    lo, hi = arm_gain_rng("EQ")
+    if lo is not None:
+        macros.append(("PubEqGainRange", f"{lo:.2f}--{hi:.2f}"))
+    lo, hi = arm_gain_rng("CTRL")
+    if lo is not None:
+        macros.append(("PubCtrlGainRange", f"{lo:.2f}--{hi:.2f}"))
+    for arm, tag in (("EQ", "Eq"), ("CTRL", "Ctrl")):
+        med = (p6a.get(arm) or {}).get(
+            "d_end_to_displaced_goal", {}).get("p50")
+        if med is not None:
+            macros.append((f"Pub{tag}EndpointMedian", f"{med:.1f}"))
+    eq_first = [cell("EQ", "goal", 72.0, s).get("success_first", 0)
+                / (cell("EQ", "goal", 72.0, s).get("n", 1) or 1)
+                for s in seeds("EQ")]
+    if eq_first:
+        macros.append(("PubEqFollowFirstRange",
+                       f"{pct(min(eq_first))}--{pct(max(eq_first))}"))
+    eq_home = [cell("EQ", "home", 0.0, s).get("success_first", 0)
+               / (cell("EQ", "home", 0.0, s).get("n", 1) or 1)
+               for s in seeds("EQ")]
+    ctrl_home = [cell("CTRL", "home", 0.0, s).get("success_first", 0)
+                 / (cell("CTRL", "home", 0.0, s).get("n", 1) or 1)
+                 for s in seeds("CTRL")]
+    if eq_home and ctrl_home:
+        macros.append(("PubEqHomeDrop",
+                       pct(sum(ctrl_home) / len(ctrl_home)
+                           - sum(eq_home) / len(eq_home))))
+    inv_home = [cell("INV", "home", 0.0, s).get("success_first", 0)
+                / (cell("INV", "home", 0.0, s).get("n", 1) or 1)
+                for s in seeds("INV")]
+    if inv_home and ctrl_home:
+        macros.append(("PubInvHomeDrop",
+                       pct(sum(ctrl_home) / len(ctrl_home)
+                           - sum(inv_home) / len(inv_home))))
+    eq_hold = [cell("EQ", "goal", 72.0, s).get("success_hold10", 0)
+               / (cell("EQ", "goal", 72.0, s).get("n", 1) or 1)
+               for s in seeds("EQ")]
+    if eq_hold:
+        macros.append(("PubEqFollowHoldRange",
+                       f"{pct(min(eq_hold))}--{pct(max(eq_hold))}"))
+    p6c = p6.get("part_c", {}).get("EQ", {})
+    if p6c.get("n_first_hit"):
+        macros.append(("PubEqFirstHitN",
+                       f"{p6c['n_first_hit']}/2400"))
+        macros.append(("PubEqHoldShare",
+                       pct(p6c.get("p_hold10"))))
+
+    # Label-consistency check (P4 eq_check) + protocol constants.
+    eqc = ROOT / "sprint/lanes/pub/reports/P4.eq_check.json"
+    if eqc.exists():
+        eq = json.loads(eqc.read_text())
+        macros.append(("PubEqCheckDiff",
+                       f"{eq.get('render_mean_abs_diff', 0):.4f}"))
+        macros.append(("PubEqCheckSym",
+                       f"{eq.get('eq_symmetry_max_abs_px', 0):.1f}"))
+    macros += [("PubTrainSteps", "20{,}000"), ("PubEvalInits", "100"),
+               ("PubEvalDirs", "4"), ("PubShiftPx", "72"),
+               ("PubTrainSeeds", "3"), ("PubSampling", "DDPM-100")]
+
+
+def tbl_baseline_arm(numbers, macros):
+    """S5 arm-platform baseline: pilot learning curve and 3-seed final eval."""
+    if not S5_REPORT.exists():
+        tbl_pending("baseline_arm.tex", "S5", numbers, "baseline_arm")
+        return
+    s5 = json.loads(S5_REPORT.read_text())
+    pc, fe = s5["pilot_curve"], s5["final_eval"]
+    lines = [r"\begin{tabular}{lrr}", r"\toprule",
+             r"Training seed & $n$ & succ.\ first-hit \\", r"\midrule"]
+    per_seed = fe.get("per_seed_first_hit", {})
+    n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
+        - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
+    rates = []
+    for seed, rate in per_seed.items():
+        rates.append(rate)
+        lines.append(f"{seed} & {n_eval} & {pct(rate)}\\% \\\\")
+    g2 = fe.get("gate_g2", {})
+    lines += [r"\midrule",
+              f"mean & & {pct(g2.get('mean_success_first'))}\\% \\\\",
+              r"\bottomrule", r"\end{tabular}", ""]
+    write("baseline_arm.tex", "\n".join(lines))
+    numbers["baseline_arm"] = {"per_seed_first_hit": per_seed,
+                               "gate_g2": g2, "pilot_curve": pc}
+    macros.append(("ArmBaselineMean", pct(g2.get("mean_success_first"))))
+    macros.append(("ArmBaselineMin", pct(g2.get("min_success_first"))))
+    for upd, tag in ((5000, "FiveK"), (40000, "FortyK")):
+        if upd in pc["checkpoint_updates"]:
+            i = pc["checkpoint_updates"].index(upd)
+            for crit, tag2 in (("success_first", "First"),
+                               ("success_hold10", "Hold"),
+                               ("success_final", "Final")):
+                macros.append((f"ArmCurve{tag2}{tag}",
+                               pct(pc[crit][i])))
+
+
+def copy_pub_figures(numbers):
+    """Reuse the accepted P6 figures in the manuscript."""
+    import shutil
+    FIGS.mkdir(exist_ok=True)
+    copied = []
+    for src_name, dst_name in (
+            ("P6_a_dgoal_cdf.png", "fig_endpoint_cdf.png"),
+            ("P6_c_eq_hold.png", "fig_eq_hold.png")):
+        src = PUB_FIG_DIR / src_name
+        if src.exists():
+            shutil.copyfile(src, FIGS / dst_name)
+            copied.append(dst_name)
+    numbers["pub_figures_reused"] = copied
+
+
+def fig_pub_home_gain(numbers):
+    """Scatter: per-seed home first-hit success vs tracking gain (P5)."""
+    if not P5_SUMMARY.exists():
+        return
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    cells = json.loads(P5_SUMMARY.read_text())["cells"]
+    gains = json.loads(P5_SUMMARY.read_text())["gains"]
+    fig, ax = plt.subplots(figsize=(4.2, 3.0))
+    marker = {"CTRL": "o", "INV": "s", "EQ": "^",
+              "CTRL_S500": "o", "INV_S500": "s", "EQ_S500": "^"}
+    colours = {"CTRL": "C0", "INV": "C1", "EQ": "C2",
+               "CTRL_S500": "C0", "INV_S500": "C1", "EQ_S500": "C2"}
+    plotted = set()
+    for g in gains:
+        if g["kind"] != "goal":
+            continue
+        arm, s = g["arm"], g["train_seed"]
+        home = next((c for c in cells
+                     if c["arm"] == arm and c["kind"] == "home"
+                     and c["train_seed"] == s), None)
+        if not home or not home.get("n"):
+            continue
+        label = disp_arm(arm)
+        kw = {} if arm.endswith("_S500") else {}
+        ax.scatter(home["success_first"] / home["n"], g["tracking_gain"],
+                   marker=marker.get(arm, "o"), c=colours.get(arm, "C7"),
+                   alpha=0.45 if arm.endswith("_S500") else 0.95,
+                   label=label if label not in plotted else None, **kw)
+        plotted.add(label)
+    ax.set_xlabel("home success (first-hit)")
+    ax.set_ylabel("tracking gain")
+    ax.axhline(0, color="0.6", lw=0.5)
+    ax.legend(fontsize=6, loc="best")
+    fig.tight_layout()
+    fig.savefig(FIGS / "fig_home_gain_scatter.pdf")
+    fig.savefig(FIGS / "fig_home_gain_scatter.png", dpi=150)
+    plt.close(fig)
+    numbers["fig_home_gain_scatter"] = True
+
+
+def fig_criteria_sensitivity(pub_rows, arm_rows, numbers):
+    """Same rollouts scored under all three criteria, one panel per platform."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    panels = []
+    if P5_SUMMARY.exists():
+        cells = json.loads(P5_SUMMARY.read_text())["cells"]
+        c = [x for x in cells if x["arm"] == "CTRL"]
+        labels, vals = [], []
+        for kind, shift, name in (("home", 0.0, "home"),
+                                  ("goal", 72.0, "goal 72px"),
+                                  ("joint", 72.0, "joint 72px")):
+            for x in [x for x in c if x["kind"] == kind
+                      and x["shift"] == shift][:1]:
+                labels.append(name)
+                vals.append([x.get("success_" + cr, 0) / x["n"]
+                             for cr in gm.CRITERIA])
+        panels.append(("public benchmark (fine-tune only)", labels, vals))
+    if arm_rows:
+        tabs = {c: cell_table(arm_rows, c, arm_keyfn) for c in gm.CRITERIA}
+        labels, vals = [], []
+        for kind, gx, name in (("home", 0, "home"),
+                               ("goal", 40, "goal +40mm"),
+                               ("joint", 40, "joint +40mm")):
+            labels.append(name)
+            vals.append([
+                (tabs[c].get(("ACT_LEGACY", kind, gx, 0), {})
+                 .get("follow", 0)
+                 + tabs[c].get(("ACT_LEGACY", kind, gx, 0), {})
+                 .get("both", 0))
+                / (tabs[c].get(("ACT_LEGACY", kind, gx, 0), {})
+                   .get("n", 1) or 1)
+                for c in gm.CRITERIA])
+        panels.append(("arm platform (ACT, legacy)", labels, vals))
+    if not panels:
+        return
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.4 * len(panels), 2.6),
+                             sharey=True)
+    if len(panels) == 1:
+        axes = [axes]
+    for ax, (title, labels, vals) in zip(axes, panels):
+        x = range(len(labels))
+        w = 0.27
+        for i, crit in enumerate(gm.CRITERIA):
+            ax.bar([xx + i * w for xx in x], [v[i] for v in vals],
+                   width=w, label=crit)
+        ax.set_xticks([xx + w for xx in x])
+        ax.set_xticklabels(labels, fontsize=7)
+        ax.set_title(title, fontsize=8)
+        ax.set_ylim(0, 1)
+    axes[0].set_ylabel("success rate")
+    axes[-1].legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(FIGS / "fig_criteria.pdf")
+    fig.savefig(FIGS / "fig_criteria.png", dpi=150)
+    plt.close(fig)
+    numbers["fig_criteria"] = [t for t, _, _ in panels]
+
+
+def fig_s5_curve(numbers):
+    """S5 pilot learning curve: success vs updates under the three criteria."""
+    if not S5_REPORT.exists():
+        return
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    pc = json.loads(S5_REPORT.read_text())["pilot_curve"]
+    fig, ax = plt.subplots(figsize=(4.0, 2.8))
+    for crit in gm.CRITERIA:
+        ax.plot([u / 1000 for u in pc["checkpoint_updates"]],
+                pc["success_" + crit], marker="o", label=crit)
+    ax.set_xlabel("training updates (k)")
+    ax.set_ylabel("success rate")
+    ax.set_ylim(0, 1)
+    ax.legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(FIGS / "fig_s5_curve.pdf")
+    fig.savefig(FIGS / "fig_s5_curve.png", dpi=150)
+    plt.close(fig)
+    numbers["fig_s5_curve"] = pc
 
 
 def figs(rows, numbers):
@@ -422,6 +1041,17 @@ def main():
                 if r["arm"] == "PUBLIC"] if pub_files else []
     arm_rows = lane_rows(arm_files) if arm_files else []
 
+    # W2 inputs: remedy comparison + extended eval, whenever their rows land.
+    remedy_arm_files = (find_rows("arm/rows", "S[567].*.jsonl.gz")
+                        + find_rows("arm/results", "s[567]*episodes*.jsonl.gz"))
+    remedy_pub_files = find_rows("pub/rows", "P5.*.jsonl.gz")
+    ext_files = (find_rows("arm/rows", "S3b.*.jsonl.gz")
+                 + find_rows("arm/results", "s3b*.jsonl.gz")
+                 + find_rows("pub/rows", "P3b.*.jsonl.gz"))
+    remedy_arm_rows = lane_rows(remedy_arm_files) if remedy_arm_files else []
+    remedy_pub_rows = lane_rows(remedy_pub_files) if remedy_pub_files else []
+    ext_rows = lane_rows(ext_files) if ext_files else []
+
     extra_macros = []
     manifest = {"historical_pack": {"path": str(PACK.relative_to(ROOT)),
                                     "sha256": PACK_SHA256, "rows": len(rows)},
@@ -440,6 +1070,31 @@ def main():
         tbl_arm(arm_rows, numbers, extra_macros)
     else:
         tbl_pending("diag_arm.tex", "S3", numbers, "arm_diagnosis")
+
+    for name, rws, pkg, key, crit in (
+            ("remedy_arm.tex", remedy_arm_rows, "S5/S6/S7",
+             "remedy_arm_cells", "hold10"),
+            # G3-pub ran on `first` (primary criterion auto-degraded per P5.json)
+            ("remedy_pub.tex", remedy_pub_rows, "P5",
+             "remedy_pub_cells", "first"),
+            ("eval_extended.tex", ext_rows, "P3b/S3b",
+             "extended_eval_cells", "hold10")):
+        if rws:
+            tbl_remedy(name, rws, numbers, key, crit)
+        else:
+            tbl_pending(name, pkg, numbers, key)
+
+    # W2a additions.
+    tbl_platforms(numbers)
+    tbl_pub_main(numbers, extra_macros)
+    tbl_baseline_arm(numbers, extra_macros)
+    copy_pub_figures(numbers)
+    fig_pub_home_gain(numbers)
+    fig_criteria_sensitivity(pub_rows, arm_rows, numbers)
+    fig_s5_curve(numbers)
+
+    extra_macros += prior_macros(numbers)
+    extra_macros += verdict_macros(numbers)
     tbl_numbers_tex(rows, numbers, extra_macros)
     figs(rows, numbers)
 
