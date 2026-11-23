@@ -489,26 +489,60 @@ def verdict_macros(numbers):
         out.append((f"{tag}Verdict", words[tag] or r"\Pending"))
         out.append((f"{tag}Contrast",
                     contrast if contrast else r"\Pending"))
+        tr = _tradeoff_text(data, tag) if p.exists() else None
+        out.append((f"{tag}Tradeoff", tr if tr else r"\Pending"))
     numbers["verdicts"] = {"sources": sources,
                            "pub": words["Pub"], "arm": words["Arm"]}
     have = [(t, words[t]) for t in ("Pub", "Arm") if words[t]]
     if len(have) == 2:
-        verdict = (f"Under the registered gates, the countermeasures are "
+        verdict = (f"The countermeasures do not remove the failure: they "
+                   f"expose a follow--precision trade-off and are "
                    f"\\emph{{{words['Pub']}}} on the public benchmark and "
                    f"\\emph{{{words['Arm']}}} on the arm platform.")
     elif have:
         tag, w = have[0]
         plat = "arm platform" if tag == "Arm" else "public benchmark"
         other = "public-benchmark" if tag == "Arm" else "arm-platform"
-        verdict = (f"Under the registered gates, the countermeasures are "
-                   f"\\emph{{{w}}} on the {plat}; the {other} comparison is "
-                   f"still pending and reported separately.")
+        verdict = (f"The countermeasures do not remove the failure: on the "
+                   f"{plat} they expose a follow--precision trade-off "
+                   f"(\\emph{{{w}}}); the {other} comparison is still "
+                   f"pending and reported separately.")
     else:
-        verdict = (r"\Pending\ \emph{(which countermeasure restores goal "
-                   r"following at equal demonstration budget is stated here "
-                   r"verbatim from the gate verdicts once P5/S6 land)}")
+        verdict = (r"\Pending\ \emph{(the countermeasure verdict is stated "
+                   r"here verbatim from the gate verdicts once P5/S6 land)}")
     out.append(("RemedyVerdict", verdict))
     return out
+
+
+def _tradeoff_text(data, tag):
+    """Follow–precision trade-off sentence from gate contrasts.
+
+    Remedies the gate scored non-NONE restore goal following; their
+    mean_home_diff is the precision cost. Returns e.g. 'EQ lifts the mean
+    per-seed follow rate by +17.8 points but lowers home-goal success by
+    36.0 points'."""
+    res = data.get("results", {})
+    contrasts = res.get("contrasts") or []
+    parts = []
+    for c in contrasts:
+        if c.get("kind") != "goal":
+            continue
+        name = c.get("remedy") or c.get("arm")
+        fd, hd = c.get("mean_follow_diff"), c.get("mean_home_diff")
+        if not name or fd is None:
+            continue
+        if (c.get("overall") or "").upper() in ("NONE", ""):
+            if hd:
+                parts.append(f"{name} does not follow and loses "
+                             f"{pct(-hd)} points at home")
+        else:
+            s = (f"{name} lifts the mean per-seed follow rate by "
+                 f"{pct(fd)} points")
+            if hd:
+                s += (f" but lowers home-goal success by {pct(-hd)} "
+                      f"points")
+            parts.append(s)
+    return "; ".join(parts) + "." if parts else None
 
 
 def remedy_keyfn(r):

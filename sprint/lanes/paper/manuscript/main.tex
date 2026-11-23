@@ -262,20 +262,20 @@ not verdicts:
 \end{itemize}
 
 \subsection{Controlled comparison on the arm platform}
-The registered gate returns: \ArmVerdict.
+The registered gate returns: \ArmVerdict. \ArmTradeoff
 \input{tables/remedy_arm}
-% S5 (baseline) + S6 (countermeasures) + S7 (structure) rows land under
-% sprint/lanes/arm/{rows,results}/; build_all.py emits this table.
+% S5 (baseline) + S6 (countermeasures) rows land under sprint/lanes/arm/
+% {rows,results}/; S7 deferred per architect 2026-11-23.
 
 \subsection{On the public benchmark}
-The registered gate returns: \PubVerdict\ (\PubContrast).
+The registered gate returns: \PubVerdict\ (\PubContrast). \PubTradeoff
 \input{tables/remedy_pub}
 % P5 rows land under sprint/lanes/pub/rows/; build_all.py emits this table.
 
 \subsection{Extended evaluation and home-goal cost}
 \input{tables/eval_extended}
-% P3b/S3b rows; also where the undisplaced-goal cost of each remedy is
-% reported once those rows land.
+% S3b rows (P3b deferred per architect 2026-11-23); the undisplaced-goal
+% cost of each remedy is reported here once those rows land.
 
 \section{Limitations}
 Our study covers a single task family --- planar pushing --- on two platforms
