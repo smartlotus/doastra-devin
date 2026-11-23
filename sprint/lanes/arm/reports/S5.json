@@ -1,0 +1,39 @@
+{
+ "package": "S5",
+ "lane": "arm",
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 40,
+  "gpu_hours_note": "approximate; free-tier T4/L4 mixed. training compute 3x40k updates ~8.4h; env setup x9 sessions ~3h; reclaimed/idle-allocated sessions (two ~24h pilot reclaims, four s102 partial sessions) ~28h",
+  "wall_hours": 30
+ },
+ "training": {
+  "recipe": "student-contract-v3: ACT, absolute EE pose, imagenet backbone, random init policy head, lr 1e-4, microbatch 4, accumulate 4, clip 10, warmup 500, precision float32",
+  "data": "S4 HOME demos (100 episodes, seeds 61050-61149; 90 train / 10 validation)",
+  "updates": 40000,
+  "seeds": [101, 102, 103],
+  "checkpoint_choice": "last (step_040000), no validation selection",
+  "train_wall_s_per_seed": {"101": 10242, "103": 10008, "102": 10464}
+ },
+ "pilot_curve": {
+  "checkpoint_updates": [5000, 10000, 20000, 40000],
+  "success_first": [0.48, 0.54, 0.68, 0.78],
+  "success_hold10": [0.34, 0.52, 0.58, 0.76],
+  "success_final": [0.16, 0.44, 0.54, 0.62],
+  "n": 50, "cell": "home", "eval_seeds": "61000-61049",
+  "chosen_volume": 40000, "choice_rule": "first volume reaching >=0.70 first-hit"
+ },
+ "final_eval": {
+  "policy_id": "ACT", "arm": "ACT-ABS-HOME", "kind": "home",
+  "eval_seeds": "61000-61049", "horizon": 600,
+  "per_seed_first_hit": {"101": 0.78, "102": 0.82, "103": 0.76},
+  "gate_g2": {"mean_success_first": 0.7867, "min_success_first": 0.76, "pass": true}
+ },
+ "normalization_assertion": {"test": "job/s5_norm_test.py", "result": "NORM_ASSERT_PASS true"},
+ "deviations": [
+  "seed 101 model = pilot run's terminal step_040000 (same recipe, no eval-based selection beyond the volume choice, which the brief prescribes)",
+  "checkpoint uploads: early runs used S5_UPLOAD_STEPS=10000 so later steps needed a detached uploader; seeds run with all 5k-step uploads enabled in-job",
+  "multiple Colab free-tier reclamations (pilot x2 ~24h, s102 x4); recovery via S5_RESUME_CKPT_ID/S5_RESUME_STEP resume contract, same recipe hash",
+  "eval on VM CPU (MUJOCO_GL=glfw llvmpipe), proven bitwise-equivalent to EGL in S3"
+ ]
+}

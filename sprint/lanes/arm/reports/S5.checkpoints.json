@@ -1,0 +1,51 @@
+{
+ "models": [
+  {
+   "arm": "ACT-ABS-HOME",
+   "bytes": 581787810,
+   "checkpoint": "step_040000",
+   "drive_file_id": "16_M5Jr2dDqZ1UlpXwuHM8wpAqkbzDIsT",
+   "drive_name": "s5_pilot_step_040000.tar.gz",
+   "sha256": "f1fa7c25b80c154d8570c98031748db75405da6234bdab9010e0b3cfd1aad380",
+   "train_seed": 101,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-HOME",
+   "bytes": 582030483,
+   "checkpoint": "step_040000",
+   "drive_file_id": "1ykKoXY2XVK5PIfqH1rsiDerAjWoXe0dN",
+   "drive_name": "s5_s102_step_040000.tar.gz",
+   "sha256": "041187ab65f2e6a247ceb0c4751ea86114fcecf258bdce50a76aef472e416b78",
+   "train_seed": 102,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-HOME",
+   "bytes": 582109230,
+   "checkpoint": "step_040000",
+   "drive_file_id": "130p5BwjydiTok-jqhOyVcfupQPHmAUa-",
+   "drive_name": "s5_s103_step_040000.tar.gz",
+   "sha256": "a808b270840bb8c12607c740b079b89c6c5f593a2c086290557cc4b10b11c9b0",
+   "train_seed": 103,
+   "updates": 40000
+  }
+ ],
+ "recipe": {
+  "accumulate": 4,
+  "checkpoint_choice": "last",
+  "checkpoint_every": 5000,
+  "clip": 10,
+  "contract": "student-contract-v3",
+  "data": "S4 HOME (100 demos, seeds 61050-61149)",
+  "device": "cuda (Colab L4)",
+  "initialization": "imagenet_backbone_random_policy",
+  "lr": 0.0001,
+  "microbatch": 4,
+  "precision": "float32",
+  "updates": 40000,
+  "warmup": 500,
+  "weight_decay": 1e-06
+ },
+ "schema": "s5-checkpoints-v1"
+}
