@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Background uploader: push each finished rows/*.jsonl.gz to Drive, once."""
-import json, os, sys, time, urllib.request
+import json, os, socket, sys, time, urllib.request
+socket.setdefaulttimeout(120)
 ROWS, PARENT = sys.argv[1], sys.argv[2]
 tok = os.environ["ACCESS_TOKEN"]
 seen = set()
