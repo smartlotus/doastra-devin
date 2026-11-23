@@ -30,6 +30,7 @@
 | 文件 | 内容 |
 |---|---|
 | [PLAN.md](PLAN.md) | 研究问题、已有证据、实验设计、判定门、预算与时间表 |
+| [BACKLOG.md](BACKLOG.md) | 短期收尾的顺序，以及有额度后继续做的工作、成本和恢复流程 |
 | [WORKORDERS.md](WORKORDERS.md) | 每个工作包的目标、交付物、验收标准与上限 |
 | [PROTOCOL.md](PROTOCOL.md) | 各线怎么干活、怎么交付、架构师怎么验收 |
 | [STATUS.md](STATUS.md) | 当前进度与已验收的结论 |
