@@ -1,0 +1,27 @@
+{
+ "package": "P6",
+ "question": "用 P3/P5 已有回合记录回答：(a) 位移后积木终点分布；(b) 基准 stale=0 是否 hit_home 误算；(c) EQ 首次命中后为何保持不住。",
+ "deliverables": {
+  "analysis": "reports/P6.analysis.json（三问全部数值 + 25 例人工复核明细）",
+  "report": "reports/P6.md",
+  "figures": [
+   "reports/P6_a_dgoal_cdf.png",
+   "reports/P6_a_dhome_cdf.png",
+   "reports/P6_c_eq_hold.png"
+  ],
+  "code": "analyze_p6.py（CPU 离线，CoverageOracle 本地重建复核）"
+ },
+ "findings": {
+  "a_endpoints": "EQ 积木终点集中在新目标旁（d→goal p50=15.6px vs 基准 85.9），INV 反而更散（162.7）；各臂终点无一达到 0.95 覆盖@原位或@新目标（EQ 仅 0.4%@goal）",
+  "b_stale_verdict": "hit_home 判定无误：800 回合重算 0 失配，final⇒first 无违例，最近端点 4.26px 处 coverage=0.7436<0.95（朝向未归位）；stale=0 是真实行为",
+  "c_eq_hold": "EQ 423/2400 首次命中，first→hold10 仅 13.7%、first→final 2.4%；终点 coverage 中位 0.683（阈值边缘滑出），沿 g 过冲中位 +1.87px（58.6% 正），为到位后不停手的小幅振荡而非推飞"
+ },
+ "cost": {
+  "colab_units_used": 0.0,
+  "note": "纯 CPU 分析；P3b 与付费用量按 2026-11-23 收尾令全面暂停"
+ },
+ "deviations": [
+  "逐 step 轨迹未在 P3/P5 持久化，(b) 以终点 coverage 重算 + 不变量核对代替逐帧复核，(c) 机制结论为终点几何推断",
+  "剩余 6/40 格 P3b 行已存 Drive doastra-pub-p3b/rows（文件夹 1JEYKmwLUFXPhwt4X6AK7i-52Fa402K13），额度恢复后可断点续跑"
+ ]
+}
