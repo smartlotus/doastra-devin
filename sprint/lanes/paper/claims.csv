@@ -8,11 +8,16 @@ C-06,4.2,"10mm no-drop / 20mm partial-drop / 40mm full-drop pattern is explained
 C-07,4.3,"Public PushT benchmark: off-the-shelf policies never succeed at a displaced goal (failures are 'other', not 'stale'); tracking gain >0",sprint/lanes/pub/rows/P3.*.jsonl.gz -> build_all.py tbl_pub / numbers.json.pub_cells,generated
 C-08,4.4,"Non-terminating re-evaluation of arm checkpoints: hold-10 and final criteria confirm the first-hit diagnosis; home-first stays 20-74% under goal shifts",sprint/lanes/arm/results/s3_episodes_*.jsonl.gz -> build_all.py tbl_arm / numbers.json.arm_cells,generated
 C-09,2,"No prior work does the four-class outcome diagnosis or the same countermeasure comparison",sprint/lanes/evid/related_work.md overlap flag (45 verified entries 2026-11-20),verified-in-repo
-C-10,5,"Image-translation augmentation: +9.7pp home / +2.4pp displaced (3 seed pairs, 3000 rollouts)",papers/l1_pusht_v3_close_20260929 via E3 C1 VERIFIED,verified-in-repo
-C-11,5,"EE-relative actions: +6.25pp mean at 20mm joint (3pos/1neg seeds; descriptive)",plans/20261002_goal_reset/ARITHMETIC_RECHECK.json via E3 C2 VERIFIED_TRANSCRIPTION,verified-in-repo
-C-12,5,"ACT trained on home+30mm goals: 40.0% home / 39.1% shifted (no loss at trained offset)",deliverables/pusht_dataset192_20261022/manifest.json via E3 C3 VERIFIED,verified-in-repo
-C-13,5,"Balanced five-position allocation shows no stable gain over random (9 students, 23112 valid)",papers/20260917_complete_student_study via E3 C4 VERIFIED,verified-in-repo
-C-14,5,"Countermeasure gate G3 results (effective/partial/none) on both platforms",pending P5+S6 rows -> remedy_pub.tex/remedy_arm.tex,pending-P5-S6
-C-15,5,"Arm-platform controlled comparison (baseline vs countermeasures) incl. home-goal cost",pending S5/S6 rows -> remedy_arm.tex,pending-S5-S6
-C-16,5,"Policy-structure ablation at equal data (DP-ABS-HOME vs DP-ABS-DIV)",S7 deferred per architect 2026-11-23,deferred-2026-11-23
-C-17,5,"Extended evaluation on uncovered cells",pending S3b rows -> eval_extended.tex (P3b deferred),pending-S3b (P3b deferred)
+C-10,A,"Pilot: image-translation augmentation +9.7pp home / +2.4pp displaced (3 seed pairs, 3000 rollouts)",papers/l1_pusht_v3_close_20260929 via E3 C1 VERIFIED,verified-in-repo
+C-11,A,"Pilot: EE-relative actions +6.25pp mean at 20mm joint (3pos/1neg seeds; descriptive)",plans/20261002_goal_reset/ARITHMETIC_RECHECK.json via E3 C2 VERIFIED_TRANSCRIPTION,verified-in-repo
+C-12,A,"Pilot: ACT trained on home+30mm goals: 40.0% home / 39.1% shifted (no loss at trained offset)",deliverables/pusht_dataset192_20261022/manifest.json via E3 C3 VERIFIED,verified-in-repo
+C-13,A,"Pilot: balanced five-position allocation shows no stable gain over random (9 students, 23112 valid)",papers/20260917_complete_student_study via E3 C4 VERIFIED,verified-in-repo
+C-14,3.1/4.3,"Public benchmark coverage>=0.95 criterion makes home/displaced overlap impossible at 12-72px (max 0.886 at 12px); stale class structurally impossible",build/pub_overlap_geometry.py -> pub_overlap.json (CoverageOracle recomputation),verified-in-repo
+C-15,4.5,"Criterion choice changes magnitude not sign: same rollouts under first/hold10/final on both platforms",build_all.py fig_criteria_sensitivity + P5.summary cells + S3 rows,generated
+C-16,5.1,"Arm-platform baseline (ACT absolute home demos): 3 seeds 76-82% first-hit at home at 40k updates; learning curve not saturated",sprint/lanes/arm/reports/S5.json -> tbl_baseline_arm / numbers.json.baseline_arm,generated
+C-17,5.2,"Label-consistent shift restores goal following on public benchmark: gain 0.98-1.03 vs control 0.20-0.33; median endpoint-to-goal 15.6 vs 82.7px; first-hit 15-21% but only 13.7% hold-10; home cost -36pp",sprint/lanes/pub/reports/P5.summary.json + P6.analysis.json -> tbl_pub_main / numbers.json.pub_home_cells,generated
+C-18,5.2,"Image-only shift is harmful: follow rate 0 and home success -21pp vs control",sprint/lanes/pub/reports/P5.json results.contrasts (G3-pub PARTIAL gate),verified-in-repo
+C-19,5.2,"G3-pub gate verdict: partially effective overall (EQ PARTIAL, INV NONE); criterion auto-degraded to first-hit",sprint/lanes/pub/reports/P5.json .eval.criterion + .results.gate_g3_overall,verified-in-repo
+C-20,5.2,"500-step fine-tune arms are descriptive only; not evidence",sprint/lanes/pub/reports/P5.summary.json cells *_S500 -> tbl_pub_main,generated
+C-21,5.3,"Arm-platform controlled remedy comparison (baseline vs varied-goal and EE-relative)",pending S6 -> remedy_arm.tex + ArmVerdict/ArmContrast macros,pending-S6
+C-22,5.4,"Extended evaluation on uncovered cells",pending S3b -> eval_extended.tex (P3b deferred per architect 2026-11-23),pending-S3b

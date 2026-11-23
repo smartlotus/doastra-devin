@@ -1,0 +1,59 @@
+{
+  "package": "W2a",
+  "lane": "paper",
+  "branch": "sprint/paper-w2a",
+  "question": "Produce a complete standalone English manuscript from accepted results only (W1/P5/P6 + earlier), fixing the 8 flagged errors of the W1 draft and filling in the §5 public-benchmark part, discussion, limitations and appendix.",
+  "ran": [
+    "build/pub_overlap_geometry.py: CoverageOracle grid search proving no overlap at 12/24/48/72px (max-min coverage 0.886/0.771/0.543/0.388) -> pub_overlap.json",
+    "build/build_all.py extended: tbl_platforms, tbl_pub_main (home + classes tables), tbl_baseline_arm, fig_home_gain_scatter, fig_criteria, fig_s5_curve, P6 figure reuse, display-name maps, ~20 new prose macros",
+    "manuscript/main.tex rewritten: per-platform criteria, criterion-sensitivity section, full §5 pub part, Discussion, extended Limitations, appendix pilot evidence, 4-paragraph related work, <=250-word abstract, declarations placeholders, new title"
+  ],
+  "results": {
+    "build_ok": true,
+    "pdf": {"pages": 21, "errors": 0, "undefined_references": 0},
+    "fixes": {
+      "per-platform_criteria_and_platform_table": true,
+      "units_mm_px": true,
+      "primary_criteria_plus_fallback": true,
+      "contributions_match_experiments_structure_to_future_work": true,
+      "memorized_home_bounded_to_arm_title_changed": true,
+      "seeds_only_for_trained_arms": true,
+      "no_internal_names_in_tables_or_text": true,
+      "no_gate_boilerplate": true
+    },
+    "pub_section": {
+      "method_written": true,
+      "main_tables": ["remedy_pub_home.tex", "remedy_pub_classes.tex"],
+      "figures": ["fig_home_gain_scatter.pdf", "fig_endpoint_cdf.png", "fig_eq_hold.png"],
+      "bounded_conclusion": {
+        "eq_gain_range": "0.98-1.03", "ctrl_gain_range": "0.20-0.33",
+        "endpoint_median_px": {"label_consistent": 15.57, "fine_tune_only": 82.66},
+        "eq_first_hit_pct": "15-21", "hold_share_of_first_hits_pct": 13.71,
+        "eq_home_drop_pp": 36, "inv_home_drop_pp": 21
+      }
+    },
+    "claims_csv_statuses": ["generated", "verified-in-repo", "pending-S6", "pending-S3b"],
+    "title_candidates": [
+      "Do Visuomotor Imitation Policies Follow a Moved Goal? Outcome Decomposition of Displaced-Goal Failures on Two Platforms",
+      "Follow the Goal or the Memory? A Two-Platform Diagnosis of Displaced-Goal Failures in Imitation Policies",
+      "Seeing the Moved Goal: Outcome Decomposition and the Follow-Precision Trade-off in Low-Cost Remedies"
+    ]
+  },
+  "can_say": [
+    "diagnosis holds on both platforms but failure morphologies differ (arm stale vs pub other); pub stale=0 is geometrically necessary",
+    "label-consistent shift restores measurable goal following on the public benchmark with a steep home-goal cost (follow-precision trade-off, not solved)",
+    "image-only shift is harmful; arm baseline 76-82% first-hit unsaturated"
+  ],
+  "cannot_say": [
+    "arm remedy comparison (S6 in flight, sole Pending)",
+    "extended evaluation (S3b in flight, sole Pending)",
+    "P3b/S7 deferred - no numbers anywhere in the text",
+    "reaches-but-cannot-hold mechanism is a hypothesis (no per-step trajectories)"
+  ],
+  "deviations": [
+    "pub_overlap.json committed as a generated artifact (gym_pusht not needed on clean checkouts)",
+    "S500 arms kept descriptive-only per PUB rules"
+  ],
+  "cost": {"colab_units_used": 0, "gpu_hours": 0, "cpu_only": true},
+  "next": "W2 after W2a merge + S6 + S3b; then RT1, W3"
+}

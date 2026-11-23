@@ -837,6 +837,878 @@
   "status": "pending",
   "reason": "upstream rows not yet on main"
  },
+ "platform_overlap": {
+  "arm_pct": {
+   "10": 0.5835828115818577,
+   "20": 0.21910203741704806,
+   "40": 0.0
+  },
+  "pub": {
+   "method": "max over (dx,dy,yaw) grid of min(coverage vs home goal, coverage vs displaced goal); overlap possible iff >=0.95",
+   "threshold": 0.95,
+   "tolerance_profile": {
+    "pos_px_at_threshold": 2.7,
+    "yaw_rad_at_threshold": 0.03
+   },
+   "amplitudes": {
+    "12": {
+     "max_min_coverage": 0.8857,
+     "argmax": [
+      6.0,
+      0.0,
+      0.0
+     ],
+     "overlap_possible": false
+    },
+    "24": {
+     "max_min_coverage": 0.7714,
+     "argmax": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "overlap_possible": false
+    },
+    "48": {
+     "max_min_coverage": 0.5429,
+     "argmax": [
+      24.0,
+      0.0,
+      0.0
+     ],
+     "overlap_possible": false
+    },
+    "72": {
+     "max_min_coverage": 0.3884,
+     "argmax": [
+      40.8,
+      -2.5,
+      0.2
+     ],
+     "overlap_possible": false
+    }
+   }
+  }
+ },
+ "pub_home_cells": [
+  {
+   "arm": "CTRL",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_home": 100,
+   "home_first": [
+    0.6,
+    0.59,
+    0.5
+   ],
+   "home_hold10": [
+    0.4,
+    0.41,
+    0.33
+   ],
+   "home_final": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "tracking_gain": [
+    0.204733,
+    0.330533,
+    0.332029
+   ],
+   "endpoint_p50": 82.66
+  },
+  {
+   "arm": "INV",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_home": 100,
+   "home_first": [
+    0.33,
+    0.35,
+    0.38
+   ],
+   "home_hold10": [
+    0.14,
+    0.17,
+    0.18
+   ],
+   "home_final": [
+    0.03,
+    0.04,
+    0.03
+   ],
+   "tracking_gain": [
+    -0.049517,
+    -0.044056,
+    -0.197829
+   ],
+   "endpoint_p50": 162.68
+  },
+  {
+   "arm": "EQ",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_home": 100,
+   "home_first": [
+    0.26,
+    0.19,
+    0.16
+   ],
+   "home_hold10": [
+    0.04,
+    0.04,
+    0.02
+   ],
+   "home_final": [
+    0.0,
+    0.01,
+    0.0
+   ],
+   "tracking_gain": [
+    1.001232,
+    0.976197,
+    1.027479
+   ],
+   "endpoint_p50": 15.57
+  },
+  {
+   "arm": "CTRL_S500",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_home": 100,
+   "home_first": [
+    0.64,
+    0.55,
+    0.64
+   ],
+   "home_hold10": [
+    0.47,
+    0.43,
+    0.45
+   ],
+   "home_final": [
+    0.14,
+    0.12,
+    0.16
+   ],
+   "tracking_gain": [
+    0.2563,
+    0.322365,
+    0.210323
+   ],
+   "endpoint_p50": 85.83
+  },
+  {
+   "arm": "INV_S500",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_home": 100,
+   "home_first": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "home_hold10": [
+    0.0,
+    0.01,
+    0.01
+   ],
+   "home_final": [
+    0.0,
+    0.01,
+    0.01
+   ],
+   "tracking_gain": [
+    0.367323,
+    0.356689,
+    0.486749
+   ],
+   "endpoint_p50": 123.92
+  },
+  {
+   "arm": "EQ_S500",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_home": 100,
+   "home_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "home_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "home_final": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tracking_gain": [
+    0.353639,
+    0.455401,
+    0.326071
+   ],
+   "endpoint_p50": 133.63
+  }
+ ],
+ "pub_class_cells": [
+  {
+   "arm": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.005,
+    0.0025,
+    0.0025
+   ],
+   "other_first": [
+    0.995,
+    0.9975,
+    0.9975
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "CTRL",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0025,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    0.9975,
+    1.0
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "INV",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "INV",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0025,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    0.9975,
+    1.0
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "EQ",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.17,
+    0.21,
+    0.1525
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0025,
+    0.0,
+    0.0
+   ],
+   "other_first": [
+    0.8275,
+    0.79,
+    0.8475
+   ],
+   "follow_hold10": [
+    0.0275,
+    0.03,
+    0.0175
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    0.9725,
+    0.97,
+    0.9825
+   ]
+  },
+  {
+   "arm": "EQ",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.185,
+    0.1675,
+    0.1725
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_first": [
+    0.815,
+    0.8325,
+    0.8275
+   ],
+   "follow_hold10": [
+    0.035,
+    0.015,
+    0.02
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    0.965,
+    0.985,
+    0.98
+   ]
+  },
+  {
+   "arm": "CTRL_S500",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0025,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    0.9975,
+    1.0
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0025,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    0.9975,
+    1.0
+   ]
+  },
+  {
+   "arm": "CTRL_S500",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0025
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0025,
+    0.0025,
+    0.0
+   ],
+   "other_first": [
+    0.9975,
+    0.9975,
+    0.9975
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "INV_S500",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0,
+    0.0025
+   ],
+   "other_first": [
+    1.0,
+    1.0,
+    0.9975
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "INV_S500",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0025
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    1.0,
+    0.9975
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "EQ_S500",
+   "kind": "goal",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "arm": "EQ_S500",
+   "kind": "joint",
+   "shift": 72.0,
+   "n": 400,
+   "follow_first": [
+    0.0,
+    0.0025,
+    0.0
+   ],
+   "both_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_first": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_first": [
+    1.0,
+    0.9975,
+    1.0
+   ],
+   "follow_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "both_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stale_hold10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "other_hold10": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "baseline_arm": {
+  "per_seed_first_hit": {
+   "101": 0.78,
+   "102": 0.82,
+   "103": 0.76
+  },
+  "gate_g2": {
+   "mean_success_first": 0.7867,
+   "min_success_first": 0.76,
+   "pass": true
+  },
+  "pilot_curve": {
+   "checkpoint_updates": [
+    5000,
+    10000,
+    20000,
+    40000
+   ],
+   "success_first": [
+    0.48,
+    0.54,
+    0.68,
+    0.78
+   ],
+   "success_hold10": [
+    0.34,
+    0.52,
+    0.58,
+    0.76
+   ],
+   "success_final": [
+    0.16,
+    0.44,
+    0.54,
+    0.62
+   ],
+   "n": 50,
+   "cell": "home",
+   "eval_seeds": "61000-61049",
+   "chosen_volume": 40000,
+   "choice_rule": "first volume reaching >=0.70 first-hit"
+  }
+ },
+ "pub_figures_reused": [
+  "fig_endpoint_cdf.png",
+  "fig_eq_hold.png"
+ ],
+ "fig_home_gain_scatter": true,
+ "fig_criteria": [
+  "public benchmark (fine-tune only)",
+  "arm platform (ACT, legacy)"
+ ],
+ "fig_s5_curve": {
+  "checkpoint_updates": [
+   5000,
+   10000,
+   20000,
+   40000
+  ],
+  "success_first": [
+   0.48,
+   0.54,
+   0.68,
+   0.78
+  ],
+  "success_hold10": [
+   0.34,
+   0.52,
+   0.58,
+   0.76
+  ],
+  "success_final": [
+   0.16,
+   0.44,
+   0.54,
+   0.62
+  ],
+  "n": 50,
+  "cell": "home",
+  "eval_seeds": "61000-61049",
+  "chosen_volume": 40000,
+  "choice_rule": "first volume reaching >=0.70 first-hit"
+ },
  "prior_evidence_source": "sprint/lanes/evid/reports/E3.json",
  "prior_evidence": {
   "PriorAugHome": "+9.7",
@@ -852,7 +1724,7 @@
     "fields": {
      "results.gate_g3_overall": "partially effective"
     },
-    "contrast": "INV ineffective, EQ partially effective"
+    "contrast": "image-shift ineffective, label-consistent shift partially effective"
    }
   },
   "pub": "partially effective",
@@ -880,14 +1752,40 @@
   "ArmActGoalMFortySuccHold": "2.0",
   "ArmActGoalPFortySuccFirst": "2.0",
   "ArmActGoalPFortyHomeFirst": "20.4",
+  "PubEqGainRange": "0.98--1.03",
+  "PubCtrlGainRange": "0.20--0.33",
+  "PubEqEndpointMedian": "15.6",
+  "PubCtrlEndpointMedian": "82.7",
+  "PubEqFollowFirstRange": "15.2--21.0",
+  "PubEqHomeDrop": "36.0",
+  "PubInvHomeDrop": "21.0",
+  "PubEqFollowHoldRange": "1.8--3.0",
+  "PubEqFirstHitN": "423/2400",
+  "PubEqHoldShare": "13.7",
+  "PubEqCheckDiff": "1.3765",
+  "PubEqCheckSym": "0.0",
+  "PubTrainSteps": "20{,}000",
+  "PubEvalInits": "100",
+  "PubEvalDirs": "4",
+  "PubShiftPx": "72",
+  "PubTrainSeeds": "3",
+  "PubSampling": "DDPM-100",
+  "ArmBaselineMean": "78.7",
+  "ArmBaselineMin": "76.0",
+  "ArmCurveFirstFiveK": "48.0",
+  "ArmCurveHoldFiveK": "34.0",
+  "ArmCurveFinalFiveK": "16.0",
+  "ArmCurveFirstFortyK": "78.0",
+  "ArmCurveHoldFortyK": "76.0",
+  "ArmCurveFinalFortyK": "62.0",
   "PriorAugHome": "+9.7",
   "PriorAugShift": "+2.4",
   "PriorEeRelMean": "+6.25",
   "PriorGoalVariedHome": "40.0",
   "PriorGoalVariedShift": "39.1",
   "PubVerdict": "partially effective",
-  "PubContrast": "INV ineffective, EQ partially effective",
-  "PubTradeoff": "INV does not follow and loses 21.0 points at home; EQ lifts the mean per-seed follow rate by 17.8 points but lowers home-goal success by 36.0 points.",
+  "PubContrast": "image-shift ineffective, label-consistent shift partially effective",
+  "PubTradeoff": "image-shift does not follow and loses 21.0 percentage points on the home goal; label-consistent shift lifts the mean per-seed follow rate by 17.8 percentage points but lowers home-goal success by 36.0 percentage points.",
   "ArmVerdict": "\\Pending",
   "ArmContrast": "\\Pending",
   "ArmTradeoff": "\\Pending",
