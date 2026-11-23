@@ -264,8 +264,8 @@ checkpoints --- a diffusion policy and a vector-quantised transformer
 (Table~\ref{tab:pub}). Success here is block--goal coverage $\geq 0.95$
 including orientation, a much stricter criterion than the arm platform's pose
 tolerance; we compute that the 0.95-coverage regions of the home goal and any
-displaced goal \emph{cannot} overlap at the tested amplitudes (at most $0.886$
-coverage at 12\,px), so \emph{stale} is structurally impossible on this
+displaced goal \emph{cannot} overlap at the tested amplitudes (at most
+\PubOverlapMaxCoverage\ coverage at 12\,px), so \emph{stale} is structurally impossible on this
 benchmark --- consistent with the observed zero stale count. Neither policy
 completes the task at a displaced goal:
 the diffusion policy scores \PubDiffGoalSucc\ under every criterion at 72\,px
