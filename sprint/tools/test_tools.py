@@ -126,6 +126,8 @@ class NextTests(unittest.TestCase):
         self.assertTrue(nxt.plan(everything)["done"])
         with self.assertRaises(SystemExit):
             nxt.plan(["ZZ"])
+        idle = nxt.plan(["P1", "P2", "P3", "P4", "P5", "P6"])
+        self.assertNotIn("P3b", [r["id"] for r in idle["ready"]])  # deferred until credits return
 
 
 class CoordinateTests(unittest.TestCase):
