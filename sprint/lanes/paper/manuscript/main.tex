@@ -348,7 +348,8 @@ corresponding state labels shifted together). They are evaluated under a
 $\pm\PubWideShiftImgPx$ image pixels, equivalent to $\pm\PubWideShiftEnv$
 environment units against a maximum evaluation displacement of 72 --- so the
 augmentation range far exceeds what evaluation requires; a \emph{matched-range}
-replication is in flight \Pending. On the arm platform the remedies
+replication, whose augmentation just covers the evaluation displacement, is
+reported beside it. On the arm platform the remedies
 are training variants over the baseline: goal-varied demonstrations and
 end-effector-relative actions. A fourth arm --- varying policy structure at
 equal data --- is left to future work.
@@ -391,7 +392,7 @@ are drawn uniformly from $\pm\PubWideShiftImgPx$ image pixels per axis on the
 a matched-range replication ($\pm\PubMatchedShiftImgPx$ image pixels,
 $\approx\pm\PubMatchedShiftEnv$ units, just covering the 72-unit evaluation
 displacement) is evaluated in the same protocol and reported beside the
-wide-range arms in Table~\ref{tab:pubmatched} \Pending. Label consistency
+wide-range arms in Table~\ref{tab:pubmatched}. Label consistency
 was verified by a paired
 rendering check (mean absolute pixel difference \PubEqCheckDiff\ between
 shifted-image renders and re-simulated states; per-step symmetry residual
@@ -467,19 +468,56 @@ for completeness only --- they are far too short to interpret.
   \label{fig:eqhold}
 \end{figure}
 
+\paragraph{Matched-range replication} Table~\ref{tab:pubmatched} reports the
+replication beside the wide-range arms. Under the matched-range schedule,
+label-consistent shift reaches the displaced goal in \PubEqMGoalFirstMean\%
+of rollouts under first-hit (per-seed range \PubEqMGoalFirstRng\%) with
+tracking gain \PubEqMGainMean, while undisplaced-goal first-hit success is
+essentially unchanged (\PubEqMHomeFirstMean\% vs.\ \PubCtrlMHomeFirstMean\%
+for the control); the gate scores this replication \emph{\PubMatchedVerdict}.
+The residual cost moves from reaching to holding: hold-10 success drops to
+\PubEqMHomeHoldMean\% at home (control \PubCtrlMHomeHoldMean\%) and only
+\PubEqMGoalHoldMean\% of displaced-goal rollouts hold for ten steps.
+Image-shift is inert at this range --- tracking gain \PubInvMGainMean\ and
+home hold-10 \PubInvMHomeHoldMean\% against \PubCtrlMHomeHoldMean\% for the
+control --- neither teaching following nor corrupting home behaviour.
+
 \paragraph{Interpretation} The pattern --- reaching the goal often but holding
 it rarely --- is consistent with a policy that has learned to \emph{approach}
 the displaced goal but still executes the memorised settling motion near it;
 we record this as a hypothesis, since per-step trajectories were not retained.
-Under the stricter coverage criterion, no arm reaches the displaced goal at a
-usable rate. All of the above holds for the wide-range schedule; whether
-matched-range shifts recover following at lower home cost is the open
-question the matched-range replication addresses \Pending.
+Under the stricter coverage criterion, no wide-range arm reaches the displaced
+goal at a usable rate. The matched-range replication answers the open
+question the wide range left: when the augmentation range is matched to the
+evaluation displacement, goal following recovers at almost no first-hit cost
+at home, and what remains of the follow--precision trade-off is a holding
+deficit rather than a failure to reach.
 
 \subsection{Extended evaluation}
-Extended evaluation on additional conditions is in flight and reported
+Table~\ref{tab:exteval} extends the public-benchmark evaluation of the
+public checkpoint to smaller displacement amplitudes and to object
+shifts. Object displacement barely affects it: first-hit success stays
+within \PubObjFirstRng\% across $\pm 12$--$72$\,px, so the policy tolerates
+substantial visual change in the scene. Goal displacement is different in
+degree, not in kind: the endpoint does track small goal shifts --- the
+tracking gain is \PubGoalGainTwelve\ at 12\,px, \PubGoalGainTwentyFour\ at
+24\,px and \PubGoalGainFortyEight\ at 48\,px --- yet completion collapses
+(\PubGoalFirstTwelve\% first-hit at 12\,px, nil at 48\,px), and joint shifts
+behave alike (\PubJointFirstTwelve\% at 12\,px). The policy is therefore not
+blind to the goal: it partially tracks small goal displacements but cannot
+finish the task there, and even the tracking dies well inside the evaluation
+range. The corresponding arm-platform evaluation is in flight and reported
 separately \Pending.
-% S3b rows (P3b deferred per architect 2026-11-23).
+% S3b rows pending; P3b rows landed 2026-11-25.
+
+\begin{table}[t]\centering\small
+\caption{Extended evaluation of the public checkpoint: outcome decomposition
+  (hold-10) by condition and displacement amplitude in environment pixels;
+  \emph{object} shifts move the block--target layout while the goal stays at
+  home, \emph{goal} and \emph{joint} shifts move the goal.}
+\label{tab:exteval}
+\input{tables/eval_extended}
+\end{table}
 
 \section{Discussion}
 \paragraph{Why image-only shift hurts under the wide-range schedule}
@@ -488,10 +526,15 @@ relabelling states teaches the policy that displaced scenes map to undisplaced
 actions --- the exact memorised-goal coupling we set out to break. Under the
 wide-range schedule its following rate drops below the control while its home
 success collapses (\PubInvHomeDrop\,pp), consistent with a corrupted
-observation--label mapping rather than a useful augmentation. The wide range
-also means most augmented samples show a nearly empty frame, which may
-compound the harm; the matched-range replication separates these two
-mechanisms \Pending.
+observation--label mapping rather than a useful augmentation. The
+matched-range replication separates the two mechanisms this confounds. At
+the matched range, where augmented frames still show the scene, image-shift
+becomes inert --- it no longer harms home behaviour, but it teaches no
+following either. The wide-range harm therefore comes from the large
+magnitude of inconsistent shifts, not from inconsistency as such: extreme
+translations pair nearly empty frames with centred labels and overwrite the
+home-goal association, while evaluation-scale inconsistencies are simply
+too small to teach a goal-ignoring policy anything new.
 
 \paragraph{Why the two platforms fail differently} On the arm platform the
 dominant displaced failure is \emph{stale} --- the task is visibly completed at

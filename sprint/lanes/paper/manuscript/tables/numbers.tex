@@ -49,6 +49,22 @@
 \newcommand{\PubMatchedShiftImgPx}{14}
 \newcommand{\PubMatchedShiftEnv}{74.7}
 \newcommand{\PubStaleFtRange}{0.1--0.3}
+\newcommand{\PubEqMGoalFirstMean}{35.3}
+\newcommand{\PubEqMGoalFirstRng}{33.5--36.5}
+\newcommand{\PubEqMGoalHoldMean}{16.6}
+\newcommand{\PubEqMGoalHoldRng}{15.5--17.2}
+\newcommand{\PubEqMHomeFirstMean}{57.7}
+\newcommand{\PubEqMHomeFirstRng}{54.0--61.0}
+\newcommand{\PubEqMHomeHoldMean}{26.7}
+\newcommand{\PubEqMHomeHoldRng}{24.0--31.0}
+\newcommand{\PubCtrlMHomeFirstMean}{58.7}
+\newcommand{\PubCtrlMHomeFirstRng}{51.0--63.0}
+\newcommand{\PubCtrlMHomeHoldMean}{40.3}
+\newcommand{\PubCtrlMHomeHoldRng}{33.0--46.0}
+\newcommand{\PubInvMHomeHoldMean}{43.3}
+\newcommand{\PubInvMHomeHoldRng}{36.0--49.0}
+\newcommand{\PubEqMGainMean}{0.92}
+\newcommand{\PubInvMGainMean}{-0.01}
 \newcommand{\ArmBaselineMean}{78.7}
 \newcommand{\ArmBaselineMin}{76.0}
 \newcommand{\ArmCurveFirstFiveK}{48.0}
@@ -62,13 +78,20 @@
 \newcommand{\PriorEeRelMean}{+6.25}
 \newcommand{\PriorGoalVariedHome}{40.0}
 \newcommand{\PriorGoalVariedShift}{39.1}
+\newcommand{\PubObjFirstRng}{58.0--67.8}
+\newcommand{\PubGoalFirstTwelve}{7.8}
+\newcommand{\PubGoalFirstTwentyFour}{4.0}
+\newcommand{\PubJointFirstTwelve}{9.8}
+\newcommand{\PubGoalGainTwelve}{0.79}
+\newcommand{\PubGoalGainTwentyFour}{0.60}
+\newcommand{\PubGoalGainFortyEight}{0.27}
 \newcommand{\PubVerdict}{partially effective}
 \newcommand{\PubContrast}{image-shift ineffective, label-consistent shift partially effective}
 \newcommand{\PubTradeoff}{image-shift does not follow and loses 21.0 percentage points on the home goal; label-consistent shift lifts the mean per-seed follow rate by 17.8 percentage points but lowers home-goal success by 36.0 percentage points.}
 \newcommand{\ArmVerdict}{\Pending}
 \newcommand{\ArmContrast}{\Pending}
 \newcommand{\ArmTradeoff}{\Pending}
-\newcommand{\PubMatchedVerdict}{\Pending}
-\newcommand{\PubMatchedContrast}{\Pending}
-\newcommand{\PubMatchedTradeoff}{\Pending}
-\newcommand{\RemedyVerdict}{The countermeasures do not remove the failure: on the public benchmark under the wide-range shift schedule they expose a follow--precision trade-off (\emph{partially effective}); the arm-platform comparison is still pending and reported separately.}
+\newcommand{\PubMatchedVerdict}{effective}
+\newcommand{\PubMatchedContrast}{label-consistent shift effective, image-shift ineffective}
+\newcommand{\PubMatchedTradeoff}{label-consistent shift lifts the mean per-seed follow rate by 35.3 percentage points while home-goal success is preserved; image-shift neither follows the displaced goal nor harms the home goal.}
+\newcommand{\RemedyVerdict}{The countermeasures do not remove the failure: on the public benchmark under the wide-range shift schedule they expose a follow--precision trade-off (\emph{partially effective}); the arm-platform comparison is still pending and reported separately. Under the matched-range schedule the replication is \emph{effective}.}

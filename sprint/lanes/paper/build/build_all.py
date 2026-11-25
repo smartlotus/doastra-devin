@@ -468,12 +468,14 @@ def _verdicts(obj, prefix=""):
     if isinstance(obj, dict):
         for k, v in obj.items():
             key = f"{prefix}.{k}" if prefix else str(k)
-            if isinstance(v, str) and re.search(r"verdict|gate|g[23]",
-                                                str(k), re.I):
-                w = VERDICT_WORDS.get(v.strip().lower())
-                if w:
-                    yield key, w
-                    continue
+            if re.search(r"verdict|gate|g[23]", str(k), re.I):
+                val = v if isinstance(v, str) else (
+                    v.get("overall") if isinstance(v, dict) else None)
+                if isinstance(val, str):
+                    w = VERDICT_WORDS.get(val.strip().lower())
+                    if w:
+                        yield key, w
+                        continue
             yield from _verdicts(v, key)
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
@@ -491,7 +493,17 @@ def _contrast_text(data):
         if w and arm:
             by_kind.setdefault(c.get("kind"), []).append((disp_arm(arm), w))
     rows = by_kind.get("goal") or next(iter(by_kind.values()), [])
-    return ", ".join(f"{a} {w}" for a, w in rows) if rows else None
+    if rows:
+        return ", ".join(f"{a} {w}" for a, w in rows)
+    kr = data.get("key_results") or {}
+    g3 = kr.get("g3_goal_first") or {}
+    w_eq = VERDICT_WORDS.get(str(g3.get("overall", "")).strip().lower())
+    if w_eq and "inv14_follow_zero" in kr:
+        parts = [("label-consistent shift", w_eq)]
+        if kr.get("inv14_follow_zero"):
+            parts.append(("image-shift", "ineffective"))
+        return ", ".join(f"{a} {w}" for a, w in parts)
+    return None
 
 
 def verdict_macros(numbers):
@@ -579,7 +591,23 @@ def _tradeoff_text(data, tag):
                 s += (f" but lowers home-goal success by {pct(-hd)} "
                       f"percentage points")
             parts.append(s)
-    return "; ".join(parts) + "." if parts else None
+    if parts:
+        return "; ".join(parts) + "."
+    kr = data.get("key_results") or {}
+    g3 = kr.get("g3_goal_first") or {}
+    fd, hd = g3.get("mean_follow_diff"), g3.get("home_diff")
+    if fd is None:
+        return None
+    s = (f"label-consistent shift lifts the mean per-seed follow rate by "
+         f"{pct(fd)} percentage points")
+    if hd is not None and abs(hd) < 0.02:
+        s += " while home-goal success is preserved"
+    elif hd:
+        s += f" but lowers home-goal success by {pct(-hd)} percentage points"
+    if kr.get("inv14_follow_zero"):
+        s += "; image-shift neither follows the displaced goal nor harms " \
+             "the home goal"
+    return s + "."
 
 
 def remedy_keyfn(r):
@@ -641,6 +669,36 @@ S5_REPORT = ROOT / "sprint/lanes/arm/reports/S5.json"
 PUB_OVERLAP = PACK_DIR / "pub_overlap.json" if (PACK_DIR := Path(__file__).parent) else None
 PUB_FIG_DIR = ROOT / "sprint/lanes/pub/reports"
 P7_SUMMARY = ROOT / "sprint/lanes/pub/reports/P7.summary.json"
+P3B_REPORT = ROOT / "sprint/lanes/pub/reports/P3b.json"
+
+
+def p3b_macros(numbers):
+    """P3b extended-evaluation prose macros from the report's key_results."""
+    if not P3B_REPORT.exists():
+        return []
+    kr = json.loads(P3B_REPORT.read_text()).get("key_results", {})
+    obj = kr.get("object_first_by_shift", {})
+    gl = kr.get("goal_first_by_shift", {})
+    jt = kr.get("joint_first_by_shift", {})
+    gn = {g["shift"]: g["tracking_gain"]
+          for g in kr.get("diffusion_goal_gain", [])}
+    out = []
+    if obj:
+        vals = sorted(obj.values())
+        out.append(("PubObjFirstRng",
+                    f"{pct(vals[0])}--{pct(vals[-1])}"))
+    for name, src, shift in (
+            ("PubGoalFirstTwelve", gl, "12.0"),
+            ("PubGoalFirstTwentyFour", gl, "24.0"),
+            ("PubJointFirstTwelve", jt, "12.0")):
+        if shift in src:
+            out.append((name, pct(src[shift])))
+    for name, shift in (("PubGoalGainTwelve", 12.0),
+                        ("PubGoalGainTwentyFour", 24.0),
+                        ("PubGoalGainFortyEight", 48.0)):
+        if shift in gn:
+            out.append((name, f"{gn[shift]:.2f}"))
+    return out
 
 
 def mean_rng(vals, nd=2):
@@ -907,6 +965,7 @@ def tbl_pub_matched(numbers, macros):
     numbers["pub_matched_cells"] = []
     base = {"EQ14": "label-consistent shift",
             "INV14": "image-shift"}
+    cap = {}
     for sched, cells, gains, arm_order in groups:
         arms = [a for a in arm_order if any(c["arm"] == a for c in cells)]
         if not arms:
@@ -928,6 +987,12 @@ def tbl_pub_matched(numbers, macros):
             gn = [g["tracking_gain"] for g in gains
                   if g.get("arm") == arm and g.get("kind") == "goal"]
             name = base.get(arm, disp_arm(arm))
+            vals = {"hf": rate('home', 0.0, 'success_first'),
+                    "hh": rate('home', 0.0, 'success_hold10'),
+                    "gn": gn,
+                    "gf": rate('goal', 72.0, 'success_first'),
+                    "gh": rate('goal', 72.0, 'success_hold10')}
+            cap[(sched, arm)] = vals
             lines.append(
                 f"{sched} & {name} & {mean_rng(rate('home', 0.0, 'success_first'))} & "
                 f"{mean_rng(rate('home', 0.0, 'success_hold10'))} & "
@@ -939,6 +1004,32 @@ def tbl_pub_matched(numbers, macros):
                 {"schedule": sched, "arm": arm, "seeds": ss})
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     write("remedy_pub_matched.tex", "\n".join(lines))
+
+    def mv(arm, what):
+        v = [x for x in cap.get(("matched", arm), {}).get(what, [])
+             if x is not None]
+        return (sum(v) / len(v), min(v), max(v)) if v else None
+
+    def emit(name, arm, what, nd=1):
+        r = mv(arm, what)
+        if r:
+            macros.append((name + "Mean", f"{100 * r[0]:.{nd}f}"))
+            macros.append((name + "Rng",
+                           f"{100 * r[1]:.{nd}f}--{100 * r[2]:.{nd}f}"))
+
+    emit("PubEqMGoalFirst", "EQ14", "gf")
+    emit("PubEqMGoalHold", "EQ14", "gh")
+    emit("PubEqMHomeFirst", "EQ14", "hf")
+    emit("PubEqMHomeHold", "EQ14", "hh")
+    emit("PubCtrlMHomeFirst", "CTRL", "hf")
+    emit("PubCtrlMHomeHold", "CTRL", "hh")
+    emit("PubInvMHomeHold", "INV14", "hh")
+    r = mv("EQ14", "gn")
+    if r:
+        macros.append(("PubEqMGainMean", f"{r[0]:.2f}"))
+    r = mv("INV14", "gn")
+    if r:
+        macros.append(("PubInvMGainMean", f"{r[0]:.2f}"))
 
 
 def tbl_baseline_arm(numbers, macros):
@@ -1256,6 +1347,7 @@ def main():
     fig_s5_curve(numbers)
 
     extra_macros += prior_macros(numbers)
+    extra_macros += p3b_macros(numbers)
     extra_macros += verdict_macros(numbers)
     tbl_numbers_tex(rows, numbers, extra_macros)
     figs(rows, numbers)
