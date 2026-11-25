@@ -1,0 +1,46 @@
+{
+ "package": "P7",
+ "rows": {
+  "files": 81,
+  "episodes": 8100,
+  "seeds_per_cell": 100
+ },
+ "key_results": {
+  "g3_goal_first": {
+   "overall": "EFFECTIVE",
+   "mean_follow_diff": 0.3533,
+   "home_diff": -0.01
+  },
+  "g3_joint_first": {
+   "overall": "EFFECTIVE",
+   "mean_follow_diff": 0.3833,
+   "home_diff": -0.01
+  },
+  "eq14_goal_first_by_seed": [
+   0.335,
+   0.36,
+   0.365
+  ],
+  "eq14_joint_first_by_seed": [
+   0.407,
+   0.388,
+   0.357
+  ],
+  "home_preserved": true,
+  "inv14_follow_zero": true,
+  "p5_comparison": "P5 EQ first 0.15-0.21 with home collapse 0.16-0.26; P7 EQ14 first 0.34-0.41 with home intact 0.54-0.61"
+ },
+ "cost": {
+  "amd_gpu_hours": 8.5,
+  "kaggle_gpu_hours": 19.3,
+  "vultr_usd": 0.0,
+  "colab_units_used": 0.0
+ },
+ "deviations": [
+  "platform migrated Colab/Vultr -> Kaggle + AMD MI300X (coordinator rulings)",
+  "EQ14_1 retrained fresh on AMD after reaching ckpt_10000 on Kaggle (wall-clock optimization)",
+  "Drive token 1h expiry caused 401 upload failures in early kernels; fixed by per-upload refresh",
+  "eval payload missed run_p3.py (chain2 false completion); fixed and rerun",
+  "rows_up2 background uploader inert on AMD; rows+traj bulk-uploaded synchronously"
+ ]
+}
