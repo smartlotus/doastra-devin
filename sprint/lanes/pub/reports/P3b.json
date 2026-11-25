@@ -1,0 +1,66 @@
+{
+ "package": "P3b",
+ "rows": {
+  "files": 40,
+  "episodes": 4000,
+  "seeds_per_cell": 100
+ },
+ "key_results": {
+  "object_first_by_shift": {
+   "12.0": 0.63,
+   "24.0": 0.6775,
+   "48.0": 0.64,
+   "72.0": 0.58
+  },
+  "goal_first_by_shift": {
+   "12.0": 0.0775,
+   "24.0": 0.04,
+   "48.0": 0.0
+  },
+  "joint_first_by_shift": {
+   "12.0": 0.0975,
+   "24.0": 0.0125,
+   "48.0": 0.005
+  },
+  "diffusion_goal_gain": [
+   {
+    "shift": 12.0,
+    "n": 400,
+    "tracking_gain": 0.7932,
+    "ci95": [
+     0.5801,
+     1.0113
+    ]
+   },
+   {
+    "shift": 24.0,
+    "n": 400,
+    "tracking_gain": 0.5987,
+    "ci95": [
+     0.4384,
+     0.7723
+    ]
+   },
+   {
+    "shift": 48.0,
+    "n": 400,
+    "tracking_gain": 0.269,
+    "ci95": [
+     0.1202,
+     0.4163
+    ]
+   }
+  ]
+ },
+ "cost": {
+  "kaggle_gpu_hours": 9.7,
+  "vultr_usd": 0.0,
+  "colab_cu": 0.0,
+  "colab_units_used": 0.0
+ },
+ "deviations": [
+  "executed on Kaggle batch kernels instead of Colab (coordinator ruling during Vultr verification block)",
+  "v1 kernel lost ~5h eval compute to Drive token expiry (401); fixed by per-upload token refresh, resumed from c00-c10",
+  "duplicate row uploads in Drive deduped by name (earliest copy kept)"
+ ]
+}
