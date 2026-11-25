@@ -833,10 +833,128 @@
    "other": 1199
   }
  ],
- "extended_eval_cells": {
-  "status": "pending",
-  "reason": "upstream rows not yet on main"
- },
+ "extended_eval_cells": [
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "object",
+   "shift": 12,
+   "n": 400,
+   "success_hold10": 0.45,
+   "follow": 180,
+   "both": 0,
+   "stale": 0,
+   "other": 220
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "object",
+   "shift": 24,
+   "n": 400,
+   "success_hold10": 0.505,
+   "follow": 202,
+   "both": 0,
+   "stale": 0,
+   "other": 198
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "object",
+   "shift": 48,
+   "n": 400,
+   "success_hold10": 0.4475,
+   "follow": 179,
+   "both": 0,
+   "stale": 0,
+   "other": 221
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "object",
+   "shift": 72,
+   "n": 400,
+   "success_hold10": 0.45,
+   "follow": 180,
+   "both": 0,
+   "stale": 0,
+   "other": 220
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 12,
+   "n": 400,
+   "success_hold10": 0.02,
+   "follow": 8,
+   "both": 0,
+   "stale": 9,
+   "other": 383
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 24,
+   "n": 400,
+   "success_hold10": 0.005,
+   "follow": 2,
+   "both": 0,
+   "stale": 0,
+   "other": 398
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "goal",
+   "shift": 48,
+   "n": 400,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 0,
+   "other": 400
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 12,
+   "n": 400,
+   "success_hold10": 0.045,
+   "follow": 18,
+   "both": 0,
+   "stale": 3,
+   "other": 379
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 24,
+   "n": 400,
+   "success_hold10": 0.0,
+   "follow": 0,
+   "both": 0,
+   "stale": 0,
+   "other": 400
+  },
+  {
+   "arm": "PUBLIC",
+   "policy": "diffusion_pusht",
+   "kind": "joint",
+   "shift": 48,
+   "n": 400,
+   "success_hold10": 0.0025,
+   "follow": 1,
+   "both": 0,
+   "stale": 1,
+   "other": 398
+  }
+ ],
  "platform_overlap": {
   "arm_pct": {
    "10": 0.5835828115818577,
