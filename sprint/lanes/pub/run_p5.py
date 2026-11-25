@@ -45,6 +45,8 @@ def main():
     p.add_argument("--out_dir", default=".")
     p.add_argument("--episodes", type=int, default=0)
     p.add_argument("--conditions", type=int, default=0)
+    p.add_argument("--traj_dir", default=None)
+    p.add_argument("--package", default="P5")
     a = p.parse_args()
 
     seeds = json.loads(Path(a.seeds_file).read_text())
@@ -63,16 +65,19 @@ def main():
         conds = CELLS[: a.conditions] if a.conditions else CELLS
         for ix, cond in enumerate(conds):
             f = (out_dir / "rows"
-                 / f"P5.diffusion_pusht.{arm}.s{seed}.c{ix:02d}."
+                 / f"{a.package}.diffusion_pusht.{arm}.s{seed}.c{ix:02d}."
                    f"{cond['label']}.jsonl.gz")
             if f.exists():
                 print(f"skip {f.name} (exists)", flush=True)
                 continue
             t_c = time.time()
+            traj = (str(Path(a.traj_dir) /
+                        f"P7.{arm}.s{seed}.c{ix:02d}.{cond['label']}.npz")
+                    if a.traj_dir else None)
             recs = run("lerobot/diffusion_pusht", seeds, cond["kind"],
                        np.asarray(cond["delta"]), a.batch_size, a.device,
-                       None, None, a.platform, a.git_sha,
-                       f"p5-{name}-c{ix:02d}", arm, seed, policy=policy)
+                       None, traj, a.platform, a.git_sha,
+                       f"{a.package.lower()}-{name}-c{ix:02d}", arm, seed, policy=policy)
             with gzip.open(f, "wt") as fh:
                 for r in recs:
                     fh.write(json.dumps(r) + "\n")
