@@ -135,6 +135,7 @@ tolerance regions overlap, so the geometry of the criterion must be reported
 with the numbers.
 
 \section{Problem Setup}
+\label{sec:setup}
 \subsection{Task and platforms}
 We study planar pushing tasks on two platforms: a MuJoCo-based push task with
 a low-cost arm platform, and the public PushT
@@ -360,9 +361,7 @@ the task. Table~\ref{tab:baseline} gives the undisplaced-goal performance of the
 baseline recipe --- ACT with absolute end-effector actions trained on home-goal
 demonstrations --- over three training seeds after 40\,k updates;
 Figure~\ref{fig:s5curve} shows that performance still improves at that budget,
-so 40\,k is not saturated. \emph{The controlled remedy comparison on the arm
-platform is in flight and reported separately} \Pending.
-% S6 rows land under sprint/lanes/arm/; build_all.py emits remedy_arm.tex.
+so 40\,k is not saturated.
 
 \begin{table}[t]\centering\small
 \caption{Arm-platform baseline (ACT, absolute actions, home-goal
@@ -379,6 +378,45 @@ platform is in flight and reported separately} \Pending.
     success under the three criteria vs.\ training updates.}
   \label{fig:s5curve}
 \end{figure}
+
+\subsection{Arm-platform remedies}
+\paragraph{Method} Three training variants at equal budget (40\,k updates,
+three seeds each) share the recipe of Section~\ref{sec:remedies}: the
+\emph{control} trains on home-goal demonstrations with absolute end-effector
+actions; the \emph{varied-goal} arm randomises demonstration goal poses so
+that no single pose can be memorised; the \emph{relative-action} arm instead
+relabels actions end-effector-relative while keeping home-goal
+demonstrations. Evaluation repeats the displacement and outcome protocol of
+Section~\ref{sec:setup} with paired initialisations.
+
+\paragraph{Results} Table~\ref{tab:remedyarm} gives the outcome decomposition.
+The varied-goal arm restores goal following at a precision cost: under
+hold-10 it reaches and holds the displaced goal in \ArmDivGoalFortyFollowMean\% of
+$\pm 40$\,mm goal-shifted rollouts against \ArmHomeGoalFortyFollowMean\% for
+the control (\ArmDivFollowGain\,pp per-seed mean difference), while
+undisplaced-goal success drops from \ArmHomeHomeHoldMean\% to
+\ArmDivHomeHoldMean\% (\ArmDivHomeDrop\,pp). The gate scores the comparison
+\emph{\ArmVerdict}: following returns, but the home cost exceeds the
+threshold for an unqualified remedy. The mechanism evidence is direct. In
+the control, \ArmHomeGoalFortyStaleMean\% of $\pm 40$\,mm goal-shifted
+rollouts end with the task completed at the memorised home pose
+(\emph{stale}) --- the policy literally pushes the block back to where the
+goal used to be --- while the varied-goal arm cuts this to
+\ArmDivGoalFortyStaleMean\%. The control is not visually fragile: when the
+block layout moves but the goal stays home it still succeeds
+\ArmHomeObjFortyMean\%, so its failure under goal shifts is goal-specific
+memory, not scene-change intolerance. The relative-action arm fails even on
+the undisplaced goal (\ArmRelHomeHoldMean\% at home): the relabelling breaks
+the recipe itself, so it cannot be read as remedy evidence, and we do not
+separate the causes here.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Arm-platform remedy comparison: per-condition outcome decomposition
+  under hold-10 (pooled over training seeds; \emph{stale} completes the task
+  at the memorised home pose).}
+\label{tab:remedyarm}
+\input{tables/remedy_arm}
+\end{table}
 
 \subsection{Public-benchmark remedies, wide-range}
 \paragraph{Method} Starting from the public diffusion-policy checkpoint, each
@@ -591,7 +629,13 @@ first-hit metric hides this wherever tolerance regions do overlap. On the
 public benchmark, under the wide-range shift schedule, label-consistent
 shifts restore partial goal following at a steep home-goal cost --- a
 follow--precision trade-off, not a solution; image-only shifts are harmful.
-The arm-platform remedy comparison is in flight \Pending.
+On the arm platform the same trade-off appears in a different currency:
+varied-goal demonstrations restore goal following and largely eliminate the
+memorised-pose completion, but cost a quarter of undisplaced-goal success ---
+while re-expressing actions end-effector-relative breaks the recipe outright.
+Matched to the evaluation range, however, label-consistent shifts on the
+public benchmark follow the goal with undisplaced first-hit success
+preserved; what remains is a holding deficit.
 
 \section*{Declarations}
 \textbf{Conflict of interest:} [DECLARED AT SUBMISSION]

@@ -670,6 +670,61 @@ PUB_OVERLAP = PACK_DIR / "pub_overlap.json" if (PACK_DIR := Path(__file__).paren
 PUB_FIG_DIR = ROOT / "sprint/lanes/pub/reports"
 P7_SUMMARY = ROOT / "sprint/lanes/pub/reports/P7.summary.json"
 P3B_REPORT = ROOT / "sprint/lanes/pub/reports/P3b.json"
+S6_SUMMARY = ROOT / "sprint/lanes/arm/reports/S6.summary.json"
+
+
+def s6_macros(numbers):
+    """S6 arm-remedy prose macros: per-seed mean/range of key cells."""
+    if not S6_SUMMARY.exists():
+        return []
+    cells = json.loads(S6_SUMMARY.read_text()).get("cells", [])
+
+    def vals(arm, kind, shift, field):
+        return [c[field] / c["n"] for c in cells
+                if c.get("arm") == arm and c.get("kind") == kind
+                and abs((c.get("shift") or 0.0) - shift) < 1e-9
+                and c.get(field) is not None and c.get("n")]
+
+    def succ(arm, kind, shift, crit):
+        f, b = vals(arm, kind, shift, f"follow_{crit}"), \
+               vals(arm, kind, shift, f"both_{crit}")
+        return [a + bb for a, bb in zip(f, b)] if f and len(f) == len(b) \
+            else []
+
+    out = []
+
+    def emit(name, v):
+        if v:
+            m = sum(v) / len(v)
+            out.append((name + "Mean", pct(m)))
+            out.append((name + "Rng", f"{pct(min(v))}--{pct(max(v))}"))
+
+    emit("ArmHomeHomeHold", succ("ACT-ABS-HOME", "home", 0.0, "hold10"))
+    emit("ArmDivHomeHold", succ("ACT-ABS-DIV", "home", 0.0, "hold10"))
+    emit("ArmRelHomeHold", succ("ACT-REL-HOME", "home", 0.0, "hold10"))
+    emit("ArmHomeGoalFortyFollow",
+         vals("ACT-ABS-HOME", "goal", 0.04, "follow_hold10"))
+    emit("ArmDivGoalFortyFollow",
+         vals("ACT-ABS-DIV", "goal", 0.04, "follow_hold10"))
+    emit("ArmHomeGoalFortyStale",
+         vals("ACT-ABS-HOME", "goal", 0.04, "stale_hold10"))
+    emit("ArmDivGoalFortyStale",
+         vals("ACT-ABS-DIV", "goal", 0.04, "stale_hold10"))
+    emit("ArmHomeGoalTwentyStale",
+         vals("ACT-ABS-HOME", "goal", 0.02, "stale_hold10"))
+    emit("ArmDivObjForty", succ("ACT-ABS-DIV", "object", 0.04, "hold10"))
+    emit("ArmHomeObjForty", succ("ACT-ABS-HOME", "object", 0.04, "hold10"))
+    hv, dv = succ("ACT-ABS-HOME", "home", 0.0, "hold10"), \
+             succ("ACT-ABS-DIV", "home", 0.0, "hold10")
+    if hv and dv:
+        out.append(("ArmDivHomeDrop",
+                    pct(sum(hv) / len(hv) - sum(dv) / len(dv))))
+    hf, df = vals("ACT-ABS-HOME", "goal", 0.04, "follow_hold10"), \
+             vals("ACT-ABS-DIV", "goal", 0.04, "follow_hold10")
+    if hf and df:
+        out.append(("ArmDivFollowGain",
+                    pct(sum(df) / len(df) - sum(hf) / len(hf))))
+    return out
 
 
 def p3b_macros(numbers):
@@ -1348,6 +1403,7 @@ def main():
 
     extra_macros += prior_macros(numbers)
     extra_macros += p3b_macros(numbers)
+    extra_macros += s6_macros(numbers)
     extra_macros += verdict_macros(numbers)
     tbl_numbers_tex(rows, numbers, extra_macros)
     figs(rows, numbers)

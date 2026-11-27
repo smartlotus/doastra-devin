@@ -19,7 +19,7 @@ C-17,5.2,"Label-consistent shift restores goal following on public benchmark: ga
 C-18,5.2,"Image-only shift is harmful: follow rate 0 and home success -21pp vs control",sprint/lanes/pub/reports/P5.json results.contrasts (G3-pub PARTIAL gate),verified-in-repo
 C-19,5.2,"G3-pub gate verdict: partially effective overall (EQ PARTIAL, INV NONE); criterion auto-degraded to first-hit",sprint/lanes/pub/reports/P5.json .eval.criterion + .results.gate_g3_overall,verified-in-repo
 C-20,5.2,"500-step fine-tune arms are descriptive only; not evidence",sprint/lanes/pub/reports/P5.summary.json cells *_S500 -> tbl_pub_main,generated
-C-21,5.3,"Arm-platform controlled remedy comparison (baseline vs varied-goal and EE-relative)",pending S6 -> remedy_arm.tex + ArmVerdict/ArmContrast macros,pending-S6
+C-21,5.2,"Arm remedies: varied-goal restores following (+25.1pp hold-10 at +/-40mm) at -24pp home cost; stale completion drops 56.8->6.5%%; EE-relative breaks recipe; gate partial",sprint/lanes/arm/reports/S6.summary.json cells + S6.json gate_G3 -> remedy_arm.tex + s6_macros,generated
 C-22,5.4,"Extended evaluation on uncovered cells",pending S3b -> eval_extended.tex (P3b deferred per architect 2026-11-23),pending-S3b
 C-23,5.2,"P5 arms are the wide-range condition (shifts +/-72 image px ~ +/-384 env units); the follow-precision trade-off claim is scoped to wide-range only",sprint/WORKORDERS.md 2026-11-23 (architect: P4 shift-range mismatch review),verified-in-repo
 C-24,5.2,"Matched-range remedy replication (shifts +/-14 image px ~ +/-74.7 env units) reported side-by-side with wide-range",sprint/lanes/pub/reports/P7.summary.json -> build_all.py tbl_pub_matched + revised image-only interpretation,generated
