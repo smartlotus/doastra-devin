@@ -5,7 +5,9 @@ applies the pre-processor exactly once per micro-batch. Checkpoints land at
 <run>/checkpoints/step_NNNNNN in lerobot save_pretrained format.
 
 Env: S5_UPDATES, S5_SEED, S5_CKPT_EVERY, S5_BUNDLE (bundle.json),
-     S5_RUNDIR (under PROJ), S5_NAME.
+     S5_RUNDIR (under PROJ), S5_NAME,
+     S5_ARM ("abs" default; "rel" builds the EE-relative stats twin bundle
+             and trains through build_model_ee_rel from ee_reference_rc0).
 Args: PROJ_ROOT CONTRACT_DIR
 """
 import json, os, sys, time
@@ -40,9 +42,28 @@ c["updates"] = int(os.environ.get("S5_UPDATES", "5000"))
 c["seed"] = int(os.environ.get("S5_SEED", "101"))
 c["checkpoint_every"] = int(os.environ.get("S5_CKPT_EVERY", "5000"))
 
+build_model = None
+if os.environ.get("S5_ARM") == "rel":
+    # EE-relative arm: deterministic stats twin of the scoped bundle + contract's
+    # injectable build_model wrapping the standard pre in EeRelativePre.
+    sys.path.insert(0, str(PROJ))
+    from research.generalization.ee_reference_rc0 import (
+        EeFK, EeRelativePre, build_ee_relative_bundle)
+    from spatial.core import source_files
+    from spatial.student_train import make_student
+    fk = EeFK(source_files()["xml"])
+    rel = BUNDLE.parent.parent / f"{BUNDLE.parent.name}_rel" / "bundle.json"
+    if not rel.exists():
+        build_ee_relative_bundle(BUNDLE, rel, fk)
+    BUNDLE = rel
+
+    def build_model(stats, c):
+        policy, pre, post, optimizer, scheduler = make_student(stats, c)
+        return policy, EeRelativePre(pre, fk), post, optimizer, scheduler
+
 data = json.loads(BUNDLE.read_text())
 t0 = time.time()
-result = train(RUN, BUNDLE, data["train_ids"], c)
+result = train(RUN, BUNDLE, data["train_ids"], c, build_model=build_model)
 print(json.dumps({"S5_TRAIN_DONE": True, "updates": c["updates"], "seed": c["seed"],
                   "wall_s": round(time.time() - t0, 1),
                   "terminal": result}, default=str), flush=True)

@@ -1,0 +1,93 @@
+{
+ "models": [
+  {
+   "arm": "ACT-ABS-DIV",
+   "checkpoint": "step_040000",
+   "drive_file_id": "10u2GK_AUMLlyk4O8SXULqzshwqYIk0LB",
+   "drive_name": "s6_div_s101_step_040000.tar.gz",
+   "train_seed": 101,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-DIV",
+   "checkpoint": "step_040000",
+   "drive_file_id": "1tQA3srnUxLE6tVdeRi0lBJH6fS-EqbTh",
+   "drive_name": "s6_div_s102_step_040000.tar.gz",
+   "train_seed": 102,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-DIV",
+   "checkpoint": "step_040000",
+   "drive_file_id": "10Vy7yZtsuiPMQuOgsIgkiXQ5-uOvAHwp",
+   "drive_name": "s6_div_s103_step_040000.tar.gz",
+   "train_seed": 103,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-HOME",
+   "checkpoint": "step_040000",
+   "drive_file_id": "16_M5Jr2dDqZ1UlpXwuHM8wpAqkbzDIsT",
+   "drive_name": "s5_pilot_step_040000.tar.gz",
+   "train_seed": 101,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-HOME",
+   "checkpoint": "step_040000",
+   "drive_file_id": "1ykKoXY2XVK5PIfqH1rsiDerAjWoXe0dN",
+   "drive_name": "s5_s102_step_040000.tar.gz",
+   "train_seed": 102,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-ABS-HOME",
+   "checkpoint": "step_040000",
+   "drive_file_id": "130p5BwjydiTok-jqhOyVcfupQPHmAUa-",
+   "drive_name": "s5_s103_step_040000.tar.gz",
+   "train_seed": 103,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-REL-HOME",
+   "checkpoint": "step_040000",
+   "drive_file_id": "1sSnzqxmvb413MyUg2QYli-uSYOiaZN1T",
+   "drive_name": "s6_rel_s101_step_040000.tar.gz",
+   "train_seed": 101,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-REL-HOME",
+   "checkpoint": "step_040000",
+   "drive_file_id": "1VMCfwlmq31ZsuJOZDEKLTKqyIzDY1Aca",
+   "drive_name": "s6_rel_s102_step_040000.tar.gz",
+   "train_seed": 102,
+   "updates": 40000
+  },
+  {
+   "arm": "ACT-REL-HOME",
+   "checkpoint": "step_040000",
+   "drive_file_id": "1gfgMdPj63rB4Sv5N9rEiPapr6mxyzjHQ",
+   "drive_name": "s6_rel_s103_step_040000.tar.gz",
+   "train_seed": 103,
+   "updates": 40000
+  }
+ ],
+ "recipe": {
+  "accumulate": 4,
+  "checkpoint_choice": "last",
+  "checkpoint_every": 2000,
+  "clip": 10,
+  "contract": "student-contract-v3",
+  "data": "S4 HOME/DIV (100 demos each)",
+  "device": "cuda (Colab L4 / Vultr A16 / AMD MI300X)",
+  "initialization": "imagenet_backbone_random_policy",
+  "lr": 0.0001,
+  "microbatch": 4,
+  "precision": "float32",
+  "updates": 40000,
+  "warmup": 500,
+  "weight_decay": 1e-06
+ },
+ "schema": "s6-checkpoints-v1"
+}

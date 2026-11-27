@@ -134,6 +134,18 @@ def make_backend(variant):
     if CKPT_ACT:
         backend.paths["act"] = Path(CKPT_ACT).resolve()
     backend.load(variant)
+    if os.environ.get("S3_ACTION") == "rel":
+        # EE-relative arm: wrap the ACT policy so each popped delta is decoded
+        # against the chunk's FK anchor; the wrapper applies post itself, so the
+        # serving bundle's post becomes an identity pass-through.
+        sys.path.insert(0, str(PROJ))
+        from research.generalization.ee_reference_rc0 import (
+            EeFK, EeRelativeActPolicy)
+        policy, pre, post, ptype = backend.bundle
+        wrapped = EeRelativeActPolicy(
+            policy, post, backend.meta.stats,
+            EeFK(core.source_files()["xml"]))
+        backend.bundle = (wrapped, pre, lambda t: t, ptype)
     policy = backend.bundle[0]
     if DDIM_STEPS and backend.bundle[3] == "diffusion":
         from diffusers.schedulers.scheduling_ddim import DDIMScheduler
@@ -169,7 +181,9 @@ def queue_empty(backend):
     ptype = backend.bundle[3]
     if ptype != "act":
         return True
-    q = getattr(backend.bundle[0], "_action_queue", None)
+    p = backend.bundle[0]
+    inner = getattr(p, "policy", p)  # unwrap EeRelativeActPolicy for S3_ACTION=rel
+    q = getattr(inner, "_action_queue", None)
     return q is None or len(q) == 0
 
 
@@ -195,7 +209,9 @@ def run_episode(backend, cond, seed, capture_trace=None):
         capture_trace["rows"].append({"t": 0, **th})
     hits_cur, hits_home, lat = [], [], []
     t_pol = t_ren = t_other = 0.0
-    tgt_home = np.asarray(th["target_xy"]) - np.asarray(cond["delta"], dtype=float)
+    # goal delta for home-position scoring: object cells shift the block, not the goal
+    gdelta = cond["delta"] if cond["kind"] in ("target", "joint") else [0, 0]
+    tgt_home = np.asarray(th["target_xy"]) - np.asarray(gdelta, dtype=float)
     t0 = time.perf_counter()
     for t in range(1, HORIZON + 1):
         a, ms = backend.action(obs)
@@ -223,7 +239,8 @@ def run_episode(backend, cond, seed, capture_trace=None):
         "platform": "so100_mujoco", "run_id": RUN_ID, "git_sha": GIT_SHA,
         "policy_id": ROW_POLICY_ID, "arm": ROW_ARM, "train_seed": ROW_TRAIN_SEED,
         "kind": KIND_MAP[cond["kind"]], "cell_id": cond["id"],
-        "g": delta.tolist(), "object_shift": obj_shift,
+        "g": delta.tolist() if cond["kind"] in ("target", "joint") else [0, 0],
+        "object_shift": obj_shift,
         "reset_seed": seed, "inference_seed": inference_seed,
         "valid": (not initial), "horizon": HORIZON, **gm_out,
         "legacy_first_hit": next((i for i, h in enumerate(hits_cur, 1) if h), None) is not None,
