@@ -41,8 +41,10 @@ undisplaced rollouts but in only \ArmHomeGoalFortySuccRng\% after a 40\,mm
 goal shift, and \ArmHomeGoalFortyStaleRng\% of those rollouts complete the
 task at the memorised home goal. On PushT, off-the-shelf checkpoints fail at
 both locations; there no block pose can satisfy both goals at once, yet
-\emph{stale} remains possible and is merely rare. A first-hit success criterion overstates displaced-goal
-success wherever tolerance regions overlap. We then give the policy
+\emph{stale} remains possible and is merely rare. We further show that the
+measurement itself misleads: a first-hit success criterion overstates
+displaced-goal success wherever tolerance regions overlap, and a final-frame
+criterion can be unusable when policies do not settle. We then give the policy
 label-consistent coverage of goal positions. Synthetic image-and-state
 translation whose range matches the evaluation displacement raises
 the displaced-goal follow rate under first-hit by \GateMatchedEqFirstFollowAbs\
@@ -95,6 +97,19 @@ goal following at equal demonstration budget. Our contributions are:
     varied-goal demonstrations on the arm --- against image-only
     translation, with the cost at the undisplaced goal reported throughout.
 \end{itemize}
+
+The answer to the title question is no on both platforms: policies trained
+around a single goal do not follow a displaced goal, and on the arm platform
+they measurably complete the task at the memorised position instead. The
+measured size of the effect depends strongly on the success criterion, in a
+way we trace to the criterion's geometry. The remedies work to the extent
+that their coverage matches the evaluation displacement: matched-range
+label-consistent translation is effective under first-hit at no home cost,
+while both wider synthetic ranges and fixed-budget varied-goal demonstrations
+trade displaced-goal following against home-goal precision.
+Section~\ref{sec:diagnosis} gives the diagnosis on both platforms,
+Section~\ref{sec:criterion} separates the measurement artefact from the
+policy behaviour, and Section~\ref{sec:remedies} the remedy comparison.
 
 \section{Related Work}
 % Compressed from sprint/lanes/evid/related_work.md (45 verified entries);
@@ -700,8 +715,11 @@ recipe. Its 40\,k-update budget was chosen from a pilot learning curve
 scored on the same 50 home-goal evaluation initial states used later, and
 its first training seed is the pilot model itself. The varied-goal
 comparison does not separate goal diversity from fewer demonstrations per
-goal position. The EE-relative arm failed even at home and remains
-undiagnosed, and the diffusion-policy result has no matched control. The
+goal position. The EE-relative arm failed even at home; a roundtrip
+consistency check after the fact localised the failure to the
+evaluation-time decoding of relative actions rather than to the training
+objective, so we draw no conclusion about relative actions either way. The
+diffusion-policy result has no matched control. The
 historical checkpoints were re-evaluated without early termination only on a
 subset of conditions. All results are in simulation; we make no claim about
 hardware behaviour.
