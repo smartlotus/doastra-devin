@@ -48,6 +48,8 @@
 \newcommand{\PubWideShiftEnv}{384}
 \newcommand{\PubMatchedShiftImgPx}{14}
 \newcommand{\PubMatchedShiftEnv}{74.7}
+\newcommand{\PubWideRatio}{5.3}
+\newcommand{\PubMatchedRatio}{1.04}
 \newcommand{\PubStaleFtRange}{0.1--0.3}
 \newcommand{\PubEqMGoalFirstMean}{35.3}
 \newcommand{\PubEqMGoalFirstRng}{33.5--36.5}
@@ -117,3 +119,185 @@
 \newcommand{\PubMatchedContrast}{label-consistent shift effective, image-shift ineffective}
 \newcommand{\PubMatchedTradeoff}{label-consistent shift lifts the mean per-seed follow rate by 35.3 percentage points while home-goal success is preserved; image-shift neither follows the displaced goal nor harms the home goal.}
 \newcommand{\RemedyVerdict}{The countermeasures do not remove the failure: under the wide-range shift schedule they expose a follow--precision trade-off and are \emph{partially effective} on the public benchmark and \emph{partially effective} on the arm platform. Under the matched-range schedule the replication is \emph{effective}.}
+\newcommand{\ArmHomeGoalFortySuccMean}{4.2}
+\newcommand{\ArmHomeGoalFortySuccRng}{3.5--5.5}
+\newcommand{\ArmHomeGoalTwentySuccMean}{30.5}
+\newcommand{\ArmHomeGoalTwentySuccRng}{27.0--35.0}
+\newcommand{\ArmHomeJointFortySuccMean}{3.1}
+\newcommand{\ArmHomeJointFortySuccRng}{2.0--4.0}
+\newcommand{\ArmHomeObjFortySuccMean}{55.9}
+\newcommand{\ArmHomeObjFortySuccRng}{55.8--56.3}
+\newcommand{\ArmHomeHomeFirstMean}{77.3}
+\newcommand{\ArmHomeHomeFirstRng}{74.0--80.0}
+\newcommand{\ArmDivGoalFortySuccMean}{27.5}
+\newcommand{\ArmDivGoalFortySuccRng}{23.6--31.7}
+\newcommand{\ArmDivGoalTwentySuccMean}{45.2}
+\newcommand{\ArmDivGoalTwentySuccRng}{41.0--50.5}
+\newcommand{\ArmDivJointFortySuccMean}{24.9}
+\newcommand{\ArmDivJointFortySuccRng}{24.0--26.0}
+\newcommand{\ArmDivObjFortySuccMean}{39.2}
+\newcommand{\ArmDivObjFortySuccRng}{36.7--41.7}
+\newcommand{\ArmDivHomeFirstMean}{62.0}
+\newcommand{\ArmDivHomeFirstRng}{58.0--68.0}
+\newcommand{\ArmHomeJointFortyStaleMean}{43.6}
+\newcommand{\ArmHomeJointFortyStaleRng}{40.0--48.7}
+\newcommand{\ArmDivFollowGainRng}{22.1--28.1}
+\newcommand{\DpDivHomeHoldMean}{30.7}
+\newcommand{\DpDivHomeHoldRng}{28.0--34.0}
+\newcommand{\DpDivGoalFortySuccMean}{18.6}
+\newcommand{\DpDivGoalFortySuccRng}{11.6--22.6}
+\newcommand{\DpDivJointFortySuccMean}{15.8}
+\newcommand{\DpDivJointFortySuccRng}{12.7--21.3}
+\newcommand{\DpRelHomeHoldMean}{1.3}
+\newcommand{\DpRelHomeHoldRng}{0.0--2.0}
+\newcommand{\HwAgreeFirst}{2{,}597/2{,}700}
+\newcommand{\HwAgreeFirstPct}{96.2}
+\newcommand{\HwAgreeHoldPct}{96.3}
+\newcommand{\PubCtrlHomeFirstMean}{58.7}
+\newcommand{\PubCtrlHomeFirstRng}{51.0--63.0}
+\newcommand{\PubEqMHomeFirstXMean}{57.7}
+\newcommand{\PubEqMHomeFirstXRng}{54.0--61.0}
+\newcommand{\PubCtrlHomeHoldMean}{40.3}
+\newcommand{\PubCtrlHomeHoldRng}{33.0--46.0}
+\newcommand{\PubEqMHomeHoldXMean}{26.7}
+\newcommand{\PubEqMHomeHoldXRng}{24.0--31.0}
+\newcommand{\PubCtrlHomeFinalMean}{8.0}
+\newcommand{\PubCtrlHomeFinalRng}{7.0--9.0}
+\newcommand{\PubEqMHomeFinalXMean}{6.0}
+\newcommand{\PubEqMHomeFinalXRng}{3.0--10.0}
+\newcommand{\GateWideEqFirstVerdict}{partially effective}
+\newcommand{\GateWideEqFirstFollow}{+17.8}
+\newcommand{\GateWideEqFirstHome}{-36.0}
+\newcommand{\GateWideEqFirstFollowAbs}{17.8}
+\newcommand{\GateWideEqFirstHomeAbs}{36.0}
+\newcommand{\GateWideEqFirstFollowRng}{+15.2 to +21.0}
+\newcommand{\GateWideEqHoldVerdict}{not effective}
+\newcommand{\GateWideEqHoldFollow}{+2.5}
+\newcommand{\GateWideEqHoldHome}{-34.7}
+\newcommand{\GateWideEqHoldFollowAbs}{2.5}
+\newcommand{\GateWideEqHoldHomeAbs}{34.7}
+\newcommand{\GateWideEqHoldFollowRng}{+1.8 to +3.0}
+\newcommand{\GateWideInvFirstVerdict}{not effective}
+\newcommand{\GateWideInvFirstFollow}{+0.0}
+\newcommand{\GateWideInvFirstHome}{-21.0}
+\newcommand{\GateWideInvFirstFollowAbs}{0.0}
+\newcommand{\GateWideInvFirstHomeAbs}{21.0}
+\newcommand{\GateWideInvFirstFollowRng}{+0.0 to +0.0}
+\newcommand{\GateWideInvHoldVerdict}{not effective}
+\newcommand{\GateWideInvHoldFollow}{+0.0}
+\newcommand{\GateWideInvHoldHome}{-21.7}
+\newcommand{\GateWideInvHoldFollowAbs}{0.0}
+\newcommand{\GateWideInvHoldHomeAbs}{21.7}
+\newcommand{\GateWideInvHoldFollowRng}{+0.0 to +0.0}
+\newcommand{\GateMatchedEqFirstVerdict}{effective}
+\newcommand{\GateMatchedEqFirstFollow}{+35.3}
+\newcommand{\GateMatchedEqFirstHome}{-1.0}
+\newcommand{\GateMatchedEqFirstFollowAbs}{35.3}
+\newcommand{\GateMatchedEqFirstHomeAbs}{1.0}
+\newcommand{\GateMatchedEqFirstFollowRng}{+33.5 to +36.5}
+\newcommand{\GateMatchedEqHoldVerdict}{partially effective}
+\newcommand{\GateMatchedEqHoldFollow}{+16.6}
+\newcommand{\GateMatchedEqHoldHome}{-13.7}
+\newcommand{\GateMatchedEqHoldFollowAbs}{16.6}
+\newcommand{\GateMatchedEqHoldHomeAbs}{13.7}
+\newcommand{\GateMatchedEqHoldFollowRng}{+15.5 to +17.2}
+\newcommand{\GateMatchedInvFirstVerdict}{not effective}
+\newcommand{\GateMatchedInvFirstFollow}{+0.0}
+\newcommand{\GateMatchedInvFirstHome}{-1.3}
+\newcommand{\GateMatchedInvFirstFollowAbs}{0.0}
+\newcommand{\GateMatchedInvFirstHomeAbs}{1.3}
+\newcommand{\GateMatchedInvFirstFollowRng}{+0.0 to +0.0}
+\newcommand{\GateMatchedInvHoldVerdict}{not effective}
+\newcommand{\GateMatchedInvHoldFollow}{+0.0}
+\newcommand{\GateMatchedInvHoldHome}{+3.0}
+\newcommand{\GateMatchedInvHoldFollowAbs}{0.0}
+\newcommand{\GateMatchedInvHoldHomeAbs}{3.0}
+\newcommand{\GateMatchedInvHoldFollowRng}{+0.0 to +0.0}
+\newcommand{\PubCtrlAmpTwelveFirstMean}{10.2}
+\newcommand{\PubCtrlAmpTwelveFirstRng}{9.5--11.5}
+\newcommand{\PubCtrlAmpTwelveHoldMean}{3.1}
+\newcommand{\PubCtrlAmpTwelveHoldRng}{2.2--3.8}
+\newcommand{\PubCtrlAmpTwentyFourFirstMean}{1.3}
+\newcommand{\PubCtrlAmpTwentyFourFirstRng}{0.8--1.8}
+\newcommand{\PubCtrlAmpTwentyFourHoldMean}{0.3}
+\newcommand{\PubCtrlAmpTwentyFourHoldRng}{0.0--0.8}
+\newcommand{\PubCtrlAmpFortyEightFirstMean}{0.1}
+\newcommand{\PubCtrlAmpFortyEightFirstRng}{0.0--0.2}
+\newcommand{\PubCtrlAmpFortyEightHoldMean}{0.0}
+\newcommand{\PubCtrlAmpFortyEightHoldRng}{0.0--0.0}
+\newcommand{\PubCtrlAmpSeventyTwoFirstMean}{0.0}
+\newcommand{\PubCtrlAmpSeventyTwoFirstRng}{0.0--0.0}
+\newcommand{\PubCtrlAmpSeventyTwoHoldMean}{0.0}
+\newcommand{\PubCtrlAmpSeventyTwoHoldRng}{0.0--0.0}
+\newcommand{\PubCtrlAmpGainRng}{0.24--0.71}
+\newcommand{\PubEqMAmpTwelveFirstMean}{43.1}
+\newcommand{\PubEqMAmpTwelveFirstRng}{42.2--44.8}
+\newcommand{\PubEqMAmpTwelveHoldMean}{21.5}
+\newcommand{\PubEqMAmpTwelveHoldRng}{20.2--24.0}
+\newcommand{\PubEqMAmpTwentyFourFirstMean}{40.8}
+\newcommand{\PubEqMAmpTwentyFourFirstRng}{40.2--41.8}
+\newcommand{\PubEqMAmpTwentyFourHoldMean}{22.3}
+\newcommand{\PubEqMAmpTwentyFourHoldRng}{21.8--22.8}
+\newcommand{\PubEqMAmpFortyEightFirstMean}{52.6}
+\newcommand{\PubEqMAmpFortyEightFirstRng}{52.0--53.0}
+\newcommand{\PubEqMAmpFortyEightHoldMean}{28.2}
+\newcommand{\PubEqMAmpFortyEightHoldRng}{26.0--30.5}
+\newcommand{\PubEqMAmpSeventyTwoFirstMean}{35.3}
+\newcommand{\PubEqMAmpSeventyTwoFirstRng}{33.5--36.5}
+\newcommand{\PubEqMAmpSeventyTwoHoldMean}{16.6}
+\newcommand{\PubEqMAmpSeventyTwoHoldRng}{15.5--17.2}
+\newcommand{\PubEqMAmpGainRng}{0.89--1.06}
+\newcommand{\ThrCtrlHomeEighty}{91.3}
+\newcommand{\ThrCtrlHomeEightyFive}{91.0}
+\newcommand{\ThrCtrlHomeNinety}{87.7}
+\newcommand{\ThrCtrlHomeNinetyFive}{58.7}
+\newcommand{\ThrCtrlTwelveEighty}{73.1}
+\newcommand{\ThrCtrlTwelveEightyFive}{56.4}
+\newcommand{\ThrCtrlTwelveNinety}{33.4}
+\newcommand{\ThrCtrlTwelveNinetyFive}{10.2}
+\newcommand{\ThrCtrlTwentyFourEighty}{21.9}
+\newcommand{\ThrCtrlTwentyFourEightyFive}{12.9}
+\newcommand{\ThrCtrlTwentyFourNinety}{6.5}
+\newcommand{\ThrCtrlTwentyFourNinetyFive}{1.3}
+\newcommand{\ThrCtrlFortyEightEighty}{2.4}
+\newcommand{\ThrCtrlFortyEightEightyFive}{1.0}
+\newcommand{\ThrCtrlFortyEightNinety}{0.4}
+\newcommand{\ThrCtrlFortyEightNinetyFive}{0.1}
+\newcommand{\ThrCtrlSeventyTwoEighty}{1.1}
+\newcommand{\ThrCtrlSeventyTwoEightyFive}{0.4}
+\newcommand{\ThrCtrlSeventyTwoNinety}{0.2}
+\newcommand{\ThrCtrlSeventyTwoNinetyFive}{0.0}
+\newcommand{\ThrInvMHomeEighty}{90.0}
+\newcommand{\ThrInvMHomeEightyFive}{89.3}
+\newcommand{\ThrInvMHomeNinety}{87.0}
+\newcommand{\ThrInvMHomeNinetyFive}{57.3}
+\newcommand{\ThrInvMSeventyTwoEighty}{0.1}
+\newcommand{\ThrInvMSeventyTwoEightyFive}{0.0}
+\newcommand{\ThrInvMSeventyTwoNinety}{0.0}
+\newcommand{\ThrInvMSeventyTwoNinetyFive}{0.0}
+\newcommand{\ThrEqMHomeEighty}{92.0}
+\newcommand{\ThrEqMHomeEightyFive}{91.0}
+\newcommand{\ThrEqMHomeNinety}{88.0}
+\newcommand{\ThrEqMHomeNinetyFive}{57.7}
+\newcommand{\ThrEqMTwelveEighty}{92.6}
+\newcommand{\ThrEqMTwelveEightyFive}{91.2}
+\newcommand{\ThrEqMTwelveNinety}{85.6}
+\newcommand{\ThrEqMTwelveNinetyFive}{43.1}
+\newcommand{\ThrEqMTwentyFourEighty}{93.5}
+\newcommand{\ThrEqMTwentyFourEightyFive}{92.3}
+\newcommand{\ThrEqMTwentyFourNinety}{85.3}
+\newcommand{\ThrEqMTwentyFourNinetyFive}{40.8}
+\newcommand{\ThrEqMFortyEightEighty}{91.5}
+\newcommand{\ThrEqMFortyEightEightyFive}{90.8}
+\newcommand{\ThrEqMFortyEightNinety}{87.2}
+\newcommand{\ThrEqMFortyEightNinetyFive}{52.6}
+\newcommand{\ThrEqMSeventyTwoEighty}{89.1}
+\newcommand{\ThrEqMSeventyTwoEightyFive}{88.1}
+\newcommand{\ThrEqMSeventyTwoNinety}{80.2}
+\newcommand{\ThrEqMSeventyTwoNinetyFive}{35.3}
+\newcommand{\ThrRows}{15{,}900}
+\newcommand{\ThrMismatch}{0}
+\newcommand{\PubOtsStaleMaxFirst}{5.5}
+\newcommand{\PubOtsStaleSeventyTwoFirst}{0.0}
+\newcommand{\PubOtsStaleMaxHold}{2.2}
+\newcommand{\PubOtsStaleSeventyTwoHold}{0.0}

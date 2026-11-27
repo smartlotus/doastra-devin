@@ -679,12 +679,12 @@
    "policy": "ACT",
    "kind": "home",
    "shift": 0,
-   "n": 300,
-   "success_hold10": 0.7366666666666667,
-   "follow": 221,
+   "n": 150,
+   "success_hold10": 0.72,
+   "follow": 108,
    "both": 0,
    "stale": 0,
-   "other": 79
+   "other": 42
   },
   {
    "arm": "ACT-ABS-HOME",
@@ -2060,10 +2060,47 @@
   "n_first_hit": 423
  },
  "fig_home_gain_scatter": true,
- "fig_criteria": [
-  "public benchmark (fine-tune only)",
-  "arm platform (ACT, legacy)"
- ],
+ "fig_criteria": {
+  "public benchmark (fine-tune only)": {
+   "home": [
+    0.5866666666666667,
+    0.4033333333333333,
+    0.08
+   ],
+   "goal 72 px": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint 72 px": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm platform (ACT, home demos)": {
+   "home": [
+    0.7733333333333333,
+    0.72,
+    0.52
+   ],
+   "goal 20 mm": [
+    0.445,
+    0.305,
+    0.13833333333333334
+   ],
+   "goal 40 mm": [
+    0.09212730318257957,
+    0.04187604690117253,
+    0.0
+   ],
+   "object 40 mm": [
+    0.5979899497487438,
+    0.559463986599665,
+    0.4472361809045226
+   ]
+  }
+ },
  "fig_s5_curve": {
   "checkpoint_updates": [
    5000,
@@ -2132,6 +2169,2353 @@
   "arm": "partially effective",
   "pub_matched": "effective"
  },
+ "arm_controlled_diagnosis": {
+  "ArmHomeGoalFortySuccMean": "4.2",
+  "ArmHomeGoalFortySuccRng": "3.5--5.5",
+  "ArmHomeGoalTwentySuccMean": "30.5",
+  "ArmHomeGoalTwentySuccRng": "27.0--35.0",
+  "ArmHomeJointFortySuccMean": "3.1",
+  "ArmHomeJointFortySuccRng": "2.0--4.0",
+  "ArmHomeObjFortySuccMean": "55.9",
+  "ArmHomeObjFortySuccRng": "55.8--56.3",
+  "ArmHomeHomeFirstMean": "77.3",
+  "ArmHomeHomeFirstRng": "74.0--80.0",
+  "ArmDivGoalFortySuccMean": "27.5",
+  "ArmDivGoalFortySuccRng": "23.6--31.7",
+  "ArmDivGoalTwentySuccMean": "45.2",
+  "ArmDivGoalTwentySuccRng": "41.0--50.5",
+  "ArmDivJointFortySuccMean": "24.9",
+  "ArmDivJointFortySuccRng": "24.0--26.0",
+  "ArmDivObjFortySuccMean": "39.2",
+  "ArmDivObjFortySuccRng": "36.7--41.7",
+  "ArmDivHomeFirstMean": "62.0",
+  "ArmDivHomeFirstRng": "58.0--68.0",
+  "ArmHomeJointFortyStaleMean": "43.6",
+  "ArmHomeJointFortyStaleRng": "40.0--48.7",
+  "ArmDivFollowGainRng": "22.1--28.1"
+ },
+ "dp_varied_goal": {
+  "DpDivHomeHoldMean": "30.7",
+  "DpDivHomeHoldRng": "28.0--34.0",
+  "DpDivGoalFortySuccMean": "18.6",
+  "DpDivGoalFortySuccRng": "11.6--22.6",
+  "DpDivJointFortySuccMean": "15.8",
+  "DpDivJointFortySuccRng": "12.7--21.3",
+  "DpRelHomeHoldMean": "1.3",
+  "DpRelHomeHoldRng": "0.0--2.0"
+ },
+ "hardware_agreement": {
+  "n": 2700,
+  "agree_first": 2597,
+  "agree_hold10": 2599,
+  "agree_final": 2665
+ },
+ "pub_home_criteria_control": {
+  "PubCtrlHomeFirstMean": "58.7",
+  "PubCtrlHomeFirstRng": "51.0--63.0",
+  "PubEqMHomeFirstXMean": "57.7",
+  "PubEqMHomeFirstXRng": "54.0--61.0",
+  "PubCtrlHomeHoldMean": "40.3",
+  "PubCtrlHomeHoldRng": "33.0--46.0",
+  "PubEqMHomeHoldXMean": "26.7",
+  "PubEqMHomeHoldXRng": "24.0--31.0",
+  "PubCtrlHomeFinalMean": "8.0",
+  "PubCtrlHomeFinalRng": "7.0--9.0",
+  "PubEqMHomeFinalXMean": "6.0",
+  "PubEqMHomeFinalXRng": "3.0--10.0"
+ },
+ "pub_gates_both_criteria": {
+  "Wide|EQ|first": {
+   "gate": "G3",
+   "remedy": "EQ",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "first",
+   "overall": "PARTIAL",
+   "mean_follow_diff": 0.1775,
+   "per_seed_follow_diff": [
+    0.17,
+    0.21,
+    0.1525
+   ],
+   "mean_home_diff": -0.36
+  },
+  "Wide|EQ|hold10": {
+   "gate": "G3",
+   "remedy": "EQ",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "hold10",
+   "overall": "NONE",
+   "mean_follow_diff": 0.025,
+   "per_seed_follow_diff": [
+    0.0275,
+    0.03,
+    0.0175
+   ],
+   "mean_home_diff": -0.3467
+  },
+  "Wide|INV|first": {
+   "gate": "G3",
+   "remedy": "INV",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "first",
+   "overall": "NONE",
+   "mean_follow_diff": 0.0,
+   "per_seed_follow_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_home_diff": -0.21
+  },
+  "Wide|INV|hold10": {
+   "gate": "G3",
+   "remedy": "INV",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "hold10",
+   "overall": "NONE",
+   "mean_follow_diff": 0.0,
+   "per_seed_follow_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_home_diff": -0.2167
+  },
+  "Matched|EQ14|first": {
+   "gate": "G3",
+   "remedy": "EQ14",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "first",
+   "overall": "EFFECTIVE",
+   "mean_follow_diff": 0.3533,
+   "per_seed_follow_diff": [
+    0.335,
+    0.36,
+    0.365
+   ],
+   "mean_home_diff": -0.01
+  },
+  "Matched|EQ14|hold10": {
+   "gate": "G3",
+   "remedy": "EQ14",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "hold10",
+   "overall": "PARTIAL",
+   "mean_follow_diff": 0.1658,
+   "per_seed_follow_diff": [
+    0.1725,
+    0.155,
+    0.17
+   ],
+   "mean_home_diff": -0.1367
+  },
+  "Matched|INV14|first": {
+   "gate": "G3",
+   "remedy": "INV14",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "first",
+   "overall": "NONE",
+   "mean_follow_diff": 0.0,
+   "per_seed_follow_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_home_diff": -0.0133
+  },
+  "Matched|INV14|hold10": {
+   "gate": "G3",
+   "remedy": "INV14",
+   "control": "CTRL",
+   "kind": "goal",
+   "shift": 72.0,
+   "criterion": "hold10",
+   "overall": "NONE",
+   "mean_follow_diff": 0.0,
+   "per_seed_follow_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_home_diff": 0.03
+  }
+ },
+ "amplitude_sweep": {
+  "CTRL|success_first|12": [
+   0.095,
+   0.115,
+   0.095
+  ],
+  "CTRL|success_first|24": [
+   0.015,
+   0.0175,
+   0.0075
+  ],
+  "CTRL|success_first|48": [
+   0.0,
+   0.0,
+   0.0025
+  ],
+  "CTRL|success_first|72": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "CTRL|success_hold10|12": [
+   0.0375,
+   0.0325,
+   0.0225
+  ],
+  "CTRL|success_hold10|24": [
+   0.0,
+   0.0075,
+   0.0025
+  ],
+  "CTRL|success_hold10|48": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "CTRL|success_hold10|72": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "CTRL|gain|12": [
+   0.614494,
+   0.692299,
+   0.683843
+  ],
+  "CTRL|gain|24": [
+   0.500515,
+   0.7074,
+   0.641648
+  ],
+  "CTRL|gain|48": [
+   0.339792,
+   0.412819,
+   0.395886
+  ],
+  "CTRL|gain|72": [
+   0.241,
+   0.256703,
+   0.326073
+  ],
+  "EQ14|success_first|12": [
+   0.4225,
+   0.4225,
+   0.4475
+  ],
+  "EQ14|success_first|24": [
+   0.405,
+   0.4025,
+   0.4175
+  ],
+  "EQ14|success_first|48": [
+   0.5275,
+   0.53,
+   0.52
+  ],
+  "EQ14|success_first|72": [
+   0.335,
+   0.36,
+   0.365
+  ],
+  "EQ14|success_hold10|12": [
+   0.2025,
+   0.2025,
+   0.24
+  ],
+  "EQ14|success_hold10|24": [
+   0.2175,
+   0.2275,
+   0.225
+  ],
+  "EQ14|success_hold10|48": [
+   0.26,
+   0.305,
+   0.2825
+  ],
+  "EQ14|success_hold10|72": [
+   0.1725,
+   0.155,
+   0.17
+  ],
+  "EQ14|gain|12": [
+   1.023039,
+   1.050964,
+   1.003994
+  ],
+  "EQ14|gain|24": [
+   1.06051,
+   0.935037,
+   1.021616
+  ],
+  "EQ14|gain|48": [
+   0.900877,
+   0.947185,
+   0.924489
+  ],
+  "EQ14|gain|72": [
+   0.893936,
+   0.914523,
+   0.944557
+  ]
+ },
+ "threshold_sensitivity": {
+  "post_hoc": true,
+  "thresholds": [
+   0.8,
+   0.805,
+   0.81,
+   0.815,
+   0.82,
+   0.825,
+   0.83,
+   0.835,
+   0.84,
+   0.845,
+   0.85,
+   0.855,
+   0.86,
+   0.865,
+   0.87,
+   0.875,
+   0.88,
+   0.885,
+   0.89,
+   0.895,
+   0.9,
+   0.905,
+   0.91,
+   0.915,
+   0.92,
+   0.925,
+   0.93,
+   0.935,
+   0.94,
+   0.945,
+   0.95
+  ],
+  "rows": 15900,
+  "mismatch_at_095": 0,
+  "cells": {
+   "CTRL|home|0": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 100,
+    "curve": [
+     [
+      0.92,
+      0.91,
+      0.91
+     ],
+     [
+      0.92,
+      0.91,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.9,
+      0.91
+     ],
+     [
+      0.92,
+      0.89,
+      0.91
+     ],
+     [
+      0.92,
+      0.89,
+      0.91
+     ],
+     [
+      0.92,
+      0.89,
+      0.89
+     ],
+     [
+      0.91,
+      0.89,
+      0.88
+     ],
+     [
+      0.91,
+      0.89,
+      0.88
+     ],
+     [
+      0.91,
+      0.89,
+      0.88
+     ],
+     [
+      0.89,
+      0.88,
+      0.88
+     ],
+     [
+      0.89,
+      0.87,
+      0.87
+     ],
+     [
+      0.88,
+      0.86,
+      0.85
+     ],
+     [
+      0.88,
+      0.86,
+      0.82
+     ],
+     [
+      0.87,
+      0.84,
+      0.82
+     ],
+     [
+      0.87,
+      0.82,
+      0.81
+     ],
+     [
+      0.84,
+      0.81,
+      0.8
+     ],
+     [
+      0.83,
+      0.76,
+      0.76
+     ],
+     [
+      0.8,
+      0.73,
+      0.73
+     ],
+     [
+      0.77,
+      0.68,
+      0.7
+     ],
+     [
+      0.69,
+      0.66,
+      0.61
+     ],
+     [
+      0.63,
+      0.62,
+      0.51
+     ]
+    ]
+   },
+   "CTRL|goal|12": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.75,
+      0.7175,
+      0.725
+     ],
+     [
+      0.74,
+      0.7075,
+      0.7175
+     ],
+     [
+      0.7275,
+      0.7,
+      0.7075
+     ],
+     [
+      0.7125,
+      0.68,
+      0.6975
+     ],
+     [
+      0.69,
+      0.665,
+      0.6875
+     ],
+     [
+      0.675,
+      0.645,
+      0.68
+     ],
+     [
+      0.66,
+      0.6225,
+      0.66
+     ],
+     [
+      0.635,
+      0.605,
+      0.6425
+     ],
+     [
+      0.62,
+      0.585,
+      0.6175
+     ],
+     [
+      0.6,
+      0.565,
+      0.5875
+     ],
+     [
+      0.5825,
+      0.54,
+      0.57
+     ],
+     [
+      0.5625,
+      0.5275,
+      0.545
+     ],
+     [
+      0.53,
+      0.51,
+      0.525
+     ],
+     [
+      0.52,
+      0.4825,
+      0.5
+     ],
+     [
+      0.49,
+      0.465,
+      0.485
+     ],
+     [
+      0.47,
+      0.45,
+      0.455
+     ],
+     [
+      0.4475,
+      0.42,
+      0.44
+     ],
+     [
+      0.4125,
+      0.395,
+      0.4175
+     ],
+     [
+      0.38,
+      0.3725,
+      0.3875
+     ],
+     [
+      0.36,
+      0.35,
+      0.37
+     ],
+     [
+      0.33,
+      0.325,
+      0.3475
+     ],
+     [
+      0.305,
+      0.315,
+      0.325
+     ],
+     [
+      0.2825,
+      0.2975,
+      0.3025
+     ],
+     [
+      0.2425,
+      0.2775,
+      0.285
+     ],
+     [
+      0.2225,
+      0.2475,
+      0.2575
+     ],
+     [
+      0.2,
+      0.215,
+      0.235
+     ],
+     [
+      0.1775,
+      0.1925,
+      0.2025
+     ],
+     [
+      0.165,
+      0.1775,
+      0.175
+     ],
+     [
+      0.135,
+      0.165,
+      0.14
+     ],
+     [
+      0.12,
+      0.1475,
+      0.11
+     ],
+     [
+      0.095,
+      0.115,
+      0.095
+     ]
+    ]
+   },
+   "CTRL|goal|24": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.2275,
+      0.2425,
+      0.1875
+     ],
+     [
+      0.2175,
+      0.2325,
+      0.1875
+     ],
+     [
+      0.2125,
+      0.2275,
+      0.185
+     ],
+     [
+      0.2075,
+      0.2225,
+      0.1725
+     ],
+     [
+      0.2025,
+      0.2,
+      0.155
+     ],
+     [
+      0.1925,
+      0.195,
+      0.145
+     ],
+     [
+      0.18,
+      0.1875,
+      0.1425
+     ],
+     [
+      0.165,
+      0.1675,
+      0.14
+     ],
+     [
+      0.1575,
+      0.1625,
+      0.1225
+     ],
+     [
+      0.1475,
+      0.1475,
+      0.1225
+     ],
+     [
+      0.1275,
+      0.1425,
+      0.1175
+     ],
+     [
+      0.1175,
+      0.1325,
+      0.1025
+     ],
+     [
+      0.11,
+      0.13,
+      0.0925
+     ],
+     [
+      0.1025,
+      0.12,
+      0.09
+     ],
+     [
+      0.1,
+      0.1175,
+      0.085
+     ],
+     [
+      0.095,
+      0.115,
+      0.0775
+     ],
+     [
+      0.09,
+      0.11,
+      0.0725
+     ],
+     [
+      0.085,
+      0.1025,
+      0.0675
+     ],
+     [
+      0.075,
+      0.095,
+      0.0625
+     ],
+     [
+      0.0675,
+      0.0875,
+      0.055
+     ],
+     [
+      0.0675,
+      0.08,
+      0.0475
+     ],
+     [
+      0.0625,
+      0.0775,
+      0.0475
+     ],
+     [
+      0.0575,
+      0.07,
+      0.04
+     ],
+     [
+      0.0525,
+      0.0675,
+      0.035
+     ],
+     [
+      0.0475,
+      0.06,
+      0.035
+     ],
+     [
+      0.04,
+      0.05,
+      0.03
+     ],
+     [
+      0.0375,
+      0.0475,
+      0.025
+     ],
+     [
+      0.0275,
+      0.03,
+      0.025
+     ],
+     [
+      0.02,
+      0.025,
+      0.0225
+     ],
+     [
+      0.0175,
+      0.025,
+      0.01
+     ],
+     [
+      0.015,
+      0.0175,
+      0.0075
+     ]
+    ]
+   },
+   "CTRL|goal|48": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.025,
+      0.0325,
+      0.015
+     ],
+     [
+      0.025,
+      0.0325,
+      0.015
+     ],
+     [
+      0.0225,
+      0.0325,
+      0.015
+     ],
+     [
+      0.0175,
+      0.0275,
+      0.0125
+     ],
+     [
+      0.0175,
+      0.0275,
+      0.0125
+     ],
+     [
+      0.015,
+      0.0275,
+      0.0125
+     ],
+     [
+      0.015,
+      0.0225,
+      0.0125
+     ],
+     [
+      0.0125,
+      0.0225,
+      0.0125
+     ],
+     [
+      0.01,
+      0.02,
+      0.01
+     ],
+     [
+      0.0075,
+      0.02,
+      0.01
+     ],
+     [
+      0.005,
+      0.015,
+      0.01
+     ],
+     [
+      0.005,
+      0.015,
+      0.01
+     ],
+     [
+      0.005,
+      0.015,
+      0.01
+     ],
+     [
+      0.0025,
+      0.0125,
+      0.01
+     ],
+     [
+      0.0025,
+      0.0125,
+      0.01
+     ],
+     [
+      0.0025,
+      0.0125,
+      0.0075
+     ],
+     [
+      0.0025,
+      0.01,
+      0.0075
+     ],
+     [
+      0.0,
+      0.0075,
+      0.0075
+     ],
+     [
+      0.0,
+      0.005,
+      0.0075
+     ],
+     [
+      0.0,
+      0.005,
+      0.0075
+     ],
+     [
+      0.0,
+      0.005,
+      0.0075
+     ],
+     [
+      0.0,
+      0.005,
+      0.0075
+     ],
+     [
+      0.0,
+      0.005,
+      0.005
+     ],
+     [
+      0.0,
+      0.005,
+      0.005
+     ],
+     [
+      0.0,
+      0.0025,
+      0.005
+     ],
+     [
+      0.0,
+      0.0,
+      0.005
+     ],
+     [
+      0.0,
+      0.0,
+      0.005
+     ],
+     [
+      0.0,
+      0.0,
+      0.0025
+     ],
+     [
+      0.0,
+      0.0,
+      0.0025
+     ],
+     [
+      0.0,
+      0.0,
+      0.0025
+     ],
+     [
+      0.0,
+      0.0,
+      0.0025
+     ]
+    ]
+   },
+   "CTRL|goal|72": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.005,
+      0.0125,
+      0.015
+     ],
+     [
+      0.005,
+      0.0075,
+      0.0125
+     ],
+     [
+      0.005,
+      0.0075,
+      0.0125
+     ],
+     [
+      0.005,
+      0.005,
+      0.0125
+     ],
+     [
+      0.005,
+      0.005,
+      0.0125
+     ],
+     [
+      0.005,
+      0.005,
+      0.01
+     ],
+     [
+      0.0025,
+      0.005,
+      0.0075
+     ],
+     [
+      0.0025,
+      0.005,
+      0.0075
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.005,
+      0.005
+     ],
+     [
+      0.0025,
+      0.0025,
+      0.005
+     ],
+     [
+      0.0025,
+      0.0025,
+      0.005
+     ],
+     [
+      0.0,
+      0.0025,
+      0.005
+     ],
+     [
+      0.0,
+      0.0025,
+      0.005
+     ],
+     [
+      0.0,
+      0.0025,
+      0.005
+     ],
+     [
+      0.0,
+      0.0,
+      0.0025
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "INV14|home|0": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 100,
+    "curve": [
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.89,
+      0.9
+     ],
+     [
+      0.91,
+      0.88,
+      0.9
+     ],
+     [
+      0.91,
+      0.88,
+      0.9
+     ],
+     [
+      0.9,
+      0.88,
+      0.9
+     ],
+     [
+      0.89,
+      0.88,
+      0.89
+     ],
+     [
+      0.89,
+      0.88,
+      0.89
+     ],
+     [
+      0.89,
+      0.88,
+      0.89
+     ],
+     [
+      0.89,
+      0.88,
+      0.89
+     ],
+     [
+      0.89,
+      0.88,
+      0.89
+     ],
+     [
+      0.88,
+      0.88,
+      0.89
+     ],
+     [
+      0.88,
+      0.88,
+      0.89
+     ],
+     [
+      0.88,
+      0.88,
+      0.87
+     ],
+     [
+      0.88,
+      0.88,
+      0.87
+     ],
+     [
+      0.88,
+      0.88,
+      0.85
+     ],
+     [
+      0.87,
+      0.87,
+      0.85
+     ],
+     [
+      0.85,
+      0.87,
+      0.85
+     ],
+     [
+      0.83,
+      0.86,
+      0.82
+     ],
+     [
+      0.83,
+      0.84,
+      0.82
+     ],
+     [
+      0.79,
+      0.82,
+      0.79
+     ],
+     [
+      0.74,
+      0.79,
+      0.76
+     ],
+     [
+      0.69,
+      0.79,
+      0.76
+     ],
+     [
+      0.66,
+      0.74,
+      0.72
+     ],
+     [
+      0.61,
+      0.67,
+      0.67
+     ],
+     [
+      0.51,
+      0.64,
+      0.57
+     ]
+    ]
+   },
+   "INV14|goal|72": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.0025,
+      0.0,
+      0.0
+     ],
+     [
+      0.0025,
+      0.0,
+      0.0
+     ],
+     [
+      0.0025,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "EQ14|home|0": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 100,
+    "curve": [
+     [
+      0.95,
+      0.88,
+      0.93
+     ],
+     [
+      0.95,
+      0.88,
+      0.92
+     ],
+     [
+      0.95,
+      0.88,
+      0.92
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.91
+     ],
+     [
+      0.95,
+      0.88,
+      0.9
+     ],
+     [
+      0.94,
+      0.88,
+      0.9
+     ],
+     [
+      0.93,
+      0.88,
+      0.9
+     ],
+     [
+      0.93,
+      0.88,
+      0.9
+     ],
+     [
+      0.93,
+      0.87,
+      0.9
+     ],
+     [
+      0.93,
+      0.87,
+      0.9
+     ],
+     [
+      0.93,
+      0.86,
+      0.9
+     ],
+     [
+      0.93,
+      0.86,
+      0.9
+     ],
+     [
+      0.93,
+      0.86,
+      0.89
+     ],
+     [
+      0.92,
+      0.86,
+      0.88
+     ],
+     [
+      0.92,
+      0.85,
+      0.87
+     ],
+     [
+      0.92,
+      0.84,
+      0.87
+     ],
+     [
+      0.92,
+      0.82,
+      0.86
+     ],
+     [
+      0.91,
+      0.81,
+      0.85
+     ],
+     [
+      0.91,
+      0.79,
+      0.85
+     ],
+     [
+      0.87,
+      0.76,
+      0.82
+     ],
+     [
+      0.84,
+      0.74,
+      0.79
+     ],
+     [
+      0.77,
+      0.71,
+      0.76
+     ],
+     [
+      0.69,
+      0.65,
+      0.66
+     ],
+     [
+      0.63,
+      0.58,
+      0.64
+     ],
+     [
+      0.58,
+      0.54,
+      0.61
+     ]
+    ]
+   },
+   "EQ14|goal|12": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.9225,
+      0.9275,
+      0.9275
+     ],
+     [
+      0.9225,
+      0.9275,
+      0.9275
+     ],
+     [
+      0.92,
+      0.9275,
+      0.9275
+     ],
+     [
+      0.92,
+      0.925,
+      0.925
+     ],
+     [
+      0.9175,
+      0.9225,
+      0.925
+     ],
+     [
+      0.9175,
+      0.9225,
+      0.9225
+     ],
+     [
+      0.915,
+      0.9225,
+      0.9175
+     ],
+     [
+      0.9125,
+      0.92,
+      0.9175
+     ],
+     [
+      0.9125,
+      0.915,
+      0.9175
+     ],
+     [
+      0.91,
+      0.915,
+      0.9175
+     ],
+     [
+      0.9075,
+      0.915,
+      0.915
+     ],
+     [
+      0.9075,
+      0.91,
+      0.9125
+     ],
+     [
+      0.9025,
+      0.9075,
+      0.9125
+     ],
+     [
+      0.9,
+      0.905,
+      0.9125
+     ],
+     [
+      0.8975,
+      0.9025,
+      0.9075
+     ],
+     [
+      0.8925,
+      0.895,
+      0.9025
+     ],
+     [
+      0.885,
+      0.89,
+      0.9
+     ],
+     [
+      0.8675,
+      0.8875,
+      0.895
+     ],
+     [
+      0.8575,
+      0.88,
+      0.8925
+     ],
+     [
+      0.85,
+      0.875,
+      0.875
+     ],
+     [
+      0.8425,
+      0.8575,
+      0.8675
+     ],
+     [
+      0.8275,
+      0.835,
+      0.855
+     ],
+     [
+      0.8125,
+      0.815,
+      0.835
+     ],
+     [
+      0.785,
+      0.7925,
+      0.8075
+     ],
+     [
+      0.7475,
+      0.7675,
+      0.7675
+     ],
+     [
+      0.6975,
+      0.73,
+      0.735
+     ],
+     [
+      0.6575,
+      0.6875,
+      0.7
+     ],
+     [
+      0.5975,
+      0.6325,
+      0.635
+     ],
+     [
+      0.5325,
+      0.5575,
+      0.575
+     ],
+     [
+      0.4825,
+      0.495,
+      0.52
+     ],
+     [
+      0.4225,
+      0.4225,
+      0.4475
+     ]
+    ]
+   },
+   "EQ14|goal|24": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.9275,
+      0.9375,
+      0.94
+     ],
+     [
+      0.9275,
+      0.9375,
+      0.94
+     ],
+     [
+      0.9225,
+      0.9375,
+      0.94
+     ],
+     [
+      0.9225,
+      0.9375,
+      0.94
+     ],
+     [
+      0.9175,
+      0.9375,
+      0.94
+     ],
+     [
+      0.9125,
+      0.9375,
+      0.94
+     ],
+     [
+      0.9125,
+      0.9375,
+      0.94
+     ],
+     [
+      0.91,
+      0.9375,
+      0.9375
+     ],
+     [
+      0.9075,
+      0.9375,
+      0.9375
+     ],
+     [
+      0.9075,
+      0.9375,
+      0.935
+     ],
+     [
+      0.9075,
+      0.935,
+      0.9275
+     ],
+     [
+      0.9025,
+      0.9325,
+      0.925
+     ],
+     [
+      0.8975,
+      0.93,
+      0.92
+     ],
+     [
+      0.8875,
+      0.925,
+      0.9175
+     ],
+     [
+      0.88,
+      0.92,
+      0.9175
+     ],
+     [
+      0.88,
+      0.9175,
+      0.9125
+     ],
+     [
+      0.8725,
+      0.915,
+      0.9075
+     ],
+     [
+      0.8625,
+      0.91,
+      0.9
+     ],
+     [
+      0.855,
+      0.8925,
+      0.8825
+     ],
+     [
+      0.845,
+      0.885,
+      0.87
+     ],
+     [
+      0.835,
+      0.8725,
+      0.8525
+     ],
+     [
+      0.815,
+      0.8525,
+      0.8225
+     ],
+     [
+      0.7825,
+      0.8225,
+      0.79
+     ],
+     [
+      0.7575,
+      0.8075,
+      0.755
+     ],
+     [
+      0.7275,
+      0.77,
+      0.73
+     ],
+     [
+      0.69,
+      0.6975,
+      0.6825
+     ],
+     [
+      0.67,
+      0.635,
+      0.64
+     ],
+     [
+      0.625,
+      0.59,
+      0.605
+     ],
+     [
+      0.57,
+      0.53,
+      0.5425
+     ],
+     [
+      0.5,
+      0.4675,
+      0.4825
+     ],
+     [
+      0.405,
+      0.4025,
+      0.4175
+     ]
+    ]
+   },
+   "EQ14|goal|48": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.8975,
+      0.925,
+      0.9225
+     ],
+     [
+      0.8975,
+      0.925,
+      0.9225
+     ],
+     [
+      0.8975,
+      0.9225,
+      0.9225
+     ],
+     [
+      0.8975,
+      0.92,
+      0.92
+     ],
+     [
+      0.8975,
+      0.92,
+      0.92
+     ],
+     [
+      0.8975,
+      0.92,
+      0.92
+     ],
+     [
+      0.8975,
+      0.92,
+      0.92
+     ],
+     [
+      0.895,
+      0.92,
+      0.92
+     ],
+     [
+      0.895,
+      0.92,
+      0.9175
+     ],
+     [
+      0.895,
+      0.92,
+      0.9175
+     ],
+     [
+      0.8925,
+      0.9175,
+      0.9125
+     ],
+     [
+      0.89,
+      0.915,
+      0.9125
+     ],
+     [
+      0.885,
+      0.915,
+      0.905
+     ],
+     [
+      0.8825,
+      0.915,
+      0.905
+     ],
+     [
+      0.8825,
+      0.915,
+      0.905
+     ],
+     [
+      0.88,
+      0.9075,
+      0.9025
+     ],
+     [
+      0.8775,
+      0.9075,
+      0.9025
+     ],
+     [
+      0.8725,
+      0.905,
+      0.9
+     ],
+     [
+      0.8625,
+      0.9,
+      0.895
+     ],
+     [
+      0.8525,
+      0.895,
+      0.8875
+     ],
+     [
+      0.85,
+      0.885,
+      0.8825
+     ],
+     [
+      0.8425,
+      0.8675,
+      0.8675
+     ],
+     [
+      0.8275,
+      0.8675,
+      0.86
+     ],
+     [
+      0.81,
+      0.8475,
+      0.8325
+     ],
+     [
+      0.795,
+      0.83,
+      0.8075
+     ],
+     [
+      0.77,
+      0.8025,
+      0.7675
+     ],
+     [
+      0.7325,
+      0.7725,
+      0.74
+     ],
+     [
+      0.6975,
+      0.7175,
+      0.7025
+     ],
+     [
+      0.6525,
+      0.665,
+      0.6525
+     ],
+     [
+      0.6,
+      0.595,
+      0.5975
+     ],
+     [
+      0.5275,
+      0.53,
+      0.52
+     ]
+    ]
+   },
+   "EQ14|goal|72": {
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "n_per_seed": 400,
+    "curve": [
+     [
+      0.895,
+      0.88,
+      0.8975
+     ],
+     [
+      0.895,
+      0.88,
+      0.895
+     ],
+     [
+      0.895,
+      0.88,
+      0.8925
+     ],
+     [
+      0.895,
+      0.88,
+      0.8925
+     ],
+     [
+      0.895,
+      0.88,
+      0.8925
+     ],
+     [
+      0.895,
+      0.8775,
+      0.8925
+     ],
+     [
+      0.8925,
+      0.875,
+      0.89
+     ],
+     [
+      0.89,
+      0.8725,
+      0.8875
+     ],
+     [
+      0.89,
+      0.8725,
+      0.885
+     ],
+     [
+      0.89,
+      0.8725,
+      0.885
+     ],
+     [
+      0.89,
+      0.8675,
+      0.885
+     ],
+     [
+      0.8875,
+      0.8675,
+      0.885
+     ],
+     [
+      0.8875,
+      0.8625,
+      0.8825
+     ],
+     [
+      0.885,
+      0.86,
+      0.8775
+     ],
+     [
+      0.8775,
+      0.855,
+      0.8725
+     ],
+     [
+      0.87,
+      0.8525,
+      0.8625
+     ],
+     [
+      0.86,
+      0.845,
+      0.85
+     ],
+     [
+      0.84,
+      0.8375,
+      0.835
+     ],
+     [
+      0.8325,
+      0.83,
+      0.8275
+     ],
+     [
+      0.82,
+      0.8075,
+      0.805
+     ],
+     [
+      0.81,
+      0.79,
+      0.805
+     ],
+     [
+      0.7875,
+      0.7725,
+      0.7925
+     ],
+     [
+      0.7575,
+      0.7475,
+      0.775
+     ],
+     [
+      0.725,
+      0.7275,
+      0.74
+     ],
+     [
+      0.6825,
+      0.6925,
+      0.6925
+     ],
+     [
+      0.63,
+      0.6525,
+      0.645
+     ],
+     [
+      0.585,
+      0.615,
+      0.5975
+     ],
+     [
+      0.54,
+      0.54,
+      0.5425
+     ],
+     [
+      0.475,
+      0.49,
+      0.465
+     ],
+     [
+      0.405,
+      0.4575,
+      0.4225
+     ],
+     [
+      0.335,
+      0.36,
+      0.365
+     ]
+    ]
+   }
+  }
+ },
+ "pub_offtheshelf_stale": {
+  "first": {
+   "max_rate": 0.055,
+   "cell": [
+    "PUBLIC",
+    "diffusion_pusht",
+    "goal",
+    12
+   ]
+  },
+  "hold10": {
+   "max_rate": 0.0225,
+   "cell": [
+    "PUBLIC",
+    "diffusion_pusht",
+    "goal",
+    12
+   ]
+  }
+ },
  "prose_macros": {
   "FollowActGoalForty": 0.11392405063291139,
   "FollowActJointForty": 0.125,
@@ -2177,6 +4561,8 @@
   "PubWideShiftEnv": "384",
   "PubMatchedShiftImgPx": "14",
   "PubMatchedShiftEnv": "74.7",
+  "PubWideRatio": "5.3",
+  "PubMatchedRatio": "1.04",
   "PubStaleFtRange": "0.1--0.3",
   "PubEqMGoalFirstMean": "35.3",
   "PubEqMGoalFirstRng": "33.5--36.5",
@@ -2246,6 +4632,188 @@
   "PubMatchedContrast": "label-consistent shift effective, image-shift ineffective",
   "PubMatchedTradeoff": "label-consistent shift lifts the mean per-seed follow rate by 35.3 percentage points while home-goal success is preserved; image-shift neither follows the displaced goal nor harms the home goal.",
   "RemedyVerdict": "The countermeasures do not remove the failure: under the wide-range shift schedule they expose a follow--precision trade-off and are \\emph{partially effective} on the public benchmark and \\emph{partially effective} on the arm platform. Under the matched-range schedule the replication is \\emph{effective}.",
+  "ArmHomeGoalFortySuccMean": "4.2",
+  "ArmHomeGoalFortySuccRng": "3.5--5.5",
+  "ArmHomeGoalTwentySuccMean": "30.5",
+  "ArmHomeGoalTwentySuccRng": "27.0--35.0",
+  "ArmHomeJointFortySuccMean": "3.1",
+  "ArmHomeJointFortySuccRng": "2.0--4.0",
+  "ArmHomeObjFortySuccMean": "55.9",
+  "ArmHomeObjFortySuccRng": "55.8--56.3",
+  "ArmHomeHomeFirstMean": "77.3",
+  "ArmHomeHomeFirstRng": "74.0--80.0",
+  "ArmDivGoalFortySuccMean": "27.5",
+  "ArmDivGoalFortySuccRng": "23.6--31.7",
+  "ArmDivGoalTwentySuccMean": "45.2",
+  "ArmDivGoalTwentySuccRng": "41.0--50.5",
+  "ArmDivJointFortySuccMean": "24.9",
+  "ArmDivJointFortySuccRng": "24.0--26.0",
+  "ArmDivObjFortySuccMean": "39.2",
+  "ArmDivObjFortySuccRng": "36.7--41.7",
+  "ArmDivHomeFirstMean": "62.0",
+  "ArmDivHomeFirstRng": "58.0--68.0",
+  "ArmHomeJointFortyStaleMean": "43.6",
+  "ArmHomeJointFortyStaleRng": "40.0--48.7",
+  "ArmDivFollowGainRng": "22.1--28.1",
+  "DpDivHomeHoldMean": "30.7",
+  "DpDivHomeHoldRng": "28.0--34.0",
+  "DpDivGoalFortySuccMean": "18.6",
+  "DpDivGoalFortySuccRng": "11.6--22.6",
+  "DpDivJointFortySuccMean": "15.8",
+  "DpDivJointFortySuccRng": "12.7--21.3",
+  "DpRelHomeHoldMean": "1.3",
+  "DpRelHomeHoldRng": "0.0--2.0",
+  "HwAgreeFirst": "2{,}597/2{,}700",
+  "HwAgreeFirstPct": "96.2",
+  "HwAgreeHoldPct": "96.3",
+  "PubCtrlHomeFirstMean": "58.7",
+  "PubCtrlHomeFirstRng": "51.0--63.0",
+  "PubEqMHomeFirstXMean": "57.7",
+  "PubEqMHomeFirstXRng": "54.0--61.0",
+  "PubCtrlHomeHoldMean": "40.3",
+  "PubCtrlHomeHoldRng": "33.0--46.0",
+  "PubEqMHomeHoldXMean": "26.7",
+  "PubEqMHomeHoldXRng": "24.0--31.0",
+  "PubCtrlHomeFinalMean": "8.0",
+  "PubCtrlHomeFinalRng": "7.0--9.0",
+  "PubEqMHomeFinalXMean": "6.0",
+  "PubEqMHomeFinalXRng": "3.0--10.0",
+  "GateWideEqFirstVerdict": "partially effective",
+  "GateWideEqFirstFollow": "+17.8",
+  "GateWideEqFirstHome": "-36.0",
+  "GateWideEqFirstFollowAbs": "17.8",
+  "GateWideEqFirstHomeAbs": "36.0",
+  "GateWideEqFirstFollowRng": "+15.2 to +21.0",
+  "GateWideEqHoldVerdict": "not effective",
+  "GateWideEqHoldFollow": "+2.5",
+  "GateWideEqHoldHome": "-34.7",
+  "GateWideEqHoldFollowAbs": "2.5",
+  "GateWideEqHoldHomeAbs": "34.7",
+  "GateWideEqHoldFollowRng": "+1.8 to +3.0",
+  "GateWideInvFirstVerdict": "not effective",
+  "GateWideInvFirstFollow": "+0.0",
+  "GateWideInvFirstHome": "-21.0",
+  "GateWideInvFirstFollowAbs": "0.0",
+  "GateWideInvFirstHomeAbs": "21.0",
+  "GateWideInvFirstFollowRng": "+0.0 to +0.0",
+  "GateWideInvHoldVerdict": "not effective",
+  "GateWideInvHoldFollow": "+0.0",
+  "GateWideInvHoldHome": "-21.7",
+  "GateWideInvHoldFollowAbs": "0.0",
+  "GateWideInvHoldHomeAbs": "21.7",
+  "GateWideInvHoldFollowRng": "+0.0 to +0.0",
+  "GateMatchedEqFirstVerdict": "effective",
+  "GateMatchedEqFirstFollow": "+35.3",
+  "GateMatchedEqFirstHome": "-1.0",
+  "GateMatchedEqFirstFollowAbs": "35.3",
+  "GateMatchedEqFirstHomeAbs": "1.0",
+  "GateMatchedEqFirstFollowRng": "+33.5 to +36.5",
+  "GateMatchedEqHoldVerdict": "partially effective",
+  "GateMatchedEqHoldFollow": "+16.6",
+  "GateMatchedEqHoldHome": "-13.7",
+  "GateMatchedEqHoldFollowAbs": "16.6",
+  "GateMatchedEqHoldHomeAbs": "13.7",
+  "GateMatchedEqHoldFollowRng": "+15.5 to +17.2",
+  "GateMatchedInvFirstVerdict": "not effective",
+  "GateMatchedInvFirstFollow": "+0.0",
+  "GateMatchedInvFirstHome": "-1.3",
+  "GateMatchedInvFirstFollowAbs": "0.0",
+  "GateMatchedInvFirstHomeAbs": "1.3",
+  "GateMatchedInvFirstFollowRng": "+0.0 to +0.0",
+  "GateMatchedInvHoldVerdict": "not effective",
+  "GateMatchedInvHoldFollow": "+0.0",
+  "GateMatchedInvHoldHome": "+3.0",
+  "GateMatchedInvHoldFollowAbs": "0.0",
+  "GateMatchedInvHoldHomeAbs": "3.0",
+  "GateMatchedInvHoldFollowRng": "+0.0 to +0.0",
+  "PubCtrlAmpTwelveFirstMean": "10.2",
+  "PubCtrlAmpTwelveFirstRng": "9.5--11.5",
+  "PubCtrlAmpTwelveHoldMean": "3.1",
+  "PubCtrlAmpTwelveHoldRng": "2.2--3.8",
+  "PubCtrlAmpTwentyFourFirstMean": "1.3",
+  "PubCtrlAmpTwentyFourFirstRng": "0.8--1.8",
+  "PubCtrlAmpTwentyFourHoldMean": "0.3",
+  "PubCtrlAmpTwentyFourHoldRng": "0.0--0.8",
+  "PubCtrlAmpFortyEightFirstMean": "0.1",
+  "PubCtrlAmpFortyEightFirstRng": "0.0--0.2",
+  "PubCtrlAmpFortyEightHoldMean": "0.0",
+  "PubCtrlAmpFortyEightHoldRng": "0.0--0.0",
+  "PubCtrlAmpSeventyTwoFirstMean": "0.0",
+  "PubCtrlAmpSeventyTwoFirstRng": "0.0--0.0",
+  "PubCtrlAmpSeventyTwoHoldMean": "0.0",
+  "PubCtrlAmpSeventyTwoHoldRng": "0.0--0.0",
+  "PubCtrlAmpGainRng": "0.24--0.71",
+  "PubEqMAmpTwelveFirstMean": "43.1",
+  "PubEqMAmpTwelveFirstRng": "42.2--44.8",
+  "PubEqMAmpTwelveHoldMean": "21.5",
+  "PubEqMAmpTwelveHoldRng": "20.2--24.0",
+  "PubEqMAmpTwentyFourFirstMean": "40.8",
+  "PubEqMAmpTwentyFourFirstRng": "40.2--41.8",
+  "PubEqMAmpTwentyFourHoldMean": "22.3",
+  "PubEqMAmpTwentyFourHoldRng": "21.8--22.8",
+  "PubEqMAmpFortyEightFirstMean": "52.6",
+  "PubEqMAmpFortyEightFirstRng": "52.0--53.0",
+  "PubEqMAmpFortyEightHoldMean": "28.2",
+  "PubEqMAmpFortyEightHoldRng": "26.0--30.5",
+  "PubEqMAmpSeventyTwoFirstMean": "35.3",
+  "PubEqMAmpSeventyTwoFirstRng": "33.5--36.5",
+  "PubEqMAmpSeventyTwoHoldMean": "16.6",
+  "PubEqMAmpSeventyTwoHoldRng": "15.5--17.2",
+  "PubEqMAmpGainRng": "0.89--1.06",
+  "ThrCtrlHomeEighty": "91.3",
+  "ThrCtrlHomeEightyFive": "91.0",
+  "ThrCtrlHomeNinety": "87.7",
+  "ThrCtrlHomeNinetyFive": "58.7",
+  "ThrCtrlTwelveEighty": "73.1",
+  "ThrCtrlTwelveEightyFive": "56.4",
+  "ThrCtrlTwelveNinety": "33.4",
+  "ThrCtrlTwelveNinetyFive": "10.2",
+  "ThrCtrlTwentyFourEighty": "21.9",
+  "ThrCtrlTwentyFourEightyFive": "12.9",
+  "ThrCtrlTwentyFourNinety": "6.5",
+  "ThrCtrlTwentyFourNinetyFive": "1.3",
+  "ThrCtrlFortyEightEighty": "2.4",
+  "ThrCtrlFortyEightEightyFive": "1.0",
+  "ThrCtrlFortyEightNinety": "0.4",
+  "ThrCtrlFortyEightNinetyFive": "0.1",
+  "ThrCtrlSeventyTwoEighty": "1.1",
+  "ThrCtrlSeventyTwoEightyFive": "0.4",
+  "ThrCtrlSeventyTwoNinety": "0.2",
+  "ThrCtrlSeventyTwoNinetyFive": "0.0",
+  "ThrInvMHomeEighty": "90.0",
+  "ThrInvMHomeEightyFive": "89.3",
+  "ThrInvMHomeNinety": "87.0",
+  "ThrInvMHomeNinetyFive": "57.3",
+  "ThrInvMSeventyTwoEighty": "0.1",
+  "ThrInvMSeventyTwoEightyFive": "0.0",
+  "ThrInvMSeventyTwoNinety": "0.0",
+  "ThrInvMSeventyTwoNinetyFive": "0.0",
+  "ThrEqMHomeEighty": "92.0",
+  "ThrEqMHomeEightyFive": "91.0",
+  "ThrEqMHomeNinety": "88.0",
+  "ThrEqMHomeNinetyFive": "57.7",
+  "ThrEqMTwelveEighty": "92.6",
+  "ThrEqMTwelveEightyFive": "91.2",
+  "ThrEqMTwelveNinety": "85.6",
+  "ThrEqMTwelveNinetyFive": "43.1",
+  "ThrEqMTwentyFourEighty": "93.5",
+  "ThrEqMTwentyFourEightyFive": "92.3",
+  "ThrEqMTwentyFourNinety": "85.3",
+  "ThrEqMTwentyFourNinetyFive": "40.8",
+  "ThrEqMFortyEightEighty": "91.5",
+  "ThrEqMFortyEightEightyFive": "90.8",
+  "ThrEqMFortyEightNinety": "87.2",
+  "ThrEqMFortyEightNinetyFive": "52.6",
+  "ThrEqMSeventyTwoEighty": "89.1",
+  "ThrEqMSeventyTwoEightyFive": "88.1",
+  "ThrEqMSeventyTwoNinety": "80.2",
+  "ThrEqMSeventyTwoNinetyFive": "35.3",
+  "ThrRows": "15{,}900",
+  "ThrMismatch": "0",
+  "PubOtsStaleMaxFirst": "5.5",
+  "PubOtsStaleSeventyTwoFirst": "0.0",
+  "PubOtsStaleMaxHold": "2.2",
+  "PubOtsStaleSeventyTwoHold": "0.0",
   "OverlapShareTen": 0.5835828115818577,
   "OverlapShareTwenty": 0.21910203741704806,
   "OverlapShareForty": 0.0
