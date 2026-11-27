@@ -76,7 +76,11 @@ suite.
 
 ## 4. Known non-determinism
 
-None in the paper build itself (byte-identical PDF verified). Retraining the
-policies is seed-controlled but hardware-dependent; the paper discloses that
+The paper build is content-deterministic: all numbers, tables and figure
+content regenerate identically (verified on a clean checkout). The figure
+PDFs and the final `main.pdf` embed creation timestamps in their metadata,
+so exact bytes differ between builds run at different times; a same-session
+rebuild reproduced the committed PDF byte-for-byte (27 pages). Retraining
+the policies is seed-controlled but hardware-dependent; the paper discloses that
 one model was trained on Kaggle and others on AMD/Colab instances, with a
 2,597/2,700 first-hit agreement check of the control arm across hardware.
