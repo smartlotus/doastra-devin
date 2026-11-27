@@ -1,149 +1,149 @@
 {
- "schema": "sprint-state-v1",
- "updated_utc": "2026-11-27T10:05:45Z",
- "sessions": {
-  "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
-  "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
-  "arm": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f"
- },
- "accepted": [
-  "P1",
-  "E1",
-  "E2",
-  "P2",
-  "E3",
-  "E4",
-  "S1",
-  "S2",
-  "S3",
-  "S4",
-  "P3",
-  "W1",
-  "P4",
-  "S5",
-  "P5",
-  "P6",
-  "W2a",
-  "P3b",
-  "P7",
-  "P8",
-  "S6",
-  "S7"
- ],
- "in_flight": {
-  "S3b": "arm"
- },
- "blocked": {},
- "revise_counts": {
-  "E1": 1,
-  "P1": 1
- },
- "colab": {
-  "balance_last": 12.91,
-  "used": {
-   "pub": 189.56,
-   "arm": 5.86,
-   "evid": 0.0,
-   "paper": 0.0
+  "schema": "sprint-state-v1",
+  "updated_utc": "2026-11-27T10:05:45Z",
+  "sessions": {
+    "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
+    "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
+    "arm": "https://app.devin.ai/sessions/09dc039f462341178ef4976e373a5d0f"
+  },
+  "accepted": [
+    "P1",
+    "E1",
+    "E2",
+    "P2",
+    "E3",
+    "E4",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "P3",
+    "W1",
+    "P4",
+    "S5",
+    "P5",
+    "P6",
+    "W2a",
+    "P3b",
+    "P7",
+    "P8",
+    "S6",
+    "S7"
+  ],
+  "in_flight": {
+    "S3b": "arm"
+  },
+  "blocked": {},
+  "revise_counts": {
+    "E1": 1,
+    "P1": 1
+  },
+  "colab": {
+    "balance_last": 12.91,
+    "used": {
+      "pub": 189.56,
+      "arm": 5.86,
+      "evid": 0.0,
+      "paper": 0.0
+    }
+  },
+  "escalations": [
+    16,
+    11
+  ],
+  "last_pr": {
+    "evid": 48,
+    "pub": 53,
+    "arm": 55
+  },
+  "pending_dispatch": {},
+  "last_verdict": {
+    "E2": {
+      "sha": "fcdb564b9534dc542800bf950ffb14a5ab333da3",
+      "verdict": "ACCEPT"
+    },
+    "P2": {
+      "sha": "80a2877d2160c82e4f6cf7ed1a3ca97592e8321a",
+      "verdict": "ACCEPT"
+    },
+    "E3": {
+      "sha": "9a00e6d627ff4be7e14842edc6a8c7a4f963fcb9",
+      "verdict": "ACCEPT"
+    },
+    "E4": {
+      "sha": "d435376a3acfc97b69977e1eb059ae0863360c55",
+      "verdict": "ACCEPT"
+    },
+    "S1": {
+      "sha": "merged via architect release",
+      "verdict": "ACCEPT",
+      "note": "cap exceeded 5.86/5, manually released (Issue #24)"
+    },
+    "S2": {
+      "sha": "4f158d609c74c86eac7f19f704657e9306bc7217",
+      "verdict": "ACCEPT"
+    },
+    "S3": {
+      "sha": "8a18c76b3a52d9aaaf94c216c3d2204ed0ce3fef",
+      "verdict": "ACCEPT"
+    },
+    "S4": {
+      "sha": "bf93ba0d6b4563f3f01f645c3bf1852d6a8b51ab",
+      "verdict": "ACCEPT"
+    },
+    "P3": {
+      "sha": "1c73de9149c6d192117db0b10d7edfcad9258db6",
+      "verdict": "ACCEPT"
+    },
+    "W1": {
+      "sha": "262d423fd86ab75d59c2e8371043da92144649ea",
+      "verdict": "ACCEPT"
+    },
+    "P4": {
+      "sha": "1bf9bd091272c7242a93240072ee374fb6fdc60c",
+      "verdict": "ACCEPT"
+    },
+    "S5": {
+      "sha": "a6cc46f82e7c133b96ae5fa2579b7fa7464e2458",
+      "verdict": "ACCEPT"
+    },
+    "P5": {
+      "sha": "0a86657536df1a3b6267440985c1680bd0dbdd63",
+      "verdict": "ACCEPT"
+    },
+    "P6": {
+      "sha": "ebc6132c10c31207b4d376a59f2343f0d33113e1",
+      "verdict": "ACCEPT"
+    },
+    "W2a": {
+      "sha": "6c3bcd887e3419bac9467029f8133cb59c88395d",
+      "verdict": "ACCEPT"
+    },
+    "P3b": {
+      "sha": "8b953597bcfdfcdc87fa39757112cbfc2236328b",
+      "verdict": "ACCEPT"
+    },
+    "P7": {
+      "sha": "a6faeacdeca217fa3b795f9708219eb64251ae9c",
+      "verdict": "ACCEPT"
+    },
+    "P8": {
+      "sha": "cc785a74740e7e6ed2db8eee40cdc6416937bb0a",
+      "verdict": "ACCEPT"
+    },
+    "S6": {
+      "sha": "6a97b40b5e112fada6f430848af563935c5d86ed",
+      "verdict": "ACCEPT"
+    },
+    "S7": {
+      "sha": "4e92ff3fe45d2d20cd73a6eabd19ca538aa590cd",
+      "verdict": "ACCEPT"
+    }
+  },
+  "vultr": {
+    "used": {
+      "pub": 0.0,
+      "arm": 15.6
+    }
   }
- },
- "escalations": [
-  16,
-  11
- ],
- "last_pr": {
-  "evid": 48,
-  "pub": 53,
-  "arm": 55
- },
- "pending_dispatch": {},
- "last_verdict": {
-  "E2": {
-   "sha": "fcdb564b9534dc542800bf950ffb14a5ab333da3",
-   "verdict": "ACCEPT"
-  },
-  "P2": {
-   "sha": "80a2877d2160c82e4f6cf7ed1a3ca97592e8321a",
-   "verdict": "ACCEPT"
-  },
-  "E3": {
-   "sha": "9a00e6d627ff4be7e14842edc6a8c7a4f963fcb9",
-   "verdict": "ACCEPT"
-  },
-  "E4": {
-   "sha": "d435376a3acfc97b69977e1eb059ae0863360c55",
-   "verdict": "ACCEPT"
-  },
-  "S1": {
-   "sha": "merged via architect release",
-   "verdict": "ACCEPT",
-   "note": "cap exceeded 5.86/5, manually released (Issue #24)"
-  },
-  "S2": {
-   "sha": "4f158d609c74c86eac7f19f704657e9306bc7217",
-   "verdict": "ACCEPT"
-  },
-  "S3": {
-   "sha": "8a18c76b3a52d9aaaf94c216c3d2204ed0ce3fef",
-   "verdict": "ACCEPT"
-  },
-  "S4": {
-   "sha": "bf93ba0d6b4563f3f01f645c3bf1852d6a8b51ab",
-   "verdict": "ACCEPT"
-  },
-  "P3": {
-   "sha": "1c73de9149c6d192117db0b10d7edfcad9258db6",
-   "verdict": "ACCEPT"
-  },
-  "W1": {
-   "sha": "262d423fd86ab75d59c2e8371043da92144649ea",
-   "verdict": "ACCEPT"
-  },
-  "P4": {
-   "sha": "1bf9bd091272c7242a93240072ee374fb6fdc60c",
-   "verdict": "ACCEPT"
-  },
-  "S5": {
-   "sha": "a6cc46f82e7c133b96ae5fa2579b7fa7464e2458",
-   "verdict": "ACCEPT"
-  },
-  "P5": {
-   "sha": "0a86657536df1a3b6267440985c1680bd0dbdd63",
-   "verdict": "ACCEPT"
-  },
-  "P6": {
-   "sha": "ebc6132c10c31207b4d376a59f2343f0d33113e1",
-   "verdict": "ACCEPT"
-  },
-  "W2a": {
-   "sha": "6c3bcd887e3419bac9467029f8133cb59c88395d",
-   "verdict": "ACCEPT"
-  },
-  "P3b": {
-   "sha": "8b953597bcfdfcdc87fa39757112cbfc2236328b",
-   "verdict": "ACCEPT"
-  },
-  "P7": {
-   "sha": "a6faeacdeca217fa3b795f9708219eb64251ae9c",
-   "verdict": "ACCEPT"
-  },
-  "P8": {
-   "sha": "cc785a74740e7e6ed2db8eee40cdc6416937bb0a",
-   "verdict": "ACCEPT"
-  },
-  "S6": {
-   "sha": "6a97b40b5e112fada6f430848af563935c5d86ed",
-   "verdict": "ACCEPT"
-  },
-  "S7": {
-   "sha": "4e92ff3fe45d2d20cd73a6eabd19ca538aa590cd",
-   "verdict": "ACCEPT"
-  }
- },
- "vultr": {
-  "used": {
-   "pub": 0.0,
-   "arm": 31.2
-  }
- }
 }
