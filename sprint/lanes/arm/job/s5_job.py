@@ -106,7 +106,7 @@ def upload(path, name):
 
 def main():
     socket.setdefaulttimeout(60)
-    assert sys.version_info[:2] == (3, 13), "wheelhouse is cp313-only"
+    assert sys.version_info[:2] in ((3, 13), (3, 12)) or os.environ.get("S5_SKIP_VENV"), "wheelhouse is cp313-only"
     ARM.mkdir(parents=True, exist_ok=True)
     INPUTS.mkdir(exist_ok=True)
 
@@ -116,7 +116,8 @@ def main():
         t.extractall(BUNDLE_DIR)
     sys.path.insert(0, str(BUNDLE_DIR))
 
-    dl(WHEELHOUSE_ID, ARM / "wheelhouse.tar", WHEELHOUSE_SHA)
+    if not os.environ.get("S5_SKIP_VENV"):
+        dl(WHEELHOUSE_ID, ARM / "wheelhouse.tar", WHEELHOUSE_SHA)
     dl(NATIVE_ID, INPUTS / "native.tar")
     dl(BACKBONE_ID, INPUTS / "resnet18-f37072fd.pth", BACKBONE_SHA)
     demo_id = os.environ["S5_DEMO_FILE_ID"]
@@ -125,10 +126,17 @@ def main():
     # venv
     venv = ARM / "venv"
     frozen = ARM / "frozen"
-    if not frozen.exists():
+    if not os.environ.get("S5_SKIP_VENV") and not frozen.exists():
         with tarfile.open(ARM / "wheelhouse.tar") as t:
             t.extractall(frozen)
-    if not (venv / "bin/python").exists():
+    if os.environ.get("S5_SKIP_VENV") and not (venv / "bin/python").exists():
+        (venv / "bin").mkdir(parents=True, exist_ok=True)
+        # shell wrapper, not a symlink: python resolves sys.prefix through argv0
+        # symlink location, which breaks site-packages discovery (hit on AMD).
+        w = venv / "bin/python"
+        w.write_text(f"#!/bin/sh\nexec {sys.executable} \"$@\"\n")
+        w.chmod(0o755)
+    if not os.environ.get("S5_SKIP_VENV") and not (venv / "bin/python").exists():
         run(sys.executable, "-m", "venv", "--without-pip", venv)
         lock = next(frozen.rglob("linux_requirements.lock"))
         run(sys.executable, "-m", "pip", "--python", str(venv / "bin/python"), "install",

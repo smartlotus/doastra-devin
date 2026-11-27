@@ -1,0 +1,25 @@
+{
+ "cells": 20,
+ "cost": {
+  "amd_gpu_hours": 20.0,
+  "amd_instance_hours": 42.0,
+  "colab_ccu": 0.0,
+  "colab_units_used": 0.0,
+  "kaggle_cpu_hours": 0.0,
+  "kaggle_gpu_hours": 0.0,
+  "vultr_usd": 15.6
+ },
+ "deviations": [
+  "amd instance deleted mid-eval (coordination), ~568 rows re-evaluated",
+  "disk-full crash: 16 shards rc=1 rerun, 2 trainings paused+resumed",
+  "seed 61049 missing due to half-open range; supplemented",
+  "backend migration local-glfw -> AMD cpu-osmesa; final dataset uniform",
+  "kaggle cpu kernels produced zero rows",
+  "REL arm failure not causally separated (route vs implementation)"
+ ],
+ "gate_G3": "partial",
+ "models": 9,
+ "package": "S6",
+ "rows": 9000,
+ "seeds_per_cell": 50
+}
