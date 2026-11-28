@@ -42,8 +42,11 @@ for arm in ("CTRL", "EQ14"):
         home = rate(cells.get((arm, seed, "home", 0)))
         lo = [rate(cells.get((arm, seed, "goal", a))) for a in (12, 24)]
         hi = [rate(cells.get((arm, seed, "goal", a))) for a in (16, 32, 64)]
-        lo_mean = sum(v for v in lo if v is not None) / max(len([v for v in lo if v is not None]), 1)
-        hi_mean = sum(v for v in hi if v is not None) / max(len([v for v in hi if v is not None]), 1)
+        if any(v is None for v in lo + hi):
+            raise SystemExit(f"incomplete cells for {arm} seed {seed}: "
+                             f"lo={lo} hi={hi} — refusing verdict on partial data")
+        lo_mean = sum(lo) / len(lo)
+        hi_mean = sum(hi) / len(hi)
         d = {"arm": arm, "seed": seed, "home_first": home,
              "mean_12_24": lo_mean, "mean_16_32_64": hi_mean,
              "delta": hi_mean - lo_mean,
