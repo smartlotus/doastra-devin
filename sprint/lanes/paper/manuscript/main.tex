@@ -284,11 +284,28 @@ shifts at 40\,mm both reach the displaced goal in only
 rollouts (Table~\ref{tab:cls40}); Figures~\ref{fig:classes}
 and~\ref{fig:gain} give the outcome classes at every amplitude and the
 tracking gain. Re-evaluating the same checkpoints with 600-step
-non-terminating rollouts (Table~\ref{tab:arm}) leaves this picture unchanged
-under all three criteria: the ACT checkpoint succeeds at home in
-\ArmActHomeSuccFirst\% of rollouts (first-hit) but at a $+40$\,mm goal shift
-reaches the displaced goal in \ArmActGoalPFortySuccHold\% under hold-10,
-while first reaching the home goal in \ArmActGoalPFortyHomeFirst\%.
+non-terminating rollouts over the full displacement grid --- every
+combination of home, object, goal and joint shifts at $\pm20$ and
+$\pm40$\,mm along both axes, fifty initial states paired across the two
+policies, 2,000 rollouts in total (Table~\ref{tab:arm}) --- leaves this
+picture unchanged under all three criteria: the ACT checkpoint succeeds at
+home in \ArmActHomeSuccFirst\% of rollouts (first-hit) but at a
+$+40$\,mm goal shift reaches the displaced goal in
+\ArmActGoalPFortySuccHold\% under hold-10, while first reaching the home
+goal in \ArmActGoalPFortyHomeFirst\%. At $\pm20$\,mm goal shifts the
+nominal first-hit successes are mostly overlap artefacts: in every such
+cell the share of rollouts that reach the home goal first exceeds the
+first-hit success rate, so the behavioural anchor is the memorised position
+even where the criteria cannot separate the two goals.
+
+One asymmetry stands out: at a $+40$\,mm shift along the $y$ axis the
+diffusion checkpoint reaches the displaced goal in
+\ArmDpGoalPYFortySuccFirst\% of rollouts under first-hit, against
+\ArmDpGoalPXFortySuccFirst\% along $x$ --- but it holds for ten steps in
+only \ArmDpGoalPYFortySuccHold\% and never finishes there, while still
+reaching the home goal first in \ArmDpGoalPYFortyHomeFirst\%. A partial,
+direction-specific leakage of visual goal following cannot be excluded; we
+report it as an unexplained observation.
 
 \begin{table}[t]\centering
 \caption{Historical checkpoints, first-hit success by displacement condition.}
@@ -330,9 +347,12 @@ while first reaching the home goal in \ArmActGoalPFortyHomeFirst\%.
 \end{figure}
 
 \begin{table}[t]\centering\small
-\caption{Historical checkpoints, non-terminating 600-step rollouts.
+\caption{Historical checkpoints, non-terminating 600-step rollouts over the
+  full displacement grid, fifty initial states paired across the two policies.
   \emph{home-first} is the share of rollouts that first reached tolerance of
-  the undisplaced goal; \emph{follow/stale} is the hold-10 decomposition.}
+  the undisplaced goal; \emph{follow/stale} is the hold-10 decomposition.
+  Object-shift cells displace only the block start, so follow equals success
+  there.}
 \label{tab:arm}
 \input{tables/diag_arm}
 \end{table}
@@ -720,9 +740,12 @@ consistency check after the fact localised the failure to the
 evaluation-time decoding of relative actions rather than to the training
 objective, so we draw no conclusion about relative actions either way. The
 diffusion-policy result has no matched control. The
-historical checkpoints were re-evaluated without early termination only on a
-subset of conditions. All results are in simulation; we make no claim about
-hardware behaviour.
+historical checkpoints' non-terminating re-evaluation covers the full
+displacement grid with paired initial states, but 36 of its 2,000 rollouts
+were run on a different inference device after a cloud instance expired
+(same rendering back-end and sampling; no per-device agreement analysis),
+and the direction-specific leakage at $+40$\,mm $y$ is unexplained. All
+results are in simulation; we make no claim about hardware behaviour.
 
 \section{Conclusion}
 Scoring each rollout against both the placed and the undisplaced goal shows

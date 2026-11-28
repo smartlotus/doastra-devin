@@ -344,10 +344,15 @@ def tbl_pub(rows, numbers, macros):
 
 
 def arm_keyfn(r):
-    """Direction-aware cell key for arm rows: (policy, kind, gx_mm, gy_mm)."""
-    g = r["g"]
+    """Direction-aware cell key for arm rows: (policy, kind, gx_mm, gy_mm).
+    For object shifts the goal does not move (g is zero); key those cells by
+    the object displacement instead so they neither collapse into nor get
+    labelled as the home cell."""
+    v = r["g"]
+    if r["kind"] == "object" and r.get("object_shift"):
+        v = r["object_shift"]
     return (r["policy_id"], r["kind"],
-            round(g[0] * 1000), round(g[1] * 1000))
+            round(v[0] * 1000), round(v[1] * 1000))
 
 
 def tbl_arm(rows, numbers, macros):
@@ -358,7 +363,7 @@ def tbl_arm(rows, numbers, macros):
     order = {p: i for i, p in enumerate(("ACT_LEGACY", "DP_LEGACY"))}
 
     def cond_label(kind, gx, gy):
-        if gx == 0 and gy == 0:
+        if kind == "home":
             return "home"
         axis = "$x$" if gy == 0 else "$y$"
         mag = gx if gy == 0 else gy
@@ -425,6 +430,26 @@ def tbl_arm(rows, numbers, macros):
     g40n = tabs["hold10"].get(("ACT_LEGACY", "goal", 40, 0), {}).get("n", 0)
     if g40n:
         macros.append(("ArmActGoalPFortyHomeFirst", pct(home_hit / g40n)))
+
+    # x/y asymmetry observation (S3b): the diffusion checkpoint partly follows
+    # a +40 mm y shift under first-hit but not an x shift.
+    def succ(tab, key):
+        c = tab.get(key, {})
+        return pct((c.get("follow", 0) + c.get("both", 0)) / c["n"]) if c.get("n") else None
+    yp = ("DP_LEGACY", "goal", 0, 40)
+    xp = ("DP_LEGACY", "goal", 40, 0)
+    for key, crit, tag in ((yp, "first", "ArmDpGoalPYFortySuccFirst"),
+                           (yp, "hold10", "ArmDpGoalPYFortySuccHold"),
+                           (xp, "first", "ArmDpGoalPXFortySuccFirst")):
+        v = succ(tabs[crit], key)
+        if v is not None:
+            macros.append((tag, v))
+    nyp = tabs["hold10"].get(yp, {}).get("n", 0)
+    if nyp:
+        hf = sum(1 for r in rows
+                 if arm_keyfn(r) == yp and r.get("valid", True)
+                 and r.get("hit_home_first"))
+        macros.append(("ArmDpGoalPYFortyHomeFirst", pct(hf / nyp)))
 
 
 def prior_macros(numbers):
@@ -1709,20 +1734,32 @@ def main():
     FIGS.mkdir(exist_ok=True)
 
     # Upstream lane rows merged on main (W1 deps: P3 public benchmark, S3 arm).
+    # S3b supersedes the original S3 small-sample re-evaluation once accepted:
+    # same schema, paired initial states over the full condition grid. Its rows
+    # name the policies ACT/DP with the legacy arm in the `arm` field, so the
+    # policy id is normalised to the ACT_LEGACY/DP_LEGACY form the tables expect.
     pub_files = find_rows("pub/rows", "P3.*.jsonl.gz")
+    s3b_files = find_rows("arm/rows", "S3b.*.jsonl.gz")
     arm_files = find_rows("arm/results", "s3_episodes_*.jsonl.gz")
     pub_rows = [r for r in lane_rows(pub_files)
                 if r["arm"] == "PUBLIC"] if pub_files else []
-    arm_rows = lane_rows(arm_files) if arm_files else []
+    if s3b_files:
+        arm_rows = []
+        for r in lane_rows(s3b_files):
+            r = dict(r)
+            r["policy_id"] = {"ACT": "ACT_LEGACY", "DP": "DP_LEGACY"}.get(
+                r["policy_id"], r["policy_id"])
+            arm_rows.append(r)
+        arm_files = s3b_files
+    else:
+        arm_rows = lane_rows(arm_files) if arm_files else []
 
     # W2 inputs: remedy comparison + extended eval, whenever their rows land.
     # Controlled arm comparison: the three ACT arms of one package only (the
     # Diffusion varied-goal arm has no matched control and is reported in prose).
     remedy_arm_files = find_rows("arm/rows", "S6.*.jsonl.gz")
     remedy_pub_files = find_rows("pub/rows", "P5.*.jsonl.gz")
-    ext_files = (find_rows("arm/rows", "S3b.*.jsonl.gz")
-                 + find_rows("arm/results", "s3b*.jsonl.gz")
-                 + find_rows("pub/rows", "P3b.*.jsonl.gz"))
+    ext_files = find_rows("pub/rows", "P3b.*.jsonl.gz")
     remedy_arm_rows = lane_rows(remedy_arm_files) if remedy_arm_files else []
     remedy_pub_rows = lane_rows(remedy_pub_files) if remedy_pub_files else []
     ext_rows = lane_rows(ext_files) if ext_files else []
