@@ -1,0 +1,191 @@
+{
+ "package": "W2",
+ "lane": "paper",
+ "branch": "sprint/paper-w2",
+ "question": "Complete first draft (sections 1-9 + abstract) restructured per WORKORDERS 2026-11-27: diagnosis -> criterion effects -> label-consistent goal coverage remedies -> discussion/limitations.",
+ "results": {
+  "build_ok": true,
+  "pdf": {
+   "pages": 27,
+   "errors": 0,
+   "undefined_references": 0
+  },
+  "abstract_words": 236,
+  "claims": 31,
+  "arm_controlled": {
+   "home_hold10_pct": "68-78",
+   "goal40_success_pct": "3.5-5.5",
+   "goal40_stale_pct": "52.8-61.8",
+   "object40_pct": "55.8-56.3"
+  },
+  "arm_varied_goal": {
+   "follow_gain_pp": 25.1,
+   "per_seed_pp": "22.1-28.1",
+   "home_drop_pp": 24.0,
+   "verdict": "partially effective"
+  },
+  "pub_gates": {
+   "Wide|EQ|first": {
+    "gate": "G3",
+    "remedy": "EQ",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "first",
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1775,
+    "per_seed_follow_diff": [
+     0.17,
+     0.21,
+     0.1525
+    ],
+    "mean_home_diff": -0.36
+   },
+   "Wide|EQ|hold10": {
+    "gate": "G3",
+    "remedy": "EQ",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "hold10",
+    "overall": "NONE",
+    "mean_follow_diff": 0.025,
+    "per_seed_follow_diff": [
+     0.0275,
+     0.03,
+     0.0175
+    ],
+    "mean_home_diff": -0.3467
+   },
+   "Wide|INV|first": {
+    "gate": "G3",
+    "remedy": "INV",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "first",
+    "overall": "NONE",
+    "mean_follow_diff": 0.0,
+    "per_seed_follow_diff": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_home_diff": -0.21
+   },
+   "Wide|INV|hold10": {
+    "gate": "G3",
+    "remedy": "INV",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "hold10",
+    "overall": "NONE",
+    "mean_follow_diff": 0.0,
+    "per_seed_follow_diff": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_home_diff": -0.2167
+   },
+   "Matched|EQ14|first": {
+    "gate": "G3",
+    "remedy": "EQ14",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "first",
+    "overall": "EFFECTIVE",
+    "mean_follow_diff": 0.3533,
+    "per_seed_follow_diff": [
+     0.335,
+     0.36,
+     0.365
+    ],
+    "mean_home_diff": -0.01
+   },
+   "Matched|EQ14|hold10": {
+    "gate": "G3",
+    "remedy": "EQ14",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "hold10",
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1658,
+    "per_seed_follow_diff": [
+     0.1725,
+     0.155,
+     0.17
+    ],
+    "mean_home_diff": -0.1367
+   },
+   "Matched|INV14|first": {
+    "gate": "G3",
+    "remedy": "INV14",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "first",
+    "overall": "NONE",
+    "mean_follow_diff": 0.0,
+    "per_seed_follow_diff": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_home_diff": -0.0133
+   },
+   "Matched|INV14|hold10": {
+    "gate": "G3",
+    "remedy": "INV14",
+    "control": "CTRL",
+    "kind": "goal",
+    "shift": 72.0,
+    "criterion": "hold10",
+    "overall": "NONE",
+    "mean_follow_diff": 0.0,
+    "per_seed_follow_diff": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_home_diff": 0.03
+   }
+  },
+  "pub_final_control_home_pct": "7-9",
+  "hardware_agreement": {
+   "n": 2700,
+   "agree_first": 2597,
+   "agree_hold10": 2599,
+   "agree_final": 2665
+  },
+  "threshold_sensitivity": {
+   "post_hoc": true,
+   "rows": 15900,
+   "mismatch_at_095": 0
+  },
+  "dp_varied_goal": {
+   "goal40_hold10_pct": "11.6-22.6",
+   "home_hold10_pct": "28-34",
+   "matched_control": false
+  },
+  "relative_action": "no conclusion (pending diagnosis)",
+  "review_items_applied": 8
+ },
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 0,
+  "wall_hours": 1.5,
+  "vultr_usd": 0
+ },
+ "deviations": [
+  "threshold sensitivity limited to P7/P8 rows (only they log max_coverage_current)",
+  "W2a claim 'off-the-shelf never produce stale' contradicted by P3b (5.5% first-hit at 12px); rewritten as rare",
+  "sequential 'both' on public benchmark (P8, 18 first-hit rollouts) now disclosed",
+  "remedy_arm table restricted to S6 ACT arms; S7 Diffusion arm reported in prose only without contrast",
+  "AnyGoal 'goal-conditional training' sentence removed (not in E4 record)",
+  "title changed"
+ ]
+}

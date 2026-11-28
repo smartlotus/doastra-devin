@@ -1,0 +1,22 @@
+{
+ "cells": 20,
+ "cost": {
+  "amd_instance_hours": 26.0,
+  "colab_units_used": 0,
+  "kaggle_gpu_hours": 0.0,
+  "vultr_usd": 0.0
+ },
+ "deviations": [
+  "AMD instance died at credits exhaustion with DP 964/1000 rows preserved; gap 36 rows re-run on local CPU inference (same osmesa render backend, same DDIM25 sampling; inference device cuda->cpu noted)",
+  "ACT rows evaluated on AMD CPU shards, DP rows on AMD GPU shards + local CPU gap fill",
+  "eval seeds use closed range 61000-61049 inclusive (50 seeds), correcting the earlier half-open trap"
+ ],
+ "lane": "arm",
+ "package": "S3b",
+ "render_backend": "osmesa software, uniform across all 2000 rollouts",
+ "rows": 2000,
+ "sampler": {
+  "dp": "DDIM25"
+ },
+ "seeds_per_cell": 50
+}

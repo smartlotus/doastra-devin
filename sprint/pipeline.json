@@ -15,7 +15,8 @@
     "pub": 3,
     "arm": 2
    }
-  }
+  },
+  "experiment_freeze": "2026-12-08"
  },
  "lanes": {
   "evid": {
@@ -184,6 +185,16 @@
    "usd_cap": 30
   },
   {
+   "id": "P9",
+   "lane": "pub",
+   "deps": [
+    "P8"
+   ],
+   "type": "rows",
+   "min_valid": 80,
+   "usd_cap": 25
+  },
+  {
    "id": "S1",
    "lane": "arm",
    "deps": [],
@@ -277,6 +288,36 @@
    "usd_cap": 50
   },
   {
+   "id": "S7b",
+   "lane": "arm",
+   "deps": [
+    "S7"
+   ],
+   "type": "rows",
+   "min_valid": 40,
+   "usd_cap": 40,
+   "gate": {
+    "name": "G3-arm-dp",
+    "type": "remedy",
+    "platform": "so100_mujoco",
+    "policy_id": "DP",
+    "control": "DP-ABS-HOME",
+    "remedies": [
+     "DP-ABS-DIV"
+    ]
+   }
+  },
+  {
+   "id": "S6b",
+   "lane": "arm",
+   "deps": [
+    "S6"
+   ],
+   "type": "rows",
+   "usd_cap": 15,
+   "min_valid": 40
+  },
+  {
    "id": "W1",
    "lane": "paper",
    "deps": [
@@ -316,7 +357,6 @@
    "deps": [
     "W2a",
     "S6",
-    "S3b",
     "P7",
     "P3b"
    ],
@@ -347,7 +387,11 @@
    "deps": [
     "RT1",
     "P8",
-    "S7"
+    "S7",
+    "S3b",
+    "S7b",
+    "S6b",
+    "P9"
    ],
    "type": "doc",
    "executor": "evid",

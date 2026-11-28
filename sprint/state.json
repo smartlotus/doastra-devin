@@ -1,6 +1,6 @@
 {
  "schema": "sprint-state-v1",
- "updated_utc": "2026-11-25T16:13:56Z",
+ "updated_utc": "2026-11-28T11:41:42Z",
  "sessions": {
   "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
   "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
@@ -25,11 +25,17 @@
   "P6",
   "W2a",
   "P3b",
-  "P7"
+  "P7",
+  "P8",
+  "S6",
+  "S7",
+  "W2",
+  "S3b"
  ],
  "in_flight": {
-  "S6": "arm",
-  "P8": "pub"
+  "P9": "pub",
+  "S7b": "arm",
+  "S6b": "arm"
  },
  "blocked": {},
  "revise_counts": {
@@ -50,9 +56,9 @@
   11
  ],
  "last_pr": {
-  "evid": 48,
-  "pub": 52,
-  "arm": 41
+  "evid": 57,
+  "pub": 53,
+  "arm": 59
  },
  "pending_dispatch": {},
  "last_verdict": {
@@ -124,11 +130,34 @@
   "P7": {
    "sha": "a6faeacdeca217fa3b795f9708219eb64251ae9c",
    "verdict": "ACCEPT"
+  },
+  "P8": {
+   "sha": "cc785a74740e7e6ed2db8eee40cdc6416937bb0a",
+   "verdict": "ACCEPT"
+  },
+  "S6": {
+   "sha": "6a97b40b5e112fada6f430848af563935c5d86ed",
+   "verdict": "ACCEPT"
+  },
+  "S7": {
+   "sha": "4e92ff3fe45d2d20cd73a6eabd19ca538aa590cd",
+   "verdict": "ACCEPT"
+  },
+  "W2": {
+   "sha": "01cbc2e966dc2b0cb5df6366148daa050af6a9c3",
+   "verdict": "ACCEPT"
+  },
+  "S3b": {
+   "sha": "ee67203307d980474a64bd0dde195b4e724e384b",
+   "verdict": "ACCEPT"
   }
  },
  "vultr": {
   "used": {
-   "pub": 0.0
+   "pub": 0.0,
+   "arm": 15.6,
+   "paper": 0.0
   }
- }
+ },
+ "updated": "2026-11-28T11:55:00Z"
 }

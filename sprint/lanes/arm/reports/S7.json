@@ -1,0 +1,23 @@
+{
+ "cells": 8,
+ "cost": {
+  "amd_gpu_hours": 26.0,
+  "amd_instance_hours": 55.0,
+  "colab_units_used": 0.0,
+  "kaggle_cpu_hours": 0.0,
+  "kaggle_gpu_hours": 0.0,
+  "vultr_usd": 15.6
+ },
+ "deviations": [
+  "dprel first-round eval crashed rc=1: EE-relative wrapper was ACT-only; wrote EeRelativeDpPolicy and reran",
+  "dpdiv seed 61049 missing (half-open range, second occurrence); supplemented",
+  "rel_s103 resumed after disk-full; meta json is resume-variant",
+  "eval backend differs from S6 (GPU vs CPU); no cross-package bitwise comparison",
+  "REL failure not causally separated (route vs implementation), consistent across ACT and DP"
+ ],
+ "models": 6,
+ "package": "S7",
+ "rows": 2400,
+ "seeds_per_cell": 50,
+ "training_volume_evidence": "probe home hits 4k=0/10, 20k=2/10, 40k=4/10 monotonic"
+}
