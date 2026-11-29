@@ -2501,10 +2501,11 @@
  ],
  "baseline_arm": {
   "per_seed_first_hit": {
-   "101": 0.78,
-   "102": 0.82,
-   "103": 0.76
+   "101": 0.74,
+   "102": 0.8,
+   "103": 0.78
   },
+  "source": "S6.summary.json home cells (paired evaluation)",
   "gate_g2": {
    "mean_success_first": 0.7867,
    "min_success_first": 0.76,
@@ -2847,7 +2848,39 @@
     0.0
    ],
    "mean_home_diff": 0.03
+  },
+  "Matched|EQ14|first|joint": {
+   "gate": "G3",
+   "remedy": "EQ14",
+   "control": "CTRL",
+   "kind": "joint",
+   "shift": 72.0,
+   "criterion": "first",
+   "overall": "EFFECTIVE",
+   "mean_follow_diff": 0.3833,
+   "per_seed_follow_diff": [
+    0.405,
+    0.3875,
+    0.3575
+   ],
+   "mean_home_diff": -0.01
   }
+ },
+ "p9_subpixel": {
+  "prediction_registered": "EQ14 per-seed mean success_first at 16/32/64px >= mean at 12/24px + 8pp, each seed",
+  "prediction_holds": false,
+  "per_seed_delta_pp": {
+   "EQ14_s0": 11.1,
+   "EQ14_s1": 12.2,
+   "EQ14_s2": 6.5
+  },
+  "eq14_32px_first": {
+   "s0": 0.557,
+   "s1": 0.57,
+   "s2": 0.512
+  },
+  "ctrl_all_amps_le_16px": "<=0.07 at 16px, 0 at >=32px",
+  "step2_training": "not started (prediction failed per work order)"
  },
  "amplitude_sweep": {
   "CTRL|success_first|12": [
@@ -5079,8 +5112,8 @@
   "PubInvMHomeHoldRng": "36.0--49.0",
   "PubEqMGainMean": "0.92",
   "PubInvMGainMean": "-0.01",
-  "ArmBaselineMean": "78.7",
-  "ArmBaselineMin": "76.0",
+  "ArmBaselineMean": "77.3",
+  "ArmBaselineMin": "74.0",
   "ArmCurveFirstFiveK": "48.0",
   "ArmCurveHoldFiveK": "34.0",
   "ArmCurveFinalFiveK": "16.0",
@@ -5225,6 +5258,15 @@
   "GateMatchedInvHoldFollowAbs": "0.0",
   "GateMatchedInvHoldHomeAbs": "3.0",
   "GateMatchedInvHoldFollowRng": "+0.0 to +0.0",
+  "GateMatchedEqJointFirstVerdict": "effective",
+  "GateMatchedEqJointFirstFollow": "+38.3",
+  "GateMatchedEqJointFirstFollowAbs": "38.3",
+  "GateMatchedEqJointFirstHome": "-1.0",
+  "GateMatchedEqJointFirstFollowRng": "+35.8 to +40.5",
+  "PubSubpixDeltaMin": "6.5",
+  "PubSubpixDeltaMax": "12.2",
+  "PubEqAmpThirtyTwoFirstMean": "54.6",
+  "PubSubpixPrediction": "did not hold",
   "PubCtrlAmpTwelveFirstMean": "10.2",
   "PubCtrlAmpTwelveFirstRng": "9.5--11.5",
   "PubCtrlAmpTwelveHoldMean": "3.1",

@@ -1125,22 +1125,36 @@ def tbl_baseline_arm(numbers, macros):
     pc, fe = s5["pilot_curve"], s5["final_eval"]
     lines = [r"\begin{tabular}{lrr}", r"\toprule",
              r"Training seed & $n$ & succ.\ first-hit \\", r"\midrule"]
-    per_seed = fe.get("per_seed_first_hit", {})
-    n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
-        - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
+    # Table 1 must agree with the prose, which quotes the paired S6 evaluation
+    # of the same checkpoints; the S5 final eval was an earlier separate run
+    # (run-to-run variance of a few points). Prefer S6 summary cells.
+    per_seed = {}
+    n_eval = 50
+    if S6_SUMMARY.exists():
+        for c in json.loads(S6_SUMMARY.read_text()).get("cells", []):
+            if c["arm"] == "ACT-ABS-HOME" and c["kind"] == "home":
+                per_seed[str(c["train_seed"])] = \
+                    (c.get("follow_first", 0) + c.get("both_first", 0)) / c["n"]
+                n_eval = c["n"]
+    if not per_seed:
+        per_seed = fe.get("per_seed_first_hit", {})
+        n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
+            - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
     rates = []
-    for seed, rate in per_seed.items():
-        rates.append(rate)
-        lines.append(f"{seed} & {n_eval} & {pct(rate)}\\% \\\\")
+    for seed in sorted(per_seed):
+        rates.append(per_seed[seed])
+        lines.append(f"{seed} & {n_eval} & {pct(per_seed[seed])}\\% \\\\")
+    mean_rate = sum(rates) / len(rates) if rates else 0.0
     g2 = fe.get("gate_g2", {})
     lines += [r"\midrule",
-              f"mean & & {pct(g2.get('mean_success_first'))}\\% \\\\",
+              f"mean & & {pct(mean_rate)}\\% \\\\",
               r"\bottomrule", r"\end{tabular}", ""]
     write("baseline_arm.tex", "\n".join(lines))
     numbers["baseline_arm"] = {"per_seed_first_hit": per_seed,
+                               "source": "S6.summary.json home cells (paired evaluation)",
                                "gate_g2": g2, "pilot_curve": pc}
-    macros.append(("ArmBaselineMean", pct(g2.get("mean_success_first"))))
-    macros.append(("ArmBaselineMin", pct(g2.get("min_success_first"))))
+    macros.append(("ArmBaselineMean", pct(mean_rate)))
+    macros.append(("ArmBaselineMin", pct(min(rates) if rates else 0.0)))
     for upd, tag in ((5000, "FiveK"), (40000, "FortyK")):
         if upd in pc["checkpoint_updates"]:
             i = pc["checkpoint_updates"].index(upd)
@@ -1551,7 +1565,48 @@ def pub_gate_macros(numbers):
                     d = g["per_seed_follow_diff"]
                     out.append((pre + "FollowRng",
                                 f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+    # Joint shift (the re-fixturing scenario of the introduction) at 72 px,
+    # matched range: same fixed rule, reported alongside the goal-only gate.
+    if P7_SUMMARY.exists():
+        summ = json.loads(P7_SUMMARY.read_text())
+        try:
+            g = gm.gate_g3(summ, "gym_pusht", "diffusion_pusht", "CTRL",
+                           "EQ14", 72.0, "first", "joint")
+            rec["Matched|EQ14|first|joint"] = g
+            if g["overall"] != "MISSING":
+                out.append(("GateMatchedEqJointFirstVerdict",
+                            VERDICT_WORD[g["overall"]]))
+                out.append(("GateMatchedEqJointFirstFollow",
+                            f"{100 * g['mean_follow_diff']:+.1f}"))
+                out.append(("GateMatchedEqJointFirstFollowAbs",
+                            f"{abs(100 * g['mean_follow_diff']):.1f}"))
+                out.append(("GateMatchedEqJointFirstHome",
+                            f"{100 * g['mean_home_diff']:+.1f}"))
+                d = g["per_seed_follow_diff"]
+                out.append(("GateMatchedEqJointFirstFollowRng",
+                            f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+        except Exception:
+            pass
     numbers["pub_gates_both_criteria"] = rec
+    return out
+
+
+def p9_macros(numbers):
+    """Subpixel hypothesis test (P9): pre-registered prediction failed, with
+    directional support; 32 px is the peak of the extended amplitude scan."""
+    p = ROOT / "sprint/lanes/pub/reports/P9.json"
+    if not p.exists():
+        return []
+    kr = json.loads(p.read_text())["key_results"]
+    deltas = sorted(kr["per_seed_delta_pp"].values())
+    vals32 = sorted(kr["eq14_32px_first"].values())
+    out = [("PubSubpixDeltaMin", f"{deltas[0]:.1f}"),
+           ("PubSubpixDeltaMax", f"{deltas[-1]:.1f}"),
+           ("PubEqAmpThirtyTwoFirstMean",
+            f"{100 * sum(vals32) / len(vals32):.1f}"),
+           ("PubSubpixPrediction",
+            "did not hold" if not kr["prediction_holds"] else "held")]
+    numbers["p9_subpixel"] = kr
     return out
 
 
@@ -1816,6 +1871,7 @@ def main():
     extra_macros += hw_agreement_macros(numbers)
     extra_macros += pub_final_macros(numbers)
     extra_macros += pub_gate_macros(numbers)
+    extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
     extra_macros += threshold_sensitivity(numbers)
     extra_macros += ots_stale_macros(numbers)
