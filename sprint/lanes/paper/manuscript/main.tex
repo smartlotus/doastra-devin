@@ -669,8 +669,25 @@ drops from \ArmHomeHomeHoldMean\% to \ArmDivHomeHoldMean\%
 positions also leaves fewer demonstrations per position; this design does
 not separate the two effects.
 
-The EE-relative arm succeeds in only \ArmRelHomeHoldRng\% of rollouts even at
-home; we draw no conclusion about relative actions from it.
+The EE-relative arm requires a correction. As first evaluated it completed
+almost no rollout even at home, which a roundtrip consistency check then
+traced to the evaluation-time decoder: it normalised the relative actions
+with statistics from a different dataset instead of the checkpoint's own
+training statistics, biasing every decoded action by
+\ArmRelDecodeBiasMean\,mm on average (up to \ArmRelDecodeBiasMax\,mm) ---
+a corruption under which no policy could complete the task. The training
+loss was always computed on correct relative actions, so the checkpoints
+themselves are valid, and re-evaluating them with the corrected decoder
+inverts the picture. At home the arm now completes
+\ArmRelFixHomeFirstRng\% of rollouts under first-hit (mean
+\ArmRelFixHomeFirstMean\%), close to the absolute-action control. Yet it
+does not follow displaced goals either: at $\pm 40$\,mm goal shifts the
+fixed rule scores it \emph{\ArmRelFixGateFirstVerdict} under first-hit
+(follow lift \ArmRelFixGateFirstFollow\ points, per seed
+\ArmRelFixGateFirstFollowRng) and \emph{\ArmRelFixGateHoldVerdict} under
+hold-10, at a home cost of only \ArmRelFixGateFirstHome\ and
+\ArmRelFixGateHoldHome\ points respectively. Re-representing the actions
+preserves home performance but buys no goal following.
 
 A diffusion policy trained on the same varied-goal demonstrations (three
 seeds, 40\,k updates) reaches \DpDivGoalFortySuccRng\% hold-10 success at
@@ -682,7 +699,9 @@ conclusion from it about varied-goal demonstrations for diffusion policies.
 \begin{table}[t]\centering\scriptsize
 \caption{Arm-platform comparison (ACT, equal demonstration budget):
   per-condition outcome decomposition under hold-10, pooled over three
-  training seeds and both signs of each axis; displacements in mm.}
+  training seeds and both signs of each axis; displacements in mm. The
+  EE-relative rows are the re-evaluation with the corrected action
+  decoder described in the text.}
 \label{tab:remedyarm}
 \input{tables/remedy_arm}
 \end{table}
@@ -696,6 +715,10 @@ evaluation displacement, without any first-hit cost at home; collected
 varied-goal demonstrations do it at the cost of home precision when the
 demonstration budget is fixed. Image-only translation breaks the agreement
 between observation and label and teaches no following in either range.
+Changing the action representation without changing goal coverage does
+nothing either: the EE-relative arm keeps its home precision but barely
+follows, so the ingredient that matters is label-consistent coverage of
+goal positions, not the coordinate frame actions are expressed in.
 
 \paragraph{Scope against architectural solutions} Translation-equivariant
 architectures and symmetric denoisers build displacement invariance into the
@@ -794,10 +817,12 @@ exclude is a residual bias on the baseline's absolute home numbers. A
 budget-sensitivity re-run (20\,k/30\,k updates) would quantify the effect
 but is outside the experiment freeze. The varied-goal
 comparison does not separate goal diversity from fewer demonstrations per
-goal position. The EE-relative arm failed even at home; a roundtrip
-consistency check after the fact localised the failure to the
-evaluation-time decoding of relative actions rather than to the training
-objective, so we draw no conclusion about relative actions either way. The
+goal position. The EE-relative re-evaluation ran on different CPU hosts
+than the original arm evaluation because the original instance no longer
+existed; a paired consistency check on shared initial states quantified
+high but imperfect first-hit agreement, so small cross-host drift cannot
+be excluded, and relative actions combined with varied-goal demonstrations
+remain unevaluated. The
 diffusion-policy result has no matched control. The
 historical checkpoints' non-terminating re-evaluation covers the full
 displacement grid with paired initial states, but 36 of its 2,000 rollouts

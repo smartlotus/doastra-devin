@@ -135,7 +135,11 @@ uniform ordering between policies.
 
 ## Items dependent on undelivered packages (freeze 2026-12-08)
 
+S6b has since landed and is integrated: the EE-relative rows of the remedy
+table are the corrected re-evaluation, the results section reports the
+corrected verdict (not effective under both criteria at a near-zero home
+cost), and claim C-30 was rewritten accordingly.
+
 | Package | What it may change | Freeze fallback |
 |---|---|---|
 | S7b | DP-ABS-HOME control arm — converts the S7 caveat into a controlled comparison | limitation stands |
-| S6b | re-evaluation of ACT-REL-HOME with the fixed decode wrapper | limitation stands |

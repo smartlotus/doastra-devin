@@ -728,7 +728,8 @@ def s6_macros(numbers):
 
     emit("ArmHomeHomeHold", succ("ACT-ABS-HOME", "home", 0.0, "hold10"))
     emit("ArmDivHomeHold", succ("ACT-ABS-DIV", "home", 0.0, "hold10"))
-    emit("ArmRelHomeHold", succ("ACT-REL-HOME", "home", 0.0, "hold10"))
+    # The S6 EE-relative numbers measured an evaluation artifact and are
+    # superseded by S6b (see s6b_macros); do not emit macros from them here.
     emit("ArmHomeGoalFortyFollow",
          vals("ACT-ABS-HOME", "goal", 0.04, "follow_hold10"))
     emit("ArmDivGoalFortyFollow",
@@ -1591,6 +1592,57 @@ def pub_gate_macros(numbers):
     return out
 
 
+S6B_SUMMARY = ROOT / "sprint/lanes/arm/reports/S6b.summary.json"
+
+
+def s6b_macros(numbers):
+    """S6b corrected EE-relative re-evaluation: the fixed rule vs the S6
+    control, recomputed through goalmetrics.gate_g3 on the merged summaries."""
+    if not (S6B_SUMMARY.exists() and S6_SUMMARY.exists()):
+        return []
+    rel = json.loads(S6B_SUMMARY.read_text()).get("cells", [])
+    ctrl = [c for c in json.loads(S6_SUMMARY.read_text()).get("cells", [])
+            if c.get("arm") == "ACT-ABS-HOME"]
+    if not rel or not ctrl:
+        return []
+    merged = {"cells": ctrl + rel}
+    platform, policy = ctrl[0]["platform"], ctrl[0]["policy_id"]
+    out, rec = [], {}
+    for crit, ctag in (("first", "First"), ("hold10", "Hold")):
+        g = gm.gate_g3(merged, platform, policy, "ACT-ABS-HOME",
+                       "ACT-REL-HOME", 0.04, crit, "goal")
+        rec[crit] = g
+        if g.get("overall") == "MISSING":
+            continue
+        pre = f"ArmRelFixGate{ctag}"
+        out.append((pre + "Verdict", VERDICT_WORD[g["overall"]]))
+        out.append((pre + "Follow", f"{100 * g['mean_follow_diff']:+.1f}"))
+        out.append((pre + "Home", f"{100 * g['mean_home_diff']:+.1f}"))
+        d = g["per_seed_follow_diff"]
+        out.append((pre + "FollowRng",
+                    f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+    home = [c["success_first"] / c["n"] for c in rel
+            if c.get("kind") == "home" and c.get("n")]
+    if home:
+        out.append(("ArmRelFixHomeFirstMean", pct(sum(home) / len(home))))
+        out.append(("ArmRelFixHomeFirstRng",
+                    f"{pct(min(home))}--{pct(max(home))}"))
+    # Roundtrip decoding bias of the defective wrapper, from the report's
+    # roundtrip-consistency table (the row naming the legacy decode path).
+    md = ROOT / "sprint/lanes/arm/reports/S6b.md"
+    if md.exists():
+        import re as _re
+        for line in md.read_text().splitlines():
+            if line.startswith("| legacy"):
+                vals = _re.findall(r"\|\s*([0-9]+\.[0-9]+)\s*", line)
+                if len(vals) >= 3:
+                    out.append(("ArmRelDecodeBiasMean", f"{float(vals[0]):.1f}"))
+                    out.append(("ArmRelDecodeBiasMax", f"{float(vals[2]):.1f}"))
+                break
+    numbers["s6b_rel_gate"] = rec
+    return out
+
+
 def p9_macros(numbers):
     """Subpixel hypothesis test (P9): pre-registered prediction failed, with
     directional support; 32 px is the peak of the extended amplitude scan."""
@@ -1816,6 +1868,14 @@ def main():
     remedy_pub_files = find_rows("pub/rows", "P5.*.jsonl.gz")
     ext_files = find_rows("pub/rows", "P3b.*.jsonl.gz")
     remedy_arm_rows = lane_rows(remedy_arm_files) if remedy_arm_files else []
+    # S6b supersedes the S6 EE-relative rows: the original evaluation decoded
+    # relative actions with mismatched normalisation statistics, so those
+    # numbers measured an evaluation artifact (see reports/S6b.md).
+    s6b_files = find_rows("arm/rows", "S6b.*.jsonl.gz")
+    if s6b_files:
+        remedy_arm_rows = [r for r in remedy_arm_rows
+                           if r.get("arm") != "ACT-REL-HOME"]
+        remedy_arm_rows += lane_rows(s6b_files)
     remedy_pub_rows = lane_rows(remedy_pub_files) if remedy_pub_files else []
     ext_rows = lane_rows(ext_files) if ext_files else []
 
@@ -1871,6 +1931,7 @@ def main():
     extra_macros += hw_agreement_macros(numbers)
     extra_macros += pub_final_macros(numbers)
     extra_macros += pub_gate_macros(numbers)
+    extra_macros += s6b_macros(numbers)
     extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
     extra_macros += threshold_sensitivity(numbers)
