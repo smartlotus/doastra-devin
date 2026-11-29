@@ -1,0 +1,31 @@
+{
+ "package": "P9",
+ "rows": "sprint/lanes/pub/rows/P9.diffusion_pusht.*.jsonl.gz (78 cells x 100 seeds)",
+ "key_results": {
+  "prediction_registered": "EQ14 per-seed mean success_first at 16/32/64px >= mean at 12/24px + 8pp, each seed",
+  "prediction_holds": false,
+  "per_seed_delta_pp": {
+   "EQ14_s0": 11.1,
+   "EQ14_s1": 12.2,
+   "EQ14_s2": 6.5
+  },
+  "eq14_32px_first": {
+   "s0": 0.557,
+   "s1": 0.57,
+   "s2": 0.512
+  },
+  "ctrl_all_amps_le_16px": "<=0.07 at 16px, 0 at >=32px",
+  "step2_training": "not started (prediction failed per work order)"
+ },
+ "cost": {
+  "kaggle_gpu_hours": 13.0,
+  "amd_gpu_hours": 0.0,
+  "vultr_usd": 0.0,
+  "colab_units_used": 0.0,
+  "cash_usd": 0.0
+ },
+ "deviations": [
+  "OAuth refresh token expired mid-run (7-day testing-mode expiry); 24 cells preserved, crash-resumable restart after reauth; wall-clock extended ~1 day, no data loss",
+  "kernels re-pointed to new spec folders after client change (old-app files not overwritable)"
+ ]
+}
