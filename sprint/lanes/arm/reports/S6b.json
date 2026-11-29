@@ -1,0 +1,15 @@
+{
+ "package": "S6b",
+ "cost": {
+  "colab_units_used": 0,
+  "amd_instance_hours": 0.0,
+  "vultr_usd": 8.7,
+  "cost_note": "vultr vc2-16c-64gb eval instance ~22.7h (user-ruled CPU eval split); local CPU eval 0 usd; training 0 (checkpoints reused, no retrain per ruling)"
+ },
+ "deviations": [
+  "eval-machine-differs-from-S6: 20-pair consistency check first-hit 19/20 hold10 18/20 final 15/20",
+  "vultr-vc2-eval-split user-ruled 2026-11-27",
+  "rowsync-rotation caused partial local rework; final 4 episodes patched manually same backend/sampling",
+  "S6 REL conclusion voided per workorder"
+ ]
+}
