@@ -1,0 +1,31 @@
+{
+ "package": "M2",
+ "nature": "RT1 must-fix M2 follow-up evidence (not a registered sprint package)",
+ "rows": "sprint/lanes/pub/rows/M2.diffusion_pusht.*.jsonl.gz (12 cells x 100 seeds)",
+ "key_results": {
+  "joint72_first_per_seed": {
+   "s0": 0.38,
+   "s1": 0.407,
+   "s2": 0.375
+  },
+  "goal72_first_per_seed_p7": {
+   "s0": 0.335,
+   "s1": 0.36,
+   "s2": 0.365
+  },
+  "joint_stale": 0.0,
+  "joint_hold10_per_seed": {
+   "s0": 0.155,
+   "s1": 0.175,
+   "s2": 0.2
+  },
+  "conclusion": "EQ14 remedy covers the motivating joint/re-fixturing scenario at parity with goal-only; stale zero"
+ },
+ "cost": {
+  "kaggle_gpu_hours": 2.5,
+  "colab_units_used": 0.0,
+  "vultr_usd": 0.0,
+  "amd_gpu_hours": 0.0,
+  "cash_usd": 0.0
+ }
+}
