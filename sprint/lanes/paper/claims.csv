@@ -1,7 +1,7 @@
 claim_id,section,claim,evidence_files,status
 C-01,4.2,Historical checkpoints reach ~80% at home; object shifts cost only ~13-14pp at 40mm,sprint/data/historical_checkpoint_episodes.jsonl.gz -> build_all.py tbl_legacy_success / numbers.json.legacy_success,generated
 C-02,4.2,At 40mm goal-only shift both policies reach the displaced goal in only ~11% of valid rollouts,build_all.py tbl_follow_40 / numbers.json.classes_40mm,generated
-C-03,4.2,ACT completes the task at the home goal more often than Diffusion (stale class),build_all.py tbl_follow_40 + fig_b_outcome_classes / numbers.json.classes_40mm,generated
+C-03,4.2,"Both historical checkpoints complete at the memorised home goal at substantial rates under goal shifts (stale 16-32% at 40mm); policy ordering is not consistent across conditions",build_all.py tbl_follow_40 + fig_b_outcome_classes / numbers.json.classes_40mm,corrected-rt1
 C-04,4.2,Tracking gain under goal-only shifts is ~0 for ACT and ~+0.2 for Diffusion (weak following),build_all.py fig_c_tracking_gain / numbers.json.figures.fig_c,generated
 C-05,5.1,At 20mm displacement a majority (58-78%) of nominal successes land in the tolerance overlap,build_all.py tbl_overlap_bias / numbers.json.overlap_20mm,generated
 C-06,5.1,10mm no-drop / 20mm partial-drop / 40mm full-drop pattern is explained by 15mm tolerance plus non-following,sprint/lanes/evid/reports/E2.md + analytic disc-overlap 58.4%/21.9%/0%,verified-in-repo

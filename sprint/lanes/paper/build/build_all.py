@@ -1101,6 +1101,15 @@ def tbl_baseline_arm(numbers, macros):
     lines = [r"\begin{tabular}{lrr}", r"\toprule",
              r"Training seed & $n$ & succ.\ first-hit \\", r"\midrule"]
     per_seed = fe.get("per_seed_first_hit", {})
+    # C-16 fix (RT1): use the S6-protocol re-evaluation for the per-seed numbers so
+    # the table matches the prose macros (same seeds/protocol as the remedy comparison)
+    if S6_SUMMARY.exists():
+        cells6 = json.loads(S6_SUMMARY.read_text()).get("cells", [])
+        s6_home = {str(c["train_seed"]): c["success_first"] / c["n"]
+                   for c in cells6 if c.get("arm") == "ACT-ABS-HOME"
+                   and c.get("kind") == "home" and c.get("n")}
+        if s6_home:
+            per_seed = s6_home
     n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
         - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
     rates = []
