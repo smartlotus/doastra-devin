@@ -10,7 +10,10 @@
 - **证据流**：三路保全（实例每 10min 推 Kaggle dataset + VM rsync 5min 回拉 + 实例本地），行齐后 finishline 推送成功才自毁。
 
 ## 结果
-### G3 判定（DP-ABS-DIV 治疗臂 vs DP-ABS-HOME 对照臂，hit_current 首达/持续 delta pp）
+### G3 官方判定门（gate_g3：排他 follow、hold10 主判据）
+**official overall: PARTIAL**。goal 格（target 系，shift 0.04）：逐种子 follow 差 +25.3/+11.1/+16.2pp（三种子同正，均值 **+17.5pp**）；joint 格 +13.3/+10.7/+9.3pp（均值 +11.1pp，同正）。但对照门要求原位代价 ≥ -5pp，实测 **-21.3pp** 超标，故不评 EFFECTIVE 而评 PARTIAL（均值 ≥ +10pp 且 ≥2 种子同正）。注意：hit_current 是**含混判据**（把先碰 home 再到 current 的回合也算进），下表 delta 按此含混判据给出、系统性高估目标跟随；**排他 follow 才是权威判据**。
+
+### G3 逐格参考表（hit_current 含混判据，DIV-HOME delta pp）
 | cell | first DIV | first HOME | Δfirst pp | hold10 DIV | hold10 HOME | Δhold10 pp |
 |---|---|---|---|---|---|---|
 | home | 0.467 | 0.547 | **-8.0** | 0.280 | 0.493 | **-21.3** |
@@ -24,14 +27,14 @@
 
 逐种子首达 delta（pp）方向性：target_x_m040 +44/+28/+16、target_x_p040 +21/+12/+21、target_y_m040 +12/+24/+16、joint_x_m040 +28/+8/+44 —— 三种子同正；joint_y_p040 +12/-4/-16 与 target_y_p040 +44/+16/0 方向不一致。
 
-### DIV 新旧两次评测一致率（S7 原 GPU 机 vs S7b CPU 机，600 配对回合）
-hit_current_first **70.7%**、hit_home_first 75.8%、hit_current_hold10 76.7%、hit_home_hold10 85.2%、hit_current_final **93.8%**、hit_home_final 98.8%。
+### DIV 新旧两次评测一致率（S7 原 GPU 机 vs S7b CPU 机，597 对双valid配对回合——剔除任一run无效的3对）
+hit_current_first **69.2%**、hit_home_first 76.2%、hit_current_hold10 78.7%、hit_home_hold10 87.3%、hit_current_final **96.8%**、hit_home_final 98.2%。
 
 ### 对照臂自身行为
 DP-ABS-HOME 原位 home 首达 54.7%/hold10 49.3%；目标搬移格 hit_current 全线 0-15% 而 hit_home 保持高位——**"推回记忆位置"在 DP 对照臂上再次坐实**；DIV 臂在 target 格 hit_current 远超 hit_home（如 target_x_m040 cur 38.7% vs home 低位），是真跟随。
 
 ## 能说与不能说
-**能说**：① 在相同示范预算、相同机器、相同推理设置下，多样化示范（DIV）让 DP 策略在目标 ±40mm 搬移格目标跟随率提升 +17~29pp（首达）、+10~32pp（持续 10 步），代价是原位性能损失（首达 -8pp、持续 -21pp）——低成本补救确实有效但有价。② 对照臂在搬移格几乎不跟随新目标（0-15%），推回记忆位置行为跨 ACT/DP 两策略家族成立。③ 终态判据一致率 93.8% 表明跨平台（GPU→CPU）评测在终态层面稳健；瞬态判据（首达 70.7%）对平台数值噪声敏感——瞬态结论必须用同机对照（本包已如此设计）。
+**能说**：① 在相同示范预算、相同机器、相同推理设置下，多样化示范（DIV）让 DP 策略在目标 ±40mm 搬移格的**排他 follow**（权威判据）提升 +17.5pp（goal 格均值，三种子同正），代价是原位持续性能损失 -21.3pp——低成本补救部分有效（官方判定 PARTIAL）且有价。② 对照臂在搬移格几乎不跟随新目标（0-15%），推回记忆位置行为跨 ACT/DP 两策略家族成立。③ 终态判据一致率 96.8% 表明跨平台（GPU→CPU）评测在终态层面稳健；瞬态判据（首达 69.2%）对平台数值噪声敏感——瞬态结论必须用同机对照（本包已如此设计）。
 **不能说**：① joint_y_p040 格 DIV 无增益（-2.7pp，三种子方向不一致）——收益不是全格子均匀。② 一致率达不到 100% 意味着单次评测的瞬态绝对值本身有 ~25-30% 噪声——但两臂同机同噪声，delta 结论不受影响。③ 25 种子规模下逐种子估计噪声 ±10pp 量级。
 
 ## 偏离与问题

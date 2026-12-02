@@ -169,35 +169,75 @@
  },
  "consistency_new_old": {
   "hit_current_first": {
-   "agree": 424,
-   "n": 600,
-   "rate": 0.7067
+   "agree": 413,
+   "n": 597,
+   "rate": 0.6918
   },
   "hit_home_first": {
    "agree": 455,
-   "n": 600,
-   "rate": 0.7583
+   "n": 597,
+   "rate": 0.7621
   },
   "hit_current_hold10": {
-   "agree": 460,
-   "n": 600,
-   "rate": 0.7667
+   "agree": 470,
+   "n": 597,
+   "rate": 0.7873
   },
   "hit_home_hold10": {
-   "agree": 511,
-   "n": 600,
-   "rate": 0.8517
+   "agree": 521,
+   "n": 597,
+   "rate": 0.8727
   },
   "hit_current_final": {
-   "agree": 563,
-   "n": 600,
-   "rate": 0.9383
+   "agree": 578,
+   "n": 597,
+   "rate": 0.9682
   },
   "hit_home_final": {
-   "agree": 593,
-   "n": 600,
-   "rate": 0.9883
+   "agree": 586,
+   "n": 597,
+   "rate": 0.9816
   }
  },
- "verdict": "DIV remedy effective on target cells (+17~29pp first-hit, +10~32pp hold10) with home cost (-8pp first, -21.3pp hold10); joint_y_p040 no benefit; control arm pushes back to memorized position (0-15% current-hit on displaced cells)"
+ "verdict": "G3 official gate (exclusive follow, hold10, primary criterion): PARTIAL. Goal cells mean follow diff +17.5pp with all three seeds positive (+25.3/+11.1/+16.2pp), but home-arm cost -21.3pp exceeds the -5pp tolerance for EFFECTIVE. Joint cells +11.1pp all seeds positive. hit_current numbers in the markdown report are inclusive (count episodes that hit home first) and overstate target following; the exclusive follow metric is authoritative. Control arm pushes back to memorized position: 0-15% hit_current on displaced cells.",
+ "consistency_note": "agreement over 597 pairs valid in BOTH runs (3 pairs invalid in at least one run excluded)",
+ "gate_g3_official": {
+  "gate": "G3-arm-dp",
+  "criterion": "hold10",
+  "overall": "PARTIAL",
+  "contrasts": [
+   {
+    "gate": "G3",
+    "remedy": "DP-ABS-DIV",
+    "control": "DP-ABS-HOME",
+    "kind": "goal",
+    "shift": 0.04,
+    "criterion": "hold10",
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1751,
+    "per_seed_follow_diff": [
+     0.2525,
+     0.1111,
+     0.1616
+    ],
+    "mean_home_diff": -0.2133
+   },
+   {
+    "gate": "G3",
+    "remedy": "DP-ABS-DIV",
+    "control": "DP-ABS-HOME",
+    "kind": "joint",
+    "shift": 0.04,
+    "criterion": "hold10",
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1111,
+    "per_seed_follow_diff": [
+     0.1333,
+     0.1067,
+     0.0933
+    ],
+    "mean_home_diff": -0.2133
+   }
+  ]
+ }
 }
