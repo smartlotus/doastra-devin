@@ -1110,6 +1110,9 @@ def tbl_baseline_arm(numbers, macros):
                    and c.get("kind") == "home" and c.get("n")}
         if s6_home:
             per_seed = s6_home
+            g2s6 = dict(fe.get("gate_g2", {}))
+            g2s6["mean_success_first"] = sum(s6_home.values()) / len(s6_home)
+            fe = dict(fe, gate_g2=g2s6)
     n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
         - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
     rates = []
