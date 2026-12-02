@@ -140,6 +140,8 @@ table are the corrected re-evaluation, the results section reports the
 corrected verdict (not effective under both criteria at a near-zero home
 cost), and claim C-30 was rewritten accordingly.
 
-| Package | What it may change | Freeze fallback |
-|---|---|---|
-| S7b | DP-ABS-HOME control arm — converts the S7 caveat into a controlled comparison | limitation stands |
+All dependent packages have since landed. S7b delivered the matched
+diffusion-policy control: the controlled comparison is now in the results
+(section 5.2), the "no matched control" limitation is replaced by the
+noise and coverage caveats, and claim C-29 was rewritten. No freeze
+fallback remains.

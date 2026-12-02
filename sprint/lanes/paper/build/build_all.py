@@ -1643,6 +1643,54 @@ def s6b_macros(numbers):
     return out
 
 
+S7B_SUMMARY = ROOT / "sprint/lanes/arm/reports/S7b.summary.json"
+
+
+def s7b_macros(numbers):
+    """S7b controlled diffusion-policy comparison (DP varied-goal vs the
+    matched home-goal control, same host, 25 paired initial states)."""
+    if not S7B_SUMMARY.exists():
+        return []
+    summ = json.loads(S7B_SUMMARY.read_text())
+    cells = summ.get("cells", [])
+    if not cells:
+        return []
+    out, rec = [], {}
+    for crit, ctag in (("first", "First"), ("hold10", "Hold")):
+        g = gm.gate_g3(summ, "so100_mujoco", "DP", "DP-ABS-HOME",
+                       "DP-ABS-DIV", 0.04, crit, "goal")
+        rec[crit] = g
+        if g.get("overall") == "MISSING":
+            continue
+        pre = f"DpDivGate{ctag}"
+        out.append((pre + "Verdict", VERDICT_WORD[g["overall"]]))
+        out.append((pre + "Follow", f"{100 * g['mean_follow_diff']:+.1f}"))
+        out.append((pre + "Home", f"{100 * g['mean_home_diff']:+.1f}"))
+        out.append((pre + "HomeAbs", f"{abs(100 * g['mean_home_diff']):.1f}"))
+        d = g["per_seed_follow_diff"]
+        out.append((pre + "FollowRng",
+                    f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+
+    def cellvals(arm, kind, shift, field):
+        return [c[field] / c["n"] for c in cells
+                if c.get("arm") == arm and c.get("kind") == kind
+                and abs((c.get("shift") or 0.0) - shift) < 1e-9 and c.get("n")]
+
+    def emit(name, v):
+        if v:
+            out.append((name + "Mean", pct(sum(v) / len(v))))
+            out.append((name + "Rng", f"{pct(min(v))}--{pct(max(v))}"))
+
+    emit("DpHomeGoalFortyStale", cellvals("DP-ABS-HOME", "goal", 0.04,
+                                          "stale_hold10"))
+    emit("DpHomeGoalFortySucc", cellvals("DP-ABS-HOME", "goal", 0.04,
+                                         "success_hold10"))
+    emit("DpCtrlHomeFirst", cellvals("DP-ABS-HOME", "home", 0.0,
+                                     "success_first"))
+    numbers["s7b_dp_gate"] = rec
+    return out
+
+
 def p9_macros(numbers):
     """Subpixel hypothesis test (P9): pre-registered prediction failed, with
     directional support; 32 px is the peak of the extended amplitude scan."""
@@ -1932,6 +1980,7 @@ def main():
     extra_macros += pub_final_macros(numbers)
     extra_macros += pub_gate_macros(numbers)
     extra_macros += s6b_macros(numbers)
+    extra_macros += s7b_macros(numbers)
     extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
     extra_macros += threshold_sensitivity(numbers)

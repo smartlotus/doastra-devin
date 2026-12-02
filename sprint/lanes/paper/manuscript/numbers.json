@@ -2900,6 +2900,40 @@
    "mean_home_diff": -0.02
   }
  },
+ "s7b_dp_gate": {
+  "first": {
+   "gate": "G3",
+   "remedy": "DP-ABS-DIV",
+   "control": "DP-ABS-HOME",
+   "kind": "goal",
+   "shift": 0.04,
+   "criterion": "first",
+   "overall": "PARTIAL",
+   "mean_follow_diff": 0.1414,
+   "per_seed_follow_diff": [
+    0.1919,
+    0.1111,
+    0.1212
+   ],
+   "mean_home_diff": -0.08
+  },
+  "hold10": {
+   "gate": "G3",
+   "remedy": "DP-ABS-DIV",
+   "control": "DP-ABS-HOME",
+   "kind": "goal",
+   "shift": 0.04,
+   "criterion": "hold10",
+   "overall": "PARTIAL",
+   "mean_follow_diff": 0.1751,
+   "per_seed_follow_diff": [
+    0.2525,
+    0.1111,
+    0.1616
+   ],
+   "mean_home_diff": -0.2133
+  }
+ },
  "p9_subpixel": {
   "prediction_registered": "EQ14 per-seed mean success_first at 16/32/64px >= mean at 12/24px + 8pp, each seed",
   "prediction_holds": false,
@@ -5307,6 +5341,22 @@
   "ArmRelFixHomeFirstRng": "66.0--76.0",
   "ArmRelDecodeBiasMean": "51.6",
   "ArmRelDecodeBiasMax": "73.2",
+  "DpDivGateFirstVerdict": "partially effective",
+  "DpDivGateFirstFollow": "+14.1",
+  "DpDivGateFirstHome": "-8.0",
+  "DpDivGateFirstHomeAbs": "8.0",
+  "DpDivGateFirstFollowRng": "+11.1 to +19.2",
+  "DpDivGateHoldVerdict": "partially effective",
+  "DpDivGateHoldFollow": "+17.5",
+  "DpDivGateHoldHome": "-21.3",
+  "DpDivGateHoldHomeAbs": "21.3",
+  "DpDivGateHoldFollowRng": "+11.1 to +25.2",
+  "DpHomeGoalFortyStaleMean": "48.1",
+  "DpHomeGoalFortyStaleRng": "35.4--56.6",
+  "DpHomeGoalFortySuccMean": "2.4",
+  "DpHomeGoalFortySuccRng": "1.0--3.0",
+  "DpCtrlHomeFirstMean": "54.7",
+  "DpCtrlHomeFirstRng": "44.0--68.0",
   "PubSubpixDeltaMin": "6.5",
   "PubSubpixDeltaMax": "12.2",
   "PubEqAmpThirtyTwoFirstMean": "54.6",

@@ -213,7 +213,8 @@ arm gate under hold-10. Second, short diagnostic arms fine-tuned for only
 \subsection{Statistical protocol and hardware}
 Evaluation reset seeds are paired across arms and conditions --- on the
 public benchmark 100 initial states drawn from reset seeds 3000--3383 per
-cell, on the arm platform the 50 initial states 61000--61049 --- and training
+cell, on the arm platform the 50 initial states 61000--61049 (25 of them,
+61000--61024, in the diffusion-policy comparison, halved for cost) --- and training
 seeds (never rollout counts) are the unit of replication. Policies we train or
 fine-tune ourselves have three training seeds; the off-the-shelf and
 historical checkpoints are single models, so their results support no
@@ -689,12 +690,23 @@ hold-10, at a home cost of only \ArmRelFixGateFirstHome\ and
 \ArmRelFixGateHoldHome\ points respectively. Re-representing the actions
 preserves home performance but buys no goal following.
 
-A diffusion policy trained on the same varied-goal demonstrations (three
-seeds, 40\,k updates) reaches \DpDivGoalFortySuccRng\% hold-10 success at
-$\pm 40$\,mm goal shifts and \DpDivHomeHoldRng\% at home. No diffusion
-policy trained on home-goal demonstrations was evaluated in the same
-protocol, so there is no matched control for this result and we draw no
-conclusion from it about varied-goal demonstrations for diffusion policies.
+The comparison extends to a second policy family. A diffusion-policy
+control trained on home-goal demonstrations and a matched arm trained on
+the varied-goal demonstrations (same budget, three seeds, 40\,k updates
+each) were evaluated together on one host on 25 paired initial states per
+cell. The control reproduces the central failure: at $\pm 40$\,mm goal
+shifts it completes the task at the displaced goal in only
+\DpHomeGoalFortySuccMean\% of rollouts under hold-10 while
+\DpHomeGoalFortyStaleMean\% end at the memorised position, so pushing the
+block back to the remembered goal is not specific to ACT. The varied-goal
+arm restores following here as well: the fixed rule scores it
+\emph{\DpDivGateHoldVerdict} under hold-10 (follow lift
+\DpDivGateHoldFollow\ points, per seed \DpDivGateHoldFollowRng) and
+\emph{\DpDivGateFirstVerdict} under first-hit (\DpDivGateFirstFollow\
+points), at a home cost of \DpDivGateHoldHomeAbs\ points --- the follow
+gain is real but, as with ACT at a fixed demonstration budget, it is paid
+for in home precision. The gain is not uniform across the grid: one
+joint-shift cell shows no consistent improvement across seeds.
 
 \begin{table}[t]\centering\scriptsize
 \caption{Arm-platform comparison (ACT, equal demonstration budget):
@@ -822,8 +834,10 @@ than the original arm evaluation because the original instance no longer
 existed; a paired consistency check on shared initial states quantified
 high but imperfect first-hit agreement, so small cross-host drift cannot
 be excluded, and relative actions combined with varied-goal demonstrations
-remain unevaluated. The
-diffusion-policy result has no matched control. The
+remain unevaluated. The diffusion-policy
+comparison ran on 25 paired initial states per cell, so its per-seed
+estimates carry noise of roughly ten points, and the varied-goal gain is
+not uniform across the displacement grid. The
 historical checkpoints' non-terminating re-evaluation covers the full
 displacement grid with paired initial states, but 36 of its 2,000 rollouts
 were run on a different inference device after a cloud instance expired
@@ -834,8 +848,9 @@ results are in simulation; we make no claim about hardware behaviour.
 \section{Conclusion}
 Scoring each rollout against both the placed and the undisplaced goal shows
 that imitation policies trained around a single goal do not follow a
-displaced goal. On the arm platform a controlled baseline completes the task
-at the memorised position; on the public benchmark off-the-shelf
+displaced goal. On the arm platform controlled baselines of two policy
+families complete the task at the memorised position; on the public
+benchmark off-the-shelf
 checkpoints fail at both locations. The first-hit metric hides this
 wherever tolerance regions overlap, and the final-frame criterion can be
 unusable when policies do not settle. Giving the policy label-consistent
@@ -843,7 +858,9 @@ coverage of goal positions restores following: synthetic image-and-state
 translation matched to the evaluation range is effective under first-hit
 with no home cost and partially effective under hold-10, while varied-goal
 demonstrations on the arm are partially effective at a home-success cost at
-fixed demonstration budget. Image-only translation does not help.
+fixed demonstration budget in both families tested. Image-only translation
+does not help, and neither does re-representing the actions in
+end-effector-relative coordinates.
 
 \section*{Declarations}
 \textbf{Conflict of interest:} [DECLARED AT SUBMISSION]
