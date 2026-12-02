@@ -1,0 +1,76 @@
+{
+ "package": "W3",
+ "lane": "paper",
+ "branch": "sprint/paper-w3",
+ "question": "Answer RT1 must-fix items point by point; deliver revised manuscript, RESPONSE.md, REPRODUCE.md, HUMAN_TODO.md. W3 acceptance completes the sprint.",
+ "results": {
+  "build_ok": true,
+  "pdf": {
+   "pages": 32,
+   "errors": 0,
+   "undefined_references": 0,
+   "internal_codenames": 0,
+   "pending_macros": 0
+  },
+  "abstract_words_approx": 267,
+  "rt1": {
+   "must_fix_answered": "5/5",
+   "should_fix_done": "4/6",
+   "should_fix_deferred": [
+    "S1 pooled-Wilson caption note",
+    "S5 expert discard rates"
+   ],
+   "nits_done": "5/5"
+  },
+  "deps_integrated": {
+   "S3b": "full-grid paired re-evaluation in section 4.2",
+   "S6b": "corrected EE-relative re-evaluation; defective rows superseded in remedy table",
+   "S7b": "controlled diffusion comparison; conclusion upgraded to two policy families",
+   "P9": "subpixel negative result reported",
+   "P8": "amplitude sweep (in W2)",
+   "S7": "superseded by S7b controlled comparison",
+   "RT1": "RESPONSE.md complete"
+  },
+  "gates": {
+   "dp_varied_goal_hold10": {
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1751,
+    "mean_home_diff": -0.2133
+   },
+   "dp_varied_goal_first": {
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1414,
+    "mean_home_diff": -0.08
+   },
+   "act_ee_relative_first": {
+    "overall": "NONE",
+    "mean_follow_diff": 0.0184,
+    "mean_home_diff": -0.06
+   },
+   "act_ee_relative_hold10": {
+    "overall": "NONE",
+    "mean_follow_diff": 0.0,
+    "mean_home_diff": -0.02
+   }
+  },
+  "deliverables": [
+   "manuscript/main.pdf",
+   "review/RESPONSE.md",
+   "REPRODUCE.md",
+   "HUMAN_TODO.md",
+   "highlights.txt",
+   "declarations.md",
+   "cover_letter.md"
+  ]
+ },
+ "cost": {
+  "colab_units_used": 0,
+  "gpu_hours": 0,
+  "wall_hours": 6
+ },
+ "deviations": [
+  "decode-bias magnitudes (51.6/73.2mm) parsed from S6b.md roundtrip table (no JSON source)",
+  "M2 joint replication eval (pub lane, non-registered) consistent with P7 joint data; manuscript keeps P7 as the controlled measurement",
+  "DP-REL-HOME fixed-decoder re-evaluation descoped by S7b priorities; noted in limitations"
+ ]
+}

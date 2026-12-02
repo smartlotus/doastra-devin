@@ -39,13 +39,17 @@ on the public PushT benchmark. On the arm, a controlled ACT baseline trained
 on home-goal demonstrations succeeds in \ArmHomeHomeHoldRng\% of
 undisplaced rollouts but in only \ArmHomeGoalFortySuccRng\% after a 40\,mm
 goal shift, and \ArmHomeGoalFortyStaleRng\% of those rollouts complete the
-task at the memorised home goal. On PushT, off-the-shelf checkpoints fail at
-both locations; there no block pose can satisfy both goals at once, yet
-\emph{stale} remains possible and is merely rare. A first-hit success criterion overstates displaced-goal
-success wherever tolerance regions overlap. We then give the policy
+task at the memorised home goal. On PushT, off-the-shelf checkpoints
+complete the task at neither location at a usable rate, despite partial
+endpoint tracking of small shifts; \emph{stale} completions are
+geometrically possible there but rare in practice. The measurement itself
+also misleads: a first-hit criterion overstates displaced-goal success
+wherever tolerance regions overlap, and a final-frame criterion can be
+unusable when policies do not settle. We then give the policy
 label-consistent coverage of goal positions. Synthetic image-and-state
-translation whose range matches the evaluation displacement raises
-the displaced-goal follow rate under first-hit by \GateMatchedEqFirstFollowAbs\
+translation matched to the evaluation displacement raises
+the displaced-goal follow rate under first-hit at the largest tested shift
+(72\,px) by \GateMatchedEqFirstFollowAbs\
 percentage points without loss at home (fixed-rule verdict: effective); under
 the stricter hold-10 criterion it is partially effective, with a
 \GateMatchedEqHoldHomeAbs-point home cost. A five-times wider range is only
@@ -95,6 +99,19 @@ goal following at equal demonstration budget. Our contributions are:
     varied-goal demonstrations on the arm --- against image-only
     translation, with the cost at the undisplaced goal reported throughout.
 \end{itemize}
+
+The answer to the title question is no on both platforms: policies trained
+around a single goal do not follow a displaced goal, and on the arm platform
+they measurably complete the task at the memorised position instead. The
+measured size of the effect depends strongly on the success criterion, in a
+way we trace to the criterion's geometry. The remedies work to the extent
+that their coverage matches the evaluation displacement: matched-range
+label-consistent translation is effective under first-hit at no home cost,
+while both wider synthetic ranges and fixed-budget varied-goal demonstrations
+trade displaced-goal following against home-goal precision.
+Section~\ref{sec:diagnosis} gives the diagnosis on both platforms,
+Section~\ref{sec:criterion} separates the measurement artefact from the
+policy behaviour, and Section~\ref{sec:remedies} the remedy comparison.
 
 \section{Related Work}
 % Compressed from sprint/lanes/evid/related_work.md (45 verified entries);
@@ -194,8 +211,11 @@ arm gate under hold-10. Second, short diagnostic arms fine-tuned for only
 500 updates are reported descriptively and excluded from every gate.
 
 \subsection{Statistical protocol and hardware}
-Evaluation reset seeds are paired across arms and conditions; training seeds
-(never rollout counts) are the unit of replication. Policies we train or
+Evaluation reset seeds are paired across arms and conditions --- on the
+public benchmark 100 initial states drawn from reset seeds 3000--3383 per
+cell, on the arm platform the 50 initial states 61000--61049 (25 of them,
+61000--61024, in the diffusion-policy comparison, halved for cost) --- and training
+seeds (never rollout counts) are the unit of replication. Policies we train or
 fine-tune ourselves have three training seeds; the off-the-shelf and
 historical checkpoints are single models, so their results support no
 structural attribution to architecture. Rates are reported with Wilson 95\%
@@ -210,7 +230,7 @@ loses at most 5 points at home, \emph{partially effective} if it raises
 Training hardware differed between public-benchmark models: one
 matched-range model was trained on an NVIDIA T4 GPU, the other matched-range
 models on an AMD MI300X GPU, and the fine-tune-only control on a Google
-Colab GPU runtime. All rollouts of the matched-range comparison and of the
+Colab runtime (NVIDIA L4 or T4 instances, varying by allocation). All rollouts of the matched-range comparison and of the
 amplitude sweep were evaluated on one hardware set-up. The fine-tune-only
 control was evaluated with the same models and the same initial states on
 both evaluation set-ups; \HwAgreeFirst\ rollouts (\HwAgreeFirstPct\%) agree
@@ -269,11 +289,28 @@ shifts at 40\,mm both reach the displaced goal in only
 rollouts (Table~\ref{tab:cls40}); Figures~\ref{fig:classes}
 and~\ref{fig:gain} give the outcome classes at every amplitude and the
 tracking gain. Re-evaluating the same checkpoints with 600-step
-non-terminating rollouts (Table~\ref{tab:arm}) leaves this picture unchanged
-under all three criteria: the ACT checkpoint succeeds at home in
-\ArmActHomeSuccFirst\% of rollouts (first-hit) but at a $+40$\,mm goal shift
-reaches the displaced goal in \ArmActGoalPFortySuccHold\% under hold-10,
-while first reaching the home goal in \ArmActGoalPFortyHomeFirst\%.
+non-terminating rollouts over the full displacement grid --- every
+combination of home, object, goal and joint shifts at $\pm20$ and
+$\pm40$\,mm along both axes, fifty initial states paired across the two
+policies, 2,000 rollouts in total (Table~\ref{tab:arm}) --- leaves this
+picture unchanged under all three criteria: the ACT checkpoint succeeds at
+home in \ArmActHomeSuccFirst\% of rollouts (first-hit) but at a
+$+40$\,mm goal shift reaches the displaced goal in
+\ArmActGoalPFortySuccHold\% under hold-10, while first reaching the home
+goal in \ArmActGoalPFortyHomeFirst\%. At $\pm20$\,mm goal shifts the
+nominal first-hit successes are mostly overlap artefacts: in every such
+cell the share of rollouts that reach the home goal first exceeds the
+first-hit success rate, so the behavioural anchor is the memorised position
+even where the criteria cannot separate the two goals.
+
+One asymmetry stands out: at a $+40$\,mm shift along the $y$ axis the
+diffusion checkpoint reaches the displaced goal in
+\ArmDpGoalPYFortySuccFirst\% of rollouts under first-hit, against
+\ArmDpGoalPXFortySuccFirst\% along $x$ --- but it holds for ten steps in
+only \ArmDpGoalPYFortySuccHold\% and never finishes there, while still
+reaching the home goal first in \ArmDpGoalPYFortyHomeFirst\%. A partial,
+direction-specific leakage of visual goal following cannot be excluded; we
+report it as an unexplained observation.
 
 \begin{table}[t]\centering
 \caption{Historical checkpoints, first-hit success by displacement condition.}
@@ -315,9 +352,12 @@ while first reaching the home goal in \ArmActGoalPFortyHomeFirst\%.
 \end{figure}
 
 \begin{table}[t]\centering\small
-\caption{Historical checkpoints, non-terminating 600-step rollouts.
+\caption{Historical checkpoints, non-terminating 600-step rollouts over the
+  full displacement grid, fifty initial states paired across the two policies.
   \emph{home-first} is the share of rollouts that first reached tolerance of
-  the undisplaced goal; \emph{follow/stale} is the hold-10 decomposition.}
+  the undisplaced goal; \emph{follow/stale} is the hold-10 decomposition.
+  Object-shift cells displace only the block start, so follow equals success
+  there.}
 \label{tab:arm}
 \input{tables/diag_arm}
 \end{table}
@@ -495,7 +535,17 @@ home \GateMatchedEqFirstHome\ points. Under hold-10 it is
 \emph{\GateMatchedEqHoldVerdict}: \emph{follow} \GateMatchedEqHoldFollow\
 points, but home hold-10 success drops to \PubEqMHomeHoldMean\% against
 \PubCtrlMHomeHoldMean\% for the control (\GateMatchedEqHoldHome\ points), so
-the policy holds the goal less steadily than the control even at home.
+the policy holds the goal less steadily than the control even at home. The
+verdict is unchanged in the re-fixturing scenario that motivates this
+paper: under a \emph{joint} 72\,px shift of block and goal together, the
+fixed rule again scores the matched-range arm \emph{\GateMatchedEqJointFirstVerdict}
+under first-hit (\emph{follow} \GateMatchedEqJointFirstFollow\ points, per
+seed \GateMatchedEqJointFirstFollowRng; home \GateMatchedEqJointFirstHome\
+points). Both gate margins are wide: the follow gain of
+\GateMatchedEqFirstFollowAbs\ points at goal-only shifts nearly doubles the
+20-point effectiveness threshold, and home success moves by only
+\GateMatchedEqFirstHome\ point against a 5-point allowance, so
+the first-hit verdict is insensitive to the exact threshold values.
 
 In the wide-range condition the same augmentation follows the goal
 (tracking gain \PubEqGainRange) but reaches it rarely and at a large home
@@ -517,7 +567,9 @@ reported for completeness only.
 \caption{Public benchmark, matched-range and wide-range conditions side by
   side: per-training-seed mean [range] of undisplaced-goal success under the
   three criteria, tracking gain under goal shifts, and displaced-goal
-  success at 72\,px under first-hit and hold-10.}
+  success at 72\,px under first-hit and hold-10. The wide-range and
+  matched-range rows were evaluated on different hardware set-ups (see the
+  statistical protocol); within each row all models share one set-up.}
 \label{tab:pubmatched}
 \input{tables/remedy_pub_matched}
 \end{table}
@@ -573,8 +625,17 @@ rollouts at 12, 24, 48 and 72\,px, with tracking gain
 \PubEqMAmpGainRng\ across seeds and amplitudes. The control reaches
 \PubCtrlAmpTwelveFirstMean\% at 12\,px and \PubCtrlAmpTwentyFourFirstMean\%
 at 24\,px, with gain \PubCtrlAmpGainRng. The label-consistent arm's success is
-not monotone in amplitude --- highest at 48\,px --- which we leave as an
-unexplained observation; the near-unit gain is stable across the range.
+not monotone in amplitude, and the pattern is partly consistent with a
+pixel-grid effect: extending the scan to 16, 32 and 64\,px (integer multiples
+of the image pixel at 3, 6 and 12) places the overall peak at 32\,px
+(\PubEqAmpThirtyTwoFirstMean\% first-hit), and per-seed success at the
+integer-pixel amplitudes exceeds the 12/24\,px reference mean in every
+seed. A pre-registered test of that integer-pixel hypothesis --- the excess
+being at least 8 points in every seed --- \PubSubpixPrediction,
+however (per-seed margins \PubSubpixDeltaMin--\PubSubpixDeltaMax\ points),
+so the pre-registered continuous-translation follow-up training was not run
+and we report the amplitude dependence as an unexplained observation. The
+near-unit tracking gain is stable across the range.
 
 \begin{figure}[t]
   \centering
@@ -609,20 +670,50 @@ drops from \ArmHomeHomeHoldMean\% to \ArmDivHomeHoldMean\%
 positions also leaves fewer demonstrations per position; this design does
 not separate the two effects.
 
-The EE-relative arm succeeds in only \ArmRelHomeHoldRng\% of rollouts even at
-home; we draw no conclusion about relative actions from it.
+The EE-relative arm requires a correction. As first evaluated it completed
+almost no rollout even at home, which a roundtrip consistency check then
+traced to the evaluation-time decoder: it normalised the relative actions
+with statistics from a different dataset instead of the checkpoint's own
+training statistics, biasing every decoded action by
+\ArmRelDecodeBiasMean\,mm on average (up to \ArmRelDecodeBiasMax\,mm) ---
+a corruption under which no policy could complete the task. The training
+loss was always computed on correct relative actions, so the checkpoints
+themselves are valid, and re-evaluating them with the corrected decoder
+inverts the picture. At home the arm now completes
+\ArmRelFixHomeFirstRng\% of rollouts under first-hit (mean
+\ArmRelFixHomeFirstMean\%), close to the absolute-action control. Yet it
+does not follow displaced goals either: at $\pm 40$\,mm goal shifts the
+fixed rule scores it \emph{\ArmRelFixGateFirstVerdict} under first-hit
+(follow lift \ArmRelFixGateFirstFollow\ points, per seed
+\ArmRelFixGateFirstFollowRng) and \emph{\ArmRelFixGateHoldVerdict} under
+hold-10, at a home cost of only \ArmRelFixGateFirstHome\ and
+\ArmRelFixGateHoldHome\ points respectively. Re-representing the actions
+preserves home performance but buys no goal following.
 
-A diffusion policy trained on the same varied-goal demonstrations (three
-seeds, 40\,k updates) reaches \DpDivGoalFortySuccRng\% hold-10 success at
-$\pm 40$\,mm goal shifts and \DpDivHomeHoldRng\% at home. No diffusion
-policy trained on home-goal demonstrations was evaluated in the same
-protocol, so there is no matched control for this result and we draw no
-conclusion from it about varied-goal demonstrations for diffusion policies.
+The comparison extends to a second policy family. A diffusion-policy
+control trained on home-goal demonstrations and a matched arm trained on
+the varied-goal demonstrations (same budget, three seeds, 40\,k updates
+each) were evaluated together on one host on 25 paired initial states per
+cell. The control reproduces the central failure: at $\pm 40$\,mm goal
+shifts it completes the task at the displaced goal in only
+\DpHomeGoalFortySuccMean\% of rollouts under hold-10 while
+\DpHomeGoalFortyStaleMean\% end at the memorised position, so pushing the
+block back to the remembered goal is not specific to ACT. The varied-goal
+arm restores following here as well: the fixed rule scores it
+\emph{\DpDivGateHoldVerdict} under hold-10 (follow lift
+\DpDivGateHoldFollow\ points, per seed \DpDivGateHoldFollowRng) and
+\emph{\DpDivGateFirstVerdict} under first-hit (\DpDivGateFirstFollow\
+points), at a home cost of \DpDivGateHoldHomeAbs\ points --- the follow
+gain is real but, as with ACT at a fixed demonstration budget, it is paid
+for in home precision. The gain is not uniform across the grid: one
+joint-shift cell shows no consistent improvement across seeds.
 
 \begin{table}[t]\centering\scriptsize
 \caption{Arm-platform comparison (ACT, equal demonstration budget):
   per-condition outcome decomposition under hold-10, pooled over three
-  training seeds and both signs of each axis; displacements in mm.}
+  training seeds and both signs of each axis; displacements in mm. The
+  EE-relative rows are the re-evaluation with the corrected action
+  decoder described in the text.}
 \label{tab:remedyarm}
 \input{tables/remedy_arm}
 \end{table}
@@ -636,16 +727,42 @@ evaluation displacement, without any first-hit cost at home; collected
 varied-goal demonstrations do it at the cost of home precision when the
 demonstration budget is fixed. Image-only translation breaks the agreement
 between observation and label and teaches no following in either range.
+Changing the action representation without changing goal coverage does
+nothing either: the EE-relative arm keeps its home precision but barely
+follows, so the ingredient that matters is label-consistent coverage of
+goal positions, not the coordinate frame actions are expressed in.
+
+\paragraph{Scope against architectural solutions} Translation-equivariant
+architectures and symmetric denoisers build displacement invariance into the
+policy itself. We do not benchmark against them because the question here is
+different: not how much invariance an architecture can buy, but whether the
+failure exists in the standard recipes practitioners actually train, and
+whether it can be removed without touching the architecture at all. The two
+layers are orthogonal and composable --- nothing in our results bears on
+whether an equivariant policy would additionally benefit from
+label-consistent goal coverage, and nothing in them is needed to explain
+the failure, which appears in the non-equivariant off-the-shelf policies
+trained on fixed-goal data.
 
 \paragraph{Why the range matters} In the wide range, image-only shift harms
-home success, while in the matched range it is neutral. The harm therefore
-comes from large inconsistent translations --- frames shifted far beyond
-anything the evaluation requires, paired with unshifted labels --- rather
-than from inconsistency as such. The label-consistent arm also does much
-worse in the wide range: most training samples then show displacements far
-outside the evaluation range, and home performance suffers. The
-follow--precision trade-off we observe in the wide range is a property of
-that condition, not of label-consistent translation in general.
+home success, while in the matched range it is neutral; the
+label-consistent arm likewise does much worse in the wide range, where most
+training samples show displacements far outside the evaluation range. We
+read this as evidence that the harm comes from large inconsistent
+translations --- frames shifted far beyond anything the evaluation requires,
+paired with unshifted labels --- rather than from inconsistency as such,
+and that the follow--precision trade-off is a property of the wide-range
+condition rather than of label-consistent translation in general. One
+caveat tempers the causal reading: the wide-range and matched-range rows of
+Table~\ref{tab:pubmatched} were evaluated on different hardware set-ups.
+The cross-hardware agreement we can measure (control arm, same models and
+initial states: \HwAgreeFirstPct\% of paired first-hit outcomes) bounds the
+noise floor at a few points, far below the contrast at issue --- image-only
+shift swings from \GateWideInvFirstHome\ points at home in the wide range
+to \GateMatchedInvFirstHome\ in the matched range --- but it is measured on
+the control only, so we state the range attribution as the plausible
+reading of large effects, not as a controlled isolation of the range
+variable.
 
 \paragraph{Reaching versus holding} In the matched range the remaining
 deficit is in holding, not reaching: under hold-10 the label-consistent arm
@@ -698,19 +815,42 @@ On the arm platform the baseline is imperfect (\ArmBaselineMean\%
 first-hit at home), so remedy effects are relative to an unsaturated
 recipe. Its 40\,k-update budget was chosen from a pilot learning curve
 scored on the same 50 home-goal evaluation initial states used later, and
-its first training seed is the pilot model itself. The varied-goal
+its first training seed is the pilot model itself. The direction of the
+resulting bias can be bounded: the leakage can only flatter the baseline's
+\emph{home} evaluation, since the budget and the first seed were selected
+for performance on those very initial states. It therefore inflates the
+control's home success relative to fresh initial states, which
+\emph{overstates} the home cost we attribute to varied-goal demonstrations
+--- the 24-point drop is, if anything, an upper bound --- while the
+displaced-goal following gain, measured far from the selection objective,
+is unaffected. The remedy verdicts, which become stricter as the home cost
+grows, are thus conservative with respect to this bias; what we cannot
+exclude is a residual bias on the baseline's absolute home numbers. A
+budget-sensitivity re-run (20\,k/30\,k updates) would quantify the effect
+but is outside the experiment freeze. The varied-goal
 comparison does not separate goal diversity from fewer demonstrations per
-goal position. The EE-relative arm failed even at home and remains
-undiagnosed, and the diffusion-policy result has no matched control. The
-historical checkpoints were re-evaluated without early termination only on a
-subset of conditions. All results are in simulation; we make no claim about
-hardware behaviour.
+goal position. The EE-relative re-evaluation ran on different CPU hosts
+than the original arm evaluation because the original instance no longer
+existed; a paired consistency check on shared initial states quantified
+high but imperfect first-hit agreement, so small cross-host drift cannot
+be excluded, and relative actions combined with varied-goal demonstrations
+remain unevaluated. The diffusion-policy
+comparison ran on 25 paired initial states per cell, so its per-seed
+estimates carry noise of roughly ten points, and the varied-goal gain is
+not uniform across the displacement grid. The
+historical checkpoints' non-terminating re-evaluation covers the full
+displacement grid with paired initial states, but 36 of its 2,000 rollouts
+were run on a different inference device after a cloud instance expired
+(same rendering back-end and sampling; no per-device agreement analysis),
+and the direction-specific leakage at $+40$\,mm $y$ is unexplained. All
+results are in simulation; we make no claim about hardware behaviour.
 
 \section{Conclusion}
 Scoring each rollout against both the placed and the undisplaced goal shows
 that imitation policies trained around a single goal do not follow a
-displaced goal. On the arm platform a controlled baseline completes the task
-at the memorised position; on the public benchmark off-the-shelf
+displaced goal. On the arm platform controlled baselines of two policy
+families complete the task at the memorised position; on the public
+benchmark off-the-shelf
 checkpoints fail at both locations. The first-hit metric hides this
 wherever tolerance regions overlap, and the final-frame criterion can be
 unusable when policies do not settle. Giving the policy label-consistent
@@ -718,7 +858,9 @@ coverage of goal positions restores following: synthetic image-and-state
 translation matched to the evaluation range is effective under first-hit
 with no home cost and partially effective under hold-10, while varied-goal
 demonstrations on the arm are partially effective at a home-success cost at
-fixed demonstration budget. Image-only translation does not help.
+fixed demonstration budget in both families tested. Image-only translation
+does not help, and neither does re-representing the actions in
+end-effector-relative coordinates.
 
 \section*{Declarations}
 \textbf{Conflict of interest:} [DECLARED AT SUBMISSION]

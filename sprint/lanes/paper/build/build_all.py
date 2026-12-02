@@ -344,10 +344,15 @@ def tbl_pub(rows, numbers, macros):
 
 
 def arm_keyfn(r):
-    """Direction-aware cell key for arm rows: (policy, kind, gx_mm, gy_mm)."""
-    g = r["g"]
+    """Direction-aware cell key for arm rows: (policy, kind, gx_mm, gy_mm).
+    For object shifts the goal does not move (g is zero); key those cells by
+    the object displacement instead so they neither collapse into nor get
+    labelled as the home cell."""
+    v = r["g"]
+    if r["kind"] == "object" and r.get("object_shift"):
+        v = r["object_shift"]
     return (r["policy_id"], r["kind"],
-            round(g[0] * 1000), round(g[1] * 1000))
+            round(v[0] * 1000), round(v[1] * 1000))
 
 
 def tbl_arm(rows, numbers, macros):
@@ -358,7 +363,7 @@ def tbl_arm(rows, numbers, macros):
     order = {p: i for i, p in enumerate(("ACT_LEGACY", "DP_LEGACY"))}
 
     def cond_label(kind, gx, gy):
-        if gx == 0 and gy == 0:
+        if kind == "home":
             return "home"
         axis = "$x$" if gy == 0 else "$y$"
         mag = gx if gy == 0 else gy
@@ -425,6 +430,26 @@ def tbl_arm(rows, numbers, macros):
     g40n = tabs["hold10"].get(("ACT_LEGACY", "goal", 40, 0), {}).get("n", 0)
     if g40n:
         macros.append(("ArmActGoalPFortyHomeFirst", pct(home_hit / g40n)))
+
+    # x/y asymmetry observation (S3b): the diffusion checkpoint partly follows
+    # a +40 mm y shift under first-hit but not an x shift.
+    def succ(tab, key):
+        c = tab.get(key, {})
+        return pct((c.get("follow", 0) + c.get("both", 0)) / c["n"]) if c.get("n") else None
+    yp = ("DP_LEGACY", "goal", 0, 40)
+    xp = ("DP_LEGACY", "goal", 40, 0)
+    for key, crit, tag in ((yp, "first", "ArmDpGoalPYFortySuccFirst"),
+                           (yp, "hold10", "ArmDpGoalPYFortySuccHold"),
+                           (xp, "first", "ArmDpGoalPXFortySuccFirst")):
+        v = succ(tabs[crit], key)
+        if v is not None:
+            macros.append((tag, v))
+    nyp = tabs["hold10"].get(yp, {}).get("n", 0)
+    if nyp:
+        hf = sum(1 for r in rows
+                 if arm_keyfn(r) == yp and r.get("valid", True)
+                 and r.get("hit_home_first"))
+        macros.append(("ArmDpGoalPYFortyHomeFirst", pct(hf / nyp)))
 
 
 def prior_macros(numbers):
@@ -703,7 +728,8 @@ def s6_macros(numbers):
 
     emit("ArmHomeHomeHold", succ("ACT-ABS-HOME", "home", 0.0, "hold10"))
     emit("ArmDivHomeHold", succ("ACT-ABS-DIV", "home", 0.0, "hold10"))
-    emit("ArmRelHomeHold", succ("ACT-REL-HOME", "home", 0.0, "hold10"))
+    # The S6 EE-relative numbers measured an evaluation artifact and are
+    # superseded by S6b (see s6b_macros); do not emit macros from them here.
     emit("ArmHomeGoalFortyFollow",
          vals("ACT-ABS-HOME", "goal", 0.04, "follow_hold10"))
     emit("ArmDivGoalFortyFollow",
@@ -1100,22 +1126,36 @@ def tbl_baseline_arm(numbers, macros):
     pc, fe = s5["pilot_curve"], s5["final_eval"]
     lines = [r"\begin{tabular}{lrr}", r"\toprule",
              r"Training seed & $n$ & succ.\ first-hit \\", r"\midrule"]
-    per_seed = fe.get("per_seed_first_hit", {})
-    n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
-        - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
+    # Table 1 must agree with the prose, which quotes the paired S6 evaluation
+    # of the same checkpoints; the S5 final eval was an earlier separate run
+    # (run-to-run variance of a few points). Prefer S6 summary cells.
+    per_seed = {}
+    n_eval = 50
+    if S6_SUMMARY.exists():
+        for c in json.loads(S6_SUMMARY.read_text()).get("cells", []):
+            if c["arm"] == "ACT-ABS-HOME" and c["kind"] == "home":
+                per_seed[str(c["train_seed"])] = \
+                    (c.get("follow_first", 0) + c.get("both_first", 0)) / c["n"]
+                n_eval = c["n"]
+    if not per_seed:
+        per_seed = fe.get("per_seed_first_hit", {})
+        n_eval = int(str(fe.get("eval_seeds", "0")).split("-")[-1]) + 1 \
+            - int(str(fe.get("eval_seeds", "0-0")).split("-")[0])
     rates = []
-    for seed, rate in per_seed.items():
-        rates.append(rate)
-        lines.append(f"{seed} & {n_eval} & {pct(rate)}\\% \\\\")
+    for seed in sorted(per_seed):
+        rates.append(per_seed[seed])
+        lines.append(f"{seed} & {n_eval} & {pct(per_seed[seed])}\\% \\\\")
+    mean_rate = sum(rates) / len(rates) if rates else 0.0
     g2 = fe.get("gate_g2", {})
     lines += [r"\midrule",
-              f"mean & & {pct(g2.get('mean_success_first'))}\\% \\\\",
+              f"mean & & {pct(mean_rate)}\\% \\\\",
               r"\bottomrule", r"\end{tabular}", ""]
     write("baseline_arm.tex", "\n".join(lines))
     numbers["baseline_arm"] = {"per_seed_first_hit": per_seed,
+                               "source": "S6.summary.json home cells (paired evaluation)",
                                "gate_g2": g2, "pilot_curve": pc}
-    macros.append(("ArmBaselineMean", pct(g2.get("mean_success_first"))))
-    macros.append(("ArmBaselineMin", pct(g2.get("min_success_first"))))
+    macros.append(("ArmBaselineMean", pct(mean_rate)))
+    macros.append(("ArmBaselineMin", pct(min(rates) if rates else 0.0)))
     for upd, tag in ((5000, "FiveK"), (40000, "FortyK")):
         if upd in pc["checkpoint_updates"]:
             i = pc["checkpoint_updates"].index(upd)
@@ -1526,7 +1566,147 @@ def pub_gate_macros(numbers):
                     d = g["per_seed_follow_diff"]
                     out.append((pre + "FollowRng",
                                 f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+    # Joint shift (the re-fixturing scenario of the introduction) at 72 px,
+    # matched range: same fixed rule, reported alongside the goal-only gate.
+    if P7_SUMMARY.exists():
+        summ = json.loads(P7_SUMMARY.read_text())
+        try:
+            g = gm.gate_g3(summ, "gym_pusht", "diffusion_pusht", "CTRL",
+                           "EQ14", 72.0, "first", "joint")
+            rec["Matched|EQ14|first|joint"] = g
+            if g["overall"] != "MISSING":
+                out.append(("GateMatchedEqJointFirstVerdict",
+                            VERDICT_WORD[g["overall"]]))
+                out.append(("GateMatchedEqJointFirstFollow",
+                            f"{100 * g['mean_follow_diff']:+.1f}"))
+                out.append(("GateMatchedEqJointFirstFollowAbs",
+                            f"{abs(100 * g['mean_follow_diff']):.1f}"))
+                out.append(("GateMatchedEqJointFirstHome",
+                            f"{100 * g['mean_home_diff']:+.1f}"))
+                d = g["per_seed_follow_diff"]
+                out.append(("GateMatchedEqJointFirstFollowRng",
+                            f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+        except Exception:
+            pass
     numbers["pub_gates_both_criteria"] = rec
+    return out
+
+
+S6B_SUMMARY = ROOT / "sprint/lanes/arm/reports/S6b.summary.json"
+
+
+def s6b_macros(numbers):
+    """S6b corrected EE-relative re-evaluation: the fixed rule vs the S6
+    control, recomputed through goalmetrics.gate_g3 on the merged summaries."""
+    if not (S6B_SUMMARY.exists() and S6_SUMMARY.exists()):
+        return []
+    rel = json.loads(S6B_SUMMARY.read_text()).get("cells", [])
+    ctrl = [c for c in json.loads(S6_SUMMARY.read_text()).get("cells", [])
+            if c.get("arm") == "ACT-ABS-HOME"]
+    if not rel or not ctrl:
+        return []
+    merged = {"cells": ctrl + rel}
+    platform, policy = ctrl[0]["platform"], ctrl[0]["policy_id"]
+    out, rec = [], {}
+    for crit, ctag in (("first", "First"), ("hold10", "Hold")):
+        g = gm.gate_g3(merged, platform, policy, "ACT-ABS-HOME",
+                       "ACT-REL-HOME", 0.04, crit, "goal")
+        rec[crit] = g
+        if g.get("overall") == "MISSING":
+            continue
+        pre = f"ArmRelFixGate{ctag}"
+        out.append((pre + "Verdict", VERDICT_WORD[g["overall"]]))
+        out.append((pre + "Follow", f"{100 * g['mean_follow_diff']:+.1f}"))
+        out.append((pre + "Home", f"{100 * g['mean_home_diff']:+.1f}"))
+        d = g["per_seed_follow_diff"]
+        out.append((pre + "FollowRng",
+                    f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+    home = [c["success_first"] / c["n"] for c in rel
+            if c.get("kind") == "home" and c.get("n")]
+    if home:
+        out.append(("ArmRelFixHomeFirstMean", pct(sum(home) / len(home))))
+        out.append(("ArmRelFixHomeFirstRng",
+                    f"{pct(min(home))}--{pct(max(home))}"))
+    # Roundtrip decoding bias of the defective wrapper, from the report's
+    # roundtrip-consistency table (the row naming the legacy decode path).
+    md = ROOT / "sprint/lanes/arm/reports/S6b.md"
+    if md.exists():
+        import re as _re
+        for line in md.read_text().splitlines():
+            if line.startswith("| legacy"):
+                vals = _re.findall(r"\|\s*([0-9]+\.[0-9]+)\s*", line)
+                if len(vals) >= 3:
+                    out.append(("ArmRelDecodeBiasMean", f"{float(vals[0]):.1f}"))
+                    out.append(("ArmRelDecodeBiasMax", f"{float(vals[2]):.1f}"))
+                break
+    numbers["s6b_rel_gate"] = rec
+    return out
+
+
+S7B_SUMMARY = ROOT / "sprint/lanes/arm/reports/S7b.summary.json"
+
+
+def s7b_macros(numbers):
+    """S7b controlled diffusion-policy comparison (DP varied-goal vs the
+    matched home-goal control, same host, 25 paired initial states)."""
+    if not S7B_SUMMARY.exists():
+        return []
+    summ = json.loads(S7B_SUMMARY.read_text())
+    cells = summ.get("cells", [])
+    if not cells:
+        return []
+    out, rec = [], {}
+    for crit, ctag in (("first", "First"), ("hold10", "Hold")):
+        g = gm.gate_g3(summ, "so100_mujoco", "DP", "DP-ABS-HOME",
+                       "DP-ABS-DIV", 0.04, crit, "goal")
+        rec[crit] = g
+        if g.get("overall") == "MISSING":
+            continue
+        pre = f"DpDivGate{ctag}"
+        out.append((pre + "Verdict", VERDICT_WORD[g["overall"]]))
+        out.append((pre + "Follow", f"{100 * g['mean_follow_diff']:+.1f}"))
+        out.append((pre + "Home", f"{100 * g['mean_home_diff']:+.1f}"))
+        out.append((pre + "HomeAbs", f"{abs(100 * g['mean_home_diff']):.1f}"))
+        d = g["per_seed_follow_diff"]
+        out.append((pre + "FollowRng",
+                    f"{100 * min(d):+.1f} to {100 * max(d):+.1f}"))
+
+    def cellvals(arm, kind, shift, field):
+        return [c[field] / c["n"] for c in cells
+                if c.get("arm") == arm and c.get("kind") == kind
+                and abs((c.get("shift") or 0.0) - shift) < 1e-9 and c.get("n")]
+
+    def emit(name, v):
+        if v:
+            out.append((name + "Mean", pct(sum(v) / len(v))))
+            out.append((name + "Rng", f"{pct(min(v))}--{pct(max(v))}"))
+
+    emit("DpHomeGoalFortyStale", cellvals("DP-ABS-HOME", "goal", 0.04,
+                                          "stale_hold10"))
+    emit("DpHomeGoalFortySucc", cellvals("DP-ABS-HOME", "goal", 0.04,
+                                         "success_hold10"))
+    emit("DpCtrlHomeFirst", cellvals("DP-ABS-HOME", "home", 0.0,
+                                     "success_first"))
+    numbers["s7b_dp_gate"] = rec
+    return out
+
+
+def p9_macros(numbers):
+    """Subpixel hypothesis test (P9): pre-registered prediction failed, with
+    directional support; 32 px is the peak of the extended amplitude scan."""
+    p = ROOT / "sprint/lanes/pub/reports/P9.json"
+    if not p.exists():
+        return []
+    kr = json.loads(p.read_text())["key_results"]
+    deltas = sorted(kr["per_seed_delta_pp"].values())
+    vals32 = sorted(kr["eq14_32px_first"].values())
+    out = [("PubSubpixDeltaMin", f"{deltas[0]:.1f}"),
+           ("PubSubpixDeltaMax", f"{deltas[-1]:.1f}"),
+           ("PubEqAmpThirtyTwoFirstMean",
+            f"{100 * sum(vals32) / len(vals32):.1f}"),
+           ("PubSubpixPrediction",
+            "did not hold" if not kr["prediction_holds"] else "held")]
+    numbers["p9_subpixel"] = kr
     return out
 
 
@@ -1709,21 +1889,41 @@ def main():
     FIGS.mkdir(exist_ok=True)
 
     # Upstream lane rows merged on main (W1 deps: P3 public benchmark, S3 arm).
+    # S3b supersedes the original S3 small-sample re-evaluation once accepted:
+    # same schema, paired initial states over the full condition grid. Its rows
+    # name the policies ACT/DP with the legacy arm in the `arm` field, so the
+    # policy id is normalised to the ACT_LEGACY/DP_LEGACY form the tables expect.
     pub_files = find_rows("pub/rows", "P3.*.jsonl.gz")
+    s3b_files = find_rows("arm/rows", "S3b.*.jsonl.gz")
     arm_files = find_rows("arm/results", "s3_episodes_*.jsonl.gz")
     pub_rows = [r for r in lane_rows(pub_files)
                 if r["arm"] == "PUBLIC"] if pub_files else []
-    arm_rows = lane_rows(arm_files) if arm_files else []
+    if s3b_files:
+        arm_rows = []
+        for r in lane_rows(s3b_files):
+            r = dict(r)
+            r["policy_id"] = {"ACT": "ACT_LEGACY", "DP": "DP_LEGACY"}.get(
+                r["policy_id"], r["policy_id"])
+            arm_rows.append(r)
+        arm_files = s3b_files
+    else:
+        arm_rows = lane_rows(arm_files) if arm_files else []
 
     # W2 inputs: remedy comparison + extended eval, whenever their rows land.
     # Controlled arm comparison: the three ACT arms of one package only (the
     # Diffusion varied-goal arm has no matched control and is reported in prose).
     remedy_arm_files = find_rows("arm/rows", "S6.*.jsonl.gz")
     remedy_pub_files = find_rows("pub/rows", "P5.*.jsonl.gz")
-    ext_files = (find_rows("arm/rows", "S3b.*.jsonl.gz")
-                 + find_rows("arm/results", "s3b*.jsonl.gz")
-                 + find_rows("pub/rows", "P3b.*.jsonl.gz"))
+    ext_files = find_rows("pub/rows", "P3b.*.jsonl.gz")
     remedy_arm_rows = lane_rows(remedy_arm_files) if remedy_arm_files else []
+    # S6b supersedes the S6 EE-relative rows: the original evaluation decoded
+    # relative actions with mismatched normalisation statistics, so those
+    # numbers measured an evaluation artifact (see reports/S6b.md).
+    s6b_files = find_rows("arm/rows", "S6b.*.jsonl.gz")
+    if s6b_files:
+        remedy_arm_rows = [r for r in remedy_arm_rows
+                           if r.get("arm") != "ACT-REL-HOME"]
+        remedy_arm_rows += lane_rows(s6b_files)
     remedy_pub_rows = lane_rows(remedy_pub_files) if remedy_pub_files else []
     ext_rows = lane_rows(ext_files) if ext_files else []
 
@@ -1779,6 +1979,9 @@ def main():
     extra_macros += hw_agreement_macros(numbers)
     extra_macros += pub_final_macros(numbers)
     extra_macros += pub_gate_macros(numbers)
+    extra_macros += s6b_macros(numbers)
+    extra_macros += s7b_macros(numbers)
+    extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
     extra_macros += threshold_sensitivity(numbers)
     extra_macros += ots_stale_macros(numbers)
