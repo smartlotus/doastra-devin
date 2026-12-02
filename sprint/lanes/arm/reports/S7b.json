@@ -1,0 +1,243 @@
+{
+ "package": "S7b",
+ "lane": "arm",
+ "type": "rows",
+ "cost": {
+  "colab_units_used": 0,
+  "vultr_usd": 39.6
+ },
+ "deviations": [
+  "reset seeds reduced 50->25 (61000-61024) per user authorization 2026-11-30 to control cost; home cells have n=25 per train seed, below pipeline min_valid=40",
+  "training death-loop ~6h idle (~$2.8): pause overwrote chainbreak state, marker blocked re-break; fixed with three-source reset",
+  "finishline double-death: 8h hard cap fired mid-eval at 20:51 UTC, final git push hit expired token; ~3h capacity ~$5.6 lost, 342 rows salvaged; fixed: never destroy unpushed rows, streaming Kaggle backup",
+  "GPU->CPU migration: Vultr A16 discontinued and L40S sold out in all 33 regions; user authorized CPU route; eval platform differs from S7 original GPU machine (by design: same-machine re-eval consistency measured)",
+  "eval mode=w overwrote rows files on two relaunches; zero loss due to done.jsonl merge + VM rsync; patched to append",
+  "DP-REL-HOME fixed re-eval not executed: deprioritized per WORKORDERS (DIV+HOME first), cost at cap and freeze date near; wrapper validated, ckpts retrieved - candidate follow-up",
+  "12h reporting silence: heartbeat reminders stopped firing after training completion (system-side), fleet itself was healthy"
+ ],
+ "rows": {
+  "dpabshome": 600,
+  "dpabsdiv": 600,
+  "row_errors": 0,
+  "pairing_errors": 0,
+  "grid_complete": true,
+  "reset_seeds": "61000-61024"
+ },
+ "training": {
+  "seeds": [
+   101,
+   102,
+   103
+  ],
+  "steps": 40000,
+  "validation_l1": {
+   "101": 0.2555,
+   "102": 0.2624,
+   "103": 0.2639
+  },
+  "recipe_identical_to": "DP-ABS-DIV"
+ },
+ "g3_deltas": {
+  "home": {
+   "first_delta_pp": -8.0,
+   "hold10_delta_pp": -21.3,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.4667,
+   "home_first": 0.5467,
+   "div_hold10": 0.28,
+   "home_hold10": 0.4933,
+   "div_home_first": 0.4667,
+   "home_home_first": 0.5467
+  },
+  "joint_x_m040": {
+   "first_delta_pp": 26.7,
+   "hold10_delta_pp": 21.3,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.32,
+   "home_first": 0.0533,
+   "div_hold10": 0.2133,
+   "home_hold10": 0.0,
+   "div_home_first": 0.1467,
+   "home_home_first": 0.4133
+  },
+  "joint_y_m040": {
+   "first_delta_pp": 20.0,
+   "hold10_delta_pp": 13.3,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.2267,
+   "home_first": 0.0267,
+   "div_hold10": 0.1467,
+   "home_hold10": 0.0133,
+   "div_home_first": 0.32,
+   "home_home_first": 0.4667
+  },
+  "joint_y_p040": {
+   "first_delta_pp": -2.7,
+   "hold10_delta_pp": 10.7,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.2667,
+   "home_first": 0.2933,
+   "div_hold10": 0.1867,
+   "home_hold10": 0.08,
+   "div_home_first": 0.0933,
+   "home_home_first": 0.4133
+  },
+  "target_x_m040": {
+   "first_delta_pp": 29.3,
+   "hold10_delta_pp": 32.0,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.3867,
+   "home_first": 0.0933,
+   "div_hold10": 0.3333,
+   "home_hold10": 0.0133,
+   "div_home_first": 0.2933,
+   "home_home_first": 0.4667
+  },
+  "target_x_p040": {
+   "first_delta_pp": 18.1,
+   "hold10_delta_pp": 9.7,
+   "n_div": 72,
+   "n_home": 72,
+   "div_first": 0.2222,
+   "home_first": 0.0417,
+   "div_hold10": 0.125,
+   "home_hold10": 0.0278,
+   "div_home_first": 0.1667,
+   "home_home_first": 0.6528
+  },
+  "target_y_m040": {
+   "first_delta_pp": 17.3,
+   "hold10_delta_pp": 13.3,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.1867,
+   "home_first": 0.0133,
+   "div_hold10": 0.1333,
+   "home_hold10": 0.0,
+   "div_home_first": 0.36,
+   "home_home_first": 0.5733
+  },
+  "target_y_p040": {
+   "first_delta_pp": 20.0,
+   "hold10_delta_pp": 21.3,
+   "n_div": 75,
+   "n_home": 75,
+   "div_first": 0.3467,
+   "home_first": 0.1467,
+   "div_hold10": 0.2667,
+   "home_hold10": 0.0533,
+   "div_home_first": 0.16,
+   "home_home_first": 0.52
+  }
+ },
+ "per_seed_first_delta_pp": {
+  "101": {
+   "home": -8.0,
+   "joint_x_m040": 28.0,
+   "joint_y_m040": 28.0,
+   "joint_y_p040": 12.0,
+   "target_x_m040": 44.0,
+   "target_x_p040": 20.8,
+   "target_y_m040": 12.0,
+   "target_y_p040": 44.0
+  },
+  "102": {
+   "home": -8.0,
+   "joint_x_m040": 8.0,
+   "joint_y_m040": 32.0,
+   "joint_y_p040": -4.0,
+   "target_x_m040": 28.0,
+   "target_x_p040": 12.5,
+   "target_y_m040": 24.0,
+   "target_y_p040": 16.0
+  },
+  "103": {
+   "home": -8.0,
+   "joint_x_m040": 44.0,
+   "joint_y_m040": 0.0,
+   "joint_y_p040": -16.0,
+   "target_x_m040": 16.0,
+   "target_x_p040": 20.8,
+   "target_y_m040": 16.0,
+   "target_y_p040": 0.0
+  }
+ },
+ "consistency_new_old": {
+  "hit_current_first": {
+   "agree": 421,
+   "n": 597,
+   "rate": 0.7052
+  },
+  "hit_home_first": {
+   "agree": 454,
+   "n": 597,
+   "rate": 0.7605
+  },
+  "hit_current_hold10": {
+   "agree": 457,
+   "n": 597,
+   "rate": 0.7655
+  },
+  "hit_home_hold10": {
+   "agree": 509,
+   "n": 597,
+   "rate": 0.8526
+  },
+  "hit_current_final": {
+   "agree": 561,
+   "n": 597,
+   "rate": 0.9397
+  },
+  "hit_home_final": {
+   "agree": 590,
+   "n": 597,
+   "rate": 0.9883
+  }
+ },
+ "verdict": "G3 official gate (exclusive follow, hold10, primary criterion): PARTIAL. Goal cells mean follow diff +17.5pp with all three seeds positive (+25.3/+11.1/+16.2pp), but home-arm cost -21.3pp exceeds the -5pp tolerance for EFFECTIVE. Joint cells +11.1pp all seeds positive. hit_current numbers in the markdown report are inclusive (count episodes that hit home first) and overstate target following; the exclusive follow metric is authoritative. Control arm pushes back to memorized position: 0-15% hit_current on displaced cells.",
+ "consistency_note": "agreement over 597 pairs valid in BOTH runs (3 pairs invalid in at least one run excluded); old run rows filtered to arm==DP-ABS-DIV — S7.dp.jsonl.gz also contains DP-REL-HOME rows which share pairing keys",
+ "gate_g3_official": {
+  "gate": "G3-arm-dp",
+  "criterion": "hold10",
+  "overall": "PARTIAL",
+  "contrasts": [
+   {
+    "gate": "G3",
+    "remedy": "DP-ABS-DIV",
+    "control": "DP-ABS-HOME",
+    "kind": "goal",
+    "shift": 0.04,
+    "criterion": "hold10",
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1751,
+    "per_seed_follow_diff": [
+     0.2525,
+     0.1111,
+     0.1616
+    ],
+    "mean_home_diff": -0.2133
+   },
+   {
+    "gate": "G3",
+    "remedy": "DP-ABS-DIV",
+    "control": "DP-ABS-HOME",
+    "kind": "joint",
+    "shift": 0.04,
+    "criterion": "hold10",
+    "overall": "PARTIAL",
+    "mean_follow_diff": 0.1111,
+    "per_seed_follow_diff": [
+     0.1333,
+     0.1067,
+     0.0933
+    ],
+    "mean_home_diff": -0.2133
+   }
+  ]
+ }
+}
