@@ -1,6 +1,6 @@
 {
  "schema": "sprint-state-v1",
- "updated_utc": "2026-11-29T14:07:05Z",
+ "updated_utc": "2026-12-02T09:16:31Z",
  "sessions": {
   "evid": "https://app.devin.ai/sessions/4e5e14f5aefe41fe92528a8b0de2a861",
   "pub": "https://app.devin.ai/sessions/b2ffedfc2ddb40478e64bd80a1231543",
@@ -33,15 +33,17 @@
   "S3b",
   "P9",
   "RT1",
-  "S6b"
+  "S6b",
+  "S7b"
  ],
- "in_flight": {
-  "S7b": "arm"
+ "in_flight": {},
+ "blocked": {
+  "S7b": "three revisions"
  },
- "blocked": {},
  "revise_counts": {
   "E1": 1,
-  "P1": 1
+  "P1": 1,
+  "S7b": 3
  },
  "colab": {
   "balance_last": 12.91,
@@ -54,12 +56,17 @@
  },
  "escalations": [
   16,
-  11
+  11,
+  {
+   "package": "S7b",
+   "title": "S7b 连续三次未通过验收",
+   "utc": "2026-12-02T09:16:31Z"
+  }
  ],
  "last_pr": {
   "evid": 57,
   "pub": 53,
-  "arm": 62
+  "arm": 65
  },
  "pending_dispatch": {},
  "last_verdict": {
@@ -155,6 +162,10 @@
   "S6b": {
    "sha": "2c44456bea579b28579bfad5f7a7491a49d70178",
    "verdict": "ACCEPT"
+  },
+  "S7b": {
+   "sha": "ac3d20e993deaeb59aa3276b124615efd9aeab91",
+   "verdict": "REVISE"
   }
  },
  "vultr": {
