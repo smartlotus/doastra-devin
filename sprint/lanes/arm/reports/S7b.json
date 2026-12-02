@@ -169,38 +169,38 @@
  },
  "consistency_new_old": {
   "hit_current_first": {
-   "agree": 413,
+   "agree": 421,
    "n": 597,
-   "rate": 0.6918
+   "rate": 0.7052
   },
   "hit_home_first": {
-   "agree": 455,
+   "agree": 454,
    "n": 597,
-   "rate": 0.7621
+   "rate": 0.7605
   },
   "hit_current_hold10": {
-   "agree": 470,
+   "agree": 457,
    "n": 597,
-   "rate": 0.7873
+   "rate": 0.7655
   },
   "hit_home_hold10": {
-   "agree": 521,
+   "agree": 509,
    "n": 597,
-   "rate": 0.8727
+   "rate": 0.8526
   },
   "hit_current_final": {
-   "agree": 578,
+   "agree": 561,
    "n": 597,
-   "rate": 0.9682
+   "rate": 0.9397
   },
   "hit_home_final": {
-   "agree": 586,
+   "agree": 590,
    "n": 597,
-   "rate": 0.9816
+   "rate": 0.9883
   }
  },
  "verdict": "G3 official gate (exclusive follow, hold10, primary criterion): PARTIAL. Goal cells mean follow diff +17.5pp with all three seeds positive (+25.3/+11.1/+16.2pp), but home-arm cost -21.3pp exceeds the -5pp tolerance for EFFECTIVE. Joint cells +11.1pp all seeds positive. hit_current numbers in the markdown report are inclusive (count episodes that hit home first) and overstate target following; the exclusive follow metric is authoritative. Control arm pushes back to memorized position: 0-15% hit_current on displaced cells.",
- "consistency_note": "agreement over 597 pairs valid in BOTH runs (3 pairs invalid in at least one run excluded)",
+ "consistency_note": "agreement over 597 pairs valid in BOTH runs (3 pairs invalid in at least one run excluded); old run rows filtered to arm==DP-ABS-DIV — S7.dp.jsonl.gz also contains DP-REL-HOME rows which share pairing keys",
  "gate_g3_official": {
   "gate": "G3-arm-dp",
   "criterion": "hold10",

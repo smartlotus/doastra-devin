@@ -27,14 +27,14 @@
 
 逐种子首达 delta（pp）方向性：target_x_m040 +44/+28/+16、target_x_p040 +21/+12/+21、target_y_m040 +12/+24/+16、joint_x_m040 +28/+8/+44 —— 三种子同正；joint_y_p040 +12/-4/-16 与 target_y_p040 +44/+16/0 方向不一致。
 
-### DIV 新旧两次评测一致率（S7 原 GPU 机 vs S7b CPU 机，597 对双valid配对回合——剔除任一run无效的3对）
-hit_current_first **69.2%**、hit_home_first 76.2%、hit_current_hold10 78.7%、hit_home_hold10 87.3%、hit_current_final **96.8%**、hit_home_final 98.2%。
+### DIV 新旧两次评测一致率（S7 原 GPU 机 vs S7b CPU 机，597 对双valid配对回合——剔除任一run无效的3对；旧run已按 arm==DP-ABS-DIV 过滤，S7.dp.jsonl.gz 内还混有 DP-REL-HOME 行共享配对键）
+hit_current_first **70.5%**、hit_home_first 76.1%、hit_current_hold10 76.6%、hit_home_hold10 85.3%、hit_current_final **94.0%**、hit_home_final 98.8%。
 
 ### 对照臂自身行为
 DP-ABS-HOME 原位 home 首达 54.7%/hold10 49.3%；目标搬移格 hit_current 全线 0-15% 而 hit_home 保持高位——**"推回记忆位置"在 DP 对照臂上再次坐实**；DIV 臂在 target 格 hit_current 远超 hit_home（如 target_x_m040 cur 38.7% vs home 低位），是真跟随。
 
 ## 能说与不能说
-**能说**：① 在相同示范预算、相同机器、相同推理设置下，多样化示范（DIV）让 DP 策略在目标 ±40mm 搬移格的**排他 follow**（权威判据）提升 +17.5pp（goal 格均值，三种子同正），代价是原位持续性能损失 -21.3pp——低成本补救部分有效（官方判定 PARTIAL）且有价。② 对照臂在搬移格几乎不跟随新目标（0-15%），推回记忆位置行为跨 ACT/DP 两策略家族成立。③ 终态判据一致率 96.8% 表明跨平台（GPU→CPU）评测在终态层面稳健；瞬态判据（首达 69.2%）对平台数值噪声敏感——瞬态结论必须用同机对照（本包已如此设计）。
+**能说**：① 在相同示范预算、相同机器、相同推理设置下，多样化示范（DIV）让 DP 策略在目标 ±40mm 搬移格的**排他 follow**（权威判据）提升 +17.5pp（goal 格均值，三种子同正），代价是原位持续性能损失 -21.3pp——低成本补救部分有效（官方判定 PARTIAL）且有价。② 对照臂在搬移格几乎不跟随新目标（0-15%），推回记忆位置行为跨 ACT/DP 两策略家族成立。③ 终态判据一致率 94.0% 表明跨平台（GPU→CPU）评测在终态层面稳健；瞬态判据（首达 70.5%）对平台数值噪声敏感——瞬态结论必须用同机对照（本包已如此设计）。
 **不能说**：① joint_y_p040 格 DIV 无增益（-2.7pp，三种子方向不一致）——收益不是全格子均匀。② 一致率达不到 100% 意味着单次评测的瞬态绝对值本身有 ~25-30% 噪声——但两臂同机同噪声，delta 结论不受影响。③ 25 种子规模下逐种子估计噪声 ±10pp 量级。
 
 ## 偏离与问题
