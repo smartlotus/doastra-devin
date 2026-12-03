@@ -4,24 +4,31 @@
  "type": "rows",
  "cost": {
   "colab_units_used": 0,
-  "vultr_usd": 39.6
+  "vultr_usd": 53.6,
+  "vultr_breakdown": {
+   "training": 20.0,
+   "first_eval_loss": 5.6,
+   "recovery_eval": 14.0,
+   "backfill_eval": 14.0
+  }
  },
  "deviations": [
-  "reset seeds reduced 50->25 (61000-61024) per user authorization 2026-11-30 to control cost; home cells have n=25 per train seed, below pipeline min_valid=40",
+  "seeds initially reduced 50->25 per user authorization 2026-11-30, then backfilled to full 50 (61025-61049) per user order 2026-12-02; final dataset is the complete 50-seed spec",
   "training death-loop ~6h idle (~$2.8): pause overwrote chainbreak state, marker blocked re-break; fixed with three-source reset",
   "finishline double-death: 8h hard cap fired mid-eval at 20:51 UTC, final git push hit expired token; ~3h capacity ~$5.6 lost, 342 rows salvaged; fixed: never destroy unpushed rows, streaming Kaggle backup",
   "GPU->CPU migration: Vultr A16 discontinued and L40S sold out in all 33 regions; user authorized CPU route; eval platform differs from S7 original GPU machine (by design: same-machine re-eval consistency measured)",
   "eval mode=w overwrote rows files on two relaunches; zero loss due to done.jsonl merge + VM rsync; patched to append",
   "DP-REL-HOME fixed re-eval not executed: deprioritized per WORKORDERS (DIV+HOME first), cost at cap and freeze date near; wrapper validated, ckpts retrieved - candidate follow-up",
-  "12h reporting silence: heartbeat reminders stopped firing after training completion (system-side), fleet itself was healthy"
+  "12h reporting silence: heartbeat reminders stopped firing after training completion (system-side), fleet itself was healthy",
+  "finishline self-destruct chain did not run on fill instances (log absent — setsid launch died silently); rows verified in hand and instances destroyed manually, zero loss, ~1h extra burn ~$0.9"
  ],
  "rows": {
-  "dpabshome": 600,
-  "dpabsdiv": 600,
+  "dpabshome": 1200,
+  "dpabsdiv": 1200,
   "row_errors": 0,
   "pairing_errors": 0,
   "grid_complete": true,
-  "reset_seeds": "61000-61024"
+  "reset_seeds": "61000-61049 (full 50-seed spec)"
  },
  "training": {
   "seeds": [
@@ -39,168 +46,168 @@
  },
  "g3_deltas": {
   "home": {
-   "first_delta_pp": -8.0,
-   "hold10_delta_pp": -21.3,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.4667,
-   "home_first": 0.5467,
-   "div_hold10": 0.28,
-   "home_hold10": 0.4933,
-   "div_home_first": 0.4667,
-   "home_home_first": 0.5467
+   "first_delta_pp": -10.0,
+   "hold10_delta_pp": -22.7,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.4933,
+   "home_first": 0.5933,
+   "div_hold10": 0.32,
+   "home_hold10": 0.5467,
+   "div_home_first": 0.4933,
+   "home_home_first": 0.5933
   },
   "joint_x_m040": {
-   "first_delta_pp": 26.7,
-   "hold10_delta_pp": 21.3,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.32,
-   "home_first": 0.0533,
-   "div_hold10": 0.2133,
-   "home_hold10": 0.0,
-   "div_home_first": 0.1467,
-   "home_home_first": 0.4133
+   "first_delta_pp": 24.7,
+   "hold10_delta_pp": 22.7,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.3267,
+   "home_first": 0.08,
+   "div_hold10": 0.2467,
+   "home_hold10": 0.02,
+   "div_home_first": 0.1333,
+   "home_home_first": 0.42
   },
   "joint_y_m040": {
-   "first_delta_pp": 20.0,
-   "hold10_delta_pp": 13.3,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.2267,
+   "first_delta_pp": 23.3,
+   "hold10_delta_pp": 16.7,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.26,
    "home_first": 0.0267,
-   "div_hold10": 0.1467,
-   "home_hold10": 0.0133,
-   "div_home_first": 0.32,
-   "home_home_first": 0.4667
+   "div_hold10": 0.1733,
+   "home_hold10": 0.0067,
+   "div_home_first": 0.3867,
+   "home_home_first": 0.5467
   },
   "joint_y_p040": {
-   "first_delta_pp": -2.7,
-   "hold10_delta_pp": 10.7,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.2667,
-   "home_first": 0.2933,
-   "div_hold10": 0.1867,
-   "home_hold10": 0.08,
-   "div_home_first": 0.0933,
-   "home_home_first": 0.4133
+   "first_delta_pp": 2.0,
+   "hold10_delta_pp": 8.7,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.24,
+   "home_first": 0.22,
+   "div_hold10": 0.14,
+   "home_hold10": 0.0533,
+   "div_home_first": 0.1,
+   "home_home_first": 0.3333
   },
   "target_x_m040": {
-   "first_delta_pp": 29.3,
-   "hold10_delta_pp": 32.0,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.3867,
-   "home_first": 0.0933,
-   "div_hold10": 0.3333,
-   "home_hold10": 0.0133,
-   "div_home_first": 0.2933,
-   "home_home_first": 0.4667
+   "first_delta_pp": 27.3,
+   "hold10_delta_pp": 28.0,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.3467,
+   "home_first": 0.0733,
+   "div_hold10": 0.2867,
+   "home_hold10": 0.0067,
+   "div_home_first": 0.2533,
+   "home_home_first": 0.4933
   },
   "target_x_p040": {
-   "first_delta_pp": 18.1,
-   "hold10_delta_pp": 9.7,
-   "n_div": 72,
-   "n_home": 72,
-   "div_first": 0.2222,
-   "home_first": 0.0417,
-   "div_hold10": 0.125,
-   "home_hold10": 0.0278,
-   "div_home_first": 0.1667,
-   "home_home_first": 0.6528
+   "first_delta_pp": 14.3,
+   "hold10_delta_pp": 8.8,
+   "n_div": 147,
+   "n_home": 147,
+   "div_first": 0.1905,
+   "home_first": 0.0476,
+   "div_hold10": 0.1156,
+   "home_hold10": 0.0272,
+   "div_home_first": 0.1361,
+   "home_home_first": 0.6054
   },
   "target_y_m040": {
-   "first_delta_pp": 17.3,
-   "hold10_delta_pp": 13.3,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.1867,
-   "home_first": 0.0133,
-   "div_hold10": 0.1333,
+   "first_delta_pp": 15.3,
+   "hold10_delta_pp": 12.0,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.18,
+   "home_first": 0.0267,
+   "div_hold10": 0.12,
    "home_hold10": 0.0,
-   "div_home_first": 0.36,
-   "home_home_first": 0.5733
+   "div_home_first": 0.3733,
+   "home_home_first": 0.5933
   },
   "target_y_p040": {
-   "first_delta_pp": 20.0,
-   "hold10_delta_pp": 21.3,
-   "n_div": 75,
-   "n_home": 75,
-   "div_first": 0.3467,
-   "home_first": 0.1467,
-   "div_hold10": 0.2667,
-   "home_hold10": 0.0533,
-   "div_home_first": 0.16,
-   "home_home_first": 0.52
+   "first_delta_pp": 12.0,
+   "hold10_delta_pp": 16.0,
+   "n_div": 150,
+   "n_home": 150,
+   "div_first": 0.3267,
+   "home_first": 0.2067,
+   "div_hold10": 0.22,
+   "home_hold10": 0.06,
+   "div_home_first": 0.1533,
+   "home_home_first": 0.5267
   }
  },
  "per_seed_first_delta_pp": {
   "101": {
-   "home": -8.0,
-   "joint_x_m040": 28.0,
-   "joint_y_m040": 28.0,
+   "home": -10.0,
+   "joint_x_m040": 32.0,
+   "joint_y_m040": 30.0,
    "joint_y_p040": 12.0,
-   "target_x_m040": 44.0,
-   "target_x_p040": 20.8,
-   "target_y_m040": 12.0,
-   "target_y_p040": 44.0
+   "target_x_m040": 38.0,
+   "target_x_p040": 18.4,
+   "target_y_m040": 10.0,
+   "target_y_p040": 26.0
   },
   "102": {
-   "home": -8.0,
+   "home": -10.0,
    "joint_x_m040": 8.0,
-   "joint_y_m040": 32.0,
-   "joint_y_p040": -4.0,
+   "joint_y_m040": 34.0,
+   "joint_y_p040": -2.0,
    "target_x_m040": 28.0,
-   "target_x_p040": 12.5,
-   "target_y_m040": 24.0,
+   "target_x_p040": 10.2,
+   "target_y_m040": 28.0,
    "target_y_p040": 16.0
   },
   "103": {
-   "home": -8.0,
-   "joint_x_m040": 44.0,
-   "joint_y_m040": 0.0,
-   "joint_y_p040": -16.0,
+   "home": -10.0,
+   "joint_x_m040": 34.0,
+   "joint_y_m040": 6.0,
+   "joint_y_p040": -4.0,
    "target_x_m040": 16.0,
-   "target_x_p040": 20.8,
-   "target_y_m040": 16.0,
-   "target_y_p040": 0.0
+   "target_x_p040": 14.3,
+   "target_y_m040": 8.0,
+   "target_y_p040": -6.0
   }
  },
  "consistency_new_old": {
   "hit_current_first": {
-   "agree": 421,
-   "n": 597,
-   "rate": 0.7052
+   "agree": 866,
+   "n": 1197,
+   "rate": 0.7235
   },
   "hit_home_first": {
-   "agree": 454,
-   "n": 597,
-   "rate": 0.7605
+   "agree": 919,
+   "n": 1197,
+   "rate": 0.7678
   },
   "hit_current_hold10": {
-   "agree": 457,
-   "n": 597,
-   "rate": 0.7655
+   "agree": 914,
+   "n": 1197,
+   "rate": 0.7636
   },
   "hit_home_hold10": {
-   "agree": 509,
-   "n": 597,
-   "rate": 0.8526
+   "agree": 1008,
+   "n": 1197,
+   "rate": 0.8421
   },
   "hit_current_final": {
-   "agree": 561,
-   "n": 597,
-   "rate": 0.9397
+   "agree": 1119,
+   "n": 1197,
+   "rate": 0.9348
   },
   "hit_home_final": {
-   "agree": 590,
-   "n": 597,
-   "rate": 0.9883
+   "agree": 1177,
+   "n": 1197,
+   "rate": 0.9833
   }
  },
- "verdict": "G3 official gate (exclusive follow, hold10, primary criterion): PARTIAL. Goal cells mean follow diff +17.5pp with all three seeds positive (+25.3/+11.1/+16.2pp), but home-arm cost -21.3pp exceeds the -5pp tolerance for EFFECTIVE. Joint cells +11.1pp all seeds positive. hit_current numbers in the markdown report are inclusive (count episodes that hit home first) and overstate target following; the exclusive follow metric is authoritative. Control arm pushes back to memorized position: 0-15% hit_current on displaced cells.",
- "consistency_note": "agreement over 597 pairs valid in BOTH runs (3 pairs invalid in at least one run excluded); old run rows filtered to arm==DP-ABS-DIV — S7.dp.jsonl.gz also contains DP-REL-HOME rows which share pairing keys",
+ "verdict": "G3 official gate (exclusive follow, hold10, primary criterion), FULL 50-SEED: PARTIAL. Goal cells mean follow diff +14.7pp with all three seeds positive (+19.1/+12.6/+12.6pp); joint cells +12.9pp (+15.3/+12.7/+10.7pp) — but home-arm cost -22.7pp exceeds the -5pp tolerance for EFFECTIVE. hit_current numbers in the markdown report are inclusive and overstate target following; exclusive follow is authoritative. Control arm pushes back to memorized position: hit_current 0-15% on displaced cells.",
+ "consistency_note": "agreement over 1197 pairs valid in BOTH runs (3 pairs invalid in at least one run excluded), full 50-seed pairing; old run rows filtered to arm==DP-ABS-DIV — S7.dp.jsonl.gz also contains DP-REL-HOME rows which share pairing keys",
  "gate_g3_official": {
   "gate": "G3-arm-dp",
   "criterion": "hold10",
@@ -214,13 +221,13 @@
     "shift": 0.04,
     "criterion": "hold10",
     "overall": "PARTIAL",
-    "mean_follow_diff": 0.1751,
+    "mean_follow_diff": 0.1474,
     "per_seed_follow_diff": [
-     0.2525,
-     0.1111,
-     0.1616
+     0.191,
+     0.1256,
+     0.1256
     ],
-    "mean_home_diff": -0.2133
+    "mean_home_diff": -0.2267
    },
    {
     "gate": "G3",
@@ -230,13 +237,13 @@
     "shift": 0.04,
     "criterion": "hold10",
     "overall": "PARTIAL",
-    "mean_follow_diff": 0.1111,
+    "mean_follow_diff": 0.1289,
     "per_seed_follow_diff": [
-     0.1333,
-     0.1067,
-     0.0933
+     0.1533,
+     0.1267,
+     0.1067
     ],
-    "mean_home_diff": -0.2133
+    "mean_home_diff": -0.2267
    }
   ]
  }
