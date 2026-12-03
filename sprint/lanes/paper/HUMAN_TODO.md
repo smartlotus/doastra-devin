@@ -27,9 +27,13 @@ institution's own lists):
 - [ ] Confirm target journal.
 - [ ] **Check the journal's official author guidelines before submission** —
   abstract word limit, whether highlights are mandatory, reference format.
-  The shortlist pages could not all be opened during the sprint; nothing in
-  the package relies on unverified guideline details, but the numbers above
-  are third-party and must be confirmed.
+  Update 2026-12-03: secondary sources quoting the RAS guide for authors
+  give abstract ≤ 250 words and numbered citations in citation order; the
+  manuscript abstract is now ~249 words and the bibliography is
+  `elsarticle-num`, both consistent. Elsevier's own page could not be
+  fetched programmatically (403), so confirm on the official page before
+  submission; nothing else in the package relies on unverified guideline
+  details.
 - [ ] Manuscript is already in `elsarticle` (`preprint,review` option,
   `elsarticle-num` bibliography) matching the primary target.
 

@@ -2909,13 +2909,13 @@
    "shift": 0.04,
    "criterion": "first",
    "overall": "PARTIAL",
-   "mean_follow_diff": 0.1414,
+   "mean_follow_diff": 0.1189,
    "per_seed_follow_diff": [
-    0.1919,
-    0.1111,
-    0.1212
+    0.1407,
+    0.1206,
+    0.0955
    ],
-   "mean_home_diff": -0.08
+   "mean_home_diff": -0.1
   },
   "hold10": {
    "gate": "G3",
@@ -2925,13 +2925,13 @@
    "shift": 0.04,
    "criterion": "hold10",
    "overall": "PARTIAL",
-   "mean_follow_diff": 0.1751,
+   "mean_follow_diff": 0.1474,
    "per_seed_follow_diff": [
-    0.2525,
-    0.1111,
-    0.1616
+    0.191,
+    0.1256,
+    0.1256
    ],
-   "mean_home_diff": -0.2133
+   "mean_home_diff": -0.2267
   }
  },
  "p9_subpixel": {
@@ -5342,21 +5342,25 @@
   "ArmRelDecodeBiasMean": "51.6",
   "ArmRelDecodeBiasMax": "73.2",
   "DpDivGateFirstVerdict": "partially effective",
-  "DpDivGateFirstFollow": "+14.1",
-  "DpDivGateFirstHome": "-8.0",
-  "DpDivGateFirstHomeAbs": "8.0",
-  "DpDivGateFirstFollowRng": "+11.1 to +19.2",
+  "DpDivGateFirstFollow": "+11.9",
+  "DpDivGateFirstHome": "-10.0",
+  "DpDivGateFirstHomeAbs": "10.0",
+  "DpDivGateFirstFollowRng": "+9.6 to +14.1",
   "DpDivGateHoldVerdict": "partially effective",
-  "DpDivGateHoldFollow": "+17.5",
-  "DpDivGateHoldHome": "-21.3",
-  "DpDivGateHoldHomeAbs": "21.3",
-  "DpDivGateHoldFollowRng": "+11.1 to +25.2",
-  "DpHomeGoalFortyStaleMean": "48.1",
-  "DpHomeGoalFortyStaleRng": "35.4--56.6",
-  "DpHomeGoalFortySuccMean": "2.4",
-  "DpHomeGoalFortySuccRng": "1.0--3.0",
-  "DpCtrlHomeFirstMean": "54.7",
-  "DpCtrlHomeFirstRng": "44.0--68.0",
+  "DpDivGateHoldFollow": "+14.7",
+  "DpDivGateHoldHome": "-22.7",
+  "DpDivGateHoldHomeAbs": "22.7",
+  "DpDivGateHoldFollowRng": "+12.6 to +19.1",
+  "DpHomeGoalFortyStaleMean": "47.6",
+  "DpHomeGoalFortyStaleRng": "34.7--60.3",
+  "DpHomeGoalFortySuccMean": "2.3",
+  "DpHomeGoalFortySuccRng": "1.0--3.5",
+  "DpCtrlHomeFirstMean": "59.3",
+  "DpCtrlHomeFirstRng": "50.0--68.0",
+  "DemoHomeAccept": "100.0",
+  "DemoHomeSlots": "100",
+  "DemoDivAccept": "96.2",
+  "DemoDivSlots": "104",
   "PubSubpixDeltaMin": "6.5",
   "PubSubpixDeltaMax": "12.2",
   "PubEqAmpThirtyTwoFirstMean": "54.6",

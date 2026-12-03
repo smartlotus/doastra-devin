@@ -1691,6 +1691,29 @@ def s7b_macros(numbers):
     return out
 
 
+S4_DATASETS = ROOT / "sprint/lanes/arm/reports/S4.datasets.json"
+
+
+def s4_demo_macros(numbers):
+    """Expert-demonstration acceptance rates (RT1 S5): quality-gate yield of
+    the home vs varied-goal demonstration sets, from the S4 manifest."""
+    if not S4_DATASETS.exists():
+        return []
+    ds = json.loads(S4_DATASETS.read_text()).get("datasets", {})
+    out = []
+    for key, tag in (("home", "Home"), ("div", "Div")):
+        d = ds.get(key)
+        if not d:
+            continue
+        lo, hi = d.get("seed_range", [0, 0])
+        slots = hi - lo + 1
+        q = d.get("qualified", 0)
+        if slots and q:
+            out.append((f"Demo{tag}Accept", pct(q / slots)))
+            out.append((f"Demo{tag}Slots", str(slots)))
+    return out
+
+
 def p9_macros(numbers):
     """Subpixel hypothesis test (P9): pre-registered prediction failed, with
     directional support; 32 px is the peak of the extended amplitude scan."""
@@ -1981,6 +2004,7 @@ def main():
     extra_macros += pub_gate_macros(numbers)
     extra_macros += s6b_macros(numbers)
     extra_macros += s7b_macros(numbers)
+    extra_macros += s4_demo_macros(numbers)
     extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
     extra_macros += threshold_sensitivity(numbers)

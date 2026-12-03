@@ -77,13 +77,12 @@ uniform ordering between policies.
 
 ## SHOULD-FIX
 
-- **S1 (pooled Wilson independence).** Agreed in principle. Rates in the
-  controlled comparisons are already presented per-seed (mean [range])
-  wherever a remedy verdict depends on them; the pooled Wilson intervals
-  remain only in the historical-checkpoint figure, which is explicitly
-  supporting evidence. A caption note will be added at final pass if time
-  permits; deferred as low-impact because no verdict depends on those
-  intervals.
+- **S1 (pooled Wilson independence).** Done at final pass — the
+  statistical protocol now states that Wilson intervals are computed only
+  within one model's rollouts and that pooled-across-seeds rates are
+  reported as per-seed mean and range precisely because pooled rollouts
+  are not independent; the historical-checkpoint figure caption notes
+  that no cross-seed pooling enters its intervals.
 - **S2 (gate threshold sensitivity).** Done — the remedy results now state
   the margins: follow gain +35.3 points against the 20-point effectiveness
   threshold, home change −1.0 against the 5-point allowance, so the
@@ -98,12 +97,13 @@ uniform ordering between policies.
   "Scope against architectural solutions": the data-level and
   architecture-level approaches are orthogonal and composable; this paper
   scopes itself to the zero-architecture-change question.
-- **S5 (expert discard rates).** Not yet done — the discard breakdown per
-  goal position is not in the accepted S2/dataset reports in a form the
-  build can consume without new analysis code, and the freeze deprioritises
-  it. Recorded here as an open item for the final pass; if the architect
-  judges it blocking, it is a small CPU-only analysis over the arm dataset
-  records.
+- **S5 (expert discard rates).** Done at final pass — acceptance rates are
+  now reported in the method paragraph from the S4 dataset manifest: 100%
+  of the first 100 home-goal attempts and 96.2% of the first 104
+  varied-goal attempts passed the quality gate. Position-resolved discard
+  breakdown is not in the archived evidence (discarded episodes were not
+  retained), but with at most four discards the uniform-disc coverage
+  cannot be materially skewed; the manuscript states this bound.
 - **S6 (evaluation seed provenance).** Done — the statistical protocol now
   states the seed ranges: public benchmark reset seeds 3000–3383 (100 paired
   initial states per cell), arm platform 61000–61049.
