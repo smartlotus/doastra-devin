@@ -693,7 +693,7 @@ preserves home performance but buys no goal following.
 The comparison extends to a second policy family. A diffusion-policy
 control trained on home-goal demonstrations and a matched arm trained on
 the varied-goal demonstrations (same budget, three seeds, 40\,k updates
-each) were evaluated together on one host on 25 paired initial states per
+each) were evaluated together on one host on 50 paired initial states per
 cell. The control reproduces the central failure: at $\pm 40$\,mm goal
 shifts it completes the task at the displaced goal in only
 \DpHomeGoalFortySuccMean\% of rollouts under hold-10 while
@@ -835,7 +835,7 @@ existed; a paired consistency check on shared initial states quantified
 high but imperfect first-hit agreement, so small cross-host drift cannot
 be excluded, and relative actions combined with varied-goal demonstrations
 remain unevaluated. The diffusion-policy
-comparison ran on 25 paired initial states per cell, so its per-seed
+comparison ran on 50 paired initial states per cell, so its per-seed
 estimates carry noise of roughly ten points, and the varied-goal gain is
 not uniform across the displacement grid. The
 historical checkpoints' non-terminating re-evaluation covers the full
