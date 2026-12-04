@@ -1692,6 +1692,63 @@ def s7b_macros(numbers):
 
 
 S4_DATASETS = ROOT / "sprint/lanes/arm/reports/S4.datasets.json"
+S7C_REPORT_MD = ROOT / "sprint/lanes/arm/reports/S7c.md"
+S7C_SUMMARY = ROOT / "sprint/lanes/arm/reports/S7c.summary.json"
+S7B_REPORT_MD = ROOT / "sprint/lanes/arm/reports/S7b.md"
+
+
+def _md_num(tok):
+    tok = tok.strip().replace("**", "")
+    try:
+        return float(tok)
+    except ValueError:
+        return None
+
+
+def s7c_macros(numbers):
+    """S7c corrected-wrapper re-evaluation of the EE-relative diffusion arm
+    (DP-REL-HOME): fix validation, displaced-cell hit_current under hold-10
+    vs the S7b absolute-action control, and hit_home rates. Per-cell values
+    are parsed from the arm lane report tables (computed with goalmetrics)."""
+    if not S7C_REPORT_MD.exists():
+        return []
+    lines = S7C_REPORT_MD.read_text().splitlines()
+    out = []
+    for ln in lines:
+        cells = [c.strip() for c in ln.split("|")]
+        if len(cells) == 5 and cells[1] == "home":
+            bad, fix = _md_num(cells[2]), _md_num(cells[3])
+            if bad is not None and fix is not None:
+                out.append(("DpRelBrokenHomeFirst", f"{100*bad:.1f}"))
+                out.append(("DpRelFixHomeFirst", f"{100*fix:.1f}"))
+    rows = []
+    for ln in lines:
+        cells = [c.strip() for c in ln.split("|")]
+        if len(cells) == 7 and cells[1] and cells[1] != "cell" and not cells[1].startswith("-"):
+            vals = [_md_num(c) for c in cells[2:6]]
+            if all(v is not None for v in vals):
+                rows.append((cells[1], vals))
+    disp = [(c, v) for c, v in rows if c != "home"]
+    if disp:
+        out.append(("DpRelDisplacedHoldMin", f"{100*min(v[1] for _, v in disp):.0f}"))
+        out.append(("DpRelDisplacedHoldMax", f"{100*max(v[1] for _, v in disp):.0f}"))
+        out.append(("DpRelHomeHoldMin", f"{100*min(v[3] for _, v in disp):.0f}"))
+        out.append(("DpRelHomeHoldMax", f"{100*max(v[3] for _, v in disp):.0f}"))
+    for c, v in rows:
+        if c == "home":
+            out.append(("DpRelFixHomeHold", f"{100*v[1]:.1f}"))
+    if S7B_REPORT_MD.exists():
+        abs_max = None
+        for ln in S7B_REPORT_MD.read_text().splitlines():
+            cells = [c.strip() for c in ln.split("|")]
+            if (len(cells) == 9 and cells[1] and cells[1] not in ("cell", "home")
+                    and not cells[1].startswith("-")):
+                v = _md_num(cells[6])
+                if v is not None:
+                    abs_max = v if abs_max is None else max(abs_max, v)
+        if abs_max is not None:
+            out.append(("DpAbsDisplacedHoldMax", f"{100*abs_max:.0f}"))
+    return out
 
 
 def s4_demo_macros(numbers):
@@ -1954,7 +2011,8 @@ def main():
     report_inputs = [str(p.relative_to(ROOT)) for p in (
         P5_SUMMARY, P6_ANALYSIS, S5_REPORT, P7_SUMMARY, P3B_REPORT,
         S6_SUMMARY, P8_SUMMARY, S7_SUMMARY, S6B_SUMMARY, S7B_SUMMARY,
-        S4_DATASETS, ROOT / "sprint/lanes/arm/reports/S6b.md",
+        S4_DATASETS, S7C_SUMMARY, S7C_REPORT_MD, S7B_REPORT_MD,
+        ROOT / "sprint/lanes/arm/reports/S6b.md",
         ROOT / "sprint/lanes/pub/reports/P9.json",
         ROOT / "sprint/lanes/evid/reports/E3.json",
         ROOT / "sprint/lanes/pub/reports/P4.eq_check.json",
@@ -2016,6 +2074,7 @@ def main():
     extra_macros += pub_gate_macros(numbers)
     extra_macros += s6b_macros(numbers)
     extra_macros += s7b_macros(numbers)
+    extra_macros += s7c_macros(numbers)
     extra_macros += s4_demo_macros(numbers)
     extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
