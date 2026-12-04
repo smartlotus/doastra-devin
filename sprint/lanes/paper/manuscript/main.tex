@@ -31,32 +31,32 @@
 \begin{abstract}
 Re-fixturing a manipulation setup displaces the task goal relative to what a
 visuomotor imitation policy saw during training. Does the policy then follow
-the moved goal, or replay the memorised motion? We score every rollout against
-both the displaced and the original goal, decompose outcomes into four classes
+the moved goal, or replay the memorised motion? We score every rollout against both goals, decompose outcomes into four classes
 (\emph{follow}, \emph{both}, \emph{stale}, \emph{other}) and measure partial
 following with a least-squares tracking gain, on a simulated low-cost arm and
-on the public PushT benchmark. On the arm, a controlled ACT baseline trained
+the public PushT benchmark. On the arm, a controlled ACT baseline trained
 on home-goal demonstrations succeeds in \ArmHomeHomeHoldRng\% of
 undisplaced rollouts but in only \ArmHomeGoalFortySuccRng\% after a 40\,mm
-goal shift, and \ArmHomeGoalFortyStaleRng\% of those rollouts complete the
-task at the memorised home goal. On PushT, off-the-shelf checkpoints
+goal shift, and \ArmHomeGoalFortyStaleRng\% of those rollouts finish at
+the memorised home goal. On PushT, off-the-shelf checkpoints
 complete the task at neither location at a usable rate, despite partial
 endpoint tracking of small shifts; \emph{stale} completions are
-geometrically possible there but rare in practice. The measurement itself
-also misleads: a first-hit criterion overstates displaced-goal success
-wherever tolerance regions overlap, and a final-frame criterion can be
-unusable when policies do not settle. We then give the policy
+geometrically possible but rare. The measurement misleads too:
+first-hit overstates displaced-goal success
+where tolerance regions overlap, and final-frame can be
+unusable when policies do not settle. We give the policy
 label-consistent coverage of goal positions. Synthetic image-and-state
 translation matched to the evaluation displacement raises
-the displaced-goal follow rate under first-hit at the largest tested shift
+the follow rate under first-hit at the largest tested shift
 (72\,px) by \GateMatchedEqFirstFollowAbs\
-percentage points without loss at home (fixed-rule verdict: effective); under
-the stricter hold-10 criterion it is partially effective, with a
+points without loss at home (fixed-rule verdict: effective); under
+hold-10 it is partially effective at a
 \GateMatchedEqHoldHomeAbs-point home cost. A five-times wider range is only
 partially effective and costs \GateWideEqFirstHomeAbs\ points at home;
 image-only translation yields no displaced-goal success. On the arm, varied-goal demonstrations at
-equal demonstration budget raise 40\,mm following by \ArmDivFollowGain\
-points at a \ArmDivHomeDrop-point home cost (partially effective).
+equal budget raise 40\,mm following by \ArmDivFollowGain\
+points at a \ArmDivHomeDrop-point home cost (partially effective in both
+policy families tested).
 \end{abstract}
 
 \begin{keyword}
@@ -219,7 +219,9 @@ seeds (never rollout counts) are the unit of replication. Policies we train or
 fine-tune ourselves have three training seeds; the off-the-shelf and
 historical checkpoints are single models, so their results support no
 structural attribution to architecture. Rates are reported with Wilson 95\%
-intervals or as per-seed mean and range; remedy verdicts use a fixed rule
+intervals within one model's rollouts or, wherever rates pool over training
+seeds, as per-seed mean and range --- pooled rollouts are not independent,
+so a Wilson interval across seeds would be anti-conservative. Remedy verdicts use a fixed rule
 written before the results: at the largest goal-only shift, a remedy is
 \emph{effective} if it raises the \emph{follow} rate by at least 20
 percentage points over its control with the same sign on all three seeds and
@@ -322,7 +324,8 @@ report it as an unexplained observation.
   \centering
   \includegraphics[width=\textwidth]{figs/fig_a_success_vs_shift.pdf}
   \caption{Historical checkpoints: success rate vs.\ displacement magnitude
-    (first-hit criterion, Wilson 95\% intervals).}
+    (first-hit criterion, Wilson 95\% intervals). Each checkpoint is a
+    single model, so no cross-seed pooling enters these intervals.}
   \label{fig:success}
 \end{figure}
 
@@ -654,7 +657,12 @@ trains ACT on demonstrations whose goal is placed at random within 40\,mm of
 home, instead of always at home; the control is the baseline of
 Section~\ref{sec:armbaseline}. A third arm, \emph{EE-relative actions},
 relabels the home-goal demonstrations with end-effector-relative actions.
-Evaluation repeats the protocol of Section~\ref{sec:setup} on 50 paired
+The scripted expert's quality gate accepted \DemoHomeAccept\% of the first
+\DemoHomeSlots\ home-goal attempts and \DemoDivAccept\% of the first
+\DemoDivSlots\ varied-goal attempts; with at most four discards the
+positional coverage of the uniform 40\,mm disc cannot be materially skewed,
+so the equal-budget comparison is not contaminated by position-dependent
+filtering. Evaluation repeats the protocol of Section~\ref{sec:setup} on 50 paired
 initial states per cell.
 
 \paragraph{Results} Table~\ref{tab:remedyarm} gives the decomposition under

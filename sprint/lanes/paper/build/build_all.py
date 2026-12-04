@@ -1691,6 +1691,29 @@ def s7b_macros(numbers):
     return out
 
 
+S4_DATASETS = ROOT / "sprint/lanes/arm/reports/S4.datasets.json"
+
+
+def s4_demo_macros(numbers):
+    """Expert-demonstration acceptance rates (RT1 S5): quality-gate yield of
+    the home vs varied-goal demonstration sets, from the S4 manifest."""
+    if not S4_DATASETS.exists():
+        return []
+    ds = json.loads(S4_DATASETS.read_text()).get("datasets", {})
+    out = []
+    for key, tag in (("home", "Home"), ("div", "Div")):
+        d = ds.get(key)
+        if not d:
+            continue
+        lo, hi = d.get("seed_range", [0, 0])
+        slots = hi - lo + 1
+        q = d.get("qualified", 0)
+        if slots and q:
+            out.append((f"Demo{tag}Accept", pct(q / slots)))
+            out.append((f"Demo{tag}Slots", str(slots)))
+    return out
+
+
 def p9_macros(numbers):
     """Subpixel hypothesis test (P9): pre-registered prediction failed, with
     directional support; 32 px is the peak of the extended amplitude scan."""
@@ -1928,12 +1951,24 @@ def main():
     ext_rows = lane_rows(ext_files) if ext_files else []
 
     extra_macros = []
+    report_inputs = [str(p.relative_to(ROOT)) for p in (
+        P5_SUMMARY, P6_ANALYSIS, S5_REPORT, P7_SUMMARY, P3B_REPORT,
+        S6_SUMMARY, P8_SUMMARY, S7_SUMMARY, S6B_SUMMARY, S7B_SUMMARY,
+        S4_DATASETS, ROOT / "sprint/lanes/arm/reports/S6b.md",
+        ROOT / "sprint/lanes/pub/reports/P9.json",
+        ROOT / "sprint/lanes/evid/reports/E3.json",
+        ROOT / "sprint/lanes/pub/reports/P4.eq_check.json",
+        ROOT / "sprint/lanes/pub/reports/P5.json",
+        ROOT / "sprint/lanes/arm/reports/S6.json",
+        ROOT / "sprint/lanes/pub/reports/P7.json")
+        if p.exists()]
     manifest = {"historical_pack": {"path": str(PACK.relative_to(ROOT)),
                                     "sha256": PACK_SHA256, "rows": len(rows)},
                 "pub": {"rows_files": [str(p.relative_to(ROOT))
                                        for p in pub_files]},
                 "arm": {"rows_files": [str(p.relative_to(ROOT))
-                                       for p in arm_files]}}
+                                       for p in arm_files]},
+                "report_inputs": sorted(report_inputs)}
     tbl_legacy_success(rows, numbers)
     tbl_overlap_bias(rows, numbers)
     tbl_follow_40(rows, numbers)
@@ -1981,6 +2016,7 @@ def main():
     extra_macros += pub_gate_macros(numbers)
     extra_macros += s6b_macros(numbers)
     extra_macros += s7b_macros(numbers)
+    extra_macros += s4_demo_macros(numbers)
     extra_macros += p9_macros(numbers)
     extra_macros += fig_amplitude(numbers)
     extra_macros += threshold_sensitivity(numbers)
