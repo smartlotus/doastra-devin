@@ -1,0 +1,77 @@
+{
+ "package": "S7c",
+ "verdict": "REL-ARM-NEGATIVE",
+ "rows": 600,
+ "row_errors": 0,
+ "invalid_rows": 3,
+ "grid": "3 seeds x 8 cells x 25 reset seeds (61000-61024)",
+ "per_cell": {
+  "home": {
+   "n": 75,
+   "cur_first": 0.52,
+   "cur_hold10": 0.467,
+   "home_first": 0.52,
+   "home_hold10": 0.467
+  },
+  "joint_x_m040": {
+   "n": 75,
+   "cur_first": 0.08,
+   "cur_hold10": 0.04,
+   "home_first": 0.467,
+   "home_hold10": 0.4
+  },
+  "joint_y_m040": {
+   "n": 75,
+   "cur_first": 0.013,
+   "cur_hold10": 0.0,
+   "home_first": 0.267,
+   "home_hold10": 0.24
+  },
+  "joint_y_p040": {
+   "n": 75,
+   "cur_first": 0.227,
+   "cur_hold10": 0.067,
+   "home_first": 0.36,
+   "home_hold10": 0.293
+  },
+  "target_x_m040": {
+   "n": 75,
+   "cur_first": 0.107,
+   "cur_hold10": 0.053,
+   "home_first": 0.413,
+   "home_hold10": 0.373
+  },
+  "target_x_p040": {
+   "n": 75,
+   "cur_first": 0.053,
+   "cur_hold10": 0.04,
+   "home_first": 0.413,
+   "home_hold10": 0.373
+  },
+  "target_y_m040": {
+   "n": 75,
+   "cur_first": 0.04,
+   "cur_hold10": 0.013,
+   "home_first": 0.427,
+   "home_hold10": 0.36
+  },
+  "target_y_p040": {
+   "n": 75,
+   "cur_first": 0.213,
+   "cur_hold10": 0.08,
+   "home_first": 0.427,
+   "home_hold10": 0.32
+  }
+ },
+ "invalid_detail": "3 rows valid=false at target_x_p040 reset_seed=61010 (all seeds)",
+ "cost": {
+  "vultr_usd": 11.3,
+  "invalid_burn_usd": 4.3,
+  "colab_units_used": 0
+ },
+ "deviations": [
+  "first fleet run invalid (MIN_MAX denorm bug): 279 rows quarantined, rerun",
+  "scope 25 reset seeds (600 eps) not 50: pairing-compatible with S7/S7b front half",
+  "eval infrastructure defect history: 2nd wrapper defect (1st: legacy stats; 2nd: MIN_MAX)"
+ ]
+}
