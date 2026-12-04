@@ -716,6 +716,30 @@ gain is real but, as with ACT at a fixed demonstration budget, it is paid
 for in home precision. The gain is not uniform across the grid: one
 joint-shift cell shows no consistent improvement across seeds.
 
+The comparison matrix closes with the EE-relative question in the diffusion
+family. The first evaluation of that arm was doubly corrupted: beyond the
+decoder-statistics mismatch described above, the inverse transform of the
+proprioceptive state applied a linear mean--std rescaling where the training
+configuration specifies min--max normalisation, shifting the decode anchor
+by up to 0.76\,rad in joint space. Both defects are caught by a
+forward--inverse roundtrip check, which we now treat as a mandatory gate for
+any evaluation wrapper. With the corrected wrapper the arm's home success
+under first-hit recovers from \DpRelBrokenHomeFirst\% to
+\DpRelFixHomeFirst\%, confirming that the original failure was
+infrastructural rather than the policy's. The substantive result is again
+negative: across the displaced cells the corrected arm completes at the
+displaced goal under hold-10 in only
+\DpRelDisplacedHoldMin--\DpRelDisplacedHoldMax\% of rollouts --- and
+hit-current overstates following wherever the block passes home first, so
+true following is lower still --- the same magnitude as the absolute-action
+control (at most \DpAbsDisplacedHoldMax\%), while
+\DpRelHomeHoldMin--\DpRelHomeHoldMax\% of rollouts still end at the
+memorised position. Pushing the block back to the remembered goal is
+therefore robust to the choice of action representation, in both policy
+families. This arm ran on 25 paired initial states per cell without a
+same-run control, so differences of a few points between individual cells
+are within noise; the comparison above uses only the grid-wide magnitudes.
+
 \begin{table}[t]\centering\scriptsize
 \caption{Arm-platform comparison (ACT, equal demonstration budget):
   per-condition outcome decomposition under hold-10, pooled over three
@@ -736,9 +760,10 @@ varied-goal demonstrations do it at the cost of home precision when the
 demonstration budget is fixed. Image-only translation breaks the agreement
 between observation and label and teaches no following in either range.
 Changing the action representation without changing goal coverage does
-nothing either: the EE-relative arm keeps its home precision but barely
-follows, so the ingredient that matters is label-consistent coverage of
-goal positions, not the coordinate frame actions are expressed in.
+nothing either: the EE-relative arms keep their home precision but barely
+follow, in both policy families tested, so the ingredient that matters is
+label-consistent coverage of goal positions, not the coordinate frame
+actions are expressed in.
 
 \paragraph{Scope against architectural solutions} Translation-equivariant
 architectures and symmetric denoisers build displacement invariance into the
@@ -850,7 +875,16 @@ historical checkpoints' non-terminating re-evaluation covers the full
 displacement grid with paired initial states, but 36 of its 2,000 rollouts
 were run on a different inference device after a cloud instance expired
 (same rendering back-end and sampling; no per-device agreement analysis),
-and the direction-specific leakage at $+40$\,mm $y$ is unexplained. All
+and the direction-specific leakage at $+40$\,mm $y$ is unexplained.
+Two of our own evaluation pipelines were defective in ways that silently
+zeroed an entire experimental arm --- decoder statistics drawn from the
+wrong dataset in one, a mean--std inverse transform applied to
+min--max-normalised states in the other --- and both surfaced only through
+explicit consistency checks (roundtrip identity, home-performance
+recovery), not through the success rates themselves. We report this because
+defects of this kind are invisible in final metrics; we regard roundtrip
+gates and cross-machine consistency checks as a necessary part of any
+imitation-evaluation protocol. All
 results are in simulation; we make no claim about hardware behaviour.
 
 \section{Conclusion}
@@ -868,7 +902,7 @@ with no home cost and partially effective under hold-10, while varied-goal
 demonstrations on the arm are partially effective at a home-success cost at
 fixed demonstration budget in both families tested. Image-only translation
 does not help, and neither does re-representing the actions in
-end-effector-relative coordinates.
+end-effector-relative coordinates --- in either policy family tested.
 
 \section*{Declarations}
 \textbf{Conflict of interest:} [DECLARED AT SUBMISSION]
