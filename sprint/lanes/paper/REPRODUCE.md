@@ -39,6 +39,12 @@ undefined-reference warnings are expected and resolve on later passes; check
 the tail of `manuscript/main.log` — the final pass must show zero undefined
 references.
 
+The Robotica (Cambridge) version is derived from the same source rather than
+maintained by hand: run `python3 -B sprint/lanes/paper/build/make_robotica.py`
+to regenerate `robotica/main.tex`, then run `tectonic -X compile main.tex` in
+`sprint/lanes/paper/robotica/`. The generator is also run by `build/build.sh`
+immediately after `build_all.py`.
+
 Every number in the PDF is a `\macro` defined from `numbers.json`; the
 manuscript source contains no hand-typed result values. `sprint/tools/accept.py
 --package W3` checks this and the claims cross-reference (`claims.csv`).

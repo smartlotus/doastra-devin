@@ -21,6 +21,29 @@ is rebuilt from the current source (38 pages, no overfull boxes).
   sources quoting the journal's guide give a 250-word limit and say
   highlights are required; confirm on the official page.
 
+### Robotica version (added 2026-12-08)
+
+`robotica/main.tex` is generated from `manuscript/main.tex` by
+`build/make_robotica.py` (Cambridge `ROB-New` class), so the two versions
+cannot drift apart; `robotica/main.pdf` is the built result. Requirements
+read from the journal's own pages on 2026-12-08:
+
+- abstract of at most 250 words in one paragraph (ours: 246 as typeset);
+- no keywords on the manuscript — they are chosen in the submission system;
+- single-anonymised review, so the submitted PDF carries the author's name;
+- first submission uploads the PDF only (ScholarOne); LaTeX source and
+  separate figure files are requested after provisional acceptance;
+- statements above the references: author contributions, financial support,
+  competing interests, data availability. The version also keeps a
+  statement on the use of generative AI. All five are placeholders.
+
+Cover letter draft: `cover_letter_robotica.md`.
+
+**Authorship decision (user, 2026-12-08): single author.** The manuscripts
+in this repository keep the `[AUTHORS]` placeholders; author-visible PDFs
+are built outside the repository (`make_robotica.py --author-block FILE
+--out FILE` for Robotica).
+
 **One venue at a time.** A TMLR-formatted version of this work exists outside
 this repository. TMLR and Elsevier both forbid parallel submission of the
 same work, so submit to one venue only.
