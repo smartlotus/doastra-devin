@@ -44,6 +44,12 @@ what the journal requires.]
 
 ## Author contributions
 
+For a single-author submission one sentence suffices, for example "The
+author is solely responsible for the conception, experiments, analysis and
+writing of this work" — if that is accurate. Anyone who contributed without
+being an author belongs in the acknowledgements.
+
+
 > [AUTHORS]: Conceptualisation, Methodology, Investigation, Writing —
 > review and editing, Supervision, Funding acquisition. [CRediT roles to be
 > assigned by the user.]

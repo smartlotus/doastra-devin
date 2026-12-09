@@ -45,8 +45,7 @@ in a claims register; the pipeline and run records are available for review
 and will be made public upon acceptance [USER: adjust per data-availability
 decision].
 
-The manuscript is original, is not under consideration elsewhere, and all
-authors have approved the submission. [USER: confirm before sending.]
+The manuscript is original and is not under consideration elsewhere. [USER: confirm before sending.]
 
 Suggested reviewers: [USER: optional, per journal policy].
 
