@@ -1,5 +1,5 @@
 Imitation policies replay memorised goals instead of following displaced ones
 Outcome decomposition separates following, memorised-goal success and failure
 First-hit success overstates spatial generalisation where tolerances overlap
-Label-consistent goal coverage restores following at no home cost first-hit
-Image-only translation never teaches the policy to follow the displaced goal
+Range-matched label-consistent translation restores first-hit goal following
+Image-only translation and relative actions do not restore goal following

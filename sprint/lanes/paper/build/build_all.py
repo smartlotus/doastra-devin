@@ -1500,7 +1500,20 @@ def hw_agreement_macros(numbers):
                 + "/" + f"{n:,}".replace(",", "{,}")))
     out.append(("HwAgreeFirstPct", pct(res["first"] / n)))
     out.append(("HwAgreeHoldPct", pct(res["hold10"] / n)))
-    numbers["hardware_agreement"] = {"n": n, **{f"agree_{c}": res[c] for c in res}}
+    # The displaced cells are all failures for the control on both set-ups and agree trivially,
+    # so per-rollout reproducibility is read from the home cell alone.
+    home = [x for x in common if x[1] == "home"]
+    home_extra = {}
+    if home:
+        f = "hit_current_first"
+        kh = sum(a[x][f] == b[x][f] for x in home)
+        ra = sum(bool(a[x][f]) for x in home) / len(home)
+        rb = sum(bool(b[x][f]) for x in home) / len(home)
+        out.append(("HwAgreeHomeFirst", f"{kh}/{len(home)}"))
+        out.append(("HwAgreeHomeFirstPct", pct(kh / len(home))))
+        out.append(("HwHomeFirstDiff", f"{abs(100 * (ra - rb)):.1f}"))
+        home_extra = {"home_n": len(home), "home_agree_first": kh, "home_first_rate": [ra, rb]}
+    numbers["hardware_agreement"] = {"n": n, **{f"agree_{c}": res[c] for c in res}, **home_extra}
     return out
 
 
@@ -1771,6 +1784,17 @@ def s4_demo_macros(numbers):
     return out
 
 
+def _eq14_first_at(amp, fallback):
+    """Per-seed mean first-hit rate of the matched-range arm at one goal-only amplitude."""
+    per = {}
+    for r in _pub_rows("P9.diffusion_pusht.EQ14.s*.jsonl.gz"):
+        if r["kind"] == "goal" and round(math.hypot(*r["g"][:2])) == amp:
+            k = per.setdefault(r["train_seed"], [0, 0])
+            k[0] += bool(r["hit_current_first"]); k[1] += 1
+    rates = [k / n for k, n in per.values() if n] or list(fallback)
+    return f"{100 * sum(rates) / len(rates):.1f}"
+
+
 def p9_macros(numbers):
     """Subpixel hypothesis test (P9): pre-registered prediction failed, with
     directional support; 32 px is the peak of the extended amplitude scan."""
@@ -1782,8 +1806,7 @@ def p9_macros(numbers):
     vals32 = sorted(kr["eq14_32px_first"].values())
     out = [("PubSubpixDeltaMin", f"{deltas[0]:.1f}"),
            ("PubSubpixDeltaMax", f"{deltas[-1]:.1f}"),
-           ("PubEqAmpThirtyTwoFirstMean",
-            f"{100 * sum(vals32) / len(vals32):.1f}"),
+           ("PubEqAmpThirtyTwoFirstMean", _eq14_first_at(32, vals32)),
            ("PubSubpixPrediction",
             "did not hold" if not kr["prediction_holds"] else "held")]
     numbers["p9_subpixel"] = kr
@@ -1943,6 +1966,12 @@ def threshold_sensitivity(numbers):
                 out.append((f"Thr{tag}{ctag}{ttag}", pct(sum(v) / len(v))))
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     write("threshold_sensitivity.tex", "\n".join(lines))
+    small = [sum(v) / len(v) for (arm, kind, amp), d in res.items()
+             if arm == "EQ14" and kind == "goal" and amp in (12, 24, 48)
+             for v in [d["curve"][idx[0.90]]]]
+    if small:
+        out.append(("ThrEqMSmallNinetyMin", pct(min(small))))
+        out.append(("ThrEqMSmallNinetyMax", pct(max(small))))
     out.append(("ThrRows", f"{len(rows):,}".replace(",", "{,}")))
     out.append(("ThrMismatch", str(mism)))
     numbers["threshold_sensitivity"] = {

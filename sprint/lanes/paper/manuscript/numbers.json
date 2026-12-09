@@ -2704,7 +2704,13 @@
   "n": 2700,
   "agree_first": 2597,
   "agree_hold10": 2599,
-  "agree_final": 2665
+  "agree_final": 2665,
+  "home_n": 300,
+  "home_agree_first": 197,
+  "home_first_rate": [
+   0.5633333333333334,
+   0.5866666666666667
+  ]
  },
  "pub_home_criteria_control": {
   "PubCtrlHomeFirstMean": "58.7",
@@ -5264,6 +5270,9 @@
   "HwAgreeFirst": "2{,}597/2{,}700",
   "HwAgreeFirstPct": "96.2",
   "HwAgreeHoldPct": "96.3",
+  "HwAgreeHomeFirst": "197/300",
+  "HwAgreeHomeFirstPct": "65.7",
+  "HwHomeFirstDiff": "2.3",
   "PubCtrlHomeFirstMean": "58.7",
   "PubCtrlHomeFirstRng": "51.0--63.0",
   "PubEqMHomeFirstXMean": "57.7",
@@ -5371,7 +5380,7 @@
   "DemoDivSlots": "104",
   "PubSubpixDeltaMin": "6.5",
   "PubSubpixDeltaMax": "12.2",
-  "PubEqAmpThirtyTwoFirstMean": "54.6",
+  "PubEqAmpThirtyTwoFirstMean": "54.7",
   "PubSubpixPrediction": "did not hold",
   "PubCtrlAmpTwelveFirstMean": "10.2",
   "PubCtrlAmpTwelveFirstRng": "9.5--11.5",
@@ -5455,6 +5464,8 @@
   "ThrEqMSeventyTwoEightyFive": "88.1",
   "ThrEqMSeventyTwoNinety": "80.2",
   "ThrEqMSeventyTwoNinetyFive": "35.3",
+  "ThrEqMSmallNinetyMin": "85.3",
+  "ThrEqMSmallNinetyMax": "87.2",
   "ThrRows": "15{,}900",
   "ThrMismatch": "0",
   "PubOtsStaleMaxFirst": "5.5",
