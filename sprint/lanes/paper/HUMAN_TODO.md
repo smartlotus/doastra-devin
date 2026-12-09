@@ -4,6 +4,27 @@ The sprint delivers a submission-ready manuscript package. The following
 items require the user's decision or action. Nothing here blocks the internal
 W3 acceptance; everything here blocks actual submission.
 
+## 0. Status on 2026-12-09 (architect revision for submission)
+
+The manuscript was revised after a full read-through; `manuscript/main.pdf`
+is rebuilt from the current source (38 pages, no overfull boxes).
+
+- Related work now cites the closest prior work (DemoGen, LIBERO-PRO, Xie et
+  al.) and the introduction states what is and is not new.
+- All tables fit the page; the three widest are on landscape pages.
+- "Pre-registered" is replaced by "pre-specified", with its meaning stated.
+- An implementation-details appendix lists the training and execution
+  settings, taken from the configuration files and job code in this repository.
+- The cross-hardware statement reports the home-cell agreement (197/300)
+  instead of the figure inflated by cells that agree trivially.
+- Abstract: 248 words. Highlights: five, each under 85 characters. Secondary
+  sources quoting the journal's guide give a 250-word limit and say
+  highlights are required; confirm on the official page.
+
+**One venue at a time.** A TMLR-formatted version of this work exists outside
+this repository. TMLR and Elsevier both forbid parallel submission of the
+same work, so submit to one venue only.
+
 ## 1. Authorship (required before submission)
 
 - [ ] Fill in author names, affiliations, corresponding email in

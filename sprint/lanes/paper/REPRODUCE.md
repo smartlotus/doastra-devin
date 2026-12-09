@@ -10,6 +10,9 @@ Requirements: Linux, Python 3.11+, a LaTeX installation with `latexmk` and the
 `elsarticle` class (the class file and `elsarticle-num.bst` are vendored in
 `manuscript/`, so a minimal TeX Live with latexmk suffices). No GPU, no network
 access, no credentials.
+The manuscript also uses the LaTeX packages `rotating` and `placeins`. As an
+alternative to latexmk, `tectonic -X compile main.tex` in `manuscript/` builds
+the PDF and fetches the packages it needs; the committed PDF was built that way.
 
 ```bash
 git clone <this repo> && cd doastra-devin
